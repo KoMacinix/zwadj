@@ -96,3 +96,12 @@ AGENTS.md
 - **`apps/api/test/int/staff-activation.int-spec.ts`, `apps/api/test/int/staff-login-race.int-spec.ts`, `apps/api/test/int/staff-members.int-spec.ts`** et tout autre test EXISTANT qui échoue parce que le port ou l'aide a changé de forme : **condition** — un échec relevé aux portes, déclaré avec l'empreinte avant / après ; un test n'est jamais affaibli.
 - **`docs/preuves/D357/rouges/rouge-unit.txt`, `rouge-int.txt` et leurs lectures** (pièces des rouges), **`docs/preuves/D357/neutralisation/`**, **`docs/preuves/D357/portes/`**, **`docs/preuves/D357/audit-secrets-d357*.txt`** et **`tri-audit-d357*.txt`** : **condition** — elles existent quand la mesure qui les produit a eu lieu ; les noms exacts se relèvent à l'écriture et la table est étendue avant leur commit.
 - **`docs/preuves/D357/intermittence/`** : **condition** — l'intermittence d'amorçage des tests d'intégration (« Nest can't resolve dependencies of the JwtAuthGuard … Reflector », D355) revient ; alors la trace complète de la première occurrence est versée, rien n'est commité dans la configuration.
+
+## D. Extensions de la table (chacune : un commit propre, AVANT le fichier qu'elle couvre)
+
+**Extension 1** — les deux pièces du premier audit de secrets (D298), avant le commit de la consigne, de la règle des portes et de la lecture adverse qu'il audite :
+
+```
+docs/preuves/D357/audit-secrets-d357a.txt
+docs/preuves/D357/tri-audit-d357a.txt
+```
