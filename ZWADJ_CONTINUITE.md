@@ -2834,7 +2834,83 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ **RANG 59 : CLOS SUR LE CODE (D357, 21/11/2026) — deux finitions du PIN : (R-1) le haché du PIN LIE LE MEMBRE (le HMAC porte sur `JSON.stringify(["zwadj.staff-pin.v2", identifiant du membre, PIN])` ; l'activation tire l'identifiant d'avance par `allocateMemberId` ; K-23 vérifie avec l'identifiant LU EN BASE ; le refus factice paie le même calcul) ; (R-2) la rotation du secret par EFFACEMENT : `pnpm --filter @zwadj/api run staff:rotate-pins` (`--dry-run`, `--confirmer <nom de la base>`, UNE ligne `staff.pin_rotate` d'acteur `SCRIPT` dans la transaction, aucune session ni aucun appareil touché)** : lot de **CODE** (il compte, D283) : compteur POUR MÉMOIRE **TRENTE-HUIT → TRENTE-NEUF** (la limite de cinq reste SUSPENDUE par Ko ; **aucune certification, aucune marque**) ; **aucune migration, aucun écran, aucun contrat d'API neuf, rien du chemin de l'argent** ; les six portes à 0 dès la première passe (api 96 / 1 772, intégration 65 / 1 017, e2e 109 passés + 1 ignoré, **deux passes vertes de suite**) ; `neutralize-r59.py` **34 sur 34** ; les quatre campagnes touchées rejouées en entier. ⇒ Détail : « ÉTAT À LA CLÔTURE DU RANG 59 (D357) » et section D357.
 
-⇒ **RANG 60 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 59, § 4) : **L36-4, les écrans du personnel** (le verrouillage, la saisie masquée du PIN, le choix du membre, la gestion des membres) — **pas arbitré** : le rang 60 n'est **pas** nommé par la session. Ce que L36-4 devra mesurer, hérité de D345, de D356 et de D357 : le brouillon du parcours « Nouvelle réservation » à l'écran de verrouillage et au changement de membre ; le PIN rendu UNE fois à l'écran (jamais affiché deux fois, jamais en cache) ; **et ce que le personnel voit après une rotation du secret** (`docs/preuves/D357/rotation-secret-pin-ko.md` dit l'API, pas l'écran).
+⇒ ~~**RANG 60 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D358, 22/11/2026 : **PÉRIMÉ** — le rang 60 est arbitré par Ko (adoption de la consigne du 22/11/2026) et CLOS (cadrage), voir juste dessous ; le candidat L36-4 a été cadré, le candidat du RANG 61 est le premier lot de son découpage. Barré avec son motif, pas effacé, D276.)* *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 59, § 4) : **L36-4, les écrans du personnel** (le verrouillage, la saisie masquée du PIN, le choix du membre, la gestion des membres) — **pas arbitré** : le rang 60 n'est **pas** nommé par la session. Ce que L36-4 devra mesurer, hérité de D345, de D356 et de D357 : le brouillon du parcours « Nouvelle réservation » à l'écran de verrouillage et au changement de membre ; le PIN rendu UNE fois à l'écran (jamais affiché deux fois, jamais en cache) ; **et ce que le personnel voit après une rotation du secret** (`docs/preuves/D357/rotation-secret-pin-ko.md` dit l'API, pas l'écran).
+
+⛔ **ARBITRÉ LE 22/11/2026 PAR KO — LE RANG 60 (D358)** : adoption, tel quel, de la consigne du relecteur du 22/11/2026 « RANG 60 — LE CADRAGE DE L36-4, LES ÉCRANS DU PERSONNEL ET DU PIN (AUCUN CODE) » — **texte versé en entier : `docs/preuves/D358/consigne.md`** (première écriture d'autorité du lot D358 ; la table d'ouverture `f036005`, son extension 1 `6e46c15` et la consigne avec la lecture adverse `1be1415` la précèdent — `git` le prouve). ⚠ Le texte est celui du relecteur, **adopté par Ko par ce collage** ; aucune phrase de cette consigne n'est une dérivation de la session.
+
+- **[1 a] Le rang 60 = le CADRAGE de L36-4, pas son code.** Motif (le relecteur) : le cadrage de D340 ne couvre que le serveur ; ces écrans sont du produit visible, portent des choix de Ko, et la taille de L36-3 (cinq lots) annonce un découpage. **Lot DOCUMENTAIRE (il ne compte pas, D283)** : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé. Numéro : **D358**, pris en LISANT le registre.
+- **[1 b] S-283 à S-293 (D357) sont RATIFIÉES par adoption.** **C-1 est juste** : la consigne du rang 59 disait à tort que les PIN d'ancien format « deviennent invérifiables, ce qui équivaut à un effacement » ; un PIN v1 non expiré reste « valable » pour la connexion par mot de passe, seul le script le remet à zéro. **Erreur du relecteur, nommée.**
+- **[1 c] Réponse de Ko à la question de D357 (fermer les sessions à la rotation du secret ?) : OUI, mais SANS migration** — le script `staff:rotate-pins` révoquera TOUTES les sessions du personnel (une rotation suppose un secret peut-être fuité : tout le monde ressort et se reconnecte par mot de passe) ; pas de colonne « ouverte par PIN ». **Ce n'est pas ce lot** : entrée de backlog `[API][IDENTITÉ]`, « avant la mise en production », sans rang. ⚠ *Constat de la lecture adverse de D358 (LA-13), à lire avec cette réponse* : `end_reason` est un type à CINQ valeurs, aucune ne dit « rotation » ; « sans migration » ne tient que si une valeur existante est réemployée (elle mentirait dans le journal) — **c'est une décision de Ko (DR8)**, portée à l'entrée de backlog.
+- **[R-1] Le livrable : `docs/preuves/D358/cadrage.md` seul**, sur le patron de `docs/preuves/D340/cadrage.md` ; AUCUNE ligne d'`apps/`, de `packages/`, d'`e2e/` ou de `neutralisation/`.
+- **[R-2] L'état des lieux MESURÉ**, avec fichier et ligne ou pièce (`docs/preuves/D358/mesures-cadrage.sh`, `.txt`).
+- **[R-3] Les parcours**, un par un (activation, connexion par mot de passe, changement obligatoire, choix du membre et PIN, verrou et déblocage, inactivité et verrouillage, plafond de 12 h, déconnexion, gestion des membres, ce que voit un employé) — avec écrans, appels, états d'erreur et textes FR et AR à écrire.
+- **[R-4] Les modes de défaillance des écrans** (au moins : un secret qui reste lisible, le brouillon de D345 qui passe d'un membre à l'autre, la saisie masquée montrée à un autre, deux membres sur un onglet, un bouton inutilisable pour un employé, un refus lu comme une panne, la couche qui casse l'app d'un pro qui ne l'a pas voulue, l'arabe à 360 px).
+- **[R-5] Le découpage** en lots, tailles dites estimées ; **[R-6] pas plus de six questions à Ko**, chacune avec options, recommandation et ce qu'elle change ; tout ce qui découle des règles se tranche « décision prise seule » avec motif.
+- **[R-7] La base de développement de Ko : aucune lecture ni écriture** (la lecture de comptages du rang 59 était déclarée et acceptée ; elle ne se refait pas sans besoin écrit).
+- **[3, 4] La forme et la fin** : table d'ouverture seule au premier commit ; lecture adverse de la consigne contre le dépôt avant tout `.md` d'autorité ; audits de secrets avant chaque versement (D298) ; **aucune porte de code n'est due** ; contrôle de fin de lot (D288, D328, `--first-parent`) ; ordre des rangs « RANG 60 : CLOS (cadrage) » puis « RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; gestes de Ko : répondre aux questions du cadrage.
+
+⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migration, aucun contrat d'API neuf, aucune ligne de code.** Le cadrage (`docs/preuves/D358/cadrage.md`) conclut : **L36-4 se livre en CINQ lots d'écrans** — **L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9 × ADM-2), **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7), **L36-4c** l'activation par le propriétaire, la seule porte (≈ 0,2 à 0,3), **L36-4d** les capacités à l'écran (≈ 0,3 à 0,5), **L36-4e** la gestion des membres (≈ 0,5 à 0,7) — **dans cet ordre, « la porte s'ouvre en dernier »** (aucun écran n'allume la couche aujourd'hui) ; plus un lot serveur à part, **L36-3c** (la déconnexion du compte commun et la rotation du secret ferment les sessions du personnel), à placer avant la mise en production. **Aucun de ces lots n'a de rang** (D302). Tailles ESTIMÉES, relatives à ADM-2 (1 556 lignes de production et 1 798 de tests dans `apps/pro/src`, mesurées). **Cinq questions à Ko (Q1 à Q5, § 8 du cadrage)** : la réactivation et le changement de rôle ; ce que voit un employé ; où et comment le propriétaire active la couche ; le recours d'un Manager seul ; ce que compte l'inactivité. **Décisions de la session : S-294 à S-309, à ratifier.** Constats que la consigne ne portait pas : le compte commun ne ferme pas la couche en se déconnectant (M13) ; aucune route n'éteint la couche (M06) ; aucun fichier de design (M23).
+
+⇒ **RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 60, § 4) : **le premier lot du découpage, L36-4a (le portillon par mot de passe), après les réponses de Ko aux cinq questions** — **pas arbitré** : le rang 61 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : les réponses Q1 à Q5 ; la ratification de **S-294 à S-309** ; la relecture humaine des messages arabes du personnel (24 clés existantes, ~100 à écrire) ; ses gestes restants (`docs/preuves/D353/scenarios-ko.md`, puis ceux de D352, D351 et D350 s'ils ne sont pas faits) ; ⛔ le fournisseur des fonds de carte de production et la relecture juridique de la note « ce qui part vers le tiers » (BLOQUENT LE LANCEMENT) ; ⛔ la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT, D321).
+
+⛔ **TABLE D'OUVERTURE DU RANG 60 (D358), recopiée à l'IDENTIQUE de `docs/preuves/D358/table-ouverture.md`** (premier commit du lot, `f036005`, SEUL ; extension 1 `6e46c15`, en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte l'extension 1) :
+
+~~~~markdown
+# D358 — rang 60 — table d'ouverture
+
+Lot : **le CADRAGE de L36-4, les écrans du personnel et du PIN — AUCUN CODE.** Livrable : `docs/preuves/D358/cadrage.md` (état des lieux mesuré de l'app Pro, parcours, modes de défaillance des écrans, découpage en lots, questions à Ko, décisions prises seule). Lot **DOCUMENTAIRE** : il ne compte pas (D283, D292) ; compteur POUR MÉMOIRE TRENTE-NEUF, inchangé.
+
+- **SHA de départ** : `1ffd5998adf6f7815b57103c9dce0a00e6f9f52f` (clôture de D357). `HEAD` = `origin/main` après `git fetch`, arbre propre, aucun stash, branche `main`.
+- **Numéro** : D358, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (dernier : D357 ; `D358` dans aucun des quatre fichiers d'autorité, texte aplati : 0, 0, 0, 0). **S-294** est le premier numéro de décision de la session (la suite de S-293, D357).
+- **Reprise (consigne, § 0)** : rang 59 CLOS (D357), compteur POUR MÉMOIRE TRENTE-NEUF, « RANG 60 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : L36-4), `origin/main` = `1ffd599`, arbre propre, sans stash, sur `main` : **aucun écart**.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : 1 a — rang 60 = le cadrage, pas le code ; 1 b — S-283 à S-293 ratifiées par adoption, C-1 juste (erreur du relecteur) ; 1 c — fermer les sessions à la rotation : OUI, sans migration, hors lot (entrée de backlog) ; R-1 à R-7.
+- **Aucune porte de code n'est due** (aucune ligne d'`apps/`, de `packages/`, d'`e2e/` ou de `neutralisation/`). Le contrôle de fin de lot vérifie que le diff est contenu dans `docs/` et les trois fichiers d'autorité.
+- **Base de développement de Ko** : aucune lecture, aucune écriture (R-7).
+- **Ordre des commits** : (1) ce fichier, SEUL ; (2) la consigne en pièce, la lecture adverse de la consigne contre le dépôt, les mesures du cadrage, le premier audit de secrets avec son tri — avant tout `.md` d'autorité ; (3) le cadrage ; (4) les trois `.md` d'autorité, l'arbitrage de Ko en première écriture ; (5) contrôle de fin de lot, push puis fetch. Toute extension : un commit propre, avant le fichier qu'elle couvre.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+```
+docs/preuves/D358/table-ouverture.md
+docs/preuves/D358/consigne.md
+docs/preuves/D358/lecture-adverse/lecture-adverse.md
+docs/preuves/D358/mesures-cadrage.sh
+docs/preuves/D358/mesures-cadrage.txt
+docs/preuves/D358/cadrage.md
+docs/preuves/D358/audit-secrets-d358a.txt
+docs/preuves/D358/tri-audit-d358a.txt
+docs/preuves/D358/passe-d277.txt
+docs/preuves/D358/controle-fin-de-lot.txt
+```
+
+## C. Les fichiers d'autorité — écrits en dernier, les arbitrages de Ko en première écriture
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+
+## D. Fichiers CONDITIONNELS
+
+- `docs/preuves/D358/audit-secrets-d358b.txt` et `tri-audit-d358b.txt` : si un second audit de secrets est nécessaire avant un versement.
+- `docs/preuves/D358/lecture-adverse/` autres pièces : si la lecture adverse en produit.
+
+## E. Ce que cette table NE déclare PAS
+
+Aucun fichier de `apps/`, `packages/`, `e2e/`, `neutralisation/`. Cette table dit ce que le lot **prévoit** de toucher ; le rapport dit lesquels existent.
+
+## Extensions de la table
+
+### Extension 1 — deux scripts de mesure, SEULS dans leur commit, AVANT le commit de `mesures-cadrage.sh` qui les appelle
+
+`mesures-cadrage.sh` (déjà déclaré) lit la parité des clés i18n et la table des capacités par deux petits scripts Node, nés pendant la mesure (un `node -e` en ligne ne traverse pas l'enveloppe du shell, D289). Chemins complets :
+
+```
+docs/preuves/D358/mesure-i18n.cjs
+docs/preuves/D358/mesure-capacites.cjs
+```
+~~~~
 
 ⛔ **TABLE D'OUVERTURE DU RANG 59 (D357), recopiée à l'IDENTIQUE de `docs/preuves/D357/table-ouverture.md`** (premier commit du lot, `c13867a`, SEUL ; extension 1 `213e3e6`, extension 2 `add4472`, extension 3 `3274392`, extension 4 `fac69f5`, chacune en commit propre AVANT le fichier qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les QUATRE extensions) :
 
@@ -5177,7 +5253,31 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 59 · `[CODE]` **deux finitions du PIN avant les écrans : le haché lié au membre (R-1) et la rotation du secret par effacement (R-2)** ⛔ **CLOS SUR LE CODE LE 21/11/2026 (D357)** *(ouvert le 21/11/2026 : la table d'ouverture, la lecture adverse de la consigne, les rouges et l'arbitrage de Ko écrits avant le code)*
+## PROCHAIN LOT — rang 60 · `[DOC]` **le cadrage de L36-4, les écrans du personnel et du PIN (aucun code)** ⛔ **CLOS LE 22/11/2026 (D358)** *(ouvert le 22/11/2026 : la table d'ouverture seule, la consigne et la lecture adverse, les mesures et l'arbitrage de Ko écrits avant le cadrage)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 60 (D358, 22/11/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a écrit aucun code et n'a ni lu ni écrit la base de développement. **Ce qui attend Ko est de DÉCISION** : les cinq questions du cadrage (Q1 à Q5, § 8).
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **60 : CLOS (cadrage)** — lot DOCUMENTAIRE ; arbitré par Ko par adoption de la consigne du relecteur du 22/11/2026 ; **aucun code, aucune migration, aucun contrat d'API neuf** | ordre des rangs |
+| rang suivant | **« RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4a, le portillon par mot de passe**, après les réponses de Ko — **pas arbitré** | ordre des rangs |
+| numéros | **D358 est au registre** ; dernier numéro attribué : **D358** ; décisions de la session : **S-294 à S-309**, à ratifier. Un numéro se prend en LISANT le registre | registre |
+| compteur | POUR MÉMOIRE **TRENTE-NEUF, inchangé** (lot documentaire, D283) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| ce que le lot livre | `docs/preuves/D358/cadrage.md` : l'état des lieux mesuré (M01 à M25), douze parcours (dont l'écran commun du secret), dix-sept modes de défaillance, les contrats (aucun neuf pour les écrans), le découpage en cinq lots plus un lot serveur, seize décisions, cinq questions, les scénarios de Ko proposés | section D358 |
+| ce que le lot NE livre PAS | aucune ligne de code ; aucune exécution de l'app ni de l'API ; la lecture des appels d'écriture par écran (première tâche de L36-4d) ; les textes ; la relecture de l'arabe | section D358, § 6 |
+| portes | **aucune porte de code n'est due** (aucune ligne d'`apps/`, de `packages/`, d'`e2e/` ni de `neutralisation/`) ; le contrôle de fin de lot vérifie que le diff est contenu dans `docs/` et les trois fichiers d'autorité | `docs/preuves/D358/controle-fin-de-lot.txt` |
+| décisions prises seule | **S-294 à S-309**, à ratifier | section D358, § 5 |
+| ce que l'arbre garde | commits locaux puis POUSSÉS (`origin/main`) — voir le contrôle de fin de lot | `docs/preuves/D358/controle-fin-de-lot.txt` |
+| écritures sur la machine de Ko | **aucune** (ni la base de développement, ni un `.env` ; R-7) | section D358, § 6 |
+| gestes de Ko | **répondre aux cinq questions** (le relecteur les reformulera simplement) | section D358, § 7 |
+| ce qui RESTE | (1) le rang 61, à cadrer après les réponses ; (2) la ratification de S-294 à S-309 ; (3) Q1 à Q5 ; (4) la décision sur `end_reason` pour la fin des sessions à la rotation (DR8) ; (5) ⛔ le fournisseur des fonds de carte et la relecture juridique : BLOQUENT LE LANCEMENT ; (6) ⛔ la MFA et la relecture du rôle en base : BLOQUENT TOUT DÉPLOIEMENT ; (7) les entrées de backlog neuves (« Reports du 22/11/2026 ») | backlog |
+
+
+## ~~PROCHAIN LOT — rang 59~~ ⛔ *(D358 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 60 » juste au-dessus ; le bloc du rang 59 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **deux finitions du PIN avant les écrans : le haché lié au membre (R-1) et la rotation du secret par effacement (R-2)** ⛔ **CLOS SUR LE CODE LE 21/11/2026 (D357)** *(ouvert le 21/11/2026 : la table d'ouverture, la lecture adverse de la consigne, les rouges et l'arbitrage de Ko écrits avant le code)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 59 (D357, 21/11/2026) — À LIRE EN PREMIER
 
@@ -5188,7 +5288,7 @@ concerné, et corriger le seul cas connu laisserait les autres armés.
 | question | réponse | lue où |
 |---|---|---|
 | rang | **59 : CLOS SUR LE CODE** — deux finitions de L36-3b ; arbitré par Ko par adoption de la consigne du relecteur du 21/11/2026 ; **aucune migration, aucun écran, aucun contrat d'API neuf** | ordre des rangs |
-| rang suivant | **« RANG 60 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé (consigne du rang 59, § 4) : **L36-4, les écrans du personnel** — **pas arbitré** | ordre des rangs |
+| rang suivant | ~~**« RANG 60 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D358 : PÉRIMÉ — rang 60 CLOS (cadrage), « RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; barré, pas effacé)* — candidat proposé (consigne du rang 59, § 4) : **L36-4, les écrans du personnel** — **pas arbitré** | ordre des rangs |
 | numéros | **D357 est au registre** ; dernier numéro attribué : **D357** ; décisions de la session : **S-283 à S-293**. Un numéro se prend en LISANT le registre | registre |
 | compteur | POUR MÉMOIRE **TRENTE-NEUF** (TRENTE-HUIT + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
 | ce que le lot livre | **R-1** : `staff-pin-hasher.ts` (`digest(memberId, pin)` : HMAC-SHA-256 de `JSON.stringify([étiquette v2, identifiant, PIN])` — injectif, motif écrit), `allocateMemberId` (`SELECT uuidv7()::text`) et `ActivateInput.memberId` écrit par l'INSERT, l'identifiant LU EN BASE pour K-23, le refus factice sur l'identifiant reçu ; **R-2** : `staff-pin-rotation.ts` (module pur : les cinq colonnes, le filtre, la ligne `staff.pin_rotate`, les arguments, la confirmation) et `prisma/rotate-staff-pins.ts` (l'enveloppe), la commande `staff:rotate-pins`, le commentaire d'`env.ts`, `docs/preuves/D357/rotation-secret-pin-ko.md` | section D357 |
@@ -9429,6 +9529,54 @@ reflété en arabe. V-b · il efface les réponses. **Nouveau devis (Q)** — Q-
 vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du serveur. F-b · elle s'ouvre sur un échec. F-c · elle ne
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
+
+## Session du 22/11/2026 — D358 · rang 60 CLOS (cadrage), lot DOCUMENTAIRE : les écrans du personnel et du PIN (L36-4), cadrés et découpés en cinq lots
+
+⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Tous les chiffres sont ceux des pièces versées : `docs/preuves/D358/`.
+
+### 1. Ce que le lot livre
+
+Un cadrage, `docs/preuves/D358/cadrage.md` : **aucune ligne de code, aucune migration, aucun contrat d'API neuf, aucune exécution** (ni l'app, ni l'API, ni la base de développement). Mesures : `mesures-cadrage.sh` et sa sortie. Lecture de la consigne contre le dépôt : `lecture-adverse/lecture-adverse.md` (LA-1 à LA-16).
+
+### 2. Ce que la mesure a trouvé
+
+- **L'app Pro ne sait rien du personnel** : 0 fichier de production sur 77 (M01) ; le code `STAFF_SESSION_REQUIRED` n'est lu nulle part (M09) ; `/auth/me` ne dit rien de la couche (M10) ; le client d'API du personnel est exporté et n'a **aucun consommateur** (M03).
+- **Aucun écran n'allume la couche, aucune route ne l'éteint** (M06) : c'est ce qui permet de livrer le portillon et ses écrans **sans exposer personne**, et ce qui fonde l'ordre « la porte s'ouvre en dernier ».
+- **Le client HTTP ne rejoue que sur `UNAUTHENTICATED`** (M08) : un 401 du personnel ne détruit pas la session du compte commun.
+- **`/auth/logout` ne ferme pas la session du personnel** (M13, lecture non jouée) : qui ouvre le même compte commun sur ce navigateur dans les dix minutes agit en tant que le membre précédent, sans PIN.
+- **« Sans migration » (réponse de Ko, 1 c) cache une valeur manquante** : `end_reason` a cinq valeurs, aucune ne dit « rotation » (LA-13).
+- **Aucun fichier de design** pour ces écrans (M23).
+- **K-17 applique l'inactivité et le plafond sans prolonger la session** (`staff-store.prisma.ts:471-479`, lu non joué) : l'écran peut demander l'état sans mesurer le temps.
+- **Zéro clé d'écran au catalogue** : 24 clés `staff.*`, toutes d'erreur ou de validation (M07).
+
+### 3. Le découpage (tailles ESTIMÉES, relatives à ADM-2 : 1 556 lignes de production, 1 798 de tests, mesurées)
+
+**L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9) · **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7) · **L36-4c** l'activation par le propriétaire (≈ 0,2 à 0,3) · **L36-4d** les capacités à l'écran (≈ 0,3 à 0,5) · **L36-4e** la gestion des membres (≈ 0,5 à 0,7) · à part **L36-3c** (fin de session côté serveur, chemin d'identité, RENFORCÉE). Aucun n'a de rang (D302).
+
+### 4. Les modes de défaillance
+
+Dix-sept, ME-1 à ME-17 (le cadrage, § 4), chacun avec sa garde et sa mesure. Deux **fenêtres écrites, non fermées** : ME-4 (deux onglets, quelques centaines de millisecondes) et ME-15 (la déconnexion du compte commun).
+
+### 5. Les décisions de la session (S-294 à S-309) — À RATIFIER, aucune n'est une parole de Ko
+
+S-294 le portillon dans `RequireProSession` · S-295 une panne de K-17 n'est jamais « éteint » · S-296 un seul interrupteur de 401, aucun rejeu · S-297 l'écran demande l'état toutes les 30 s et au focus, aucune durée lue · S-298 l'app reste montée mais inerte et invisible sous le verrou · S-299 un autre membre efface la saisie, le brouillon est clé par (compte, membre) · S-300 le secret rendu une fois vit dans un seul écran, sans copier ni imprimer · S-301 le champ du PIN (numérique, à vol unique, chiffres arabo-indiens convertis) · S-302 l'aide « trois essais » permanente, sans décompte · S-303 deux sorties (« Verrouiller », « Quitter ce poste ») · S-304 la section « Équipe » de la page Compte · S-305 pas de réinitialisation ni de désactivation sur sa propre ligne · S-306 les capacités lues par `peut()` et une table unique côté Pro · S-307 l'ordre a → b → c → d → e · S-308 l'échéance d'un temporaire en date d'Alger · S-309 le client injectable, défaut de test `enabled:false`. Motifs : cadrage, § 7.
+
+### 6. Écritures sur la machine de Ko, lectures
+
+**Aucune écriture**, **aucune lecture** de la base de développement (R-7) ; aucun `.env` lu. Sur le dépôt : commits de pièces et des trois fichiers d'autorité. L'audit de secrets (`neutralisation/audit-secrets.py`) a été lancé deux fois (`a` avant la consigne et les mesures, `b` avant le cadrage et les fichiers d'autorité) : **0 valeur réelle**, tris versés.
+
+### 7. Gestes de Ko
+
+**Répondre aux cinq questions** du cadrage (§ 8) : Q1 réactivation et changement de rôle (recommandation : pas pour le pilote) ; Q2 les menus d'un employé (cachés) ; Q3 l'activation (section « Équipe » de la page Compte, sans retour) ; Q4 le recours d'un Manager seul (vous, en SQL, pour le pilote) ; Q5 l'inactivité (seulement les appels au serveur). **Et** : ratifier S-294 à S-309, décider de la valeur de fin de session pour la rotation du secret (LA-13).
+
+### 8. Limites — écrites pour ne pas se lire comme tenues
+
+Aucune exécution : tout « l'écran affiche » de l'état des lieux est une **inférence de lecture** ; le verdict de `peekSession` est **lu, pas joué** ; les textes arabes ne sont pas relus ; le relevé des actions d'écriture de salle, prix et prestations par écran n'est **pas fait** ; les tailles sont des estimations sur UN lot de référence ; le coût de la couche (un appel au démarrage, un par 30 s et par onglet visible) n'est pas mesuré ; aucun design ; ME-4 et ME-15 laissent une fenêtre ; ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
+
+### 9. Phrases périmées par ce lot (annotées, pas réécrites)
+
+« RANG 60 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, état de D357, `AGENTS.md`) ; « Q (la question de D357) : fermer les sessions à la rotation du secret ? » (répondue : OUI, sans migration, avec la réserve LA-13) ; « les PIN d'ancien format deviennent invérifiables, ce qui équivaut à un effacement » (C-1, erreur du relecteur, nommée).
+
 
 ## Session du 21/11/2026 — D357 · rang 59 CLOS SUR LE CODE, lot de CODE : deux finitions du PIN avant les écrans — le haché lié au membre (R-1) et la rotation du secret par effacement (R-2)
 
@@ -30606,3 +30754,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D355 | A | D355 — rang 57 ARBITRÉ PAR KO le 19/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 57 — LES RESTES DE L36-3a-2 : UNE CONNEXION NE SURVIT PLUS À UNE RÉINITIALISATION, ET LE JOURNAL DES FICHES CLIENT QUE DR5 DEMANDE ») et **CLOS SUR LE CODE le 20/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran, sans contrat d'API neuf** : **une connexion ne survit plus à une réinitialisation ni à un changement de mot de passe** (le check-and-set d'`openSession` porte le hachage lu à la réservation, à UN endroit que le PIN réutilisera ; mesuré rouge d'abord par quatre chemins dont la route, puis vert par un entrelacement forcé sur PostgreSQL réel, aussi pour la désactivation) ; **le journal des fiches client** (les QUATRE écritures de `pro_client_records` — K-2, K-3, K-3b et la boîte de langue d'un devis K-5 — écrivent chacune UNE ligne `audit_logs` dans leur transaction, les noms des champs et jamais une valeur, le membre de la session ; un module pur ; une garde de source qui tient la carte ; l'échec forcé dans la transaction) ; la carte du journal de DR5, élément par élément ; **un test existant corrigé** (`quotes.int-spec.ts`, sept assertions, trouvé par le pré-vol de trois campagnes) ; **une intermittence de l'injection de `Reflector` à l'amorçage de l'application d'intégration, cause NON élucidée, rapportée** ; `neutralize-r57.py` (56 gardes mordues sur 56, empreinte `834f7aed…ce45e70`, aucun trou de garde) ; campagnes touchées `r39` 51/51, `r41` 70/70, `r42` 28/28, `r43` 87/87, `r44` 236/236, `r56` 117/117, `s10b` 20/20, `booking-status` 3/3 (six ancres révisées, campagnes rejouées en entier) ; les six portes (`test` rouge à la première passe sur un test de `apps/client` hors du lot, vert au rejeu unique ; intégration 934 ; e2e 109 + 1 ignoré, deux passes vertes de suite) ; décisions prises seule S-252 à S-268 à ratifier ; S-239 à S-251 ratifiées par adoption ; compteur POUR MÉMOIRE TRENTE-SIX → TRENTE-SEPT ; **« RANG 58 : EN ATTENTE DE CADRAGE DU RELECTEUR »** ; section D355 de `ZWADJ_CONTINUITE.md`, pièces : `docs/preuves/D355/`. |
 | D356 | A | D356 — rang 58 ARBITRÉ PAR KO le 20/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 58 — L36-3b : LE PIN, CÔTÉ SERVEUR (TIRÉ, HACHÉ AVEC UN SECRET, TROIS ESSAIS, VERROUILLAGE, DÉBLOCAGE, EXPIRATION, CONNEXION PAR PIN) », verbatim : `docs/preuves/D356/consigne.md`) et **CLOS SUR LE CODE le 21/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran, sans code d'erreur neuf** : **le PIN du personnel côté serveur** — tiré (quatre chiffres, liste fermée de 210 PIN triviaux, aléa du système), **haché en HMAC-SHA-256 avec un secret HORS base** (`STAFF_PIN_HMAC_SECRET`, obligatoire partout, `min(32)`, sans défaut, exigé en production), rendu UNE fois (`no-store`) par K-14, K-15 et K-18, effacé par K-21 et K-22 ; **K-23** (`POST /pro/staff/pin-login`) : un refus, un corps, un coût ; la tentative se RÉSERVE en UNE instruction avant d'être vérifiée (vingt requêtes parallèles = trois comptées) ; le verrou se pose au troisième ÉCHEC sur CE PIN ; l'ouverture est CONDITIONNÉE sous verrou et tout est annulé si l'appareil n'est plus vivant ; **quatre lignes de journal** (`staff.pin_login`, `staff.pin_login_failed`, `staff.pin_lock`, `staff.pin_unlock`) dans la transaction, sans PIN ni haché, mesurées sur le journal RÉEL ; **`quote.promote` porte `actor_member_id`** (R-6) ; les **rouges précèdent le code** (`107547b` < `4f18431`) ; **`neutralize-r58.py` : 106 gardes mordues sur 106**, 0 muette (première passe : 105 sur 106, une muette rejouée) ; **vingt ancres et deux mutations de r44, r56 et r57 révisées** ; **les six portes à 0 dès la première passe** (`test:int` 63 / 1 003, `test` api 95 / 1 745) ; l'e2e : deux passes vertes de suite ; **UN geste de Ko, NÉCESSAIRE** (sans `STAFF_PIN_HMAC_SECRET` dans `apps/api/.env`, l'API refuse de démarrer : `docs/preuves/D356/secret-pin-ko.md`) ; **S-252 à S-268 (D355) ratifiées par adoption ; S-269 à S-282 prises seule, à ratifier** ; compteur POUR MÉMOIRE TRENTE-SEPT → TRENTE-HUIT (limite de cinq SUSPENDUE, aucune certification) ; « RANG 59 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : L36-4, pas arbitré). Détail : `ZWADJ_CONTINUITE.md`, « ÉTAT À LA CLÔTURE DU RANG 58 (D356) » et section D356. |
 | D357 | A | D357 — rang 59 ARBITRÉ PAR KO le 21/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 59 — DEUX FINITIONS DU PIN AVANT LES ÉCRANS : LE HACHÉ LIÉ AU MEMBRE, ET LA ROTATION DU SECRET PAR EFFACEMENT », verbatim : `docs/preuves/D357/consigne.md`) et **CLOS SUR LE CODE le 21/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran, sans contrat d'API neuf** : **R-1** — le haché du PIN LIE LE MEMBRE (le HMAC porte sur `JSON.stringify([étiquette v2, identifiant, PIN])`, injectif ; l'activation tire l'identifiant d'avance, `allocateMemberId` ; K-23 vérifie avec l'identifiant lu en base ; le refus factice paie le même calcul ; **S-271 de D356 REFUSÉE**) ; **R-2** — la rotation du secret par EFFACEMENT : `staff:rotate-pins` (`--dry-run`, `--confirmer <nom de la base>`, UNE ligne `staff.pin_rotate` d'acteur `SCRIPT` dans la transaction, **aucune session ni aucun appareil touché : aucune notion de « session ouverte par PIN »**, jamais joué sur la base de Ko) ; **lecture adverse : « équivaut à un effacement » est FAUX tel quel (C-1)** ; rouges AVANT le code (19 + 21, le défaut reproduit sur PostgreSQL réel) ; `neutralize-r59.py` 34 sur 34 ; r58 réancré (onze ancres, quatre titres) et rejoué en entier 106/106 ; r44, r56, r57 rejouées `--int` ; six portes à 0 dès la première passe (api 96 / 1 772, intégration 65 / 1 017, e2e 109 + 1 ignoré, deux passes) ; S-269 à S-282 ratifiées sauf S-271 ; S-283 à S-293 à ratifier ; compteur POUR MÉMOIRE TRENTE-HUIT → TRENTE-NEUF ; rang 60 EN ATTENTE DE CADRAGE DU RELECTEUR (candidat : L36-4). `docs/preuves/D357/`, section D357. |
+| D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4, LES ÉCRANS DU PERSONNEL ET DU PIN (AUCUN CODE) », verbatim : `docs/preuves/D358/consigne.md`) et **CLOS (cadrage) le 22/11/2026**, lot **DOCUMENTAIRE** (il ne compte pas, D283 ; **aucune ligne de code, aucune migration, aucun contrat d'API neuf**) : **L36-4 se livre en CINQ lots d'écrans** — L36-4a le portillon par mot de passe, L36-4b le PIN et le verrouillage, L36-4c l'activation (la seule porte), L36-4d les capacités à l'écran, L36-4e la gestion des membres — **dans cet ordre, « la porte s'ouvre en dernier »**, plus un lot serveur à part (L36-3c : la fin de session à la déconnexion du compte commun et à la rotation du secret) ; tailles ESTIMÉES relatives à ADM-2 (1 556 lignes de production, 1 798 de tests, mesurées) ; constats de la mesure : l'app Pro ne sait rien du personnel (0 fichier sur 77), aucun écran n'allume la couche et aucune route ne l'éteint, `/auth/logout` ne ferme pas la session du personnel, « sans migration » pour la rotation cache une valeur manquante de `end_reason`, aucun fichier de design ; 17 modes de défaillance, 16 décisions de la session (S-294 à S-309, à ratifier), 5 questions à Ko ; S-283 à S-293 ratifiées par adoption ; C-1 juste (erreur du relecteur, nommée) ; réponse de Ko : fermer les sessions à la rotation, OUI ; compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; rang 61 EN ATTENTE DE CADRAGE DU RELECTEUR. `docs/preuves/D358/`, section D358. |
