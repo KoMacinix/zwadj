@@ -44,4 +44,11 @@ Aucun fichier de `apps/`, `packages/`, `e2e/`, `neutralisation/`. Cette table di
 
 ## Extensions de la table
 
-(aucune à l'ouverture)
+### Extension 1 — deux scripts de mesure, SEULS dans leur commit, AVANT le commit de `mesures-cadrage.sh` qui les appelle
+
+`mesures-cadrage.sh` (déjà déclaré) lit la parité des clés i18n et la table des capacités par deux petits scripts Node, nés pendant la mesure (un `node -e` en ligne ne traverse pas l'enveloppe du shell, D289). Chemins complets :
+
+```
+docs/preuves/D358/mesure-i18n.cjs
+docs/preuves/D358/mesure-capacites.cjs
+```
