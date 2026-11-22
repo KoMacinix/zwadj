@@ -105,3 +105,14 @@ AGENTS.md
 docs/preuves/D357/audit-secrets-d357a.txt
 docs/preuves/D357/tri-audit-d357a.txt
 ```
+
+**Extension 2** — les pièces des rouges (sorties brutes et lectures) et le deuxième audit de secrets qui les couvre, avant le commit des rouges :
+
+```
+docs/preuves/D357/rouges/rouge-unit.txt
+docs/preuves/D357/rouges/rouge-int.txt
+docs/preuves/D357/rouges/lecture-rouge-unit.txt
+docs/preuves/D357/rouges/lecture-rouge-int.txt
+docs/preuves/D357/audit-secrets-d357b.txt
+docs/preuves/D357/tri-audit-d357b.txt
+```
