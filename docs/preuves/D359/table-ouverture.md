@@ -111,4 +111,9 @@ Aucun fichier d'`apps/api/`, d'`apps/client/` (sauf la condition ci-dessus : une
 
 ## Extensions de la table
 
-*(aucune à l'ouverture ; chaque extension s'ajoute ICI, dans un commit propre, avant le fichier qu'elle couvre.)*
+### Extension 1 — les deux pièces du premier audit de secrets (D298), SEULES dans leur commit, AVANT le commit de la consigne, de la règle des portes, de la lecture adverse et des scénarios qu'il audite
+
+```
+docs/preuves/D359/audit-secrets-d359a.txt
+docs/preuves/D359/tri-audit-d359a.txt
+```
