@@ -117,3 +117,17 @@ Aucun fichier d'`apps/api/`, d'`apps/client/` (sauf la condition ci-dessus : une
 docs/preuves/D359/audit-secrets-d359a.txt
 docs/preuves/D359/tri-audit-d359a.txt
 ```
+
+### Extension 2 — les pièces des rouges (sorties brutes, lectures, scripts de jeu et de lecture, la sonde de défaut de R-4) et le deuxième audit de secrets qui les couvre, SEULES dans leur commit de table, AVANT le commit des rouges
+
+```
+docs/preuves/D359/rouges/jouer-rouges.py
+docs/preuves/D359/rouges/lire-rouges.py
+docs/preuves/D359/rouges/sonde-r4.test.tsx
+docs/preuves/D359/rouges/rouge-pro.txt
+docs/preuves/D359/rouges/rouge-sonde.txt
+docs/preuves/D359/rouges/lecture-rouge-pro.txt
+docs/preuves/D359/rouges/lecture-des-rouges.md
+docs/preuves/D359/audit-secrets-d359b.txt
+docs/preuves/D359/tri-audit-d359b.txt
+```
