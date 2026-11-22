@@ -1,0 +1,489 @@
+# D357 — rouge — famille « int »
+# commande : C:\Users\benla\AppData\Roaming\npm\pnpm.CMD --filter @zwadj/api exec vitest run -c vitest.config.int.ts test/int/staff-pin-binding.int-spec.ts test/int/staff-pin-rotation.int-spec.ts test/int/staff-pin.int-spec.ts test/int/staff-pin-issue.int-spec.ts test/int/staff-pin-race.int-spec.ts test/int/staff-pin-audit.int-spec.ts
+# code de sortie : 1 ; durée : 156 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   29a4d969413228ee0acf4b5b0f172d16378c4201146a1f080310633293446f43  apps/api/test/int/staff-pin-audit.int-spec.ts
+#   d871c2e3a1e98977b9ac6d3a9178fdc1aff72715ff48f117396f73141819eb0c  apps/api/test/int/staff-pin-binding.int-spec.ts
+#   d786b6475264857193f980e81dceba5d7861d677a8f654fb9342e1529ca51efc  apps/api/test/int/staff-pin-issue.int-spec.ts
+#   f08de6de1d382ce29601f463e539f4d1a960c5924f862373de31922e00484810  apps/api/test/int/staff-pin-race.int-spec.ts
+#   e88ca124af092e6bb5029e5c577db5c0845cfbb45a1ffc0520529f2458569c77  apps/api/test/int/staff-pin-rotation.int-spec.ts
+#   97bd907332afe258b66db166df86f65bacb8fe856a8bb4f565c8c5a09af9175e  apps/api/test/int/staff-pin.int-spec.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin.int-spec.ts (23 tests | 9 failed) 34338ms
+   × ⛔ K-23 — un PIN juste, sur le poste du membre : la session s'ouvre > 200 : le membre est rendu SANS PIN, une session de plus, `last_login_at` écrit, le compteur à zéro ; le cookie de session est posé (HttpOnly, Strict, chemin /api/v1, sans échéance) et AUCUN cookie d'appareil neuf 1944ms
+     → {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-21T23:49:09.985Z"}: expected 401 to be 200 // Object.is equality
+   × ⛔ K-23 — un PIN juste, sur le poste du membre : la session s'ouvre > la session ouverte par PIN est une VRAIE session : l'état (K-17) la rend, le membre y est 1352ms
+     → expected 401 to be 200 // Object.is equality
+   × ⛔ K-23 — un PIN juste, sur le poste du membre : la session s'ouvre > la session est rattachée à l'APPAREIL du poste : `device_id` est celui du cookie présenté, et son `last_used_at` est écrit 1270ms
+     → `last_used_at` de l'appareil est écrit à la connexion: expected null not to be null
+   × ⛔ K-23 — un PIN juste, sur le poste du membre : la session s'ouvre > un membre dont le mot de passe est À CHANGER (un temporaire valable) SE CONNECTE par PIN : le corps dit `mustChangePassword: true` 870ms
+     → {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-21T23:49:13.491Z"}: expected 401 to be 200 // Object.is equality
+   ✓ ⛔ MP-2 — un PIN SANS appareil ne vaut rien et ne consomme aucun essai > le bon PIN sans AUCUN cookie d'appareil : 401 `STAFF_INVALID_CREDENTIALS`, aucun cookie posé, aucune session, le compteur INCHANGÉ  1391ms
+   ✓ ⛔ MP-2 — un PIN SANS appareil ne vaut rien et ne consomme aucun essai > un PIN FAUX sans appareil, dix fois : le compteur ne bouge pas et le membre n'est JAMAIS verrouillé (le DoS par le seul Bearer n'existe pas)  1532ms
+   ✓ ⛔ MP-3 — l'appareil d'un autre membre, d'une autre salle : QUATRE croisements, tous refusés, aucun essai consommé > (i) l'appareil d'un AUTRE membre de la même salle ; (ii) l'appareil de CE membre sous le Bearer d'une AUTRE salle ; (iii) l'identifiant d'un membre d'une autre salle, sous le Bearer de la nôtre ; (iv) l'appareil d'une autre salle  2566ms
+   ✓ ⛔ MP-15 — trois essais : le troisième ÉCHEC pose le verrou ; le bon PIN verrouillé est refusé ; le mot de passe débloque et génère un PIN neuf > un PIN faux compte UN essai : 401, le compteur monte à un, le verrou n'est pas posé  1297ms
+   × ⛔ MP-15 — trois essais : le troisième ÉCHEC pose le verrou ; le bon PIN verrouillé est refusé ; le mot de passe débloque et génère un PIN neuf > ⛔ le cas RÉEL — deux PIN faux, puis le BON au troisième essai : 200 (« trois essais » ne devient pas deux), le compteur revient à ZÉRO, aucun verrou 1439ms
+     → {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-21T23:49:21.717Z"}: expected 401 to be 200 // Object.is equality
+   ✓ ⛔ MP-15 — trois essais : le troisième ÉCHEC pose le verrou ; le bon PIN verrouillé est refusé ; le mot de passe débloque et génère un PIN neuf > ⛔ le TROISIÈME échec pose `pin_locked_at` ET met fin à TOUTES les sessions du membre (`PIN_LOCKED`) — celle ouverte à la création du membre comprise  1341ms
+   ✓ ⛔ MP-15 — trois essais : le troisième ÉCHEC pose le verrou ; le bon PIN verrouillé est refusé ; le mot de passe débloque et génère un PIN neuf > ⛔ VERROUILLÉ, le BON PIN est refusé (401) et ne compte pas : le compteur reste à trois, aucune session  1280ms
+   ✓ ⛔ MP-15 — trois essais : le troisième ÉCHEC pose le verrou ; le bon PIN verrouillé est refusé ; le mot de passe débloque et génère un PIN neuf > ⛔ le DÉBLOCAGE est le mot de passe : la connexion par nom de compte et mot de passe d'un membre verrouillé rend un PIN NEUF, remet le compteur à zéro et lève le verrou ; l'ANCIEN PIN est mort, le NEUF sert  1545ms
+   ✓ ⛔ MP-26, MP-27, MP-28 — PIN expiré, appareil expiré ou révoqué, trop de cookies d'appareil > MP-26 — un PIN EXPIRÉ : 401, aucun essai consommé ; le bon PIN d'un membre dont le PIN a expiré ne passe pas  1330ms
+   × ⛔ MP-26, MP-27, MP-28 — PIN expiré, appareil expiré ou révoqué, trop de cookies d'appareil > MP-26 — le PIN qui expire dans UNE seconde SERT encore (D55 : la borne se dérive du cas réel) 1258ms
+     → expected 401 to be 200 // Object.is equality
+   ✓ ⛔ MP-26, MP-27, MP-28 — PIN expiré, appareil expiré ou révoqué, trop de cookies d'appareil > MP-27 — un appareil EXPIRÉ : 401, aucun essai consommé  1263ms
+   ✓ ⛔ MP-26, MP-27, MP-28 — PIN expiré, appareil expiré ou révoqué, trop de cookies d'appareil > MP-27 — un appareil RÉVOQUÉ : 401, aucun essai consommé  1278ms
+   × ⛔ MP-26, MP-27, MP-28 — PIN expiré, appareil expiré ou révoqué, trop de cookies d'appareil > ⛔ MP-28 — la borne de LECTURE est huit cookies d'appareil : le bon est le HUITIÈME → 200 ; le NEUVIÈME → 401 (au-delà de la borne, il n'est même pas lu) 1306ms
+     → le bon cookie est le huitième : lu: expected 401 to be 200 // Object.is equality
+   ✓ ⛔ R-3 — le refus a la MÊME FORME et le MÊME COÛT, quelle qu'en soit la cause > neuf causes (membre inconnu, PIN faux, verrouillé, expiré, appareil absent, membre désactivé, membre d'une autre salle, temporaire expiré, couche éteinte) : UN corps à l'octet, aucun cookie, UN calcul de HMAC chacune  3177ms
+   × ⛔ R-3 — le refus a la MÊME FORME et le MÊME COÛT, quelle qu'en soit la cause > un PIN faux consomme UN essai ; un PIN juste n'en consomme aucun ; les trois essais sont comptés par la RÉSERVATION, avant la vérification (la vérité est la base) 1373ms
+     → expected 2 to be +0 // Object.is equality
+   ✓ la validation du corps ne consomme rien > un PIN mal formé, un identifiant qui n'en est pas un, une clé inconnue : 400, aucun essai consommé, aucune ligne d'audit d'échec  1237ms
+   ✓ la validation du corps ne consomme rien > sans Bearer : 401 `UNAUTHENTICATED` (la route est derrière `JwtAuthGuard`), jamais une réponse du personnel  1121ms
+   ✓ ⛔ R-4 — l'ACCORD entre la règle pure (`etatDuPin`) et le prédicat SQL de la réservation, sur CHAQUE état > six états : la base réserve un essai SI ET SEULEMENT SI la règle pure dit VALID (c'est ce qui rend « UNE copie de la règle » vrai quand la décision atomique est en SQL)  1295ms
+   × ⛔ R-4 — l'ACCORD entre la règle pure (`etatDuPin`) et le prédicat SQL de la réservation, sur CHAQUE état > un PIN DIFFÉRENT posé par `poserPin` n'est pas celui d'un autre : « 4821 » et « 9136 » ne se vérifient pas l'un pour l'autre (le haché est celui du PIN, avec le secret) 1386ms
+     → expected 401 to be 200 // Object.is equality
+ ❯ test/int/staff-pin-issue.int-spec.ts (18 tests | 4 failed) 22570ms
+   ✓ ⛔ K-14 — l'activation rend le PIN du Manager UNE fois, `no-store` > 201 : un PIN de quatre chiffres non trivial dans la réponse, `Cache-Control: no-store`, rien d'autre ne change de forme (le membre est rendu comme avant)  918ms
+   × ⛔ K-14 — l'activation rend le PIN du Manager UNE fois, `no-store` > ⛔ le PIN est STOCKÉ en HMAC avec le secret (le haché que le hacheur de l'application calcule), jamais en clair : 64 hexadécimaux, la durée de 90 jours, le compteur à zéro, aucun verrou — et le PIN n'est NULLE PART dans les tables du personnel ni dans l'audit 651ms
+     → expected '0fc7b848b408db2502535fca78486993c6032…' to be '019c4f3bf8fdee9a9c3149dbf2a05748e95fb…' // Object.is equality
+   ✓ ⛔ K-14 — l'activation rend le PIN du Manager UNE fois, `no-store` > ⛔ l'appareil créé à l'activation n'est jamais valable au-delà du PIN : leurs échéances sont ÉGALES (même transaction, même `now()`)  537ms
+   ✓ ⛔ K-14 — l'activation rend le PIN du Manager UNE fois, `no-store` > l'état (K-17) ne rend JAMAIS le PIN : sa forme est celle d'avant (`enabled`, `member`, `knownMembers`)  566ms
+   × ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > la PREMIÈRE connexion d'un membre (aucun PIN) rend un PIN, `no-store`, stocké en HMAC, valable 90 jours ; la SECONDE (PIN valable) rend `pin: null` et ne touche à aucune colonne 806ms
+     → expected '37671cc8060e3afef02793c329e70884d2865…' to be '17484e8cd60b2eb5f80386cb14ab3ff8cd639…' // Object.is equality
+   × ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > ⛔ un PIN EXPIRÉ est remplacé par un PIN NEUF (l'ancien ne sert plus, l'échéance repart pour 90 jours) — et ce n'est PAS un déblocage : aucune ligne `staff.pin_unlock` 1561ms
+     → expected 'cc3423d34e739c95fd8d0bfc7d88650874cea…' to be '0ba28a0d3ad60f5cc094d9b61e93ed4981d28…' // Object.is equality
+   ✓ ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > ⛔ un PIN VERROUILLÉ est remplacé : compteur à zéro, verrou levé, et UNE ligne `staff.pin_unlock` pour ce membre — le déblocage par le mot de passe  1534ms
+   ✓ ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > le compte au PLAFOND sans verrou posé (un arrêt entre la 3ᵉ réservation et l'écriture du verrou) est aussi un PIN verrouillé : la connexion le remplace et écrit le déblocage  1532ms
+   ✓ ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > ⛔ un mot de passe FAUX ne rend AUCUN PIN et ne touche à aucune colonne du PIN  1479ms
+   × ⛔ K-18 — le changement de mot de passe suit la MÊME règle d'émission > PIN valable : `pin: null`, colonnes inchangées, `no-store` ; PIN ABSENT : un PIN neuf est rendu et installé, `no-store` 2105ms
+     → expected 'be8fc9aacd6457382dc82b97bc4cc3dfee93e…' to be '01fd127a479db5dd93d2a7d85e40a8bf3a43b…' // Object.is equality
+   ✓ ⛔ K-18 — le changement de mot de passe suit la MÊME règle d'émission > un changement REFUSÉ (mot de passe actuel faux) ne rend aucun PIN  1393ms
+   ✓ ⛔ K-21 et K-22 EFFACENT le PIN (S-105, DR5) > K-21 — la réinitialisation efface les CINQ colonnes (haché, génération, échéance, compteur, verrou), révoque les appareils, termine les sessions : l'ancien PIN ne sert plus  1490ms
+   ✓ ⛔ K-21 et K-22 EFFACENT le PIN (S-105, DR5) > K-21 sur un PIN VERROUILLÉ : le verrou est levé avec le PIN (le membre se reconnecte par son temporaire et reçoit un PIN neuf)  1497ms
+   ✓ ⛔ K-21 et K-22 EFFACENT le PIN (S-105, DR5) > K-22 — la désactivation efface les CINQ colonnes du PIN  1356ms
+   ✓ ⛔ K-21 et K-22 EFFACENT le PIN (S-105, DR5) > une désactivation RÉPÉTÉE (déjà désactivé) n'écrit rien : le PIN posé APRÈS la première désactivation n'est pas effacé par la seconde (aucune écriture)  1461ms
+   ✓ ⛔ MP-27 (R-6 de D341) — un appareil n'est JAMAIS valable au-delà du PIN > un membre dont le PIN expire dans DIX jours se connecte depuis un poste NEUF : l'appareil créé expire AVEC le PIN, pas 90 jours plus tard  1731ms
+   ✓ ⛔ MP-27 (R-6 de D341) — un appareil n'est JAMAIS valable au-delà du PIN > un membre SANS PIN valable : le PIN neuf et l'appareil neuf naissent dans la même transaction, avec la même échéance  986ms
+   ✓ ⛔ le plafond d'essais est celui de la CHECK de la base (l'autorité est la migration, D186) > `pin_failed_count = PIN_MAX_FAILURES` est ACCEPTÉ ; `PIN_MAX_FAILURES + 1` est REFUSÉ par la base (SQLSTATE 23514, `pro_staff_members_pin_failed_count_range`)  611ms
+ ❯ test/int/staff-pin-race.int-spec.ts (11 tests | 1 failed) 15502ms
+   ✓ ⛔ le TÉMOIN POSITIF — sans événement intercalé, la connexion par PIN s'ouvre (une garde qui refuserait TOUT passerait les cas négatifs) > réservation → ouverture avec le haché lu : acceptée, UNE session de plus, une ligne `staff.pin_login`, le compteur remis à zéro  1805ms
+   ✓ ⛔ MP-1 — vingt essais PARALLÈLES : exactement TROIS comptés, exactement TROIS vérifications, dix-sept refus non comptés > vingt PIN FAUX en parallèle par la route : le compteur vaut TROIS, le HMAC réel est calculé TROIS fois et le factice DIX-SEPT, le verrou est posé UNE fois, les sessions du membre sont terminées  1586ms
+   × ⛔ MP-1 — vingt essais PARALLÈLES : exactement TROIS comptés, exactement TROIS vérifications, dix-sept refus non comptés > vingt PIN JUSTES en parallèle : jamais plus de TROIS vérifications, jamais plus de sessions que de succès, le membre n'est PAS verrouillé, le compteur finit à zéro 1484ms
+     → au moins un succès (le PIN est juste): expected 0 to be greater than or equal to 1
+   ✓ ⛔ R-3 — « PIN ‖ réinitialisation » : un PIN vérifié AVANT une réinitialisation n'ouvre AUCUNE session APRÈS elle > séquentiel : réservation → réinitialisation par la VRAIE route K-21 → ouverture avec le haché lu : REFUSÉE, aucune session de plus, aucune ligne `staff.pin_login`  1421ms
+   ✓ ⛔ R-3 — « PIN ‖ réinitialisation » : un PIN vérifié AVANT une réinitialisation n'ouvre AUCUNE session APRÈS elle > ⛔ ENTRELACEMENT FORCÉ — le PIN est effacé par une transaction tenue hors du service ; l'ouverture ATTEND derrière le verrou, puis est REFUSÉE à la libération (le prédicat est dans le CAS, pas avant)  1393ms
+   ✓ ⛔ R-3 — « PIN ‖ désactivation » : un membre désactivé entre la réservation et l'ouverture n'ouvre AUCUNE session > séquentiel : réservation → désactivation par la VRAIE route K-22 → ouverture : REFUSÉE  1265ms
+   ✓ ⛔ R-3 — « PIN ‖ désactivation » : un membre désactivé entre la réservation et l'ouverture n'ouvre AUCUNE session > ⛔ ENTRELACEMENT FORCÉ — le statut est éteint par une transaction tenue hors du service ; l'ouverture ATTEND, puis est REFUSÉE  998ms
+   ✓ ⛔ R-3 — « PIN ‖ déblocage par mot de passe » et « PIN ‖ verrouillage par un autre échec » > ⛔ ENTRELACEMENT FORCÉ — un PIN NEUF remplace le haché (le déblocage par mot de passe) pendant que l'ouverture attend : REFUSÉE — l'ancien PIN est mort, même vérifié avant  1265ms
+   ✓ ⛔ R-3 — « PIN ‖ déblocage par mot de passe » et « PIN ‖ verrouillage par un autre échec » > ⛔ ENTRELACEMENT FORCÉ — un AUTRE échec pose le VERROU pendant que l'ouverture attend : REFUSÉE (`pin_locked_at` nul exigé SOUS verrou, R-3)  1261ms
+   ✓ ⛔ R-3 — « PIN ‖ déblocage par mot de passe » et « PIN ‖ verrouillage par un autre échec » > ⛔ ENTRELACEMENT FORCÉ — le PIN EXPIRE pendant que l'ouverture attend : REFUSÉE (l'échéance est relue sous verrou, avec l'heure de la base)  1343ms
+   ✓ ⛔ R-3 — « PIN ‖ appareil révoqué » : l'appareil se re-vérifie SOUS verrou, et le refus ANNULE toute la transaction > ⛔ ENTRELACEMENT FORCÉ — l'appareil est révoqué par une transaction tenue hors du service ; l'ouverture (qui a déjà passé le CAS du membre) ATTEND sur l'appareil, puis est REFUSÉE ; RIEN n'est écrit : ni session, ni `last_login_at`, ni remise à zéro du compteur, ni ligne `staff.pin_login`  1300ms
+ ❯ test/int/staff-pin-audit.int-spec.ts (12 tests | 4 failed) 17219ms
+   × ⛔ R-5 — UNE ligne par action du PIN, `actor_member_id` renseigné, charge utile FERMÉE > la connexion par PIN : UNE ligne `staff.pin_login` — le compte commun et son rôle, le MEMBRE, l'entité est la SESSION, la charge utile ne porte que le membre, jamais `before` 1983ms
+     → {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-21T23:50:51.387Z"}: expected 401 to be 200 // Object.is equality
+   ✓ ⛔ R-5 — UNE ligne par action du PIN, `actor_member_id` renseigné, charge utile FERMÉE > un échec : UNE ligne `staff.pin_login_failed` par essai compté, avec le compte d'échecs de la réservation (1, 2) — jamais le PIN tenté  1581ms
+   ✓ ⛔ R-5 — UNE ligne par action du PIN, `actor_member_id` renseigné, charge utile FERMÉE > le TROISIÈME échec : la ligne d'échec ET UNE ligne `staff.pin_lock` (le compte et le nombre de sessions terminées — celui des sessions qui ont réellement pris la fin `PIN_LOCKED`)  1419ms
+   ✓ ⛔ R-5 — UNE ligne par action du PIN, `actor_member_id` renseigné, charge utile FERMÉE > le déblocage : UNE ligne `staff.pin_unlock` (« par le mot de passe »), le membre pour acteur ; ni un PIN absent, ni un PIN expiré n'en écrivent  1475ms
+   ✓ ⛔ R-5 — UNE ligne par action du PIN, `actor_member_id` renseigné, charge utile FERMÉE > un refus AVANT la réservation (aucun appareil, membre inconnu, PIN verrouillé) n'écrit AUCUNE ligne du PIN : on ne journalise pas un essai qui n'a pas eu lieu  1352ms
+   × ⛔ R-5 — UNE ligne par action du PIN, `actor_member_id` renseigné, charge utile FERMÉE > ⛔ la charge utile est FERMÉE : pour chacune des quatre actions, `after` ne porte QUE les clés listées, `before` est nul, l'acteur est renseigné (une clé de plus serait un secret en puissance) 1538ms
+     → les quatre actions ont été exercées: expected [ 'staff.pin_lock', …(2) ] to deeply equal [ 'staff.pin_lock', …(3) ]
+   ✓ ⛔ MP-11 — AUCUN PIN, AUCUN haché, AUCUN secret dans le journal d'audit ni dans le journal RÉEL des requêtes > BRAS DE CONTRÔLE — le détecteur VOIT un PIN, un haché et un secret plantés (un détecteur qui répond « rien » à tout passerait la garde) 4ms
+   ✓ ⛔ MP-11 — AUCUN PIN, AUCUN haché, AUCUN secret dans le journal d'audit ni dans le journal RÉEL des requêtes > ⛔ les lignes d'audit (toutes colonnes, JSON compris) d'un parcours COMPLET — activation, connexion, échecs, verrouillage, déblocage, PIN juste — ne portent ni le PIN posé, ni le PIN rendu, ni leurs hachés, ni le secret  1665ms
+   ✓ ⛔ MP-11 — AUCUN PIN, AUCUN haché, AUCUN secret dans le journal d'audit ni dans le journal RÉEL des requêtes > ⛔ le JOURNAL RÉEL de l'application démarrée : ni le PIN posé, ni le PIN rendu par K-14 et K-15, ni leurs hachés, ni le secret — sur la connexion par PIN (juste et fausse), l'activation, le déblocage  1479ms
+   × ⛔ MD-ADM-6 — une action sans trace, ou une trace sans action, ne peut pas exister (échec forcé) > la ligne `staff.pin_login` refusée par la base : la connexion échoue (≥ 500), AUCUNE session n'est ouverte, `last_login_at` n'est pas écrit 1354ms
+     → un journal en échec annule l'action: expected 401 to be greater than or equal to 500
+   ✓ ⛔ MD-ADM-6 — une action sans trace, ou une trace sans action, ne peut pas exister (échec forcé) > la ligne `staff.pin_lock` refusée : le VERROU n'est pas posé et les sessions ne sont pas terminées (pas de verrou sans sa ligne) — et l'échec du même essai est annulé avec lui (pas de ligne sans action)  1653ms
+   × ⛔ MD-ADM-6 — une action sans trace, ou une trace sans action, ne peut pas exister (échec forcé) > ⛔ AU COMMIT — la session insérée refusée par un déclencheur DIFFÉRÉ : la ligne `staff.pin_login`, écrite dans la même transaction, DISPARAÎT avec elle (une ligne écrite hors transaction y survivrait) 1417ms
+     → expected 401 to be greater than or equal to 500
+ ❯ test/int/staff-pin-binding.int-spec.ts (4 tests | 3 failed) 5018ms
+   × ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacun est le HMAC de SON identifiant, et chacun se connecte par son PIN 1524ms
+     → le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+   × ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash` DIFFÈRE, chacun est le HMAC de son identifiant 1549ms
+     → expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+   × ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CREDENTIALS`, l'échec est compté ; A, lui, se connecte toujours 1066ms
+     → le haché de A ne vaut rien pour B: expected 200 to be 401 // Object.is equality
+   ✓ ⛔ R-1 — K-23 vérifie avec l'identifiant LU EN BASE (garde posée : verte avant ce lot) > l'identifiant du corps en MAJUSCULES (un UUID valide pour le schéma et pour `::uuid`) : le bon PIN ouvre la session  588ms
+
+ Test Files  6 failed (6)
+      Tests  21 failed | 47 passed (68)
+   Start at  18:48:50
+   Duration  151.71s (transform 3.40s, setup 187ms, collect 46.96s, tests 94.65s, environment 2ms, prepare 3.36s)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run -c vitest.config.int.ts test/int/staff-pin-binding.int-spec.ts test/int/staff-pin-rotation.int-spec.ts test/int/staff-pin.int-spec.ts test/int/staff-pin-issue.int-spec.ts test/int/staff-pin-race.int-spec.ts test/int/staff-pin-audit.int-spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts [ test/int/staff-pin-rotation.int-spec.ts ]
+Error: Cannot find module '../../src/staff/staff-pin-rotation' imported from 'C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api/test/int/staff-pin-rotation.int-spec.ts'
+ ❯ test/int/staff-pin-rotation.int-spec.ts:16:1
+     14| import { createHmac } from "node:crypto";
+     15| import { afterAll, afterEach, beforeAll, describe, expect, it } from "…
+     16| import { databaseNameOf, rotateStaffPins, type RotationDb } from "../.…
+       | ^
+     17| import { TEST_DB } from "./db-url";
+     18| import { createTestApp, truncateAll, type TestContext } from "./helper…
+
+Caused by: Error: Failed to load url ../../src/staff/staff-pin-rotation (resolved id: ../../src/staff/staff-pin-rotation) in C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api/test/int/staff-pin-rotation.int-spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-audit.int-spec.ts > ⛔ R-5 — UNE ligne par action du PIN, `actor_member_id` renseigné, charge utile FERMÉE > la connexion par PIN : UNE ligne `staff.pin_login` — le compte commun et son rôle, le MEMBRE, l'entité est la SESSION, la charge utile ne porte que le membre, jamais `before`
+AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-21T23:50:51.387Z"}: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin-audit.int-spec.ts:63:50
+     61|     const w = await monde();
+     62|     const res = await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id,…
+     63|     expect(res.status, JSON.stringify(res.body)).toBe(200);
+       |                                                  ^
+     64|     const lignes = await lignesAudit(ctx.prisma, "staff.pin_login");
+     65|     expect(lignes).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  test/int/staff-pin-audit.int-spec.ts > ⛔ R-5 — UNE ligne par action du PIN, `actor_member_id` renseigné, charge utile FERMÉE > ⛔ la charge utile est FERMÉE : pour chacune des quatre actions, `after` ne porte QUE les clés listées, `before` est nul, l'acteur est renseigné (une clé de plus serait un secret en puissance)
+AssertionError: les quatre actions ont été exercées: expected [ 'staff.pin_lock', …(2) ] to deeply equal [ 'staff.pin_lock', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "staff.pin_lock",
+-   "staff.pin_login",
+    "staff.pin_login_failed",
+    "staff.pin_unlock",
+  ]
+
+ ❯ test/int/staff-pin-audit.int-spec.ts:153:69
+    151|       expect(l.actor_member_id, l.action).toBe(w.e.id);
+    152|     }
+    153|     expect([...vues].sort(), "les quatre actions ont été exercées").to…
+       |                                                                     ^
+    154|   });
+    155| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  test/int/staff-pin-audit.int-spec.ts > ⛔ MD-ADM-6 — une action sans trace, ou une trace sans action, ne peut pas exister (échec forcé) > la ligne `staff.pin_login` refusée par la base : la connexion échoue (≥ 500), AUCUNE session n'est ouverte, `last_login_at` n'est pas écrit
+AssertionError: un journal en échec annule l'action: expected 401 to be greater than or equal to 500
+ ❯ test/int/staff-pin-audit.int-spec.ts:250:63
+    248|     await forcerEchecDuJournal("staff.pin_login");
+    249|     const res = await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id,…
+    250|     expect(res.status, "un journal en échec annule l'action").toBeGrea…
+       |                                                               ^
+    251|     expect((await sessionsDuMembre(ctx.prisma, w.e.id)).length, "aucun…
+    252|     expect((await membreParId(ctx.prisma, w.e.id)).last_login_at?.getT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  test/int/staff-pin-audit.int-spec.ts > ⛔ MD-ADM-6 — une action sans trace, ou une trace sans action, ne peut pas exister (échec forcé) > ⛔ AU COMMIT — la session insérée refusée par un déclencheur DIFFÉRÉ : la ligne `staff.pin_login`, écrite dans la même transaction, DISPARAÎT avec elle (une ligne écrite hors transaction y survivrait)
+AssertionError: expected 401 to be greater than or equal to 500
+ ❯ test/int/staff-pin-audit.int-spec.ts:275:24
+    273|     await forcerEchecAuCommit();
+    274|     const res = await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id,…
+    275|     expect(res.status).toBeGreaterThanOrEqual(500);
+       |                        ^
+    276|     expect((await lignesAudit(ctx.prisma, "staff.pin_login")).length, …
+    277|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacun est le HMAC de SON identifiant, et chacun se connecte par son PIN
+AssertionError: le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+ ❯ test/int/staff-pin-binding.int-spec.ts:51:98
+     49|     const hacheA = (await pinDuMembre(ctx.prisma, a.id)).pin_hash;
+     50|     const hacheB = (await pinDuMembre(ctx.prisma, b.id)).pin_hash;
+     51|     expect(hacheA, "le haché d'un membre n'est pas celui d'un autre, m…
+       |                                                                                                  ^
+     52|     expect(hacheA).toBe(hacherPin(a.id, PIN_DE_TEST));
+     53|     expect(hacheB).toBe(hacherPin(b.id, PIN_DE_TEST));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash` DIFFÈRE, chacun est le HMAC de son identifiant
+AssertionError: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+ ❯ test/int/staff-pin-binding.int-spec.ts:69:24
+     67|     const hacheE = (await pinDuMembre(ctx.prisma, e.id)).pin_hash;
+     68|     expect(hacheE, "précondition : l'employé a reçu un PIN à sa premiè…
+     69|     expect(hacheM).not.toBe(hacheE);
+       |                        ^
+     70|     expect(hacheM).toBe(hacherPin(m.id, PIN_DE_TEST));
+     71|     expect(hacheE).toBe(hacherPin(e.id, PIN_DE_TEST));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CREDENTIALS`, l'échec est compté ; A, lui, se connecte toujours
+AssertionError: le haché de A ne vaut rien pour B: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ test/int/staff-pin-binding.int-spec.ts:85:64
+     83| 
+     84|     const refuse = await connecterParPin(ctx, b.pro, posteDe(b.jar), b…
+     85|     expect(refuse.status, "le haché de A ne vaut rien pour B").toBe(40…
+       |                                                                ^
+     86|     expect(codeDe(refuse)).toBe("STAFF_INVALID_CREDENTIALS");
+     87|     expect((await pinDuMembre(ctx.prisma, b.id)).pin_failed_count, "l'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  test/int/staff-pin-issue.int-spec.ts > ⛔ K-14 — l'activation rend le PIN du Manager UNE fois, `no-store` > ⛔ le PIN est STOCKÉ en HMAC avec le secret (le haché que le hacheur de l'application calcule), jamais en clair : 64 hexadécimaux, la durée de 90 jours, le compteur à zéro, aucun verrou — et le PIN n'est NULLE PART dans les tables du personnel ni dans l'audit
+AssertionError: expected '0fc7b848b408db2502535fca78486993c6032…' to be '019c4f3bf8fdee9a9c3149dbf2a05748e95fb…' // Object.is equality
+
+Expected: "019c4f3bf8fdee9a9c3149dbf2a05748e95fb3d17a420ccbfcab61e966931d5f"
+Received: "0fc7b848b408db2502535fca78486993c6032084b13521f49ccb3efecbf858aa"
+
+ ❯ test/int/staff-pin-issue.int-spec.ts:82:28
+     80|     const membreId = (res.body as { member: { id: string } }).member.i…
+     81|     const ligne = await pinDuMembre(ctx.prisma, membreId);
+     82|     expect(ligne.pin_hash).toBe(hacherPin(membreId, pin));
+       |                            ^
+     83|     expect(ligne.pin_hash).toMatch(/^[0-9a-f]{64}$/);
+     84|     expect(ligne.pin_generated_at).not.toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  test/int/staff-pin-issue.int-spec.ts > ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > la PREMIÈRE connexion d'un membre (aucun PIN) rend un PIN, `no-store`, stocké en HMAC, valable 90 jours ; la SECONDE (PIN valable) rend `pin: null` et ne touche à aucune colonne
+AssertionError: expected '37671cc8060e3afef02793c329e70884d2865…' to be '17484e8cd60b2eb5f80386cb14ab3ff8cd639…' // Object.is equality
+
+Expected: "17484e8cd60b2eb5f80386cb14ab3ff8cd639366166807743b6f6fcd69b413ed"
+Received: "37671cc8060e3afef02793c329e70884d2865d5726e400b6e91c599753d62cc0"
+
+ ❯ test/int/staff-pin-issue.int-spec.ts:122:28
+    120|     expect(premiere.headers["cache-control"]).toBe("no-store");
+    121|     const apres = await pinDuMembre(ctx.prisma, cree.id);
+    122|     expect(apres.pin_hash).toBe(hacherPin(cree.id, pin));
+       |                            ^
+    123|     expect(await dureeDuPin(cree.id)).toBe(true);
+    124| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  test/int/staff-pin-issue.int-spec.ts > ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > ⛔ un PIN EXPIRÉ est remplacé par un PIN NEUF (l'ancien ne sert plus, l'échéance repart pour 90 jours) — et ce n'est PAS un déblocage : aucune ligne `staff.pin_unlock`
+AssertionError: expected 'cc3423d34e739c95fd8d0bfc7d88650874cea…' to be '0ba28a0d3ad60f5cc094d9b61e93ed4981d28…' // Object.is equality
+
+Expected: "0ba28a0d3ad60f5cc094d9b61e93ed4981d28bc1418c7c8def383e8755f9c7e5"
+Received: "cc3423d34e739c95fd8d0bfc7d88650874ceab67f65d0d97ec99943a970b5d47"
+
+ ❯ test/int/staff-pin-issue.int-spec.ts:145:60
+    143|     expect(neuf).not.toBe(PIN_TRIVIAL);
+    144|     expect(await dureeDuPin(e.id)).toBe(true);
+    145|     expect((await pinDuMembre(ctx.prisma, e.id)).pin_hash).toBe(hacher…
+       |                                                            ^
+    146|     expect((await lignesAudit(ctx.prisma, "staff.pin_unlock")).length,…
+    147|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  test/int/staff-pin-issue.int-spec.ts > ⛔ K-18 — le changement de mot de passe suit la MÊME règle d'émission > PIN valable : `pin: null`, colonnes inchangées, `no-store` ; PIN ABSENT : un PIN neuf est rendu et installé, `no-store`
+AssertionError: expected 'be8fc9aacd6457382dc82b97bc4cc3dfee93e…' to be '01fd127a479db5dd93d2a7d85e40a8bf3a43b…' // Object.is equality
+
+Expected: "01fd127a479db5dd93d2a7d85e40a8bf3a43b1a84ae4e0b1914ca7bcd9b1b091"
+Received: "be8fc9aacd6457382dc82b97bc4cc3dfee93ebe167dcd2fb024c97b9f0a12f70"
+
+ ❯ test/int/staff-pin-issue.int-spec.ts:209:60
+    207|     const neuf = pinRendu(absent);
+    208|     expect(absent.headers["cache-control"]).toBe("no-store");
+    209|     expect((await pinDuMembre(ctx.prisma, e.id)).pin_hash).toBe(hacher…
+       |                                                            ^
+    210|   });
+    211| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  test/int/staff-pin-race.int-spec.ts > ⛔ MP-1 — vingt essais PARALLÈLES : exactement TROIS comptés, exactement TROIS vérifications, dix-sept refus non comptés > vingt PIN JUSTES en parallèle : jamais plus de TROIS vérifications, jamais plus de sessions que de succès, le membre n'est PAS verrouillé, le compteur finit à zéro
+AssertionError: au moins un succès (le PIN est juste): expected 0 to be greater than or equal to 1
+ ❯ test/int/staff-pin-race.int-spec.ts:143:64
+    141|     expect(reponses.every((r) => r.status === 200 || r.status === 401)…
+    142|     expect(reel.mock.calls.length, "au plus TROIS vérifications").toBe…
+    143|     expect(reussites, "au moins un succès (le PIN est juste)").toBeGre…
+       |                                                                ^
+    144|     expect((await w.vivantes()) - vivantesAvant, "autant de sessions n…
+    145|     const pin = await pinDuMembre(ctx.prisma, w.e.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ K-23 — un PIN juste, sur le poste du membre : la session s'ouvre > 200 : le membre est rendu SANS PIN, une session de plus, `last_login_at` écrit, le compteur à zéro ; le cookie de session est posé (HttpOnly, Strict, chemin /api/v1, sans échéance) et AUCUN cookie d'appareil neuf
+AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-21T23:49:09.985Z"}: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin.int-spec.ts:73:50
+     71|     const avant = await w.lignesDeSession();
+     72|     const res = await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id,…
+     73|     expect(res.status, JSON.stringify(res.body)).toBe(200);
+       |                                                  ^
+     74|     expect(res.body).toEqual({ member: { id: w.e.id, accountName: "Kar…
+     75|     expect(Object.keys(res.body as object), "aucune clé `pin` dans la …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ K-23 — un PIN juste, sur le poste du membre : la session s'ouvre > la session ouverte par PIN est une VRAIE session : l'état (K-17) la rend, le membre y est
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin.int-spec.ts:94:24
+     92|     const poste = w.poste();
+     93|     const res = await connecterParPin(ctx, w.m.pro, poste, w.e.id, PIN…
+     94|     expect(res.status).toBe(200);
+       |                        ^
+     95|     const etat = await appeler(ctx, w.m.pro.token, poste, "get", "/api…
+     96|     expect(etat.status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ K-23 — un PIN juste, sur le poste du membre : la session s'ouvre > la session est rattachée à l'APPAREIL du poste : `device_id` est celui du cookie présenté, et son `last_used_at` est écrit
+AssertionError: `last_used_at` de l'appareil est écrit à la connexion: expected null not to be null
+ ❯ test/int/staff-pin.int-spec.ts:108:100
+    106|       SELECT d.token_hash, d.last_used_at FROM pro_staff_sessions s JO…
+    107|     expect(derniere[0]!.token_hash).toBe(sha256(appareil.value));
+    108|     expect(derniere[0]!.last_used_at, "`last_used_at` de l'appareil es…
+       |                                                                                                    ^
+    109|   });
+    110| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ K-23 — un PIN juste, sur le poste du membre : la session s'ouvre > un membre dont le mot de passe est À CHANGER (un temporaire valable) SE CONNECTE par PIN : le corps dit `mustChangePassword: true`
+AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-21T23:49:13.491Z"}: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin.int-spec.ts:120:50
+    118|     await poserPin(ctx, cree.id);
+    119|     const res = await connecterParPin(ctx, m.pro, posteDe(jar), cree.i…
+    120|     expect(res.status, JSON.stringify(res.body)).toBe(200);
+       |                                                  ^
+    121|     expect((res.body as { member: { mustChangePassword: boolean } }).m…
+    122|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ MP-15 — trois essais : le troisième ÉCHEC pose le verrou ; le bon PIN verrouillé est refusé ; le mot de passe débloque et génère un PIN neuf > ⛔ le cas RÉEL — deux PIN faux, puis le BON au troisième essai : 200 (« trois essais » ne devient pas deux), le compteur revient à ZÉRO, aucun verrou
+AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-21T23:49:21.717Z"}: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin.int-spec.ts:200:50
+    198|     expect((await pinDuMembre(ctx.prisma, w.e.id)).pin_failed_count).t…
+    199|     const bon = await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id,…
+    200|     expect(bon.status, JSON.stringify(bon.body)).toBe(200);
+       |                                                  ^
+    201|     const pin = await pinDuMembre(ctx.prisma, w.e.id);
+    202|     expect(pin.pin_failed_count, "une connexion réussie remet le compt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ MP-26, MP-27, MP-28 — PIN expiré, appareil expiré ou révoqué, trop de cookies d'appareil > MP-26 — le PIN qui expire dans UNE seconde SERT encore (D55 : la borne se dérive du cas réel)
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin.int-spec.ts:255:90
+    253|     const w = await monde();
+    254|     await poserPin(ctx, w.e.id, PIN_DE_TEST, { valideSecondes: 60 });
+    255|     expect((await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id, PIN…
+       |                                                                                          ^
+    256|   });
+    257| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ MP-26, MP-27, MP-28 — PIN expiré, appareil expiré ou révoqué, trop de cookies d'appareil > ⛔ MP-28 — la borne de LECTURE est huit cookies d'appareil : le bon est le HUITIÈME → 200 ; le NEUVIÈME → 401 (au-delà de la borne, il n'est même pas lu)
+AssertionError: le bon cookie est le huitième : lu: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin.int-spec.ts:284:67
+    282|     };
+    283|     const huitieme = await connecterParPin(ctx, w.m.pro, poste(7), w.e…
+    284|     expect(huitieme.status, "le bon cookie est le huitième : lu").toBe…
+       |                                                                   ^
+    285|     // la session de la tentative précédente ne gêne pas : on rejoue s…
+    286|     const neuvieme = await connecterParPin(ctx, w.m.pro, poste(8), w.e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ R-3 — le refus a la MÊME FORME et le MÊME COÛT, quelle qu'en soit la cause > un PIN faux consomme UN essai ; un PIN juste n'en consomme aucun ; les trois essais sont comptés par la RÉSERVATION, avant la vérification (la vérité est la base)
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ test/int/staff-pin.int-spec.ts:342:70
+    340|     expect((await pinDuMembre(ctx.prisma, w.e.id)).pin_failed_count).t…
+    341|     await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id, PIN_DE_TEST…
+    342|     expect((await pinDuMembre(ctx.prisma, w.e.id)).pin_failed_count).t…
+       |                                                                      ^
+    343|   });
+    344| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  test/int/staff-pin.int-spec.ts > ⛔ R-4 — l'ACCORD entre la règle pure (`etatDuPin`) et le prédicat SQL de la réservation, sur CHAQUE état > un PIN DIFFÉRENT posé par `poserPin` n'est pas celui d'un autre : « 4821 » et « 9136 » ne se vérifient pas l'un pour l'autre (le haché est celui du PIN, avec le secret)
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin.int-spec.ts:396:96
+    394|     await poserPin(ctx, w.e.id, AUTRE_PIN_DE_TEST);
+    395|     expect((await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id, PIN…
+    396|     expect((await connecterParPin(ctx, w.m.pro, w.poste(), w.e.id, AUT…
+       |                                                                                                ^
+    397|   });
+    398| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+

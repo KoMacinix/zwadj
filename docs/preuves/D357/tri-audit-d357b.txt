@@ -1,0 +1,9 @@
+D357 — tri différentiel de l'audit de secrets « b » (deuxième versement : les pièces des rouges et leurs lectures, le tri « a »)
+
+Instrument d'audit : python3 -I -X utf8 neutralisation/audit-secrets.py --sortie docs/preuves/D357/audit-secrets-d357b.txt (lancé à 19:16 le 21/11/2026, fini à 19:47 ; 1 874 779 octets), joué dans le dépôt de travail, sortie SCELLEE (sceau en derniere ligne), aucune redirection de la sortie versee.
+Procedure du tri : python3 -I -X utf8 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D357/audit-secrets-d357a.txt docs/preuves/D357/audit-secrets-d357b.txt --voir (l'outil se calibre a chaque lancement sur ses deux bras ; la precedente est la sortie « a » de ce lot).
+Ce que l'audit a parcouru (D290) : 6 174 contextes d'alerte lus dans la nouvelle sortie, contre 6 143 dans la precedente. Alertes ABSENTES de la precedente : 31 — toutes triees au contexte (ventilation : valeur-nommee-secrete 17 · mot-de-passe 12 · jeton 2) :
+  · 27 dans les pieces des rouges (rouge-unit.txt, rouge-int.txt, lecture-rouge-unit.txt) : des TITRES DE TESTS et des lignes de code de test qui disent « mot de passe », « secret » ou « mustChangePassword: true/false » (la valeur est un masque « <N car. masques> » ou un booleen), notamment « rang 58 — le PIN et son secret : les gardes de SOURCE ». Aucune valeur : ce sont des noms.
+  · 2 dans docs/preuves/D357/tri-audit-d357a.txt et 2 « jeton » : l'ECHO des citations que le tri « a » fait des alertes de D356 (une piece versee apres la sortie « a »).
+Verdict : 0 valeur reelle, 31 echos de titres de tests ou de citations deja triees. Les PIN de test (« 4821 », « 9136 ») ne sont pas des alertes de l'instrument et sont des valeurs de TEST, jamais un secret.
+Le controle dedie « 0 valeur reelle » (aucune-valeur-reelle.py) n'est pas rejoue : aucun journal a valeurs reelles dans cette session.

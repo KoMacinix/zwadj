@@ -1,0 +1,794 @@
+# D357 — rouge — famille « unit »
+# commande : C:\Users\benla\AppData\Roaming\npm\pnpm.CMD --filter @zwadj/api exec vitest run src/staff/staff-pin-hasher.spec.ts src/staff/staff-pin-rotation.spec.ts src/staff/staff-session.service.spec.ts src/staff/staff-store.prisma.spec.ts src/staff/staff-source-guards.spec.ts
+# code de sortie : 1 ; durée : 10 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   12a50719b15140f01feac4d998c4a19a12f284fa9d937082c38ca871635b73a7  apps/api/src/staff/staff-pin-hasher.spec.ts
+#   80c691a5c0125e6a6897f969dbadcd1c5318f39de80d5ec9c91761ca0feb9d22  apps/api/src/staff/staff-pin-rotation.spec.ts
+#   80623d5ee45e0e1fe1cbe5790f218be1765cc6a989e99829ab7d822b46a82b1b  apps/api/src/staff/staff-session.service.spec.ts
+#   3e9af37e408b91c15f9ac63c30aea443193cb9e38df2f173ba8d823fdf213ad3  apps/api/src/staff/staff-source-guards.spec.ts
+#   c3fedce9bd6b107395c51650baf2c8d34d45ebc4ca653a791ce36a6b1679e662  apps/api/src/staff/staff-store.prisma.spec.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/staff/staff-source-guards.spec.ts (37 tests | 2 failed) 281ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'horloge : `new Date()`, `Date.now()` et leurs voisins sont VUS ; `Date` comme type et `date.toISOString()` ne le sont pas 5ms
+   ✓ calibration des détecteurs (deux bras chacun) > les durées en dur : un littéral dans un intervalle SQL, un produit « 15 * 60_000 », une valeur dérivée (900) sont VUS ; un paramètre, une constante et un facteur de conversion ne le sont pas 2ms
+   ✓ calibration des détecteurs (deux bras chacun) > le journal : un appel à `logger.`, `console.` ou `new Logger(` est VU ; un identifiant qui contient seulement le mot ne l'est pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'aléa : `Math.random()` (et ses variantes d'espacement) est VU ; `randomBytes`, `generate()` et `random` comme simple mot ne le sont pas 2ms
+   ✓ calibration des détecteurs (deux bras chacun) > le retrait des commentaires ne mange pas du code : une URL dans une chaîne reste, un commentaire de fin de ligne part 3ms
+   ✓ les sources du personnel > le détecteur a parcouru les fichiers attendus (un zéro sur zéro fichier ne prouve rien, D290) — au moins neuf sources hors specs et hors liste générée 37ms
+   ✓ les sources du personnel > ⛔ MP-41 — AUCUNE horloge côté API dans les sources du personnel : tout ce qui se décide dans le temps se décide dans la base (`now()`) 9ms
+   ✓ les sources du personnel > ⛔ MP-43 — AUCUNE durée en dur dans les sources du personnel : toutes viennent de `STAFF_LIMITS` (un levier ; changer 10 minutes en 11 se fait à UN endroit) 4ms
+   ✓ les sources du personnel > ⛔ MP-11 — le module du personnel NE JOURNALISE RIEN (ni `console`, ni `Logger`) : un journal qui ne reçoit aucun appel ne peut recevoir aucun secret (mot de passe, jeton, PIN) 1ms
+   ✓ les sources du personnel > ⛔ S-109 (D354) — AUCUN `Math.random` dans les sources du personnel : le mot de passe temporaire se tire d'un jeton cryptographique (`TokenService`) et l'aléa se PASSE en paramètre aux modules purs 1ms
+   ✓ les sources du personnel > ⛔ R-5 (D354) — le MAGASIN ne voit JAMAIS le mot de passe temporaire en clair : ni `staff-store.types.ts` ni `staff-store.prisma.ts` ne nomment `temporaryPassword` (il ne reçoit que le hachage) 3ms
+   ✓ les sources du personnel > ⛔ MP-33 — l'audit n'a QU'UN site d'écriture dans le module : `auditLog.create` apparaît UNE fois, dans l'adaptateur, et aucune autre source du module ne touche `audit_logs` 5ms
+   ✓ les sources du personnel > ⛔ D187 — les trois modules PURS n'importent ni Nest, ni Prisma, ni le système de fichiers : un module sans dépendance se rejoue en millisecondes et se neutralise à chaque passage 4ms
+   ✓ le câblage > ⛔ S-98 — le garde du personnel est le QUATRIÈME garde global, après `ThrottlerGuard`, `JwtAuthGuard` et `RolesGuard` (l'ordre d'enregistrement EST l'ordre d'exécution, D6) 1ms
+   ✓ le câblage > l'application importe le module du personnel (leçon R1 : un contrôleur écrit mais non enregistré ne répond à rien, et les portes passent quand même) 1ms
+   ✓ le câblage > ⛔ MP-37 — `Secure` des cookies du personnel suit le levier EXISTANT `AUTH_COOKIE_SECURE`, lu par le contrôleur : ni littéral `secure = true|false`, ni second levier (aucun test d'intégration ne démarre l'application avec ce levier allumé) 6ms
+   ✓ le câblage > ⛔ R-7 (D341) / SIG-1 — le journal des requêtes masque le `Set-Cookie` de RÉPONSE, en plus de l'`Authorization` et du `Cookie` entrants (la garde qui lit la sortie réelle est `test/int/log-set-cookie.int-spec.ts`) 2ms
+   ✓ le câblage > ⛔ la liste blanche des routes EXEMPTÉES du garde est FERMÉE : `@StaffExempt()` apparaît sur exactement CINQ handlers dans tout `apps/api/src` (GET /auth/me, activer, se connecter, lire l'état, et — rang 58 — `pin-login`, la cinquième) 132ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ R-2 — le NOM du secret n'est écrit que dans `config/env.ts` (le schéma) et `staff/staff.module.ts` (le fournisseur qui le lit) : aucun service, aucun contrôleur ne lit la variable 1ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-11 — `createHmac` n'est appelé que dans le hacheur du PIN : un HMAC calculé ailleurs serait un second endroit où se tromper de secret 3ms
+   × rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-1 — l'entrée du HMAC LIE le membre : le PIN SEUL n'est JAMAIS passé à `update`, et `digest` reçoit l'identifiant (calibré : un échantillon fautif est VU, un sain ne l'est pas) 30ms
+     → le HMAC ne porte pas sur le PIN seul: expected true to be false // Object.is equality
+   × rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME ni session ni appareil (C-3 : aucune notion de « session ouverte par PIN » n'existe, le script n'y touche pas) — calibré sur deux bras 2ms
+     → le module de rotation existe: expected undefined to be defined
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ la comparaison des hachés est À TEMPS CONSTANT : `timingSafeEqual` est employé, et aucun haché n'est comparé par `===` ou `==` (calibré : un échantillon fautif est VU, un sain ne l'est pas) 1ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-11 — le MAGASIN ne voit JAMAIS le PIN en clair : ni `staff-store.types.ts` ni `staff-store.prisma.ts` ne nomment `pin` comme mot entier (ils ne connaissent que `pinHash`, `newPinHash`, `expectedPinHash`, `pin_…`) — calibré sur deux bras 1ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ D200 — `apps/api/.env.example` porte le NOM du secret du PIN, SANS valeur : une ligne `STAFF_PIN_HMAC_SECRET=` et rien après le signe égal (un fichier d'exemple est suivi, poussé et recopié par chaque poste) 1ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-10 — l'aléa du PIN vient du système (`randomInt`), jamais de `Math.random` : le hacheur tire par `node:crypto` 0ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ R-5 — l'union fermée des lignes d'audit nomme les QUATRE actions du PIN, et rien de plus qu'elles : `staff.pin_login`, `staff.pin_login_failed`, `staff.pin_lock`, `staff.pin_unlock` (la réponse de Ko, 1 d : aucune action n'est ajoutée au-delà de la liste de DR5) 0ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ — calibration (deux bras) > un contrôleur `@Roles(UserRole.PRO)` est VU, un `@Roles(UserRole.CLIENT)` ou un commentaire ne l'est pas ; une déclaration est lue, une déclaration COMMENTÉE ne l'est pas 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > le détecteur a parcouru les contrôleurs de l'application (un zéro sur zéro fichier ne prouve rien, D290) : au moins 25, dont les seize de la table 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ TOUT contrôleur `@Roles(UserRole.PRO)` de l'application figure dans la table : un contrôleur Pro NEUF ne passe pas sans qu'on décide ce qu'il déclare 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ chaque contrôleur de la table déclare EXACTEMENT ce que la table écrit, UNE fois, et la valeur est une capacité de la TABLE DES CAPACITÉS (jamais une faute de frappe que le garde refuserait pour tout le monde) 3ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ aucun contrôleur HORS de la table ne déclare une capacité (une déclaration orpheline serait une décision que personne n'a écrite ici) 0ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > `availability.controller.ts` porte DEUX classes : la déclaration `agenda` est sur celle de `pro/venues` (la publique, `@Public()`, n'a rien à déclarer) — elle précède immédiatement son `@Controller` 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ la route du MEMBRE sur sa propre session est une liste FERMÉE : `@StaffAnyMember()` n'apparaît que dans `staff-session.controller.ts`, sur exactement DEUX handlers (se déconnecter, changer son mot de passe) 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ K-20 et K-21 (R-5) — `Cache-Control: no-store` est posé sur EXACTEMENT deux handlers du contrôleur du personnel : ceux qui rendent le mot de passe temporaire 0ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > les deux routes à `:id` du contrôleur du personnel valident l'identifiant (`ParseUUIDPipe`) : un identifiant qui n'est pas un UUID est refusé en 400, jamais transmis au SQL (`::uuid` lèverait une 500) 0ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > le contrôleur du personnel est sous `@Roles(UserRole.PRO)` ET sous `@Controller("pro/staff/members")` : le chemin des quatre routes est celui du contrat (K-19 à K-22) 0ms
+ ❯ src/staff/staff-pin-hasher.spec.ts (18 tests | 4 failed) 47ms
+   × hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal de l'entrée écrite, recalculé par `node:crypto` 14ms
+     → expected '81f2cc9bd3d64ea871b5bd9b384dbd8216309…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > 64 caractères hexadécimaux en minuscules, qui ne contiennent pas le PIN en clair 1ms
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > déterministe : le même membre, le même PIN et le même secret donnent le même hachage (sans quoi on ne pourrait pas vérifier) 0ms
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ le SECRET compte : le même membre et le même PIN avec un autre secret donnent un autre hachage (les dix mille valeurs ne se cassent pas sans lui) 0ms
+   × hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > le PIN compte : deux PIN différents pour le même membre, deux hachages différents 3ms
+     → expected '81f2cc9bd3d64ea871b5bd9b384dbd8216309…' not to be '81f2cc9bd3d64ea871b5bd9b384dbd8216309…' // Object.is equality
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ R-1 — LE MEMBRE COMPTE : deux membres qui ont le MÊME PIN n'ont PAS le même hachage (qui lit la base sans le secret ne voit pas qui partage un PIN avec qui) 1ms
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ l'encodage est SANS AMBIGUÏTÉ : deux couples (identifiant, PIN) dont la simple concaténation est la même donnent des hachages différents 1ms
+   × verify — compare le PIN présenté au hachage stocké, pour CE membre > le bon PIN du bon membre contre son hachage : vrai 4ms
+     → expected false to be true // Object.is equality
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ un MAUVAIS PIN contre le hachage : faux 1ms
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ R-1 — le hachage d'un membre ne se vérifie PAS avec l'identifiant d'un autre, même avec le bon PIN 1ms
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ le hachage fait avec un AUTRE secret ne vérifie pas (un hachage volé à une autre installation ne sert à rien) 1ms
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ un hachage MAL FORMÉ (vide, trop court, non hexadécimal, trop long) rend faux et ne lève PAS : la base peut contenir n'importe quoi, la connexion n'en fait pas une panne 1ms
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ un hachage de l'ANCIEN format (le HMAC du PIN SEUL, d'avant le rang 59) ne se vérifie plus : les PIN stockés avant ce lot sont invérifiables — c'est pourquoi la rotation les EFFACE (R-2) 0ms
+   ✓ même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ hacher : un calcul 3ms
+   ✓ même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ vérifier (vrai comme faux) : un calcul 1ms
+   ✓ même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ vérifier contre le FACTICE : un calcul, et RIEN n'est rendu (jamais un vrai) — c'est ce qui rend le refus d'un compte inconnu aussi coûteux que celui d'un mauvais PIN 1ms
+   × même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ le calcul du factice porte sur l'identifiant ET le PIN reçus (le MÊME calcul qu'une vérification, pas un calcul sur le PIN seul) 7ms
+     → expected [ Array(1) ] to deeply equal [ [ …(2) ] ]
+   ✓ generate — un PIN tiré par l'aléa du système, jamais trivial > ⛔ 300 PIN : tous de la bonne forme (quatre chiffres), aucun trivial, et pas toujours le même 3ms
+ ❯ src/staff/staff-session.service.spec.ts (64 tests | 9 failed) 254ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ MP-8 — un mot de passe juste : UN seul hachage réel, AUCUN factice ; le membre est rendu, une session s'ouvre, le jeton de session est posé 6ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > la recherche du membre se fait par la CLÉ normalisée du nom, dans la salle du Bearer (jamais par le nom tel que tapé) 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ un compte INCONNU : un seul hachage FACTICE, JAMAIS le réel, aucune réservation, aucune ligne d'échec — et le refus est `STAFF_INVALID_CREDENTIALS` (401) 2ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > un PRO sans profil (aucune salle) est traité comme un compte inconnu : factice, même refus 2ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ un membre DÉSACTIVÉ est un compte inconnu pour la connexion : factice, AUCUNE réservation (on ne compte pas d'échec sur un compte éteint), même refus 3ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ MP-8 — un MAUVAIS mot de passe : un seul hachage réel (contre le hachage RENDU par la réservation), l'échec est consigné avec son compte, le refus est le même 2ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ MP-16 — l'échec qui FRANCHIT le seuil est consigné tel que la réservation le rend : le compte d'échecs ET `pausedNow: true` (c'est ce booléen qui fait écrire la ligne de pause) 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ R-3 (D341) — PENDANT LA PAUSE (réservation refusée) : le FACTICE, JAMAIS le vrai hachage (même avec le bon mot de passe), AUCUN échec consigné — et le MÊME corps que le mauvais mot de passe 5ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ MP-8 / R-3 — inconnu, désactivé, en pause et mauvais mot de passe : QUATRE refus au corps IDENTIQUE à l'octet et au statut identique 3ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ un mot de passe juste mais un membre devenu inactif entre la réservation et l'ouverture (désactivation concurrente) : le MÊME refus, aucune session 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ R-1 — l'ouverture est CONDITIONNÉE au hachage LU PAR LA RÉSERVATION : `openSession` reçoit `expectedPasswordHash`, et c'est CE hachage-là qui a été vérifié 6ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ R-1 — un mot de passe REMPLACÉ entre la réservation et l'ouverture (le magasin refuse l'ouverture) : le MÊME refus qu'un mauvais mot de passe, à l'octet — UN seul hachage réel, AUCUN factice, AUCUNE ligne d'échec, aucun cookie 3ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ R-1 — le refus d'ouverture ne pose AUCUN cookie : l'exception remonte avant tout jeton rendu au contrôleur 3ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > la clé de la tentative est réservée AVANT toute vérification : l'ordre des appels est findMember, reservePasswordAttempt, verify, openSession 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ S-104 — un mot de passe ORDINAIRE de 90 jours EXPIRÉ : la connexion est ADMISE (vrai hachage vérifié, session ouverte), et le membre rendu dit `mustChangePassword: true` 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ S-104 — un TEMPORAIRE non expiré (must_change_password) : la connexion est admise, et le membre rendu dit `mustChangePassword: true` 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ S-104 — un mot de passe valable : `mustChangePassword: false` (l'état est jugé, il n'est pas copié de la colonne) 0ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ S-104 — un TEMPORAIRE EXPIRÉ : la connexion est REFUSÉE comme un compte inconnu — le FACTICE, JAMAIS le vrai hachage (même avec le bon mot de passe), AUCUNE réservation (rien à compter), aucune session — et le MÊME corps 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ S-104 — le temporaire expiré rend EXACTEMENT le corps d'un compte inconnu, d'un désactivé et d'un mauvais mot de passe (aucun refus ne dit pourquoi) 2ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ MP-41 — l'état est jugé à l'HEURE DE LA BASE rendue avec le membre : une échéance future de l'horloge réelle mais passée de la base est expirée 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > l'appareil : sans cookie d'appareil, un jeton neuf est offert (le magasin le crée) et le cookie d'appareil est posé 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > ⛔ MP-3 — les cookies d'appareil présentés sont transmis HACHÉS (jamais en clair), et quand le magasin RÉUTILISE un appareil reconnu, aucun cookie d'appareil neuf n'est posé 1ms
+   ✓ login — la connexion par nom de compte et mot de passe (K-15) > les jetons de session et d'appareil sont transmis HACHÉS, et le jeton de session posé en cookie est le jeton en clair dont le hachage a été donné 1ms
+   × activate — K-14 : le propriétaire crée le Manager > crée le Manager : hachage du mot de passe, clé normalisée du nom, session ET appareil dans la même demande au magasin, libellé d'appareil constant 26ms
+     → expected { actor: { …(2) }, …(7) } to match object { actor: { …(2) }, …(6) }
+(2 matching properties omitted from actual)
+   × activate — K-14 : le propriétaire crée le Manager > ⛔ rang 58 — le PIN tiré est HACHÉ avant d'atteindre le magasin : le magasin reçoit `PIN(<identifiant>|4821)`, JAMAIS « 4821 » (R-2, MP-11) ; UN tirage, UN hachage 9ms
+     → expected "spy" to be called with arguments: [ …(2) ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "018f0000-0000-7000-8000-0000000000f1",
+    "4821",
+  ]
+
+
+Number of calls: 1
+
+   × activate — K-14 : le propriétaire crée le Manager > ⛔ rang 59, R-1 — l'identifiant du membre est demandé au magasin AVANT le hachage, passé à l'INSERT (`memberId`) ET au hacheur : le haché que le magasin reçoit LIE le membre qui sera écrit 7ms
+     → expected "spy" to be called 1 times, but got 0 times
+   ✓ activate — K-14 : le propriétaire crée le Manager > ⛔ rang 58 — un refus du magasin (déjà activée, nom pris…) ne rend AUCUN PIN : l'exception remonte, aucune réponse 16ms
+   ✓ activate — K-14 : le propriétaire crée le Manager > ⛔ MP-24 — un mot de passe COURANT est refusé (400 `STAFF_PASSWORD_COMMON`) AVANT tout hachage et tout appel au magasin — la valeur est DÉRIVÉE de la liste (une entrée qui passe déjà le schéma), jamais écrite de mémoire 30ms
+   ✓ activate — K-14 : le propriétaire crée le Manager > les quatre refus du magasin sont traduits en erreurs MÉTIER : 409 déjà activée, 403 e-mail non vérifié, 403 `FORBIDDEN` sans profil, 409 nom déjà pris 14ms
+   ✓ activate — K-14 : le propriétaire crée le Manager > les erreurs sont du bon type Nest (BadRequest / Conflict / Forbidden) : la couche HTTP ne traduit rien d'autre 4ms
+   × changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > un mot de passe actuel juste : réserve, vérifie le réel, compare à l'actuel pour la réutilisation, hache le nouveau, remplace SOUS la condition du hachage lu, et rend le membre 2ms
+     → expected "spy" to be called with arguments: [ { actor: { …(2) }, …(5) } ]
+
+Received: 
+
+  1st spy call:
+
+@@ -6,8 +6,8 @@
+      },
+      "currentSessionId": "s1",
+      "expectedPasswordHash": "HASH-ACTUEL",
+      "memberId": "m1",
+      "newPasswordHash": "HACHE(Zq7!xvn3-Pk2)",
+-     "newPinHash": "PIN(m1|4821)",
++     "newPinHash": "PIN(4821|undefined)",
+    },
+  ]
+
+
+Number of calls: 1
+
+   ✓ changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > ⛔ MP-5 — la session COURANTE est transmise : le magasin termine les AUTRES, pas celle-ci 1ms
+   ✓ changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > ⛔ un mot de passe actuel FAUX : 400 `STAFF_CURRENT_PASSWORD_INVALID`, l'échec est consigné et compté, rien n'est remplacé 7ms
+   ✓ changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > ⛔ PENDANT LA PAUSE : le factice, jamais le vrai hachage, le MÊME refus, aucun échec consigné 1ms
+   ✓ changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > ⛔ MP-24 — un nouveau mot de passe IDENTIQUE à l'actuel : 400 `STAFF_PASSWORD_REUSED`, le compteur est remis à zéro (le bon mot de passe actuel n'est pas un échec), rien n'est remplacé 2ms
+   ✓ changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > ⛔ MP-24 — un nouveau mot de passe COURANT est refusé AVANT toute réservation : un refus qui ne dit rien de l'actuel ne consomme pas d'essai 3ms
+   ✓ changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > un remplacement qui a perdu une course (le hachage lu n'est plus le courant) : le même refus que le mot de passe actuel faux 1ms
+   ✓ logout — K-16 > termine la session COURANTE (celle du contexte posé par le garde) et demande l'effacement du cookie de session ; l'appareil reste 8ms
+   ✓ state — K-17 : exemptée, jamais un refus > couche éteinte : `enabled: false`, aucun membre, et AUCUNE autre lecture 2ms
+   ✓ state — K-17 : exemptée, jamais un refus > couche activée, sans cookie de session : `member: null` (jamais un 401), les membres reconnus sur ce poste sont listés par le hachage de leurs cookies d'appareil 1ms
+   ✓ state — K-17 : exemptée, jamais un refus > ⛔ la lecture de l'état ne PROLONGE JAMAIS la session : elle passe par `peekSession` (lecture seule), jamais par `touchSession` 1ms
+   ✓ state — K-17 : exemptée, jamais un refus > ⛔ S-104 — l'état d'un membre dont le mot de passe est À CHANGER (temporaire, ou ordinaire expiré) dit `mustChangePassword: true` — jugé par `etatDuCompte`, pas copié de la colonne 4ms
+   ✓ state — K-17 : exemptée, jamais un refus > ⛔ S-104 — un TEMPORAIRE EXPIRÉ n'a pas de session : l'état rend `member: null` (comme le garde le refuse), jamais un membre « connecté » qu'aucune route n'acceptera 1ms
+   ✓ state — K-17 : exemptée, jamais un refus > sans profil : couche éteinte, sans erreur 1ms
+   × rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ la connexion : le PIN candidat est tiré et HACHÉ, le haché est passé à l'ouverture (`newPinHash`), le clair n'y est PAS 5ms
+     → expected "spy" to be called with arguments: [ 'm1', '4821' ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "m1",
+    "4821",
+  ]
+
+
+Number of calls: 1
+
+   ✓ rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ la connexion, PIN INSTALLÉ par le magasin (`pinIssued: true`) : le corps porte le PIN en clair, une fois 1ms
+   ✓ rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ la connexion, PIN DÉJÀ VALABLE (`pinIssued: false`) : `pin: null` — le PIN n'est jamais relisible, aucune route ne le rend une seconde fois 1ms
+   ✓ rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ une connexion REFUSÉE ne rend aucun PIN : un mauvais mot de passe n'ouvre ni session ni PIN (le candidat tiré n'est jamais montré) 1ms
+   × rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ le changement de mot de passe : le candidat haché est passé au magasin (`newPinHash`) ; PIN installé → il est rendu, sinon `pin: null` 2ms
+     → expected "spy" to be called with arguments: [ ObjectContaining{…} ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   ObjectContaining {
+-     "newPinHash": "PIN(m1|4821)",
++   {
++     "actor": {
++       "role": "PRO",
++       "userId": "018f0000-0000-7000-8000-0000000000c1",
++     },
++     "currentSessionId": "s1",
++     "expectedPasswordHash": "HASH-ACTUEL",
++     "memberId": "m1",
++     "newPasswordHash": "HACHE(Zq7!xvn3-Pk2)",
++     "newPinHash": "PIN(4821|undefined)",
+    },
+  ]
+
+
+Number of calls: 1
+
+   × pinLogin — la connexion par PIN (K-23) > ⛔ un PIN juste : UN calcul de HMAC (la vraie vérification, contre le haché RENDU par la réservation), AUCUN factice, une session s'ouvre, le cookie de session est posé et AUCUN cookie d'appareil neuf (l'appareil est celui du poste) 2ms
+     → expected "spy" to be called with arguments: [ 'm1', '4821', 'PIN-HASH-ACTUEL' ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "m1",
+    "4821",
+    "PIN-HASH-ACTUEL",
+  ]
+
+
+Number of calls: 1
+
+   × pinLogin — la connexion par PIN (K-23) > ⛔ rang 59, R-1 — la VÉRIFICATION utilise l'identifiant LU EN BASE (`member.id`), jamais la chaîne du corps : un identifiant en MAJUSCULES (accepté par le schéma et par `::uuid`) vérifie le bon PIN 1ms
+     → expected "spy" to be called with arguments: [ 'm1', '4821', 'PIN-HASH-ACTUEL' ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "m1",
+    "4821",
+    "PIN-HASH-ACTUEL",
+  ]
+
+
+Number of calls: 1
+
+   × pinLogin — la connexion par PIN (K-23) > ⛔ rang 59, R-1 — le refus FACTICE paie le calcul sur l'identifiant ET le PIN REÇUS (le même calcul qu'une vérification) : couche éteinte, appareil absent 2ms
+     → expected "spy" to be called with arguments: [ …(2) ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "018f0000-0000-7000-8000-0000000000a1",
+    "4821",
+  ]
+
+
+Number of calls: 1
+
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ l'ORDRE est la règle : la salle, le membre, la RÉSERVATION de l'essai, ENSUITE la vérification du PIN, puis l'ouverture 3ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ MP-2 — la réservation reçoit la salle du BEARER, le membre visé et les cookies d'appareil HACHÉS (jamais en clair) 3ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ MP-2 — SANS cookie d'appareil, la réservation n'est PAS demandée : aucun essai n'est consommé (un porteur du seul Bearer ne verrouille pas un membre) — refus, UN calcul de HMAC factice 1ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ le jeton de session posé est celui dont le HACHAGE a été donné à l'ouverture ; l'ouverture est CONDITIONNÉE au haché lu par la réservation (R-3, patron de D355), pour CE membre, dans CETTE salle 1ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ un PIN FAUX : UN calcul de HMAC réel, l'échec est consigné avec le compte de la réservation ET le haché lu (le verrou ne se pose que sur CE PIN), aucune session — même refus 1ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ la réservation REFUSÉE (essais épuisés, PIN verrouillé, expiré ou absent, appareil non reconnu) : le FACTICE, JAMAIS la vraie vérification (même avec le bon PIN), AUCUN échec consigné 1ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ le membre DÉSACTIVÉ et le TEMPORAIRE EXPIRÉ sont des comptes inconnus pour la connexion par PIN : aucune réservation (rien à compter), le factice, aucune session 2ms
+   ✓ pinLogin — la connexion par PIN (K-23) > un membre dont le mot de passe est À CHANGER (un temporaire valable, ou un mot de passe de 90 jours expiré) SE CONNECTE par PIN : la session n'ouvrira que le changement de mot de passe, et le corps le dit (`mustChangePassword: true`) 1ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ R-3 — une ouverture REFUSÉE sous verrou (PIN remplacé, verrou posé, membre désactivé, appareil révoqué entre la vérification et l'ouverture) : le MÊME refus, UN calcul de HMAC, aucun cookie, aucune ligne d'échec 1ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ R-3 — la couche ÉTEINTE, le membre inconnu, la salle sans profil, le membre désactivé, le temporaire expiré, l'appareil absent, la réservation refusée, le PIN faux et l'ouverture refusée : NEUF refus, UN SEUL corps, à l'octet — et UN calcul de HMAC chacun 29ms
+   ✓ pinLogin — la connexion par PIN (K-23) > ⛔ la couche ÉTEINTE n'ouvre aucune autre lecture : ni membre, ni réservation (la route sert à rouvrir une session, pas à sonder) 2ms
+   ✓ pinLogin — la connexion par PIN (K-23) > le membre est cherché dans la salle du BEARER, par l'identifiant du corps (jamais une salle venue du corps) 1ms
+ ❯ src/staff/staff-store.prisma.spec.ts (100 tests | 4 failed) 151ms
+   ✓ readLayer — UNE lecture du drapeau, par le compte commun (limite 6 du cadrage) > lit le profil du compte (id et drapeau) et ne fait aucune requête brute 9ms
+   ✓ readLayer — UNE lecture du drapeau, par le compte commun (limite 6 du cadrage) > un compte sans profil ⇒ null 1ms
+   ✓ reservePasswordAttempt — MP-16 / MP-17 : la tentative se RÉSERVE avant d'être vérifiée, en UNE instruction > ⛔ UNE seule instruction SQL, aucune transaction : lire puis écrire laisserait N requêtes parallèles faire N vérifications 1ms
+   ✓ reservePasswordAttempt — MP-16 / MP-17 : la tentative se RÉSERVE avant d'être vérifiée, en UNE instruction > ⛔ l'instruction VERROUILLE la ligne (`FOR UPDATE`), n'admet qu'un membre ACTIF hors pause, incrémente et RENVOIE — le tout dans la même instruction 1ms
+   ✓ reservePasswordAttempt — MP-16 / MP-17 : la tentative se RÉSERVE avant d'être vérifiée, en UNE instruction > ⛔ MP-43 — le seuil et la durée de pause sont des PARAMÈTRES issus du levier unique, jamais des littéraux du SQL 1ms
+   ✓ reservePasswordAttempt — MP-16 / MP-17 : la tentative se RÉSERVE avant d'être vérifiée, en UNE instruction > ⛔ MP-41 — le temps vient de la BASE (`now()`), jamais d'un paramètre horodaté par l'API 0ms
+   ✓ reservePasswordAttempt — MP-16 / MP-17 : la tentative se RÉSERVE avant d'être vérifiée, en UNE instruction > aucune ligne rendue ⇒ `reserved: false` (membre éteint, inconnu, ou EN PAUSE : le service ne distingue pas, il paie le factice) 1ms
+   ✓ reservePasswordAttempt — MP-16 / MP-17 : la tentative se RÉSERVE avant d'être vérifiée, en UNE instruction > une ligne rendue ⇒ le hachage à vérifier, le compte après incrément, et si CETTE réservation a déclenché la pause 0ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > ⛔ l'UPDATE joint le membre et exige : jeton, MÊME salle que le Bearer, membre ACTIF, session non terminée, plafond non atteint, inactivité non dépassée 1ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > ⛔ MP-43 — la durée d'inactivité est le PARAMÈTRE du levier unique ; aucune durée en dur dans le texte 1ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > une session vivante est rendue (identité du contexte posé par le garde) ; AUCUNE autre instruction 0ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > ⛔ MP-13 — inactive : la fin IDLE s'écrit, conditionnée à `ended_at IS NULL` (jamais deux fins) 1ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > ⛔ MP-4 — membre désactivé, session ouverte : la fin DISABLED s'écrit 0ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > ⛔ MP-18 — session d'une AUTRE salle : RIEN ne s'écrit (on ne termine pas la session d'autrui) 0ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > ⛔ MP-13 — PLAFOND atteint : rien ne s'écrit (l'énumération des fins n'a pas de valeur « plafond ») 1ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > ⛔ MP-19 — session déjà terminée, ou jeton inconnu : rien ne s'écrit 2ms
+   ✓ touchSession — le garde : UNE instruction, tous les prédicats, la durée en paramètre (MP-13, MP-18, MP-4) > la sonde calcule les drapeaux AVEC L'HEURE DE LA BASE et la durée en paramètre 1ms
+   ✓ peekSession — la LECTURE SEULE de l'état (K-17) ne prolonge jamais et n'écrit jamais > ⛔ n'émet AUCUN `UPDATE` ni `INSERT` : une lecture, avec les MÊMES prédicats que le garde 1ms
+   ✓ peekSession — la LECTURE SEULE de l'état (K-17) ne prolonge jamais et n'écrit jamais > ⛔ MP-43 — même durée d'inactivité (paramètre), même séparation : le garde et l'état jugent la session de la MÊME façon 1ms
+   × allocateMemberId — rang 59 (R-1) : un identifiant frais, tiré par la base (UUIDv7), sans rien écrire > ⛔ UNE lecture `SELECT uuidv7()::text`, l'identifiant rendu est celui de la base ; aucune écriture, aucun audit, aucune transaction 20ms
+     → f.store.allocateMemberId is not a function
+   ✓ activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ MP-22 — l'ordre : lecture du profil, CAS du drapeau (`staff_layer_enabled_at IS NULL`, compte 1), insertion du membre, de l'appareil, de la session, audit 11ms
+   × activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ MP-43 / R-6 (D341) — les échéances sont des PARAMÈTRES du levier : mot de passe 90 jours, appareil = durée du PIN, session = plafond ; aucune durée en dur 11ms
+     → expected 'PIN-HASH-ACTIVATION' to be 90 // Object.is equality
+   ✓ activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ le drapeau déjà posé (compte 0) : AUCUNE écriture ne suit — ni membre, ni appareil, ni session, ni audit 1ms
+   ✓ activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > un compte sans profil : refusé avant toute écriture 7ms
+   ✓ activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ MP-23 — un e-mail non vérifié : refusé avant toute écriture 1ms
+   ✓ activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ un nom de compte déjà pris (insertion sans ligne) : la transaction est ANNULÉE — le drapeau posé une instruction plus tôt ne reste pas posé sans Manager 1ms
+   ✓ activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ MP-33 — la ligne d'audit est écrite DANS la transaction, avec le membre pour acteur, et ne porte que le rôle 2ms
+   × activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ rang 59 (R-1) — l'INSERT du membre ÉCRIT l'identifiant fourni (`id` en première colonne, `?::uuid` en première valeur) : le haché du PIN a été calculé sur CET identifiant, la base n'en tire pas un autre 2ms
+     → expected 'INSERT INTO pro_staff_members (pro_pr…' to match /^INSERT INTO pro_staff_members \(id, …/
+   × activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ rang 58 (R-4, MP-12) — le PIN du Manager s'INSTALLE dans l'INSERT du membre, UNE instruction : le haché CANDIDAT en paramètre, son échéance par le levier (`PIN_VALIDITY_DAYS`) ; aucune instruction de plus, et le haché n'entre jamais dans la ligne d'audit 13ms
+     → l'identifiant, le profil, le nom, sa clé, le hachage du mot de passe, SA durée, le haché du PIN, SA durée: expected [ …(7) ] to deeply equal [ …(8) ]
+   ✓ openSession — K-15 : le membre d'abord (L2), l'appareil (L3), la session (L4) — jamais l'inverse > ⛔ le CAS du membre est la PREMIÈRE instruction (`status = 'ACTIVE'`, la salle, remise à zéro du compteur) ; compte 0 ⇒ `memberChanged` SANS autre écriture (connexion ‖ désactivation, D305) 1ms
+   ✓ openSession — K-15 : le membre d'abord (L2), l'appareil (L3), la session (L4) — jamais l'inverse > ⛔ R-1 (D355) — le CAS porte le HACHAGE lu à la réservation, dans le WHERE de la MÊME instruction que `status = 'ACTIVE'` : une réinitialisation ou un changement de mot de passe entre la réservation et l'ouverture ne trouve plus la ligne 1ms
+   ✓ openSession — K-15 : le membre d'abord (L2), l'appareil (L3), la session (L4) — jamais l'inverse > ⛔ R-1 (D355) — le CAS refusé ne laisse AUCUNE écriture : ni appareil, ni session, ni audit `staff.login` (compte 0 ⇒ la transaction s'arrête là) 1ms
+   ✓ openSession — K-15 : le membre d'abord (L2), l'appareil (L3), la session (L4) — jamais l'inverse > ⛔ un appareil reconnu (lui-même, sa salle, ni révoqué ni expiré) est RÉUTILISÉ : on le marque utilisé, on n'en crée pas 1ms
+   ✓ openSession — K-15 : le membre d'abord (L2), l'appareil (L3), la session (L4) — jamais l'inverse > ⛔ MP-3 — l'appareil d'un AUTRE membre ou d'une AUTRE salle n'est pas réutilisé : un appareil neuf est créé 1ms
+   ✓ openSession — K-15 : le membre d'abord (L2), l'appareil (L3), la session (L4) — jamais l'inverse > sans cookie d'appareil présenté : AUCUNE lecture d'appareils, un appareil neuf directement 0ms
+   ✓ openSession — K-15 : le membre d'abord (L2), l'appareil (L3), la session (L4) — jamais l'inverse > ⛔ MP-43 / R-6 (D341) — l'échéance d'un appareil neuf est la durée du PIN, la session le plafond : des paramètres du levier 5ms
+   ✓ openSession — K-15 : le membre d'abord (L2), l'appareil (L3), la session (L4) — jamais l'inverse > l'audit `staff.login` est écrit dans la transaction, sans secret : le membre et si l'appareil était déjà reconnu 2ms
+   ✓ closeSession, changePassword, listKnownMembers, resetPasswordAttempts > closeSession : la fin LOGOUT est conditionnée à `ended_at IS NULL` ; l'audit n'est écrit que si la session s'est VRAIMENT terminée (compte 1) 2ms
+   ✓ closeSession, changePassword, listKnownMembers, resetPasswordAttempts > ⛔ changePassword — verrou du membre d'abord (L2), remplacement CONDITIONNÉ au hachage lu, puis fin des AUTRES sessions (`id <> courante`), audit : MP-5 1ms
+   ✓ closeSession, changePassword, listKnownMembers, resetPasswordAttempts > changePassword : le hachage lu n'est plus le courant ⇒ `changedConcurrently`, RIEN n'est écrit de plus (ni sessions terminées, ni audit) 0ms
+   ✓ closeSession, changePassword, listKnownMembers, resetPasswordAttempts > ⛔ changePassword : le membre introuvable ou éteint (le verrou ne rend AUCUNE ligne) ⇒ `changedConcurrently`, aucun remplacement ne part 0ms
+   ✓ closeSession, changePassword, listKnownMembers, resetPasswordAttempts > listKnownMembers : sans hachage d'appareil, AUCUNE requête ; sinon un membre actif de CETTE salle, appareil ni révoqué ni expiré 1ms
+   ✓ closeSession, changePassword, listKnownMembers, resetPasswordAttempts > resetPasswordAttempts : remet le compteur et la pause à zéro, sous condition du membre 0ms
+   ✓ recordPasswordFailure — l'échec consigné, sans secret > ⛔ MP-33 — une ligne `staff.login_failed` avec le compte d'échecs ; une seconde `staff.password_pause` SEULEMENT quand cet échec a déclenché la pause 1ms
+   ✓ recordPasswordFailure — l'échec consigné, sans secret > l'échec d'un changement de mot de passe porte son propre nom d'action 0ms
+   ✓ l'AUDIT — un seul site d'écriture, une charge utile FERMÉE (MP-33, MP-11) > ⛔ toute ligne d'audit porte les clés autorisées, et aucune valeur secrète ne peut s'y glisser (hachage, jeton, mot de passe, PIN, nom de compte) 1ms
+   ✓ findMember — rend l'ÉCHÉANCE du mot de passe et l'HEURE DE LA BASE dans la MÊME instruction (S-104, S-241) > ⛔ UNE requête brute (plus de lecture par l'ORM : l'heure ne se lit que par `now()`) qui filtre par la salle ET la clé du nom, sans aucune écriture 1ms
+   ✓ findMember — rend l'ÉCHÉANCE du mot de passe et l'HEURE DE LA BASE dans la MÊME instruction (S-104, S-241) > aucun membre : null ; et AUCUN hachage de mot de passe n'est lu (il n'est rendu que par la réservation) 0ms
+   ✓ touchSession et peekSession — rendent le statut, l'échéance du mot de passe et l'HEURE DE LA BASE (S-241) > ⛔ touchSession : l'instruction RETURNING porte `status`, `password_expires_at` et `now()` de la base ; aucune date ne voyage en paramètre 0ms
+   ✓ touchSession et peekSession — rendent le statut, l'échéance du mot de passe et l'HEURE DE LA BASE (S-241) > ⛔ peekSession : les MÊMES colonnes, en lecture seule — le garde et l'état jugent le compte de la même façon 0ms
+   ✓ listMembers — K-19 : UNE lecture, les membres de la salle, aucun secret > ⛔ une seule requête brute, en lecture seule (ni écriture, ni transaction, ni audit), filtrée par la salle, ordonnée de façon stable 1ms
+   ✓ listMembers — K-19 : UNE lecture, les membres de la salle, aucun secret > ⛔ la liste ne SÉLECTIONNE aucun secret : ni hachage de mot de passe ou de PIN, ni compteur, ni verrou, ni jeton (un SELECT qui ne les lit pas ne peut pas les rendre) 0ms
+   ✓ createMember — K-20 : le membre ET son audit dans UNE transaction, mot de passe temporaire de 7 jours > ⛔ l'insertion est atomique (`ON CONFLICT … DO NOTHING`, jamais « lire puis insérer »), pose `must_change_password` et l'échéance TEMPORAIRE par PARAMÈTRE du levier, et rattache le créateur 1ms
+   ✓ createMember — K-20 : le membre ET son audit dans UNE transaction, mot de passe temporaire de 7 jours > ⛔ R-6 — la ligne d'audit s'écrit DANS la transaction, avec le MANAGER pour acteur (et le compte commun), et ne porte que le rôle ; la transaction est validée 1ms
+   ✓ createMember — K-20 : le membre ET son audit dans UNE transaction, mot de passe temporaire de 7 jours > ⛔ un nom déjà pris (l'insertion ne rend aucune ligne) : `accountNameTaken`, AUCUNE ligne d'audit — une action sans effet n'a pas de trace 1ms
+   ✓ createMember — K-20 : le membre ET son audit dans UNE transaction, mot de passe temporaire de 7 jours > ⛔ R-6 — l'audit est écrit APRÈS l'insertion et par le même client de transaction : un échec de l'audit ANNULE la création (une action sans trace n'existe pas) 4ms
+   ✓ resetMemberPassword — K-21 : membre (L2), appareils (L3), sessions (L4), audit — dans UNE transaction > ⛔ l'ORDRE : le verrou du membre (`FOR UPDATE`, sa salle), le remplacement du mot de passe, la révocation des appareils, la fin de TOUTES les sessions, l'audit — jamais l'inverse (L2 < L3 < L4) 1ms
+   ✓ resetMemberPassword — K-21 : membre (L2), appareils (L3), sessions (L4), audit — dans UNE transaction > ⛔ le remplacement pose le hachage, `must_change_password = true`, l'échéance TEMPORAIRE par paramètre, remet les compteurs et la pause à zéro — et EFFACE le PIN (les cinq colonnes `pin_*`) : il se réémettra à la prochaine connexion par mot de passe (K-21, rang 58) 1ms
+   ✓ resetMemberPassword — K-21 : membre (L2), appareils (L3), sessions (L4), audit — dans UNE transaction > ⛔ S-105 — TOUTES les sessions du membre prennent fin `PASSWORD_CHANGED` (aucune n'est épargnée : pas de `id <>`), TOUS ses appareils sont révoqués, chacun sous sa propre condition (`… IS NULL`) 0ms
+   ✓ resetMemberPassword — K-21 : membre (L2), appareils (L3), sessions (L4), audit — dans UNE transaction > ⛔ R-6 — l'audit dans la transaction : le MANAGER pour acteur, les COMPTES de sessions et d'appareils pour charge utile — jamais le temporaire, jamais un hachage 0ms
+   ✓ resetMemberPassword — K-21 : membre (L2), appareils (L3), sessions (L4), audit — dans UNE transaction > ⛔ un membre introuvable DANS CETTE SALLE : `notFound`, AUCUNE écriture ; un membre désactivé : `disabled`, AUCUNE écriture ni audit 1ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > ⛔ MP-6 — l'ORDRE : verrou du PROFIL (`FOR UPDATE`) AVANT le verrou du membre, le COMPTAGE des Managers actifs APRÈS les deux verrous et AVANT toute écriture, puis le CAS du statut, puis les sessions 1ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > ⛔ MP-30 — le CAS de la transition : `status = 'DISABLED'` posé SOUS `status = 'ACTIVE'` (D305), avec `disabled_at = now()` ; les sessions finissent `DISABLED`, sous `ended_at IS NULL` 0ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > ⛔ le DERNIER Manager actif : `lastManager`, trois lectures et AUCUNE écriture ni audit ; la transaction se referme sans effet 0ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > un EMPLOYÉ se désactive même quand il n'y a qu'UN Manager (la règle ne vise que les Managers) 0ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > ⛔ patron de D349 — un membre DÉJÀ désactivé : succès SANS écriture et SANS ligne d'audit (une répétition ne fait pas une seconde trace) 0ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > un membre introuvable DANS CETTE SALLE : `notFound` après les deux verrous, AUCUNE écriture 0ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > ⛔ compte = 1 EXIGÉ : si le CAS ne rend aucune ligne (le statut a bougé sous nos pieds — impossible sous verrou, mais l'écrire est une garde), la transaction est ANNULÉE bruyamment, jamais un succès 0ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > ⛔ R-6 — l'audit dans la transaction, MANAGER pour acteur, rôle du membre et nombre de sessions pour charge utile ; un échec de l'audit ANNULE la désactivation 1ms
+   ✓ disableMember — K-22 : « jamais zéro Manager » — le profil (L1) d'abord, le comptage SOUS ce verrou, puis le membre (L2), les sessions (L4) > ⛔ rang 58 (K-22) — la désactivation EFFACE le PIN dans le MÊME UPDATE que le statut (les cinq colonnes `pin_*`) : un membre éteint ne garde aucun haché de PIN 0ms
+   ✓ findMemberById — K-23 : le membre par son identifiant, DANS la salle du Bearer, avec l'heure de la base, sans aucun secret > UNE lecture ; l'identifiant ET la salle sont des paramètres (jamais un texte concaténé) ; le statut, l'échéance du mot de passe et `now()` de la BASE sont rendus ; ni haché de mot de passe, ni haché de PIN n'est sélectionné 1ms
+   ✓ findMemberById — K-23 : le membre par son identifiant, DANS la salle du Bearer, avec l'heure de la base, sans aucun secret > aucun membre ⇒ null 0ms
+   ✓ reservePinAttempt — MP-1, MP-2 : UNE instruction, toutes ses conditions, le compteur monte AVANT la vérification > ⛔ UNE seule instruction (un `WITH … FOR UPDATE` puis `UPDATE … RETURNING`) : jamais lire puis écrire — le compteur est incrémenté DANS la réservation, avant toute vérification du PIN 0ms
+   ✓ reservePinAttempt — MP-1, MP-2 : UNE instruction, toutes ses conditions, le compteur monte AVANT la vérification > ⛔ le PLAFOND est un PARAMÈTRE du levier (`pin_failed_count < ?`), jamais un 3 écrit : les vingt requêtes parallèles ne passent pas le plafond 0ms
+   ✓ reservePinAttempt — MP-1, MP-2 : UNE instruction, toutes ses conditions, le compteur monte AVANT la vérification > ⛔ toutes les conditions sont DANS la même instruction : le membre de CETTE salle, ACTIF, un PIN, non expiré (heure de la base), non verrouillé, sous le plafond 0ms
+   ✓ reservePinAttempt — MP-1, MP-2 : UNE instruction, toutes ses conditions, le compteur monte AVANT la vérification > ⛔ MP-2 — la condition de l'APPAREIL est dans la réservation : un appareil de CE membre, présenté (par le HACHAGE du cookie), ni révoqué ni expiré (heure de la base) — sinon aucun essai n'est compté 0ms
+   ✓ reservePinAttempt — MP-1, MP-2 : UNE instruction, toutes ses conditions, le compteur monte AVANT la vérification > les paramètres sont l'identifiant du membre et la salle du Bearer (jamais un texte concaténé), dans l'ordre du texte 0ms
+   ✓ reservePinAttempt — MP-1, MP-2 : UNE instruction, toutes ses conditions, le compteur monte AVANT la vérification > ⛔ aucune ligne rendue ⇒ `reserved: false` (essais épuisés, PIN verrouillé, expiré ou absent, appareil non reconnu : le service ne distingue pas) 0ms
+   ✓ reservePinAttempt — MP-1, MP-2 : UNE instruction, toutes ses conditions, le compteur monte AVANT la vérification > aucune écriture hors de l'instruction : ni audit, ni transaction (un essai refusé n'écrit rien) 1ms
+   ✓ recordPinFailure — le verrou se pose au TROISIÈME ÉCHEC, sur CE PIN, et met fin aux sessions du membre > ⛔ SOUS le plafond (1 ou 2) : UNE ligne `staff.pin_login_failed` avec le compte, AUCUNE instruction SQL — ni verrou, ni fin de session 5ms
+   ✓ recordPinFailure — le verrou se pose au TROISIÈME ÉCHEC, sur CE PIN, et met fin aux sessions du membre > ⛔ AU plafond : la ligne d'échec, puis le VERROU posé SOUS CONDITION (le PIN lu, non déjà verrouillé, le compte au plafond — le plafond est un paramètre), puis les sessions du membre terminées `PIN_LOCKED`, puis la ligne `staff.pin_lock` 2ms
+   ✓ recordPinFailure — le verrou se pose au TROISIÈME ÉCHEC, sur CE PIN, et met fin aux sessions du membre > ⛔ le verrou posé par un AUTRE (compte 0 ligne : déjà verrouillé, ou le PIN a été remplacé entre-temps) : AUCUNE fin de session, AUCUNE ligne de verrouillage — on ne verrouille pas le PIN NEUF 0ms
+   ✓ recordPinFailure — le verrou se pose au TROISIÈME ÉCHEC, sur CE PIN, et met fin aux sessions du membre > tout est dans UNE transaction : la ligne d'échec, le verrou, les fins de session et la ligne de verrouillage se valident ou s'annulent ENSEMBLE 0ms
+   ✓ openSessionByPin — K-23 : le membre d'abord (L2), l'appareil (L3) puis la session (L4) ; les QUATRE conditions de R-3 DANS le CAS > ⛔ R-3 — le CAS du membre porte : sa salle, `status = 'ACTIVE'`, le haché de PIN LU à la réservation, `pin_locked_at IS NULL`, l'échéance du PIN contre `now()` ; il remet le compteur à zéro et écrit `last_login_at` — et il ne touche à AUCUNE colonne du mot de passe 1ms
+   ✓ openSessionByPin — K-23 : le membre d'abord (L2), l'appareil (L3) puis la session (L4) ; les QUATRE conditions de R-3 DANS le CAS > ⛔ le CAS ne trouve rien (PIN remplacé, verrou posé, membre désactivé, PIN expiré) : `memberChanged`, AUCUNE autre instruction, aucune ligne d'audit 0ms
+   ✓ openSessionByPin — K-23 : le membre d'abord (L2), l'appareil (L3) puis la session (L4) ; les QUATRE conditions de R-3 DANS le CAS > ⛔ L'APPAREIL se re-vérifie SOUS VERROU (`FOR UPDATE`, L3) : CE membre, un cookie présenté, ni révoqué ni expiré — et son `last_used_at` est écrit 0ms
+   ✓ openSessionByPin — K-23 : le membre d'abord (L2), l'appareil (L3) puis la session (L4) ; les QUATRE conditions de R-3 DANS le CAS > ⛔ l'appareil a disparu entre le CAS et la re-vérification : la transaction est ANNULÉE (le CAS du membre aussi : `last_login_at` et le compteur ne restent pas écrits) — `memberChanged`, aucune session, aucune ligne d'audit 0ms
+   ✓ openSessionByPin — K-23 : le membre d'abord (L2), l'appareil (L3) puis la session (L4) ; les QUATRE conditions de R-3 DANS le CAS > la session naît DANS la transaction, rattachée à l'appareil retrouvé, pour la durée du plafond (paramètre du levier, jamais un littéral) ; UNE ligne `staff.pin_login` pour CE membre, l'entité est la session 1ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ connexion : un PIN ABSENT est ÉMIS — le haché candidat s'installe sous le verrou (échéance par le levier, compteur à zéro, verrou levé), SANS ligne de déblocage ni ligne d'émission, et le résultat le dit 1ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ connexion : un PIN EXPIRÉ est ÉMIS — le haché candidat s'installe sous le verrou (échéance par le levier, compteur à zéro, verrou levé), SANS ligne de déblocage ni ligne d'émission, et le résultat le dit 1ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ connexion : un PIN VERROUILLÉ (le verrou est posé) est DÉBLOQUÉ par le mot de passe — un PIN neuf s'installe, et la ligne `staff.pin_unlock` (via: password) s'écrit AVANT la ligne de la connexion, dans la même transaction, sans le haché 1ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ connexion : un PIN au PLAFOND d'échecs, verrou pas encore posé est DÉBLOQUÉ par le mot de passe — un PIN neuf s'installe, et la ligne `staff.pin_unlock` (via: password) s'écrit AVANT la ligne de la connexion, dans la même transaction, sans le haché 0ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ connexion : un PIN VALABLE n'est NI remplacé NI rendu — aucune écriture sur ses colonnes, `pinIssued: false`, une seule ligne d'audit 0ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ connexion — l'échéance d'un appareil NEUF ne dépasse jamais celle du PIN : `LEAST(durée de l'appareil, échéance du PIN lue sur le membre)`, lue APRÈS l'émission, dans la même transaction 1ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ connexion — l'émission refusée par la base (compte ≠ 1) ANNULE la transaction : aucune session, aucune ligne d'audit 1ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ changement de mot de passe : un PIN ABSENT est ÉMIS par la MÊME règle — après le remplacement du hachage, AVANT la fin des autres sessions ; aucune ligne d'émission 1ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ changement de mot de passe : un PIN EXPIRÉ est ÉMIS par la MÊME règle — après le remplacement du hachage, AVANT la fin des autres sessions ; aucune ligne d'émission 0ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ changement de mot de passe : un PIN VERROUILLÉ est DÉBLOQUÉ — la ligne `staff.pin_unlock` (via: password) précède la ligne du changement, sans le haché 2ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ changement de mot de passe : un PIN VALABLE n'est NI remplacé NI rendu — trois instructions seulement, `pinIssued: false` 0ms
+   ✓ l'ÉMISSION du PIN — connexion et changement de mot de passe : UNE règle, sous le verrou, la même pour les deux > ⛔ changement de mot de passe — l'émission refusée par la base (compte ≠ 1) ANNULE la transaction : ni fin de session, ni ligne d'audit 0ms
+
+ Test Files  5 failed (5)
+      Tests  19 failed | 200 passed (219)
+   Start at  18:48:40
+   Duration  5.93s (transform 1.71s, setup 0ms, collect 11.18s, tests 733ms, environment 2ms, prepare 4.42s)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-hasher.spec.ts src/staff/staff-pin-rotation.spec.ts src/staff/staff-session.service.spec.ts src/staff/staff-store.prisma.spec.ts src/staff/staff-source-guards.spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts [ src/staff/staff-pin-rotation.spec.ts ]
+Error: Cannot find module './staff-pin-rotation' imported from 'C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api/src/staff/staff-pin-rotation.spec.ts'
+ ❯ src/staff/staff-pin-rotation.spec.ts:11:1
+      9| // ⚠ UNE ASSERTION NATIVE par cas (D304, D352).
+     10| import { describe, expect, it, vi } from "vitest";
+     11| import {
+       | ^
+     12|   PIN_CLEAR_DATA,
+     13|   PIN_ROTATE_ACTION,
+
+Caused by: Error: Failed to load url ./staff-pin-rotation (resolved id: ./staff-pin-rotation) in C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api/src/staff/staff-pin-rotation.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal de l'entrée écrite, recalculé par `node:crypto`
+AssertionError: expected '81f2cc9bd3d64ea871b5bd9b384dbd8216309…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+
+Expected: "7fa9a50664c0ba0b5937836f23c30af9ea4769bd66ea2d1fa88777cb42c111d1"
+Received: "81f2cc9bd3d64ea871b5bd9b384dbd8216309e8e51a6670a4e8bedc78a66542d"
+
+ ❯ src/staff/staff-pin-hasher.spec.ts:25:38
+     23|   it("⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal …
+     24|     const h = new StaffPinHasher(SECRET);
+     25|     expect(h.hash(MEMBRE_A, "4821")).toBe(hmac(SECRET, MEMBRE_A, "4821…
+       |                                      ^
+     26|   });
+     27| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > le PIN compte : deux PIN différents pour le même membre, deux hachages différents
+AssertionError: expected '81f2cc9bd3d64ea871b5bd9b384dbd8216309…' not to be '81f2cc9bd3d64ea871b5bd9b384dbd8216309…' // Object.is equality
+ ❯ src/staff/staff-pin-hasher.spec.ts:44:42
+     42|   it("le PIN compte : deux PIN différents pour le même membre, deux ha…
+     43|     const h = new StaffPinHasher(SECRET);
+     44|     expect(h.hash(MEMBRE_A, "4821")).not.toBe(h.hash(MEMBRE_A, "4822")…
+       |                                          ^
+     45|   });
+     46| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  src/staff/staff-pin-hasher.spec.ts > verify — compare le PIN présenté au hachage stocké, pour CE membre > le bon PIN du bon membre contre son hachage : vrai
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-pin-hasher.spec.ts:63:66
+     61| 
+     62|   it("le bon PIN du bon membre contre son hachage : vrai", () => {
+     63|     expect(h.verify(MEMBRE_A, "4821", h.hash(MEMBRE_A, "4821"))).toBe(…
+       |                                                                  ^
+     64|   });
+     65| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  src/staff/staff-pin-hasher.spec.ts > même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ le calcul du factice porte sur l'identifiant ET le PIN reçus (le MÊME calcul qu'une vérification, pas un calcul sur le PIN seul)
+AssertionError: expected [ Array(1) ] to deeply equal [ [ …(2) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "018f0000-0000-7000-8000-00000000000b",
+-     "4821",
+    ],
+  ]
+
+ ❯ src/staff/staff-pin-hasher.spec.ts:119:31
+    117|     const espion = vi.spyOn(h as unknown as { digest: (membre: string,…
+    118|     h.verifyAgainstDummy(MEMBRE_B, "4821");
+    119|     expect(espion.mock.calls).toEqual([[MEMBRE_B, "4821"]]);
+       |                               ^
+    120|   });
+    121| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > crée le Manager : hachage du mot de passe, clé normalisée du nom, session ET appareil dans la même demande au magasin, libellé d'appareil constant
+AssertionError: expected { actor: { …(2) }, …(7) } to match object { actor: { …(2) }, …(6) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -4,9 +4,8 @@
+    "actor": {
+      "role": "PRO",
+      "userId": "018f0000-0000-7000-8000-0000000000c1",
+    },
+    "deviceLabel": "Poste",
+-   "memberId": "018f0000-0000-7000-8000-0000000000f1",
+    "passwordHash": "HACHE(Zq7!xvn3-Pk2)",
+-   "pinHash": "PIN(018f0000-0000-7000-8000-0000000000f1|4821)",
++   "pinHash": "PIN(4821|undefined)",
+  }
+
+ ❯ src/staff/staff-session.service.spec.ts:327:20
+    325|     expect(m.mots.hash).toHaveBeenCalledWith("Zq7!xvn3-Pk2");
+    326|     const entree = m.magasin.activate.mock.calls[0]![0];
+    327|     expect(entree).toMatchObject({
+       |                    ^
+    328|       actor: user,
+    329|       accountName: "Émilie B.",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > ⛔ rang 58 — le PIN tiré est HACHÉ avant d'atteindre le magasin : le magasin reçoit `PIN(<identifiant>|4821)`, JAMAIS « 4821 » (R-2, MP-11) ; UN tirage, UN hachage
+AssertionError: expected "spy" to be called with arguments: [ …(2) ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "018f0000-0000-7000-8000-0000000000f1",
+    "4821",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/staff/staff-session.service.spec.ts:347:25
+    345|     expect(m.pins.generate).toHaveBeenCalledTimes(1);
+    346|     expect(m.pins.hash).toHaveBeenCalledTimes(1);
+    347|     expect(m.pins.hash).toHaveBeenCalledWith(ID_FRAIS, "4821");
+       |                         ^
+    348|     expect(JSON.stringify(entree).includes('"4821"'), "le PIN en clair…
+    349|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > ⛔ rang 59, R-1 — l'identifiant du membre est demandé au magasin AVANT le hachage, passé à l'INSERT (`memberId`) ET au hacheur : le haché que le magasin reçoit LIE le membre qui sera écrit
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/staff/staff-session.service.spec.ts:355:40
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > un mot de passe actuel juste : réserve, vérifie le réel, compare à l'actuel pour la réutilisation, hache le nouveau, remplace SOUS la condition du hachage lu, et rend le membre
+AssertionError: expected "spy" to be called with arguments: [ { actor: { …(2) }, …(5) } ]
+
+Received: 
+
+  1st spy call:
+
+@@ -6,8 +6,8 @@
+      },
+      "currentSessionId": "s1",
+      "expectedPasswordHash": "HASH-ACTUEL",
+      "memberId": "m1",
+      "newPasswordHash": "HACHE(Zq7!xvn3-Pk2)",
+-     "newPinHash": "PIN(m1|4821)",
++     "newPinHash": "PIN(4821|undefined)",
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/staff/staff-session.service.spec.ts:412:38
+    410|     expect(m.magasin.reservePasswordAttempt).toHaveBeenCalledWith("m1"…
+    411|     expect(m.mots.hash).toHaveBeenCalledWith("Zq7!xvn3-Pk2");
+    412|     expect(m.magasin.changePassword).toHaveBeenCalledWith({
+       |                                      ^
+    413|       actor: user,
+    414|       memberId: "m1",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ la connexion : le PIN candidat est tiré et HACHÉ, le haché est passé à l'ouverture (`newPinHash`), le clair n'y est PAS
+AssertionError: expected "spy" to be called with arguments: [ 'm1', '4821' ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "m1",
+    "4821",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/staff/staff-session.service.spec.ts:543:25
+    541|     await m.service.login(user, CORPS_CONNEXION, SANS_COOKIE);
+    542|     expect(m.pins.generate).toHaveBeenCalledTimes(1);
+    543|     expect(m.pins.hash).toHaveBeenCalledWith("m1", "4821");
+       |                         ^
+    544|     expect(m.magasin.openSession).toHaveBeenCalledWith(expect.objectCo…
+    545|     expect(JSON.stringify(m.magasin.openSession.mock.calls[0]![0]).inc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ le changement de mot de passe : le candidat haché est passé au magasin (`newPinHash`) ; PIN installé → il est rendu, sinon `pin: null`
+AssertionError: expected "spy" to be called with arguments: [ ObjectContaining{…} ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   ObjectContaining {
+-     "newPinHash": "PIN(m1|4821)",
++   {
++     "actor": {
++       "role": "PRO",
++       "userId": "018f0000-0000-7000-8000-0000000000c1",
++     },
++     "currentSessionId": "s1",
++     "expectedPasswordHash": "HASH-ACTUEL",
++     "memberId": "m1",
++     "newPasswordHash": "HACHE(Zq7!xvn3-Pk2)",
++     "newPinHash": "PIN(4821|undefined)",
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/staff/staff-session.service.spec.ts:574:45
+    572|     const installe = monde({ changePassword: vi.fn(async () => ({ ok: …
+    573|     expect((await installe.service.changePassword(user, staff, entree)…
+    574|     expect(installe.magasin.changePassword).toHaveBeenCalledWith(expec…
+       |                                             ^
+    575|     const valable = monde({}, verifie);
+    576|     expect((await valable.service.changePassword(user, staff, entree))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ un PIN juste : UN calcul de HMAC (la vraie vérification, contre le haché RENDU par la réservation), AUCUN factice, une session s'ouvre, le cookie de session est posé et AUCUN cookie d'appareil neuf (l'appareil est celui du poste)
+AssertionError: expected "spy" to be called with arguments: [ 'm1', '4821', 'PIN-HASH-ACTUEL' ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "m1",
+    "4821",
+    "PIN-HASH-ACTUEL",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/staff/staff-session.service.spec.ts:593:27
+    591|     await appel.catch(() => undefined);
+    592|     expect(m.pins.verify).toHaveBeenCalledTimes(1);
+    593|     expect(m.pins.verify).toHaveBeenCalledWith("m1", "4821", "PIN-HASH…
+       |                           ^
+    594|     const r = await appel;
+    595|     expect(m.pins.verifyAgainstDummy).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ rang 59, R-1 — la VÉRIFICATION utilise l'identifiant LU EN BASE (`member.id`), jamais la chaîne du corps : un identifiant en MAJUSCULES (accepté par le schéma et par `::uuid`) vérifie le bon PIN
+AssertionError: expected "spy" to be called with arguments: [ 'm1', '4821', 'PIN-HASH-ACTUEL' ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "m1",
+    "4821",
+    "PIN-HASH-ACTUEL",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/staff/staff-session.service.spec.ts:611:27
+    609|       () => ({ refuse: true as const, r: null })
+    610|     );
+    611|     expect(m.pins.verify).toHaveBeenCalledWith("m1", "4821", "PIN-HASH…
+       |                           ^
+    612|     expect(issue.refuse, "le bon PIN ouvre la session").toBe(false);
+    613|     expect(issue.r?.body).toEqual({ member: MEMBRE });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  src/staff/staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ rang 59, R-1 — le refus FACTICE paie le calcul sur l'identifiant ET le PIN REÇUS (le même calcul qu'une vérification) : couche éteinte, appareil absent
+AssertionError: expected "spy" to be called with arguments: [ …(2) ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "018f0000-0000-7000-8000-0000000000a1",
+    "4821",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/staff/staff-session.service.spec.ts:619:45
+    617|     const eteinte = monde({ readLayer: vi.fn(async () => ({ proProfile…
+    618|     await corpsDuRefus(eteinte.service.pinLogin(user, CORPS_PIN, AVEC_…
+    619|     expect(eteinte.pins.verifyAgainstDummy).toHaveBeenCalledWith(CORPS…
+       |                                             ^
+    620|     const sansAppareil = monde({}, {}, { verify: () => true });
+    621|     await corpsDuRefus(sansAppareil.service.pinLogin(user, CORPS_PIN, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-1 — l'entrée du HMAC LIE le membre : le PIN SEUL n'est JAMAIS passé à `update`, et `digest` reçoit l'identifiant (calibré : un échantillon fautif est VU, un sain ne l'est pas)
+AssertionError: le HMAC ne porte pas sur le PIN seul: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-source-guards.spec.ts:222:81
+    220|     const hacheur = sources.find((s) => s.chemin === "staff/staff-pin-…
+    221|     expect(hacheur, "le hacheur existe").toBeDefined();
+    222|     expect(pinSeul.test(hacheur!.code), "le HMAC ne porte pas sur le P…
+       |                                                                                 ^
+    223|     expect(/digest\(\s*memberId\s*:\s*string\s*,\s*pin\s*:\s*string\s…
+    224|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME ni session ni appareil (C-3 : aucune notion de « session ouverte par PIN » n'existe, le script n'y touche pas) — calibré sur deux bras
+AssertionError: le module de rotation existe: expected undefined to be defined
+ ❯ src/staff/staff-source-guards.spec.ts:231:54
+    229|     expect(touche.test("tx.proStaffMember.updateMany({})"), "calibrati…
+    230|     const rotation = sources.find((s) => s.chemin === "staff/staff-pin…
+    231|     expect(rotation, "le module de rotation existe").toBeDefined();
+       |                                                      ^
+    232|     expect(touche.test(rotation!.code)).toBe(false);
+    233|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  src/staff/staff-store.prisma.spec.ts > allocateMemberId — rang 59 (R-1) : un identifiant frais, tiré par la base (UUIDv7), sans rien écrire > ⛔ UNE lecture `SELECT uuidv7()::text`, l'identifiant rendu est celui de la base ; aucune écriture, aucun audit, aucune transaction
+TypeError: f.store.allocateMemberId is not a function
+ ❯ src/staff/staff-store.prisma.spec.ts:256:26
+    254|   it("⛔ UNE lecture `SELECT uuidv7()::text`, l'identifiant rendu est c…
+    255|     const f = faux([[{ id: MEMBRE }]]);
+    256|     expect(await f.store.allocateMemberId()).toBe(MEMBRE);
+       |                          ^
+    257|     expect(f.appels).toHaveLength(1);
+    258|     expect(f.appels[0]!.type).toBe("query");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  src/staff/staff-store.prisma.spec.ts > activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ MP-43 / R-6 (D341) — les échéances sont des PARAMÈTRES du levier : mot de passe 90 jours, appareil = durée du PIN, session = plafond ; aucune durée en dur
+AssertionError: expected 'PIN-HASH-ACTIVATION' to be 90 // Object.is equality
+
+- Expected: 
+90
+
++ Received: 
+"PIN-HASH-ACTIVATION"
+
+ ❯ src/staff/staff-store.prisma.spec.ts:301:37
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  src/staff/staff-store.prisma.spec.ts > activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ rang 59 (R-1) — l'INSERT du membre ÉCRIT l'identifiant fourni (`id` en première colonne, `?::uuid` en première valeur) : le haché du PIN a été calculé sur CET identifiant, la base n'en tire pas un autre
+AssertionError: expected 'INSERT INTO pro_staff_members (pro_pr…' to match /^INSERT INTO pro_staff_members \(id, …/
+
+- Expected: 
+/^INSERT INTO pro_staff_members \(id, pro_profile_id, account_name,/
+
++ Received: 
+"INSERT INTO pro_staff_members (pro_profile_id, account_name, account_name_key, role, password_hash, password_changed_at, password_expires_at, pin_hash, pin_generated_at, pin_expires_at) VALUES (?::uuid, ?, ?, 'MANAGER'::\"StaffRole\", ?, now(), now() + make_interval(days => ?::int), ?, now(), now() + make_interval(days => ?::int)) ON CONFLICT (pro_profile_id, account_name_key) DO NOTHING RETURNING id::text AS id, account_name AS \"accountName\", role::text AS role, must_change_password AS \"mustChangePassword\""
+
+ ❯ src/staff/staff-store.prisma.spec.ts:344:27
+    342|     await f.store.activate(entree);
+    343|     const insertion = f.appels[1]!;
+    344|     expect(insertion.sql).toMatch(/^INSERT INTO pro_staff_members \(id…
+       |                           ^
+    345|     expect(insertion.sql).toMatch(/\) VALUES \(\?::uuid, \?::uuid, \?,…
+    346|     expect(insertion.valeurs[0]).toBe(MEMBRE);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+ FAIL  src/staff/staff-store.prisma.spec.ts > activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ rang 58 (R-4, MP-12) — le PIN du Manager s'INSTALLE dans l'INSERT du membre, UNE instruction : le haché CANDIDAT en paramètre, son échéance par le levier (`PIN_VALIDITY_DAYS`) ; aucune instruction de plus, et le haché n'entre jamais dans la ligne d'audit
+AssertionError: l'identifiant, le profil, le nom, sa clé, le hachage du mot de passe, SA durée, le haché du PIN, SA durée: expected [ …(7) ] to deeply equal [ …(8) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  [
+-   "018f0000-0000-7000-8000-0000000000a1",
+    "018f0000-0000-7000-8000-0000000000b1",
+    "Amine",
+    "amine",
+    "HASH",
+    90,
+
+ ❯ src/staff/staff-store.prisma.spec.ts:356:140
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯
+

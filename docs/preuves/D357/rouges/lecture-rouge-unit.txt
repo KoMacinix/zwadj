@@ -1,0 +1,39 @@
+docs/preuves/D355/rouges/rouge-unit.txt — 845 lignes parcourues
+   Test Files  7 failed (7)
+   Tests  19 failed | 234 passed (253)
+   tests en échec lus : 19 · par classe de première ligne : {'AssertionError': 19}
+   fichiers tombés (collecte ou crochet) : 1 · par classe : {'import introuvable (collecte)': 1}
+      · src/clients/client-record-audit.spec.ts — import introuvable (collecte)
+docs/preuves/D355/rouges/rouge-int.txt — 470 lignes parcourues
+   Test Files  2 failed (2)
+   Tests  20 failed | 7 passed (27)
+   tests en échec lus : 20 · par classe de première ligne : {'AssertionError': 20}
+   fichiers tombés (collecte ou crochet) : 0 · par classe : {}
+CALIBRATION : rouge-unit de D355 → 19 AssertionError + 1 fichier tombé : True ; rouge-int de D355 → 20 AssertionError, aucun fichier tombé : True
+calibration : les deux cas ont rendu leur verdict attendu.
+
+docs/preuves/D357/rouges/rouge-unit.txt — 795 lignes parcourues
+   Test Files  5 failed (5)
+   Tests  19 failed | 200 passed (219)
+   tests en échec lus : 19 · par classe de première ligne : {'AssertionError': 18, 'TypeError': 1}
+   fichiers tombés (collecte ou crochet) : 1 · par classe : {'import introuvable (collecte)': 1}
+      · src/staff/staff-pin-rotation.spec.ts — import introuvable (collecte)
+      ✗ [AssertionError] staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-
+      ✗ [AssertionError] staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > le PIN compte : deux PIN différents pour le même
+      ✗ [AssertionError] staff-pin-hasher.spec.ts > verify — compare le PIN présenté au hachage stocké, pour CE membre > le bon PIN du bon membre contre son hachage : vrai
+      ✗ [AssertionError] staff-pin-hasher.spec.ts > même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ le calcul du factice porte sur l'identifiant ET le PIN r
+      ✗ [AssertionError] staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > crée le Manager : hachage du mot de passe, clé normalisée du nom, se
+      ✗ [AssertionError] staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > ⛔ rang 58 — le PIN tiré est HACHÉ avant d'atteindre le magasin : le 
+      ✗ [AssertionError] staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > ⛔ rang 59, R-1 — l'identifiant du membre est demandé au magasin AVAN
+      ✗ [AssertionError] staff-session.service.spec.ts > changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > un mot de passe actuel juste : réserve, véri
+      ✗ [AssertionError] staff-session.service.spec.ts > rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ la connexion : le PIN candidat est tir
+      ✗ [AssertionError] staff-session.service.spec.ts > rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ le changement de mot de passe : le can
+      ✗ [AssertionError] staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ un PIN juste : UN calcul de HMAC (la vraie vérification, contre le haché REND
+      ✗ [AssertionError] staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ rang 59, R-1 — la VÉRIFICATION utilise l'identifiant LU EN BASE (`member.id`)
+      ✗ [AssertionError] staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ rang 59, R-1 — le refus FACTICE paie le calcul sur l'identifiant ET le PIN RE
+      ✗ [AssertionError] staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-1 — l'entrée du HMAC LIE le membre : le PIN SEUL n'
+      ✗ [AssertionError] staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME ni session ni ap
+      ✗ [TypeError] staff-store.prisma.spec.ts > allocateMemberId — rang 59 (R-1) : un identifiant frais, tiré par la base (UUIDv7), sans rien écrire > ⛔ UNE lecture `SE
+      ✗ [AssertionError] staff-store.prisma.spec.ts > activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ MP-43 / R-6 (D341
+      ✗ [AssertionError] staff-store.prisma.spec.ts > activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ rang 59 (R-1) — l
+      ✗ [AssertionError] staff-store.prisma.spec.ts > activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ rang 58 (R-4, MP-
