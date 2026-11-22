@@ -1,0 +1,167 @@
+
+== M00 — SHA de départ et arbre (lignes non commitées)
+f0360054c1b3de5f54bbdb18da784bbbb923f769
+4
+
+== M01 — mentions de staff dans apps/pro/src, hors tests : fichiers examinés, puis fichiers qui mentionnent
+77
+0
+
+== M02 — mentions de staff dans apps/client/src, hors tests : fichiers examinés, puis mentionnant
+68
+0
+
+== M03 — client d'API du personnel : lignes d'export dans le paquet, puis fichiers de apps/pro qui le consomment
+1
+0
+
+== M04 — routes de l'API du personnel : nombre puis liste
+10
+  @Post("activate")
+  @Post("login")
+  @Post("pin-login")
+  @Get("session")
+  @Post("logout")
+  @Post("password")
+  @Get()
+  @Post()
+  @Post(":id/reset-password")
+  @Post(":id/disable")
+
+== M05 — routes exemptées du garde du personnel (liste fermée)
+apps/api/src/auth/auth.controller.ts:132:  @StaffExempt()
+apps/api/src/staff/staff-session-policy.ts:16:  /** La route porte `@StaffExempt()`. */
+apps/api/src/staff/staff-session.controller.ts:5:// l'état — portent `@StaffExempt()` : elles servent à OUVRIR une session ou à lire l'état, elles ne peuvent pas en exiger une. La déconnexion et le changement de mot de passe, eux, sont ceux d'un MEMBRE : sans session de
+apps/api/src/staff/staff-session.controller.ts:61:  @StaffExempt()
+apps/api/src/staff/staff-session.controller.ts:78:  @StaffExempt()
+apps/api/src/staff/staff-session.controller.ts:98:  @StaffExempt()
+apps/api/src/staff/staff-session.controller.ts:115:  @StaffExempt()
+apps/api/src/staff/staff-session.guard.ts:5:// authentifiée. FERMÉ PAR DÉFAUT : une route Pro neuve est couverte le jour où elle apparaît ; l'exemption (`@StaffExempt()`) est un choix écrit, et leur liste est fermée.
+
+== M06 — écrivains de staff_layer_enabled_at dans l'adaptateur ; puis écrivains qui le remettent à NULL (attendu 0)
+9://   · UNE TRANSITION S'ÉCRIT SOUS LA CONDITION DE SON STATUT SOURCE, compte exigé (D305, D117) : l'activation sous `staff_layer_enabled_at IS NULL`, la connexion so
+183:          UPDATE pro_profiles SET staff_layer_enabled_at = now(), updated_at = now()
+184:           WHERE id = ${profil.id}::uuid AND staff_layer_enabled_at IS NULL`;
+0
+
+== M07 — cles i18n du bloc staff : fr, ar, parité, et clés d'écran (hors errors et validation)
+fr 24 ar 24 ensembles égaux true
+clés d'écran (hors errors. et validation.) : 0
+staff.errors : 12  staff.validation : 12
+
+== M08 — le rejeu du client HTTP : sur quel code seulement ? puis occurrences de STAFF_SESSION_REQUIRED dans ce fichier
+196:  /** Requête authentifiée : Bearer en mémoire, et sur 401 UNAUTHENTICATED,
+202:      const expired = e instanceof ApiError && e.status === 401 && e.code === "UNAUTHENTICATED";
+0
+
+== M09 — STAFF_SESSION_REQUIRED lu par un fichier de apps/pro/src (attendu 0 avant L36-4)
+0
+
+== M10 — lignes mentionnant staff dans packages/types/src/auth.ts (la réponse de /auth/me expose-t-elle la couche ?)
+0
+
+== M11 — App.tsx : nombre de <Route>, de gardes RequireProSession, de gardes RequireAdminSession
+19
+8
+3
+
+== M12 — la déconnexion : l'en-tête et le contexte d'authentification
+27:  const { user, logout } = useAuth();
+33:    { key: "logout", label: t("auth.ui.header.logout"), onSelect: () => void logout(), destructive: true }
+18:  logout(): Promise<void>;
+85:  const logout = useCallback(async () => {
+86:    await api.logout();
+92:    () => ({ status, user, api, login, logout, applyUser, reloadUser }),
+93:    [status, user, api, login, logout, applyUser, reloadUser]
+
+== M13 — /auth/logout touche-t-il la couche du personnel ? lignes staff de auth.service.ts, puis de auth.controller.ts
+0
+42:import { StaffExempt } from "../staff/staff-decorators";
+132:  @StaffExempt()
+
+== M14 — stockage navigateur de l'app Pro, hors tests
+apps/pro/src/dashboard/walkin-draft-context.tsx:7:// ⛔ EN MÉMOIRE SEULEMENT (R-1). Ni `localStorage`, ni `sessionStorage`, ni `IndexedDB`, ni cooki
+apps/pro/src/i18n.ts:15:    const raw = window.localStorage.getItem(STORAGE_KEY);
+apps/pro/src/i18n.ts:47:      window.localStorage.setItem(STORAGE_KEY, lang);
+
+== M15 — brouillon du parcours sur place : effacer, ses appelants, et les mentions d'un propriétaire (user, membre) dans le fournisseur et sa forme
+13://     l'objet sans changer le compte, et ne doivent rien effacer) ;
+15://   · la fin du parcours : le parcours appelle `effacer` ; « Recommencer » remet les réponses à zéro, et le parcours en rend l'ét
+28:  effacer: () => void;
+59:      effacer: () => {
+apps/pro/src/dashboard/walkin-journey.tsx:407:      brouillons.effacer();
+apps/pro/src/dashboard/walkin-journey.tsx:540:    // aller-retour d'onglet ne le fait pas revenir. ⚠ Aucun `effacer()` ici : il serait red
+apps/pro/src/dashboard/walkin-draft-context.tsx:2
+apps/pro/src/dashboard/walkin-draft.ts:0
+
+== M16 — table des capacités rendue par le code : capacité, MANAGER, EMPLOYEE
+agenda        WRITE  WRITE
+demandes      WRITE  WRITE
+devis         WRITE  WRITE
+clients       WRITE  WRITE
+reservations  WRITE  WRITE
+annuaire      WRITE  WRITE
+salle         WRITE  READ
+prix          WRITE  READ
+prestations   WRITE  READ
+personnel     WRITE  NONE
+compte        WRITE  NONE
+lignes lues : 11
+
+== M17 — contrôleurs Pro qui déclarent une capacité : valeur et nombre
+      2 "agenda"
+      1 "clients"
+      1 "compte"
+      2 "demandes"
+      2 "devis"
+      2 "personnel"
+      1 "prestations"
+      1 "prix"
+      4 "salle"
+
+== M18 — navigation de l'app Pro
+37:  to: string;
+49:    { to: "/", label: t("venue.ui.nav.dashboard"), end: true },
+50:    { to: VENUES_PATH, label: t(venuesLabelKey(count)) },
+51:    { to: REQUESTS_PATH, label: t("venue.ui.nav.requests") },
+52:    { to: CALENDAR_PATH, label: t("venue.ui.nav.calendar") },
+53:    { to: BOOKINGS_PATH, label: t("venue.ui.nav.bookings") }
+
+== M19 — éléments du menu de compte
+31:    { key: "add-venue", label: t("venue.ui.list.new"), onSelect: () => navigate(NEW_VENUE_PATH) },
+32:    { key: "settings", label: t("account.ui.menu.settings"), onSelect: () => navigate(ACCOUNT_PATH) },
+33:    { key: "logout", label: t("auth.ui.header.logout"), onSelect: () => void logout(), destructive: true }
+
+== M20 — sections de la page Compte (titres h2)
+115:      <h2>{t("account.ui.profile.title")}</h2>
+246:      <h2>{t("account.ui.email.title")}</h2>
+346:      <h2>{hasPassword ? t("account.ui.password.titleChange") : t("account.ui.password.titleDefine")}</h2>
+462:      <h2>{t("account.ui.deletion.title")}</h2>
+
+== M21 — emailVerified lu par l'app Pro, hors tests
+apps/pro/src/test-support/client-doubles.ts
+
+== M22 — ce que K-17 rend (StaffSessionStateDTO)
+export interface StaffSessionStateDTO {
+  enabled: boolean;
+  member: StaffMemberDTO | null;
+  knownMembers: StaffKnownMemberDTO[];
+}
+
+== M23 — fichiers de design, de maquette ou .fig hors node_modules et hors docs/preuves et docs/history
+0
+
+== M24 — tailles de référence (lignes) d'écrans Pro existants
+  129 apps/pro/src/auth/login-page.tsx
+  137 apps/pro/src/admin/venue-queue-page.tsx
+  252 apps/pro/src/admin/deletion-requests-page.tsx
+  233 apps/pro/src/admin/venue-review-page.tsx
+   31 apps/pro/src/admin/admin-shell.tsx
+  559 apps/pro/src/account/account-settings-page.tsx
+   55 apps/pro/src/auth/require-admin.tsx
+ 1396 total
+
+== M25 — lot de référence ADM-2 (D350) : commits qui le portent (premiers)
+5951b2c docs(rang-52): D350 - la cloture dans les trois fichiers d'autorite : section D350, etat a la cloture du rang 52, ordre des rangs (RANG 52 CLOS, RANG 53 en attente), registre, invariant des ecrans /admin, reports du backlog ; passe D277 (deux sens), controle de fin de lot, audit de secrets d et son tri
+c621d5d docs(rang-52): D350 - les pieces de la campagne (adm2 en trois passes, adm1 en deux, neuf campagnes existantes), des six portes (seconde passe, verte), de la seconde passe e2e, du masquage, de l'audit de secrets c et de son tri, les gestes de Ko
+ee211b1 docs(rang-52): D350 - extension 6 de la table d'ouverture, SEULE (la troisieme passe de neutralize-r37.py)

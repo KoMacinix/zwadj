@@ -1,0 +1,16 @@
+D358 — tri différentiel de l'audit de secrets « a » (avant le versement de la consigne, de la lecture adverse et des mesures).
+
+Instrument : python3 -I -X utf8 neutralisation/audit-secrets.py --sortie docs/preuves/D358/audit-secrets-d358a.txt (terminé ; calibration : 5 bras sur 5, 0 manqué ; 227 fichiers exclus par l'identité de leurs octets).
+Procédure du tri : python3 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D357/audit-secrets-d357c.txt docs/preuves/D358/audit-secrets-d358a.txt --voir (calibrée à chaque lancement : négatif 0 sur 0, positif 2 sur 2).
+
+Ce que l'audit a parcouru (D290) : 6 553 contextes d'alerte lus dans la nouvelle sortie, contre 6 545 dans la précédente. Alertes ABSENTES de la précédente : 8 — ventilation : valeur-nommee-secrete 5 · url-avec-identifiants 1 · mot-de-passe 1 · jeton 1.
+
+Contexte lu pour chacune (lignes 14420, 14422, 15228 à 15238 de la sortie « a ») : aucune n'est dans un fichier de ce lot. Ce sont des pièces de D357, DÉJÀ versées et déjà triées par docs/preuves/D357/tri-audit-d357c.txt, que cette nouvelle sortie lit sous un autre contexte :
+  · 2 « valeur-nommee-secrete » dans D357/controle-fin-de-lot.txt : des lignes de console du contrôle de fin de lot (« rotation du secret : <2 car. masques>, 3, 16, 4] »), le nom de la variable et des compteurs, valeur masquée.
+  · 1 « url-avec-identifiants » et 1 « mot-de-passe » dans D357/tri-audit-d357c.txt : la description du tri de D357 (chaîne d'essai « u:p@localhost » factice, titres de journaux), valeur masquée.
+  · 3 « valeur-nommee-secrete » dans D357/tri-audit-d357c.txt : les lignes d'une procédure pour Ko (« $secret = ... »), noms et gabarits, valeur masquée ou absente.
+  · 1 « jeton » dans D357/tri-audit-d357c.txt : la description des 258 liens d'e-mail masqués des journaux e2e de D357.
+Aucune alerte dans consigne.md, lecture-adverse.md, mesures-cadrage.* ni les deux scripts de mesure.
+
+Verdict : 0 valeur réelle, 8 alertes toutes expliquées (8 pièces de D357 relues sous un autre contexte). Le contrôle dédié « 0 valeur réelle » (aucune-valeur-reelle.py) n'est pas rejoué : aucun journal à valeurs réelles dans cette session (aucune valeur de secret lue ni imprimée).
+Ce tri est écrit AVANT le versement de la sortie scellée « a ».
