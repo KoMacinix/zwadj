@@ -184,17 +184,17 @@ cible("P-8. ⛔ MP-10 — les PAIRES (« 1122 », « 6677 ») ne sont plus des P
 
 # ── H — MP-11, R-2 : le HACHEUR (HMAC-SHA-256 avec un secret HORS base, à temps constant, un calcul par chemin).
 cible("H-1. ⛔ MP-11 — le HMAC n'emploie plus le SECRET (une clé fixe) : tous les PIN se cassent hors ligne en une seconde, et le haché ne dépend plus du secret", HACHEUR,
-      r'''    return createHmac("sha256", this.secret).update(pin).digest();''', r'''    return createHmac("sha256", "cle-fixe").update(pin).digest();''', ["hacheur", "int-pin"])
+      r'''    return createHmac("sha256", this.secret).update(JSON.stringify([STAFF_PIN_HMAC_LABEL, memberId, pin])).digest();''', r'''    return createHmac("sha256", "cle-fixe").update(JSON.stringify([STAFF_PIN_HMAC_LABEL, memberId, pin])).digest();''', ["hacheur", "int-pin"])
 cible("H-2. ⛔ MP-11 — le haché stocké est rendu en base64 au lieu de l'hexadécimal (la base et le magasin ne parlent plus le même format)", HACHEUR,
-      r'''    return this.digest(pin).toString("hex");''', r'''    return this.digest(pin).toString("base64");''', ["hacheur"])
+      r'''    return this.digest(memberId, pin).toString("hex");''', r'''    return this.digest(memberId, pin).toString("base64");''', ["hacheur"])
 cible("H-3. ⛔ MP-11 — un haché MAL FORMÉ (longueur différente) est ACCEPTÉ au lieu d'être refusé", HACHEUR,
       r'''    if (lu.length !== calcule.length) return false;''', r'''    if (lu.length !== calcule.length) return true;''', ["hacheur"])
 cible("H-4. ⛔ MP-11 — la comparaison des hachés n'est plus À TEMPS CONSTANT (`===` sur des chaînes)", HACHEUR,
       r'''    return timingSafeEqual(calcule, lu);''', r'''    return calcule.toString("hex") === stored;''', ["sources"])
 cible("H-5. ⛔ R-3 — le chemin FACTICE ne calcule plus de HMAC (un refus de la connexion par PIN ne coûte plus la même chose qu'une vérification)", HACHEUR,
-      r'''    timingSafeEqual(this.digest(pin), FACTICE);''', r'''    timingSafeEqual(FACTICE, FACTICE);''', ["hacheur"])
+      r'''    timingSafeEqual(this.digest(memberId, pin), FACTICE);''', r'''    timingSafeEqual(FACTICE, FACTICE);''', ["hacheur"])
 cible("H-6. ⛔ MP-11 — la vérification compare le haché du PIN présenté à un AUTRE PIN (le PIN est retourné)", HACHEUR,
-      r'''    const calcule = this.digest(pin);''', r'''    const calcule = this.digest([...pin].reverse().join(""));''', ["hacheur"])
+      r'''    const calcule = this.digest(memberId, pin);''', r'''    const calcule = this.digest(memberId, [...pin].reverse().join(""));''', ["hacheur"])
 
 # ── E — R-4 : l'ÉTAT du PIN (UNE règle, `etatDuPin`).
 cible("E-1. ⛔ R-4 — le compteur AU PLAFOND ne verrouille plus le PIN (seul le verrou posé compte)", ETAT,
@@ -252,17 +252,17 @@ cible("K-2. ⛔ K-23 — le client d'API envoie la connexion par PIN en `PUT`", 
 
 # ── S — K-23 : le SERVICE de la connexion par PIN (l'ordre est la règle ; UN refus, UN corps, UN coût).
 cible("S-1. ⛔ R-3 — la couche ÉTEINTE refuse SANS le calcul de HMAC factice (le coût diffère de celui d'un PIN faux)", SERVICE,
-      r'''    if (layer === null || layer.enabledAt === null) return this.refuserLePin(input.pin);''', r'''    if (layer === null || layer.enabledAt === null) throw identifiantsRefuses();''', ["service"])
+      r'''    if (layer === null || layer.enabledAt === null) return this.refuserLePin(input.memberId, input.pin);''', r'''    if (layer === null || layer.enabledAt === null) throw identifiantsRefuses();''', ["service"])
 cible("S-2. ⛔ MP-2 — SANS cookie d'appareil, la réservation est DEMANDÉE quand même (un porteur du seul Bearer consomme les essais d'un membre)", SERVICE,
-      r'''    if (member === null || !admis || cookies.devices.length === 0) return this.refuserLePin(input.pin);''', r'''    if (member === null || !admis) return this.refuserLePin(input.pin);''', ["service", "int-pin"])
+      r'''    if (member === null || !admis || cookies.devices.length === 0) return this.refuserLePin(input.memberId, input.pin);''', r'''    if (member === null || !admis) return this.refuserLePin(input.memberId, input.pin);''', ["service", "int-pin"])
 cible("S-3. ⛔ R-3 — un membre DÉSACTIVÉ ou au temporaire expiré n'est plus refusé par `etatDuCompte` (tout membre existant passe)", SERVICE,
       r'''    const admis = etat === StaffAccountState.ACTIVE || etat === StaffAccountState.MUST_CHANGE_PASSWORD;
     if (member === null''', r'''    const admis = etat !== null;
     if (member === null''', ["service", "int-pin"])
 cible("S-4. ⛔ R-3 — un essai NON réservé refuse SANS le calcul de HMAC factice", SERVICE,
-      r'''    if (!reservation.reserved) return this.refuserLePin(input.pin);''', r'''    if (!reservation.reserved) throw identifiantsRefuses();''', ["service"])
+      r'''    if (!reservation.reserved) return this.refuserLePin(input.memberId, input.pin);''', r'''    if (!reservation.reserved) throw identifiantsRefuses();''', ["service"])
 cible("S-5. ⛔ MP-1 — le service vérifie le PIN contre un autre argument (le PIN et le haché lu s'échangent)", SERVICE,
-      r'''    if (!this.pins.verify(input.pin, reservation.pinHash)) {''', r'''    if (!this.pins.verify(reservation.pinHash, input.pin)) {''', ["service"])
+      r'''    if (!this.pins.verify(member.id, input.pin, reservation.pinHash)) {''', r'''    if (!this.pins.verify(member.id, reservation.pinHash, input.pin)) {''', ["service"])
 cible("S-6. ⛔ MP-15 — un PIN FAUX n'est plus CONSIGNÉ (ni compte d'échecs, ni verrou au troisième)", SERVICE,
       r'''      await this.store.recordPinFailure({ actor: user, memberId: input.memberId, failedCount: reservation.failedCount, expectedPinHash: reservation.pinHash });''',
       r'''      void reservation.failedCount;''', ["service", "int-pin"])
@@ -291,24 +291,24 @@ cible("S-11. ⛔ K-23 — la réponse de la connexion par PIN pose un cookie d'A
 
   /** Le refus d'un PIN''', ["service"])
 cible("S-12. ⛔ K-14 — l'activation rend le PIN d'un AUTRE tirage que celui dont le haché est stocké", SERVICE,
-      r'''      pinHash: this.pins.hash(pin),
+      r'''      pinHash: this.pins.hash(memberId, pin),
       sessionTokenHash: this.tokens.hash(sessionToken),
-      deviceTokenHash''', r'''      pinHash: this.pins.hash(this.pins.generate()),
+      deviceTokenHash''', r'''      pinHash: this.pins.hash(memberId, this.pins.generate()),
       sessionTokenHash: this.tokens.hash(sessionToken),
       deviceTokenHash''', ["service", "int-emission"])
 cible("S-13. ⛔ K-15 — la connexion rend le PIN même quand le magasin n'en a PAS installé de neuf (un PIN montré qui n'est pas celui qui est stocké)", SERVICE,
       r'''pin: opened.pinIssued ? pin : null },''', r'''pin },''', ["service", "int-emission"])
 cible("S-14. ⛔ K-15 — la connexion installe le haché d'un AUTRE tirage que le PIN qu'elle rend", SERVICE,
       r'''      expectedPasswordHash: reservation.passwordHash,
-      newPinHash: this.pins.hash(pin),''', r'''      expectedPasswordHash: reservation.passwordHash,
-      newPinHash: this.pins.hash(this.pins.generate()),''', ["service", "int-emission"])
+      newPinHash: this.pins.hash(member.id, pin),''', r'''      expectedPasswordHash: reservation.passwordHash,
+      newPinHash: this.pins.hash(member.id, this.pins.generate()),''', ["service", "int-emission"])
 
 cible("S-15. ⛔ K-18 — le changement de mot de passe rend le PIN même quand le magasin n'en a PAS installé de neuf", SERVICE,
       r'''pin: changed.pinIssued ? pin : null }, cookies: {} };''', r'''pin }, cookies: {} };''', ["service", "int-emission"])
 cible("S-16. ⛔ K-18 — le changement de mot de passe installe le haché d'un AUTRE tirage que le PIN qu'il rend", SERVICE,
       r'''      newPasswordHash,
-      newPinHash: this.pins.hash(pin)''', r'''      newPasswordHash,
-      newPinHash: this.pins.hash(this.pins.generate())''', ["service", "int-emission"])
+      newPinHash: this.pins.hash(staff.memberId, pin)''', r'''      newPasswordHash,
+      newPinHash: this.pins.hash(staff.memberId, this.pins.generate())''', ["service", "int-emission"])
 
 # ── R — MP-1, MP-2 : la RÉSERVATION d'un essai (UNE instruction, toutes ses conditions).
 cible("R-1. ⛔ MP-1 — la réservation ne verrouille plus la ligne (`FOR UPDATE OF m` retiré) : vingt requêtes parallèles comptent plus de trois essais", MAGASIN,
