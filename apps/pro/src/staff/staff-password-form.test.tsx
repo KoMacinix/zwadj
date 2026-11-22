@@ -106,6 +106,8 @@ describe("le changement OBLIGATOIRE", () => {
     const bouton = screen.getByRole("button", { name: T.password.submit });
     fireEvent.click(bouton);
     fireEvent.click(bouton);
+    // un `submit` direct contourne le bouton désactivé (Entrée dans un champ, un script) : le formulaire n'envoie qu'UNE requête à la fois
+    fireEvent.submit(document.querySelector("form") as HTMLFormElement);
     await waitFor(() => expect(staff.count("changePassword")).toBe(1));
     await act(async () => release());
     await elementAttendu(app);

@@ -238,6 +238,12 @@ describe("le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier m
     expect(draftOwnerOf(staffLayerReducer(a, { type: "owner", ownerId: "compte-2" }))).not.toBe(draftOwnerOf(a));
     expect(draftOwnerOf(staffLayerReducer(a, { type: "lock" }))).not.toBe(draftOwnerOf(a));
   });
+  it("⛔ deux comptes communs, le MÊME membre et la même époque : deux propriétaires (le brouillon d'un compte n'est jamais rendu à un autre, D345)", () => {
+    const unCompte = (compte: string) => staffLayerReducer(initialStaffState(compte), { type: "read", dto: stateDto({ member: A }) });
+    expect(unCompte("compte-1").lastMemberId).toBe(unCompte("compte-2").lastMemberId);
+    expect(unCompte("compte-1").epoch).toBe(unCompte("compte-2").epoch);
+    expect(draftOwnerOf(unCompte("compte-1"))).not.toBe(draftOwnerOf(unCompte("compte-2")));
+  });
   it("⛔ le 401 (et plus tard l'inactivité) NE change PAS le propriétaire : le même membre retrouve son brouillon (DR5)", () => {
     const a = after({ type: "read", dto: stateDto({ member: A }) });
     const refuse = staffLayerReducer(a, { type: "refused" });

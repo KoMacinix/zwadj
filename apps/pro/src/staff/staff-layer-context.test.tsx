@@ -232,10 +232,17 @@ describe("« Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303)", () =>
     renderStaffApp({ staff, app: <Probe />, gated: false });
     await waitFor(() => expect(phase()).toBe("active"));
     staff.failNext("logout", new NetworkError());
+    let erreurDuVerrou: unknown = null;
     await act(async () => {
-      await layer.lock();
+      try {
+        await layer.lock();
+      } catch (e) {
+        erreurDuVerrou = e;
+      }
       await new Promise<void>((resolve) => setTimeout(resolve, 20));
     });
+    // l'échec de K-16 n'est PAS remonté à l'appelant : le verrou local tient, ce n'est pas une erreur du geste
+    expect(erreurDuVerrou).toBeNull();
     expect(staff.sessionMemberId).toBe(m.id);
     expect(phase()).toBe("entry");
     expect(layer.gateOpen).toBe(false);
