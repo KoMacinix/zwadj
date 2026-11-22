@@ -1,0 +1,31 @@
+D357 — controle de fin de lot (D288, D328, D334 item 5), ecrit APRES la poussee (comme D356) ; releves rejoues sur la tete 7992745 poussee.
+
+1. Premier commit du lot = la table d'ouverture SEULE : `git show --name-only c13867a` -> docs/preuves/D357/table-ouverture.md, un seul fichier. VERIFIE.
+2. `git diff d842d34..7992745 --name-only` : 133 fichiers ; chaque fichier est declare dans la table (chemins COMPLETS, sections B et extensions 1 a 4) ; les trois fichiers d'autorite y sont declares en section B (sans « / » dans leur chemin). Non declares : 0. Declares mais absents du diff : apps/api/test/int/staff-pin.int-spec.ts (declare par prudence parmi les suites qui appellent l'oracle, finalement inchange) et docs/preuves/D357/controle-fin-de-lot.txt (ce fichier, commite apres).
+3. La sortie de la lecture adverse (docs/preuves/D357/lecture-adverse/) entre dans 10d7250, ANTERIEUR a tout .md d'autorite (7992745). VERIFIE par l'ordre de `git log --first-parent`.
+4. [D334, item 5] Le commit des pieces de rouge (2dba644) PRECEDE le premier commit de code (1b18844). VERIFIE par l'ordre de `git log --first-parent`. Chaque piece porte l'empreinte sha256 des fichiers de test joues ; 4 fichiers de test changes depuis (declares dans corrections-tests-apres-rouges.txt).
+5. Extensions de la table : chacune en commit propre AVANT le fichier qu'elle couvre (1 : 213e3e6 avant 10d7250 ; 2 : add4472 avant 2dba644 ; 3 : 3274392 avant 197e024 ; 4 : fac69f5 avant 7febe82). VERIFIE.
+6. Table recopiee dans ZWADJ_CONTINUITE.md a l'IDENTIQUE de table-ouverture.md : VERIFIE (comparaison octet a octet apres normalisation des fins de ligne, 19 693 caracteres de part et d'autre).
+7. local et origin/main sur le MEME SHA apres push puis fetch :
+   local  799274545c15d4acf914713a43afa4eedda95bf8
+   origin 799274545c15d4acf914713a43afa4eedda95bf8
+   arbre propre : 1 ligne(s) ; stash : 0
+
+8. Deuxieme releve de la passe D277 (APRES les annotations ; calibrage : « D356 » trouve, « zzzqqq » = 0) :
+caractères aplatis examinés : 4934367 sur 4 fichiers
+calibrage positif (D356) : [0, 14, 339, 16] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 369
+calibrage négatif : [0, 0, 0, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 0
+A1 S-271 (le HMAC sur le PIN seul) : [0, 3, 9, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 12
+A2 « PIN seul » : [0, 1, 8, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 9
+A3 « ne réémet » : [0, 3, 9, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 12
+A4 « RÉÉMET » : [0, 3, 10, 1] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 14
+A5 rotation du secret : [0, 3, 16, 4] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 23
+A6 invalide tous les PIN : [0, 0, 2, 1] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 3
+A7 « deux membres de même PIN » / « même haché » : [0, 2, 14, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 16
+A8 RANG 59 en attente : [0, 2, 5, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 7
+A9 compteur TRENTE-HUIT : [0, 2, 12, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 14
+B1 « un lot de code PEUT s'ouvrir » / « peut s'ouvrir » : [0, 10, 81, 1] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 92
+B2 « avant L36-4 » / « candidat … L36-4 » : [0, 8, 52, 14] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 74
+B3 « geste de Ko » du secret : [0, 2, 15, 1] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 18
+
+Lecture du deuxieme releve : les comptes MONTENT parce que les textes neufs de D357 citent les phrases qu'ils invalident. Les occurrences d'avant sont toutes traitees : S-271 (annotee « REFUSEE » dans CONTINUITE), S-277 et la limite « (2) La rotation ne reemet pas » (annotees), l'invariant de D356 (annote dans AGENTS), l'entree de backlog de la rotation (cochee et annotee), « RANG 59 : EN ATTENTE » (barre dans l'ordre des rangs ; l'etat du rang 58 est barre avec la liste de ses phrases perimees), le geste de Ko du § 8 de D356 (annote « FAIT »), le point 8 du cadrage D340 « a ecrire dans la procedure de mise en service » (annote « FAIT »). B1 (« peut s'ouvrir ») : 92 occurrences, INCHANGE — le lot n'ajoute aucune permission ; le rang 60 est « EN ATTENTE DE CADRAGE DU RELECTEUR ».
