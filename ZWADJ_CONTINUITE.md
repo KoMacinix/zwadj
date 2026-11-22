@@ -2821,7 +2821,244 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ **RANG 58 : CLOS SUR LE CODE (D356, 21/11/2026) — L36-3b, le PIN du personnel côté serveur : tiré (quatre chiffres, liste fermée de 210 PIN triviaux, aléa du système), haché en HMAC-SHA-256 avec un secret HORS base (`STAFF_PIN_HMAC_SECRET`, obligatoire partout), rendu UNE fois (`no-store`) par K-14, K-15 et K-18, effacé par K-21 et K-22 ; K-23 `POST /pro/staff/pin-login` : un refus, un corps, un coût ; la tentative se RÉSERVE en une instruction avant d'être vérifiée (vingt requêtes parallèles = trois comptées) ; le verrou se pose au troisième ÉCHEC, sur CE PIN ; l'ouverture est CONDITIONNÉE sous verrou (haché lu, verrou nul, échéance, appareil re-vérifié, tout annulé sinon) ; quatre lignes de journal (`staff.pin_login`, `staff.pin_login_failed`, `staff.pin_lock`, `staff.pin_unlock`) et `quote.promote` qui porte le membre** : lot de **CODE** (il compte, D283), **sans migration, sans écran, sans code d'erreur neuf**, méthode RENFORCÉE sous la pause (DR1 de D336) ; **les rouges précèdent le code** (pièces des rouges `107547b` < premier commit de code `4f18431`) ; `neutralize-r58.py` **106 gardes mordues sur 106**, 0 muette, 0 non mesurée, toutes lues en `AssertionError` ; les six portes à 0 dès la première passe sur secteur ; l'e2e : deux passes vertes de suite (109 passés + 1 ignoré chacune) ; compteur POUR MÉMOIRE **TRENTE-SEPT → TRENTE-HUIT** (la limite de cinq reste SUSPENDUE par Ko ; **aucune certification, aucune marque**) ; **S-252 à S-268 (D355) ratifiées par adoption ; S-269 à S-282 sont à ratifier** ; **le geste de Ko est NÉCESSAIRE : sans `STAFF_PIN_HMAC_SECRET` dans `apps/api/.env`, l'API refuse de démarrer sur son poste** (`docs/preuves/D356/secret-pin-ko.md`) ; la pause du paiement en ligne (E3 et R1) est **inchangée** ; ⛔ la MFA et la relecture du rôle en base **bloquent toujours tout déploiement** ; `ZWADJ_CONTINUITE.md`, « ÉTAT À LA CLÔTURE DU RANG 58 (D356) » et section D356.
 
-⇒ **RANG 59 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 58, § 4) : **L36-4, les écrans du personnel** (le verrouillage, la saisie masquée du PIN, le choix du membre, la gestion des membres) — **pas arbitré** : le rang 59 n'est **pas** nommé par la session. Ce que L36-4 devra mesurer, hérité de D345 et de D356 : le brouillon du parcours « Nouvelle réservation » à l'écran de verrouillage et au changement de membre, « si une AUTRE personne se connecte », et le PIN rendu UNE fois à l'écran (jamais affiché deux fois, jamais en cache).
+⇒ ~~**RANG 59 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D357, 21/11/2026 : **PÉRIMÉ** — le rang 59 est arbitré par Ko (adoption de la consigne du 21/11/2026) et CLOS SUR LE CODE, voir juste dessous ; le candidat L36-4 ci-après devient celui du RANG 60. Barré avec son motif, pas effacé, D276.)* *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 58, § 4) : **L36-4, les écrans du personnel** (le verrouillage, la saisie masquée du PIN, le choix du membre, la gestion des membres) — **pas arbitré** : le rang 59 n'est **pas** nommé par la session. Ce que L36-4 devra mesurer, hérité de D345 et de D356 : le brouillon du parcours « Nouvelle réservation » à l'écran de verrouillage et au changement de membre, « si une AUTRE personne se connecte », et le PIN rendu UNE fois à l'écran (jamais affiché deux fois, jamais en cache).
+
+⛔ **ARBITRÉ LE 21/11/2026 PAR KO — LE RANG 59 (D357)** : adoption, tel quel, de la consigne du relecteur du 21/11/2026 « RANG 59 — DEUX FINITIONS DU PIN AVANT LES ÉCRANS : LE HACHÉ LIÉ AU MEMBRE, ET LA ROTATION DU SECRET PAR EFFACEMENT » — **texte verbatim versé : `docs/preuves/D357/consigne.md`** (première écriture des arbitrages, D295). Ce que la consigne décide, en une lecture :
+- **[1 a] Le rang 59 = deux finitions de L36-3b, AVANT L36-4** (réponse de Ko à la question de D356 : AVANT) : lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE TRENTE-HUIT → TRENTE-NEUF à la clôture), **chemin d'identité : méthode RENFORCÉE** sous la pause de certification. **Numéro D357**, pris en LISANT le registre (dernier : D356).
+- **[1 b] S-269 à S-282 (D356) sont RATIFIÉES par adoption, SAUF S-271** (R-1).
+- **[1 c] La rotation du secret se fait par EFFACEMENT** : on ne peut pas « réémettre » un PIN que personne n'a vu ; effacer oblige chaque membre à se reconnecter une fois par mot de passe, et K-15 lui donne alors un PIN neuf (comportement déjà codé : « PIN neuf si absent »).
+- **[R-1] S-271 REFUSÉE** (constat du relecteur au dépôt, `staff-pin-hasher.ts` l. 29, `update(pin)`) : le haché ne dépendait que du PIN, donc deux membres de même PIN avaient le même haché, visible de qui lit la base sans le secret. Le HMAC porte sur une entrée qui LIE le membre (identifiant et PIN, encodage sans ambiguïté, motif écrit) ; **rouge d'abord** ; le temps constant et le compteur atomique de D356 restent entiers ; **aucune migration** ; la base de développement de Ko n'est pas écrite.
+- **[R-2] Le script de rotation** (patron `admin:promote` de D349 : `--dry-run`, refus sans confirmation, une ligne de journal d'acteur `SCRIPT`) efface les cinq colonnes du PIN de TOUS les membres et révoque les sessions ouvertes par PIN **s'il en existe une notion (sinon, le dire)** ; la procédure pas à pas pour Ko ; **jamais joué sur la base de Ko** ; le commentaire d'`env.ts` mis à jour.
+- **[R-3, R-4]** aucun écran, rien dans `apps/pro` ni `apps/client`, aucun contrat d'API neuf, aucun montant ; **hors lot** : L36-4 (candidat du rang 60), le recours d'un Manager seul, la réactivation et le changement de rôle, l'évaluation de PIN faibles hors de la liste fermée, le coût d'un HMAC de plus par connexion.
+- **[3, 4] La forme et la fin** : comme D356 (table d'ouverture seule au premier commit, extensions avant leurs fichiers, lecture adverse avant tout `.md` d'autorité, règle des portes commitée avant, les rouges AVANT le code, `neutralize-r59.py`, `lancer-touchees.py`, journaux masqués, audits de secrets, six portes après la dernière modification, **deux passes e2e vertes de suite**, contrôle de fin de lot, push puis fetch).
+
+⇒ **RANG 59 : CLOS SUR LE CODE (D357, 21/11/2026) — deux finitions du PIN : (R-1) le haché du PIN LIE LE MEMBRE (le HMAC porte sur `JSON.stringify(["zwadj.staff-pin.v2", identifiant du membre, PIN])` ; l'activation tire l'identifiant d'avance par `allocateMemberId` ; K-23 vérifie avec l'identifiant LU EN BASE ; le refus factice paie le même calcul) ; (R-2) la rotation du secret par EFFACEMENT : `pnpm --filter @zwadj/api run staff:rotate-pins` (`--dry-run`, `--confirmer <nom de la base>`, UNE ligne `staff.pin_rotate` d'acteur `SCRIPT` dans la transaction, aucune session ni aucun appareil touché)** : lot de **CODE** (il compte, D283) : compteur POUR MÉMOIRE **TRENTE-HUIT → TRENTE-NEUF** (la limite de cinq reste SUSPENDUE par Ko ; **aucune certification, aucune marque**) ; **aucune migration, aucun écran, aucun contrat d'API neuf, rien du chemin de l'argent** ; les six portes à 0 dès la première passe (api 96 / 1 772, intégration 65 / 1 017, e2e 109 passés + 1 ignoré, **deux passes vertes de suite**) ; `neutralize-r59.py` **34 sur 34** ; les quatre campagnes touchées rejouées en entier. ⇒ Détail : « ÉTAT À LA CLÔTURE DU RANG 59 (D357) » et section D357.
+
+⇒ **RANG 60 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 59, § 4) : **L36-4, les écrans du personnel** (le verrouillage, la saisie masquée du PIN, le choix du membre, la gestion des membres) — **pas arbitré** : le rang 60 n'est **pas** nommé par la session. Ce que L36-4 devra mesurer, hérité de D345, de D356 et de D357 : le brouillon du parcours « Nouvelle réservation » à l'écran de verrouillage et au changement de membre ; le PIN rendu UNE fois à l'écran (jamais affiché deux fois, jamais en cache) ; **et ce que le personnel voit après une rotation du secret** (`docs/preuves/D357/rotation-secret-pin-ko.md` dit l'API, pas l'écran).
+
+⛔ **TABLE D'OUVERTURE DU RANG 59 (D357), recopiée à l'IDENTIQUE de `docs/preuves/D357/table-ouverture.md`** (premier commit du lot, `c13867a`, SEUL ; extension 1 `213e3e6`, extension 2 `add4472`, extension 3 `3274392`, extension 4 `fac69f5`, chacune en commit propre AVANT le fichier qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les QUATRE extensions) :
+
+~~~~markdown
+# D357 — rang 59 — table d'ouverture
+
+Lot : **deux finitions de L36-3b, avant les écrans — (R-1) le haché du PIN LIÉ AU MEMBRE : le HMAC ne porte plus sur le PIN seul mais sur une entrée qui contient l'identifiant du membre et le PIN, dans un encodage sans ambiguïté ; (R-2) la rotation du secret du PIN PAR EFFACEMENT : un script (patron `admin:promote`, D349 : `--dry-run`, refus sans confirmation, UNE ligne de journal d'acteur `SCRIPT`) qui efface `pin_hash`, `pin_generated_at`, `pin_expires_at`, `pin_failed_count` et `pin_locked_at` de TOUS les membres, la procédure pas à pas pour Ko, le commentaire d'`env.ts` mis à jour** — consigne du relecteur « RANG 59 — DEUX FINITIONS DU PIN AVANT LES ÉCRANS » du 21/11/2026, adoptée par Ko telle quelle (`docs/preuves/D357/consigne.md`, versée dans le commit suivant). Lot de **CODE**, **chemin d'identité**, méthode **RENFORCÉE** (R-3 de D340), sous la pause de certification (Ko, 22/10/2026) ; il **compte** (D283) : compteur POUR MÉMOIRE TRENTE-HUIT → TRENTE-NEUF à la clôture.
+
+- **SHA de départ** : `d842d348e5e057bee1ac7e91f10c9d0c8d261e51` (clôture de D356). `HEAD` = `origin/main` après `git fetch` (les deux sur ce SHA), arbre propre (`git status --porcelain` : 0 ligne), aucun stash (0 ligne), branche `main`.
+- **Numéro** : D357 — pris en lisant le registre de `ZWADJ_CONTINUITE.md` : 311 lignes `| Dnnn |` (expression `^\| D(\d+) \|`), dernier numéro **356** ; `D357` ne figure dans aucun des quatre fichiers d'autorité (compte sur le texte APLATI : 0, 0, 0, 0 ; caractères aplatis examinés : 4 879 225 ; calibré sur `D356`, qui rend 0, 9, 324 et 13). **S-283** est le premier numéro de décision de la session (le plus grand `S-nnn` relevé est S-282, 1 440 occurrences examinées ; S-283 : 0, 0, 0, 0 ; calibré sur `S-282`, qui rend 0, 1, 6 et 0). **S-269 à S-282 (D356) sont ratifiées par adoption, SAUF S-271, REFUSÉE** (consigne, § 1 b et R-1).
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 58 CLOS (D356) ; compteur POUR MÉMOIRE TRENTE-HUIT ; « RANG 59 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; `origin/main` = `d842d34` ; arbre propre, sans stash, sur `main` ; **aucun écart**. Lus : `CLAUDE.md` et `AGENTS.md` (importés, en entier), `ZWADJ_CONTINUITE.md` (le bloc « ÉTAT À LA CLÔTURE DU RANG 58 », l'ordre des rangs, le registre), et, dans le code, `staff-pin-hasher.ts`, `staff-session.service.ts`, `staff-store.types.ts`, `promote-first-admin.ts`, `first-admin.ts`, `admin-audit.ts`, `env.ts`.
+- **Poste à l'ouverture** (21/11/2026, 18:28) : **sur secteur** (`BatteryStatus` = 2, charge 100 %), RAM libre 7 499 Mo, `chrome` 0, `headless_shell` 0, `node` 0, Docker 29.8.0 lancé (`zwadj-db` « Up 29 hours »), ports 3100, 3101, 5273 et 5274 libres. **Le NOM `STAFF_PIN_HMAC_SECRET` figure 1 fois dans `apps/api/.env`** (compte seul, aucune valeur lue) : le geste de D356 est FAIT, aucun geste de Ko n'est nécessaire de ce côté.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 59 = deux finitions de L36-3b, AVANT L36-4 ; lot de code, chemin d'identité, méthode RENFORCÉE ; **1 b** — S-269 à S-282 ratifiées par adoption sauf S-271 ; **1 c** — la rotation du secret se fait par EFFACEMENT (on ne réémet pas un PIN que personne n'a vu : chaque membre se reconnecte une fois par mot de passe, et K-15 lui donne un PIN neuf — comportement déjà codé : « PIN neuf si absent ») ; **R-1** — S-271 REFUSÉE : `staff-pin-hasher.ts`, ligne 29, `createHmac("sha256", this.secret).update(pin)` ne dépend que du PIN, donc deux membres de même PIN ont le même haché ; le correctif lie le membre (identifiant et PIN, encodage sans ambiguïté, motif écrit) ; rouge d'abord ; le temps constant et le compteur atomique de D356 restent entiers ; **aucune migration** (les PIN de développement existants deviennent invérifiables, ce qui équivaut à un effacement : à dire) ; **R-2** — le script de rotation (patron `admin:promote`), la procédure pour Ko, jamais joué sur la base de Ko, le commentaire d'`env.ts` ; **R-3** — aucun écran, rien dans `apps/pro` ni `apps/client`, aucun contrat d'API neuf, aucun montant ; **R-4** — hors lot : L36-4 (candidat du rang 60), le recours d'un Manager seul, la réactivation et le changement de rôle, l'évaluation de PIN faibles hors de la liste fermée, le coût d'un HMAC de plus par connexion.
+- **Relevé du code, par lecture, avant d'écrire** : **(a) le défaut de R-1 est celui que la consigne cite** : `staff-pin-hasher.ts:29` ne passe que `pin` à `update` ; les trois chemins (`hash`, `verify`, `verifyAgainstDummy`) passent par `digest(pin)`. **(b) l'identifiant du membre n'existe PAS encore quand l'activation hache le PIN** : `PrismaStaffStore.activate` insère le membre avec `id` par défaut `uuidv7()` de la base (`schema.prisma`, `ProStaffMember.id`), et `StaffSessionService.activate` calcule `pinHash` AVANT l'appel. La connexion (K-15) et le changement de mot de passe (K-18) connaissent `member.id` / `staff.memberId`. Le correctif de l'activation est donc une **décision de la session** (S-283) : le port reçoit une méthode qui rend un identifiant frais tiré par la base (`SELECT uuidv7()`), et `ActivateInput` reçoit `memberId` que l'`INSERT` écrit — l'identifiant reste un UUIDv7 produit par la base. **(c) K-23 vérifie avec l'identifiant lu EN BASE** (`member.id`), pas avec la chaîne du corps de la requête (un UUID en majuscules est accepté par le schéma et par `::uuid` : hacher la chaîne reçue refuserait le bon PIN) — **garde posée**, pas un rouge. **(d) le refus factice** (`refuserLePin`) doit payer le MÊME calcul : il reçoit l'identifiant demandé. **(e) la notion de « session ouverte par PIN » n'existe pas** : `pro_staff_sessions` ne porte ni mode d'ouverture ni raison d'ouverture (`id`, `member_id`, `device_id`, `token_hash`, dates, `end_reason` de FIN) : le script ne révoque **aucune** session et le dit (R-2, « sinon, dis-le »). **(f) les aides d'intégration calculent le haché à la main** (`hacherPin` de `staff-helpers.ts`, l'ORACLE, indépendant du hacheur, D356) : elles prennent l'identifiant. **(g) fins de ligne**, relevées en OCTETS : `apps/api/src/staff/*`, `apps/api/test/int/*`, `apps/api/package.json` en LF ; `apps/api/src/config/env.ts`, `apps/api/prisma/*.ts`, `apps/api/src/admin/*`, `neutralisation/*.py` et les trois `.md` d'autorité en CRLF ; chaque fichier garde la sienne (vérifiée en octets après chaque édition) ; un fichier neuf prend celle de son voisin.
+- **Ordre des commits de ce lot** (règle de `AGENTS.md`, D328 et D334 ; consigne, § 3) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (commitée AVANT les passes), la sortie de la lecture adverse de la consigne contre le dépôt, le premier audit de secrets avec son tri — **avant tout `.md` d'autorité et avant tout code** ; (3) **les pièces des rouges** (sorties lues contre l'état d'avant, avec l'empreinte sha256 de chaque fichier de test joué) dans un commit **ANTÉRIEUR au premier commit de code** (D334, item 5) ; (4) le code et ses tests ; (5) le harnais, les campagnes, les portes ; (6) les trois `.md` d'autorité, **l'arbitrage de Ko en première écriture** ; (7) le contrôle de fin de lot, push puis fetch. Toute extension de cette table : un commit propre, **avant** le commit du fichier qu'elle couvre.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt, et le dire. Une colonne qui manquerait ⇒ ARRÊT (DR8). Une migration devenue nécessaire ⇒ ARRÊT (R-1).
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas que deux membres de même PIN ont des hachés différents, ni qu'une garde mord, ni que la rotation efface quoi que ce soit : chacun se **mesure** (rouge d'abord, neutralisation ensuite) et se rapporte avec ses chiffres. Les choix que la consigne ne fixe pas — l'encodage, la façon dont l'activation obtient l'identifiant, la forme de la confirmation du script, le nom de l'action du journal — sont des **décisions de la session** (S-283 et suivantes), à ratifier, avec ce qu'elles changent pour Ko.
+
+## A. Le départ
+
+Voir les puces ci-dessus. Aucun fichier n'est modifié à l'ouverture : ce fichier est le premier commit du lot.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le hacheur et la rotation — modules purs et leurs specs** (D187 : une garde du chemin d'identité vit dans un module sans dépendance) — le haché lié au membre ; la décision et l'écriture de la rotation sur une base abstraite :
+
+```
+apps/api/src/staff/staff-pin-hasher.ts
+apps/api/src/staff/staff-pin-hasher.spec.ts
+apps/api/src/staff/staff-pin-rotation.ts
+apps/api/src/staff/staff-pin-rotation.spec.ts
+```
+
+**Le port, l'adaptateur, le service** — l'identifiant frais de l'activation, l'identifiant passé au hacheur sur les cinq chemins (activation, connexion, changement de mot de passe, connexion par PIN, refus factice), le garde de SOURCE :
+
+```
+apps/api/src/staff/staff-store.types.ts
+apps/api/src/staff/staff-store.prisma.ts
+apps/api/src/staff/staff-store.prisma.spec.ts
+apps/api/src/staff/staff-session.service.ts
+apps/api/src/staff/staff-session.service.spec.ts
+apps/api/src/staff/staff-source-guards.spec.ts
+```
+
+**Le script de rotation et sa commande, le commentaire de l'environnement** :
+
+```
+apps/api/prisma/rotate-staff-pins.ts
+apps/api/package.json
+apps/api/src/config/env.ts
+```
+
+**Les tests d'intégration** (PostgreSQL réel) — l'oracle du haché (l'aide), les suites existantes qui l'appellent, la suite neuve du lien au membre (deux membres, même PIN, par les vraies routes), la suite neuve de la rotation (la base réelle : tout est effacé, une ligne, le dry-run n'écrit rien, un échec forcé n'efface rien, le membre se reconnecte par mot de passe et reçoit un PIN neuf) :
+
+```
+apps/api/test/int/staff-helpers.ts
+apps/api/test/int/staff-pin.int-spec.ts
+apps/api/test/int/staff-pin-issue.int-spec.ts
+apps/api/test/int/staff-pin-race.int-spec.ts
+apps/api/test/int/staff-pin-audit.int-spec.ts
+apps/api/test/int/staff-pin-binding.int-spec.ts
+apps/api/test/int/staff-pin-rotation.int-spec.ts
+```
+
+**Le harnais de neutralisation** (nommé `neutralize-<lot>.py`, D272) — neuf :
+
+```
+neutralisation/neutralize-r59.py
+```
+
+**Les pièces de preuve de ce lot** (`docs/preuves/D357/`, exemptées du compteur par D292) :
+
+```
+docs/preuves/D357/table-ouverture.md
+docs/preuves/D357/consigne.md
+docs/preuves/D357/regle-portes.md
+docs/preuves/D357/lecture-adverse/lecture-adverse.md
+docs/preuves/D357/lecture-adverse/confronter-consigne.py
+docs/preuves/D357/lecture-adverse/confronter-sortie.txt
+docs/preuves/D357/rouges/jouer-rouges.py
+docs/preuves/D357/rouges/lire-rouges.py
+docs/preuves/D357/rouges/lecture-des-rouges.md
+docs/preuves/D357/rotation-secret-pin-ko.md
+docs/preuves/D357/passe-d277.txt
+docs/preuves/D357/controle-fin-de-lot.txt
+```
+
+**Les fichiers d'autorité** (écrits APRÈS la lecture adverse, l'arbitrage de Ko en première écriture, la table recopiée à l'identique) :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+
+## C. Fichiers CONDITIONNELS — chacun avec sa condition (le rapport dit lesquels existent)
+
+- **Une extension de cette table** : si un fichier hors de la liste ci-dessus doit être touché, un commit propre l'ajoute ICI, avant le fichier qu'elle couvre.
+- **Campagnes que le lot TOUCHE, ancres à réviser** — `neutralisation/neutralize-r58.py`, `neutralisation/neutralize-r44.py`, `neutralisation/neutralize-r56.py`, `neutralisation/neutralize-r57.py` : **condition** — `lancer-touchees.py` les désigne ET une ancre est périmée par ce lot (le hacheur, le port et le service changent de forme). Chaque ancre révisée est déclarée (avant / après), la campagne rejouée EN ENTIER. Les autres campagnes que l'outil désigne se jouent sans modification.
+- **`apps/api/test/int/staff-activation.int-spec.ts`, `apps/api/test/int/staff-login-race.int-spec.ts`, `apps/api/test/int/staff-members.int-spec.ts`** et tout autre test EXISTANT qui échoue parce que le port ou l'aide a changé de forme : **condition** — un échec relevé aux portes, déclaré avec l'empreinte avant / après ; un test n'est jamais affaibli.
+- **`docs/preuves/D357/rouges/rouge-unit.txt`, `rouge-int.txt` et leurs lectures** (pièces des rouges), **`docs/preuves/D357/neutralisation/`**, **`docs/preuves/D357/portes/`**, **`docs/preuves/D357/audit-secrets-d357*.txt`** et **`tri-audit-d357*.txt`** : **condition** — elles existent quand la mesure qui les produit a eu lieu ; les noms exacts se relèvent à l'écriture et la table est étendue avant leur commit.
+- **`docs/preuves/D357/intermittence/`** : **condition** — l'intermittence d'amorçage des tests d'intégration (« Nest can't resolve dependencies of the JwtAuthGuard … Reflector », D355) revient ; alors la trace complète de la première occurrence est versée, rien n'est commité dans la configuration.
+
+## D. Extensions de la table (chacune : un commit propre, AVANT le fichier qu'elle couvre)
+
+**Extension 1** — les deux pièces du premier audit de secrets (D298), avant le commit de la consigne, de la règle des portes et de la lecture adverse qu'il audite :
+
+```
+docs/preuves/D357/audit-secrets-d357a.txt
+docs/preuves/D357/tri-audit-d357a.txt
+```
+
+**Extension 2** — les pièces des rouges (sorties brutes et lectures) et le deuxième audit de secrets qui les couvre, avant le commit des rouges :
+
+```
+docs/preuves/D357/rouges/rouge-unit.txt
+docs/preuves/D357/rouges/rouge-int.txt
+docs/preuves/D357/rouges/lecture-rouge-unit.txt
+docs/preuves/D357/rouges/lecture-rouge-int.txt
+docs/preuves/D357/audit-secrets-d357b.txt
+docs/preuves/D357/tri-audit-d357b.txt
+```
+
+**Extension 3** — la déclaration des corrections de tests après les rouges, le harnais r58 aux ancres révisées (condition de la section C remplie : `verifier-mutations.py r58` rend 95 posées sur 106, onze ancres périmées par ce lot), et les pièces de la fabrication et de la découverte de `neutralize-r59.py`, avant leur commit :
+
+```
+neutralisation/neutralize-r58.py
+docs/preuves/D357/corrections-tests-apres-rouges.txt
+docs/preuves/D357/neutralisation/construire-r59.py
+docs/preuves/D357/neutralisation/cibles-r59.txt
+docs/preuves/D357/neutralisation/remplir-titres.py
+docs/preuves/D357/neutralisation/titres.json
+docs/preuves/D357/neutralisation/decouverte-complete.txt
+docs/preuves/D357/neutralisation/decouverte-t7.txt
+docs/preuves/D357/neutralisation/reancrer-r58.py
+```
+
+**Extension 4** — les pièces des campagnes (sorties masquées de `neutralize-r59.py`, `r58`, `r44`, `r56`, `r57` et de `lancer-touchees.py`, journaux de `r59` masqués, empreintes des harnais, titre de `r58`), des six portes (journaux masqués, dont les deux passes e2e), la passe D277 et le troisième audit de secrets qui couvre le tout, avant leur commit (82 chemins ; `docs/preuves/D357/rotation-secret-pin-ko.md`, `passe-d277.txt` et `controle-fin-de-lot.txt` sont déjà déclarés en section B) :
+
+```
+docs/preuves/D357/neutralisation/campagne-r44.txt
+docs/preuves/D357/neutralisation/campagne-r56.txt
+docs/preuves/D357/neutralisation/campagne-r57.txt
+docs/preuves/D357/neutralisation/campagne-r58-passe-1.txt
+docs/preuves/D357/neutralisation/campagne-r58.txt
+docs/preuves/D357/neutralisation/campagne-r59.txt
+docs/preuves/D357/neutralisation/empreintes-harnais.txt
+docs/preuves/D357/neutralisation/r59-journaux/E-1-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/E-2-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/G-1-sources.log
+docs/preuves/D357/neutralisation/r59-journaux/G-2-sources.log
+docs/preuves/D357/neutralisation/r59-journaux/G-3-sources.log
+docs/preuves/D357/neutralisation/r59-journaux/L-1-hacheur.log
+docs/preuves/D357/neutralisation/r59-journaux/L-1-int-binding.log
+docs/preuves/D357/neutralisation/r59-journaux/L-1-sources.log
+docs/preuves/D357/neutralisation/r59-journaux/L-2-hacheur.log
+docs/preuves/D357/neutralisation/r59-journaux/L-3-hacheur.log
+docs/preuves/D357/neutralisation/r59-journaux/L-4-hacheur.log
+docs/preuves/D357/neutralisation/r59-journaux/L-5-hacheur.log
+docs/preuves/D357/neutralisation/r59-journaux/L-6-hacheur.log
+docs/preuves/D357/neutralisation/r59-journaux/L-6-int-binding.log
+docs/preuves/D357/neutralisation/r59-journaux/M-1-magasin.log
+docs/preuves/D357/neutralisation/r59-journaux/M-2-int-binding.log
+docs/preuves/D357/neutralisation/r59-journaux/M-2-magasin.log
+docs/preuves/D357/neutralisation/r59-journaux/M-3-magasin.log
+docs/preuves/D357/neutralisation/r59-journaux/S-1-int-binding.log
+docs/preuves/D357/neutralisation/r59-journaux/S-1-service.log
+docs/preuves/D357/neutralisation/r59-journaux/S-2-service.log
+docs/preuves/D357/neutralisation/r59-journaux/S-3-int-emission.log
+docs/preuves/D357/neutralisation/r59-journaux/S-3-service.log
+docs/preuves/D357/neutralisation/r59-journaux/S-4-int-emission.log
+docs/preuves/D357/neutralisation/r59-journaux/S-4-service.log
+docs/preuves/D357/neutralisation/r59-journaux/S-5-int-binding.log
+docs/preuves/D357/neutralisation/r59-journaux/S-5-service.log
+docs/preuves/D357/neutralisation/r59-journaux/S-6-service.log
+docs/preuves/D357/neutralisation/r59-journaux/T-1-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-1-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-10-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-10-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-11-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-11-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-12-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-12-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-13-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-14-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-2-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-2-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-3-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-3-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-4-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-4-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-5-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-6-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-6-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-7-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-7-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-8-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-8-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-9-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/T-9-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/prevol-hacheur.log
+docs/preuves/D357/neutralisation/r59-journaux/prevol-int-binding.log
+docs/preuves/D357/neutralisation/r59-journaux/prevol-int-emission.log
+docs/preuves/D357/neutralisation/r59-journaux/prevol-int-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/prevol-magasin.log
+docs/preuves/D357/neutralisation/r59-journaux/prevol-rotation.log
+docs/preuves/D357/neutralisation/r59-journaux/prevol-service.log
+docs/preuves/D357/neutralisation/r59-journaux/prevol-sources.log
+docs/preuves/D357/neutralisation/titres-r58.py
+docs/preuves/D357/neutralisation/touchees-sans-int.txt
+docs/preuves/D357/portes/FIN
+docs/preuves/D357/portes/_index.txt
+docs/preuves/D357/portes/build.txt
+docs/preuves/D357/portes/etat-machine-pendant.txt
+docs/preuves/D357/portes/lint.txt
+docs/preuves/D357/portes/test-e2e-passe-2.txt
+docs/preuves/D357/portes/test-e2e.txt
+docs/preuves/D357/portes/test-int.txt
+docs/preuves/D357/portes/test.txt
+docs/preuves/D357/portes/typecheck.txt
+docs/preuves/D357/audit-secrets-d357c.txt
+docs/preuves/D357/tri-audit-d357c.txt
+```
+~~~~
 
 ⛔ **TABLE D'OUVERTURE DU RANG 58 (D356), recopiée à l'IDENTIQUE de `docs/preuves/D356/table-ouverture.md`** (premier commit du lot, `0ac8556`, SEUL ; extension 1 `dc51096`, extension 2 `dcaedf6`, extension 3 `db587ad`, extension 4 `69590a7`, extension 5 `f38c5af`, extension 6 `d441a97`, chacune en commit propre AVANT le fichier qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les SIX extensions, la sixième déclarant à l'avance les pièces des portes, la passe D277, l'audit « c » et le contrôle de fin de lot) :
 
@@ -3008,7 +3245,7 @@ AGENTS.md
 **Cadrage D340, § 9 — les limites 7 et 8 :**
 
 7. **Une limite de débit par IP sur le PIN** pénalise les foyers qui partagent une adresse (CGNAT, `auth.throttle.ts` le dit déjà) : la protection du PIN est le compteur **par membre**, pas l'IP.
-8. **Faire tourner le secret HMAC invalide tous les PINs** (chaque membre se reconnecte par mot de passe) — c'est voulu, et à écrire dans la procédure de mise en service.
+8. **Faire tourner le secret HMAC invalide tous les PINs** (chaque membre se reconnecte par mot de passe) — c'est voulu, et à écrire dans la procédure de mise en service ⛔ *(D357 : FAIT — `docs/preuves/D357/rotation-secret-pin-ko.md`.)*.
 
 **D355, § 5 — S-260, que la réponse de Ko (1 d) transforme en R-6 :**
 
@@ -4940,9 +5177,35 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 58 · `[CODE]` **L36-3b : le PIN du personnel, côté serveur (secret HMAC, générateur et liste des PIN triviaux, compteur atomique de trois essais, verrouillage et déblocage, expiration, K-23)** ⛔ **CLOS SUR LE CODE LE 21/11/2026 (D356)** *(ouvert le 20/11/2026 : la table d'ouverture, la lecture adverse de la consigne et du cadrage, la carte du journal, les rouges et l'arbitrage de Ko écrits avant le code)*
+## PROCHAIN LOT — rang 59 · `[CODE]` **deux finitions du PIN avant les écrans : le haché lié au membre (R-1) et la rotation du secret par effacement (R-2)** ⛔ **CLOS SUR LE CODE LE 21/11/2026 (D357)** *(ouvert le 21/11/2026 : la table d'ouverture, la lecture adverse de la consigne, les rouges et l'arbitrage de Ko écrits avant le code)*
 
-### ⛔ ÉTAT À LA CLÔTURE DU RANG 58 (D356, 21/11/2026) — À LIRE EN PREMIER
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 59 (D357, 21/11/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE** : le NOM `STAFF_PIN_HMAC_SECRET` figure 1 fois dans `apps/api/.env` (compté le 21/11/2026 à l'ouverture, aucune valeur lue). **Et la base de développement de Ko n'a AUCUN membre du personnel** (lecture du 21/11/2026 à 18:30:02 : 0 membre, 0 couche activée) : le changement du format du haché n'y touche aucun PIN, et le script de rotation n'a rien à y effacer. La procédure, pour le jour où ce sera utile : `docs/preuves/D357/rotation-secret-pin-ko.md`.
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **59 : CLOS SUR LE CODE** — deux finitions de L36-3b ; arbitré par Ko par adoption de la consigne du relecteur du 21/11/2026 ; **aucune migration, aucun écran, aucun contrat d'API neuf** | ordre des rangs |
+| rang suivant | **« RANG 60 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé (consigne du rang 59, § 4) : **L36-4, les écrans du personnel** — **pas arbitré** | ordre des rangs |
+| numéros | **D357 est au registre** ; dernier numéro attribué : **D357** ; décisions de la session : **S-283 à S-293**. Un numéro se prend en LISANT le registre | registre |
+| compteur | POUR MÉMOIRE **TRENTE-NEUF** (TRENTE-HUIT + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| ce que le lot livre | **R-1** : `staff-pin-hasher.ts` (`digest(memberId, pin)` : HMAC-SHA-256 de `JSON.stringify([étiquette v2, identifiant, PIN])` — injectif, motif écrit), `allocateMemberId` (`SELECT uuidv7()::text`) et `ActivateInput.memberId` écrit par l'INSERT, l'identifiant LU EN BASE pour K-23, le refus factice sur l'identifiant reçu ; **R-2** : `staff-pin-rotation.ts` (module pur : les cinq colonnes, le filtre, la ligne `staff.pin_rotate`, les arguments, la confirmation) et `prisma/rotate-staff-pins.ts` (l'enveloppe), la commande `staff:rotate-pins`, le commentaire d'`env.ts`, `docs/preuves/D357/rotation-secret-pin-ko.md` | section D357 |
+| ce que le lot NE livre PAS | les écrans (L36-4) ; le recours d'un Manager seul ; la réactivation et le changement de rôle ; **la fin des sessions ouvertes à la rotation** (aucune notion de « session ouverte par PIN » : elle demande une colonne, donc une migration) ; la rotation jouée sur une base de Ko, en production ou par un humain ; le coût d'un HMAC de plus par connexion | `ZWADJ_BACKLOG.md`, « Reports du 21/11/2026 — rang 59 » |
+| rouges | unitaire **19 en échec · 200 passés** (18 `AssertionError` · 1 `TypeError` · 1 fichier tombé à la collecte), intégration **21 en échec · 47 passés** (21 `AssertionError` · 1 fichier tombé), versés AVANT le premier commit de code (`2dba644`), empreinte de chaque fichier de test jouée ; **LE défaut est reproduit sur PostgreSQL réel** (deux membres, même PIN ⇒ hachés ÉGAUX en base ; un haché transplanté ouvre une session : `expected 200 to be 401`) ; **une prédiction CONTREDITE, écrite** (le rouge unitaire « deux membres, même PIN » passait par accident : la démonstration est celle de l'intégration) | `docs/preuves/D357/rouges/` |
+| portes | **`typecheck` 0 (16 s) · `lint` 0 (14 s) · `test` 0 (125 s : api-client 9 / 82, api 96 / 1 772, client 47 / 583, pro 58 / 862) · `build` 0 (32 s) · `test:int` 0 (655 s : 65 fichiers / 1 017 tests) · `test:e2e` 0 (393 s)**, **première passe, aucun rejeu** ; sur `HEAD` `d0ad0f9`, secteur (0 échantillon sur batterie sur 41), arbre propre, `chrome` et `headless_shell` à 0 | `docs/preuves/D357/portes/` |
+| e2e | **deux passes vertes de suite**, 109 passés + 1 ignoré chacune (6,5 puis 6,3 minutes) | `docs/preuves/D357/portes/` |
+| campagnes | **`neutralize-r59.py --int` : 34 sur 34** (L 6, S 6, M 3, T 14, E 2, G 3), 0 muette, 0 non mesurée, empreinte en tête de chaque journal (61 journaux masqués) ; **`r58 --int` : première passe 102 sur 106, QUATRE « muettes » = quatre titres de tests renommés par ce lot (la mutation mordait : 3, 3, 1 et 1 tests en échec) ⇒ titres corrigés, campagne rejouée EN ENTIER : 106 sur 106** ; `r44` 236/236, `r56` 117/117, `r57` 56/56 (`--int`) ; **onze ancres de r58 réancrées** (le hacheur et le service prennent l'identifiant) ; `--tout` NON joué | `docs/preuves/D357/neutralisation/` |
+| décisions prises seule | **S-283 à S-293**, à ratifier | section D357, § 6 |
+| ce que l'arbre garde | commits locaux puis POUSSÉS (`origin/main`) — voir le contrôle de fin de lot | `docs/preuves/D357/controle-fin-de-lot.txt` |
+| écritures sur la machine de Ko | **aucune sur la base de développement** (UNE LECTURE : 0 membre, 0 couche), **aucun `.env` modifié** (le NOM de la variable du secret COMPTÉ, sans valeur) ; sur le serveur PostgreSQL de Docker : `zwadj_test`, `zwadj_e2e` et `zwadj_migration_test` (jetables) | section D357, § 7 |
+| gestes de Ko | **AUCUN** | section D357, § 8 |
+| ce qui RESTE | (1) le rang 60, à cadrer ; (2) la ratification de S-283 à S-293 ; (3) **une question à Ko** : faut-il mettre fin aux sessions ouvertes quand le secret tourne (cela demande une colonne : DR8) ? ; (4) ⛔ le fournisseur des fonds de carte de production et la relecture juridique : BLOQUENT LE LANCEMENT ; (5) ⛔ la MFA et la relecture du rôle en base : BLOQUENT TOUT DÉPLOIEMENT ; (6) les entrées de backlog neuves (« Reports du 21/11/2026 — rang 59 ») | backlog |
+
+## ~~PROCHAIN LOT — rang 58~~ ⛔ *(D357 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 59 » juste au-dessus ; le bloc du rang 58 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **L36-3b : le PIN du personnel, côté serveur (secret HMAC, générateur et liste des PIN triviaux, compteur atomique de trois essais, verrouillage et déblocage, expiration, K-23)** ⛔ **CLOS SUR LE CODE LE 21/11/2026 (D356)** *(ouvert le 20/11/2026 : la table d'ouverture, la lecture adverse de la consigne et du cadrage, la carte du journal, les rouges et l'arbitrage de Ko écrits avant le code)*
+
+### ~~⛔ ÉTAT À LA CLÔTURE DU RANG 58 (D356, 21/11/2026) — À LIRE EN PREMIER~~ ⛔ *(D357, 21/11/2026 : **PÉRIMÉ** sur « rang suivant : RANG 59 : EN ATTENTE DE CADRAGE DU RELECTEUR », « compteur TRENTE-HUIT », « LE GESTE DE KO EST NÉCESSAIRE » (il est fait : le NOM est présent), « la réémission des PIN après une rotation du secret » (ce que le lot NE livre PAS : la rotation est un script par effacement), « (4) la rotation du secret ne réémet pas les PIN » et « (3) la ratification de S-269 à S-282 » (ratifiées, S-271 refusée) ; le reste est daté.)*
 
 ⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
 
@@ -9167,6 +9430,62 @@ vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
 
+## Session du 21/11/2026 — D357 · rang 59 CLOS SUR LE CODE, lot de CODE : deux finitions du PIN avant les écrans — le haché lié au membre (R-1) et la rotation du secret par effacement (R-2)
+
+⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Les chiffres de portes et de campagnes sont **ceux des pièces versées** (`docs/preuves/D357/`), jamais d'une mémoire.
+
+### 1. Ce que le lot livre, et où
+
+- **R-1 — le haché lie le membre** : `staff-pin-hasher.ts` : `digest(memberId, pin)` = HMAC-SHA-256 de `JSON.stringify(["zwadj.staff-pin.v2", identifiant, PIN])`. **Pourquoi JSON et pas une concaténation** (le motif est écrit dans le fichier) : une concaténation est AMBIGUË (« ab » + « c » et « a » + « bc » donnent le même texte) ; la sérialisation JSON d'un tableau de chaînes est INJECTIVE. L'étiquette `v2` sépare ce format de l'ancien. `hash(memberId, pin)`, `verify(memberId, pin, stored)`, `verifyAgainstDummy(memberId, pin)` : un calcul de HMAC chacun (compté par espion), le temps constant et les hachés mal formés inchangés. **L'identifiant du hachage est celui LU EN BASE** (`member.id`) : le schéma de K-23 (`z.string().uuid()`) et `::uuid` acceptent un UUID en majuscules, la base le rend en minuscules ; hacher la chaîne du corps refuserait le bon PIN.
+- **L'activation** : l'identifiant du Manager n'existe pas avant l'`INSERT` (la base le tire, `uuidv7()`) alors que le PIN est haché avant l'appel : le port gagne `allocateMemberId()` (UNE lecture, `SELECT uuidv7()::text`), `ActivateInput.memberId`, et l'`INSERT` écrit `id` ; l'identifiant reste un UUIDv7 de la base.
+- **R-2 — la rotation par effacement** : `staff-pin-rotation.ts` (module PUR, patron `first-admin.ts`) : `PIN_CLEAR_DATA` (les cinq colonnes, les MÊMES que K-21 et K-22), `PIN_STATE_WHERE` (les membres qui ont un état de PIN : une clause par colonne), `rotateStaffPins(db, { dryRun })` (UNE transaction : l'effacement, puis — SEULEMENT si quelqu'un a été touché — UNE ligne `audit_logs`), `parseRotationArgs`, `judgeRotationConfirmation`, `databaseNameOf`. L'enveloppe `prisma/rotate-staff-pins.ts` (arguments, connexion, impression ; codes de sortie 0 / 1 refus / 2 mauvais appel ou échec). **Refus sans confirmation** : toute écriture exige que le NOM DE LA BASE visée soit retapé (`--confirmer <nom>`) — règle NEUVE (S-285). **Ligne de journal** : `staff.pin_rotate`, acteur `SCRIPT`, `entity_type` `staff_member`, `entity_id` nul, `before`/`after` = le nombre de membres ; aucun nom, numéro, haché ni PIN. **Il ne touche NI une session NI un appareil** (aucune notion de « session ouverte par PIN » : `pro_staff_sessions` dit comment une session a FINI, jamais comment elle a COMMENCÉ). Commande : `staff:rotate-pins` ; commentaire d'`env.ts` mis à jour ; procédure pas à pas : `docs/preuves/D357/rotation-secret-pin-ko.md`.
+
+### 2. Les rouges (AVANT le code) et ce qu'ils disent
+
+`docs/preuves/D357/rouges/lecture-des-rouges.md`. Contre l'arbre d'avant le lot : **unitaire 19 en échec · 200 passés** (18 `AssertionError`, 1 `TypeError` d'absence, 1 fichier tombé à la collecte), **intégration 21 en échec · 47 passés** (21 `AssertionError`, 1 fichier tombé). **LE rouge de défaut** (`staff-pin-binding.int-spec.ts`, vraies routes, PostgreSQL réel) : deux Managers de deux salles avec le même PIN ⇒ `expected 'fcf236b1…' not to be 'fcf236b1…'` (hachés ÉGAUX en base) ; un Manager et un employé, idem ; **un haché transplanté d'un membre à un autre ouvre une session** (`expected 200 to be 401`). **Une garde posée, pas un rouge** : l'identifiant en majuscules (verte avant le lot). **Une prédiction CONTREDITE** : la règle des portes prédisait un rouge unitaire pour « deux membres, même PIN » ; il passe par accident (la signature neuve sur l'ancien code lit l'identifiant comme le PIN). **Dix-huit des 21 rouges d'intégration sont CONSÉCUTIFS au changement d'oracle** (attribution déduite, non vérifiée test par test). Une faute de MES tests, corrigée avant le versement : un test qui laissait l'exception du service masquer l'assertion.
+
+### 3. Les portes, l'e2e, les campagnes
+
+- **Portes** (première et unique passe du pilote de D340, aucun rejeu, `HEAD` `d0ad0f9`, secteur, 0 échantillon sur batterie sur 41, arbre propre) : `typecheck` 0 (16 s) · `lint` 0 (14 s) · `test` 0 (125 s) · `build` 0 (32 s) · `test:int` 0 (655 s : 65 / 1 017, contre 63 / 1 003 à D356 : **+2 fichiers, +14 tests**) · `test:e2e` 0 (393 s). **Deuxième passe e2e : 0, 109 passés + 1 ignoré.** L'arbre est identique à `1b18844` (le code) pour `apps`, `packages` et `e2e` (`git diff --stat` vide) pendant les campagnes ET les portes.
+- **`neutralize-r59.py --int` : 34 sur 34**, chaque morsure lue en `AssertionError` ; **la découverte** a trouvé UNE cible sans mesure qui mord (T-7 : le module LEVAIT une `Error` au lieu de faire échouer une assertion) ⇒ **deux tests réécrits** (lecture par `then/catch`, déclarés dans `corrections-tests-apres-rouges.txt`), cible rejouée, 34 sur 34.
+- **Les campagnes que le lot touche** (`lancer-touchees.py d842d34` : r44, r56, r57, r58, r59) : `lancer-touchees` joue SANS `--int` (r44 193/193, r56 46/46, r57 20/20 avec 43, 71 et 36 cibles non jouées) ; **les quatre rejouées en entier avec `--int`** : r58 106/106, r44 236/236, r56 117/117, r57 56/56. **`verifier-mutations.py` a trouvé ONZE ancres de r58 périmées** (H-1, H-2, H-5, H-6, S-1, S-2, S-4, S-5, S-12, S-14, S-16) ⇒ réancrées (`reancrer-r58.py`), puis **quatre titres de tests** corrigés ; **première passe de r58 : 102/106, 4 « muettes »** (titre introuvable) — la mutation mordait ; r58 rejouée EN ENTIER après chaque modification du harnais.
+
+### 4. La lecture adverse d'ouverture (avant tout `.md` d'autorité)
+
+`docs/preuves/D357/lecture-adverse/` : la consigne confrontée au dépôt par un script qui imprime ce qu'il a examiné ; **10 vérifications, 9 conformes, 1 contredite** : **C-1 — « les PIN de développement existants deviennent invérifiables, ce qui équivaut à un effacement » est FAUX tel quel** : un PIN d'ancien format non expiré reste « valable » pour la règle d'émission (aucun PIN neuf n'est rendu) et la connexion par PIN le refuse ; l'équivalence ne vaut qu'après le script. Mesuré : la base de Ko a 0 membre. **C-2** : « refus sans confirmation » n'est pas dans le patron `admin:promote` ; **C-3** : aucune notion de « session ouverte par PIN » ; **C-4** : l'identifiant du membre n'existe pas avant l'INSERT ; **C-5** : K-23 doit hacher l'identifiant lu en base ; **C-6** : le refus factice paie le même calcul.
+
+### 5. Les décisions de la consigne, appliquées
+
+R-1 : le haché lie le membre, rouge d'abord, temps constant et compteur atomique entiers, aucune migration. R-2 : le script, sa confirmation, sa ligne de journal d'acteur `SCRIPT`, **jamais joué sur la base de Ko** (les tests le jouent sur `zwadj_test` par un sous-processus, le nom de la base vérifié avant) ; « révoque les sessions ouvertes par PIN s'il en existe une notion (sinon, dis-le) » : **elle n'existe pas, dit**. R-3 : aucun écran, aucun contrat. R-4 : hors lot tenu.
+
+### 6. Les décisions prises SEULE par la session (S-283 à S-293, à ratifier)
+
+- **S-283** — l'identifiant du Manager est tiré d'AVANCE par le magasin (`allocateMemberId`, une lecture `uuidv7()` de la base), plutôt qu'une bibliothèque d'UUID dans l'API ou un second `UPDATE` après l'insertion. *Pour Ko :* rien de visible ; une lecture de plus à l'activation d'une couche.
+- **S-284** — K-23 hache avec l'identifiant lu EN BASE, jamais celui du corps. *Pour Ko :* un identifiant en majuscules fonctionne.
+- **S-285** — « refus sans confirmation » = **le nom de la base visée, retapé** (`--confirmer <nom>`), refusé si absent ou différent ; `--dry-run` n'en exige pas. *Pour Ko :* une étape de plus, pour ne pas effacer le PIN de tout le personnel sur la mauvaise base.
+- **S-286** — l'entrée du HMAC est un tableau JSON `[étiquette, identifiant, PIN]` (injectif), l'étiquette `zwadj.staff-pin.v2`. *Pour Ko :* rien de visible ; changer ce format invalide tous les PIN.
+- **S-287** — le script ne touche NI session NI appareil. *Pour Ko :* une session ouverte vit encore jusqu'à 10 minutes d'inactivité ou 12 heures après une rotation ; la changer demande une colonne (migration, DR8) — **la question du rapport**.
+- **S-288** — le script n'efface que les membres qui ont un ÉTAT de PIN ; la ligne de journal n'est écrite que si quelqu'un est touché (action `staff.pin_rotate`, entité `staff_member`, `entity_id` nul, le nombre de membres). *Pour Ko :* une seconde exécution ne laisse aucune trace.
+- **S-289** — **un test EXISTANT élargi** : « l'audit n'a QU'UN site d'écriture » (MP-33, D341) devient « DEUX sites NOMMÉS » (l'adaptateur et le module de rotation) ; égalité stricte sur une liste fermée. *Pour Ko :* la consigne demandait une ligne de journal du script ; elle a un endroit d'écriture, nommé.
+- **S-290** — les messages du script sont en FRANÇAIS SEUL (outil d'exploitation, comme `admin:promote`), hors des catalogues. *Pour Ko :* aucun texte arabe à relire pour ce lot.
+- **S-291** — onze ancres et quatre titres de `neutralize-r58.py` révisés, déclarés. *Pour Ko :* rien ; chaque révision est une décision de forme sur un harnais.
+- **S-292** — la commande s'appelle `staff:rotate-pins` (`apps/api/package.json`). *Pour Ko :* c'est ce qu'il tape.
+- **S-293** — la phrase « équivaut à un effacement » de la consigne est écrite COMME FAUSSE (C-1) et non corrigée en silence ; la procédure de Ko dit de jouer le script si une base a des membres d'avant le lot. *Pour Ko :* rien à faire chez lui (0 membre).
+
+### 7. Ce que le lot a écrit sur la machine de Ko, déclaré (règle de D337)
+
+- **Base de développement** : **UNE LECTURE, aucune écriture** — `docker exec zwadj-db psql … SELECT count(*)` sur `pro_staff_members` et `pro_profiles`, 21/11/2026 à 18:30:02, résultat `0|0|0`. Le script de rotation n'y a JAMAIS été joué.
+- **`.env`** : le NOM de la variable du secret COMPTÉ (1 fois), aucune valeur lue ; aucun fichier modifié. Aucune migration.
+- **Serveur PostgreSQL de Docker** : `zwadj_test`, `zwadj_e2e`, `zwadj_migration_test`, jetables, recréées à chaque lancement. Le sous-processus du script, joué par les tests, ne vise que `zwadj_test` (garde sur le nom de la base avant le lancement).
+
+### 8. Les gestes de Ko
+
+**Aucun.** Une question : faut-il mettre fin aux sessions ouvertes à la rotation du secret (S-287) ? *Option (a) :* non, ce lot ne le fait pas ; une session vit au plus 12 heures et n'a pas besoin du PIN. *Option (b) :* oui — une colonne `opened_by` sur les sessions, donc une migration (DR8), puis un lot.
+
+### 9. Ce que ce lot ne fait pas (écrit pour ne pas se lire comme tenu)
+
+Aucun écran (L36-4) ; la rotation en production, sa durée et son rejeu par un humain ne sont pas mesurés ; le coût d'un HMAC de plus par connexion n'est pas mesuré ; un test d'intégration qui joue un sous-processus (`tsx`) prend plusieurs secondes par lancement ; **l'identifiant en majuscules écrirait un `entity_id` en majuscules dans les lignes `staff.pin_login_failed` et `staff.pin_lock` (le corps est transmis tel quel au journal) — relevé par LECTURE, non mesuré, au backlog** ; la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
+
 ## Session des 20 et 21/11/2026 — D356 · rang 58 CLOS SUR LE CODE, lot de CODE : L36-3b — le PIN du personnel côté serveur (tiré, haché en HMAC avec un secret hors base, trois essais atomiques, verrou sur CE PIN, déblocage par le mot de passe, expiration, K-23, quatre lignes de journal, `quote.promote` qui porte le membre)
 
 ⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Les chiffres de portes et de campagnes sont **ceux des pièces versées** (`docs/preuves/D356/`), jamais recopiés de mémoire. **Une seule session a écrit ce lot** (reprise à froid par `ZWADJ_CONTINUITE.md` ; la consigne attendait « rang 57 CLOS, compteur TRENTE-SEPT, `origin/main` = `b54e383`, arbre propre » : les quatre étaient exacts).
@@ -9203,13 +9522,13 @@ R-1 : aucune migration (la `CHECK` de `pin_failed_count` et les colonnes `pin_*`
 
 - **S-269** — le verrou se pose au **TROISIÈME ÉCHEC**, sur CE PIN, et non à la troisième réservation : la consigne demandait à la fois MP-15 (le verrou au troisième essai) et R-3 (`pin_locked_at` nul exigé sous verrou) ; un verrou posé à la réservation aurait fait refuser le PIN JUSTE du troisième essai. **Ce que cela change pour Ko** : un membre qui se trompe deux fois puis tape le bon PIN entre.
 - **S-270** — `etatDuPin` est une fonction **JUMELLE** d'`etatDuCompte` dans le MÊME module (`staff-account-state.ts`), pas une branche d'`etatDuCompte` : **écart à la lettre de R-5** (« `etatDuCompte` porte l'état du PIN ») — une règle, un module, un jugement à l'heure de la base, mais deux fonctions (le compte et le PIN ont deux sujets). Rien n'est recopié.
-- **S-271** — le HMAC porte sur le **PIN seul**, pas sur l'identifiant du membre (à l'activation le membre n'existe pas encore quand le PIN est haché) : deux membres de même PIN auraient le même haché, visible de qui lit la base — qui n'a pas le secret.
+- **S-271** — le HMAC porte sur le **PIN seul**, pas sur l'identifiant du membre (à l'activation le membre n'existe pas encore quand le PIN est haché) : deux membres de même PIN auraient le même haché, visible de qui lit la base — qui n'a pas le secret. ⛔ *(D357, 21/11/2026 : **REFUSÉE par le relecteur** (R-1 de la consigne du rang 59) — le haché LIE le membre depuis ce lot ; « deux membres de même PIN auraient le même haché » est PÉRIMÉ. Annoté, pas réécrit.)*
 - **S-272** — un compte **au plafond sans verrou posé** (un arrêt entre la troisième réservation et l'écriture du verrou) se lit VERROUILLÉ (`pin_failed_count >= plafond`) ; le déblocage par le mot de passe le traite comme tel et écrit sa ligne.
 - **S-273** — la limite de débit de K-23 est **large** (60 par 15 minutes par IP) : un foyer ou un CGNAT partage une adresse ; la protection du PIN est le compteur PAR MEMBRE, pas l'IP.
 - **S-274** — la liste fermée des PIN triviaux est refusée au **tirage** seulement ; le schéma de K-23 n'en dit rien (un refus « PIN trivial » à la connexion dirait quelles valeurs sont exclues).
 - **S-275** — K-23 rend `{ member }`, pose le cookie de **session**, **jamais un cookie d'appareil neuf** (l'appareil est celui du poste).
 - **S-276** — l'oracle du haché des tests d'intégration (`hacherPin`, `node:crypto`) est indépendant du hacheur testé.
-- **S-277** — **la rotation du secret n'invalide que la VÉRIFICATION et ne réémet pas** : la connexion par mot de passe n'émet un PIN que s'il est absent, expiré ou verrouillé (un PIN non expiré est « valable » pour la base) ; la réinitialisation par un Manager (K-21) l'efface. **Écrit, non mesuré** ; le commentaire de `env.ts` qui disait l'inverse a été corrigé avant le commit.
+- **S-277** — **la rotation du secret n'invalide que la VÉRIFICATION et ne réémet pas** : la connexion par mot de passe n'émet un PIN que s'il est absent, expiré ou verrouillé (un PIN non expiré est « valable » pour la base) ; la réinitialisation par un Manager (K-21) l'efface. **Écrit, non mesuré** ; le commentaire de `env.ts` qui disait l'inverse a été corrigé avant le commit. ⛔ *(D357, 21/11/2026 : **RATIFIÉE**, et COMPLÉTÉE — la rotation se fait par EFFACEMENT (`staff:rotate-pins`) : « ne réémet pas » reste vrai (la réémission est impossible par construction), mais « un Manager réinitialise chaque mot de passe » n'est plus le seul moyen. Annoté, pas réécrit.)*
 - **S-278** — **trois tests d'intégration existants corrigés** (`staff-activation`, `staff-login`, `staff-password` : le corps gagne `pin: null`, `pin_hash` est posé) et **quatre tests unitaires** (`staff-session.service.spec`, `staff-source-guards.spec`, `staff-store.prisma.spec`, `quotes.service.spec`) : **déclarés** avec l'empreinte avant / après dans `docs/preuves/D356/corrections-tests-apres-rouges.txt` ; aucune assertion affaiblie.
 - **S-279** — P-9 retirée (équivalente), M-9 allégée, E-3 comblée, S-5 réparée, **vingt ancres et deux mutations des harnais existants révisées** : chacune est une décision de forme sur un harnais, déclarée à la table (extension 5).
 - **S-280** — `migration-non-empty.int-spec.ts` rouge une fois pendant une suite concurrente de l'audit : **non corrigé**, rejoué seul (vert) et aux portes (vert) — l'hypothèse « charge » n'est pas mesurée.
@@ -9222,11 +9541,11 @@ R-1 : aucune migration (la `CHECK` de `pin_failed_count` et les colonnes `pin_*`
 
 ### 8. Le geste de Ko
 
-`docs/preuves/D356/secret-pin-ko.md` : trois commandes PowerShell (compter, ajouter une valeur tirée au hasard sans l'afficher, vérifier par deux nombres), puis `pnpm --filter @zwadj/api dev`. **Sans lui l'API refuse de démarrer** (message « Variables d'environnement invalides : … STAFF_PIN_HMAC_SECRET »).
+`docs/preuves/D356/secret-pin-ko.md` : trois commandes PowerShell (compter, ajouter une valeur tirée au hasard sans l'afficher, vérifier par deux nombres), puis `pnpm --filter @zwadj/api dev`. **Sans lui l'API refuse de démarrer** (message « Variables d'environnement invalides : … STAFF_PIN_HMAC_SECRET »). ⛔ *(D357, 21/11/2026 : **FAIT** — le NOM `STAFF_PIN_HMAC_SECRET` figure 1 fois dans `apps/api/.env` de Ko (compté à l'ouverture du rang 59, aucune valeur lue) ; « le geste est NÉCESSAIRE » (état du rang 58) est périmé. Annoté, pas réécrit.)*
 
 ### 9. Limites écrites (pour ne pas se lire comme tenu)
 
-(1) **Aucun écran ne consomme le PIN** (L36-4) : rien n'a été regardé dans un navigateur. (2) **La rotation du secret ne réémet pas les PIN** (S-277). (3) **Le coût** d'un calcul de HMAC et d'une transaction de plus par connexion n'est pas mesuré. (4) **Personne ne LIT le journal** du PIN. (5) **La valeur du secret en production** et sa rotation ne sont pas traitées. (6) **Un PIN faible hors de la liste fermée** n'est pas évalué (210 valeurs sur 10 000). (7) Le recours d'un Manager seul (SQL manuel), la réactivation, le changement de rôle : au backlog. (8) **L'audit de secrets « b » : un fichier de plus parcouru que le disque n'en porte** (écart de −1 non élucidé, `tri-audit-d356b.txt` ; **le même à l'audit « c »**, `tri-audit-d356c.txt` : il persiste). (9) L'intermittence de `Reflector` **n'est pas revenue** pendant ce lot (aucune trace à verser) ; elle dort. (10) ⛔ **La MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement** (D321).
+(1) **Aucun écran ne consomme le PIN** (L36-4) : rien n'a été regardé dans un navigateur. (2) **La rotation du secret ne réémet pas les PIN** (S-277). ⛔ *(D357 : la rotation est maintenant un script par EFFACEMENT, voir la section D357 ; annoté, pas réécrit.)* (3) **Le coût** d'un calcul de HMAC et d'une transaction de plus par connexion n'est pas mesuré. (4) **Personne ne LIT le journal** du PIN. (5) **La valeur du secret en production** et sa rotation ne sont pas traitées. (6) **Un PIN faible hors de la liste fermée** n'est pas évalué (210 valeurs sur 10 000). (7) Le recours d'un Manager seul (SQL manuel), la réactivation, le changement de rôle : au backlog. (8) **L'audit de secrets « b » : un fichier de plus parcouru que le disque n'en porte** (écart de −1 non élucidé, `tri-audit-d356b.txt` ; **le même à l'audit « c »**, `tri-audit-d356c.txt` : il persiste). (9) L'intermittence de `Reflector` **n'est pas revenue** pendant ce lot (aucune trace à verser) ; elle dort. (10) ⛔ **La MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement** (D321).
 
 ## Session des 19 et 20/11/2026 — D355 · rang 57 CLOS SUR LE CODE, lot de CODE : les restes de L36-3a-2 — une connexion ne survit plus à une réinitialisation ni à un changement de mot de passe (le hachage lu à la réservation conditionne l'ouverture de la session, dans le même check-and-set) ; le journal des écritures d'une FICHE CLIENT (création, complétion d'un nom, modification, boîte de langue d'un devis), dans la transaction de l'écriture — sans migration, sans écran, sans contrat d'API neuf ; compteur POUR MÉMOIRE TRENTE-SIX → TRENTE-SEPT
 
@@ -30286,3 +30605,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D354 | A | D354 — rang 56 ARBITRÉ PAR KO le 19/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 56 — L36-3a-2 : LE PERSONNEL ET SES CAPACITÉS, CÔTÉ SERVEUR (CRÉER, LISTER, RÉINITIALISER, DÉSACTIVER ; CE QU'UN EMPLOYÉ PEUT FAIRE ; LE MOT DE PASSE EXPIRÉ) ») et **CLOS SUR LE CODE le 19/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran** : **K-19 à K-22** (lister, créer, réinitialiser, désactiver un membre ; Manager seul ; le mot de passe temporaire est généré, haché, rendu UNE fois, `no-store`, jamais journalisé) ; **la table des capacités** (`STAFF_CAPABILITIES`, `peut`) déclarée au niveau de la classe sur quatorze contrôleurs et lue par le garde global (S-107 : sans déclaration, lectures à tous, écritures au Manager seul) ; **S-104 codée** (`etatDuCompte`, UNE copie lue par le garde et par la connexion : un mot de passe de 90 jours expiré n'ouvre que le changement de mot de passe, un temporaire de 7 jours expiré est refusé ; mesurée rouge d'abord, 12 tests par assertion) ; **« jamais zéro Manager » tenu sous course** (verrous L1 puis L2, comptage sous verrou, entrelacement forcé sur PostgreSQL réel, aucun déclencheur) ; l'audit des trois actions dans leur transaction ; **un défaut croisé mesuré et rapporté, non corrigé** (connexion ‖ réinitialisation) ⛔ *(D355, 20/11/2026 : corrigé au rang 57)* ; `neutralize-r56.py` (117 gardes mordues sur 117, empreinte `b4dd015b…53344`, trois trous de garde corrigés dans les tests) ; campagnes touchées `adm1` 72/72, `adm2` 84/84, `r25` 11/11, `r33` 95/95, `r38` 46/46, `r39` 51/51, `r43` 87/87, `r44` 236/236 ; les six portes à 0 dès la première passe (api 1 593, intégration 907, e2e 109 + 1 ignoré, deux passes vertes de suite) ; décisions prises seule S-239 à S-251 à ratifier ⛔ *(D355, 20/11/2026 : ratifiées par adoption)* ; compteur POUR MÉMOIRE TRENTE-CINQ → TRENTE-SIX ; ~~**« RANG 57 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D355, 20/11/2026 : périmé : le rang 57 est arbitré et clos, voir la ligne D355)* ; section D354 de `ZWADJ_CONTINUITE.md`, pièces : `docs/preuves/D354/`. |
 | D355 | A | D355 — rang 57 ARBITRÉ PAR KO le 19/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 57 — LES RESTES DE L36-3a-2 : UNE CONNEXION NE SURVIT PLUS À UNE RÉINITIALISATION, ET LE JOURNAL DES FICHES CLIENT QUE DR5 DEMANDE ») et **CLOS SUR LE CODE le 20/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran, sans contrat d'API neuf** : **une connexion ne survit plus à une réinitialisation ni à un changement de mot de passe** (le check-and-set d'`openSession` porte le hachage lu à la réservation, à UN endroit que le PIN réutilisera ; mesuré rouge d'abord par quatre chemins dont la route, puis vert par un entrelacement forcé sur PostgreSQL réel, aussi pour la désactivation) ; **le journal des fiches client** (les QUATRE écritures de `pro_client_records` — K-2, K-3, K-3b et la boîte de langue d'un devis K-5 — écrivent chacune UNE ligne `audit_logs` dans leur transaction, les noms des champs et jamais une valeur, le membre de la session ; un module pur ; une garde de source qui tient la carte ; l'échec forcé dans la transaction) ; la carte du journal de DR5, élément par élément ; **un test existant corrigé** (`quotes.int-spec.ts`, sept assertions, trouvé par le pré-vol de trois campagnes) ; **une intermittence de l'injection de `Reflector` à l'amorçage de l'application d'intégration, cause NON élucidée, rapportée** ; `neutralize-r57.py` (56 gardes mordues sur 56, empreinte `834f7aed…ce45e70`, aucun trou de garde) ; campagnes touchées `r39` 51/51, `r41` 70/70, `r42` 28/28, `r43` 87/87, `r44` 236/236, `r56` 117/117, `s10b` 20/20, `booking-status` 3/3 (six ancres révisées, campagnes rejouées en entier) ; les six portes (`test` rouge à la première passe sur un test de `apps/client` hors du lot, vert au rejeu unique ; intégration 934 ; e2e 109 + 1 ignoré, deux passes vertes de suite) ; décisions prises seule S-252 à S-268 à ratifier ; S-239 à S-251 ratifiées par adoption ; compteur POUR MÉMOIRE TRENTE-SIX → TRENTE-SEPT ; **« RANG 58 : EN ATTENTE DE CADRAGE DU RELECTEUR »** ; section D355 de `ZWADJ_CONTINUITE.md`, pièces : `docs/preuves/D355/`. |
 | D356 | A | D356 — rang 58 ARBITRÉ PAR KO le 20/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 58 — L36-3b : LE PIN, CÔTÉ SERVEUR (TIRÉ, HACHÉ AVEC UN SECRET, TROIS ESSAIS, VERROUILLAGE, DÉBLOCAGE, EXPIRATION, CONNEXION PAR PIN) », verbatim : `docs/preuves/D356/consigne.md`) et **CLOS SUR LE CODE le 21/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran, sans code d'erreur neuf** : **le PIN du personnel côté serveur** — tiré (quatre chiffres, liste fermée de 210 PIN triviaux, aléa du système), **haché en HMAC-SHA-256 avec un secret HORS base** (`STAFF_PIN_HMAC_SECRET`, obligatoire partout, `min(32)`, sans défaut, exigé en production), rendu UNE fois (`no-store`) par K-14, K-15 et K-18, effacé par K-21 et K-22 ; **K-23** (`POST /pro/staff/pin-login`) : un refus, un corps, un coût ; la tentative se RÉSERVE en UNE instruction avant d'être vérifiée (vingt requêtes parallèles = trois comptées) ; le verrou se pose au troisième ÉCHEC sur CE PIN ; l'ouverture est CONDITIONNÉE sous verrou et tout est annulé si l'appareil n'est plus vivant ; **quatre lignes de journal** (`staff.pin_login`, `staff.pin_login_failed`, `staff.pin_lock`, `staff.pin_unlock`) dans la transaction, sans PIN ni haché, mesurées sur le journal RÉEL ; **`quote.promote` porte `actor_member_id`** (R-6) ; les **rouges précèdent le code** (`107547b` < `4f18431`) ; **`neutralize-r58.py` : 106 gardes mordues sur 106**, 0 muette (première passe : 105 sur 106, une muette rejouée) ; **vingt ancres et deux mutations de r44, r56 et r57 révisées** ; **les six portes à 0 dès la première passe** (`test:int` 63 / 1 003, `test` api 95 / 1 745) ; l'e2e : deux passes vertes de suite ; **UN geste de Ko, NÉCESSAIRE** (sans `STAFF_PIN_HMAC_SECRET` dans `apps/api/.env`, l'API refuse de démarrer : `docs/preuves/D356/secret-pin-ko.md`) ; **S-252 à S-268 (D355) ratifiées par adoption ; S-269 à S-282 prises seule, à ratifier** ; compteur POUR MÉMOIRE TRENTE-SEPT → TRENTE-HUIT (limite de cinq SUSPENDUE, aucune certification) ; « RANG 59 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : L36-4, pas arbitré). Détail : `ZWADJ_CONTINUITE.md`, « ÉTAT À LA CLÔTURE DU RANG 58 (D356) » et section D356. |
+| D357 | A | D357 — rang 59 ARBITRÉ PAR KO le 21/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 59 — DEUX FINITIONS DU PIN AVANT LES ÉCRANS : LE HACHÉ LIÉ AU MEMBRE, ET LA ROTATION DU SECRET PAR EFFACEMENT », verbatim : `docs/preuves/D357/consigne.md`) et **CLOS SUR LE CODE le 21/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran, sans contrat d'API neuf** : **R-1** — le haché du PIN LIE LE MEMBRE (le HMAC porte sur `JSON.stringify([étiquette v2, identifiant, PIN])`, injectif ; l'activation tire l'identifiant d'avance, `allocateMemberId` ; K-23 vérifie avec l'identifiant lu en base ; le refus factice paie le même calcul ; **S-271 de D356 REFUSÉE**) ; **R-2** — la rotation du secret par EFFACEMENT : `staff:rotate-pins` (`--dry-run`, `--confirmer <nom de la base>`, UNE ligne `staff.pin_rotate` d'acteur `SCRIPT` dans la transaction, **aucune session ni aucun appareil touché : aucune notion de « session ouverte par PIN »**, jamais joué sur la base de Ko) ; **lecture adverse : « équivaut à un effacement » est FAUX tel quel (C-1)** ; rouges AVANT le code (19 + 21, le défaut reproduit sur PostgreSQL réel) ; `neutralize-r59.py` 34 sur 34 ; r58 réancré (onze ancres, quatre titres) et rejoué en entier 106/106 ; r44, r56, r57 rejouées `--int` ; six portes à 0 dès la première passe (api 96 / 1 772, intégration 65 / 1 017, e2e 109 + 1 ignoré, deux passes) ; S-269 à S-282 ratifiées sauf S-271 ; S-283 à S-293 à ratifier ; compteur POUR MÉMOIRE TRENTE-HUIT → TRENTE-NEUF ; rang 60 EN ATTENTE DE CADRAGE DU RELECTEUR (candidat : L36-4). `docs/preuves/D357/`, section D357. |
