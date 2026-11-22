@@ -5,6 +5,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { AuthUserDTO, LoginInput } from "@zwadj/types";
 import { createAuthClient, type AuthClient } from "../lib/auth-client";
+import { observeStaffRefusals } from "../staff/staff-refusal";
 
 export type AuthStatus = "loading" | "anonymous" | "authenticated";
 
@@ -29,6 +30,11 @@ export interface AuthContextValue {
    */
   applyUser(user: AuthUserDTO): void;
   reloadUser(): Promise<void>;
+  /**
+   * Rang 61 (D359, L36-4a) — S'ABONNE aux refus de session du personnel (401 `STAFF_SESSION_REQUIRED`) de TOUT appel passé par `api.authedRequest` (S-296, D128 : UN seul endroit). Rend la fonction de désabonnement.
+   * Le portillon (`StaffLayerProvider`) est le seul abonné ; aucun écran n'a à le savoir.
+   */
+  subscribeStaffRefusal(listener: () => void): () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -43,7 +49,16 @@ export function AuthProvider({
 }) {
   const clientRef = useRef<AuthClient | null>(client ?? null);
   clientRef.current ??= createAuthClient();
-  const api = clientRef.current;
+  const rawApi = clientRef.current;
+  // Rang 61 (D359) — `api.authedRequest` signale les refus de session du personnel puis RELANCE l'erreur, la même ; l'objet est stable tant que le client l'est (D128 : un seul enveloppeur pour tous les clients du domaine).
+  const refusalListeners = useRef(new Set<() => void>());
+  const api = useMemo(() => observeStaffRefusals(rawApi, () => refusalListeners.current.forEach((listener) => listener())), [rawApi]);
+  const subscribeStaffRefusal = useCallback((listener: () => void) => {
+    refusalListeners.current.add(listener);
+    return () => {
+      refusalListeners.current.delete(listener);
+    };
+  }, []);
 
   const [status, setStatus] = useState<AuthStatus>("loading");
   const [user, setUser] = useState<AuthUserDTO | null>(null);
@@ -89,8 +104,8 @@ export function AuthProvider({
   }, [api]);
 
   const value = useMemo<AuthContextValue>(
-    () => ({ status, user, api, login, logout, applyUser, reloadUser }),
-    [status, user, api, login, logout, applyUser, reloadUser]
+    () => ({ status, user, api, login, logout, applyUser, reloadUser, subscribeStaffRefusal }),
+    [status, user, api, login, logout, applyUser, reloadUser, subscribeStaffRefusal]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

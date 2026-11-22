@@ -1,0 +1,52 @@
+/* Rang 61 (D359, L36-4a) — la feuille du portillon du personnel. Aucune couleur en dur (D26) : tokens partagés de @zwadj/ui, propriétés CSS LOGIQUES (RTL, D19). */
+
+/* Le conteneur de l'application quand la couche est allumée : il ne crée AUCUNE boîte (`display: contents`) tant que l'application est ouverte ; masqué, il porte `display: none` (inline) et `hidden`. */
+.staff-app {
+  display: contents;
+}
+
+/* `.auth-card` est une grille à DEUX colonnes (décor + formulaire) dès 820 px : les écrans du personnel n'ont pas de décor, la carte n'a qu'UNE colonne. */
+.auth-card.staff-card {
+  max-inline-size: 520px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.staff-card .auth-formpane {
+  inline-size: 100%;
+}
+
+.staff-intro {
+  margin-block: 0 12px;
+  color: var(--ink-2);
+}
+
+/* L'aide permanente (S-302) : jamais conditionnée par une réponse. */
+.staff-help {
+  margin-block: 12px 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.staff-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: 16px;
+}
+
+/* Le secret rendu une fois : lisible de loin, chiffres de gauche à droite même en page arabe (`dir="ltr"` posé sur l'élément), jamais coupé à 360 px. */
+.state-panel.staff-secret .staff-secret-value {
+  margin-block: 16px;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.staff-dialog .form {
+  min-inline-size: 0;
+}

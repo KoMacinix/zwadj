@@ -6,6 +6,7 @@ import { Navigate } from "react-router";
 import { BrandLoader } from "@zwadj/ui";
 import { useAuth } from "./auth-context";
 import { LangToggle } from "./auth-ui";
+import { StaffGate } from "../staff/staff-gate";
 import { ADMIN_PATH, DASHBOARD_PATH, LOGIN_PATH } from "../routes";
 
 export function RequireProSession({ children }: { children: React.ReactNode }) {
@@ -53,7 +54,9 @@ export function RequireProSession({ children }: { children: React.ReactNode }) {
     );
   }
 
-  return <>{children}</>;
+  // Rang 61 (D359, L36-4a, S-294) — LE PORTILLON DU PERSONNEL, pour un PRO SEULEMENT : on n'arrive ici qu'après le refus d'un ADMIN (renvoyé sous `/admin`) et d'un autre rôle. Couche éteinte, la garde rend les
+  // enfants TELS QUELS — l'application d'hier, exactement.
+  return <StaffGate>{children}</StaffGate>;
 }
 
 /** Le garde SYMÉTRIQUE : une session ouverte n'a rien à faire sur un formulaire

@@ -14,11 +14,14 @@
 // place à un ROND À INITIALES ouvrant un menu. « Ajouter une salle » y est
 // DÉPLACÉ depuis la page liste — il n'existe plus qu'ici, sinon il y aurait
 // deux chemins pour la même action.
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { AccountMenu, ThemeToggle, ZwadjLogo, type AccountMenuItem } from "@zwadj/ui";
 import { useAuth } from "../auth/auth-context";
 import { LangToggle } from "../auth/auth-ui";
+import { useStaffLayer } from "../staff/staff-layer-context";
+import { StaffPasswordDialog } from "../staff/staff-password-dialog";
 import { ProNav } from "./pro-nav";
 import { ACCOUNT_PATH, NEW_VENUE_PATH } from "../routes";
 
@@ -26,11 +29,23 @@ export function ProHeader() {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const staff = useStaffLayer();
+  const [passwordOpen, setPasswordOpen] = useState(false);
 
+  // Rang 61 (D359, L36-4a, P8, S-303, S-305) — COUCHE ÉTEINTE, le menu est CELUI D'AUJOURD'HUI. Couche active : « Se déconnecter » devient « Quitter ce poste » (K-16 d'abord, puis le compte commun, ME-15),
+  // et « Changer mon mot de passe » et « Verrouiller » s'ajoutent.
+  const sessionItems: AccountMenuItem[] =
+    staff.phase === "active"
+      ? [
+          { key: "staff-password", label: t("staff.ui.menu.changePassword"), onSelect: () => setPasswordOpen(true) },
+          { key: "staff-lock", label: t("staff.ui.menu.lock"), onSelect: () => void staff.lock() },
+          { key: "staff-leave", label: t("staff.ui.menu.leave"), onSelect: () => void staff.leave(), destructive: true }
+        ]
+      : [{ key: "logout", label: t("auth.ui.header.logout"), onSelect: () => void logout(), destructive: true }];
   const items: AccountMenuItem[] = [
     { key: "add-venue", label: t("venue.ui.list.new"), onSelect: () => navigate(NEW_VENUE_PATH) },
     { key: "settings", label: t("account.ui.menu.settings"), onSelect: () => navigate(ACCOUNT_PATH) },
-    { key: "logout", label: t("auth.ui.header.logout"), onSelect: () => void logout(), destructive: true }
+    ...sessionItems
   ];
 
   return (
@@ -58,6 +73,7 @@ export function ProHeader() {
       </div>
       </header>
       <ProNav />
+      <StaffPasswordDialog open={passwordOpen} onClose={() => setPasswordOpen(false)} />
     </>
   );
 }

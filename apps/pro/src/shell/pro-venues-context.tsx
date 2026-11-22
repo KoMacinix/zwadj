@@ -61,6 +61,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { VenueProDTO } from "@zwadj/types";
 import { useAuth } from "../auth/auth-context";
+import { useStaffLayer } from "../staff/staff-layer-context";
+import { isStaffSessionRefusal } from "../staff/staff-refusal";
 import { useVenueCrud } from "../venues/venue-client-context";
 
 export type ProVenuesState =
@@ -90,6 +92,7 @@ const ProVenuesContext = createContext<ProVenuesValue | null>(null);
 export function ProVenuesProvider({ children }: { children: React.ReactNode }) {
   const venuesApi = useVenueCrud();
   const { user } = useAuth();
+  const { gateOpen } = useStaffLayer();
   const isPro = user?.role === "PRO";
 
   // ⚠ L'état ET le dernier compte connu vivent dans UN seul `useState` : deux `setState` par lecture doubleraient le nombre de « not wrapped in act(...) » de chaque fichier de test
@@ -103,6 +106,10 @@ export function ProVenuesProvider({ children }: { children: React.ReactNode }) {
   const knownCount = mine ? snap.knownCount : 0;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  /** Rang 61 (D359, LA-14, S-312) — la lecture de la liste a été REFUSÉE par la couche du personnel (aucun membre identifié) : elle est retentée UNE fois, quand le portillon s'ouvre. Couche éteinte, ou
+   *  liste lue du premier coup, rien ne bouge : la lecture a lieu UNE fois, comme avant ce lot (ME-7). */
+  const refusedRef = useRef(false);
+  const gateWasOpen = useRef(gateOpen);
   /** Armé par `revalidate()`, consommé par la prochaine exécution de l'effet. */
   const silentRef = useRef(false);
   /** Vrai seulement quand la liste est connue et qu'aucune lecture n'est demandée ni en cours. */
@@ -132,8 +139,10 @@ export function ProVenuesProvider({ children }: { children: React.ReactNode }) {
         setSnap({ state: { kind: "ready", venues: list }, knownCount: list.length, ownerId });
         idleRef.current = true;
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (cancelled) return;
+        // Rang 61 (D359, LA-14) — un REFUS de session du personnel n'est pas une panne : la lecture sera retentée quand le portillon s'ouvrira (voir plus bas).
+        if (isStaffSessionRefusal(error)) refusedRef.current = true;
         // Un échec de relecture silencieuse LAISSE la liste connue ; un échec de lecture voulue est un ÉTAT.
         setSnap((prev) => (silent && prev.ownerId === ownerId && prev.state.kind === "ready" ? prev : { state: { kind: "error" }, knownCount: prev.ownerId === ownerId ? prev.knownCount : 0, ownerId }));
         idleRef.current = silent;
@@ -142,6 +151,17 @@ export function ProVenuesProvider({ children }: { children: React.ReactNode }) {
       cancelled = true;
     };
   }, [venuesApi, isPro, ownerId, attempt]);
+
+  // LA-14 — le portillon vient de s'OUVRIR après une lecture refusée : on relit, comme `reload()`.
+  useEffect(() => {
+    const opened = gateOpen && !gateWasOpen.current;
+    gateWasOpen.current = gateOpen;
+    if (!opened || !isPro || !refusedRef.current) return;
+    refusedRef.current = false;
+    silentRef.current = false;
+    idleRef.current = false;
+    setAttempt((n) => n + 1);
+  }, [gateOpen, isPro]);
 
   const venues = state.kind === "ready" ? state.venues : [];
 

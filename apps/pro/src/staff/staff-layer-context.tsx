@@ -1,0 +1,209 @@
+// Rang 61 (D359, L36-4a) — LE FOURNISSEUR DE L'ÉTAT DE LA COUCHE DU PERSONNEL (`StaffLayerProvider`).
+//
+// Monté SOUS `AuthProvider` et AU-DESSUS de `VenueProvider`, `ProVenuesProvider` et du brouillon du parcours sur place (S-294) ; il ne lit RIEN avant qu'un PRO soit connecté (famille D115 : un ADMIN, un CLIENT ou
+// personne n'appelle K-17). Le client du personnel est injectable (comme `AdminClientProvider`, D350) ; sans client injecté, la fabrique par défaut rend le VRAI client (S-309).
+//
+// ⛔ CE QUE CE FOURNISSEUR NE FAIT JAMAIS :
+//   · il ne reçoit, ne garde et n'expose JAMAIS un secret (ME-1) : `login` et `changePassword` rendent la réponse à l'APPELANT — l'écran, qui seul affiche le PIN, dans SON état local — et ne changent AUCUN état ;
+//     le membre n'est adopté que par `adopt`, appelé À L'ACQUITTEMENT de l'écran du secret (ou tout de suite quand il n'y a pas de secret). Tant qu'un secret est à l'écran, une lecture de K-17 ne rouvre pas la garde (`hold`, LA-19) ;
+//   · il ne lit pas K-17 en boucle : une lecture au démarrage et après chaque opération qui change l'état ; la détection de l'inactivité est du lot b (S-297) ;
+//   · il ne REJOUE aucun appel refusé (S-296) ;
+//   · il ne dit « éteint » que sur une réponse qui le dit : une panne, une réponse mal formée ou un refus de K-17 donnent « inconnu » (S-295).
+// ⛔ ME-12 : chaque opération prend un numéro à son départ ; une réponse plus ancienne que la dernière opération démarrée est JETÉE.
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import type { StaffClient } from "@zwadj/api-client";
+import type { StaffKnownMemberDTO, StaffLoginDTO, StaffLoginInput, StaffMemberDTO, StaffPasswordChangeDTO, StaffPasswordChangeInput, StaffSessionStateDTO } from "@zwadj/types";
+import { useAuth } from "../auth/auth-context";
+import { createDefaultStaffClient } from "./staff-default-client";
+import { createOperationClock, draftOwnerOf, entryKindOf, initialStaffState, isGateOpen, keepsChildrenMounted, staffLayerReducer, type StaffPhase } from "./staff-layer-state";
+
+export interface StaffLayerValue {
+  phase: StaffPhase;
+  /** Le membre identifié, ou `null`. */
+  member: StaffMemberDTO | null;
+  knownMembers: StaffKnownMemberDTO[];
+  /** L'application se montre (couche éteinte, ou un membre actif). */
+  gateOpen: boolean;
+  /** L'application reste dans l'arbre (ouverte, ou masquée sous un verrou après avoir été montrée). */
+  keepMounted: boolean;
+  entryKind: "password" | "pin";
+  /** +1 quand un AUTRE membre prend la place (l'application est remontée). */
+  epoch: number;
+  /** (compte, dernier membre actif, époque) — la clé du brouillon du parcours sur place (R-4). */
+  draftOwner: string;
+  /** K-15. Rend la réponse À L'APPELANT, ne change AUCUN état. */
+  login(input: StaffLoginInput): Promise<StaffLoginDTO>;
+  /** K-18. Même règle que `login`. */
+  changePassword(input: StaffPasswordChangeInput): Promise<StaffPasswordChangeDTO>;
+  /** Le membre est adopté : appelé à l'acquittement de l'écran du secret, ou tout de suite sans secret. */
+  adopt(member: StaffMemberDTO): void;
+  /** « Verrouiller » (P8) : K-16, puis l'application est mise dehors — même si K-16 a échoué (le verrou local tient). */
+  lock(): Promise<void>;
+  /** « Quitter ce poste » (P8, ME-15) : K-16 D'ABORD (son échec est ignoré), puis la déconnexion du compte commun. */
+  leave(): Promise<void>;
+  /** Relit K-17 après une panne. */
+  retry(): void;
+}
+
+const StaffLayerContext = createContext<StaffLayerValue | null>(null);
+
+function isThenable(valeur: unknown): valeur is PromiseLike<unknown> {
+  return typeof (valeur as { then?: unknown } | null)?.then === "function";
+}
+
+/** Une réponse de K-17 est lue avant d'être crue (D120, D133) : un faux client ou un proxy qui rend autre chose est une PANNE, jamais « couche éteinte ». */
+function isSessionState(dto: unknown): dto is StaffSessionStateDTO {
+  const d = dto as Partial<StaffSessionStateDTO> | null | undefined;
+  if (typeof d !== "object" || d === null || typeof d.enabled !== "boolean" || !Array.isArray(d.knownMembers)) return false;
+  return d.member === null || (typeof d.member === "object" && d.member !== undefined && typeof d.member.id === "string");
+}
+
+export function StaffLayerProvider({ children, client }: { children: React.ReactNode; client?: StaffClient }) {
+  const { user, api, logout, subscribeStaffRefusal } = useAuth();
+  const ownerId = user?.role === "PRO" ? user.id : null;
+  const staff = useMemo<StaffClient>(() => client ?? createDefaultStaffClient(api.authedRequest), [client, api]);
+
+  const [stored, dispatch] = useReducer(staffLayerReducer, ownerId, initialStaffState);
+  // L'état d'un AUTRE compte n'est jamais rendu : un rendu pour un autre compte repart de « chargement » (comme `ProVenuesProvider`, MD-ADM-10).
+  const state = stored.ownerId === ownerId ? stored : initialStaffState(ownerId);
+
+  const [clock] = useState(createOperationClock);
+  /** Une connexion ou un changement de mot de passe a abouti et son écran n'a pas encore adopté le membre : une lecture ne rouvre pas la garde. */
+  const pendingRef = useRef(false);
+  const readsInFlight = useRef(0);
+
+  const read = useCallback(async () => {
+    const ticket = clock.begin();
+    readsInFlight.current += 1;
+    try {
+      // `session()` rend une promesse. Un client de TEST qui rend directement la valeur est lu aussi, SANS attendre : l'attente la plus courte ajoute un tour de boucle après lequel une mise à jour tombe hors de
+      // `act(…)` dans les tests qui s'arrêtent dès qu'ils ont vu la liste des salles (trente fichiers existants montent `AppProviders`, S-309). Le vrai client rend toujours une promesse : cette branche n'y sert pas.
+      const pending: unknown = staff.session();
+      const dto: unknown = isThenable(pending) ? await pending : pending;
+      if (!clock.isCurrent(ticket)) return;
+      if (!isSessionState(dto)) {
+        dispatch({ type: "read-failed" });
+        return;
+      }
+      dispatch({ type: "read", dto, hold: pendingRef.current });
+    } catch {
+      if (!clock.isCurrent(ticket)) return;
+      dispatch({ type: "read-failed" });
+    } finally {
+      readsInFlight.current -= 1;
+    }
+  }, [clock, staff]);
+
+  // Le compte change (ou disparaît) : tout repart de zéro, et une lecture part pour un PRO seulement.
+  useEffect(() => {
+    clock.begin();
+    pendingRef.current = false;
+    dispatch({ type: "owner", ownerId });
+    if (ownerId !== null) void read();
+  }, [ownerId, clock, read]);
+
+  // L'interrupteur de 401 `STAFF_SESSION_REQUIRED` (S-296) : l'état passe à « entrée », puis K-17 est relu — sauf si une lecture est déjà en vol (jamais une boucle : un refus qui arrive pendant une lecture
+  // n'en déclenche pas une autre, et ne périme pas celle en vol).
+  useEffect(
+    () =>
+      subscribeStaffRefusal(() => {
+        dispatch({ type: "refused" });
+        if (readsInFlight.current === 0) void read();
+      }),
+    [subscribeStaffRefusal, read]
+  );
+
+  const login = useCallback(
+    async (input: StaffLoginInput) => {
+      const before = pendingRef.current;
+      pendingRef.current = true;
+      try {
+        return await staff.login(input);
+      } catch (error) {
+        pendingRef.current = before;
+        throw error;
+      }
+    },
+    [staff]
+  );
+
+  const changePassword = useCallback(
+    async (input: StaffPasswordChangeInput) => {
+      const before = pendingRef.current;
+      pendingRef.current = true;
+      try {
+        return await staff.changePassword(input);
+      } catch (error) {
+        pendingRef.current = before;
+        throw error;
+      }
+    },
+    [staff]
+  );
+
+  const adopt = useCallback(
+    (member: StaffMemberDTO) => {
+      pendingRef.current = false;
+      clock.begin();
+      dispatch({ type: "adopt", member });
+      void read();
+    },
+    [clock, read]
+  );
+
+  const lock = useCallback(async () => {
+    try {
+      await staff.logout();
+    } catch {
+      // Un K-16 en échec n'empêche PAS le verrou : l'application est mise dehors, et le verrou voulu interdit qu'une lecture la rouvre sans identification.
+    }
+    pendingRef.current = false;
+    clock.begin();
+    dispatch({ type: "lock" });
+    void read();
+  }, [clock, read, staff]);
+
+  const leave = useCallback(async () => {
+    try {
+      await staff.logout();
+    } catch {
+      // ME-15 : K-16 d'abord ; son échec est IGNORÉ, jamais bloquant — sans quoi un poste qui ne joint plus le serveur ne pourrait plus quitter.
+    }
+    pendingRef.current = false;
+    clock.begin();
+    await logout();
+  }, [clock, logout, staff]);
+
+  const retry = useCallback(() => {
+    dispatch({ type: "retry" });
+    void read();
+  }, [read]);
+
+  const value = useMemo<StaffLayerValue>(
+    () => ({
+      phase: state.phase,
+      member: state.member,
+      knownMembers: state.knownMembers,
+      gateOpen: isGateOpen(state),
+      keepMounted: keepsChildrenMounted(state),
+      entryKind: entryKindOf(state),
+      epoch: state.epoch,
+      draftOwner: draftOwnerOf(state),
+      login,
+      changePassword,
+      adopt,
+      lock,
+      leave,
+      retry
+    }),
+    [state, login, changePassword, adopt, lock, leave, retry]
+  );
+
+  return <StaffLayerContext.Provider value={value}>{children}</StaffLayerContext.Provider>;
+}
+
+export function useStaffLayer(): StaffLayerValue {
+  const ctx = useContext(StaffLayerContext);
+  if (ctx === null) throw new Error("useStaffLayer doit être utilisé sous <StaffLayerProvider>.");
+  return ctx;
+}

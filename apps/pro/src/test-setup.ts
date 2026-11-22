@@ -55,7 +55,31 @@ import "@testing-library/jest-dom/vitest";
 // propre rendu, et produirait une erreur qui ne ressemble à rien. On COLLECTE
 // pendant le test, et on juge dans le `afterEach` — là où l'échec est lisible
 // et attribuable au bon test.
-import { afterAll, afterEach, beforeEach, expect } from "vitest";
+import { afterAll, afterEach, beforeEach, expect, vi } from "vitest";
+
+// ⛔ Rang 61 (D359, L36-4a, S-309) — LA VALEUR PAR DÉFAUT DE TEST DU CLIENT DU PERSONNEL : « la couche est éteinte ».
+// Trente fichiers de test montent `AppProviders` avec un faux `authedRequest` qui rend `undefined` : sans elle, K-17 y serait « en panne » et l'application ne s'afficherait plus. Elle REMPLACE le module
+// `staff-default-client` pour les tests — et RIEN d'autre (une garde de source le lit : `staff-default-client.test.ts`). La valeur de PRODUCTION est le vrai client ; `vi.importActual` la rend aux tests qui la mesurent.
+vi.mock("./staff/staff-default-client", () => {
+  const interdit = (methode: string) => async () => {
+    throw new Error(`Client du personnel de test (couche éteinte) : ${methode} n'a aucun sens couche éteinte — injecter un faux serveur (test-support/staff-doubles.ts).`);
+  };
+  return {
+    createDefaultStaffClient: () => ({
+      // Rend la valeur DIRECTEMENT (pas une promesse) : le fournisseur la lit sans attendre — voir `staff-layer-context.tsx`.
+      session: () => ({ enabled: false, member: null, knownMembers: [] }),
+      login: interdit("login"),
+      logout: interdit("logout"),
+      changePassword: interdit("changePassword"),
+      activate: interdit("activate"),
+      listMembers: interdit("listMembers"),
+      createMember: interdit("createMember"),
+      resetMemberPassword: interdit("resetMemberPassword"),
+      disableMember: interdit("disableMember"),
+      pinLogin: interdit("pinLogin")
+    })
+  };
+});
 
 /**
  * ⛔ PLAFONDS À CLIQUET — lot S8. LE NOMBRE ÉTAIT DÉCORATIF, IL DEVIENT UNE PORTE.

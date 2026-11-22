@@ -25,7 +25,7 @@
 import { Navigate, Route, Routes, BrowserRouter } from "react-router";
 import { AuthProvider } from "./auth/auth-context";
 import type { AuthClient } from "./lib/auth-client";
-import type { AdminClient, BookingsProClient, ProClientsClient, ReferentialsClient, QuotesClient, ServicesClient, VenueProClient, VenuePublicationClient } from "@zwadj/api-client";
+import type { AdminClient, BookingsProClient, ProClientsClient, ReferentialsClient, QuotesClient, ServicesClient, StaffClient, VenueProClient, VenuePublicationClient } from "@zwadj/api-client";
 import { LoginPage } from "./auth/login-page";
 import { RegisterPage } from "./auth/register-page";
 import { ForgotPage, ResetPage, VerifyEmailPage } from "./auth/recovery-pages";
@@ -39,6 +39,7 @@ import { VenueReviewPage } from "./admin/venue-review-page";
 import { VenueProvider } from "./venues/venue-client-context";
 import { ProVenuesProvider } from "./shell/pro-venues-context";
 import { WalkinDraftProvider } from "./dashboard/walkin-draft-context";
+import { StaffLayerProvider } from "./staff/staff-layer-context";
 import { AccountSettingsPage } from "./account/account-settings-page";
 import { VenueListPage } from "./venues/venue-list-page";
 import { CreateVenuePage } from "./venues/create-venue-page";
@@ -59,7 +60,8 @@ export function AppProviders({
   quotesClient,
   clientsClient,
   adminClient,
-  publicationClient
+  publicationClient,
+  staffClient
 }: {
   children: React.ReactNode;
   client?: AuthClient;
@@ -75,9 +77,14 @@ export function AppProviders({
   adminClient?: AdminClient;
   /** ADM-2 (D350) — le client de lecture du refus par le pro (`GET /pro/venues/:id/publication`). */
   publicationClient?: VenuePublicationClient;
+  /** Rang 61 (D359, L36-4a) — le client de la COUCHE DU PERSONNEL (`/pro/staff`). Sans lui, le vrai client, bâti sur la session (S-309) ; les tests de l'app Pro posent par défaut « couche éteinte » (`test-setup.ts`). */
+  staffClient?: StaffClient;
 }) {
   return (
     <AuthProvider client={client}>
+      {/* Rang 61 (D359, L36-4a) — la couche du personnel : SOUS AuthProvider (elle lit la session du compte commun et bâtit son client sur `api.authedRequest`), AU-DESSUS de tout ce qui lit
+          ou garde quelque chose pour un membre (S-294). Elle ne lit RIEN avant qu'un PRO soit connecté. */}
+      <StaffLayerProvider client={staffClient}>
       {/* Sous AuthProvider : le client venue se construit sur
           `api.authedRequest` et partage donc le mutex de refresh (§8). */}
       <VenueProvider
@@ -102,6 +109,7 @@ export function AppProviders({
           </WalkinDraftProvider>
         </ProVenuesProvider>
       </VenueProvider>
+      </StaffLayerProvider>
     </AuthProvider>
   );
 }

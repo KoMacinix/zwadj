@@ -16,12 +16,12 @@
 //
 // ⚠ L'écriture ne fait RIEN rendre : le brouillon est dans une référence, pas dans un état React. Le parcours écrit à chaque rendu ; un état ferait re-rendre tout
 // l'arbre abonné à chaque frappe.
-import { createContext, useContext, useEffect, useMemo, useRef } from "react";
-import { useAuth } from "../auth/auth-context";
+import { createContext, useContext, useMemo, useState } from "react";
+import { useStaffLayer } from "../staff/staff-layer-context";
 import type { WalkinDraft } from "./walkin-draft";
 
 export interface WalkinDraftStore {
-  /** Le brouillon de CETTE salle pour CE compte, ou `null`. Un brouillon d'une autre salle est EFFACÉ, pas rendu. */
+  /** Le brouillon de CETTE salle pour CE propriétaire, ou `null`. Un brouillon d'une autre salle est EFFACÉ, pas rendu. */
   lire: (venueId: string) => WalkinDraft | null;
   /** Garde le brouillon (le dernier écrit remplace le précédent). */
   ecrire: (brouillon: WalkinDraft) => void;
@@ -30,37 +30,49 @@ export interface WalkinDraftStore {
 
 const WalkinDraftContext = createContext<WalkinDraftStore | null>(null);
 
-export function WalkinDraftProvider({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
-  const userId = user?.id ?? null;
-  const gardeRef = useRef<WalkinDraft | null>(null);
+/**
+ * ⛔ Rang 61 (D359, R-4, S-299, S-313) — LE BROUILLON PORTE SON PROPRIÉTAIRE : (compte, dernier membre actif, époque), `draftOwner` du portillon du personnel. Avant ce lot la clé était le COMPTE seul : sur un poste
+ * partagé, le membre B qui prenait la place de A trouvait le brouillon de A — un client que B n'a jamais vu.
+ * UNE boîte par propriétaire : quand le propriétaire change, une boîte NEUVE remplace l'ancienne DANS LE RENDU, donc le parcours remonté pour le nouveau membre lit une boîte vide dès son PREMIER rendu — un effacement
+ * fait dans un `useEffect` arriverait APRÈS ce premier rendu, et le parcours aurait déjà lu le brouillon du précédent (c'est ce que `staff-draft-owner.test.tsx` mesure). L'ancienne boîte est perdue : rien ne la retient.
+ * Le 401 de session et, au lot b, l'inactivité NE changent PAS le propriétaire (le même membre retrouve son brouillon, DR5) ; « Verrouiller », « Quitter ce poste », un autre membre et un autre compte le changent.
+ * ⚠ Le brouillon est dans une boîte MUTABLE, pas dans un état React : l'écriture ne fait RIEN rendre (un état ferait re-rendre tout l'arbre abonné à chaque frappe).
+ */
+class BoiteBrouillon {
+  garde: WalkinDraft | null = null;
+  constructor(readonly proprietaire: string) {}
+}
 
-  // Déconnexion ou autre compte : le brouillon est oublié. ⚠ Cet effacement est la SEULE protection de ce cas, et elle est mesurée seule : un brouillon d'un compte ne
-  // doit pas être rendu au même compte qui se reconnecte (R-4). Il court aussi au montage du fournisseur — un arbre neuf (rechargement) part toujours à vide.
-  useEffect(() => {
-    gardeRef.current = null;
-  }, [userId]);
+export function WalkinDraftProvider({ children }: { children: React.ReactNode }) {
+  const { draftOwner } = useStaffLayer();
+  const [boite, setBoite] = useState(() => new BoiteBrouillon(draftOwner));
+  // Le propriétaire a changé : une boîte neuve, DANS ce rendu (« stocker des informations des rendus précédents ») — jamais dans un effet.
+  let courante = boite;
+  if (boite.proprietaire !== draftOwner) {
+    courante = new BoiteBrouillon(draftOwner);
+    setBoite(courante);
+  }
 
   const store = useMemo<WalkinDraftStore>(
     () => ({
       lire: (venueId) => {
-        const garde = gardeRef.current;
+        const garde = courante.garde;
         if (garde === null) return null;
         // R-5 : le brouillon d'une AUTRE salle n'est pas montré — il est effacé.
         if (garde.venueId !== venueId) {
-          gardeRef.current = null;
+          courante.garde = null;
           return null;
         }
         return garde;
       },
       ecrire: (brouillon) => {
-        gardeRef.current = brouillon;
+        courante.garde = brouillon;
       },
       effacer: () => {
-        gardeRef.current = null;
+        courante.garde = null;
       }
     }),
-    []
+    [courante]
   );
 
   return <WalkinDraftContext.Provider value={store}>{children}</WalkinDraftContext.Provider>;

@@ -671,6 +671,53 @@
     }
   },
   "staff": {
+    "ui": {
+      "entry": {
+        "title": "Profil du personnel",
+        "intro": "Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.",
+        "accountName": "Nom de compte du personnel",
+        "password": "Mot de passe du personnel",
+        "submit": "Ouvrir mon profil",
+        "submitting": "Ouverture…",
+        "help": "Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.",
+        "leave": "Quitter ce poste"
+      },
+      "secret": {
+        "pinTitle": "Voici votre code PIN",
+        "pinNotice": "Notez-le maintenant : il ne sera plus affiché.",
+        "ack": "Je l'ai noté"
+      },
+      "password": {
+        "title": "Changer mon mot de passe",
+        "mandatoryIntro": "Votre mot de passe doit être changé avant de continuer.",
+        "voluntaryIntro": "Choisissez un nouveau mot de passe pour votre profil du personnel.",
+        "current": "Mot de passe actuel",
+        "new": "Nouveau mot de passe",
+        "confirm": "Confirmer le nouveau mot de passe",
+        "submit": "Changer le mot de passe",
+        "submitting": "Enregistrement…",
+        "mismatch": "Les deux mots de passe ne sont pas identiques.",
+        "done": "Votre mot de passe a été changé.",
+        "close": "Fermer",
+        "cancel": "Annuler"
+      },
+      "unknown": {
+        "title": "État du personnel indisponible",
+        "body": "L'état de votre profil n'a pas pu être lu. Rien n'est affiché tant qu'il ne l'est pas.",
+        "retry": "Réessayer"
+      },
+      "menu": {
+        "changePassword": "Changer mon mot de passe",
+        "lock": "Verrouiller",
+        "leave": "Quitter ce poste"
+      },
+      "errors": {
+        "sessionEnded": "Votre session du personnel est terminée : identifiez-vous de nouveau.",
+        "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+        "outage": "Service momentanément indisponible. Réessayez.",
+        "refusedGeneric": "Cette demande a été refusée."
+      }
+    },
     "errors": {
       "sessionRequired": "Une session de personnel est requise : identifiez-vous pour continuer.",
       "invalidCredentials": "Nom de compte ou mot de passe incorrect. Après plusieurs échecs, la connexion est suspendue 15 minutes.",
