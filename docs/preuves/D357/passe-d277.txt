@@ -1,0 +1,20 @@
+D357 — passe D277 / D287 (les DEUX sens), PREMIER relevé, AVANT l'écriture des fichiers d'autorité (21/11/2026)
+Instrument : passe-d277.py (lecture seule, texte APLATI, calibré à chaque lancement : « D356 » présent doit être trouvé, « zzzqqq » doit rendre 0 — les deux lignes de calibrage ci-dessous). Chaque motif imprime ses occurrences PAR FICHIER ; le TRAITEMENT de chacune est écrit au rapport du lot et dans la section D357 de ZWADJ_CONTINUITE.md. Un second relevé, APRÈS les annotations, est dans controle-fin-de-lot.txt.
+Sens 1 (ce que le lot INVALIDE) : A1 S-271 (1 occurrence : CONTINUITE) ; A3/A4/A5 « la rotation du secret ne réémet pas / la réémission » (AGENTS 1, CONTINUITE 4-6, BACKLOG 1) ; A6 « invalide tous les PINs » ; A7 « deux membres de même PIN auraient le même haché » (CONTINUITE 2, c'est S-271) ; A8 « RANG 59 : EN ATTENTE » (AGENTS 1, CONTINUITE 3) ; B3 le geste du secret.
+Sens 2 (ce que le lot REND PERMIS ou nouveau) : B1 « peut s'ouvrir » — 92 occurrences, TOUTES historiques (rangs 24 à 58) ; aucune ne vise le rang 60 : la permission de s'ouvrir du rang 60 dépend de l'arbitrage du relecteur, écrit « EN ATTENTE DE CADRAGE DU RELECTEUR » à la clôture. B2 « L36-4 » : 60 occurrences ; le candidat du rang 60 y est nommé.
+--- sortie brute du relevé ---
+caractères aplatis examinés : 4879225 sur 4 fichiers
+calibrage positif (D356) : [0, 9, 324, 13] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 346
+calibrage négatif : [0, 0, 0, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 0
+A1 S-271 (le HMAC sur le PIN seul) : [0, 0, 1, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 1
+A2 « PIN seul » : [0, 1, 7, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 8
+A3 « ne réémet » : [0, 1, 6, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 7
+A4 « RÉÉMET » : [0, 1, 4, 1] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 6
+A5 rotation du secret : [0, 1, 4, 1] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 6
+A6 invalide tous les PIN : [0, 0, 1, 1] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 2
+A7 « deux membres de même PIN » / « même haché » : [0, 0, 2, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 2
+A8 RANG 59 en attente : [0, 1, 3, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 4
+A9 compteur TRENTE-HUIT : [0, 1, 5, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 6
+B1 « un lot de code PEUT s'ouvrir » / « peut s'ouvrir » : [0, 10, 81, 1] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 92
+B2 « avant L36-4 » / « candidat … L36-4 » : [0, 5, 41, 14] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 60
+B3 « geste de Ko » du secret : [0, 1, 8, 0] (CLAUDE, AGENTS, CONTINUITE, BACKLOG) · total 9

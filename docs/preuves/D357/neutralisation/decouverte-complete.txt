@@ -1,0 +1,363 @@
+⛔ PIÈCE MASQUÉE — D357 decouverte. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 46854 octets, sha256 1572b9041cd55aa537bc2f4887fddd51e7be32c712eedc9fdd3ff26e9a97e4f2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : c028c05844fd09bf7b5476771ef9e13f813ce8b08e50d291fb021e57b12d9a99  (neutralize-r59.py)
+empreinte du harnais (sha256) : c028c05844fd09bf7b5476771ef9e13f813ce8b08e50d291fb021e57b12d9a99  (neutralize-r59.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library (pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 10 bras · 0 manqué(s) (attendu 0)
+cibles : 34 déclarées · 34 jouées · 0 non jouée(s) (sans --int) · 8 mesure(s) distincte(s) · 5 fichier(s) muté(s)
+  pré-vol hacheur : code 0 · passés 18 · en échec 0
+  pré-vol int-binding : code 0 · passés 4 · en échec 0
+  pré-vol int-emission : code 0 · passés 18 · en échec 0
+  pré-vol int-rotation : code 0 · passés 10 · en échec 0
+  pré-vol magasin : code 0 · passés 100 · en échec 0
+  pré-vol rotation : code 0 · passés 15 · en échec 0
+  pré-vol service : code 0 · passés 64 · en échec 0
+  pré-vol sources : code 0 · passés 37 · en échec 0
+■ L-1. ⛔ R-1 — le HMAC ne porte plus que sur le PIN SEUL (le défaut du rang 58, S-271) : deux membres de même PIN ont le même haché, et un haché se TRANSPLANTE d'un membre à un autre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · ROUGE — passés 36 · en échec 1
+      FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-1 — l'entrée du HMAC LIE le membre : le PIN SEUL n'est JAMAIS passé à `update`, et `d
+         ↳ AssertionError: le HMAC ne porte pas sur le PIN seul: expected true to be false // Object.is equality
+   [int-binding] code 1 · ROUGE — passés 1 · en échec 3
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacu
+         ↳ AssertionError: le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'f
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash`
+         ↳ AssertionError: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CR
+         ↳ AssertionError: le haché de A ne vaut rien pour B: expected 200 to be 401 // Object.is equality
+   [hacheur] code 1 · ROUGE — passés 14 · en échec 4
+      FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal de l'entrée écrite, r
+         ↳ AssertionError: expected '05f3f77dd4075425eba9ca31a2d358181e413…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+      FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ R-1 — LE MEMBRE COMPTE : deux membres qui ont le MÊME PIN n'ont PAS le même hachage
+         ↳ AssertionError: expected '05f3f77dd4075425eba9ca31a2d358181e413…' not to be '05f3f77dd4075425eba9ca31a2d358181e413…' // Object.is equality
+      FAIL  src/staff/staff-pin-hasher.spec.ts > verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ R-1 — le hachage d'un membre ne se vérifie PAS avec l'identifiant d'un autre, même ave
+         ↳ AssertionError: expected true to be false // Object.is equality
+      FAIL  src/staff/staff-pin-hasher.spec.ts > verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ un hachage de l'ANCIEN format (le HMAC du PIN SEUL, d'avant le rang 59) ne se vérifie 
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ L-2. ⛔ R-1 — l'entrée du HMAC est une CONCATÉNATION (`identifiant + PIN`) au lieu d'un tableau sérialisé : deux couples distincts peuvent donner le même texte (« ab » + « c », « a » + « bc »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · ROUGE — passés 16 · en échec 2
+      FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal de l'entrée écrite, r
+         ↳ AssertionError: expected '5dee4e78355100a969d0f8f86c12aaef71d35…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+      FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ l'encodage est SANS AMBIGUÏTÉ : deux couples (identifiant, PIN) dont la simple conc
+         ↳ AssertionError: expected '38afc80fc8b2997f54d0120933a96e12cb4b3…' not to be '38afc80fc8b2997f54d0120933a96e12cb4b3…' // Object.is equality
+■ L-3. ⛔ R-1 — l'ÉTIQUETTE de version disparaît de l'entrée : le haché n'est plus séparé de tout autre usage du même secret ni de la version suivante du format
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal de l'entrée écrite, r
+         ↳ AssertionError: expected '469298396400d62b3ec11d7a92e9c49058e7c…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+■ L-4. ⛔ R-1 — la VÉRIFICATION calcule sur un identifiant VIDE : le haché d'un membre se vérifie avec l'identifiant de n'importe quel autre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-pin-hasher.spec.ts > verify — compare le PIN présenté au hachage stocké, pour CE membre > le bon PIN du bon membre contre son hachage : vrai
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ L-5. ⛔ R-3 — le chemin FACTICE calcule sur un identifiant VIDE : son calcul n'est plus celui d'une vérification sur les valeurs reçues
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-pin-hasher.spec.ts > même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ le calcul du factice porte sur l'identifiant ET le PIN reçus (le MÊME calcul qu'une vérificat
+         ↳ AssertionError: expected [ [ '', '4821' ] ] to deeply equal [ [ …(2) ] ]
+■ L-6. ⛔ R-1 — le HACHAGE calcule sur un identifiant VIDE : tous les membres ont le même haché pour un même PIN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-binding] code 1 · ROUGE — passés 0 · en échec 4
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacu
+         ↳ AssertionError: le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected '1b7a672ccb3c51c2367ffa2dd597e09e6d1db…' not to be '1
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash`
+         ↳ AssertionError: expected '1b7a672ccb3c51c2367ffa2dd597e09e6d1db…' not to be '1b7a672ccb3c51c2367ffa2dd597e09e6d1db…' // Object.is equality
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CR
+         ↳ AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — K-23 vérifie avec l'identifiant LU EN BASE (garde posée : verte avant ce lot) > l'identifiant du corps en MAJUSCULES (un UUID valide pour le sché
+         ↳ AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff
+   [hacheur] code 1 · ROUGE — passés 15 · en échec 3
+      FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal de l'entrée écrite, r
+         ↳ AssertionError: expected '82d78214959e678151cc58193391464e6ab71…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+      FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ R-1 — LE MEMBRE COMPTE : deux membres qui ont le MÊME PIN n'ont PAS le même hachage
+         ↳ AssertionError: expected '82d78214959e678151cc58193391464e6ab71…' not to be '82d78214959e678151cc58193391464e6ab71…' // Object.is equality
+      FAIL  src/staff/staff-pin-hasher.spec.ts > verify — compare le PIN présenté au hachage stocké, pour CE membre > le bon PIN du bon membre contre son hachage : vrai
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ S-1. ⛔ R-1 — à l'ACTIVATION, le PIN du Manager est haché avec un identifiant VIDE (et non celui qui sera écrit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · ROUGE — passés 61 · en échec 3
+      FAIL  src/staff/staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > crée le Manager : hachage du mot de passe, clé normalisée du nom, session ET appareil dans la même d
+         ↳ AssertionError: expected { actor: { …(2) }, …(8) } to match object { actor: { …(2) }, …(6) }
+      FAIL  src/staff/staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > ⛔ rang 58 — le PIN tiré est HACHÉ avant d'atteindre le magasin : le magasin reçoit `PIN(<identifiant
+         ↳ AssertionError: expected "spy" to be called with arguments: [ …(2) ]
+      FAIL  src/staff/staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > ⛔ rang 59, R-1 — l'identifiant du membre est demandé au magasin AVANT le hachage, passé à l'INSERT (
+         ↳ AssertionError: expected "spy" to be called with arguments: [ …(2) ]
+   [int-binding] code 1 · ROUGE — passés 0 · en échec 4
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacu
+         ↳ AssertionError: le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected '1b7a672ccb3c51c2367ffa2dd597e09e6d1db…' not to be '1
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash`
+         ↳ AssertionError: expected '1b7a672ccb3c51c2367ffa2dd597e09e6d1db…' to be '0fdd8500a74749ad17903b43087e4a71e9bdc…' // Object.is equality
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CR
+         ↳ AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — K-23 vérifie avec l'identifiant LU EN BASE (garde posée : verte avant ce lot) > l'identifiant du corps en MAJUSCULES (un UUID valide pour le sché
+         ↳ AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff
+■ S-2. ⛔ R-1 — l'identifiant tiré d'avance n'est PAS transmis au magasin (l'INSERT en écrirait un autre que celui du haché)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · ROUGE — passés 63 · en échec 1
+      FAIL  src/staff/staff-session.service.spec.ts > activate — K-14 : le propriétaire crée le Manager > crée le Manager : hachage du mot de passe, clé normalisée du nom, session ET appareil dans la même d
+         ↳ AssertionError: expected { actor: { …(2) }, …(8) } to match object { actor: { …(2) }, …(6) }
+■ S-3. ⛔ R-1 — à la CONNEXION (K-15), le PIN candidat est haché avec l'identifiant de la SALLE au lieu de celui du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · ROUGE — passés 63 · en échec 1
+      FAIL  src/staff/staff-session.service.spec.ts > rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ la connexion : le PIN candidat est tiré et HACHÉ, le haché est passé à
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'm1', '4821' ]
+   [int-emission] code 1 · ROUGE — passés 16 · en échec 2
+      FAIL  test/int/staff-pin-issue.int-spec.ts > ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > la PREMIÈRE connexion d'un membre (aucun PIN) rend u
+         ↳ AssertionError: expected '8cf4931dbade118cbaf31756e5bdfbaa72714…' to be '73ac9c528e8f7f0c403249471f1414e7225a6…' // Object.is equality
+      FAIL  test/int/staff-pin-issue.int-spec.ts > ⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le membre n'en a pas de valable, UNE fois > ⛔ un PIN EXPIRÉ est remplacé par un PIN NEUF (l'anci
+         ↳ AssertionError: expected '3cdb2ca9546b1d11843f5368590138d97f06d…' to be 'cd5d175d82c48adc7404a0e73668feee3cc3c…' // Object.is equality
+■ S-4. ⛔ R-1 — au CHANGEMENT de mot de passe (K-18), le PIN candidat est haché avec l'identifiant de la SALLE au lieu de celui du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · ROUGE — passés 62 · en échec 2
+      FAIL  src/staff/staff-session.service.spec.ts > changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (S-102) > un mot de passe actuel juste : réserve, vérifie le réel, compare à l'actuel 
+         ↳ AssertionError: expected "spy" to be called with arguments: [ { actor: { …(2) }, …(5) } ]
+      FAIL  src/staff/staff-session.service.spec.ts > rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a installé > ⛔ le changement de mot de passe : le candidat haché est passé au magasin
+         ↳ AssertionError: expected "spy" to be called with arguments: [ ObjectContaining{…} ]
+   [int-emission] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  test/int/staff-pin-issue.int-spec.ts > ⛔ K-18 — le changement de mot de passe suit la MÊME règle d'émission > PIN valable : `pin: null`, colonnes inchangées, `no-store` ; PIN ABSENT : un PIN neu
+         ↳ AssertionError: expected '1893ef38937008e017e35744d232e5d1a71f2…' to be '31a5412ed76ac645a9b52705094223e94ae4b…' // Object.is equality
+■ S-5. ⛔ R-1 — K-23 vérifie avec l'identifiant du CORPS de la requête (la chaîne reçue, en majuscules) au lieu de celui LU EN BASE : le bon PIN est refusé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · ROUGE — passés 62 · en échec 2
+      FAIL  src/staff/staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ un PIN juste : UN calcul de HMAC (la vraie vérification, contre le haché RENDU par la réservation), AUCUN fac
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'm1', '4821', 'PIN-HASH-ACTUEL' ]
+      FAIL  src/staff/staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ rang 59, R-1 — la VÉRIFICATION utilise l'identifiant LU EN BASE (`member.id`), jamais la chaîne du corps : un
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'm1', '4821', 'PIN-HASH-ACTUEL' ]
+   [int-binding] code 1 · ROUGE — passés 3 · en échec 1
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — K-23 vérifie avec l'identifiant LU EN BASE (garde posée : verte avant ce lot) > l'identifiant du corps en MAJUSCULES (un UUID valide pour le sché
+         ↳ AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff
+■ S-6. ⛔ R-3 — le refus FACTICE de K-23 calcule sur un identifiant VIDE au lieu de l'identifiant reçu
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · ROUGE — passés 63 · en échec 1
+      FAIL  src/staff/staff-session.service.spec.ts > pinLogin — la connexion par PIN (K-23) > ⛔ rang 59, R-1 — le refus FACTICE paie le calcul sur l'identifiant ET le PIN REÇUS (le même calcul qu'une vérif
+         ↳ AssertionError: expected "spy" to be called with arguments: [ …(2) ]
+■ M-1. ⛔ R-1 — `allocateMemberId` ne rend plus l'identifiant tiré par la base
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · ROUGE — passés 99 · en échec 1
+      FAIL  src/staff/staff-store.prisma.spec.ts > allocateMemberId — rang 59 (R-1) : un identifiant frais, tiré par la base (UUIDv7), sans rien écrire > ⛔ UNE lecture `SELECT uuidv7()::text`, l'identifiant
+         ↳ AssertionError: expected '' to be '018f0000-0000-7000-8000-0000000000a1' // Object.is equality
+■ M-2. ⛔ R-1 — l'INSERT du Manager écrit l'identifiant de la SALLE à la place de l'identifiant tiré d'avance : le haché du PIN lie un identifiant qui n'est PAS celui du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-binding] code 1 · ROUGE — passés 0 · en échec 4
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacu
+         ↳ AssertionError: expected '2bcc2e647782a2963e755da30c9053f86688e…' to be '0fede8842f47801f3f90185c94b9c154f55bb…' // Object.is equality
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash`
+         ↳ AssertionError: expected 'c137dee84c5e3174b1196c4e98612a66ea6b6…' to be 'c89682e869db6934eb87cb31968d63a7af054…' // Object.is equality
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CR
+         ↳ AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff
+      FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — K-23 vérifie avec l'identifiant LU EN BASE (garde posée : verte avant ce lot) > l'identifiant du corps en MAJUSCULES (un UUID valide pour le sché
+         ↳ AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff
+   [magasin] code 1 · ROUGE — passés 98 · en échec 2
+      FAIL  src/staff/staff-store.prisma.spec.ts > activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ rang 59 (R-1) — l'INSERT du membre ÉCRIT l'identifia
+         ↳ AssertionError: expected '018f0000-0000-7000-8000-0000000000b1' to be '018f0000-0000-7000-8000-0000000000a1' // Object.is equality
+      FAIL  src/staff/staff-store.prisma.spec.ts > activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit > ⛔ rang 58 (R-4, MP-12) — le PIN du Manager s'INSTALLE 
+         ↳ AssertionError: l'identifiant, le profil, le nom, sa clé, le hachage du mot de passe, SA durée, le haché du PIN, SA durée: expected [ …(8) ] to deeply
+■ M-3. ⛔ invariant « IDs en UUIDv7 » — l'identifiant tiré d'avance est un UUID ALÉATOIRE (v4), plus un UUIDv7
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · ROUGE — passés 99 · en échec 1
+      FAIL  src/staff/staff-store.prisma.spec.ts > allocateMemberId — rang 59 (R-1) : un identifiant frais, tiré par la base (UUIDv7), sans rien écrire > ⛔ UNE lecture `SELECT uuidv7()::text`, l'identifiant
+         ↳ AssertionError: expected 'SELECT gen_random_uuid()::text AS id' to match /^SELECT uuidv7\(\)::text AS id$/
+■ T-1. ⛔ R-2 — le haché du PIN n'est PAS effacé (la colonne n'est plus remise à zéro)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 4 · en échec 6
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ ni session ni appareil n'est touché (C-3 : aucune notion de « session ouvert
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien forma
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ 
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: Base visée : localhost:5432/zwadj_test
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ les données écrites sont EXACTEMENT les cinq colonnes du PIN remises à leur état d'avant le PIN (
+         ↳ AssertionError: expected { pinHash: undefined, …(4) } to deeply equal { pinHash: null, …(4) }
+■ T-2. ⛔ R-2 — le COMPTEUR d'essais est remis à UN au lieu de zéro (un membre garde un essai consommé)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 7 · en échec 3
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ AssertionError: plus aucun membre n'a le moindre état de PIN: expected 6 to be +0 // Object.is equality
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ AssertionError: expected { outcome: 'ROTATED', cleared: 6 } to deeply equal { outcome: 'NOTHING' }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected 6 to be +0 // Object.is equality
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ les données écrites sont EXACTEMENT les cinq colonnes du PIN remises à leur état d'avant le PIN (
+         ↳ AssertionError: expected { pinHash: null, …(4) } to deeply equal { pinHash: null, …(4) }
+■ T-3. ⛔ R-2 — le VERROU du PIN n'est PAS levé (un PIN verrouillé le reste après la rotation)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 7 · en échec 3
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ AssertionError: plus aucun membre n'a le moindre état de PIN: expected 1 to be +0 // Object.is equality
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ AssertionError: expected { outcome: 'ROTATED', cleared: 1 } to deeply equal { outcome: 'NOTHING' }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected 1 to be +0 // Object.is equality
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ les données écrites sont EXACTEMENT les cinq colonnes du PIN remises à leur état d'avant le PIN (
+         ↳ AssertionError: expected { pinHash: null, …(4) } to deeply equal { pinHash: null, …(4) }
+■ T-4. ⛔ R-2 — l'ÉCHÉANCE du PIN n'est PAS effacée (la base refuse un haché nul avec une échéance : l'opération échoue)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 4 · en échec 6
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ ni session ni appareil n'est touché (C-3 : aucune notion de « session ouvert
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien forma
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ 
+         ↳ DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: Base visée : localhost:5432/zwadj_test
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ les données écrites sont EXACTEMENT les cinq colonnes du PIN remises à leur état d'avant le PIN (
+         ↳ AssertionError: expected { pinHash: null, …(4) } to deeply equal { pinHash: null, …(4) }
+■ T-5. ⛔ R-2 — le filtre ne retient plus les membres dont SEUL le compteur est au-dessus de zéro (un état de PIN laissé en place)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ le filtre cible les membres qui ont un ÉTAT de PIN : une clause par colonne effacée, et aucune de
+         ↳ AssertionError: expected { pinFailedCount: { gt: 3 } } to deeply equal { pinFailedCount: { gt: +0 } }
+■ T-6. ⛔ R-2 — la rotation n'écrit AUCUNE ligne de journal (une action sans trace, MD-ADM-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 5 · en échec 5
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ ni session ni appareil n'est touché (C-3 : aucune notion de « session ouvert
+         ↳ AssertionError: UNE ligne de journal de plus, rien d'autre: expected 17 to be 18 // Object.is equality
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé,
+         ↳ AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 6 }" instead of rejecting
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+   [rotation] code 1 · ROUGE — passés 12 · en échec 3
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, journaliser, valider » ;
+         ↳ AssertionError: expected [ 'begin', 'updateMany', 'commit' ] to deeply equal [ Array(4) ]
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la
+         ↳ AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3 }" instead of rejecting
+■ T-7. ⛔ R-2 — « rien à effacer » n'est plus reconnu : une ligne de journal est écrite pour une action qui n'a touché personne (et la construction de la ligne LÈVE)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ Error: pinRotationEntry : un nombre de membres entier et positif est exigé, reçu 0
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (u
+         ↳ Error: pinRotationEntry : un nombre de membres entier et positif est exigé, reçu 0
+■ T-8. ⛔ R-2 — la ligne de journal est d'acteur `ADMIN` au lieu de `SCRIPT`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ AssertionError: expected { action: 'staff.pin_rotate', …(7) } to deeply equal { action: 'staff.pin_rotate', …(7) }
+   [rotation] code 1 · ROUGE — passés 13 · en échec 2
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected { nom: 'audit', …(1) } to deeply equal { nom: 'audit', …(1) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > pinRotationEntry — la ligne de journal, construite à UN endroit > la charge utile ne porte que des valeurs simples : des nombres, jamais un nom, un numéro,
+         ↳ AssertionError: expected '{"actorId":null,"actorRole":"ADMIN","…' to be '{"actorId":null,"actorRole":"SCRIPT",…' // Object.is equality
+■ T-9. ⛔ R-2 — `--dry-run` n'est plus reconnu : il ÉCRIT (l'effacement et la ligne partent)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 7 · en échec 3
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) ; membres, sessions, appareils e
+         ↳ AssertionError: expected { outcome: 'ROTATED', cleared: 6 } to deeply equal { outcome: 'WOULD_ROTATE', cleared: 6 }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE ba
+         ↳ AssertionError: aucun de ces appels n'a écrit: expected { …(4) } to deeply equal { …(4) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected 6 to be +0 // Object.is equality
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE, il n'écrit RIEN (ni effacement, ni ligne), et le d
+         ↳ AssertionError: expected { outcome: 'ROTATED', cleared: 3 } to deeply equal { outcome: 'WOULD_ROTATE', cleared: 3 }
+■ T-10. ⛔ MD-ADM-6 — la ligne de journal est écrite HORS de la transaction (par la base elle-même, pas par la transaction) : un commit qui échoue la laisse derrière lui
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite
+         ↳ AssertionError: une ligne écrite hors de la transaction survivrait : celle-ci n'existe pas: expected { …(4) } to deeply equal { …(4) }
+   [rotation] code 1 · ROUGE — passés 12 · en échec 3
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, journaliser, valider » ;
+         ↳ AssertionError: expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ Array(4) ]
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la
+         ↳ AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3 }" instead of rejecting
+■ T-11. ⛔ MD-ADM-6 — l'EFFACEMENT est écrit HORS de la transaction : un journal ou un commit qui échoue le laisse derrière lui
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé,
+         ↳ AssertionError: rien n'a bougé : ni colonne, ni session, ni journal: expected { …(4) } to deeply equal { …(4) }
+   [rotation] code 1 · ROUGE — passés 10 · en échec 5
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, journaliser, valider » ;
+         ↳ AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', cleared: 3 }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ l'effacement est écrit avec le filtre et les données de R-2, rien d'autre
+         ↳ AssertionError: expected undefined to deeply equal { nom: 'updateMany', args: { …(2) } }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (u
+         ↳ AssertionError: expected [ 'begin', …(2) ] to deeply equal [ 'begin', 'updateMany', 'commit' ]
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la
+         ↳ AssertionError: promise resolved "{ outcome: 'NOTHING' }" instead of rejecting
+■ T-12. ⛔ « refus sans confirmation » — le nom retapé n'est plus comparé à celui de la base : n'importe quel nom confirme
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE ba
+         ↳ AssertionError: Base visée : localhost:5432/zwadj_test
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > judgeRotationConfirmation — « refus sans confirmation » : le nom de la base visée, retapé (C-2, S-285) > ⛔ sans confirmation ou avec un autre nom : REFUSÉ 
+         ↳ AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+■ T-13. ⛔ « refus sans confirmation » — `--dry-run` EXIGE la confirmation (il n'écrit rien : il n'en a pas besoin)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > judgeRotationConfirmation — « refus sans confirmation » : le nom de la base visée, retapé (C-2, S-285) > `--dry-run` n'exige AUCUNE confirmation (il n'écri
+         ↳ AssertionError: expected { ok: false, …(1) } to deeply equal { ok: true }
+■ T-14. ⛔ « refus sans confirmation » — une adresse sans nom de base rend la chaîne VIDE au lieu de `null` : la confirmation d'une base illisible serait comparée à du vide
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > databaseNameOf — le nom de la base, lu dans l'adresse de connexion (jamais l'identifiant ni le mot de passe) > rend le dernier segment du chemin, sans le p
+         ↳ AssertionError: expected '' to be null
+■ E-1. ⛔ « refus sans confirmation » — l'enveloppe ne demande plus la confirmation (le verdict est toujours « ok ») : sans `--confirmer`, le script ÉCRIT
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE ba
+         ↳ AssertionError: Base visée : localhost:5432/zwadj_test
+■ E-2. ⛔ `--dry-run` — l'enveloppe ne le transmet plus à la rotation : l'essai ÉCRIT
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE ba
+         ↳ AssertionError: aucun de ces appels n'a écrit: expected { …(4) } to deeply equal { …(4) }
+■ G-1. ⛔ C-3 — le module de rotation se met à NOMMER les sessions (il les toucherait : aucune notion de « session ouverte par PIN » n'existe)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · ROUGE — passés 36 · en échec 1
+      FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME ni session ni appareil (C-3 : aucune notion de « s
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ G-2. ⛔ MP-33 — un TROISIÈME site d'écriture de l'audit apparaît dans le module du personnel (le hacheur)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · ROUGE — passés 36 · en échec 1
+      FAIL  src/staff/staff-source-guards.spec.ts > les sources du personnel > ⛔ MP-33 — l'audit n'a que DEUX sites d'écriture dans le module, NOMMÉS : `auditLog.create` apparaît UNE fois dans l'adaptateur 
+         ↳ AssertionError: expected [ 'staff-pin-hasher.ts', …(2) ] to deeply equal [ 'staff-pin-rotation.ts', …(1) ]
+■ G-3. ⛔ MP-11 — un HMAC est calculé HORS du hacheur (le service)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · ROUGE — passés 36 · en échec 1
+      FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-11 — `createHmac` n'est appelé que dans le hacheur du PIN : un HMAC calculé ailleurs serait u
+         ↳ AssertionError: expected [ 'staff/staff-pin-hasher.ts', …(1) ] to deeply equal [ 'staff/staff-pin-hasher.ts' ]
+  empreintes : 5 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 34 cible(s) jouée(s) sur 34, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+FIN code 0

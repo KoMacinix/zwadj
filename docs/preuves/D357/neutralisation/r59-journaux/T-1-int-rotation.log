@@ -1,0 +1,82 @@
+⛔ PIÈCE MASQUÉE — D357 r59 journal. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8703 octets, sha256 10bc28479251bbf5c194cc4aa21dff352d8b05a63cabcc6f76ec9b323bcf6c67. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts (10 tests | 6 failed) 28455ms
+   ✓ ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris  2739ms
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle 2568ms
+     → new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ ni session ni appareil n'est touché (C-3 : aucune notion de « session ouverte par PIN ») : mêmes lignes, mêmes dates, `last_activity_at` compris ; une session ouverte AVANT la rotation sert APRÈS 2619ms
+     → new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de journal 2455ms
+     → new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé, AUCUNE ligne n'existe  2512ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite dans la transaction n'y survit pas — aucun PIN effacé, aucune ligne  2458ms
+   × ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien format valide : la connexion par mot de passe n'en émet PAS (`pin: null`) et la connexion par PIN le REFUSE ; APRÈS — un PIN neuf est rendu et ouvre une session 2589ms
+     → new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+   × ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ sont remis à zéro : leur membre se reconnecte par mot de passe et reçoit un PIN neuf (compteur et verrou à zéro) 2412ms
+     → new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+   ✓ ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ (code 1 ou 2) et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit  4499ms
+   × ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret 3374ms
+     → Base visée : localhost:5432/zwadj_test
+
+✗ Échec (rien n'a été écrit si la transaction n'a pas abouti) : new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+: expected 2 to be +0 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed (10)
+   Start at  19:53:40
+   Duration  33.73s (transform 1.43s, setup 33ms, collect 4.48s, tests 28.46s, environment 0ms, prepare 159ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run -c vitest.config.int.ts test/int/staff-pin-rotation.int-spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ ni session ni appareil n'est touché (C-3 : aucune notion de « session ouverte par PIN ») : mêmes lignes, mêmes dates, `last_activity_at` compris ; une session ouverte AVANT la rotation sert APRÈS
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de journal
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien format valide : la connexion par mot de passe n'en émet PAS (`pin: null`) et la connexion par PIN le REFUSE ; APRÈS — un PIN neuf est rendu et ouvre une session
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ sont remis à zéro : leur membre se reconnecte par mot de passe et reçoit un PIN neuf (compteur et verrou à zéro)
+DriverAdapterError: new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+ ❯ PgTransaction.onError ../../node_modules/.pnpm/@prisma+adapter-pg@7.8.0/node_modules/@prisma/adapter-pg/dist/index.mjs:642:11
+ ❯ PgTransaction.performIO ../../node_modules/.pnpm/@prisma+adapter-pg@7.8.0/node_modules/@prisma/adapter-pg/dist/index.mjs:637:12
+ ❯ PgTransaction.executeRaw ../../node_modules/.pnpm/@prisma+adapter-pg@7.8.0/node_modules/@prisma/adapter-pg/dist/index.mjs:607:13
+ ❯ e.interpretNode ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:168:18
+ ❯ e.interpretNode ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:272:41
+ ❯ e.run ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:94:23
+ ❯ execute ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/core/engines/client/LocalExecutor.ts:81:12
+ ❯ jt.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/core/engines/client/ClientEngine.ts:504:22
+ ❯ Object.singleLoader ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:112:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret
+AssertionError: Base visée : localhost:5432/zwadj_test
+
+✗ Échec (rien n'a été écrit si la transaction n'a pas abouti) : new row for relation "pro_staff_members" violates check constraint "pro_staff_members_pin_triple_coherent"
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:277:32
+    275|     const attendu = await avecEtatDePin();
+    276|     const r = lancer(["--confirmer", TEST_DB]);
+    277|     expect(r.status, r.sortie).toBe(0);
+       |                                ^
+    278|     expect(await avecEtatDePin()).toBe(0);
+    279|     const lignes = await lignesAudit(ctx.prisma, "staff.pin_rotate");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+

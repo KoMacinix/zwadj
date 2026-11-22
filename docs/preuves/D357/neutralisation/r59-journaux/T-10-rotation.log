@@ -1,0 +1,102 @@
+⛔ PIÈCE MASQUÉE — D357 r59 journal. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6792 octets, sha256 b7778b55f29f24312d53fd169629a1e4ef26fcd46863afd2b579c72cb46ec799. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/staff/staff-pin-rotation.spec.ts (15 tests | 3 failed) 26ms
+   ✓ l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ les données écrites sont EXACTEMENT les cinq colonnes du PIN remises à leur état d'avant le PIN (haché, deux dates, verrou : nuls ; compteur : zéro) 2ms
+   ✓ l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ le filtre cible les membres qui ont un ÉTAT de PIN : une clause par colonne effacée, et aucune de plus (un membre déjà propre n'est pas réécrit) 1ms
+   × rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, journaliser, valider » ; le résultat dit combien de membres ; RIEN n'est écrit hors de la transaction 10ms
+     → expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ Array(4) ]
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ l'effacement est écrit avec le filtre et les données de R-2, rien d'autre 1ms
+   × rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le nombre de membres, n'a aucune donnée personnelle — et c'est la SEULE ligne 3ms
+     → expected [] to have a length of 1 but got +0
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE, il n'écrit RIEN (ni effacement, ni ligne), et le dit ; l'ouverture d'une transaction n'est pas une écriture 1ms
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (une ligne sans action est un mensonge) 0ms
+   × rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la transaction n'est pas validée (le script sort en échec, rien n'est effacé en base — mesuré sur PostgreSQL réel) 2ms
+     → promise resolved "{ outcome: 'ROTATED', cleared: 3 }" instead of rejecting
+   ✓ pinRotationEntry — la ligne de journal, construite à UN endroit > la charge utile ne porte que des valeurs simples : des nombres, jamais un nom, un numéro, un haché ni un PIN 0ms
+   ✓ pinRotationEntry — la ligne de journal, construite à UN endroit > un nombre qui n'est pas un entier positif LÈVE : une ligne incomprise n'est pas écrite à moitié 1ms
+   ✓ parseRotationArgs — les arguments du script > aucun argument, `--dry-run`, `--confirmer <nom>` et `--confirmer=<nom>` sont compris ; le `--` que `pnpm run` peut transmettre est ignoré 0ms
+   ✓ parseRotationArgs — les arguments du script > ⛔ une option inconnue, un argument qui n'est pas une option, `--confirmer` sans nom ou deux fois : REFUSÉ (un mauvais appel n'écrit rien) 0ms
+   ✓ judgeRotationConfirmation — « refus sans confirmation » : le nom de la base visée, retapé (C-2, S-285) > ⛔ sans confirmation ou avec un autre nom : REFUSÉ ; avec le nom de la base : accepté 0ms
+   ✓ judgeRotationConfirmation — « refus sans confirmation » : le nom de la base visée, retapé (C-2, S-285) > `--dry-run` n'exige AUCUNE confirmation (il n'écrit rien) ; une base dont le nom est illisible refuse toute écriture 0ms
+   ✓ databaseNameOf — le nom de la base, lu dans l'adresse de connexion (jamais l'identifiant ni le mot de passe) > rend le dernier segment du chemin, sans le paramétrage ; `null` quand l'adresse est illisible ou sans base 0ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  19:58:50
+   Duration  710ms (transform 66ms, setup 0ms, collect 77ms, tests 26ms, environment 0ms, prepare 241ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-rotation.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, journaliser, valider » ; le résultat dit combien de membres ; RIEN n'est écrit hors de la transaction
+AssertionError: expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+  [
+    "begin",
+    "updateMany",
+-   "audit",
++   "HORS-TRANSACTION:audit",
+    "commit",
+  ]
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:82:22
+     80|     const m = monde({ avecEtatDePin: 3 });
+     81|     expect(await rotateStaffPins(m.db, {})).toEqual({ outcome: "ROTATE…
+     82|     expect(m.appels).toEqual(["begin", "updateMany", "audit", "commit"…
+       |                      ^
+     83|     expect(m.appels.filter((a) => a.startsWith("HORS-TRANSACTION"))).t…
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le nombre de membres, n'a aucune donnée personnelle — et c'est la SEULE ligne
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:95:58
+     93|     const m = monde({ avecEtatDePin: 3 });
+     94|     await rotateStaffPins(m.db, {});
+     95|     expect(m.ecritures.filter((e) => e.nom === "audit")).toHaveLength(…
+       |                                                          ^
+     96|     expect(m.ecritures[1]).toEqual({
+     97|       nom: "audit",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la transaction n'est pas validée (le script sort en échec, rien n'est effacé en base — mesuré sur PostgreSQL réel)
+AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3 }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "cleared": 3,
++   "outcome": "ROTATED",
+  }
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:135:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

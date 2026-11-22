@@ -1,0 +1,58 @@
+⛔ PIÈCE MASQUÉE — D357 r59 journal. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8690 octets, sha256 cf2bd1ecb9f08443bd0a2d47cf0aba51b746c8b5eb617a3985b64e8140242a18. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts (10 tests | 1 failed) 28869ms
+   ✓ ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris  2727ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle  2477ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ ni session ni appareil n'est touché (C-3 : aucune notion de « session ouverte par PIN ») : mêmes lignes, mêmes dates, `last_activity_at` compris ; une session ouverte AVANT la rotation sert APRÈS  2464ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de journal  2454ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé, AUCUNE ligne n'existe  2574ms
+   × ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite dans la transaction n'y survit pas — aucun PIN effacé, aucune ligne 2486ms
+     → une ligne écrite hors de la transaction survivrait : celle-ci n'existe pas: expected { …(4) } to deeply equal { …(4) }
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien format valide : la connexion par mot de passe n'en émet PAS (`pin: null`) et la connexion par PIN le REFUSE ; APRÈS — un PIN neuf est rendu et ouvre une session  2632ms
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ sont remis à zéro : leur membre se reconnecte par mot de passe et reçoit un PIN neuf (compteur et verrou à zéro)  2850ms
+   ✓ ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ (code 1 ou 2) et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit  4595ms
+   ✓ ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret  3372ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  19:58:53
+   Duration  34.28s (transform 1.47s, setup 39ms, collect 4.58s, tests 28.87s, environment 0ms, prepare 163ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run -c vitest.config.int.ts test/int/staff-pin-rotation.int-spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite dans la transaction n'y survit pas — aucun PIN effacé, aucune ligne
+AssertionError: une ligne écrite hors de la transaction survivrait : celle-ci n'existe pas: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "appareils": "[{\"id\":\"01a200c3-a684-7d0f-b900-e2a05f3cea2b\",\"expires_at\":\"2027-02-20T00:59:11.870Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a200c3-a77c-7e48-a26c-4b6d177972d3\",\"expires_at\":\"2027-02-20T00:59:12.118Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a200c3-a822-7471-8e29-609b334fd167\",\"expires_at\":\"2027-02-20T00:59:12.286Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a200c3-a9a1-7ade-ac4e-5c47965d27c1\",\"expires_at\":\"2027-02-20T00:59:12.669Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a200c3-ab28-7eaa-81da-6671e7fb0dce\",\"expires_at\":\"2027-02-20T00:59:13.061Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a200c3-aca2-7e38-8bb4-53ad17229fee\",\"expires_at\":\"2027-02-20T00:59:13.438Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a200c3-ae1d-7767-ab44-9a282b1c026b\",\"expires_at\":\"2027-02-20T00:59:13.817Z\",\"revoked_at\":null,\"last_used_at\":null}]",
+-   "audits": 17,
++   "audits": 18,
+    "membres": "[{\"id\":\"01a200c3-a67d-7788-9f54-18a90644e167\",\"pin_hash\":\"bc6c6262d729a10da86ece91dbe00fd2c5f809aee8eba6edeb84d8f4f67d1162\",\"pin_generated_at\":\"2026-11-22T00:59:11.870Z\",\"pin_expires_at\":\"2027-02-20T00:59:11.870Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-11-22T00:59:11.870Z\"},{\"id\":\"01a200c3-a775-7379-8829-21743c0fb18e\",\"pin_hash\":\"194095fdb81bb9f82200dad4ab1aa9a4b6413b2becb070e5f86e993def8c06d6\",\"pin_generated_at\":\"2026-11-22T00:59:12.118Z\",\"pin_expires_at\":\"2027-02-20T00:59:12.118Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-11-22T00:59:12.118Z\"},{\"id\":\"01a200c3-a7cd-7364-bef3-329dbf47cd14\",\"pin_hash\":\"4dcae17506f43fe183e47e96dc08d3c5d0630c200f208846587ff71fb2be061b\",\"pin_generated_at\":\"2026-11-21T00:59:12.512Z\",\"pin_expires_at\":\"2026-12-22T00:59:12.512Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-11-22T00:59:12.501Z\"},{\"id\":\"01a200c3-a94c-7c0c-8b27-ec98758cadce\",\"pin_hash\":\"df990b44050378706ae2c60ce2e120812c0b8462ba6f7cf0b3ca3c93ced3d137\",\"pin_generated_at\":\"2026-11-21T00:59:12.904Z\",\"pin_expires_at\":\"2026-12-22T00:59:12.904Z\",\"pin_failed_count\":3,\"pin_locked_at\":\"2026-11-22T00:59:12.904Z\",\"updated_at\":\"2026-11-22T00:59:12.890Z\"},{\"id\":\"01a200c3-aad4-7b26-8d58-a9ae1373c981\",\"pin_hash\":\"78d80b83fc6dd1554f0b9094b36198b2709c05411d3f1e55855c0208caab1a56\",\"pin_generated_at\":\"2026-11-21T00:59:13.282Z\",\"pin_expires_at\":\"2026-11-22T00:59:03.282Z\",\"pin_failed_count\":2,\"pin_locked_at\":null,\"updated_at\":\"2026-11-22T00:59:13.272Z\"},{\"id\":\"01a200c3-ac4e-7026-83ea-badb5c6254df\",\"pin_hash\":null,\"pin_generated_at\":null,\"pin_expires_at\":null,\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-11-22T00:59:13.651Z\"},{\"id\":\"01a200c3-adca-7987-84f9-1dd55cd55fad\",\"pin_hash\":\"fcf236b1dd3ce5570a931e5532173475cc0da2d0dc5da73a72521691dedc96eb\",\"pin_generated_at\":\"2026-11-21T00:59:14.039Z\",\"pin_expires_at\":\"2026-12-22T00:59:14.039Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-11-22T00:59:14.030Z\"}]",
+    "sessions": "[{\"id\":\"01a200c3-a686-7555-9da6-2e25c61a33fc\",\"last_activity_at\":\"2026-11-22T00:59:13.289Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a200c3-a77e-74bb-a29a-5a629f113492\",\"last_activity_at\":\"2026-11-22T00:59:13.669Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a200c3-a823-766c-a3d4-d869abc05cea\",\"last_activity_at\":\"2026-11-22T00:59:12.302Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a200c3-a9a2-7f1a-98a2-bdf2ec27a8b8\",\"last_activity_at\":\"2026-11-22T00:59:12.685Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a200c3-ab2a-7035-b09e-bb44c129f213\",\"last_activity_at\":\"2026-11-22T00:59:13.077Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a200c3-aca4-7104-a556-13c006f7b62d\",\"last_activity_at\":\"2026-11-22T00:59:13.454Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a200c3-ae1e-7789-88af-04776a437511\",\"last_activity_at\":\"2026-11-22T00:59:13.832Z\",\"ended_at\":null,\"end_reason\":null}]",
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:198:110
+    196|     const avant = await instantane();
+    197|     await expect(rotateStaffPins(db(), {})).rejects.toThrow();
+    198|     expect(await instantane(), "une ligne écrite hors de la transactio…
+       |                                                                                                              ^
+    199|   });
+    200| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

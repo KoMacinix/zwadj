@@ -1,0 +1,12 @@
+D357 — empreintes sha256 des harnais (relevées sur HEAD d0ad0f9, arbre propre, après les campagnes)
+857adde29370b52c26550adfb489bcfc3fe7bece098c6e5e13857d1b833f1b9b *neutralisation/neutralize-r44.py
+3860ba7b1cf04c3966fabb66f118c8d928fb43c89e98d437c4d96248c79ca5fd *neutralisation/neutralize-r56.py
+03b80893539b2c2e96c16c8a088e1ed98d6170f2ce44e85130eb4cbadd68957d *neutralisation/neutralize-r57.py
+d51376cc6d63edddf6e404cfdb7dd608a9eac128ccb597f05aab184e604dd625 *neutralisation/neutralize-r58.py
+a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133 *neutralisation/neutralize-r59.py
+
+Harnais modifies par le lot depuis d842d34 (git diff --name-only d842d34 -- neutralisation/) :
+neutralisation/neutralize-r58.py
+neutralisation/neutralize-r59.py
+
+Chaine des modifications de neutralize-r58.py : 36467907… (d842d34, avant le lot) -> ae04df7a… (onze ancres reancrees, commit 197e024) -> d51376cc… (quatre titres de tests, commit d0ad0f9). neutralize-r59.py : a0c4897b… (cree au commit 5e164f1, jamais modifie depuis). r44, r56 et r57 : inchanges.

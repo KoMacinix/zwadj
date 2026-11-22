@@ -1,0 +1,73 @@
+⛔ PIÈCE MASQUÉE — D357 r59 journal. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5107 octets, sha256 4fcb45aa2c97d8add555c7be2226dfb5d066866f89d9ffe4385adb63605d8fdd. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin-binding.int-spec.ts (4 tests | 3 failed) 2691ms
+   × ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacun est le HMAC de SON identifiant, et chacun se connecte par son PIN 782ms
+     → le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+   × ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash` DIFFÈRE, chacun est le HMAC de son identifiant 770ms
+     → expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+   × ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CREDENTIALS`, l'échec est compté ; A, lui, se connecte toujours 582ms
+     → le haché de A ne vaut rien pour B: expected 200 to be 401 // Object.is equality
+   ✓ ⛔ R-1 — K-23 vérifie avec l'identifiant LU EN BASE (garde posée : verte avant ce lot) > l'identifiant du corps en MAJUSCULES (un UUID valide pour le schéma et pour `::uuid`) : le bon PIN ouvre la session  302ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  19:51:10
+   Duration  7.96s (transform 1.38s, setup 34ms, collect 4.40s, tests 2.69s, environment 0ms, prepare 162ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run -c vitest.config.int.ts test/int/staff-pin-binding.int-spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacun est le HMAC de SON identifiant, et chacun se connecte par son PIN
+AssertionError: le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+ ❯ test/int/staff-pin-binding.int-spec.ts:51:98
+     49|     const hacheA = (await pinDuMembre(ctx.prisma, a.id)).pin_hash;
+     50|     const hacheB = (await pinDuMembre(ctx.prisma, b.id)).pin_hash;
+     51|     expect(hacheA, "le haché d'un membre n'est pas celui d'un autre, m…
+       |                                                                                                  ^
+     52|     expect(hacheA).toBe(hacherPin(a.id, PIN_DE_TEST));
+     53|     expect(hacheB).toBe(hacherPin(b.id, PIN_DE_TEST));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash` DIFFÈRE, chacun est le HMAC de son identifiant
+AssertionError: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' not to be 'fcf236b1dd3ce5570a931e5532173475cc0da…' // Object.is equality
+ ❯ test/int/staff-pin-binding.int-spec.ts:69:24
+     67|     const hacheE = (await pinDuMembre(ctx.prisma, e.id)).pin_hash;
+     68|     expect(hacheE, "précondition : l'employé a reçu un PIN à sa premiè…
+     69|     expect(hacheM).not.toBe(hacheE);
+       |                        ^
+     70|     expect(hacheM).toBe(hacherPin(m.id, PIN_DE_TEST));
+     71|     expect(hacheE).toBe(hacherPin(e.id, PIN_DE_TEST));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CREDENTIALS`, l'échec est compté ; A, lui, se connecte toujours
+AssertionError: le haché de A ne vaut rien pour B: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ test/int/staff-pin-binding.int-spec.ts:85:64
+     83| 
+     84|     const refuse = await connecterParPin(ctx, b.pro, posteDe(b.jar), b…
+     85|     expect(refuse.status, "le haché de A ne vaut rien pour B").toBe(40…
+       |                                                                ^
+     86|     expect(codeDe(refuse)).toBe("STAFF_INVALID_CREDENTIALS");
+     87|     expect((await pinDuMembre(ctx.prisma, b.id)).pin_failed_count, "l'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

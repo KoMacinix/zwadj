@@ -1,0 +1,33 @@
+⛔ PIÈCE MASQUÉE — D357 decouverte T-7. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2668 octets, sha256 174c81932ba03438145f6f092e827e1227793b9b29941dbe5252ef8581197669. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : c028c05844fd09bf7b5476771ef9e13f813ce8b08e50d291fb021e57b12d9a99  (neutralize-r59.py)
+empreinte du harnais (sha256) : c028c05844fd09bf7b5476771ef9e13f813ce8b08e50d291fb021e57b12d9a99  (neutralize-r59.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library (pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 10 bras · 0 manqué(s) (attendu 0)
+cibles : 34 déclarées · 1 jouées · 0 non jouée(s) (sans --int) · 2 mesure(s) distincte(s) · 1 fichier(s) muté(s)
+  pré-vol int-rotation : code 0 · passés 10 · en échec 0
+  pré-vol rotation : code 0 · passés 15 · en échec 0
+■ T-7. ⛔ R-2 — « rien à effacer » n'est plus reconnu : une ligne de journal est écrite pour une action qui n'a touché personne (et la construction de la ligne LÈVE)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (u
+         ↳ AssertionError: expected null to deeply equal { outcome: 'NOTHING' }
+   [int-rotation] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ AssertionError: un résultat « rien à effacer », pas une exception: expected null to deeply equal { outcome: 'NOTHING' }
+  empreintes : 5 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 1 cible(s) jouée(s) sur 34, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

@@ -1,0 +1,101 @@
+⛔ PIÈCE MASQUÉE — D357 r59 journal. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6504 octets, sha256 bb895e205671289b44575d228e2826ab4a2c6471de54601298dfaac8a7391423. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin-binding.int-spec.ts (4 tests | 4 failed) 2590ms
+   × ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacun est le HMAC de SON identifiant, et chacun se connecte par son PIN 784ms
+     → expected '3fb42a774dcbe01a3d416f1040b2548927ec2…' to be '6214a247292e31116ebeae4f05c0dc6908c97…' // Object.is equality
+   × ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash` DIFFÈRE, chacun est le HMAC de son identifiant 703ms
+     → expected 'd837ffed10f2c4c4ae480075eb996b27ffe14…' to be 'b1c60c8a05d573cb49f11927f2c6b78c7b8c1…' // Object.is equality
+   × ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CREDENTIALS`, l'échec est compté ; A, lui, se connecte toujours 578ms
+     → {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-22T00:53:27.051Z"}: expected 401 to be 200 // Object.is equality
+   × ⛔ R-1 — K-23 vérifie avec l'identifiant LU EN BASE (garde posée : verte avant ce lot) > l'identifiant du corps en MAJUSCULES (un UUID valide pour le schéma et pour `::uuid`) : le bon PIN ouvre la session 304ms
+     → {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-22T00:53:27.356Z"}: expected 401 to be 200 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  19:53:19
+   Duration  8.01s (transform 1.51s, setup 34ms, collect 4.61s, tests 2.59s, environment 0ms, prepare 165ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run -c vitest.config.int.ts test/int/staff-pin-binding.int-spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > deux Managers de deux salles, le même PIN rendu par K-14 : `pin_hash` DIFFÈRE, chacun est le HMAC de SON identifiant, et chacun se connecte par son PIN
+AssertionError: expected '3fb42a774dcbe01a3d416f1040b2548927ec2…' to be '6214a247292e31116ebeae4f05c0dc6908c97…' // Object.is equality
+
+Expected: "6214a247292e31116ebeae4f05c0dc6908c97fab1c0d1a2c044278b2636b1609"
+Received: "3fb42a774dcbe01a3d416f1040b2548927ec266414a0df335211a842dc10d419"
+
+ ❯ test/int/staff-pin-binding.int-spec.ts:52:20
+     50|     const hacheB = (await pinDuMembre(ctx.prisma, b.id)).pin_hash;
+     51|     expect(hacheA, "le haché d'un membre n'est pas celui d'un autre, m…
+     52|     expect(hacheA).toBe(hacherPin(a.id, PIN_DE_TEST));
+       |                    ^
+     53|     expect(hacheB).toBe(hacherPin(b.id, PIN_DE_TEST));
+     54| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — le MÊME PIN, deux membres : deux hachés différents en base > un Manager et un employé de LA MÊME salle, le même PIN (K-14 puis K-15) : `pin_hash` DIFFÈRE, chacun est le HMAC de son identifiant
+AssertionError: expected 'd837ffed10f2c4c4ae480075eb996b27ffe14…' to be 'b1c60c8a05d573cb49f11927f2c6b78c7b8c1…' // Object.is equality
+
+Expected: "b1c60c8a05d573cb49f11927f2c6b78c7b8c129329121ec8472a3d2580b32aad"
+Received: "d837ffed10f2c4c4ae480075eb996b27ffe14b4d08fba5af88bb3637cff96952"
+
+ ❯ test/int/staff-pin-binding.int-spec.ts:70:20
+     68|     expect(hacheE, "précondition : l'employé a reçu un PIN à sa premiè…
+     69|     expect(hacheM).not.toBe(hacheE);
+     70|     expect(hacheM).toBe(hacherPin(m.id, PIN_DE_TEST));
+       |                    ^
+     71|     expect(hacheE).toBe(hacherPin(e.id, PIN_DE_TEST));
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — un haché ne se TRANSPLANTE pas > le haché du membre A recopié dans la ligne du membre B (même PIN) : B ne se connecte PAS — 401 `STAFF_INVALID_CREDENTIALS`, l'échec est compté ; A, lui, se connecte toujours
+AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-22T00:53:27.051Z"}: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin-binding.int-spec.ts:90:58
+     88| 
+     89|     const accepte = await connecterParPin(ctx, a.pro, posteDe(a.jar), …
+     90|     expect(accepte.status, JSON.stringify(accepte.body)).toBe(200);
+       |                                                          ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/int/staff-pin-binding.int-spec.ts > ⛔ R-1 — K-23 vérifie avec l'identifiant LU EN BASE (garde posée : verte avant ce lot) > l'identifiant du corps en MAJUSCULES (un UUID valide pour le schéma et pour `::uuid`) : le bon PIN ouvre la session
+AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1/pro/staff/pin-login","timestamp":"2026-11-22T00:53:27.356Z"}: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ test/int/staff-pin-binding.int-spec.ts:100:50
+     98|     const a = await managerActive("Amine");
+     99|     const res = await connecterParPin(ctx, a.pro, posteDe(a.jar), a.id…
+    100|     expect(res.status, JSON.stringify(res.body)).toBe(200);
+       |                                                  ^
+    101|     expect((res.body as { member: { id: string } }).member.id, "le mem…
+    102|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

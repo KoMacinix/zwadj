@@ -1,0 +1,106 @@
+⛔ PIÈCE MASQUÉE — D357 r59 journal. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7793 octets, sha256 a9a93ed89010bb12cdb1e342b840c828f57ec71b07997fd96921c7752ff70e1c. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/staff/staff-pin-hasher.spec.ts (18 tests | 4 failed) 22ms
+   × hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal de l'entrée écrite, recalculé par `node:crypto` 10ms
+     → expected '05f3f77dd4075425eba9ca31a2d358181e413…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > 64 caractères hexadécimaux en minuscules, qui ne contiennent pas le PIN en clair 0ms
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > déterministe : le même membre, le même PIN et le même secret donnent le même hachage (sans quoi on ne pourrait pas vérifier) 0ms
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ le SECRET compte : le même membre et le même PIN avec un autre secret donnent un autre hachage (les dix mille valeurs ne se cassent pas sans lui) 0ms
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > le PIN compte : deux PIN différents pour le même membre, deux hachages différents 1ms
+   × hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ R-1 — LE MEMBRE COMPTE : deux membres qui ont le MÊME PIN n'ont PAS le même hachage (qui lit la base sans le secret ne voit pas qui partage un PIN avec qui) 1ms
+     → expected '05f3f77dd4075425eba9ca31a2d358181e413…' not to be '05f3f77dd4075425eba9ca31a2d358181e413…' // Object.is equality
+   ✓ hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ l'encodage est SANS AMBIGUÏTÉ : deux couples (identifiant, PIN) dont la simple concaténation est la même donnent des hachages différents 0ms
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > le bon PIN du bon membre contre son hachage : vrai 0ms
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ un MAUVAIS PIN contre le hachage : faux 0ms
+   × verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ R-1 — le hachage d'un membre ne se vérifie PAS avec l'identifiant d'un autre, même avec le bon PIN 1ms
+     → expected true to be false // Object.is equality
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ le hachage fait avec un AUTRE secret ne vérifie pas (un hachage volé à une autre installation ne sert à rien) 0ms
+   ✓ verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ un hachage MAL FORMÉ (vide, trop court, non hexadécimal, trop long) rend faux et ne lève PAS : la base peut contenir n'importe quoi, la connexion n'en fait pas une panne 0ms
+   × verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ un hachage de l'ANCIEN format (le HMAC du PIN SEUL, d'avant le rang 59) ne se vérifie plus : les PIN stockés avant ce lot sont invérifiables — c'est pourquoi la rotation les EFFACE (R-2) 1ms
+     → expected true to be false // Object.is equality
+   ✓ même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ hacher : un calcul 1ms
+   ✓ même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ vérifier (vrai comme faux) : un calcul 0ms
+   ✓ même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ vérifier contre le FACTICE : un calcul, et RIEN n'est rendu (jamais un vrai) — c'est ce qui rend le refus d'un compte inconnu aussi coûteux que celui d'un mauvais PIN 0ms
+   ✓ même COÛT : un calcul de HMAC par chemin, mesuré par espion > ⛔ le calcul du factice porte sur l'identifiant ET le PIN reçus (le MÊME calcul qu'une vérification, pas un calcul sur le PIN seul) 0ms
+   ✓ generate — un PIN tiré par l'aléa du système, jamais trivial > ⛔ 300 PIN : tous de la bonne forme (quatre chiffres), aucun trivial, et pas toujours le même 2ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed (18)
+   Start at  19:51:20
+   Duration  1.45s (transform 259ms, setup 0ms, collect 828ms, tests 22ms, environment 0ms, prepare 171ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-hasher.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal de l'entrée écrite, recalculé par `node:crypto`
+AssertionError: expected '05f3f77dd4075425eba9ca31a2d358181e413…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+
+Expected: "7fa9a50664c0ba0b5937836f23c30af9ea4769bd66ea2d1fa88777cb42c111d1"
+Received: "05f3f77dd4075425eba9ca31a2d358181e413e2e1332daaf2756519583e276e7"
+
+ ❯ src/staff/staff-pin-hasher.spec.ts:25:38
+     23|   it("⛔ la valeur est celle de la NORME : le HMAC-SHA-256 hexadécimal …
+     24|     const h = new StaffPinHasher(SECRET);
+     25|     expect(h.hash(MEMBRE_A, "4821")).toBe(hmac(SECRET, MEMBRE_A, "4821…
+       |                                      ^
+     26|   });
+     27| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/staff/staff-pin-hasher.spec.ts > hash — HMAC-SHA-256 du PIN, avec le secret ET l'identifiant du membre > ⛔ R-1 — LE MEMBRE COMPTE : deux membres qui ont le MÊME PIN n'ont PAS le même hachage (qui lit la base sans le secret ne voit pas qui partage un PIN avec qui)
+AssertionError: expected '05f3f77dd4075425eba9ca31a2d358181e413…' not to be '05f3f77dd4075425eba9ca31a2d358181e413…' // Object.is equality
+ ❯ src/staff/staff-pin-hasher.spec.ts:49:42
+     47|   it("⛔ R-1 — LE MEMBRE COMPTE : deux membres qui ont le MÊME PIN n'on…
+     48|     const h = new StaffPinHasher(SECRET);
+     49|     expect(h.hash(MEMBRE_A, "4821")).not.toBe(h.hash(MEMBRE_B, "4821")…
+       |                                          ^
+     50|   });
+     51| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/staff/staff-pin-hasher.spec.ts > verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ R-1 — le hachage d'un membre ne se vérifie PAS avec l'identifiant d'un autre, même avec le bon PIN
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-pin-hasher.spec.ts:71:66
+     69| 
+     70|   it("⛔ R-1 — le hachage d'un membre ne se vérifie PAS avec l'identifi…
+     71|     expect(h.verify(MEMBRE_B, "4821", h.hash(MEMBRE_A, "4821"))).toBe(…
+       |                                                                  ^
+     72|   });
+     73| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/staff/staff-pin-hasher.spec.ts > verify — compare le PIN présenté au hachage stocké, pour CE membre > ⛔ un hachage de l'ANCIEN format (le HMAC du PIN SEUL, d'avant le rang 59) ne se vérifie plus : les PIN stockés avant ce lot sont invérifiables — c'est pourquoi la rotation les EFFACE (R-2)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-pin-hasher.spec.ts:87:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

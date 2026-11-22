@@ -1,0 +1,17 @@
+⛔ PIÈCE MASQUÉE — D357 r59 journal. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 437 octets, sha256 35fa5847fcb6a8c5e5e7db22fcf02ce5d2bd9eaae72a477f895cd7f09f1b6d7f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/staff/staff-source-guards.spec.ts (37 tests) 41ms
+
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  19:51:07
+   Duration  1.16s (transform 264ms, setup 0ms, collect 431ms, tests 41ms, environment 0ms, prepare 182ms)
+
+

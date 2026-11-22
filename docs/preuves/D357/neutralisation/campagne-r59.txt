@@ -1,0 +1,153 @@
+⛔ PIÈCE MASQUÉE — D357 campagne r59. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 16914 octets, sha256 155c4f8a71292217116853e7e9272f2335b4eb035043a61ca773f3c2dc066447. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+empreinte du harnais (sha256) : a0c4897bb8fb9a51226839aa83caeee511fdba84aac49c56231eeb079c230133  (neutralize-r59.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library (pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 10 bras · 0 manqué(s) (attendu 0)
+cibles : 34 déclarées · 34 jouées · 0 non jouée(s) (sans --int) · 8 mesure(s) distincte(s) · 5 fichier(s) muté(s)
+  pré-vol hacheur : code 0 · passés 18 · en échec 0
+  pré-vol int-binding : code 0 · passés 4 · en échec 0
+  pré-vol int-emission : code 0 · passés 18 · en échec 0
+  pré-vol int-rotation : code 0 · passés 10 · en échec 0
+  pré-vol magasin : code 0 · passés 100 · en échec 0
+  pré-vol rotation : code 0 · passés 15 · en échec 0
+  pré-vol service : code 0 · passés 64 · en échec 0
+  pré-vol sources : code 0 · passés 37 · en échec 0
+✓ L-1. ⛔ R-1 — le HMAC ne porte plus que sur le PIN SEUL (le défaut du rang 58, S-271) : deux membres de même PIN ont le même haché, et un haché se TRANSPLANTE d'un membre à un autre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · passés 14 · en échec 4 · AssertionError: expected '05f3f77dd4075425eba9ca31a2d358181e413…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+   [int-binding] code 1 · passés 1 · en échec 3 · AssertionError: le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected 'fcf236b1dd3ce5570a931e5532173475cc0da…' no
+   [sources] code 1 · passés 36 · en échec 1 · AssertionError: le HMAC ne porte pas sur le PIN seul: expected true to be false // Object.is equality
+✓ L-2. ⛔ R-1 — l'entrée du HMAC est une CONCATÉNATION (`identifiant + PIN`) au lieu d'un tableau sérialisé : deux couples distincts peuvent donner le même texte (« ab » + « c », « a » + « bc »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · passés 16 · en échec 2 · AssertionError: expected '5dee4e78355100a969d0f8f86c12aaef71d35…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+✓ L-3. ⛔ R-1 — l'ÉTIQUETTE de version disparaît de l'entrée : le haché n'est plus séparé de tout autre usage du même secret ni de la version suivante du format
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · passés 17 · en échec 1 · AssertionError: expected '469298396400d62b3ec11d7a92e9c49058e7c…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+✓ L-4. ⛔ R-1 — la VÉRIFICATION calcule sur un identifiant VIDE : le haché d'un membre se vérifie avec l'identifiant de n'importe quel autre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · passés 17 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ L-5. ⛔ R-3 — le chemin FACTICE calcule sur un identifiant VIDE : son calcul n'est plus celui d'une vérification sur les valeurs reçues
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · passés 17 · en échec 1 · AssertionError: expected [ [ '', '4821' ] ] to deeply equal [ [ …(2) ] ]
+✓ L-6. ⛔ R-1 — le HACHAGE calcule sur un identifiant VIDE : tous les membres ont le même haché pour un même PIN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [hacheur] code 1 · passés 15 · en échec 3 · AssertionError: expected '82d78214959e678151cc58193391464e6ab71…' to be '7fa9a50664c0ba0b5937836f23c30af9ea476…' // Object.is equality
+   [int-binding] code 1 · passés 0 · en échec 4 · AssertionError: le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected '1b7a672ccb3c51c2367ffa2dd597e09e6d1db…' no
+✓ S-1. ⛔ R-1 — à l'ACTIVATION, le PIN du Manager est haché avec un identifiant VIDE (et non celui qui sera écrit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 61 · en échec 3 · AssertionError: expected { actor: { …(2) }, …(8) } to match object { actor: { …(2) }, …(6) }
+   [int-binding] code 1 · passés 0 · en échec 4 · AssertionError: le haché d'un membre n'est pas celui d'un autre, même avec le même PIN: expected '1b7a672ccb3c51c2367ffa2dd597e09e6d1db…' no
+✓ S-2. ⛔ R-1 — l'identifiant tiré d'avance n'est PAS transmis au magasin (l'INSERT en écrirait un autre que celui du haché)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 63 · en échec 1 · AssertionError: expected { actor: { …(2) }, …(8) } to match object { actor: { …(2) }, …(6) }
+✓ S-3. ⛔ R-1 — à la CONNEXION (K-15), le PIN candidat est haché avec l'identifiant de la SALLE au lieu de celui du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 63 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ 'm1', '4821' ]
+   [int-emission] code 1 · passés 16 · en échec 2 · AssertionError: expected 'ca4de126e5bc2197842a231aec0426cc36f4f…' to be '6601f5007ede95fae0a7c644f202fc264948c…' // Object.is equality
+✓ S-4. ⛔ R-1 — au CHANGEMENT de mot de passe (K-18), le PIN candidat est haché avec l'identifiant de la SALLE au lieu de celui du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 62 · en échec 2 · AssertionError: expected "spy" to be called with arguments: [ { actor: { …(2) }, …(5) } ]
+   [int-emission] code 1 · passés 17 · en échec 1 · AssertionError: expected '4fe909e53397e06d3eead0b6cbc922d4ee503…' to be '3149dce2cb1a5d24196258effd78edad92096…' // Object.is equality
+✓ S-5. ⛔ R-1 — K-23 vérifie avec l'identifiant du CORPS de la requête (la chaîne reçue, en majuscules) au lieu de celui LU EN BASE : le bon PIN est refusé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 62 · en échec 2 · AssertionError: expected "spy" to be called with arguments: [ 'm1', '4821', 'PIN-HASH-ACTUEL' ]
+   [int-binding] code 1 · passés 3 · en échec 1 · AssertionError: {"statusCode":401,"message":{"code":"STAFF_INVALID_CREDENTIALS","message":"staff.errors.invalidCredentials"},"path":"/api/v1
+✓ S-6. ⛔ R-3 — le refus FACTICE de K-23 calcule sur un identifiant VIDE au lieu de l'identifiant reçu
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 63 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ …(2) ]
+✓ M-1. ⛔ R-1 — `allocateMemberId` ne rend plus l'identifiant tiré par la base
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 99 · en échec 1 · AssertionError: expected '' to be '018f0000-0000-7000-8000-0000000000a1' // Object.is equality
+✓ M-2. ⛔ R-1 — l'INSERT du Manager écrit l'identifiant de la SALLE à la place de l'identifiant tiré d'avance : le haché du PIN lie un identifiant qui n'est PAS celui du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 98 · en échec 2 · AssertionError: expected '018f0000-0000-7000-8000-0000000000b1' to be '018f0000-0000-7000-8000-0000000000a1' // Object.is equality
+   [int-binding] code 1 · passés 0 · en échec 4 · AssertionError: expected '3fb42a774dcbe01a3d416f1040b2548927ec2…' to be '6214a247292e31116ebeae4f05c0dc6908c97…' // Object.is equality
+✓ M-3. ⛔ invariant « IDs en UUIDv7 » — l'identifiant tiré d'avance est un UUID ALÉATOIRE (v4), plus un UUIDv7
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 99 · en échec 1 · AssertionError: expected 'SELECT gen_random_uuid()::text AS id' to match /^SELECT uuidv7\(\)::text AS id$/
+✓ T-1. ⛔ R-2 — le haché du PIN n'est PAS effacé (la colonne n'est plus remise à zéro)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected { pinHash: undefined, …(4) } to deeply equal { pinHash: null, …(4) }
+   [int-rotation] code 1 · passés 4 · en échec 6 · AssertionError: Base visée : localhost:5432/zwadj_test
+✓ T-2. ⛔ R-2 — le COMPTEUR d'essais est remis à UN au lieu de zéro (un membre garde un essai consommé)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected { pinHash: null, …(4) } to deeply equal { pinHash: null, …(4) }
+   [int-rotation] code 1 · passés 7 · en échec 3 · AssertionError: plus aucun membre n'a le moindre état de PIN: expected 6 to be +0 // Object.is equality
+✓ T-3. ⛔ R-2 — le VERROU du PIN n'est PAS levé (un PIN verrouillé le reste après la rotation)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected { pinHash: null, …(4) } to deeply equal { pinHash: null, …(4) }
+   [int-rotation] code 1 · passés 7 · en échec 3 · AssertionError: plus aucun membre n'a le moindre état de PIN: expected 1 to be +0 // Object.is equality
+✓ T-4. ⛔ R-2 — l'ÉCHÉANCE du PIN n'est PAS effacée (la base refuse un haché nul avec une échéance : l'opération échoue)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected { pinHash: null, …(4) } to deeply equal { pinHash: null, …(4) }
+   [int-rotation] code 1 · passés 4 · en échec 6 · AssertionError: Base visée : localhost:5432/zwadj_test
+✓ T-5. ⛔ R-2 — le filtre ne retient plus les membres dont SEUL le compteur est au-dessus de zéro (un état de PIN laissé en place)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected { pinFailedCount: { gt: 3 } } to deeply equal { pinFailedCount: { gt: +0 } }
+✓ T-6. ⛔ R-2 — la rotation n'écrit AUCUNE ligne de journal (une action sans trace, MD-ADM-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 12 · en échec 3 · AssertionError: expected [ 'begin', 'updateMany', 'commit' ] to deeply equal [ Array(4) ]
+   [int-rotation] code 1 · passés 5 · en échec 5 · AssertionError: expected [] to have a length of 1 but got +0
+✓ T-7. ⛔ R-2 — « rien à effacer » n'est plus reconnu : une ligne de journal est écrite pour une action qui n'a touché personne (et la construction de la ligne LÈVE)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected null to deeply equal { outcome: 'NOTHING' }
+   [int-rotation] code 1 · passés 9 · en échec 1 · AssertionError: un résultat « rien à effacer », pas une exception: expected null to deeply equal { outcome: 'NOTHING' }
+✓ T-8. ⛔ R-2 — la ligne de journal est d'acteur `ADMIN` au lieu de `SCRIPT`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 13 · en échec 2 · AssertionError: expected { nom: 'audit', …(1) } to deeply equal { nom: 'audit', …(1) }
+   [int-rotation] code 1 · passés 9 · en échec 1 · AssertionError: expected { action: 'staff.pin_rotate', …(7) } to deeply equal { action: 'staff.pin_rotate', …(7) }
+✓ T-9. ⛔ R-2 — `--dry-run` n'est plus reconnu : il ÉCRIT (l'effacement et la ligne partent)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected { outcome: 'ROTATED', cleared: 3 } to deeply equal { outcome: 'WOULD_ROTATE', cleared: 3 }
+   [int-rotation] code 1 · passés 7 · en échec 3 · AssertionError: expected { outcome: 'ROTATED', cleared: 6 } to deeply equal { outcome: 'WOULD_ROTATE', cleared: 6 }
+✓ T-10. ⛔ MD-ADM-6 — la ligne de journal est écrite HORS de la transaction (par la base elle-même, pas par la transaction) : un commit qui échoue la laisse derrière lui
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 12 · en échec 3 · AssertionError: expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ Array(4) ]
+   [int-rotation] code 1 · passés 9 · en échec 1 · AssertionError: une ligne écrite hors de la transaction survivrait : celle-ci n'existe pas: expected { …(4) } to deeply equal { …(4) }
+✓ T-11. ⛔ MD-ADM-6 — l'EFFACEMENT est écrit HORS de la transaction : un journal ou un commit qui échoue le laisse derrière lui
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 10 · en échec 5 · AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', cleared: 3 }
+   [int-rotation] code 1 · passés 9 · en échec 1 · AssertionError: rien n'a bougé : ni colonne, ni session, ni journal: expected { …(4) } to deeply equal { …(4) }
+✓ T-12. ⛔ « refus sans confirmation » — le nom retapé n'est plus comparé à celui de la base : n'importe quel nom confirme
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+   [int-rotation] code 1 · passés 9 · en échec 1 · AssertionError: Base visée : localhost:5432/zwadj_test
+✓ T-13. ⛔ « refus sans confirmation » — `--dry-run` EXIGE la confirmation (il n'écrit rien : il n'en a pas besoin)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected { ok: false, …(1) } to deeply equal { ok: true }
+✓ T-14. ⛔ « refus sans confirmation » — une adresse sans nom de base rend la chaîne VIDE au lieu de `null` : la confirmation d'une base illisible serait comparée à du vide
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 1 · AssertionError: expected '' to be null
+✓ E-1. ⛔ « refus sans confirmation » — l'enveloppe ne demande plus la confirmation (le verdict est toujours « ok ») : sans `--confirmer`, le script ÉCRIT
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · passés 9 · en échec 1 · AssertionError: Base visée : localhost:5432/zwadj_test
+✓ E-2. ⛔ `--dry-run` — l'enveloppe ne le transmet plus à la rotation : l'essai ÉCRIT
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · passés 9 · en échec 1 · AssertionError: aucun de ces appels n'a écrit: expected { …(4) } to deeply equal { …(4) }
+✓ G-1. ⛔ C-3 — le module de rotation se met à NOMMER les sessions (il les toucherait : aucune notion de « session ouverte par PIN » n'existe)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · passés 36 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-2. ⛔ MP-33 — un TROISIÈME site d'écriture de l'audit apparaît dans le module du personnel (le hacheur)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · passés 36 · en échec 1 · AssertionError: expected [ 'staff-pin-hasher.ts', …(2) ] to deeply equal [ 'staff-pin-rotation.ts', …(1) ]
+✓ G-3. ⛔ MP-11 — un HMAC est calculé HORS du hacheur (le service)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · passés 36 · en échec 1 · AssertionError: expected [ 'staff/staff-pin-hasher.ts', …(1) ] to deeply equal [ 'staff/staff-pin-hasher.ts' ]
+  empreintes : 5 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+34 garde(s) mordue(s) sur 34 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 34 sur 34, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.
+FIN r59 code 0
