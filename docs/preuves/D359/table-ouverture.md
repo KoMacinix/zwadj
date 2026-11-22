@@ -131,3 +131,15 @@ docs/preuves/D359/rouges/lecture-des-rouges.md
 docs/preuves/D359/audit-secrets-d359b.txt
 docs/preuves/D359/tri-audit-d359b.txt
 ```
+
+### Extension 3 — cinq fichiers que la lecture adverse (LA-14) et l'écriture des tests ont fait apparaître, SEULS dans leur commit de table, AVANT le commit du code et des tests qui les portent
+
+`pro-venues-context.tsx` (S-312, LA-14 : la liste des salles lue au-dessus du portillon, refusée, jamais retentée), `staff-shell.tsx` (la coquille commune des écrans pleine page, sans crochet : l'écran du secret la partage sans rien importer), `staff-harness.tsx` (le montage commun des tests du portillon) et `staff-venues-gate.test.tsx` (les mesures de LA-14), `arabe-a-relire.md` (les clés arabes neuves à faire relire, R-6).
+
+```
+apps/pro/src/shell/pro-venues-context.tsx
+apps/pro/src/staff/staff-shell.tsx
+apps/pro/src/test-support/staff-harness.tsx
+apps/pro/src/staff/staff-venues-gate.test.tsx
+docs/preuves/D359/arabe-a-relire.md
+```
