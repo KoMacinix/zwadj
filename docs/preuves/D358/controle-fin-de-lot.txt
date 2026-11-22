@@ -1,0 +1,6 @@
+D358 — contrôle de fin de lot (D288, D328), relevé avant la poussée ; SHA de départ 1ffd5998adf6f7815b57103c9dce0a00e6f9f52f
+1. premier commit du lot (--first-parent) : f036005 ; fichiers : ['docs/preuves/D358/table-ouverture.md'] ; attendu : table-ouverture.md SEUL : True
+2. diff 1ffd599..HEAD : 16 fichiers ; déclarés en chemin plein dans la table : 15 ; dans le diff et non déclarés en chemin plein : ['docs/preuves/D358/audit-secrets-d358b.txt', 'docs/preuves/D358/tri-audit-d358b.txt'] (les deux fichiers « b » sont les CONDITIONNELS nommés à la section D de la table ; la condition s'est réalisée) ; hors docs/ et hors fichiers d'autorité : []
+3. ordre : la lecture adverse entre au commit 1be1415, avant le premier .md d'autorité 937fcde : True
+4. table recopiée à l'identique dans ZWADJ_CONTINUITE.md : True
+5. fichiers sous apps/, packages/, e2e/, neutralisation/ dans le diff : 0 (aucune porte de code due)
