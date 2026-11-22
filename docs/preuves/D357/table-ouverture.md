@@ -116,3 +116,17 @@ docs/preuves/D357/rouges/lecture-rouge-int.txt
 docs/preuves/D357/audit-secrets-d357b.txt
 docs/preuves/D357/tri-audit-d357b.txt
 ```
+
+**Extension 3** — la déclaration des corrections de tests après les rouges, le harnais r58 aux ancres révisées (condition de la section C remplie : `verifier-mutations.py r58` rend 95 posées sur 106, onze ancres périmées par ce lot), et les pièces de la fabrication et de la découverte de `neutralize-r59.py`, avant leur commit :
+
+```
+neutralisation/neutralize-r58.py
+docs/preuves/D357/corrections-tests-apres-rouges.txt
+docs/preuves/D357/neutralisation/construire-r59.py
+docs/preuves/D357/neutralisation/cibles-r59.txt
+docs/preuves/D357/neutralisation/remplir-titres.py
+docs/preuves/D357/neutralisation/titres.json
+docs/preuves/D357/neutralisation/decouverte-complete.txt
+docs/preuves/D357/neutralisation/decouverte-t7.txt
+docs/preuves/D357/neutralisation/reancrer-r58.py
+```
