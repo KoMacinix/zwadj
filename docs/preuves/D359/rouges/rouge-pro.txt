@@ -1,0 +1,1356 @@
+# D359 — rouge — famille « pro »
+# commande : C:\Users\benla\AppData\Roaming\npm\pnpm.CMD --filter @zwadj/pro exec vitest run src/staff/staff-layer-state.test.ts src/staff/staff-errors.test.ts src/staff/staff-refusal.test.ts src/staff/staff-default-client.test.ts src/staff/staff-layer-context.test.tsx src/staff/staff-gate.test.tsx src/staff/staff-entry-screen.test.tsx src/staff/staff-secret-screen.test.tsx src/staff/staff-password-form.test.tsx src/staff/staff-session-menu.test.tsx src/staff/staff-draft-owner.test.tsx src/staff/staff-venues-gate.test.tsx src/staff/staff-catalog.test.ts src/staff/staff-source-guard.test.ts
+# code de sortie : 1 ; durée : 20 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   95b8ab36f475ac5d0345399b163bf4f3477772223ee8e50ef6fb1a9e3158eba1  apps/pro/src/staff/staff-catalog.test.ts
+#   96441508200008bde0e37b1e5288225e9b327259174764329881456fd4763c23  apps/pro/src/staff/staff-default-client.test.ts
+#   2e5766cf48df8dbc0e477f3329779fefded1a6578bf5351e442b23e6e69035af  apps/pro/src/staff/staff-draft-owner.test.tsx
+#   6a76acdaeb642b22db006f6688ef64f0ac4f5b03d01145d8b8df69791851283a  apps/pro/src/staff/staff-entry-screen.test.tsx
+#   a2d9b2780c7f3d2bc9046cf970705933786df435678e540ad0b4bbe580ce74f0  apps/pro/src/staff/staff-errors.test.ts
+#   955c111a852ad1b740804534f7713e2c1b6349681fc824c39c1e76e6c5093937  apps/pro/src/staff/staff-gate.test.tsx
+#   eb1626d6722394b598f08596a11b8cc0b430c135eb3e486a69355b8e68c5be25  apps/pro/src/staff/staff-layer-context.test.tsx
+#   c5dcb1e1e13d0017c3118cd9cbd089df90ef13c26fa0a18f0b0a3d45071987d8  apps/pro/src/staff/staff-layer-state.test.ts
+#   c6133a9058f76d166f8c17e64af3c6a87432d43776f2777927afa5bb041c557c  apps/pro/src/staff/staff-password-form.test.tsx
+#   644dc575ad4386b28a8bdd835b32f4e541c6aa8fe047c4ab73c51f219928f7de  apps/pro/src/staff/staff-refusal.test.ts
+#   dd4506c30e5b4db6e2e478783d8432600de6026f96af23a644318618dc232ce0  apps/pro/src/staff/staff-secret-screen.test.tsx
+#   52ace404003940b78340226d0a5354f12eab0c0c66b2a3af06d0bacedc31c647  apps/pro/src/staff/staff-session-menu.test.tsx
+#   34abd87eb28aa83095383ec0fd242ed71e5a990a6b560d9d262ddf1a19dd2380  apps/pro/src/staff/staff-source-guard.test.ts
+#   c8b6fc765d2fcd9f82ec0d49b36d14c582cbb04e79efef5d5284985645c7220f  apps/pro/src/staff/staff-venues-gate.test.tsx
+#   d41520e850c179aa7795ef183979f393318f30d8765e10ff6443e3392665fd25  apps/pro/src/test-setup.ts
+#   845041cb99bbc6e1feaaeec28fb3b94787455b8260cfbe5cbd616620c2c77a02  apps/pro/src/test-support/staff-doubles.ts
+#   c675c0461d2eb7db05c2f4da460f02c48e140fc1ad5d940cecc1696218a34774  apps/pro/src/test-support/staff-harness.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-source-guard.test.ts (10 tests | 9 failed) 57ms
+   × le périmètre parcouru > les fichiers de production du personnel sont trouvés (le « 0 » d'une garde ne vaut rien sur zéro fichier) 9ms
+     → expected 0 to be greater than or equal to 9
+   × R-3, ME-1 — aucun secret ne s'écrit nulle part > l'écran du secret n'importe AUCUN fournisseur, AUCUN crochet d'état ni de routage : il ne peut rien confier (ME-1) 1ms
+     → ENOENT: no such file or directory, open 'C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-secret-screen.tsx'
+   × R-3, ME-1 — aucun secret ne s'écrit nulle part > ⛔ ni le fournisseur, ni la logique pure, ni la garde ne lisent `.pin` : le secret passe par l'APPELANT, jamais par leur état (ME-1) 1ms
+     → ENOENT: no such file or directory, open 'C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-layer-context.tsx'
+   × R-3, ME-1 — aucun secret ne s'écrit nulle part > aucun bouton « copier » ou « imprimer » : aucun libellé de ce genre dans les textes de l'écran du secret 1ms
+     → ENOENT: no such file or directory, open 'C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-secret-screen.tsx'
+   × S-297 — le navigateur ne mesure aucune durée d'inactivité > aucun fichier de l'app Pro n'importe une durée de `STAFF_LIMITS`, et le portillon n'arme aucune minuterie dans ce lot 1ms
+     → expected 6 to be greater than or equal to 15
+   × S-294 — le montage > `StaffLayerProvider` est monté sous `AuthProvider` et AU-DESSUS de `VenueProvider`, de `ProVenuesProvider` et du brouillon 5ms
+     → expected false to be true // Object.is equality
+   × S-294 — le montage > le portillon se pose dans `RequireProSession`, APRÈS le refus d'un autre rôle : pour un PRO seulement 1ms
+     → expected false to be true // Object.is equality
+   ✓ S-294 — le montage > `RequireAdminSession` ne passe PAS par le portillon (DR5 : « le garde ne s'applique pas à ADMIN ») 1ms
+   × S-294 — le montage > le menu de compte lit l'état du portillon (un seul endroit pour savoir si la couche est active) 1ms
+     → expected false to be true // Object.is equality
+   × D128 — UN endroit pour l'interrupteur de 401 > seul `auth-context.tsx` enveloppe `authedRequest` ; aucun autre fichier du Pro ne lit `STAFF_SESSION_REQUIRED` 35ms
+     → expected [] to deeply equal [ 'staff/staff-errors.ts', …(1) ]
+stdout | src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-session-menu.test.tsx > couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-catalog.test.ts (8 tests | 8 failed) 12ms
+   × les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290) 7ms
+     → expected 2 to be greater than or equal to 8
+   × les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE 1ms
+     → expected 0 to be greater than or equal to 25
+   × les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte) 1ms
+     → expected 0 to be greater than or equal to 25
+   × les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité) 1ms
+     → expected 0 to be greater than or equal to 25
+   × la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite) 1ms
+     → expected 0 to be greater than or equal to 25
+   × la forme des textes > chaque texte arabe est écrit en lettres arabes 0ms
+     → expected 0 to be greater than or equal to 25
+   × la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés 0ms
+     → expected 0 to be greater than or equal to 25
+   × la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302) 0ms
+     → expected 0 to be greater than or equal to 25
+ ❯ src/staff/staff-session-menu.test.tsx (6 tests | 4 failed) 341ms
+   ✓ couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues 180ms
+   ✓ couche éteinte : le menu d'aujourd'hui, à l'identique > « Se déconnecter » déconnecte le compte et n'appelle JAMAIS le personnel (K-16 n'a pas de session à fermer) 45ms
+   × couche active : deux sorties et un changement de mot de passe > cinq entrées : les trois d'hier, « Changer mon mot de passe », « Verrouiller », « Quitter ce poste » — SANS « Se déconnecter » 36ms
+     → Cannot read properties of undefined (reading 'menu')
+   × couche active : deux sorties et un changement de mot de passe > « Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte commun reste connecté 28ms
+     → Cannot read properties of undefined (reading 'menu')
+   × couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15) 26ms
+     → Cannot read properties of undefined (reading 'menu')
+   × couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire 23ms
+     → Cannot read properties of undefined (reading 'menu')
+ ❯ src/staff/staff-gate.test.tsx (12 tests | 11 failed) 10335ms
+   × ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application 1086ms
+     → expected +0 to be 1 // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ R-1, ME-7 — couche éteinte : l'application d'hier, exactement > le DOM rendu est celui de l'application SEULE : aucun élément de plus, aucun conteneur, aucun attribut 30ms
+   × ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu 1011ms
+     → Cannot read properties of undefined (reading 'unknown')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   × couche allumée, aucune session : un pro n'atteint rien de l'application > l'écran « Profil du personnel » s'affiche, AUCUN enfant n'est monté (ni caché) 1015ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   × couche allumée, aucune session : un pro n'atteint rien de l'application > une session de personnel restaurée (page rechargée) ouvre l'application 16ms
+     → Cannot read properties of undefined (reading 'entry')
+   × couche allumée, aucune session : un pro n'atteint rien de l'application > un membre dont le mot de passe est à changer atteint l'écran de changement, jamais l'application 1021ms
+     → Cannot read properties of undefined (reading 'password')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   × S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué (display: none) et inerte 1068ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   × S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est copié dans l'écran d'identification 1013ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   × S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la même valeur (DR5) 1019ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   × S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précédent a disparu (S-299, R-4) 1021ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   × ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche ; après l'allumage ailleurs, le prochain appel refusé met dehors — « Profil du personnel », rien d'une panne 1019ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+   × P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté » 1012ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/staff/staff-entry-screen.test.tsx (14 tests | 14 failed) 13299ms
+   × l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11) 1085ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × l'écran « Profil du personnel » > ⛔ n'a ni titre, ni libellé, ni bouton en commun avec la connexion du compte commun (ME-11), en français comme en arabe 3ms
+     → Cannot read properties of undefined (reading 'entry')
+   × l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-302) 1021ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : jamais de validation native) 1021ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × l'écran « Profil du personnel » > un poste RECONNU (des membres déjà vus) voit le même écran du mot de passe tant que le lot b n'est pas livré (S-310) 1008ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > identifiants refusés : le message UNIQUE du catalogue ; limite de débit : le sien ; panne : le sien 1019ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > ⛔ un compte inconnu, un mauvais mot de passe : le MÊME message à l'octet près (R-3 de D341) 1014ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi 1034ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > le PIN est montré à l'écran du secret : chiffres de gauche à droite même en page arabe, UN seul bouton, aucun bouton copier 1019ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique, ni dans un stockage 1018ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > un membre qui a déjà un PIN valable n'en voit pas : l'application s'ouvre tout de suite 1015ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × « Quitter ce poste » depuis l'écran d'identification (P8, ME-15) > K-16 est tenté, puis le compte commun est déconnecté 1011ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × le gabarit de l'écran du secret ne se confond pas avec un champ > le secret n'est jamais dans un champ de saisie (un gestionnaire de mots de passe ne le voit pas) 1013ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+   × le gabarit de l'écran du secret ne se confond pas avec un champ > le formulaire ne retient pas de mot de passe après un refus (le champ est conservé tel que saisi : un refus n'efface rien d'autre que le secret) 1013ms
+     → Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+
+ Test Files  14 failed (14)
+      Tests  46 failed | 4 passed (50)
+   Start at  15:51:30
+   Duration  18.33s (transform 1.64s, setup 3.54s, collect 7.59s, tests 24.04s, environment 18.52s, prepare 3.20s)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-layer-state.test.ts src/staff/staff-errors.test.ts src/staff/staff-refusal.test.ts src/staff/staff-default-client.test.ts src/staff/staff-layer-context.test.tsx src/staff/staff-gate.test.tsx src/staff/staff-entry-screen.test.tsx src/staff/staff-secret-screen.test.tsx src/staff/staff-password-form.test.tsx src/staff/staff-session-menu.test.tsx src/staff/staff-draft-owner.test.tsx src/staff/staff-venues-gate.test.tsx src/staff/staff-catalog.test.ts src/staff/staff-source-guard.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-default-client.test.ts [ src/staff/staff-default-client.test.ts ]
+Error: Failed to resolve import "./staff-default-client" from "src/staff/staff-default-client.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-default-client.test.ts:9:41
+  2  |  import { resolve } from "node:path";
+  3  |  import { describe, expect, it, vi } from "vitest";
+  4  |  import { createDefaultStaffClient } from "./staff-default-client";
+     |                                            ^
+  5  |  describe("la valeur par défaut de TEST : la couche est éteinte", () => {
+  6  |    it("K-17 répond « éteinte », sans membre ni poste reconnu — et sans appeler le moindre réseau", async () => {
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/55]⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx [ src/staff/staff-draft-owner.test.tsx ]
+Error: Failed to resolve import "./staff-layer-context" from "src/staff/staff-draft-owner.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-draft-owner.test.tsx:18:52
+  10 |  import { ApiError, aMember, makeStaffServerDouble } from "../test-support/staff-doubles";
+  11 |  import { renderStaffApp } from "../test-support/staff-harness";
+  12 |  import { useStaffLayer } from "./staff-layer-context";
+     |                                 ^
+  13 |  const T = messages.fr.staff.ui;
+  14 |  const SALLE = "salle-1";
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/55]⎯
+
+ FAIL  src/staff/staff-errors.test.ts [ src/staff/staff-errors.test.ts ]
+Error: Failed to resolve import "./staff-errors" from "src/staff/staff-errors.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-errors.test.ts:9:59
+  3  |  import { StaffErrorCode, STAFF_ERROR_MESSAGE_KEYS } from "@zwadj/types";
+  4  |  import { ApiError, NetworkError } from "../test-support/staff-doubles";
+  5  |  import { classifyStaffError, staffProblemMessageKey } from "./staff-errors";
+     |                                                              ^
+  6  |  const get = (tree, key) => key.split(".").reduce((o, k) => o?.[k], tree);
+  7  |  describe("les refus du personnel ne se lisent jamais comme une panne (ME-6)", () => {
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/55]⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx [ src/staff/staff-layer-context.test.tsx ]
+Error: Failed to resolve import "./staff-layer-context" from "src/staff/staff-layer-context.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-layer-context.test.tsx:13:52
+  7  |  import { ApiError, FAKE_PIN, NetworkError, aMember, makeStaffServerDouble } from "../test-support/staff-doubles";
+  8  |  import { renderStaffApp, settled } from "../test-support/staff-harness";
+  9  |  import { useStaffLayer } from "./staff-layer-context";
+     |                                 ^
+  10 |  let layer;
+  11 |  let auth;
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/55]⎯
+
+ FAIL  src/staff/staff-layer-state.test.ts [ src/staff/staff-layer-state.test.ts ]
+Error: Failed to resolve import "./staff-layer-state" from "src/staff/staff-layer-state.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-layer-state.test.ts:16:7
+  8  |    keepsChildrenMounted,
+  9  |    staffLayerReducer
+  10 |  } from "./staff-layer-state";
+     |          ^
+  11 |  const A = { id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", accountName: "Amine", role: "MANAGER", mustChangePassword: false };
+  12 |  const B = { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", accountName: "Bahia", role: "EMPLOYEE", mustChangePassword: false };
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/55]⎯
+
+ FAIL  src/staff/staff-password-form.test.tsx [ src/staff/staff-password-form.test.tsx ]
+Error: Failed to resolve import "./staff-password-dialog" from "src/staff/staff-password-form.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-password-form.test.tsx:11:36
+  6  |  import { ApiError, FAKE_NEW_PIN, NetworkError, aMember, makeStaffServerDouble } from "../test-support/staff-doubles";
+  7  |  import { APP_TESTID, renderStaffApp } from "../test-support/staff-harness";
+  8  |  import { StaffPasswordDialog } from "./staff-password-dialog";
+     |                                       ^
+  9  |  const T = messages.fr.staff.ui;
+  10 |  const E = messages.fr.staff.errors;
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/55]⎯
+
+ FAIL  src/staff/staff-refusal.test.ts [ src/staff/staff-refusal.test.ts ]
+Error: Failed to resolve import "./staff-refusal" from "src/staff/staff-refusal.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-refusal.test.ts:10:60
+  3  |  import { ApiError, NetworkError } from "../test-support/staff-doubles";
+  4  |  import { makeAuthDouble } from "../test-support/client-doubles";
+  5  |  import { isStaffSessionRefusal, observeStaffRefusals } from "./staff-refusal";
+     |                                                               ^
+  6  |  const refus = () => new ApiError(401, StaffErrorCode.STAFF_SESSION_REQUIRED, "staff.errors.sessionRequired");
+  7  |  describe("ce qui est un refus de session du personnel", () => {
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/55]⎯
+
+ FAIL  src/staff/staff-secret-screen.test.tsx [ src/staff/staff-secret-screen.test.tsx ]
+Error: Failed to resolve import "./staff-secret-screen" from "src/staff/staff-secret-screen.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-secret-screen.test.tsx:7:34
+  2  |  import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+  3  |  import { afterEach, describe, expect, it, vi } from "vitest";
+  4  |  import { StaffSecretScreen } from "./staff-secret-screen";
+     |                                     ^
+  5  |  afterEach(() => cleanup());
+  6  |  const props = (over = {}) => ({
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/55]⎯
+
+ FAIL  src/staff/staff-venues-gate.test.tsx [ src/staff/staff-venues-gate.test.tsx ]
+Error: Failed to resolve import "./staff-layer-context" from "src/staff/staff-venues-gate.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-venues-gate.test.tsx:15:52
+  7  |  import { aMember, makeStaffServerDouble } from "../test-support/staff-doubles";
+  8  |  import { renderStaffApp } from "../test-support/staff-harness";
+  9  |  import { useStaffLayer } from "./staff-layer-context";
+     |                                 ^
+  10 |  const SALLE = { id: "v1", slug: "salle-1", nameFr: "Salle El Ryad", nameAr: "قاعة الرياض" };
+  11 |  let layer;
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/55]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 46 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290)
+AssertionError: expected 2 to be greater than or equal to 8
+ ❯ src/staff/staff-catalog.test.ts:48:28
+     46| describe("les clés du portillon, dérivées des sources", () => {
+     47|   it("les sources écrivent des clés (le détecteur voit quelque chose :…
+     48|     expect(sources.length).toBeGreaterThanOrEqual(8);
+       |                            ^
+     49|     expect(utilisees.size).toBeGreaterThanOrEqual(25);
+     50|     // les deux catalogues ne sont pas vides : les gardes qui suivent …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/55]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE
+AssertionError: expected 0 to be greater than or equal to 25
+ ❯ nonVide src/staff/staff-catalog.test.ts:41:26
+     39| /** Chaque garde ci-dessous commence par là : une itération sur zéro c…
+     40| function nonVide(): void {
+     41|   expect(utilisees.size).toBeGreaterThanOrEqual(25);
+       |                          ^
+     42|   expect(fr.size).toBeGreaterThanOrEqual(25);
+     43|   expect(ar.size).toBeGreaterThanOrEqual(25);
+ ❯ src/staff/staff-catalog.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/55]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte)
+AssertionError: expected 0 to be greater than or equal to 25
+ ❯ nonVide src/staff/staff-catalog.test.ts:41:26
+     39| /** Chaque garde ci-dessous commence par là : une itération sur zéro c…
+     40| function nonVide(): void {
+     41|   expect(utilisees.size).toBeGreaterThanOrEqual(25);
+       |                          ^
+     42|   expect(fr.size).toBeGreaterThanOrEqual(25);
+     43|   expect(ar.size).toBeGreaterThanOrEqual(25);
+ ❯ src/staff/staff-catalog.test.ts:60:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/55]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité)
+AssertionError: expected 0 to be greater than or equal to 25
+ ❯ nonVide src/staff/staff-catalog.test.ts:41:26
+     39| /** Chaque garde ci-dessous commence par là : une itération sur zéro c…
+     40| function nonVide(): void {
+     41|   expect(utilisees.size).toBeGreaterThanOrEqual(25);
+       |                          ^
+     42|   expect(fr.size).toBeGreaterThanOrEqual(25);
+     43|   expect(ar.size).toBeGreaterThanOrEqual(25);
+ ❯ src/staff/staff-catalog.test.ts:65:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/55]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+AssertionError: expected 0 to be greater than or equal to 25
+ ❯ nonVide src/staff/staff-catalog.test.ts:41:26
+     39| /** Chaque garde ci-dessous commence par là : une itération sur zéro c…
+     40| function nonVide(): void {
+     41|   expect(utilisees.size).toBeGreaterThanOrEqual(25);
+       |                          ^
+     42|   expect(fr.size).toBeGreaterThanOrEqual(25);
+     43|   expect(ar.size).toBeGreaterThanOrEqual(25);
+ ❯ src/staff/staff-catalog.test.ts:72:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/55]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > chaque texte arabe est écrit en lettres arabes
+AssertionError: expected 0 to be greater than or equal to 25
+ ❯ nonVide src/staff/staff-catalog.test.ts:41:26
+     39| /** Chaque garde ci-dessous commence par là : une itération sur zéro c…
+     40| function nonVide(): void {
+     41|   expect(utilisees.size).toBeGreaterThanOrEqual(25);
+       |                          ^
+     42|   expect(fr.size).toBeGreaterThanOrEqual(25);
+     43|   expect(ar.size).toBeGreaterThanOrEqual(25);
+ ❯ src/staff/staff-catalog.test.ts:80:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/55]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés
+AssertionError: expected 0 to be greater than or equal to 25
+ ❯ nonVide src/staff/staff-catalog.test.ts:41:26
+     39| /** Chaque garde ci-dessous commence par là : une itération sur zéro c…
+     40| function nonVide(): void {
+     41|   expect(utilisees.size).toBeGreaterThanOrEqual(25);
+       |                          ^
+     42|   expect(fr.size).toBeGreaterThanOrEqual(25);
+     43|   expect(ar.size).toBeGreaterThanOrEqual(25);
+ ❯ src/staff/staff-catalog.test.ts:86:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/55]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302)
+AssertionError: expected 0 to be greater than or equal to 25
+ ❯ nonVide src/staff/staff-catalog.test.ts:41:26
+     39| /** Chaque garde ci-dessous commence par là : une itération sur zéro c…
+     40| function nonVide(): void {
+     41|   expect(utilisees.size).toBeGreaterThanOrEqual(25);
+       |                          ^
+     42|   expect(fr.size).toBeGreaterThanOrEqual(25);
+     43|   expect(ar.size).toBeGreaterThanOrEqual(25);
+ ❯ src/staff/staff-catalog.test.ts:91:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/55]⎯
+
+ FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+ FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-302)
+ FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : jamais de validation native)
+ FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > un poste RECONNU (des membres déjà vus) voit le même écran du mot de passe tant que le lot b n'est pas livré (S-310)
+ FAIL  src/staff/staff-entry-screen.test.tsx > ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > identifiants refusés : le message UNIQUE du catalogue ; limite de débit : le sien ; panne : le sien
+ FAIL  src/staff/staff-entry-screen.test.tsx > ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > ⛔ un compte inconnu, un mauvais mot de passe : le MÊME message à l'octet près (R-3 de D341)
+ FAIL  src/staff/staff-entry-screen.test.tsx > ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi
+ FAIL  src/staff/staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > le PIN est montré à l'écran du secret : chiffres de gauche à droite même en page arabe, UN seul bouton, aucun bouton copier
+ FAIL  src/staff/staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique, ni dans un stockage
+ FAIL  src/staff/staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > un membre qui a déjà un PIN valable n'en voit pas : l'application s'ouvre tout de suite
+ FAIL  src/staff/staff-entry-screen.test.tsx > « Quitter ce poste » depuis l'écran d'identification (P8, ME-15) > K-16 est tenté, puis le compte commun est déconnecté
+ FAIL  src/staff/staff-entry-screen.test.tsx > le gabarit de l'écran du secret ne se confond pas avec un champ > le secret n'est jamais dans un champ de saisie (un gestionnaire de mots de passe ne le voit pas)
+ FAIL  src/staff/staff-entry-screen.test.tsx > le gabarit de l'écran du secret ne se confond pas avec un champ > le formulaire ne retient pas de mot de passe après un refus (le champ est conservé tel que saisi : un refus n'efface rien d'autre que le secret)
+TypeError: Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="application-protegee"
+      >
+        Tableau de bord
+      </p>
+    </div>
+  </body>
+</html>
+ ❯ entree src/staff/staff-entry-screen.test.tsx:16:43
+     14| const E = messages.fr.staff.errors;
+     15| const V = messages.fr.staff.validation;
+     16| const entree = () => screen.queryByText(T.entry.title);
+       |                                           ^
+     17| const app = () => screen.queryByTestId(APP_TESTID);
+     18| 
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/55]⎯
+
+ FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > ⛔ n'a ni titre, ni libellé, ni bouton en commun avec la connexion du compte commun (ME-11), en français comme en arabe
+TypeError: Cannot read properties of undefined (reading 'entry')
+ ❯ src/staff/staff-entry-screen.test.tsx:49:59
+     47|   it("⛔ n'a ni titre, ni libellé, ni bouton en commun avec la connexio…
+     48|     for (const lang of ["fr", "ar"] as const) {
+     49|       const staff = Object.values(messages[lang].staff.ui.entry);
+       |                                                           ^
+     50|       const compte = [...Object.values(messages[lang].auth.ui.login).f…
+     51|       for (const texte of staff) expect(compte.includes(texte)).toBe(f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/55]⎯
+
+ FAIL  src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+AssertionError: expected +0 to be 1 // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/staff/staff-gate.test.tsx:48:56
+     46|     const release = staff.hold("session");
+     47|     const { container } = renderStaffApp({ staff, app: <App /> });
+     48|     await waitFor(() => expect(staff.count("session")).toBe(1));
+       |                                                        ^
+     49|     expect(app()).toBeNull();
+     50|     expect(container.querySelector("main[aria-busy='true']")).not.toBe…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/55]⎯
+
+ FAIL  src/staff/staff-gate.test.tsx > ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu
+TypeError: Cannot read properties of undefined (reading 'unknown')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/staff/staff-gate.test.tsx:71:53
+     69|     staff.failNext("session", new NetworkError());
+     70|     renderStaffApp({ staff, app: <App /> });
+     71|     await elementAttendu(() => screen.queryByText(T.unknown.title));
+       |                                                     ^
+     72|     expect(app()).toBeNull();
+     73|     fireEvent.click(screen.getByRole("button", { name: T.unknown.retry…
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/55]⎯
+
+ FAIL  src/staff/staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > l'écran « Profil du personnel » s'affiche, AUCUN enfant n'est monté (ni caché)
+ FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué (display: none) et inerte
+ FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est copié dans l'écran d'identification
+ FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la même valeur (DR5)
+ FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précédent a disparu (S-299, R-4)
+ FAIL  src/staff/staff-gate.test.tsx > ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche ; après l'allumage ailleurs, le prochain appel refusé met dehors — « Profil du personnel », rien d'une panne
+ FAIL  src/staff/staff-gate.test.tsx > P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté »
+TypeError: Cannot read properties of undefined (reading 'entry')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ entree src/staff/staff-gate.test.tsx:33:43
+     31| const app = () => screen.queryByTestId(APP_TESTID);
+     32| const saisie = () => screen.queryByTestId("saisie") as HTMLInputElemen…
+     33| const entree = () => screen.queryByText(T.entry.title);
+       |                                           ^
+     34| 
+     35| afterEach(() => cleanup());
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/55]⎯
+
+ FAIL  src/staff/staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > une session de personnel restaurée (page rechargée) ouvre l'application
+TypeError: Cannot read properties of undefined (reading 'entry')
+ ❯ entree src/staff/staff-gate.test.tsx:33:43
+     31| const app = () => screen.queryByTestId(APP_TESTID);
+     32| const saisie = () => screen.queryByTestId("saisie") as HTMLInputElemen…
+     33| const entree = () => screen.queryByText(T.entry.title);
+       |                                           ^
+     34| 
+     35| afterEach(() => cleanup());
+ ❯ src/staff/staff-gate.test.tsx:92:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/55]⎯
+
+ FAIL  src/staff/staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > un membre dont le mot de passe est à changer atteint l'écran de changement, jamais l'application
+TypeError: Cannot read properties of undefined (reading 'password')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        data-testid="application-protegee"
+      >
+        <input
+          data-testid="saisie"
+          value=""
+        />
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/staff/staff-gate.test.tsx:98:53
+     96|     const staff = makeStaffServerDouble({ members: [m], knownIds: [m.i…
+     97|     renderStaffApp({ staff, app: <App /> });
+     98|     await elementAttendu(() => screen.queryByText(T.password.title));
+       |                                                     ^
+     99|     expect(app()).toBeNull();
+    100|   });
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/55]⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > cinq entrées : les trois d'hier, « Changer mon mot de passe », « Verrouiller », « Quitter ce poste » — SANS « Se déconnecter »
+TypeError: Cannot read properties of undefined (reading 'menu')
+ ❯ src/staff/staff-session-menu.test.tsx:49:103
+     47|   it("cinq entrées : les trois d'hier, « Changer mon mot de passe », «…
+     48|     await ouvreMenu(actif());
+     49|     expect(entrees()).toEqual([messages.fr.venue.ui.list.new, messages…
+       |                                                                                                       ^
+     50|     expect(entrees().includes(messages.fr.auth.ui.header.logout)).toBe…
+     51|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/55]⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte commun reste connecté
+TypeError: Cannot read properties of undefined (reading 'menu')
+ ❯ src/staff/staff-session-menu.test.tsx:55:60
+     53|     const staff = actif();
+     54|     const { auth } = await ouvreMenu(staff);
+     55|     fireEvent.click(screen.getByRole("menuitem", { name: T.menu.lock }…
+       |                                                            ^
+     56|     await elementAttendu(entree);
+     57|     expect(staff.count("logout")).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/55]⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15)
+TypeError: Cannot read properties of undefined (reading 'menu')
+ ❯ src/staff/staff-session-menu.test.tsx:63:60
+     61|     const staff = actif();
+     62|     const { auth } = await ouvreMenu(staff);
+     63|     fireEvent.click(screen.getByRole("menuitem", { name: T.menu.leave …
+       |                                                            ^
+     64|     await waitFor(() => expect(auth.logout).toHaveBeenCalledTimes(1));
+     65|     expect(staff.count("logout")).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/55]⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire
+TypeError: Cannot read properties of undefined (reading 'menu')
+ ❯ src/staff/staff-session-menu.test.tsx:69:60
+     67|   it("« Changer mon mot de passe » ouvre la boîte de dialogue du chang…
+     68|     await ouvreMenu(actif());
+     69|     fireEvent.click(screen.getByRole("menuitem", { name: T.menu.change…
+       |                                                            ^
+     70|     await elementAttendu(() => document.querySelector("[role='dialog']…
+     71|     expect(screen.queryByText(T.password.voluntaryIntro)).not.toBeNull…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > le périmètre parcouru > les fichiers de production du personnel sont trouvés (le « 0 » d'une garde ne vaut rien sur zéro fichier)
+AssertionError: expected 0 to be greater than or equal to 9
+ ❯ src/staff/staff-source-guard.test.ts:21:40
+     19| describe("le périmètre parcouru", () => {
+     20|   it("les fichiers de production du personnel sont trouvés (le « 0 » d…
+     21|     expect(fichiersDuPersonnel.length).toBeGreaterThanOrEqual(9);
+       |                                        ^
+     22|     for (const f of ["staff/staff-layer-state.ts", "staff/staff-layer-…
+     23|       expect(fichiersDuPersonnel.includes(f)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > l'écran du secret n'importe AUCUN fournisseur, AUCUN crochet d'état ni de routage : il ne peut rien confier (ME-1)
+Error: ENOENT: no such file or directory, open 'C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-secret-screen.tsx'
+ ❯ lire src/staff/staff-source-guard.test.ts:12:34
+     10| 
+     11| const SRC = resolve(__dirname, "..");
+     12| const lire = (chemin: string) => readFileSync(resolve(SRC, chemin), "u…
+       |                                  ^
+     13| const sansCommentaires = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g,…
+     14| 
+ ❯ src/staff/staff-source-guard.test.ts:47:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > ⛔ ni le fournisseur, ni la logique pure, ni la garde ne lisent `.pin` : le secret passe par l'APPELANT, jamais par leur état (ME-1)
+Error: ENOENT: no such file or directory, open 'C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-layer-context.tsx'
+ ❯ lire src/staff/staff-source-guard.test.ts:12:34
+     10| 
+     11| const SRC = resolve(__dirname, "..");
+     12| const lire = (chemin: string) => readFileSync(resolve(SRC, chemin), "u…
+       |                                  ^
+     13| const sansCommentaires = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g,…
+     14| 
+ ❯ src/staff/staff-source-guard.test.ts:53:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > aucun bouton « copier » ou « imprimer » : aucun libellé de ce genre dans les textes de l'écran du secret
+Error: ENOENT: no such file or directory, open 'C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-secret-screen.tsx'
+ ❯ lire src/staff/staff-source-guard.test.ts:12:34
+     10| 
+     11| const SRC = resolve(__dirname, "..");
+     12| const lire = (chemin: string) => readFileSync(resolve(SRC, chemin), "u…
+       |                                  ^
+     13| const sansCommentaires = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g,…
+     14| 
+ ❯ src/staff/staff-source-guard.test.ts:59:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > S-297 — le navigateur ne mesure aucune durée d'inactivité > aucun fichier de l'app Pro n'importe une durée de `STAFF_LIMITS`, et le portillon n'arme aucune minuterie dans ce lot
+AssertionError: expected 6 to be greater than or equal to 15
+ ❯ src/staff/staff-source-guard.test.ts:67:25
+     65|   it("aucun fichier de l'app Pro n'importe une durée de `STAFF_LIMITS`…
+     66|     const tous = [...fichiersDuPersonnel, "shell/pro-header.tsx", "aut…
+     67|     expect(tous.length).toBeGreaterThanOrEqual(15);
+       |                         ^
+     68|     for (const f of tous) {
+     69|       const source = sansCommentaires(lire(f));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > S-294 — le montage > `StaffLayerProvider` est monté sous `AuthProvider` et AU-DESSUS de `VenueProvider`, de `ProVenuesProvider` et du brouillon
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-source-guard.test.ts:82:40
+     80|     const source = sansCommentaires(lire("App.tsx"));
+     81|     const ordre = ["<AuthProvider", "<StaffLayerProvider", "<VenueProv…
+     82|     expect(ordre.every((i) => i >= 0)).toBe(true);
+       |                                        ^
+     83|     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > S-294 — le montage > le portillon se pose dans `RequireProSession`, APRÈS le refus d'un autre rôle : pour un PRO seulement
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-source-guard.test.ts:88:43
+     86|     const source = sansCommentaires(lire("auth/require-pro.tsx"));
+     87|     const garde = source.slice(source.indexOf("export function Require…
+     88|     expect(garde.includes("<StaffGate>")).toBe(true);
+       |                                           ^
+     89|     expect(garde.indexOf("<StaffGate>")).toBeGreaterThan(garde.indexOf…
+     90|     expect(garde.indexOf("<StaffGate>")).toBeGreaterThan(garde.indexOf…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > S-294 — le montage > le menu de compte lit l'état du portillon (un seul endroit pour savoir si la couche est active)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-source-guard.test.ts:96:82
+     94|   });
+     95|   it("le menu de compte lit l'état du portillon (un seul endroit pour …
+     96|     expect(/useStaffLayer/.test(sansCommentaires(lire("shell/pro-heade…
+       |                                                                                  ^
+     97|   });
+     98| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/55]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > D128 — UN endroit pour l'interrupteur de 401 > seul `auth-context.tsx` enveloppe `authedRequest` ; aucun autre fichier du Pro ne lit `STAFF_SESSION_REQUIRED`
+AssertionError: expected [] to deeply equal [ 'staff/staff-errors.ts', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "staff/staff-errors.ts",
+-   "staff/staff-refusal.ts",
+- ]
++ []
+
+ ❯ src/staff/staff-source-guard.test.ts:107:27
+    105|     expect(tous.length).toBeGreaterThan(60);
+    106|     const lisent = tous.filter((f) => /STAFF_SESSION_REQUIRED/.test(sa…
+    107|     expect(lisent.sort()).toEqual(["staff/staff-errors.ts", "staff/sta…
+       |                           ^
+    108|     expect(/observeStaffRefusals/.test(sansCommentaires(lire("auth/aut…
+    109|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/55]⎯
+

@@ -1,0 +1,53 @@
+# D359 — rouge — famille « sonde »
+# commande : C:\Users\benla\AppData\Roaming\npm\pnpm.CMD --filter @zwadj/pro exec vitest run src/zz-sonde-r4.test.tsx
+# code de sortie : 1 ; durée : 6 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   2e9874fc6a04b1e05144f1bc623a223714e60a9cd9a1846a798848c1d70ee629  apps/pro/src/zz-sonde-r4.test.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/zz-sonde-r4.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/zz-sonde-r4.test.tsx (2 tests | 1 failed) 259ms
+   × sonde R-4 — le propriétaire du brouillon > bras 1 (ATTENDU) : un AUTRE membre prend le poste, le compte commun ne change pas — le brouillon de A n'est plus lisible 144ms
+     → expected { venueId: 'salle-1', …(2) } to be null
+   ✓ sonde R-4 — le propriétaire du brouillon > bras 2 (CONTRÔLE) : un changement de COMPTE efface déjà le brouillon (D345) 113ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:51:24
+   Duration  4.19s (transform 1.09s, setup 252ms, collect 2.08s, tests 259ms, environment 1.11s, prepare 175ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/zz-sonde-r4.test.tsx
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/zz-sonde-r4.test.tsx > sonde R-4 — le propriétaire du brouillon > bras 1 (ATTENDU) : un AUTRE membre prend le poste, le compte commun ne change pas — le brouillon de A n'est plus lisible
+AssertionError: expected { venueId: 'salle-1', …(2) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "guests": "brouillon-de-A",
+  "step": "contact",
+  "venueId": "salle-1",
+}
+
+ ❯ src/zz-sonde-r4.test.tsx:51:31
+     49|     expect(draft.lire(SALLE)?.guests).toBe("brouillon-de-A");
+     50|     await act(async () => auth.applyUser({ ...PRO_USER }));
+     51|     expect(draft.lire(SALLE)).toBeNull();
+       |                               ^
+     52|   });
+     53|   it("bras 2 (CONTRÔLE) : un changement de COMPTE efface déjà le broui…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

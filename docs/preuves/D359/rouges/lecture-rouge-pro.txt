@@ -1,0 +1,80 @@
+docs/preuves/D355/rouges/rouge-unit.txt — 845 lignes parcourues
+   Test Files  7 failed (7)
+   Tests  19 failed | 234 passed (253)
+   tests en échec lus : 19 · par classe de première ligne : {'AssertionError': 19}
+   fichiers tombés (collecte ou crochet) : 1 · par classe : {'import introuvable (collecte)': 1}
+      · src/clients/client-record-audit.spec.ts — import introuvable (collecte)
+docs/preuves/D355/rouges/rouge-int.txt — 470 lignes parcourues
+   Test Files  2 failed (2)
+   Tests  20 failed | 7 passed (27)
+   tests en échec lus : 20 · par classe de première ligne : {'AssertionError': 20}
+   fichiers tombés (collecte ou crochet) : 0 · par classe : {}
+CALIBRATION : rouge-unit de D355 → 19 AssertionError + 1 fichier tombé : True ; rouge-int de D355 → 20 AssertionError, aucun fichier tombé : True
+calibration : les deux cas ont rendu leur verdict attendu.
+
+docs/preuves/D359/rouges/rouge-pro.txt — 1357 lignes parcourues
+   Test Files  14 failed (14)
+   Tests  46 failed | 4 passed (50)
+   tests en échec lus : 46 · par classe de première ligne : {'AssertionError': 15, 'TypeError': 28, 'Error': 3}
+   fichiers tombés (collecte ou crochet) : 9 · par classe : {'import introuvable (collecte)': 9}
+      · src/staff/staff-default-client.test.ts — import introuvable (collecte)
+      · src/staff/staff-draft-owner.test.tsx — import introuvable (collecte)
+      · src/staff/staff-errors.test.ts — import introuvable (collecte)
+      · src/staff/staff-layer-context.test.tsx — import introuvable (collecte)
+      · src/staff/staff-layer-state.test.ts — import introuvable (collecte)
+      · src/staff/staff-password-form.test.tsx — import introuvable (collecte)
+      · src/staff/staff-refusal.test.ts — import introuvable (collecte)
+      · src/staff/staff-secret-screen.test.tsx — import introuvable (collecte)
+      · src/staff/staff-venues-gate.test.tsx — import introuvable (collecte)
+      ✗ [AssertionError] staff-catalog.test.ts > les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » 
+      ✗ [AssertionError] staff-catalog.test.ts > les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE
+      ✗ [AssertionError] staff-catalog.test.ts > les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte)
+      ✗ [AssertionError] staff-catalog.test.ts > les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité)
+      ✗ [AssertionError] staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+      ✗ [AssertionError] staff-catalog.test.ts > la forme des textes > chaque texte arabe est écrit en lettres arabes
+      ✗ [AssertionError] staff-catalog.test.ts > la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés
+      ✗ [AssertionError] staff-catalog.test.ts > la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut
+      ✗ [TypeError] staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+      ✗ [TypeError] staff-entry-screen.test.tsx > l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus 
+      ✗ [TypeError] staff-entry-screen.test.tsx > l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : ja
+      ✗ [TypeError] staff-entry-screen.test.tsx > l'écran « Profil du personnel » > un poste RECONNU (des membres déjà vus) voit le même écran du mot de passe tant que le
+      ✗ [TypeError] staff-entry-screen.test.tsx > ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > identifiants refusés : le messag
+      ✗ [TypeError] staff-entry-screen.test.tsx > ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > ⛔ un compte inconnu, un mauvais 
+      ✗ [TypeError] staff-entry-screen.test.tsx > ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bout
+      ✗ [TypeError] staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > le PIN est montré à l'écran du secret : chiffres de gauche à droit
+      ✗ [TypeError] staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni da
+      ✗ [TypeError] staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > un membre qui a déjà un PIN valable n'en voit pas : l'application 
+      ✗ [TypeError] staff-entry-screen.test.tsx > « Quitter ce poste » depuis l'écran d'identification (P8, ME-15) > K-16 est tenté, puis le compte commun est déconnecté
+      ✗ [TypeError] staff-entry-screen.test.tsx > le gabarit de l'écran du secret ne se confond pas avec un champ > le secret n'est jamais dans un champ de saisie (un ges
+      ✗ [TypeError] staff-entry-screen.test.tsx > le gabarit de l'écran du secret ne se confond pas avec un champ > le formulaire ne retient pas de mot de passe après un 
+      ✗ [TypeError] staff-entry-screen.test.tsx > l'écran « Profil du personnel » > ⛔ n'a ni titre, ni libellé, ni bouton en commun avec la connexion du compte commun (ME
+      ✗ [AssertionError] staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élé
+      ✗ [TypeError] staff-gate.test.tsx > ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se mo
+      ✗ [TypeError] staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > l'écran « Profil du personnel » s'affiche, AUC
+      ✗ [TypeError] staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'es
+      ✗ [TypeError] staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM mas
+      ✗ [TypeError] staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouvea
+      ✗ [TypeError] staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l
+      ✗ [TypeError] staff-gate.test.tsx > ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche
+      ✗ [TypeError] staff-gate.test.tsx > P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté »
+      ✗ [TypeError] staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > une session de personnel restaurée (page recha
+      ✗ [TypeError] staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > un membre dont le mot de passe est à changer a
+      ✗ [TypeError] staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > cinq entrées : les trois d'hier, « Changer mon mot de pa
+      ✗ [TypeError] staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Verrouiller » : K-16 est appelé, l'écran d'identificat
+      ✗ [TypeError] staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compt
+      ✗ [TypeError] staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue 
+      ✗ [AssertionError] staff-source-guard.test.ts > le périmètre parcouru > les fichiers de production du personnel sont trouvés (le « 0 » d'une garde ne vaut rien sur zéro
+      ✗ [Error] staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > l'écran du secret n'importe AUCUN fournisseur, AUCUN crochet d'état ni 
+      ✗ [Error] staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > ⛔ ni le fournisseur, ni la logique pure, ni la garde ne lisent `.pin` :
+      ✗ [Error] staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > aucun bouton « copier » ou « imprimer » : aucun libellé de ce genre dan
+      ✗ [AssertionError] staff-source-guard.test.ts > S-297 — le navigateur ne mesure aucune durée d'inactivité > aucun fichier de l'app Pro n'importe une durée de `STAFF_LIM
+      ✗ [AssertionError] staff-source-guard.test.ts > S-294 — le montage > `StaffLayerProvider` est monté sous `AuthProvider` et AU-DESSUS de `VenueProvider`, de `ProVenuesPr
+      ✗ [AssertionError] staff-source-guard.test.ts > S-294 — le montage > le portillon se pose dans `RequireProSession`, APRÈS le refus d'un autre rôle : pour un PRO seuleme
+      ✗ [AssertionError] staff-source-guard.test.ts > S-294 — le montage > le menu de compte lit l'état du portillon (un seul endroit pour savoir si la couche est active)
+      ✗ [AssertionError] staff-source-guard.test.ts > D128 — UN endroit pour l'interrupteur de 401 > seul `auth-context.tsx` enveloppe `authedRequest` ; aucun autre fichier d
+docs/preuves/D359/rouges/rouge-sonde.txt — 54 lignes parcourues
+   Test Files  1 failed (1)
+   Tests  1 failed | 1 passed (2)
+   tests en échec lus : 1 · par classe de première ligne : {'AssertionError': 1}
+   fichiers tombés (collecte ou crochet) : 0 · par classe : {}
+      ✗ [AssertionError] zz-sonde-r4.test.tsx > sonde R-4 — le propriétaire du brouillon > bras 1 (ATTENDU) : un AUTRE membre prend le poste, le compte commun ne change
