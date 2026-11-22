@@ -163,6 +163,13 @@ export class PrismaStaffStore implements StaffStore {
     return profil === null ? null : { proProfileId: profil.id, enabledAt: profil.staffLayerEnabledAt };
   }
 
+  // Rang 59 (D357, R-1) — un identifiant de membre frais, tiré par la base : UNE lecture (`uuidv7()` est la fonction du défaut de `pro_staff_members.id`), jamais une écriture. Le service le passe au hacheur du PIN (le haché LIE
+  // le membre) et à `activate`, dont l'`INSERT` l'écrit : l'identifiant reste un UUIDv7 tiré par la base, sans bibliothèque ni changement de schéma.
+  async allocateMemberId(): Promise<string> {
+    const lignes = await this.prisma.$queryRaw<Array<{ id: string }>>`SELECT uuidv7()::text AS id`;
+    return lignes[0]!.id;
+  }
+
   // ⛔ K-14 — UNE transaction : le profil et l'état de son e-mail se lisent DANS la transaction (D117) ; le drapeau se pose en check-and-set (L1, compte 1 exigé, D305) ; puis le Manager, l'appareil, la session et
   // l'audit. Si l'insertion du Manager ne rend rien (la clé de nom existe déjà), la transaction est ANNULÉE : le drapeau posé une instruction plus tôt ne reste pas posé sans Manager.
   async activate(input: ActivateInput): Promise<ActivateResult> {
@@ -178,8 +185,8 @@ export class PrismaStaffStore implements StaffStore {
         if (pose !== 1) return { ok: false, reason: "alreadyActivated" };
 
         const membres = await tx.$queryRaw<LigneMembre[]>`
-          INSERT INTO pro_staff_members (pro_profile_id, account_name, account_name_key, role, password_hash, password_changed_at, password_expires_at, pin_hash, pin_generated_at, pin_expires_at)
-          VALUES (${profil.id}::uuid, ${input.accountName}, ${input.accountNameKey}, 'MANAGER'::"StaffRole", ${input.passwordHash}, now(),
+          INSERT INTO pro_staff_members (id, pro_profile_id, account_name, account_name_key, role, password_hash, password_changed_at, password_expires_at, pin_hash, pin_generated_at, pin_expires_at)
+          VALUES (${input.memberId}::uuid, ${profil.id}::uuid, ${input.accountName}, ${input.accountNameKey}, 'MANAGER'::"StaffRole", ${input.passwordHash}, now(),
                   now() + make_interval(days => ${STAFF_LIMITS.PASSWORD_VALIDITY_DAYS}::int),
                   ${input.pinHash}, now(), now() + make_interval(days => ${STAFF_LIMITS.PIN_VALIDITY_DAYS}::int))
           ON CONFLICT (pro_profile_id, account_name_key) DO NOTHING

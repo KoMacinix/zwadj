@@ -250,11 +250,24 @@ describe("peekSession — la LECTURE SEULE de l'état (K-17) ne prolonge jamais 
   });
 });
 
+describe("allocateMemberId — rang 59 (R-1) : un identifiant frais, tiré par la base (UUIDv7), sans rien écrire", () => {
+  it("⛔ UNE lecture `SELECT uuidv7()::text`, l'identifiant rendu est celui de la base ; aucune écriture, aucun audit, aucune transaction", async () => {
+    const f = faux([[{ id: MEMBRE }]]);
+    expect(await f.store.allocateMemberId()).toBe(MEMBRE);
+    expect(f.appels).toHaveLength(1);
+    expect(f.appels[0]!.type).toBe("query");
+    expect(f.appels[0]!.sql).toMatch(/^SELECT uuidv7\(\)::text AS id$/);
+    expect(f.audits).toHaveLength(0);
+    expect(f.client.$transaction).not.toHaveBeenCalled();
+  });
+});
+
 describe("activate — K-14 : une transaction, le drapeau d'abord (L1), puis Manager, appareil, session, audit", () => {
   const entree = {
     actor: acteur,
     accountName: "Amine",
     accountNameKey: "amine",
+    memberId: MEMBRE,
     passwordHash: "HASH",
     pinHash: "PIN-HASH-ACTIVATION",
     sessionTokenHash: "hs",
@@ -284,8 +297,8 @@ describe("activate — K-14 : une transaction, le drapeau d'abord (L1), puis Man
   it("⛔ MP-43 / R-6 (D341) — les échéances sont des PARAMÈTRES du levier : mot de passe 90 jours, appareil = durée du PIN, session = plafond ; aucune durée en dur", async () => {
     const f = faux([1, [LIGNE_MEMBRE], [{ id: "d1" }], [{ id: "s1" }]], { profil });
     await f.store.activate(entree);
-    // Rang 58 : l'INSERT porte AUSSI la durée du PIN (égale, aujourd'hui, à celle du mot de passe) — `toContain` ne distinguait plus les deux ; la position le fait (profil, nom, clé, hachage, DURÉE DU MOT DE PASSE, haché du PIN, SA durée).
-    expect(f.appels[1]!.valeurs[4]).toBe(STAFF_LIMITS.PASSWORD_VALIDITY_DAYS);
+    // Rang 58 : l'INSERT porte AUSSI la durée du PIN (égale, aujourd'hui, à celle du mot de passe) — `toContain` ne distinguait plus les deux ; la position le fait (identifiant, profil, nom, clé, hachage, DURÉE DU MOT DE PASSE, haché du PIN, SA durée).
+    expect(f.appels[1]!.valeurs[5]).toBe(STAFF_LIMITS.PASSWORD_VALIDITY_DAYS);
     expect(f.appels[2]!.valeurs).toContain(STAFF_LIMITS.PIN_VALIDITY_DAYS);
     expect(f.appels[3]!.valeurs).toContain(STAFF_LIMITS.SESSION_MAX_HOURS);
     for (const a of f.appels) expect(a.sql, a.sql).not.toMatch(/interval\s*'/i);
@@ -324,6 +337,15 @@ describe("activate — K-14 : une transaction, le drapeau d'abord (L1), puis Man
     expect(f.audits[0]!.data.after).toEqual({ role: "MANAGER" });
   });
 
+  it("⛔ rang 59 (R-1) — l'INSERT du membre ÉCRIT l'identifiant fourni (`id` en première colonne, `?::uuid` en première valeur) : le haché du PIN a été calculé sur CET identifiant, la base n'en tire pas un autre", async () => {
+    const f = faux([1, [LIGNE_MEMBRE], [{ id: "d1" }], [{ id: "s1" }]], { profil });
+    await f.store.activate(entree);
+    const insertion = f.appels[1]!;
+    expect(insertion.sql).toMatch(/^INSERT INTO pro_staff_members \(id, pro_profile_id, account_name,/);
+    expect(insertion.sql).toMatch(/\) VALUES \(\?::uuid, \?::uuid, \?, \?, 'MANAGER'/);
+    expect(insertion.valeurs[0]).toBe(MEMBRE);
+  });
+
   it("⛔ rang 58 (R-4, MP-12) — le PIN du Manager s'INSTALLE dans l'INSERT du membre, UNE instruction : le haché CANDIDAT en paramètre, son échéance par le levier (`PIN_VALIDITY_DAYS`) ; aucune instruction de plus, et le haché n'entre jamais dans la ligne d'audit", async () => {
     const f = faux([1, [LIGNE_MEMBRE], [{ id: "d1" }], [{ id: "s1" }]], { profil });
     await f.store.activate(entree);
@@ -331,7 +353,7 @@ describe("activate — K-14 : une transaction, le drapeau d'abord (L1), puis Man
     expect(insertion.sql).toContain("pin_hash, pin_generated_at, pin_expires_at)");
     expect(insertion.sql).toMatch(/pin_expires_at\) VALUES/);
     expect(insertion.sql).toMatch(/pin_expires_at\) VALUES .* now\(\) \+ make_interval\(days => \?::int\)\) ON CONFLICT/);
-    expect(insertion.valeurs, "le profil, le nom, sa clé, le hachage du mot de passe, SA durée, le haché du PIN, SA durée").toEqual([SALLE, "Amine", "amine", "HASH", STAFF_LIMITS.PASSWORD_VALIDITY_DAYS, "PIN-HASH-ACTIVATION", STAFF_LIMITS.PIN_VALIDITY_DAYS]);
+    expect(insertion.valeurs, "l'identifiant, le profil, le nom, sa clé, le hachage du mot de passe, SA durée, le haché du PIN, SA durée").toEqual([MEMBRE, SALLE, "Amine", "amine", "HASH", STAFF_LIMITS.PASSWORD_VALIDITY_DAYS, "PIN-HASH-ACTIVATION", STAFF_LIMITS.PIN_VALIDITY_DAYS]);
     expect(f.appels).toHaveLength(4);
     expect(JSON.stringify(f.audits[0]!.data)).not.toContain("PIN-HASH-ACTIVATION");
   });
@@ -523,7 +545,7 @@ describe("l'AUDIT — un seul site d'écriture, une charge utile FERMÉE (MP-33,
     const entrees: Array<() => Promise<unknown>> = [];
     {
       const f = faux([1, [LIGNE_MEMBRE], [{ id: "d1" }], [{ id: "s1" }]], { profil });
-      entrees.push(async () => { await f.store.activate({ actor: acteur, accountName: "SECRET-NOM", accountNameKey: "secret-nom", passwordHash: "SECRET-HASH", pinHash: "SECRET-PIN-ACTIVATION", sessionTokenHash: "SECRET-JETON-S", deviceTokenHash: "SECRET-JETON-D", deviceLabel: "Poste" }); lignes.push(...f.audits.map((a) => a.data)); });
+      entrees.push(async () => { await f.store.activate({ actor: acteur, accountName: "SECRET-NOM", accountNameKey: "secret-nom", memberId: MEMBRE, passwordHash: "SECRET-HASH", pinHash: "SECRET-PIN-ACTIVATION", sessionTokenHash: "SECRET-JETON-S", deviceTokenHash: "SECRET-JETON-D", deviceLabel: "Poste" }); lignes.push(...f.audits.map((a) => a.data)); });
     }
     {
       const f = faux([[LIGNE_PIN_VALABLE], [], [{ id: "d1" }], [{ id: "s1" }]]);

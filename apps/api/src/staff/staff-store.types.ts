@@ -52,8 +52,10 @@ export interface ActivateInput {
   actor: StaffActor;
   accountName: string;
   accountNameKey: string;
+  /** L'identifiant du Manager à créer (rang 59, D357, R-1) : tiré d'AVANCE par `allocateMemberId` — le haché du PIN LIE le membre, et l'identifiant n'existerait pas avant l'insertion si la base le tirait seule. L'insertion l'ÉCRIT. */
+  memberId: string;
   passwordHash: string;
-  /** Le HACHÉ du PIN du Manager (rang 58, D356) : le PIN est tiré et haché par le service, rendu UNE fois dans la réponse, et stocké avec sa génération et son échéance (`PIN_VALIDITY_DAYS`). */
+  /** Le HACHÉ du PIN du Manager (rang 58, D356 ; lié à `memberId`, rang 59) : le PIN est tiré et haché par le service, rendu UNE fois dans la réponse, et stocké avec sa génération et son échéance (`PIN_VALIDITY_DAYS`). */
   pinHash: string;
   sessionTokenHash: string;
   deviceTokenHash: string;
@@ -259,6 +261,8 @@ export type DisableMemberResult =
 export interface StaffStore {
   /** UNE lecture du profil du compte commun : sa salle et le drapeau. Relue à CHAQUE requête Pro (limite 6 du cadrage). `null` = pas de profil. */
   readLayer(userId: string): Promise<StaffLayer | null>;
+  /** Rang 59 (D357, R-1) — un identifiant de membre FRAIS, tiré par la base (UUIDv7, comme le défaut de la colonne) : le service le passe au hacheur ET à `activate`. UNE lecture, aucune écriture. */
+  allocateMemberId(): Promise<string>;
   activate(input: ActivateInput): Promise<ActivateResult>;
   findMember(proProfileId: string, accountNameKey: string): Promise<StaffMemberRow | null>;
   /** K-23 — le membre de CETTE salle par son identifiant : de quoi juger son état de compte (`etatDuCompte`) avec l'heure de la base. Aucun secret. */

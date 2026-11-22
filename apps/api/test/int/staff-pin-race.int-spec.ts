@@ -221,7 +221,7 @@ describe("⛔ R-3 — « PIN ‖ déblocage par mot de passe » et « PIN ‖ ve
     const w = await monde();
     const lu = await w.reserver();
     const avant = await w.lignesDeSession();
-    const autreHache = hacherPin(AUTRE_PIN_DE_TEST);
+    const autreHache = hacherPin(w.e.id, AUTRE_PIN_DE_TEST);
     const resultat = await ouvrirPendantQue(
       w,
       "pro_staff_members",

@@ -79,7 +79,7 @@ describe("⛔ K-14 — l'activation rend le PIN du Manager UNE fois, `no-store`"
     const pin = pinRendu(res);
     const membreId = (res.body as { member: { id: string } }).member.id;
     const ligne = await pinDuMembre(ctx.prisma, membreId);
-    expect(ligne.pin_hash).toBe(hacherPin(pin));
+    expect(ligne.pin_hash).toBe(hacherPin(membreId, pin));
     expect(ligne.pin_hash).toMatch(/^[0-9a-f]{64}$/);
     expect(ligne.pin_generated_at).not.toBeNull();
     expect(await dureeDuPin(membreId), "l'échéance est PIN_VALIDITY_DAYS après la génération").toBe(true);
@@ -119,7 +119,7 @@ describe("⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le memb
     const pin = pinRendu(premiere);
     expect(premiere.headers["cache-control"]).toBe("no-store");
     const apres = await pinDuMembre(ctx.prisma, cree.id);
-    expect(apres.pin_hash).toBe(hacherPin(pin));
+    expect(apres.pin_hash).toBe(hacherPin(cree.id, pin));
     expect(await dureeDuPin(cree.id)).toBe(true);
 
     const seconde = await connecter(ctx, m.pro, new Jar(), "Karim", cree.temporaryPassword);
@@ -142,7 +142,7 @@ describe("⛔ K-15 — la connexion par mot de passe rend un PIN NEUF si le memb
     const neuf = pinRendu(res);
     expect(neuf).not.toBe(PIN_TRIVIAL);
     expect(await dureeDuPin(e.id)).toBe(true);
-    expect((await pinDuMembre(ctx.prisma, e.id)).pin_hash).toBe(hacherPin(neuf));
+    expect((await pinDuMembre(ctx.prisma, e.id)).pin_hash).toBe(hacherPin(e.id, neuf));
     expect((await lignesAudit(ctx.prisma, "staff.pin_unlock")).length, "un PIN expiré n'est pas un PIN verrouillé : pas de ligne de déblocage").toBe(0);
   });
 
@@ -206,7 +206,7 @@ describe("⛔ K-18 — le changement de mot de passe suit la MÊME règle d'émi
     expect(absent.status, JSON.stringify(absent.body)).toBe(200);
     const neuf = pinRendu(absent);
     expect(absent.headers["cache-control"]).toBe("no-store");
-    expect((await pinDuMembre(ctx.prisma, e.id)).pin_hash).toBe(hacherPin(neuf));
+    expect((await pinDuMembre(ctx.prisma, e.id)).pin_hash).toBe(hacherPin(e.id, neuf));
   });
 
   it("un changement REFUSÉ (mot de passe actuel faux) ne rend aucun PIN", async () => {

@@ -111,9 +111,9 @@ describe("les sources du personnel", () => {
     for (const s of magasin) expect(/temporaryPassword/.test(s.code), s.nom).toBe(false);
   });
 
-  it("⛔ MP-33 — l'audit n'a QU'UN site d'écriture dans le module : `auditLog.create` apparaît UNE fois, dans l'adaptateur, et aucune autre source du module ne touche `audit_logs`", () => {
+  it("⛔ MP-33 — l'audit n'a que DEUX sites d'écriture dans le module, NOMMÉS : `auditLog.create` apparaît UNE fois dans l'adaptateur (les actions du personnel) et UNE fois dans le module de rotation du secret du PIN (rang 59, D357, R-2 : la ligne d'acteur `SCRIPT` que la consigne demande) ; aucune autre source du module ne touche `audit_logs`", () => {
     const sites = sources.flatMap((s) => (s.code.match(/\bauditLog\s*\.\s*create\s*\(/g) ?? []).map(() => s.nom));
-    expect(sites).toEqual(["staff-store.prisma.ts"]);
+    expect(sites).toEqual(["staff-pin-rotation.ts", "staff-store.prisma.ts"]);
     const tables = sources.filter((s) => /audit_logs/.test(s.code)).map((s) => s.nom);
     expect(tables).toEqual([]);
   });
@@ -211,6 +211,25 @@ describe("rang 58 — le PIN et son secret : les gardes de SOURCE", () => {
   it("⛔ MP-11 — `createHmac` n'est appelé que dans le hacheur du PIN : un HMAC calculé ailleurs serait un second endroit où se tromper de secret", () => {
     const calculs = sources.filter((s) => /\bcreateHmac\s*\(/.test(s.code)).map((s) => s.chemin);
     expect(calculs).toEqual(["staff/staff-pin-hasher.ts"]);
+  });
+
+  it("⛔ rang 59, R-1 — l'entrée du HMAC LIE le membre : le PIN SEUL n'est JAMAIS passé à `update`, et `digest` reçoit l'identifiant (calibré : un échantillon fautif est VU, un sain ne l'est pas)", () => {
+    const pinSeul = /createHmac\([^)]*\)\s*\.update\(\s*pin\s*\)/;
+    expect(pinSeul.test('return createHmac("sha256", this.secret).update(pin).digest();'), "calibration : le PIN seul est VU").toBe(true);
+    expect(pinSeul.test('return createHmac("sha256", this.secret).update(JSON.stringify([domaine, membre, pin])).digest();'), "calibration : l'entrée liée n'est PAS vue").toBe(false);
+    const hacheur = sources.find((s) => s.chemin === "staff/staff-pin-hasher.ts");
+    expect(hacheur, "le hacheur existe").toBeDefined();
+    expect(pinSeul.test(hacheur!.code), "le HMAC ne porte pas sur le PIN seul").toBe(false);
+    expect(/\bdigest\(\s*memberId\s*:\s*string\s*,\s*pin\s*:\s*string\s*\)/.test(hacheur!.code), "`digest` reçoit l'identifiant du membre ET le PIN").toBe(true);
+  });
+
+  it("⛔ rang 59, R-2 — le module de rotation ne NOMME ni session ni appareil (C-3 : aucune notion de « session ouverte par PIN » n'existe, le script n'y touche pas) — calibré sur deux bras", () => {
+    const touche = /proStaffSession|proStaffDevice|pro_staff_sessions|pro_staff_devices/;
+    expect(touche.test("tx.proStaffSession.updateMany({})"), "calibration : une session touchée est VUE").toBe(true);
+    expect(touche.test("tx.proStaffMember.updateMany({})"), "calibration : les membres ne sont PAS vus").toBe(false);
+    const rotation = sources.find((s) => s.chemin === "staff/staff-pin-rotation.ts");
+    expect(rotation, "le module de rotation existe").toBeDefined();
+    expect(touche.test(rotation!.code)).toBe(false);
   });
 
   it("⛔ la comparaison des hachés est À TEMPS CONSTANT : `timingSafeEqual` est employé, et aucun haché n'est comparé par `===` ou `==` (calibré : un échantillon fautif est VU, un sain ne l'est pas)", () => {

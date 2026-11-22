@@ -14,6 +14,7 @@ import type { StaffStore } from "./staff-store.types";
 const SALLE = "018f0000-0000-7000-8000-0000000000b1";
 const UTILISATEUR = "018f0000-0000-7000-8000-0000000000c1";
 const user = { userId: UTILISATEUR, role: "PRO" } as const;
+const ID_FRAIS = "018f0000-0000-7000-8000-0000000000f1";
 const MEMBRE = { id: "m1", accountName: "Amine", role: "MANAGER", mustChangePassword: false } as const;
 // Le membre TEL QUE LE MAGASIN LE RETROUVE : son état, l'échéance de son mot de passe et l'HEURE DE LA BASE (S-101, S-241) — `etatDuCompte` n'a pas d'autre horloge.
 const HEURE_BASE = new Date("2026-11-19T10:00:00.000Z");
@@ -21,11 +22,13 @@ const ACTIF = { ...MEMBRE, status: "ACTIVE", passwordExpiresAt: new Date("2027-0
 const ms = (n: number): Date => new Date(HEURE_BASE.getTime() + n);
 const staff = { sessionId: "s1", memberId: "m1", role: "MANAGER", accountName: "Amine", mustChangePassword: false, proProfileId: SALLE } as const;
 
-function monde(surcharge: Partial<StaffStore> = {}, hachage: { verify?: (hash: string, clair: string) => boolean } = {}, empreinte: { verify?: (pin: string, hash: string) => boolean } = {}) {
+function monde(surcharge: Partial<StaffStore> = {}, hachage: { verify?: (hash: string, clair: string) => boolean } = {}, empreinte: { verify?: (membre: string, pin: string, hash: string) => boolean } = {}) {
   let n = 0;
   const jeton = () => `jeton-${String((n += 1)).padStart(36, "0")}`; // 42 + ... : une forme de jeton déterministe
   const defauts = {
     readLayer: vi.fn(async () => ({ proProfileId: SALLE, enabledAt: new Date("2026-11-01T10:00:00Z") })),
+    // Rang 59 (D357, R-1) : l'identifiant du membre à l'ACTIVATION n'existe pas avant l'INSERT — le magasin en rend un frais (UUIDv7 tiré par la base), que le service passe au hacheur ET à l'INSERT.
+    allocateMemberId: vi.fn<StaffStore["allocateMemberId"]>(async () => ID_FRAIS),
     activate: vi.fn<StaffStore["activate"]>(async () => ({ ok: true as const, member: MEMBRE, sessionId: "s1" })),
     findMember: vi.fn(async () => ACTIF),
     reservePasswordAttempt: vi.fn(async () => ({ reserved: true as const, passwordHash: "HASH-ACTUEL", failedCount: 1, pausedNow: false })),
@@ -56,12 +59,12 @@ function monde(surcharge: Partial<StaffStore> = {}, hachage: { verify?: (hash: s
     verifyAgainstDummy: vi.fn(async (): Promise<false> => false)
   };
   const jetons = { generate: vi.fn(jeton), hash: vi.fn((t: string) => `sha(${t})`) };
-  // Le HACHEUR DU PIN : le tirage est fixe (« 4821 »), le haché est lisible (`PIN(4821)`), la vérification est celle que le test choisit — et le FACTICE est un espion (le coût d'un refus se COMPTE, D290).
+  // Le HACHEUR DU PIN : le tirage est fixe (« 4821 »), le haché est lisible (`PIN(<identifiant>|4821)` : l'identifiant du membre est DANS le haché, rang 59, R-1), la vérification est celle que le test choisit — et le FACTICE est un espion (le coût d'un refus se COMPTE, D290).
   const pins = {
     generate: vi.fn(() => "4821"),
-    hash: vi.fn((pin: string) => `PIN(${pin})`),
-    verify: vi.fn((pin: string, hash: string) => empreinte.verify?.(pin, hash) ?? false),
-    verifyAgainstDummy: vi.fn((): void => undefined)
+    hash: vi.fn((membre: string, pin: string) => `PIN(${membre}|${pin})`),
+    verify: vi.fn((membre: string, pin: string, hash: string) => empreinte.verify?.(membre, pin, hash) ?? false),
+    verifyAgainstDummy: vi.fn<(membre: string, pin: string) => void>()
   };
   return { service: new StaffSessionService(magasin, mots, jetons, pins), magasin: magasin as typeof defauts, mots, jetons, pins };
 }
@@ -326,7 +329,8 @@ describe("activate — K-14 : le propriétaire crée le Manager", () => {
       accountName: "Émilie B.",
       accountNameKey: "emilie b.",
       passwordHash: "HACHE(Zq7!xvn3-Pk2)",
-      pinHash: "PIN(4821)",
+      memberId: ID_FRAIS,
+      pinHash: `PIN(${ID_FRAIS}|4821)`,
       deviceLabel: STAFF_DEVICE_DEFAULT_LABEL
     });
     expect(entree.sessionTokenHash).toBe(`sha(${r.cookies.session as string})`);
@@ -334,14 +338,23 @@ describe("activate — K-14 : le propriétaire crée le Manager", () => {
     expect(r.body, "K-14 rend le PIN UNE fois, avec le membre").toEqual({ member: MEMBRE, pin: "4821" });
   });
 
-  it("⛔ rang 58 — le PIN tiré est HACHÉ avant d'atteindre le magasin : le magasin reçoit `PIN(4821)`, JAMAIS « 4821 » (R-2, MP-11) ; UN tirage, UN hachage", async () => {
+  it("⛔ rang 58 — le PIN tiré est HACHÉ avant d'atteindre le magasin : le magasin reçoit `PIN(<identifiant>|4821)`, JAMAIS « 4821 » (R-2, MP-11) ; UN tirage, UN hachage", async () => {
     const m = monde();
     await m.service.activate(user, corps);
     const entree = m.magasin.activate.mock.calls[0]![0];
     expect(m.pins.generate).toHaveBeenCalledTimes(1);
     expect(m.pins.hash).toHaveBeenCalledTimes(1);
-    expect(m.pins.hash).toHaveBeenCalledWith("4821");
+    expect(m.pins.hash).toHaveBeenCalledWith(ID_FRAIS, "4821");
     expect(JSON.stringify(entree).includes('"4821"'), "le PIN en clair n'est nulle part dans ce que reçoit le magasin").toBe(false);
+  });
+
+  it("⛔ rang 59, R-1 — l'identifiant du membre est demandé au magasin AVANT le hachage, passé à l'INSERT (`memberId`) ET au hacheur : le haché que le magasin reçoit LIE le membre qui sera écrit", async () => {
+    const ordre: string[] = [];
+    const m = monde({ allocateMemberId: vi.fn(async () => { ordre.push("allocateMemberId"); return ID_FRAIS; }), activate: vi.fn(async () => { ordre.push("activate"); return { ok: true as const, member: MEMBRE, sessionId: "s1" }; }) });
+    await m.service.activate(user, corps);
+    expect(m.magasin.allocateMemberId).toHaveBeenCalledTimes(1);
+    expect(m.pins.hash).toHaveBeenCalledWith(ID_FRAIS, "4821");
+    expect(ordre, "l'identifiant est connu avant l'écriture du membre").toEqual(["allocateMemberId", "activate"]);
   });
 
   it("⛔ rang 58 — un refus du magasin (déjà activée, nom pris…) ne rend AUCUN PIN : l'exception remonte, aucune réponse", async () => {
@@ -402,7 +415,7 @@ describe("changePassword — K-18 : le compteur est PARTAGÉ avec la connexion (
       currentSessionId: "s1",
       expectedPasswordHash: "HASH-ACTUEL",
       newPasswordHash: "HACHE(Zq7!xvn3-Pk2)",
-      newPinHash: "PIN(4821)"
+      newPinHash: "PIN(m1|4821)"
     });
     expect(r.body).toEqual({ member: MEMBRE, pin: null });
   });
@@ -527,7 +540,8 @@ describe("rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a
     const m = monde({}, { verify: () => true });
     await m.service.login(user, CORPS_CONNEXION, SANS_COOKIE);
     expect(m.pins.generate).toHaveBeenCalledTimes(1);
-    expect(m.magasin.openSession).toHaveBeenCalledWith(expect.objectContaining({ newPinHash: "PIN(4821)" }));
+    expect(m.pins.hash).toHaveBeenCalledWith("m1", "4821");
+    expect(m.magasin.openSession).toHaveBeenCalledWith(expect.objectContaining({ newPinHash: "PIN(m1|4821)" }));
     expect(JSON.stringify(m.magasin.openSession.mock.calls[0]![0]).includes('"4821"')).toBe(false);
   });
 
@@ -557,7 +571,7 @@ describe("rang 58 — K-15 et K-18 rendent le PIN UNE fois, quand le magasin l'a
     const verifie = { verify: (hash: string, clair: string) => hash === "HASH-ACTUEL" && clair === "Ancien1motdepasse" };
     const installe = monde({ changePassword: vi.fn(async () => ({ ok: true as const, member: MEMBRE, otherSessionsEnded: 0, pinIssued: true })) }, verifie);
     expect((await installe.service.changePassword(user, staff, entree)).body).toEqual({ member: MEMBRE, pin: "4821" });
-    expect(installe.magasin.changePassword).toHaveBeenCalledWith(expect.objectContaining({ newPinHash: "PIN(4821)" }));
+    expect(installe.magasin.changePassword).toHaveBeenCalledWith(expect.objectContaining({ newPinHash: "PIN(m1|4821)" }));
     const valable = monde({}, verifie);
     expect((await valable.service.changePassword(user, staff, entree)).body.pin).toBeNull();
   });
@@ -571,12 +585,12 @@ const AVEC_APPAREIL = { session: undefined, devices: [{ name: "zwadj_dv_abcd1234
 
 describe("pinLogin — la connexion par PIN (K-23)", () => {
   it("⛔ un PIN juste : UN calcul de HMAC (la vraie vérification, contre le haché RENDU par la réservation), AUCUN factice, une session s'ouvre, le cookie de session est posé et AUCUN cookie d'appareil neuf (l'appareil est celui du poste)", async () => {
-    const m = monde({}, {}, { verify: (pin, hash) => pin === "4821" && hash === "PIN-HASH-ACTUEL" });
+    const m = monde({}, {}, { verify: (membre, pin, hash) => membre === "m1" && pin === "4821" && hash === "PIN-HASH-ACTUEL" });
     // Les arguments de `verify` se lisent AVANT le résultat : un service qui les échange rend un 401 (la vérification échoue) — l'assertion d'arguments doit être atteinte, pas masquée par l'exception (cible S-5 de r58, muette sinon).
     const appel = m.service.pinLogin(user, CORPS_PIN, AVEC_APPAREIL);
     await appel.catch(() => undefined);
     expect(m.pins.verify).toHaveBeenCalledTimes(1);
-    expect(m.pins.verify).toHaveBeenCalledWith("4821", "PIN-HASH-ACTUEL");
+    expect(m.pins.verify).toHaveBeenCalledWith("m1", "4821", "PIN-HASH-ACTUEL");
     const r = await appel;
     expect(m.pins.verifyAgainstDummy).not.toHaveBeenCalled();
     expect(r.body).toEqual({ member: MEMBRE });
@@ -584,6 +598,28 @@ describe("pinLogin — la connexion par PIN (K-23)", () => {
     expect(r.cookies.device, "aucun cookie d'appareil neuf : le poste est déjà reconnu").toBeUndefined();
     expect(m.magasin.openSessionByPin).toHaveBeenCalledTimes(1);
     expect(m.mots.verify, "le PIN ne passe jamais par argon2").not.toHaveBeenCalled();
+  });
+
+  it("⛔ rang 59, R-1 — la VÉRIFICATION utilise l'identifiant LU EN BASE (`member.id`), jamais la chaîne du corps : un identifiant en MAJUSCULES (accepté par le schéma et par `::uuid`) vérifie le bon PIN", async () => {
+    const enMajuscules = { ...CORPS_PIN, memberId: CORPS_PIN.memberId.toUpperCase() };
+    const m = monde({}, {}, { verify: (membre, pin, hash) => membre === "m1" && pin === "4821" && hash === "PIN-HASH-ACTUEL" });
+    // Les arguments de `verify` se lisent AVANT le résultat : un service qui hache la chaîne du corps rend un 401 (la vérification échoue), et l'exception masquerait l'assertion (même piège que la cible S-5 de r58).
+    const issue = await m.service.pinLogin(user, enMajuscules, AVEC_APPAREIL).then(
+      (r) => ({ refuse: false as const, r }),
+      () => ({ refuse: true as const, r: null })
+    );
+    expect(m.pins.verify).toHaveBeenCalledWith("m1", "4821", "PIN-HASH-ACTUEL");
+    expect(issue.refuse, "le bon PIN ouvre la session").toBe(false);
+    expect(issue.r?.body).toEqual({ member: MEMBRE });
+  });
+
+  it("⛔ rang 59, R-1 — le refus FACTICE paie le calcul sur l'identifiant ET le PIN REÇUS (le même calcul qu'une vérification) : couche éteinte, appareil absent", async () => {
+    const eteinte = monde({ readLayer: vi.fn(async () => ({ proProfileId: SALLE, enabledAt: null })) });
+    await corpsDuRefus(eteinte.service.pinLogin(user, CORPS_PIN, AVEC_APPAREIL));
+    expect(eteinte.pins.verifyAgainstDummy).toHaveBeenCalledWith(CORPS_PIN.memberId, "4821");
+    const sansAppareil = monde({}, {}, { verify: () => true });
+    await corpsDuRefus(sansAppareil.service.pinLogin(user, CORPS_PIN, SANS_COOKIE));
+    expect(sansAppareil.pins.verifyAgainstDummy).toHaveBeenCalledWith(CORPS_PIN.memberId, "4821");
   });
 
   it("⛔ l'ORDRE est la règle : la salle, le membre, la RÉSERVATION de l'essai, ENSUITE la vérification du PIN, puis l'ouverture", async () => {

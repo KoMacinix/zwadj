@@ -303,10 +303,11 @@ export const PIN_DE_TEST = "4821";
 export const AUTRE_PIN_DE_TEST = "9136";
 
 /**
- * Le HMAC-SHA-256 hexadécimal d'un PIN avec le secret de TEST (celui que `setup-env.ts` pose) — calculé ICI, par `node:crypto`, à la main : l'ORACLE d'un test n'est PAS le hacheur de l'application (D241 : un oracle
+ * Le HMAC-SHA-256 hexadécimal d'un PIN LIÉ À UN MEMBRE (rang 59, R-1 : l'entrée est le JSON de [étiquette de version, identifiant du membre, PIN]) avec le secret de TEST (celui que `setup-env.ts` pose) — calculé ICI, par `node:crypto`, à la main : l'ORACLE d'un test n'est PAS le hacheur de l'application (D241 : un oracle
  * qui recopierait le code qu'il mesure serait vert par construction). Si le hacheur change de secret, de fonction ou d'encodage, les tests qui comparent le haché STOCKÉ à celui-ci rougissent.
  */
-export const hacherPin = (pin: string): string => createHmac("sha256", process.env.STAFF_PIN_HMAC_SECRET ?? "").update(pin).digest("hex");
+export const hacherPin = (memberId: string, pin: string): string =>
+  createHmac("sha256", process.env.STAFF_PIN_HMAC_SECRET ?? "").update(JSON.stringify(["zwadj.staff-pin.v2", memberId, pin])).digest("hex");
 
 /** L'oracle INDÉPENDANT des PIN triviaux de quatre chiffres (le même que celui de `staff-pin.spec.ts`, écrit autrement que le module) : « jamais un PIN trivial n'est rendu ». */
 const MONTANTES = ["0123", "1234", "2345", "3456", "4567", "5678", "6789", "7890", "8901", "9012"];
@@ -344,7 +345,7 @@ export interface OptionsDePin {
  */
 export async function poserPin(ctx: TestContext, memberId: string, pin: string = PIN_DE_TEST, options: OptionsDePin = {}): Promise<void> {
   void ctx;
-  const hache = hacherPin(pin);
+  const hache = hacherPin(memberId, pin);
   const secondes = options.valideSecondes ?? 30 * 86_400;
   const echecs = options.echecs ?? (options.verrouille === true ? 3 : 0);
   const verrouille = options.verrouille === true;

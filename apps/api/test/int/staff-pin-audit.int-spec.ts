@@ -189,8 +189,8 @@ describe("⛔ MP-11 — AUCUN PIN, AUCUN haché, AUCUN secret dans le journal d'
 
     const texte = await texteDeTousLesAudits(ctx.prisma);
     expect(texte.length, "des lignes ont bien été parcourues").toBeGreaterThan(500);
-    for (const [pin, nom] of [[PIN_DE_TEST, "posé"], [pinDuManager, "du Manager"], [pinNeuf, "neuf"]] as const) {
-      expect(secretsDans(texte, pin, hacherPin(pin)), `PIN ${nom} dans l'audit`).toEqual([]);
+    for (const [pin, membre, nom] of [[PIN_DE_TEST, e.id, "posé"], [pinDuManager, managerId, "du Manager"], [pinNeuf, e.id, "neuf"]] as const) {
+      expect(secretsDans(texte, pin, hacherPin(membre, pin)), `PIN ${nom} dans l'audit`).toEqual([]);
     }
     expect(managerId.length).toBeGreaterThan(0);
   });
@@ -201,6 +201,7 @@ describe("⛔ MP-11 — AUCUN PIN, AUCUN haché, AUCUN secret dans le journal d'
     const pro = await creerPro(ctx);
     const act = await activer(ctx, pro, new Jar(), "Amine");
     const pinDuManager = pinRendu(act.res);
+    const managerId = (act.res.body as { member: { id: string } }).member.id;
     const e = await membreActif(ctx, pro, act.jar, "Karim");
     await poserPin(ctx, e.id);
     await connecterParPin(ctx, pro, posteDe(e.jar), e.id, PIN_DE_TEST);
@@ -213,8 +214,8 @@ describe("⛔ MP-11 — AUCUN PIN, AUCUN haché, AUCUN secret dans le journal d'
 
     expect(ctx.lignes().length, "BRAS DE CONTRÔLE 1 — l'instrument a parcouru des lignes").toBeGreaterThanOrEqual(5);
     expect((ligne.req as { url?: string }).url, "BRAS DE CONTRÔLE 2 — la requête de connexion par PIN EST dans le journal").toBe("/api/v1/pro/staff/pin-login");
-    for (const [pin, nom] of [[PIN_DE_TEST, "posé"], [pinDuManager, "du Manager (K-14)"], [pinNeuf, "neuf (K-15)"], ["0482", "faux"]] as const) {
-      expect(secretsDans(sortie, pin, hacherPin(pin)), `PIN ${nom} dans le journal des requêtes`).toEqual([]);
+    for (const [pin, membre, nom] of [[PIN_DE_TEST, e.id, "posé"], [pinDuManager, managerId, "du Manager (K-14)"], [pinNeuf, e.id, "neuf (K-15)"], ["0482", e.id, "faux"]] as const) {
+      expect(secretsDans(sortie, pin, hacherPin(membre, pin)), `PIN ${nom} dans le journal des requêtes`).toEqual([]);
     }
     expect(
       sortie.includes('"cache-control":"no-store"') || sortie.includes('"cache-control": "no-store"'),

@@ -94,6 +94,8 @@ export class StaffSessionService {
 
     const passwordHash = await this.passwords.hash(input.password);
     // Rang 58 : le PIN du Manager se tire et se HACHE ici ; le magasin ne reçoit que le haché, la réponse porte le PIN UNE fois.
+    // Rang 59 (R-1) : le haché LIE le membre, dont l'identifiant n'existe pas avant l'insertion — le magasin en tire un d'avance, que le hacheur ET l'insertion utilisent (UN identifiant, deux emplois).
+    const memberId = await this.store.allocateMemberId();
     const pin = this.pins.generate();
     const sessionToken = this.tokens.generate();
     const deviceToken = this.tokens.generate();
@@ -103,8 +105,9 @@ export class StaffSessionService {
       actor: user,
       accountName: input.accountName,
       accountNameKey: normalizeStaffAccountName(input.accountName),
+      memberId,
       passwordHash,
-      pinHash: this.pins.hash(pin),
+      pinHash: this.pins.hash(memberId, pin),
       sessionTokenHash: this.tokens.hash(sessionToken),
       deviceTokenHash: this.tokens.hash(deviceToken),
       deviceLabel: STAFF_DEVICE_DEFAULT_LABEL
@@ -149,7 +152,7 @@ export class StaffSessionService {
       proProfileId: layer.proProfileId,
       memberId: member.id,
       expectedPasswordHash: reservation.passwordHash,
-      newPinHash: this.pins.hash(pin),
+      newPinHash: this.pins.hash(member.id, pin),
       sessionTokenHash: this.tokens.hash(sessionToken),
       candidateDeviceHashes: cookies.devices.map((d) => this.tokens.hash(d.value)),
       newDeviceTokenHash: this.tokens.hash(deviceToken),
@@ -172,20 +175,21 @@ export class StaffSessionService {
   // CONDITIONNÉE au haché lu (R-3). Un PIN faux est CONSIGNÉ avec le compte de la réservation (au troisième, le verrou se pose, sur CE PIN) ; un refus d'ouverture n'est PAS un échec de PIN : rien n'est consigné.
   async pinLogin(user: StaffActor, input: StaffPinLoginInput, cookies: StaffCookiesIn): Promise<StaffReply<StaffPinLoginDTO>> {
     const layer = await this.store.readLayer(user.userId);
-    if (layer === null || layer.enabledAt === null) return this.refuserLePin(input.pin);
+    if (layer === null || layer.enabledAt === null) return this.refuserLePin(input.memberId, input.pin);
 
     const member = await this.store.findMemberById(layer.proProfileId, input.memberId);
     // Le MÊME jugement que la connexion par mot de passe (UNE règle, `etatDuCompte`, à l'heure de la base) : un désactivé et un temporaire expiré sont des comptes inconnus ; un mot de passe à changer SE CONNECTE (la
     // session n'ouvrira que le changement).
     const etat = member === null ? null : etatDuCompte(member, member.now);
     const admis = etat === StaffAccountState.ACTIVE || etat === StaffAccountState.MUST_CHANGE_PASSWORD;
-    if (member === null || !admis || cookies.devices.length === 0) return this.refuserLePin(input.pin);
+    if (member === null || !admis || cookies.devices.length === 0) return this.refuserLePin(input.memberId, input.pin);
 
     const empreintesDAppareil = cookies.devices.map((d) => this.tokens.hash(d.value));
     const reservation = await this.store.reservePinAttempt({ proProfileId: layer.proProfileId, memberId: input.memberId, deviceTokenHashes: empreintesDAppareil });
-    if (!reservation.reserved) return this.refuserLePin(input.pin);
+    if (!reservation.reserved) return this.refuserLePin(input.memberId, input.pin);
 
-    if (!this.pins.verify(input.pin, reservation.pinHash)) {
+    // Rang 59 (R-1) : le haché LIE le membre, et l'identifiant du HACHAGE est celui lu EN BASE (`member.id`), jamais la chaîne du corps : le schéma et `::uuid` acceptent un UUID en majuscules, la base le rend en minuscules.
+    if (!this.pins.verify(member.id, input.pin, reservation.pinHash)) {
       await this.store.recordPinFailure({ actor: user, memberId: input.memberId, failedCount: reservation.failedCount, expectedPinHash: reservation.pinHash });
       throw identifiantsRefuses();
     }
@@ -204,9 +208,9 @@ export class StaffSessionService {
     return { body: { member: { ...opened.member, mustChangePassword: etat === StaffAccountState.MUST_CHANGE_PASSWORD } }, cookies: { session: sessionToken } };
   }
 
-  /** Le refus d'un PIN dont l'essai n'a PAS été réservé : le calcul de HMAC FACTICE (le même coût qu'une vérification), puis le même 401. Ne rend jamais. */
-  private refuserLePin(pin: string): never {
-    this.pins.verifyAgainstDummy(pin);
+  /** Le refus d'un PIN dont l'essai n'a PAS été réservé : le calcul de HMAC FACTICE (le même coût qu'une vérification, sur l'identifiant et le PIN REÇUS, faute de membre), puis le même 401. Ne rend jamais. */
+  private refuserLePin(memberId: string, pin: string): never {
+    this.pins.verifyAgainstDummy(memberId, pin);
     throw identifiantsRefuses();
   }
 
@@ -270,7 +274,7 @@ export class StaffSessionService {
       currentSessionId: staff.sessionId,
       expectedPasswordHash: reservation.passwordHash,
       newPasswordHash,
-      newPinHash: this.pins.hash(pin)
+      newPinHash: this.pins.hash(staff.memberId, pin)
     });
     // Un remplacement concurrent a gagné (le hachage lu n'est plus le courant) : le même refus que le mot de passe actuel faux.
     if (!changed.ok) throw motDePasseActuelRefuse();
