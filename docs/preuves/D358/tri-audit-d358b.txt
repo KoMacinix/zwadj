@@ -1,0 +1,5 @@
+D358 — tri différentiel de l'audit de secrets « b » (avant le versement du cadrage, de la passe D277 et des trois fichiers d'autorité).
+Instrument : python3 -I -X utf8 neutralisation/audit-secrets.py --sortie docs/preuves/D358/audit-secrets-d358b.txt ; tri : alertes-nouvelles.py audit-secrets-d358a.txt audit-secrets-d358b.txt --voir.
+Parcouru (D290) : 6 555 contextes lus contre 6 553 dans « a ». Alertes ABSENTES de « a » : 2, ventilation valeur-nommee-secrete 2.
+Contexte lu : les deux sont dans docs/preuves/D358/tri-audit-d358a.txt (lignes 15242 et 15244 de la sortie « b »), c'est-à-dire le tri de « a » qui CITE, masquées, deux lignes de pièces de D357 (nom de variable et gabarit « $secret = … »). Aucune dans cadrage.md, passe-d277.txt ni les fichiers d'autorité.
+Verdict : 0 valeur réelle, 2 alertes expliquées (écho de mon propre tri). Contrôle « 0 valeur réelle » non rejoué : aucun journal à valeurs réelles dans cette session.

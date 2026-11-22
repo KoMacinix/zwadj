@@ -1,0 +1,20 @@
+D358 — passe D277, DANS LES DEUX SENS (AGENTS.md : « une passe D277 cherche aussi ce que le lot REND PERMIS »).
+Texte APLATI (blancs réduits à un espace) des quatre fichiers d'autorité : CLAUDE.md, AGENTS.md, ZWADJ_CONTINUITE.md, ZWADJ_BACKLOG.md ; 4 965 176 caractères aplatis examinés (D290). Comptes lus APRÈS les écritures du lot, ordre CLAUDE / AGENTS / CONTINUITE / BACKLOG.
+
+Sens 1 — ce que le lot INVALIDE
+  « RANG 60 : EN ATTENTE »            0 / 2 / 4 / 0 — traitées : AGENTS 2 = la ligne de D357 (périmée par l'annotation de D358 qui la suit) + la citation de cette annotation ; CONTINUITE 4 = la ligne de l'ordre des rangs (BARRÉE avec son motif), la ligne « rang suivant » de l'état du rang 59 (BARRÉE), la citation de la section D358 (§ 9), une mention (ligne « Reprise ») dans la recopie de la table d'ouverture du rang 59 — copie à l'IDENTIQUE, qui ne se réécrit pas, décrivant ce qui était attendu à sa date.
+  « RANG 60 : CLOS »                  0 / 0 / 2 / 0 — l'écriture du lot (ordre des rangs, état).
+  « RANG 61 : EN ATTENTE »            0 / 1 / 4 / 0 — l'écriture du lot (ordre des rangs, état, section, registre).
+  « équivaut à un effacement »        0 / 2 / 6 / 0 — toutes sont la CITATION de l'erreur du relecteur (C-1), déjà écrite comme FAUSSE par D357 (section D357, lecture adverse, S-293) et reprise par D358 ; une seule est une recopie à l'IDENTIQUE de la table d'ouverture du rang 59 (« à dire »), qui NE SE RÉÉCRIT PAS (copie identique, règle de forme) : elle est contredite par la section D357 qui la suit.
+  « invérifiables »                   0 / 2 / 4 / 0 — mêmes occurrences, mêmes traitements.
+  « fermer les sessions »             0 / 1 / 4 / 1 — la question de D357 : répondue par Ko (OUI) ; l'entrée « S-287 » du backlog est ANNOTÉE (réponse, réserve LA-13).
+  « aux sessions ouvertes à la rotation »  0 / 1 / 1 / 0 — la phrase de D357 (« reste vrai par construction ») : décrit un état d'avant la décision ; l'annotation de D358 la suit dans AGENTS.md.
+
+Sens 2 — ce que le lot REND PERMIS (le sens qui ne se rattrape pas)
+  Une phrase qui dit qu'un lot, un rang ou un code PEUT s'ouvrir, et dont la condition vient de changer. Cherchées : « dépend de L36-3 », « n'est pas une permission », « L36-4 reste » (comptes : 0 / 0 / 2 / 1). Constat : le lot ne REND PERMIS aucun lot de code — **aucun des cinq lots L36-4a à L36-4e n'a de rang** (D302) et le rang 61 est « EN ATTENTE DE CADRAGE DU RELECTEUR » ; la mention « L36-4 reste à ordonner par Ko » (backlog, annotation de D356) reste vraie et l'entrée est annotée (D358) pour dire qu'elle est CADRÉE, pas ordonnée. Les phrases qui disent « L36-4 dépend de L36-3 : plus un obstacle, pas une permission » (CONTINUITE, 2) restent justes.
+  Une permission nouvelle seulement par écrit : « L36-4c (l'activation) ne s'ouvre pas avant L36-4a ET L36-4b livrés » (S-307) — c'est une CONDITION, écrite dans le backlog et la section D358 ; aucune phrase d'autorité ne dit qu'un écran peut allumer la couche avant.
+
+Compteur : « TRENTE-NEUF » — occurrences de la forme « compteur POUR MÉMOIRE TRENTE-NEUF, inchangé » écrites par ce lot : AGENTS.md (annotation), CONTINUITE (ordre, état, section, registre). Le lot est documentaire : aucune phrase ne dit « QUARANTE ».
+
+Calibrage : le motif « D358 » rend 0 / 4 / 52 / 10 après écriture ; il rendait 0 / 0 / 0 / 0 avant (relevé d'ouverture, texte aplati).
+Limite : une passe par motifs ne voit pas une phrase qui dit la même chose avec d'autres mots ; les motifs sont ceux de l'invalidé et du permis nommés ci-dessus.
