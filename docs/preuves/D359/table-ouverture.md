@@ -143,3 +143,11 @@ apps/pro/src/test-support/staff-harness.tsx
 apps/pro/src/staff/staff-venues-gate.test.tsx
 docs/preuves/D359/arabe-a-relire.md
 ```
+
+### Extension 4 — une spec e2e EXISTANTE que la première passe des portes a désignée (condition de la section C : « un test existant qui échoue parce que le montage de l'application a changé de forme »), SEULE dans son commit de table, AVANT le commit de la spec
+
+`e2e/specs/a5-cold-reload-vs-spa.e2e.ts` : quatre tests rouges à la première passe (« même empreinte d'appels par les deux chemins ») — K-17 est lu une fois au démarrage à froid et pas à une navigation interne ; la spec a une liste GELÉE faite pour cela (`EMPREINTE_COQUILLE`, « un appel présent à froid et absent en SPA veut dire « la coquille l'a déjà » »), vérifiée présente à froid. La correction y ajoute ce seul appel.
+
+```
+e2e/specs/a5-cold-reload-vs-spa.e2e.ts
+```
