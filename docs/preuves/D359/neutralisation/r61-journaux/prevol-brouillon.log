@@ -1,0 +1,19 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/dashboard/walkin-draft.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/dashboard/walkin-draft.test.tsx (16 tests) 2717ms
+   ✓ R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies > R-3 : un devis déjà calculé n'est PAS restauré tel quel — « à recalculer » ; la chaîne est gardée, donc le clic RÉVISE au lieu de créer  433ms
+   ✓ R-2 / R-3 — les prestations cochées et leur quantité > à l'étape PRESTATIONS : la prestation cochée et la quantité saisie sont toujours là  313ms
+   ✓ R-4 — le brouillon s'efface > à la fin du parcours (réservation créée) : revenir ne rouvre PAS le devis conclu, mais un parcours vide  385ms
+   ✓ R-4 — le brouillon s'efface > à la fin du parcours (devis remis) : revenir ne rouvre PAS le parcours rempli, mais un parcours vide  398ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  17:34:22
+   Duration  6.60s (transform 1.22s, setup 249ms, collect 2.14s, tests 2.72s, environment 1.01s, prepare 196ms)
+
+

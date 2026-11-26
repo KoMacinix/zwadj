@@ -1,0 +1,150 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-entry-screen.test.tsx (14 tests | 1 failed) 2064ms
+   ✓ l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11) 103ms
+   ✓ l'écran « Profil du personnel » > ⛔ n'a ni titre, ni libellé, ni bouton en commun avec la connexion du compte commun (ME-11), en français comme en arabe 1ms
+   ✓ l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-302) 128ms
+   ✓ l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : jamais de validation native) 31ms
+   ✓ l'écran « Profil du personnel » > un poste RECONNU (des membres déjà vus) voit le même écran du mot de passe tant que le lot b n'est pas livré (S-310) 16ms
+   ✓ ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > identifiants refusés : le message UNIQUE du catalogue ; limite de débit : le sien ; panne : le sien 280ms
+   ✓ ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > ⛔ un compte inconnu, un mauvais mot de passe : le MÊME message à l'octet près (R-3 de D341) 112ms
+   × ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi 1083ms
+     → expected 2 to be 1 // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              class="state-panel staff-secret"
+            >
+              <h1>
+                Voici votre code PIN
+              </h1>
+              <p>
+                Notez-le maintenant : il ne sera plus affiché.
+              </p>
+              <p
+                class="staff-secret-value"
+                dir="ltr"
+              >
+                4827
+              </p>
+              <button
+                class="btn btn-accent"
+                type="button"
+              >
+                Je l'ai noté
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > le PIN est montré à l'écran du secret : chiffres de gauche à droite même en page arabe, UN seul bouton, aucun bouton copier 55ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique, ni dans un stockage 61ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > un membre qui a déjà un PIN valable n'en voit pas : l'application s'ouvre tout de suite 29ms
+   ✓ « Quitter ce poste » depuis l'écran d'identification (P8, ME-15) > K-16 est tenté, puis le compte commun est déconnecté 52ms
+   ✓ le gabarit de l'écran du secret ne se confond pas avec un champ > le secret n'est jamais dans un champ de saisie (un gestionnaire de mots de passe ne le voit pas) 50ms
+   ✓ le gabarit de l'écran du secret ne se confond pas avec un champ > le formulaire ne retient pas de mot de passe après un refus (le champ est conservé tel que saisi : un refus n'efface rien d'autre que le secret) 59ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  17:41:54
+   Duration  5.77s (transform 1.13s, setup 232ms, collect 2.02s, tests 2.06s, environment 1.01s, prepare 163ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-entry-screen.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-entry-screen.test.tsx > ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi
+AssertionError: expected 2 to be 1 // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              class="state-panel staff-secret"
+            >
+              <h1>
+                Voici votre code PIN
+              </h1>
+              <p>
+                Notez-le maintenant : il ne sera plus affiché.
+              </p>
+              <p
+                class="staff-secret-value"
+                dir="ltr"
+              >
+                4827
+              </p>
+              <button
+                class="btn btn-accent"
+                type="button"
+              >
+                Je l'ai noté
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/staff/staff-entry-screen.test.tsx:121:54
+    119|     fireEvent.click(bouton);
+    120|     fireEvent.submit(document.querySelector("form") as HTMLFormElement…
+    121|     await waitFor(() => expect(staff.count("login")).toBe(1));
+       |                                                      ^
+    122|     expect((screen.getByRole("button", { name: T.entry.submitting }) a…
+    123|     release();
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

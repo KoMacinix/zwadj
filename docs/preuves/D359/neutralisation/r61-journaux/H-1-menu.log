@@ -1,0 +1,2414 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-session-menu.test.tsx > couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-session-menu.test.tsx (6 tests | 4 failed) 442ms
+   ✓ couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues 136ms
+   ✓ couche éteinte : le menu d'aujourd'hui, à l'identique > « Se déconnecter » déconnecte le compte et n'appelle JAMAIS le personnel (K-16 n'a pas de session à fermer) 50ms
+   × couche active : deux sorties et un changement de mot de passe > cinq entrées : les trois d'hier, « Changer mon mot de passe », « Verrouiller », « Quitter ce poste » — SANS « Se déconnecter » 51ms
+     → expected [ 'Nouvelle salle', …(2) ] to deeply equal [ 'Nouvelle salle', …(4) ]
+   × couche active : deux sorties et un changement de mot de passe > « Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte commun reste connecté 80ms
+     → Unable to find an accessible element with the role "menuitem" and name "Verrouiller"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header
+    class="site-header"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Changer de thème":
+  <button
+    aria-label="Changer de thème"
+    class="theme-toggle"
+    type="button"
+  />
+
+  Name "Langue":
+  <button
+    aria-label="Langue"
+    class="btn btn-ghost"
+    type="button"
+  />
+
+  Name "Mon compte":
+  <button
+    aria-controls="_r_6_"
+    aria-expanded="true"
+    aria-haspopup="menu"
+    aria-label="Mon compte"
+    class="account-menu-trigger"
+    type="button"
+  />
+
+  --------------------------------------------------
+  menu:
+
+  Name "":
+  <div
+    class="account-menu-panel"
+    id="_r_6_"
+    role="menu"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="account-menu-identity"
+  />
+
+  --------------------------------------------------
+  menuitem:
+
+  Name "Nouvelle salle":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Configuration du compte":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Déconnexion":
+  <button
+    class="account-menu-item is-destructive"
+    role="menuitem"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Navigation de l'espace professionnel":
+  <nav
+    aria-label="Navigation de l'espace professionnel"
+    class="pro-nav"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="pro-nav-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Tableau de bord":
+  <a
+    aria-current="page"
+    class="pro-nav-link is-active"
+    data-discover="true"
+    href="/"
+  />
+
+  Name "Ma salle":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/salles"
+  />
+
+  Name "Demandes":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/demandes"
+  />
+
+  Name "Calendrier":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/calendrier"
+  />
+
+  Name "Réservations":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/reservations"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="staff-app"
+      style="display: contents;"
+    >
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-controls="_r_6_"
+              aria-expanded="true"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+            <div
+              class="account-menu-panel"
+              id="_r_6_"
+              role="menu"
+            >
+              <p
+                class="account-menu-identity"
+              >
+                <span
+                  class="account-menu-name"
+                >
+                  Salles Pro
+                </span>
+                <span
+                  class="account-menu-email"
+                >
+                  contact@salle.dz
+                </span>
+              </p>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Nouvelle salle
+              </button>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Configuration du compte
+              </button>
+              <button
+                class="account-menu-item is-destructive"
+                role="menuitem"
+                type="button"
+              >
+                Déconnexion
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</body>
+   × couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15) 55ms
+     → Unable to find an accessible element with the role "menuitem" and name "Quitter ce poste"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header
+    class="site-header"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Changer de thème":
+  <button
+    aria-label="Changer de thème"
+    class="theme-toggle"
+    type="button"
+  />
+
+  Name "Langue":
+  <button
+    aria-label="Langue"
+    class="btn btn-ghost"
+    type="button"
+  />
+
+  Name "Mon compte":
+  <button
+    aria-controls="_r_8_"
+    aria-expanded="true"
+    aria-haspopup="menu"
+    aria-label="Mon compte"
+    class="account-menu-trigger"
+    type="button"
+  />
+
+  --------------------------------------------------
+  menu:
+
+  Name "":
+  <div
+    class="account-menu-panel"
+    id="_r_8_"
+    role="menu"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="account-menu-identity"
+  />
+
+  --------------------------------------------------
+  menuitem:
+
+  Name "Nouvelle salle":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Configuration du compte":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Déconnexion":
+  <button
+    class="account-menu-item is-destructive"
+    role="menuitem"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Navigation de l'espace professionnel":
+  <nav
+    aria-label="Navigation de l'espace professionnel"
+    class="pro-nav"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="pro-nav-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Tableau de bord":
+  <a
+    aria-current="page"
+    class="pro-nav-link is-active"
+    data-discover="true"
+    href="/"
+  />
+
+  Name "Ma salle":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/salles"
+  />
+
+  Name "Demandes":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/demandes"
+  />
+
+  Name "Calendrier":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/calendrier"
+  />
+
+  Name "Réservations":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/reservations"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="staff-app"
+      style="display: contents;"
+    >
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-controls="_r_8_"
+              aria-expanded="true"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+            <div
+              class="account-menu-panel"
+              id="_r_8_"
+              role="menu"
+            >
+              <p
+                class="account-menu-identity"
+              >
+                <span
+                  class="account-menu-name"
+                >
+                  Salles Pro
+                </span>
+                <span
+                  class="account-menu-email"
+                >
+                  contact@salle.dz
+                </span>
+              </p>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Nouvelle salle
+              </button>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Configuration du compte
+              </button>
+              <button
+                class="account-menu-item is-destructive"
+                role="menuitem"
+                type="button"
+              >
+                Déconnexion
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</body>
+   × couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire 67ms
+     → Unable to find an accessible element with the role "menuitem" and name "Changer mon mot de passe"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header
+    class="site-header"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Changer de thème":
+  <button
+    aria-label="Changer de thème"
+    class="theme-toggle"
+    type="button"
+  />
+
+  Name "Langue":
+  <button
+    aria-label="Langue"
+    class="btn btn-ghost"
+    type="button"
+  />
+
+  Name "Mon compte":
+  <button
+    aria-controls="_r_a_"
+    aria-expanded="true"
+    aria-haspopup="menu"
+    aria-label="Mon compte"
+    class="account-menu-trigger"
+    type="button"
+  />
+
+  --------------------------------------------------
+  menu:
+
+  Name "":
+  <div
+    class="account-menu-panel"
+    id="_r_a_"
+    role="menu"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="account-menu-identity"
+  />
+
+  --------------------------------------------------
+  menuitem:
+
+  Name "Nouvelle salle":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Configuration du compte":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Déconnexion":
+  <button
+    class="account-menu-item is-destructive"
+    role="menuitem"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Navigation de l'espace professionnel":
+  <nav
+    aria-label="Navigation de l'espace professionnel"
+    class="pro-nav"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="pro-nav-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Tableau de bord":
+  <a
+    aria-current="page"
+    class="pro-nav-link is-active"
+    data-discover="true"
+    href="/"
+  />
+
+  Name "Ma salle":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/salles"
+  />
+
+  Name "Demandes":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/demandes"
+  />
+
+  Name "Calendrier":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/calendrier"
+  />
+
+  Name "Réservations":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/reservations"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="staff-app"
+      style="display: contents;"
+    >
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-controls="_r_a_"
+              aria-expanded="true"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+            <div
+              class="account-menu-panel"
+              id="_r_a_"
+              role="menu"
+            >
+              <p
+                class="account-menu-identity"
+              >
+                <span
+                  class="account-menu-name"
+                >
+                  Salles Pro
+                </span>
+                <span
+                  class="account-menu-email"
+                >
+                  contact@salle.dz
+                </span>
+              </p>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Nouvelle salle
+              </button>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Configuration du compte
+              </button>
+              <button
+                class="account-menu-item is-destructive"
+                role="menuitem"
+                type="button"
+              >
+                Déconnexion
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</body>
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  17:45:33
+   Duration  3.94s (transform 1.05s, setup 221ms, collect 1.90s, tests 442ms, environment 953ms, prepare 154ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-session-menu.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > cinq entrées : les trois d'hier, « Changer mon mot de passe », « Verrouiller », « Quitter ce poste » — SANS « Se déconnecter »
+AssertionError: expected [ 'Nouvelle salle', …(2) ] to deeply equal [ 'Nouvelle salle', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "Nouvelle salle",
+    "Configuration du compte",
+-   "Changer mon mot de passe",
+-   "Verrouiller",
+-   "Quitter ce poste",
++   "Déconnexion",
+  ]
+
+ ❯ src/staff/staff-session-menu.test.tsx:49:23
+     47|   it("cinq entrées : les trois d'hier, « Changer mon mot de passe », «…
+     48|     await ouvreMenu(actif());
+     49|     expect(entrees()).toEqual([messages.fr.venue.ui.list.new, messages…
+       |                       ^
+     50|     expect(entrees().includes(messages.fr.auth.ui.header.logout)).toBe…
+     51|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte commun reste connecté
+TestingLibraryElementError: Unable to find an accessible element with the role "menuitem" and name "Verrouiller"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header
+    class="site-header"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Changer de thème":
+  <button
+    aria-label="Changer de thème"
+    class="theme-toggle"
+    type="button"
+  />
+
+  Name "Langue":
+  <button
+    aria-label="Langue"
+    class="btn btn-ghost"
+    type="button"
+  />
+
+  Name "Mon compte":
+  <button
+    aria-controls="_r_6_"
+    aria-expanded="true"
+    aria-haspopup="menu"
+    aria-label="Mon compte"
+    class="account-menu-trigger"
+    type="button"
+  />
+
+  --------------------------------------------------
+  menu:
+
+  Name "":
+  <div
+    class="account-menu-panel"
+    id="_r_6_"
+    role="menu"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="account-menu-identity"
+  />
+
+  --------------------------------------------------
+  menuitem:
+
+  Name "Nouvelle salle":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Configuration du compte":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Déconnexion":
+  <button
+    class="account-menu-item is-destructive"
+    role="menuitem"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Navigation de l'espace professionnel":
+  <nav
+    aria-label="Navigation de l'espace professionnel"
+    class="pro-nav"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="pro-nav-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Tableau de bord":
+  <a
+    aria-current="page"
+    class="pro-nav-link is-active"
+    data-discover="true"
+    href="/"
+  />
+
+  Name "Ma salle":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/salles"
+  />
+
+  Name "Demandes":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/demandes"
+  />
+
+  Name "Calendrier":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/calendrier"
+  />
+
+  Name "Réservations":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/reservations"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="staff-app"
+      style="display: contents;"
+    >
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-controls="_r_6_"
+              aria-expanded="true"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+            <div
+              class="account-menu-panel"
+              id="_r_6_"
+              role="menu"
+            >
+              <p
+                class="account-menu-identity"
+              >
+                <span
+                  class="account-menu-name"
+                >
+                  Salles Pro
+                </span>
+                <span
+                  class="account-menu-email"
+                >
+                  contact@salle.dz
+                </span>
+              </p>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Nouvelle salle
+              </button>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Configuration du compte
+              </button>
+              <button
+                class="account-menu-item is-destructive"
+                role="menuitem"
+                type="button"
+              >
+                Déconnexion
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/staff/staff-session-menu.test.tsx:55:28
+     53|     const staff = actif();
+     54|     const { auth } = await ouvreMenu(staff);
+     55|     fireEvent.click(screen.getByRole("menuitem", { name: T.menu.lock }…
+       |                            ^
+     56|     await elementAttendu(entree);
+     57|     expect(staff.count("logout")).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15)
+TestingLibraryElementError: Unable to find an accessible element with the role "menuitem" and name "Quitter ce poste"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header
+    class="site-header"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Changer de thème":
+  <button
+    aria-label="Changer de thème"
+    class="theme-toggle"
+    type="button"
+  />
+
+  Name "Langue":
+  <button
+    aria-label="Langue"
+    class="btn btn-ghost"
+    type="button"
+  />
+
+  Name "Mon compte":
+  <button
+    aria-controls="_r_8_"
+    aria-expanded="true"
+    aria-haspopup="menu"
+    aria-label="Mon compte"
+    class="account-menu-trigger"
+    type="button"
+  />
+
+  --------------------------------------------------
+  menu:
+
+  Name "":
+  <div
+    class="account-menu-panel"
+    id="_r_8_"
+    role="menu"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="account-menu-identity"
+  />
+
+  --------------------------------------------------
+  menuitem:
+
+  Name "Nouvelle salle":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Configuration du compte":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Déconnexion":
+  <button
+    class="account-menu-item is-destructive"
+    role="menuitem"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Navigation de l'espace professionnel":
+  <nav
+    aria-label="Navigation de l'espace professionnel"
+    class="pro-nav"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="pro-nav-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Tableau de bord":
+  <a
+    aria-current="page"
+    class="pro-nav-link is-active"
+    data-discover="true"
+    href="/"
+  />
+
+  Name "Ma salle":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/salles"
+  />
+
+  Name "Demandes":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/demandes"
+  />
+
+  Name "Calendrier":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/calendrier"
+  />
+
+  Name "Réservations":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/reservations"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="staff-app"
+      style="display: contents;"
+    >
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-controls="_r_8_"
+              aria-expanded="true"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+            <div
+              class="account-menu-panel"
+              id="_r_8_"
+              role="menu"
+            >
+              <p
+                class="account-menu-identity"
+              >
+                <span
+                  class="account-menu-name"
+                >
+                  Salles Pro
+                </span>
+                <span
+                  class="account-menu-email"
+                >
+                  contact@salle.dz
+                </span>
+              </p>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Nouvelle salle
+              </button>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Configuration du compte
+              </button>
+              <button
+                class="account-menu-item is-destructive"
+                role="menuitem"
+                type="button"
+              >
+                Déconnexion
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/staff/staff-session-menu.test.tsx:63:28
+     61|     const staff = actif();
+     62|     const { auth } = await ouvreMenu(staff);
+     63|     fireEvent.click(screen.getByRole("menuitem", { name: T.menu.leave …
+       |                            ^
+     64|     await waitFor(() => expect(auth.logout).toHaveBeenCalledTimes(1));
+     65|     expect(staff.count("logout")).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire
+TestingLibraryElementError: Unable to find an accessible element with the role "menuitem" and name "Changer mon mot de passe"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header
+    class="site-header"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Changer de thème":
+  <button
+    aria-label="Changer de thème"
+    class="theme-toggle"
+    type="button"
+  />
+
+  Name "Langue":
+  <button
+    aria-label="Langue"
+    class="btn btn-ghost"
+    type="button"
+  />
+
+  Name "Mon compte":
+  <button
+    aria-controls="_r_a_"
+    aria-expanded="true"
+    aria-haspopup="menu"
+    aria-label="Mon compte"
+    class="account-menu-trigger"
+    type="button"
+  />
+
+  --------------------------------------------------
+  menu:
+
+  Name "":
+  <div
+    class="account-menu-panel"
+    id="_r_a_"
+    role="menu"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="account-menu-identity"
+  />
+
+  --------------------------------------------------
+  menuitem:
+
+  Name "Nouvelle salle":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Configuration du compte":
+  <button
+    class="account-menu-item"
+    role="menuitem"
+    type="button"
+  />
+
+  Name "Déconnexion":
+  <button
+    class="account-menu-item is-destructive"
+    role="menuitem"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Navigation de l'espace professionnel":
+  <nav
+    aria-label="Navigation de l'espace professionnel"
+    class="pro-nav"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="pro-nav-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Tableau de bord":
+  <a
+    aria-current="page"
+    class="pro-nav-link is-active"
+    data-discover="true"
+    href="/"
+  />
+
+  Name "Ma salle":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/salles"
+  />
+
+  Name "Demandes":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/demandes"
+  />
+
+  Name "Calendrier":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/calendrier"
+  />
+
+  Name "Réservations":
+  <a
+    class="pro-nav-link"
+    data-discover="true"
+    href="/reservations"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="staff-app"
+      style="display: contents;"
+    >
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-controls="_r_a_"
+              aria-expanded="true"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+            <div
+              class="account-menu-panel"
+              id="_r_a_"
+              role="menu"
+            >
+              <p
+                class="account-menu-identity"
+              >
+                <span
+                  class="account-menu-name"
+                >
+                  Salles Pro
+                </span>
+                <span
+                  class="account-menu-email"
+                >
+                  contact@salle.dz
+                </span>
+              </p>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Nouvelle salle
+              </button>
+              <button
+                class="account-menu-item"
+                role="menuitem"
+                type="button"
+              >
+                Configuration du compte
+              </button>
+              <button
+                class="account-menu-item is-destructive"
+                role="menuitem"
+                type="button"
+              >
+                Déconnexion
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/staff/staff-session-menu.test.tsx:69:28
+     67|   it("« Changer mon mot de passe » ouvre la boîte de dialogue du chang…
+     68|     await ouvreMenu(actif());
+     69|     fireEvent.click(screen.getByRole("menuitem", { name: T.menu.change…
+       |                            ^
+     70|     await elementAttendu(() => document.querySelector("[role='dialog']…
+     71|     expect(screen.queryByText(T.password.voluntaryIntro)).not.toBeNull…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

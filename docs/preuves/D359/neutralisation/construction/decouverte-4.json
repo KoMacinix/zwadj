@@ -1,0 +1,62 @@
+{
+ "S-13": {
+  "libelle": "S-13. ⛔ D345 — le propriétaire du brouillon ne dépend plus du compte",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 38 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ deux comptes communs, le MÊME membre et la même époque : deux ",
+      "message": "AssertionError: expected '|aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa…' not to be '|aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa…' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "P-8": {
+  "libelle": "P-8. ⛔ P8 — un K-16 en échec empêche le verrou (l'erreur remonte)",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la sessio",
+      "message": "AssertionError: expected NetworkError: network to be null"
+     }
+    ]
+   }
+  }
+ },
+ "M-5": {
+  "libelle": "M-5. ⛔ ME-10 — un second envoi du changement part pendant le premier",
+  "mesures": {
+   "mdp": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > un double envoi ne part qu'UNE fois (le mot de passe actuel n'est pas consommé deux fois)",
+      "message": "AssertionError: expected 2 to be 1 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "K-2": {
+  "libelle": "K-2. ⛔ S-294 — le brouillon du parcours sur place est monté AU-DESSUS du fournisseur du personnel (il ne peut plus lire le propriétaire)",
+  "mesures": {
+   "sources": {
+    "verdict": "ROUGE",
+    "detail": "passés 20 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-source-guard.test.ts > S-294 — le montage > `StaffLayerProvider` est monté sous `AuthProvider` et AU-DESSUS de `VenueProvider`, de `ProVenuesProvider` et du brouillon",
+      "message": "AssertionError: expected [ 2710, 2758, 2779, 2838, 3156 ] to deeply equal [ 2710, 2779, 2838, 3156, 2758 ]"
+     }
+    ]
+   }
+  }
+ }
+}

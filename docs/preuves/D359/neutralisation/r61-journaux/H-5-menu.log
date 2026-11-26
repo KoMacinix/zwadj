@@ -1,0 +1,433 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-session-menu.test.tsx > couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-session-menu.test.tsx (6 tests | 1 failed) 1438ms
+   ✓ couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues 151ms
+   ✓ couche éteinte : le menu d'aujourd'hui, à l'identique > « Se déconnecter » déconnecte le compte et n'appelle JAMAIS le personnel (K-16 n'a pas de session à fermer) 43ms
+   ✓ couche active : deux sorties et un changement de mot de passe > cinq entrées : les trois d'hier, « Changer mon mot de passe », « Verrouiller », « Quitter ce poste » — SANS « Se déconnecter » 49ms
+   ✓ couche active : deux sorties et un changement de mot de passe > « Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte commun reste connecté 58ms
+   ✓ couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15) 52ms
+   × couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire 1083ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/reservations"
+              >
+                Réservations
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </body>
+</html>
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  17:47:05
+   Duration  4.91s (transform 1.03s, setup 224ms, collect 1.89s, tests 1.44s, environment 959ms, prepare 154ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-session-menu.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/reservations"
+              >
+                Réservations
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

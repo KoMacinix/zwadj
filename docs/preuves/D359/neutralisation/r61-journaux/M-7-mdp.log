@@ -1,0 +1,53 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > l'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-password-form.test.tsx (12 tests | 1 failed) 695ms
+   ✓ le changement OBLIGATOIRE > l'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert 122ms
+   ✓ le changement OBLIGATOIRE > champs natifs : `required`, `autocomplete` « current-password » puis « new-password » (D32) 25ms
+   ✓ le changement OBLIGATOIRE > la confirmation qui ne correspond pas est refusée à l'écran, SANS appel du serveur 59ms
+   ✓ le changement OBLIGATOIRE > un nouveau mot de passe qui ne suit pas la politique est refusé à l'écran avec le message du catalogue 62ms
+   ✓ le changement OBLIGATOIRE > ⛔ le mot de passe actuel faux, un mot de passe identique à l'ancien : des REFUS avec leur message, jamais « indisponible » 103ms
+   ✓ le changement OBLIGATOIRE > une panne et une limite de débit se lisent à part (ME-6) 54ms
+   ✓ le changement OBLIGATOIRE > réussi, avec un PIN déjà valable : l'application s'ouvre tout de suite 37ms
+   ✓ le changement OBLIGATOIRE > réussi, le serveur rend un PIN neuf : l'écran du secret d'abord, l'application APRÈS « Je l'ai noté » ; le PIN disparaît 75ms
+   ✓ le changement OBLIGATOIRE > un double envoi ne part qu'UNE fois (le mot de passe actuel n'est pas consommé deux fois) 45ms
+   ✓ le changement VOLONTAIRE (la boîte de dialogue du menu) > c'est une boîte de dialogue modale, nommée, avec les mêmes champs 25ms
+   ✓ le changement VOLONTAIRE (la boîte de dialogue du menu) > réussi : le message de succès, puis « Fermer » ; le mot de passe a changé côté serveur 37ms
+   × le changement VOLONTAIRE (la boîte de dialogue du menu) > « Annuler » ferme sans rien envoyer 47ms
+     → expected +0 to be 1 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  17:45:21
+   Duration  4.45s (transform 1.13s, setup 225ms, collect 2.03s, tests 695ms, environment 1.07s, prepare 155ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-password-form.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-password-form.test.tsx > le changement VOLONTAIRE (la boîte de dialogue du menu) > « Annuler » ferme sans rien envoyer
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/staff/staff-password-form.test.tsx:148:26
+    146|     const { staff, fermetures } = await ouvreDialogue();
+    147|     fireEvent.click(screen.getByRole("button", { name: T.password.canc…
+    148|     expect(fermetures()).toBe(1);
+       |                          ^
+    149|     expect(staff.count("changePassword")).toBe(0);
+    150|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

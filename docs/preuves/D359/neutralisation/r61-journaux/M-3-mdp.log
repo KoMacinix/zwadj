@@ -1,0 +1,749 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > l'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-password-form.test.tsx (12 tests | 2 failed) 2670ms
+   ✓ le changement OBLIGATOIRE > l'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert 139ms
+   ✓ le changement OBLIGATOIRE > champs natifs : `required`, `autocomplete` « current-password » puis « new-password » (D32) 23ms
+   ✓ le changement OBLIGATOIRE > la confirmation qui ne correspond pas est refusée à l'écran, SANS appel du serveur 58ms
+   ✓ le changement OBLIGATOIRE > un nouveau mot de passe qui ne suit pas la politique est refusé à l'écran avec le message du catalogue 46ms
+   × le changement OBLIGATOIRE > ⛔ le mot de passe actuel faux, un mot de passe identique à l'ancien : des REFUS avec leur message, jamais « indisponible » 1068ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1>
+              Changer mon mot de passe
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                Votre mot de passe doit être changé avant de continuer.
+              </p>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Service momentanément indisponible. Réessayez.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_c_"
+                    >
+                      Mot de passe actuel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_c_"
+                  required=""
+                  type="password"
+                  value="faux-faux-1"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_d_"
+                    >
+                      Nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_d_"
+                  required=""
+                  type="password"
+                  value="Nouveau-mot-de-passe-9"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_e_"
+                    >
+                      Confirmer le nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_e_"
+                  required=""
+                  type="password"
+                  value="Nouveau-mot-de-passe-9"
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Changer le mot de passe
+              </button>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × le changement OBLIGATOIRE > une panne et une limite de débit se lisent à part (ME-6) 1066ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1>
+              Changer mon mot de passe
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                Votre mot de passe doit être changé avant de continuer.
+              </p>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Service momentanément indisponible. Réessayez.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_f_"
+                    >
+                      Mot de passe actuel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_f_"
+                  required=""
+                  type="password"
+                  value="Mot-de-passe-test-6"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_g_"
+                    >
+                      Nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_g_"
+                  required=""
+                  type="password"
+                  value="Nouveau-mot-de-passe-9"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_h_"
+                    >
+                      Confirmer le nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_h_"
+                  required=""
+                  type="password"
+                  value="Nouveau-mot-de-passe-9"
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Changer le mot de passe
+              </button>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ le changement OBLIGATOIRE > réussi, avec un PIN déjà valable : l'application s'ouvre tout de suite 64ms
+   ✓ le changement OBLIGATOIRE > réussi, le serveur rend un PIN neuf : l'écran du secret d'abord, l'application APRÈS « Je l'ai noté » ; le PIN disparaît 50ms
+   ✓ le changement OBLIGATOIRE > un double envoi ne part qu'UNE fois (le mot de passe actuel n'est pas consommé deux fois) 52ms
+   ✓ le changement VOLONTAIRE (la boîte de dialogue du menu) > c'est une boîte de dialogue modale, nommée, avec les mêmes champs 15ms
+   ✓ le changement VOLONTAIRE (la boîte de dialogue du menu) > réussi : le message de succès, puis « Fermer » ; le mot de passe a changé côté serveur 66ms
+   ✓ le changement VOLONTAIRE (la boîte de dialogue du menu) > « Annuler » ferme sans rien envoyer 21ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  17:44:52
+   Duration  6.23s (transform 1.05s, setup 219ms, collect 1.90s, tests 2.67s, environment 982ms, prepare 153ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-password-form.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > ⛔ le mot de passe actuel faux, un mot de passe identique à l'ancien : des REFUS avec leur message, jamais « indisponible »
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1>
+              Changer mon mot de passe
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                Votre mot de passe doit être changé avant de continuer.
+              </p>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Service momentanément indisponible. Réessayez.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_c_"
+                    >
+                      Mot de passe actuel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_c_"
+                  required=""
+                  type="password"
+                  value="faux-faux-1"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_d_"
+                    >
+                      Nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_d_"
+                  required=""
+                  type="password"
+                  value="Nouveau-mot-de-passe-9"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_e_"
+                    >
+                      Confirmer le nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_e_"
+                  required=""
+                  type="password"
+                  value="Nouveau-mot-de-passe-9"
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Changer le mot de passe
+              </button>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > une panne et une limite de débit se lisent à part (ME-6)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1>
+              Changer mon mot de passe
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                Votre mot de passe doit être changé avant de continuer.
+              </p>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Service momentanément indisponible. Réessayez.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_f_"
+                    >
+                      Mot de passe actuel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_f_"
+                  required=""
+                  type="password"
+                  value="Mot-de-passe-test-6"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_g_"
+                    >
+                      Nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_g_"
+                  required=""
+                  type="password"
+                  value="Nouveau-mot-de-passe-9"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_h_"
+                    >
+                      Confirmer le nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_h_"
+                  required=""
+                  type="password"
+                  value="Nouveau-mot-de-passe-9"
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Changer le mot de passe
+              </button>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

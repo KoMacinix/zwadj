@@ -1,0 +1,213 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-errors.test.ts (38 tests | 19 failed) 22ms
+   × les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_SESSION_REQUIRED` est la classe « session », pas un message 9ms
+     → expected 'outage' to be 'session' // Object.is equality
+   × les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_INVALID_CREDENTIALS` est « identifiants » : un seul message, celui du catalogue 1ms
+     → expected 'outage' to be 'credentials' // Object.is equality
+   × les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 403 `STAFF_CAPABILITY_DENIED` est « droits » : « votre profil ne le permet pas », jamais une panne 1ms
+     → expected 'outage' to be 'rights' // Object.is equality
+   × les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 429 est la classe « limite de débit » : ni refus d'identifiants ni panne, avec son message 1ms
+     → expected 'outage' to be 'rate-limit' // Object.is equality
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > le réseau coupé et les 5xx sont des PANNES : un message qui invite à réessayer 1ms
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > une valeur levée qui n'est pas une erreur d'API est une panne (l'issue est inconnue), jamais un refus 0ms
+   × les refus du personnel ne se lisent jamais comme une panne (ME-6) > une erreur d'API qui n'est pas du personnel (4xx inconnu) est un refus GÉNÉRIQUE, pas une panne 1ms
+     → expected 'outage' to be 'refused' // Object.is equality
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 du compte commun (`UNAUTHENTICATED`) n'est PAS le refus du personnel : jamais le passage en « entrée » 0ms
+   × les refus du personnel ne se lisent jamais comme une panne (ME-6) > une validation du serveur (400 avec des issues) est « validation » et garde ses clés 1ms
+     → expected 'outage' to be 'validation' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_SESSION_REQUIRED 1ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_INVALID_CREDENTIALS 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_ALREADY_ACTIVATED 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_EMAIL_NOT_VERIFIED 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_ACCOUNT_NAME_TAKEN 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_PASSWORD_COMMON 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_PASSWORD_REUSED 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_CURRENT_PASSWORD_INVALID 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_CAPABILITY_DENIED 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_MEMBER_NOT_FOUND 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_MEMBER_DISABLED 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   × chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_LAST_MANAGER 0ms
+     → expected 'outage' not to be 'outage' // Object.is equality
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.sessionRequired 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.invalidCredentials 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.alreadyActivated 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.emailNotVerified 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.accountNameTaken 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.passwordCommon 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.passwordReused 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.currentPasswordInvalid 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.capabilityDenied 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.memberNotFound 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.memberDisabled 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.lastManager 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.ui.errors.sessionEnded 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.ui.errors.rateLimited 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.ui.errors.outage 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.ui.errors.refusedGeneric 0ms
+   × tout message du classement existe dans les DEUX catalogues (R-6) > les trois classes se lisent différemment : refus ≠ limite de débit ≠ panne 1ms
+     → expected 1 to be 3 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  19 failed | 19 passed (38)
+   Start at  17:38:18
+   Duration  2.16s (transform 341ms, setup 233ms, collect 439ms, tests 22ms, environment 1.04s, prepare 171ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-errors.test.ts
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_SESSION_REQUIRED` est la classe « session », pas un message
+AssertionError: expected 'outage' to be 'session' // Object.is equality
+
+Expected: "session"
+Received: "outage"
+
+ ❯ src/staff/staff-errors.test.ts:16:20
+     14|   it("le 401 `STAFF_SESSION_REQUIRED` est la classe « session », pas u…
+     15|     const p = classifyStaffError(new ApiError(401, StaffErrorCode.STAF…
+     16|     expect(p.kind).toBe("session");
+       |                    ^
+     17|   });
+     18|   it("le 401 `STAFF_INVALID_CREDENTIALS` est « identifiants » : un seu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_INVALID_CREDENTIALS` est « identifiants » : un seul message, celui du catalogue
+AssertionError: expected 'outage' to be 'credentials' // Object.is equality
+
+Expected: "credentials"
+Received: "outage"
+
+ ❯ src/staff/staff-errors.test.ts:20:20
+     18|   it("le 401 `STAFF_INVALID_CREDENTIALS` est « identifiants » : un seu…
+     19|     const p = classifyStaffError(new ApiError(401, StaffErrorCode.STAF…
+     20|     expect(p.kind).toBe("credentials");
+       |                    ^
+     21|     expect(staffProblemMessageKey(p)).toBe(STAFF_ERROR_MESSAGE_KEYS.ST…
+     22|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 403 `STAFF_CAPABILITY_DENIED` est « droits » : « votre profil ne le permet pas », jamais une panne
+AssertionError: expected 'outage' to be 'rights' // Object.is equality
+
+Expected: "rights"
+Received: "outage"
+
+ ❯ src/staff/staff-errors.test.ts:25:20
+     23|   it("le 403 `STAFF_CAPABILITY_DENIED` est « droits » : « votre profil…
+     24|     const p = classifyStaffError(new ApiError(403, StaffErrorCode.STAF…
+     25|     expect(p.kind).toBe("rights");
+       |                    ^
+     26|     expect(staffProblemMessageKey(p)).toBe(STAFF_ERROR_MESSAGE_KEYS.ST…
+     27|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 429 est la classe « limite de débit » : ni refus d'identifiants ni panne, avec son message
+AssertionError: expected 'outage' to be 'rate-limit' // Object.is equality
+
+Expected: "rate-limit"
+Received: "outage"
+
+ ❯ src/staff/staff-errors.test.ts:30:20
+     28|   it("le 429 est la classe « limite de débit » : ni refus d'identifian…
+     29|     const p = classifyStaffError(new ApiError(429, "RATE_LIMITED", und…
+     30|     expect(p.kind).toBe("rate-limit");
+       |                    ^
+     31|     expect(staffProblemMessageKey(p)).toBe("staff.ui.errors.rateLimite…
+     32|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > une erreur d'API qui n'est pas du personnel (4xx inconnu) est un refus GÉNÉRIQUE, pas une panne
+AssertionError: expected 'outage' to be 'refused' // Object.is equality
+
+Expected: "refused"
+Received: "outage"
+
+ ❯ src/staff/staff-errors.test.ts:47:20
+     45|   it("une erreur d'API qui n'est pas du personnel (4xx inconnu) est un…
+     46|     const p = classifyStaffError(new ApiError(404, "NOT_FOUND", undefi…
+     47|     expect(p.kind).toBe("refused");
+       |                    ^
+     48|     expect(staffProblemMessageKey(p)).toBe("staff.ui.errors.refusedGen…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > une validation du serveur (400 avec des issues) est « validation » et garde ses clés
+AssertionError: expected 'outage' to be 'validation' // Object.is equality
+
+Expected: "validation"
+Received: "outage"
+
+ ❯ src/staff/staff-errors.test.ts:55:20
+     53|   it("une validation du serveur (400 avec des issues) est « validation…
+     54|     const p = classifyStaffError(new ApiError(400, "VALIDATION_ERROR",…
+     55|     expect(p.kind).toBe("validation");
+       |                    ^
+     56|     if (p.kind === "validation") expect(p.issues.map((i) => i.message)…
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_SESSION_REQUIRED
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_INVALID_CREDENTIALS
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_ALREADY_ACTIVATED
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_EMAIL_NOT_VERIFIED
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_ACCOUNT_NAME_TAKEN
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_PASSWORD_COMMON
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_PASSWORD_REUSED
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_CURRENT_PASSWORD_INVALID
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_CAPABILITY_DENIED
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_MEMBER_NOT_FOUND
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_MEMBER_DISABLED
+ FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_LAST_MANAGER
+AssertionError: expected 'outage' not to be 'outage' // Object.is equality
+ ❯ src/staff/staff-errors.test.ts:66:24
+     64|     const p = classifyStaffError(new ApiError(status, code, STAFF_ERRO…
+     65|     // aucun code du personnel ne se lit comme une panne ni comme une …
+     66|     expect(p.kind).not.toBe("outage");
+       |                        ^
+     67|     expect(p.kind).not.toBe("rate-limit");
+     68|     if (!classes.has(p.kind)) expect(staffProblemMessageKey(p)).toBe(S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  src/staff/staff-errors.test.ts > tout message du classement existe dans les DEUX catalogues (R-6) > les trois classes se lisent différemment : refus ≠ limite de débit ≠ panne
+AssertionError: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ src/staff/staff-errors.test.ts:90:34
+     88|       staffProblemMessageKey(classifyStaffError(new NetworkError()))
+     89|     ].map((k) => get(messages.fr, k));
+     90|     expect(new Set(textes).size).toBe(3);
+       |                                  ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+

@@ -1,0 +1,59 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-catalog.test.ts (8 tests | 2 failed) 17ms
+   ✓ les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290) 2ms
+   ✓ les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE 1ms
+   ✓ les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte) 0ms
+   ✓ les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité) 0ms
+   × la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite) 7ms
+     → expected 'État du personnel indisponible' not to be 'État du personnel indisponible' // Object.is equality
+   × la forme des textes > chaque texte arabe est écrit en lettres arabes 3ms
+     → staff.ui.unknown.title: expected false to be true // Object.is equality
+   ✓ la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés 1ms
+   ✓ la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302) 1ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  17:50:07
+   Duration  1.98s (transform 271ms, setup 221ms, collect 340ms, tests 17ms, environment 983ms, prepare 170ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-catalog.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+AssertionError: expected 'État du personnel indisponible' not to be 'État du personnel indisponible' // Object.is equality
+ ❯ src/staff/staff-catalog.test.ts:76:29
+     74|       expect(v.trim().length > 0).toBe(true);
+     75|       expect(ar.get(k)?.trim().length ?? 0).toBeGreaterThan(0);
+     76|       expect(ar.get(k)).not.toBe(v);
+       |                             ^
+     77|     }
+     78|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > chaque texte arabe est écrit en lettres arabes
+AssertionError: staff.ui.unknown.title: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-catalog.test.ts:82:34
+     80|     nonVide();
+     81|     for (const [k, v] of ar) {
+     82|       expect(/[؀-ۿ]/.test(v), k).toBe(true);
+       |                                  ^
+     83|     }
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

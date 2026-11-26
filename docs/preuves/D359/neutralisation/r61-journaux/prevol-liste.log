@@ -1,0 +1,15 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-venues-gate.test.tsx (4 tests) 310ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  17:36:11
+   Duration  4.04s (transform 1.10s, setup 227ms, collect 2.01s, tests 310ms, environment 1.05s, prepare 173ms)
+
+

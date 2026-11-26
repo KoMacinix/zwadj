@@ -1,0 +1,12 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ✓ src/staff/staff-errors.test.ts (38 tests) 10ms
+
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  17:35:57
+   Duration  2.13s (transform 329ms, setup 223ms, collect 434ms, tests 10ms, environment 1.04s, prepare 167ms)
+
+

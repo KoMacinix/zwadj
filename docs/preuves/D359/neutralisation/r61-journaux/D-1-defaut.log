@@ -1,0 +1,64 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-default-client.test.ts (6 tests | 2 failed) 145ms
+   ✓ la valeur par défaut de TEST : la couche est éteinte > K-17 répond « éteinte », sans membre ni poste reconnu — et sans appeler le moindre réseau 3ms
+   ✓ la valeur par défaut de TEST : la couche est éteinte > toute autre méthode du client est interdite : une écriture du personnel n'a aucun sens couche éteinte 1ms
+   × la valeur de PRODUCTION : le vrai client, bâti sur `authedRequest` (S-309) > rend un client dont K-17 appelle la route RÉELLE du serveur 133ms
+     → expected { enabled: false, member: null, …(1) } to deeply equal { enabled: true, member: null, …(1) }
+   × la valeur de PRODUCTION : le vrai client, bâti sur `authedRequest` (S-309) > et ses écritures partent aussi : se connecter, se déconnecter, changer son mot de passe 5ms
+     → expected [] to deeply equal [ 'POST /pro/staff/login', …(2) ]
+   ✓ garde de SOURCE : le remplacement de test ne remplace que cette fabrique > `test-setup.ts` mocke UN module du personnel, `./staff/staff-default-client`, et aucun autre 0ms
+   ✓ garde de SOURCE : le remplacement de test ne remplace que cette fabrique > le module de production ne lit ni l'environnement ni le mode de test : une SEULE valeur, le vrai client 1ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  17:38:57
+   Duration  2.00s (transform 165ms, setup 244ms, collect 23ms, tests 145ms, environment 1.11s, prepare 182ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-default-client.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-default-client.test.ts > la valeur de PRODUCTION : le vrai client, bâti sur `authedRequest` (S-309) > rend un client dont K-17 appelle la route RÉELLE du serveur
+AssertionError: expected { enabled: false, member: null, …(1) } to deeply equal { enabled: true, member: null, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "enabled": true,
++   "enabled": false,
+    "knownMembers": [],
+    "member": null,
+  }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/staff/staff-default-client.test.ts > la valeur de PRODUCTION : le vrai client, bâti sur `authedRequest` (S-309) > et ses écritures partent aussi : se connecter, se déconnecter, changer son mot de passe
+AssertionError: expected [] to deeply equal [ 'POST /pro/staff/login', …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "POST /pro/staff/login",
+-   "POST /pro/staff/logout",
+-   "POST /pro/staff/password",
+- ]
++ []
+
+ ❯ src/staff/staff-default-client.test.ts:42:126
+     40|     await client.logout();
+     41|     await client.changePassword({ currentPassword: "a", newPassword: "…
+     42|     expect(request.mock.calls.map((c) => `${(c[1] as { method?: string…
+       |                                                                                                                              ^
+     43|       "POST /pro/staff/login",
+     44|       "POST /pro/staff/logout",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

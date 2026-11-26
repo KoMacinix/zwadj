@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Campagne de neutralisation — RANG 61 (D359), lot L36-4a : le portillon du personnel par mot de passe (les écrans de l'app Pro : l'état de la couche, la garde, l'identification, le secret rendu une fois, le changement
+de mot de passe, le menu, le brouillon qui porte son propriétaire, la liste des salles derrière le portillon).
+
+Ce que le lot ajoute, et que chaque cible neutralise (une garde neuve dont on n'a pas montré qu'elle mord est une assurance sans mesure) :
+  · la LOGIQUE PURE (`staff-layer-state.ts`) : « inconnu » n'est jamais « éteint », la garde ouverte seulement couche éteinte ou membre actif, le refus de session, l'époque, le verrou voulu, les lectures retenues,
+    le propriétaire du brouillon, l'horloge des opérations (S-*) ;
+  · le CLASSEMENT des erreurs (`staff-errors.ts`) : refus ≠ limite de débit ≠ panne (E-*) ;
+  · l'INTERRUPTEUR unique du 401 (`staff-refusal.ts`, `auth-context.tsx`) (R-*, A-*) ;
+  · la FABRIQUE par défaut et son remplacement de test (`staff-default-client.ts`, `test-setup.ts`) (D-*) ;
+  · le FOURNISSEUR (`staff-layer-context.tsx`) : K-17 lu, une panne, l'ordre des réponses, le secret qui n'y entre jamais, « Verrouiller » et « Quitter ce poste » (P-*) ;
+  · la GARDE (`staff-gate.tsx`, `require-pro.tsx`) : aucun enfant pendant le chargement, l'application d'hier couche éteinte, l'application masquée et inerte sous un verrou (G-*) ;
+  · l'IDENTIFICATION, le SECRET, le CHANGEMENT de mot de passe, le MENU (N-*, W-*, M-*, H-*) ;
+  · le BROUILLON (`walkin-draft-context.tsx`) et la LISTE des salles (`pro-venues-context.tsx`) (B-*, V-*) ;
+  · le MONTAGE (`App.tsx`) et les CATALOGUES (K-*, C-*) ;
+  · le navigateur réel (`--e2e`) : la spec `e2e/specs/r61-portillon-personnel.e2e.ts` (X-*, N-8, H-4, V-1).
+Usage, depuis la RACINE du monorepo :
+    python3 neutralisation/neutralize-r61.py            # les cibles unitaires (aucune base, aucun navigateur) — les cibles du navigateur sont COMPTÉES « non jouées »
+    python3 neutralisation/neutralize-r61.py --e2e      # + les cibles du navigateur réel (Playwright, la pile e2e : serveurs de développement sur 3100/3101/5273/5274)
+    R61_DECOUVERTE=1 python3 neutralisation/neutralize-r61.py [--e2e]   # n'écrit AUCUN verdict : liste les tests qui rougissent, par cible
+Codes de sortie : 0 = tout joué, tout a mordu ; 1 = au moins une garde MUETTE ; 2 = pré-vol rouge, ERREUR DE SCRIPT, vitest non attendu, calibration manquée, contrôle R-2 manqué, ou arbre non conforme.
+
+⛔ L'EMPREINTE DU HARNAIS EN TÊTE DE CHAQUE JOURNAL (consigne, § 3) : première ligne de la sortie et de CHAQUE journal de mesure ; un harnais modifié en cours de campagne ⇒ la campagne rejouée EN ENTIER.
+⛔ UNE MORSURE SE LIT, ELLE NE SE DÉDUIT PAS D'UN CODE DE SORTIE (D304, D305, D312, D316) : la ligne « Tests » compte au moins un test en échec ; le titre attendu y est marqué en échec ET la PREMIÈRE ligne du bloc
+« FAIL … > titre » — en-têtes regroupés sautés — est une `AssertionError`. Un plantage (`TypeError`), un délai, un plafond de console, une collecte à zéro, une ERREUR DE REQUÊTE de Testing Library (D352, S-192 refusée) :
+jamais une morsure. Une garde ne rougit que par une assertion NATIVE (`toBe`, `toEqual`, `not.toBeNull()`…).
+⛔ VITEST 3.2.7 : la lecture est calibrée sur SA sortie ; toute autre version ⇒ refus de juger.
+⛔ LA MUTATION SE PROUVE POSÉE (D286) : ancre 1 → 0 ET marqueur n → n + 1 pour une SUBSTITUTION ; ancre 1 → 1 ET marqueur n → n + 1 pour une INSERTION. ⚠ Le remplacement d'une substitution ne doit jamais être une
+SOUS-CHAÎNE de son ancre (D325). ⛔ UNE MUTATION ÉQUIVALENTE SE RETIRE PAR ÉCRIT, avec sa mesure, à la place de la cible retirée.
+⛔ SURVIVRE À UN SIGNAL : sauvegarde sur DISQUE avant toute mutation, restaurée au démarrage suivant.
+⛔ LES TITRES ATTENDUS SE RELÈVENT, ILS NE S'ÉCRIVENT PAS DE MÉMOIRE : `R61_DECOUVERTE=1` liste, par cible, ce qui rougit.
+⛔ LE CONTRÔLE R-2 (consigne du rang 61) n'est pas une mutation : une COMPARAISON — aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `2441c31`. Il imprime ce
+qu'il a COMPARÉ à côté de son verdict (D290) et se calibre sur deux bras, en mémoire.
+⛔ CE QUE CETTE CAMPAGNE NE MESURE PAS (écrit, pas tu) : (1) un VRAI NAVIGATEUR pour les écrans, hors des cibles `--e2e` : les tests d'écran tournent sous jsdom, qui ne calcule ni la mise en page ni les animations ;
+(2) l'ARABE : sa parité est mesurée, sa justesse de traduction ne l'est pas (`docs/preuves/D359/arabe-a-relire.md`) ; (3) le gestionnaire de mots de passe du navigateur et le rendu réel à 360 px (gestes de Ko, `scenarios-ko.md`) ;
+(4) la couche éteinte à l'échelle des TRENTE fichiers de test existants : leur garde est de rester verts sans modification (relevé aux portes, `--tout`).
+
+POURQUOI IL EXISTE : CLAUDE.md, « une garde qui ne mord pas n'est pas une garde ». Lecteur, calibration et boucle : COPIÉS de `neutralize-adm2.py` (lui-même copié de `neutralize-adm1.py`, de `neutralize-r43.py`, calibré
+D316 / D325 / D332 / D333 / D347 / D352) par `docs/preuves/D359/neutralisation/assembler.py` ; changent le jeu de cibles et le contrôle d'invariance.
+"""

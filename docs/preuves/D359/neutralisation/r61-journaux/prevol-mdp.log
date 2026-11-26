@@ -1,0 +1,15 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > l'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-password-form.test.tsx (12 tests) 669ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  17:36:17
+   Duration  4.29s (transform 1.05s, setup 229ms, collect 1.93s, tests 669ms, environment 1.02s, prepare 154ms)
+
+

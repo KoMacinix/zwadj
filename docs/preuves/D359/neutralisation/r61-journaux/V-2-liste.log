@@ -1,0 +1,139 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-venues-gate.test.tsx (4 tests | 3 failed) 307ms
+   × couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête 96ms
+     → expected "spy" to be called 1 times, but got 2 times
+     → 2 avertissement(s) de console dans un fichier NON exempté.
+  · An update to ProVenuesProvider inside a test was not wrapped in act(...).
+  · An update to ProVenuesProvider inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   × couche allumée, session de personnel déjà ouverte (page rechargée) : une seule lecture > la lecture réussit du premier coup ; l'ouverture du portillon n'en ajoute aucune 52ms
+     → expected "spy" to be called 1 times, but got 2 times
+     → 2 avertissement(s) de console dans un fichier NON exempté.
+  · An update to ProVenuesProvider inside a test was not wrapped in act(...).
+  · An update to ProVenuesProvider inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ ⛔ LA-14 — couche allumée, aucune session : la lecture refusée est RETENTÉE à l'ouverture du portillon > la liste passe par « erreur » (le refus), puis, le membre adopté, par « prête » — l'application ne montre pas « indisponible » 64ms
+   × le verrouillage : une liste connue n'est pas relue en vain > verrouillée puis ouverte de nouveau par le MÊME membre, la liste prête n'est pas relue 93ms
+     → expected "spy" to be called 1 times, but got 3 times
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  17:49:07
+   Duration  3.99s (transform 1.10s, setup 239ms, collect 2.02s, tests 307ms, environment 1.01s, prepare 166ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-venues-gate.test.tsx
+
+stderr | src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête
+An update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête
+An update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/staff/staff-venues-gate.test.tsx > couche allumée, session de personnel déjà ouverte (page rechargée) : une seule lecture > la lecture réussit du premier coup ; l'ouverture du portillon n'en ajoute aucune
+An update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/staff/staff-venues-gate.test.tsx > couche allumée, session de personnel déjà ouverte (page rechargée) : une seule lecture > la lecture réussit du premier coup ; l'ouverture du portillon n'en ajoute aucune
+An update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête
+AssertionError: expected "spy" to be called 1 times, but got 2 times
+ ❯ src/staff/staff-venues-gate.test.tsx:41:29
+     39|     await waitFor(() => expect(etat()).toBe("ready"));
+     40|     await new Promise<void>((resolve) => setTimeout(resolve, 30));
+     41|     expect(venues.listMine).toHaveBeenCalledTimes(1);
+       |                             ^
+     42|   });
+     43| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête
+ FAIL  src/staff/staff-venues-gate.test.tsx > couche allumée, session de personnel déjà ouverte (page rechargée) : une seule lecture > la lecture réussit du premier coup ; l'ouverture du portillon n'en ajoute aucune
+Error: 2 avertissement(s) de console dans un fichier NON exempté.
+  · An update to ProVenuesProvider inside a test was not wrapped in act(...).
+  · An update to ProVenuesProvider inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/staff/staff-venues-gate.test.tsx > couche allumée, session de personnel déjà ouverte (page rechargée) : une seule lecture > la lecture réussit du premier coup ; l'ouverture du portillon n'en ajoute aucune
+AssertionError: expected "spy" to be called 1 times, but got 2 times
+ ❯ src/staff/staff-venues-gate.test.tsx:54:29
+     52|     await waitFor(() => expect(layer.gateOpen).toBe(true));
+     53|     await new Promise<void>((resolve) => setTimeout(resolve, 30));
+     54|     expect(venues.listMine).toHaveBeenCalledTimes(1);
+       |                             ^
+     55|   });
+     56| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/staff/staff-venues-gate.test.tsx > le verrouillage : une liste connue n'est pas relue en vain > verrouillée puis ouverte de nouveau par le MÊME membre, la liste prête n'est pas relue
+AssertionError: expected "spy" to be called 1 times, but got 3 times
+ ❯ src/staff/staff-venues-gate.test.tsx:97:29
+     95|     await new Promise<void>((resolve) => setTimeout(resolve, 30));
+     96|     expect(etat()).toBe("ready");
+     97|     expect(venues.listMine).toHaveBeenCalledTimes(1);
+       |                             ^
+     98|   });
+     99| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+

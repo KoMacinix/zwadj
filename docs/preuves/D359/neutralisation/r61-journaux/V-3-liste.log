@@ -1,0 +1,79 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-venues-gate.test.tsx (4 tests | 1 failed) 1397ms
+   ✓ couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête 82ms
+   ✓ couche allumée, session de personnel déjà ouverte (page rechargée) : une seule lecture > la lecture réussit du premier coup ; l'ouverture du portillon n'en ajoute aucune 73ms
+   × ⛔ LA-14 — couche allumée, aucune session : la lecture refusée est RETENTÉE à l'ouverture du portillon > la liste passe par « erreur » (le refus), puis, le membre adopté, par « prête » — l'application ne montre pas « indisponible » 1056ms
+     → expected 'error' to be 'ready' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="liste"
+      >
+        error
+      </p>
+    </div>
+  </body>
+</html>
+   ✓ le verrouillage : une liste connue n'est pas relue en vain > verrouillée puis ouverte de nouveau par le MÊME membre, la liste prête n'est pas relue 183ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  17:49:13
+   Duration  4.91s (transform 1.04s, setup 221ms, collect 1.90s, tests 1.40s, environment 977ms, prepare 148ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-venues-gate.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-venues-gate.test.tsx > ⛔ LA-14 — couche allumée, aucune session : la lecture refusée est RETENTÉE à l'ouverture du portillon > la liste passe par « erreur » (le refus), puis, le membre adopté, par « prête » — l'application ne montre pas « indisponible »
+AssertionError: expected 'error' to be 'ready' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="liste"
+      >
+        error
+      </p>
+    </div>
+  </body>
+</html>
+
+Expected: "ready"
+Received: "error"
+
+ ❯ src/staff/staff-venues-gate.test.tsx:73:40
+     71|     expect(venues.listMine).toHaveBeenCalledTimes(1);
+     72|     await act(async () => layer.adopt(resultat.member));
+     73|     await waitFor(() => expect(etat()).toBe("ready"));
+       |                                        ^
+     74|     expect(venues.listMine).toHaveBeenCalledTimes(2);
+     75|     await elementAttendu(() => screen.queryByTestId("liste"));
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

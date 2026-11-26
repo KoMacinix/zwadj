@@ -1,0 +1,59 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-refusal.test.ts (8 tests | 2 failed) 23ms
+   × ce qui est un refus de session du personnel > le 401 portant `STAFF_SESSION_REQUIRED`, et rien d'autre 12ms
+     → expected true to be false // Object.is equality
+   ✓ l'enveloppeur de `authedRequest` > signale UNE fois un refus de session et RELANCE la MÊME erreur (jamais une autre, jamais avalée) 3ms
+   × l'enveloppeur de `authedRequest` > ne signale RIEN pour les autres erreurs, et les relance telles quelles 1ms
+     → expected "spy" to be called +0 times, but got 1 times
+   ✓ l'enveloppeur de `authedRequest` > rend la réponse d'un appel réussi, sans rien signaler 1ms
+   ✓ l'enveloppeur de `authedRequest` > ⛔ NE REJOUE PAS : un refus de session n'est tenté qu'UNE fois 0ms
+   ✓ l'enveloppeur de `authedRequest` > transmet les arguments TELS QUELS : un appel à un seul argument reste un appel à un seul argument (LA-21) 1ms
+   ✓ l'enveloppeur de `authedRequest` > garde TOUT le reste du client (bootstrap, login, logout, jeton…) : seule `authedRequest` est enveloppée 1ms
+   ✓ l'enveloppeur de `authedRequest` > lit `authedRequest` à l'APPEL (un double qu'un test réassigne après coup est vu) 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  17:38:43
+   Duration  2.48s (transform 337ms, setup 236ms, collect 710ms, tests 23ms, environment 1.04s, prepare 164ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-refusal.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-refusal.test.ts > ce qui est un refus de session du personnel > le 401 portant `STAFF_SESSION_REQUIRED`, et rien d'autre
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-refusal.test.ts:17:84
+     15|   it("le 401 portant `STAFF_SESSION_REQUIRED`, et rien d'autre", () =>…
+     16|     expect(isStaffSessionRefusal(refus())).toBe(true);
+     17|     expect(isStaffSessionRefusal(new ApiError(401, "UNAUTHENTICATED", …
+       |                                                                                    ^
+     18|     expect(isStaffSessionRefusal(new ApiError(401, StaffErrorCode.STAF…
+     19|     expect(isStaffSessionRefusal(new ApiError(403, StaffErrorCode.STAF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/staff/staff-refusal.test.ts > l'enveloppeur de `authedRequest` > ne signale RIEN pour les autres erreurs, et les relance telles quelles
+AssertionError: expected "spy" to be called +0 times, but got 1 times
+ ❯ src/staff/staff-refusal.test.ts:40:25
+     38|       const api = observeStaffRefusals(makeAuthDouble({ authedRequest:…
+     39|       await expect(api.authedRequest("/pro/venues")).rejects.toBe(e);
+     40|       expect(onRefusal).toHaveBeenCalledTimes(0);
+       |                         ^
+     41|     }
+     42|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

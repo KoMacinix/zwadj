@@ -1,0 +1,26 @@
+apps/pro/src/staff/staff-entry-screen.test.tsx
+   avant (en-tête de rouge-pro.txt) 6a76acdaeb642b22db006f6688ef64f0ac4f5b03d01145d8b8df69791851283a
+   après                            72a3afd375ce75fbe6535bb7a3bc7d22562d6d3b2d641edec70f36192f842824
+   ligne : « return { x, staff, ...r }; » → « return { x, ...r }; » — `staff` figurait déjà dans `...r` (TS2783 « 'staff' is specified more than once ») ; l'objet est le MÊME, aucune assertion n'est touchée.
+apps/pro/src/staff/staff-gate.test.tsx
+   avant (en-tête de rouge-pro.txt) 955c111a852ad1b740804534f7713e2c1b6349681fc824c39c1e76e6c5093937
+   après                            5b6e1b79066778a21436c81c42b5d8d5d7e5d2704d538c2271291fd879b5a7a4
+   ligne : « return { x, staff, ...r }; » → « return { x, ...r }; » — `staff` figurait déjà dans `...r` (TS2783 « 'staff' is specified more than once ») ; l'objet est le MÊME, aucune assertion n'est touchée.
+apps/pro/src/staff/staff-layer-context.test.tsx
+   avant (en-tête de rouge-pro.txt) eb1626d6722394b598f08596a11b8cc0b430c135eb3e486a69355b8e68c5be25
+   après                            9dfb1c623205b9001353e61cea9464e70331934f29bad1085590b0869ba0e338
+   ligne : « return { x, staff, ...r }; » → « return { x, ...r }; » — `staff` figurait déjà dans `...r` (TS2783 « 'staff' is specified more than once ») ; l'objet est le MÊME, aucune assertion n'est touchée.
+apps/pro/src/staff/staff-password-form.test.tsx
+   avant (en-tête de rouge-pro.txt) c6133a9058f76d166f8c17e64af3c6a87432d43776f2777927afa5bb041c557c
+   après                            75a368054c6fce4cf716c0278899495ccf9100211da0ab881206e741947fa08b
+   ligne : « return { x, staff, ...r }; » → « return { x, ...r }; » — `staff` figurait déjà dans `...r` (TS2783 « 'staff' is specified more than once ») ; l'objet est le MÊME, aucune assertion n'est touchée.
+
+CORRECTION 2 (premier passage vert/rouge des tests sur le code, avant tout commit de code) — deux fichiers, DEUX raisons de test, aucune assertion affaiblie :
+apps/pro/src/staff/staff-layer-context.test.tsx
+   avant (en-tête de rouge-pro.txt) eb1626d6722394b598f08596a11b8cc0b430c135eb3e486a69355b8e68c5be25
+   après (cumul des corrections 1 et 2) df116cc0d44bc154a809aa249df7d62ca18855b503c4843b2577d88d8b9cf5df
+   · l'attente de 20 ms qui laissait la relecture de K-17 tomber APRÈS la fin du `act` (avertissement « not wrapped in act(...) » = échec par le plafond de console de `test-setup.ts`) est placée DANS le `act`, dans deux tests (« une lecture de K-17 qui arrive pendant que le secret est à l'écran » et « même si K-16 ÉCHOUE ») : les assertions sont les mêmes, au même endroit, sur le même état.
+apps/pro/src/staff/staff-draft-owner.test.tsx
+   avant (en-tête de rouge-pro.txt) 2e5766cf48df8dbc0e477f3329779fefded1a6578bf5351e442b23e6e69035af
+   après 700a58699910eb95bcaf966d96290d0f56b00d514d16253f433e5d2caa550de1
+   · deux tests (« Quitter ce poste l'efface aussi » et « couche éteinte : le brouillon survit à tout ») lisaient, après la déconnexion du compte, un `draft` CAPTURÉ par une application que la garde avait démontée (la garde renvoie un anonyme vers la connexion) : le magasin lu était l'ancien, donc non nul. Ils montent maintenant l'application SANS garde (`gated: false`), de sorte qu'elle reste montée et relise le magasin courant ; l'assertion (`lire(SALLE)` est nul) est INCHANGÉE. Le comportement mesuré est le même ; c'est le point d'observation du test qui était faux.

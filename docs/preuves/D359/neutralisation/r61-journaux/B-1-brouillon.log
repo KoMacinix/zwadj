@@ -1,0 +1,71 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/dashboard/walkin-draft.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/dashboard/walkin-draft.test.tsx (16 tests | 2 failed) 2497ms
+   ✓ R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies > à l'étape DATE : on revient à la question de la date, et le récapitulatif des réponses est le même 292ms
+   ✓ R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies > à l'étape CONTACT : le numéro tapé et non validé est toujours dans le champ 72ms
+   ✓ R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies > à l'étape CLIENT : le nom et le nombre d'invités tapés et non validés sont toujours dans leurs champs 112ms
+   ✓ R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies > R-3 : un devis déjà calculé n'est PAS restauré tel quel — « à recalculer » ; la chaîne est gardée, donc le clic RÉVISE au lieu de créer  356ms
+   ✓ R-2 / R-3 — les prestations cochées et leur quantité > à l'étape PRESTATIONS : la prestation cochée et la quantité saisie sont toujours là 225ms
+   ✓ R-2 — rechargement : tout est vide > un arbre neuf (rechargement de la page) rouvre le parcours sur la première question, champs vides 92ms
+   ✓ R-4 — le brouillon s'efface > par « Recommencer » : le parcours est vide, et il le reste après un aller-retour d'onglet 157ms
+   × R-4 — le brouillon s'efface > à la déconnexion : le même compte qui se reconnecte retrouve un parcours vide 175ms
+     → expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality
+   × R-4 — le brouillon s'efface > au changement de compte : un AUTRE compte ne voit pas le brouillon du premier 171ms
+     → expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality
+   ✓ R-4 — le brouillon s'efface > à la fin du parcours (réservation créée) : revenir ne rouvre PAS le devis conclu, mais un parcours vide  368ms
+   ✓ R-4 — le brouillon s'efface > à la fin du parcours (devis remis) : revenir ne rouvre PAS le parcours rempli, mais un parcours vide  368ms
+   ✓ R-5 — la salle choisie change : le brouillon d'une autre salle n'est pas montré, il s'efface > le brouillon de la salle 1 n'apparaît pas sur la salle 2, et ne revient pas sur la salle 1 102ms
+   ✓ R-6 — garde de SOURCE : aucun accès au stockage du navigateur dans le fournisseur > calibration, bras positif : un fichier qui lit localStorage est vu 1ms
+   ✓ R-6 — garde de SOURCE : aucun accès au stockage du navigateur dans le fournisseur > calibration, bras négatif : un fichier sain, ou qui n'en parle que dans un commentaire, n'est pas accusé 0ms
+   ✓ R-6 — garde de SOURCE : aucun accès au stockage du navigateur dans le fournisseur > le module pur et le fournisseur n'accèdent à aucun stockage du navigateur 1ms
+   ✓ R-6 — garde de SOURCE : aucun accès au stockage du navigateur dans le fournisseur > le parcours lui-même n'y accède pas non plus 1ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  17:47:12
+   Duration  5.98s (transform 1.04s, setup 226ms, collect 1.88s, tests 2.50s, environment 963ms, prepare 170ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/dashboard/walkin-draft.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/dashboard/walkin-draft.test.tsx > R-4 — le brouillon s'efface > à la déconnexion : le même compte qui se reconnecte retrouve un parcours vide
+AssertionError: expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality
+
+Expected: "Comment joindre le client ?"
+Received: "Quelle date ?"
+
+ ❯ src/dashboard/walkin-draft.test.tsx:408:24
+    406|     await laisserRetomber();
+    407| 
+    408|     expect(question()).toBe(PREMIERE_QUESTION);
+       |                        ^
+    409|     expect(telephone().value).toBe("");
+    410|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/dashboard/walkin-draft.test.tsx > R-4 — le brouillon s'efface > au changement de compte : un AUTRE compte ne voit pas le brouillon du premier
+AssertionError: expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality
+
+Expected: "Comment joindre le client ?"
+Received: "Quelle date ?"
+
+ ❯ src/dashboard/walkin-draft.test.tsx:423:24
+    421|     await allerEtRevenir();
+    422| 
+    423|     expect(question()).toBe(PREMIERE_QUESTION);
+       |                        ^
+    424|     expect(telephone().value).toBe("");
+    425|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

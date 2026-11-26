@@ -1,0 +1,15 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-layer-context.test.tsx (20 tests) 1074ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  17:34:35
+   Duration  4.80s (transform 1.12s, setup 228ms, collect 2.03s, tests 1.07s, environment 1.02s, prepare 164ms)
+
+

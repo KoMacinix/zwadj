@@ -1,0 +1,7 @@
+D359 — empreintes sha256 des harnais (relevees sur HEAD 5db0409, arbre propre, apres les campagnes ; le code de apps/ et de packages/ n'a pas bouge depuis le commit 55410f1 qui pose neutralize-r61.py : `git diff 55410f1 HEAD -- apps packages` est vide)
+4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834 *neutralisation/neutralize-r61.py
+28d842a6e8554d6b2c0580a4cf576866ac1b3965031aa6eddbcc0c62e8ab6bd1 *neutralisation/neutralize-r37.py
+f22810bcad90a28e7ef6ad6bca4c68b17cca882673de3ca5eb39b92ec5b99fe1 *neutralisation/neutralize-r47.py
+
+Harnais modifies par le lot depuis 2441c31 (git diff --name-only 2441c31 -- neutralisation/) : neutralize-r37.py, neutralize-r47.py (re-ancrage : le lot a change les fichiers que leurs cibles visent) ; neutralize-r61.py est NEUF.
+Chaine : neutralize-r37.py (P-9, ancre desambiguisee) et neutralize-r47.py (R47-19 a R47-21 et R47-23, le brouillon porte son proprietaire) — commit 03c3165, campagnes REJOUEES EN ENTIER apres (r37 : 20 sur 20, r47 : 25 sur 25 ; neutralisation/touchees/rejeu-r37.log et rejeu-r47.log). Les premiers lancements (neutralize-r37.py.log, neutralize-r47.py.log) sont versees telles quelles : pre-vol « arbre non conforme au depart », ancres perimees par le lot.

@@ -1,0 +1,15 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-gate.test.tsx (12 tests) 698ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  17:36:05
+   Duration  4.36s (transform 1.07s, setup 231ms, collect 1.98s, tests 698ms, environment 1.01s, prepare 162ms)
+
+

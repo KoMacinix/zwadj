@@ -1,0 +1,48 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-refusal.test.ts (8 tests | 1 failed) 18ms
+   ✓ ce qui est un refus de session du personnel > le 401 portant `STAFF_SESSION_REQUIRED`, et rien d'autre 2ms
+   × l'enveloppeur de `authedRequest` > signale UNE fois un refus de session et RELANCE la MÊME erreur (jamais une autre, jamais avalée) 10ms
+     → promise resolved "undefined" instead of rejecting
+   ✓ l'enveloppeur de `authedRequest` > ne signale RIEN pour les autres erreurs, et les relance telles quelles 2ms
+   ✓ l'enveloppeur de `authedRequest` > rend la réponse d'un appel réussi, sans rien signaler 1ms
+   ✓ l'enveloppeur de `authedRequest` > ⛔ NE REJOUE PAS : un refus de session n'est tenté qu'UNE fois 1ms
+   ✓ l'enveloppeur de `authedRequest` > transmet les arguments TELS QUELS : un appel à un seul argument reste un appel à un seul argument (LA-21) 1ms
+   ✓ l'enveloppeur de `authedRequest` > garde TOUT le reste du client (bootstrap, login, logout, jeton…) : seule `authedRequest` est enveloppée 1ms
+   ✓ l'enveloppeur de `authedRequest` > lit `authedRequest` à l'APPEL (un double qu'un test réassigne après coup est vu) 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  17:38:48
+   Duration  2.55s (transform 336ms, setup 235ms, collect 735ms, tests 18ms, environment 1.09s, prepare 179ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-refusal.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-refusal.test.ts > l'enveloppeur de `authedRequest` > signale UNE fois un refus de session et RELANCE la MÊME erreur (jamais une autre, jamais avalée)
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected: 
+Error {
+  "message": "rejected promise",
+}
+
++ Received: 
+undefined
+
+ ❯ src/staff/staff-refusal.test.ts:32:50
+     30|     const onRefusal = vi.fn();
+     31|     const api = observeStaffRefusals(auth, onRefusal);
+     32|     await expect(api.authedRequest("/pro/venues")).rejects.toBe(erreur…
+       |                                                  ^
+     33|     expect(onRefusal).toHaveBeenCalledTimes(1);
+     34|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

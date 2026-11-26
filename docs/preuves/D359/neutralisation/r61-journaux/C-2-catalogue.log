@@ -1,0 +1,114 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-catalog.test.ts (8 tests | 4 failed) 21ms
+   ✓ les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290) 2ms
+   × les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE 9ms
+     → expected [ 'staff.ui.errors.refusedGeneric' ] to deeply equal []
+   × les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte) 1ms
+     → expected [ 'staff.ui.errors.refuseGenerique' ] to deeply equal []
+   × les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité) 2ms
+     → expected [ 'staff.ui.entry.accountName', …(32) ] to deeply equal [ 'staff.ui.entry.accountName', …(32) ]
+   × la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite) 3ms
+     → expected 0 to be greater than 0
+   ✓ la forme des textes > chaque texte arabe est écrit en lettres arabes 1ms
+   ✓ la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés 1ms
+   ✓ la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302) 1ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  17:50:11
+   Duration  1.97s (transform 257ms, setup 220ms, collect 315ms, tests 21ms, environment 972ms, prepare 160ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-catalog.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE
+AssertionError: expected [ 'staff.ui.errors.refusedGeneric' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "staff.ui.errors.refusedGeneric",
++ ]
+
+ ❯ src/staff/staff-catalog.test.ts:57:24
+     55|     nonVide();
+     56|     const manquantes = [...utilisees].filter((k) => !fr.has(k) || !ar.…
+     57|     expect(manquantes).toEqual([]);
+       |                        ^
+     58|   });
+     59|   it("⛔ chaque clé du catalogue est UTILISÉE par une source (aucune cl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte)
+AssertionError: expected [ 'staff.ui.errors.refuseGenerique' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "staff.ui.errors.refuseGenerique",
++ ]
+
+ ❯ src/staff/staff-catalog.test.ts:62:20
+     60|     nonVide();
+     61|     const mortes = [...fr.keys()].filter((k) => !utilisees.has(k));
+     62|     expect(mortes).toEqual([]);
+       |                    ^
+     63|   });
+     64|   it("les deux catalogues portent EXACTEMENT les mêmes clés (parité)",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité)
+AssertionError: expected [ 'staff.ui.entry.accountName', …(32) ] to deeply equal [ 'staff.ui.entry.accountName', …(32) ]
+
+- Expected
++ Received
+
+@@ -7,11 +7,11 @@
+    "staff.ui.entry.submit",
+    "staff.ui.entry.submitting",
+    "staff.ui.entry.title",
+    "staff.ui.errors.outage",
+    "staff.ui.errors.rateLimited",
+-   "staff.ui.errors.refuseGenerique",
++   "staff.ui.errors.refusedGeneric",
+    "staff.ui.errors.sessionEnded",
+    "staff.ui.menu.changePassword",
+    "staff.ui.menu.leave",
+    "staff.ui.menu.lock",
+    "staff.ui.password.cancel",
+
+ ❯ src/staff/staff-catalog.test.ts:66:35
+     64|   it("les deux catalogues portent EXACTEMENT les mêmes clés (parité)",…
+     65|     nonVide();
+     66|     expect([...ar.keys()].sort()).toEqual([...fr.keys()].sort());
+       |                                   ^
+     67|   });
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+AssertionError: expected 0 to be greater than 0
+ ❯ src/staff/staff-catalog.test.ts:75:45
+     73|     for (const [k, v] of fr) {
+     74|       expect(v.trim().length > 0).toBe(true);
+     75|       expect(ar.get(k)?.trim().length ?? 0).toBeGreaterThan(0);
+       |                                             ^
+     76|       expect(ar.get(k)).not.toBe(v);
+     77|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

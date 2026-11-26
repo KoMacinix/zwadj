@@ -1,0 +1,48 @@
+empreinte du harnais (sha256) : d48b25b10c8ec51dcb080cb68ea34d639b90c7bd10a75f143bcd97b13fae490c  (neutralize-r61.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `2441c31`) :
+  contrôle R-2 ✓ 56 fichier(s) modifié(s) ou nouveau(x) depuis `2441c31` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 99 déclarées · 4 jouées · 7 non jouée(s) (sans --int) · 4 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol contexte : code 0 · passés 20 · en échec 0
+  pré-vol etat : code 0 · passés 39 · en échec 0
+  pré-vol mdp : code 0 · passés 12 · en échec 0
+  pré-vol sources : code 0 · passés 21 · en échec 0
+■ S-13. ⛔ D345 — le propriétaire du brouillon ne dépend plus du compte
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · ROUGE — passés 38 · en échec 1
+      FAIL  src/staff/staff-layer-state.test.ts > le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ deux comptes communs, le MÊME membre et la même époque : deux 
+         ↳ AssertionError: expected '|aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa…' not to be '|aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa…' // Object.is equality
+■ P-8. ⛔ P8 — un K-16 en échec empêche le verrou (l'erreur remonte)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-layer-context.test.tsx > « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la sessio
+         ↳ AssertionError: expected NetworkError: network to be null
+■ M-5. ⛔ ME-10 — un second envoi du changement part pendant le premier
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · ROUGE — passés 11 · en échec 1
+      FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > un double envoi ne part qu'UNE fois (le mot de passe actuel n'est pas consommé deux fois)
+         ↳ AssertionError: expected 2 to be 1 // Object.is equality
+■ K-2. ⛔ S-294 — le brouillon du parcours sur place est monté AU-DESSUS du fournisseur du personnel (il ne peut plus lire le propriétaire)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · ROUGE — passés 20 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > S-294 — le montage > `StaffLayerProvider` est monté sous `AuthProvider` et AU-DESSUS de `VenueProvider`, de `ProVenuesProvider` et du brouillon
+         ↳ AssertionError: expected [ 2710, 2758, 2779, 2838, 3156 ] to deeply equal [ 2710, 2779, 2838, 3156, 2758 ]
+  empreintes : 19 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 4 cible(s) jouée(s) sur 99, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

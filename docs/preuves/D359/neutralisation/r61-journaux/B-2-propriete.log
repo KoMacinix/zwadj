@@ -1,0 +1,92 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-draft-owner.test.tsx (6 tests | 3 failed) 443ms
+   × ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu 165ms
+     → expected 'brouillon-de-A' to be 'rien' // Object.is equality
+   ✓ ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > contre-épreuve : le MÊME membre qui s'identifie de nouveau retrouve son brouillon (DR5) 49ms
+   × ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > le brouillon écrit PAR B appartient à B : A, qui revient ensuite, ne le trouve pas 100ms
+     → expected { venueId: 'salle-1', …(2) } to be null
+   × S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > après « Verrouiller » puis la reconnexion du MÊME membre, le brouillon n'est plus là 79ms
+     → expected { venueId: 'salle-1', …(2) } to be null
+   ✓ S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > « Quitter ce poste » l'efface aussi (le compte commun se déconnecte) 33ms
+   ✓ couche éteinte : le comportement d'hier > le brouillon survit à tout, comme avant ; le compte qui change l'efface toujours (D345) 14ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  17:47:26
+   Duration  3.94s (transform 1.03s, setup 220ms, collect 1.89s, tests 443ms, environment 966ms, prepare 151ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-draft-owner.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu
+AssertionError: expected 'brouillon-de-A' to be 'rien' // Object.is equality
+
+Expected: "rien"
+Received: "brouillon-de-A"
+
+ ❯ src/staff/staff-draft-owner.test.tsx:80:18
+     78|     await expire(staff);
+     79|     await identifie(b);
+     80|     expect(vu()).toBe("rien");
+       |                  ^
+     81|     expect(draft.lire(SALLE)).toBeNull();
+     82|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > le brouillon écrit PAR B appartient à B : A, qui revient ensuite, ne le trouve pas
+AssertionError: expected { venueId: 'salle-1', …(2) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "guests": "brouillon-de-B",
+  "step": "contact",
+  "venueId": "salle-1",
+}
+
+ ❯ src/staff/staff-draft-owner.test.tsx:100:31
+     98|     await elementAttendu(entree);
+     99|     await identifie(a);
+    100|     expect(draft.lire(SALLE)).toBeNull();
+       |                               ^
+    101|   });
+    102| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx > S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > après « Verrouiller » puis la reconnexion du MÊME membre, le brouillon n'est plus là
+AssertionError: expected { venueId: 'salle-1', …(2) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "guests": "brouillon-de-A",
+  "step": "contact",
+  "venueId": "salle-1",
+}
+
+ ❯ src/staff/staff-draft-owner.test.tsx:111:31
+    109|     await elementAttendu(entree);
+    110|     await identifie(a);
+    111|     expect(draft.lire(SALLE)).toBeNull();
+       |                               ^
+    112|     expect(vu()).toBe("rien");
+    113|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

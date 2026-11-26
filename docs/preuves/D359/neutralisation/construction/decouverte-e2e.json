@@ -1,0 +1,102 @@
+{
+ "N-8": {
+  "libelle": "N-8. ⛔ R-3 — le PIN part dans l'adresse (`#`) — il survit à l'écran qui le montre",
+  "mesures": {
+   "e2e-r61": {
+    "verdict": "ROUGE",
+    "detail": "ok 2 · x 1",
+    "echecs": []
+   },
+   "entree": {
+    "verdict": "ROUGE",
+    "detail": "passés 13 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "H-4": {
+  "libelle": "H-4. ⛔ ME-15 — « Quitter ce poste » ne passe plus par K-16 (déconnexion du compte seule)",
+  "mesures": {
+   "e2e-r61": {
+    "verdict": "ROUGE",
+    "detail": "ok 2 · x 1",
+    "echecs": []
+   },
+   "menu": {
+    "verdict": "ROUGE",
+    "detail": "passés 5 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15)",
+      "message": "AssertionError: expected +0 to be 1 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "V-1": {
+  "libelle": "V-1. ⛔ LA-14 — la lecture refusée n'est plus retentée à l'ouverture du portillon (la liste reste « indisponible »)",
+  "mesures": {
+   "liste": {
+    "verdict": "ROUGE",
+    "detail": "passés 3 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-venues-gate.test.tsx > ⛔ LA-14 — couche allumée, aucune session : la lecture refusée est RETENTÉE à l'ouverture du portillon > la liste passe par « erreur » (le refus), puis, le ",
+      "message": "AssertionError: expected 'error' to be 'ready' // Object.is equality"
+     }
+    ]
+   },
+   "e2e-r61": {
+    "verdict": "ROUGE",
+    "detail": "ok 2 · x 1",
+    "echecs": []
+   }
+  }
+ },
+ "X-1": {
+  "libelle": "X-1. ⛔ R-1 — le portillon est retiré de la garde du PRO : l'application est montée sous une couche allumée (dans le vrai navigateur)",
+  "mesures": {
+   "e2e-r61": {
+    "verdict": "ROUGE",
+    "detail": "ok 1 · x 2",
+    "echecs": []
+   }
+  }
+ },
+ "X-2": {
+  "libelle": "X-2. ⛔ ME-13 — l'enveloppeur ne signale plus le refus : la couche allumée ailleurs ne met personne dehors (dans le vrai navigateur)",
+  "mesures": {
+   "e2e-r61": {
+    "verdict": "ROUGE",
+    "detail": "ok 2 · x 1",
+    "echecs": []
+   }
+  }
+ },
+ "X-3": {
+  "libelle": "X-3. ⛔ S-311 — l'application verrouillée n'est plus masquée NI inerte dans le vrai navigateur",
+  "mesures": {
+   "e2e-r61": {
+    "verdict": "ROUGE",
+    "detail": "ok 1 · x 2",
+    "echecs": []
+   }
+  }
+ },
+ "X-4": {
+  "libelle": "X-4. ⛔ S-309 — le vrai client du personnel est remplacé par un client « couche éteinte » : K-17 n'est jamais lu (dans le vrai navigateur)",
+  "mesures": {
+   "e2e-r61": {
+    "verdict": "ROUGE",
+    "detail": "ok 0 · x 3",
+    "echecs": []
+   }
+  }
+ }
+}

@@ -1,0 +1,169 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-layer-context.test.tsx (20 tests | 3 failed) 3100ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée 115ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115) 88ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > l'état est « inconnu », pas « éteint » ; la garde reste fermée ; « réessayer » relit 31ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > une réponse MAL FORMÉE (un faux client qui rend `undefined`) est une panne, jamais une couche éteinte (D120, D133) 16ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > un 5xx de K-17 est une panne aussi, et un 401 `UNAUTHENTICATED` (impossible : K-17 ne refuse jamais) de même 24ms
+   ✓ ME-12 — une réponse plus ancienne ne l'emporte jamais sur une plus récente > la première lecture de K-17, retenue, revient APRÈS la connexion : elle est jetée, le membre reste adopté 121ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > la connexion rend le PIN à l'APPELANT et ne change aucun état ; l'adoption suit l'acquittement 61ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > ⛔ rien de ce que le fournisseur expose, ni rien du document, ne contient le PIN — AVANT comme APRÈS l'adoption (le test est CALIBRÉ : il le voit quand il y est) 47ms
+   × ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre PAS la garde (LA-19) 95ms
+     → expected 1 to be 2 // Object.is equality
+   × ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'état à « entrée » (jamais « inconnu ») et K-17 est relu UNE fois de plus 1031ms
+     → expected 'active' to be 'entry' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        active
+      </p>
+    </div>
+  </body>
+</html>
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > un 401 passager (la session vit encore) : on retrouve l'application, sans rien démonter de plus 37ms
+   × ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la couche allumée depuis un autre poste pendant une session « éteinte » : l'état passe à « entrée », pas à « éteint » ni « inconnu » (ME-13) 1029ms
+     → expected 'off' to be 'entry' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+    </div>
+  </body>
+</html>
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > jamais une boucle : un refus qui arrive PENDANT une lecture n'en déclenche pas une autre 107ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > « Verrouiller » appelle K-16, passe à « entrée » et le membre ne revient pas tout seul 60ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la session ne la rouvre pas 79ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ « Quitter ce poste » : K-16 d'ABORD, la déconnexion du compte ENSUITE (ME-15) 47ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > un K-16 en échec est IGNORÉ : la déconnexion du compte a lieu quand même 48ms
+   ✓ un changement de compte repart de zéro (LA-23) > après la déconnexion du compte, l'état est « inactif » et K-17 n'est pas relu 30ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > la couche éteinte s'ouvre : « éteint », sans promesse ni autre appel 16ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > une valeur directe MAL FORMÉE est une panne, jamais une couche éteinte 16ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Start at  17:49:39
+   Duration  6.74s (transform 1.12s, setup 220ms, collect 2.03s, tests 3.10s, environment 961ms, prepare 162ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-layer-context.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre PAS la garde (LA-19)
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/staff/staff-layer-context.test.tsx:156:36
+    154|       await new Promise<void>((resolve) => setTimeout(resolve, 20));
+    155|     });
+    156|     expect(staff.count("session")).toBe(2);
+       |                                    ^
+    157|     expect(layer.gateOpen).toBe(false);
+    158|     expect(layer.member).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'état à « entrée » (jamais « inconnu ») et K-17 est relu UNE fois de plus
+AssertionError: expected 'active' to be 'entry' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        active
+      </p>
+    </div>
+  </body>
+</html>
+
+Expected: "entry"
+Received: "active"
+
+ ❯ src/staff/staff-layer-context.test.tsx:177:41
+    175|       await auth.api.authedRequest("/pro/venues").catch(() => undefine…
+    176|     });
+    177|     await waitFor(() => expect(phase()).toBe("entry"));
+       |                                         ^
+    178|     await new Promise<void>((resolve) => setTimeout(resolve, 20));
+    179|     expect(phase()).toBe("entry");
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la couche allumée depuis un autre poste pendant une session « éteinte » : l'état passe à « entrée », pas à « éteint » ni « inconnu » (ME-13)
+AssertionError: expected 'off' to be 'entry' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+    </div>
+  </body>
+</html>
+
+Expected: "entry"
+Received: "off"
+
+ ❯ src/staff/staff-layer-context.test.tsx:198:41
+    196|       await auth.api.authedRequest("/pro/venues").catch(() => undefine…
+    197|     });
+    198|     await waitFor(() => expect(phase()).toBe("entry"));
+       |                                         ^
+    199|     expect(layer.entryKind).toBe("password");
+    200|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

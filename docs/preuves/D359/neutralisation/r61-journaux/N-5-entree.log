@@ -1,0 +1,52 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-entry-screen.test.tsx (14 tests | 1 failed) 952ms
+   × l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11) 135ms
+     → expected 'email' to be 'text' // Object.is equality
+   ✓ l'écran « Profil du personnel » > ⛔ n'a ni titre, ni libellé, ni bouton en commun avec la connexion du compte commun (ME-11), en français comme en arabe 1ms
+   ✓ l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-302) 100ms
+   ✓ l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : jamais de validation native) 47ms
+   ✓ l'écran « Profil du personnel » > un poste RECONNU (des membres déjà vus) voit le même écran du mot de passe tant que le lot b n'est pas livré (S-310) 31ms
+   ✓ ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > identifiants refusés : le message UNIQUE du catalogue ; limite de débit : le sien ; panne : le sien 202ms
+   ✓ ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > ⛔ un compte inconnu, un mauvais mot de passe : le MÊME message à l'octet près (R-3 de D341) 92ms
+   ✓ ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi 47ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > le PIN est montré à l'écran du secret : chiffres de gauche à droite même en page arabe, UN seul bouton, aucun bouton copier 51ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique, ni dans un stockage 59ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > un membre qui a déjà un PIN valable n'en voit pas : l'application s'ouvre tout de suite 29ms
+   ✓ « Quitter ce poste » depuis l'écran d'identification (P8, ME-15) > K-16 est tenté, puis le compte commun est déconnecté 45ms
+   ✓ le gabarit de l'écran du secret ne se confond pas avec un champ > le secret n'est jamais dans un champ de saisie (un gestionnaire de mots de passe ne le voit pas) 50ms
+   ✓ le gabarit de l'écran du secret ne se confond pas avec un champ > le formulaire ne retient pas de mot de passe après un refus (le champ est conservé tel que saisi : un refus n'efface rien d'autre que le secret) 59ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  17:42:36
+   Duration  4.60s (transform 1.05s, setup 230ms, collect 1.94s, tests 952ms, environment 1.06s, prepare 185ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-entry-screen.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+AssertionError: expected 'email' to be 'text' // Object.is equality
+
+Expected: "text"
+Received: "email"
+
+ ❯ src/staff/staff-entry-screen.test.tsx:38:22
+     36|     await ouvreEntree();
+     37|     const nom = screen.getByLabelText(T.entry.accountName) as HTMLInpu…
+     38|     expect(nom.type).toBe("text");
+       |                      ^
+     39|     expect(nom.getAttribute("autocomplete")).toBe("username");
+     40|     expect(nom.required).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

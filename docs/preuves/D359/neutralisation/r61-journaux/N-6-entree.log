@@ -1,0 +1,319 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-entry-screen.test.tsx (14 tests | 1 failed) 2015ms
+   ✓ l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11) 98ms
+   ✓ l'écran « Profil du personnel » > ⛔ n'a ni titre, ni libellé, ni bouton en commun avec la connexion du compte commun (ME-11), en français comme en arabe 1ms
+   ✓ l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-302) 109ms
+   × l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : jamais de validation native) 1087ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Nom de compte ou mot de passe incorrect. Après plusieurs échecs, la connexion est suspendue 15 minutes.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_4_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_4_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_5_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_5_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ l'écran « Profil du personnel » > un poste RECONNU (des membres déjà vus) voit le même écran du mot de passe tant que le lot b n'est pas livré (S-310) 34ms
+   ✓ ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > identifiants refusés : le message UNIQUE du catalogue ; limite de débit : le sien ; panne : le sien 229ms
+   ✓ ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > ⛔ un compte inconnu, un mauvais mot de passe : le MÊME message à l'octet près (R-3 de D341) 93ms
+   ✓ ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi 78ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > le PIN est montré à l'écran du secret : chiffres de gauche à droite même en page arabe, UN seul bouton, aucun bouton copier 66ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique, ni dans un stockage 70ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > un membre qui a déjà un PIN valable n'en voit pas : l'application s'ouvre tout de suite 52ms
+   ✓ « Quitter ce poste » depuis l'écran d'identification (P8, ME-15) > K-16 est tenté, puis le compte commun est déconnecté 33ms
+   ✓ le gabarit de l'écran du secret ne se confond pas avec un champ > le secret n'est jamais dans un champ de saisie (un gestionnaire de mots de passe ne le voit pas) 29ms
+   ✓ le gabarit de l'écran du secret ne se confond pas avec un champ > le formulaire ne retient pas de mot de passe après un refus (le champ est conservé tel que saisi : un refus n'efface rien d'autre que le secret) 31ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  17:42:43
+   Duration  5.71s (transform 1.09s, setup 227ms, collect 1.99s, tests 2.02s, environment 1.01s, prepare 160ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-entry-screen.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : jamais de validation native)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Nom de compte ou mot de passe incorrect. Après plusieurs échecs, la connexion est suspendue 15 minutes.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_4_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_4_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_5_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_5_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

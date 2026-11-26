@@ -1,0 +1,106 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-layer-context.test.tsx (20 tests | 1 failed) 1080ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée 123ms
+   × la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115) 105ms
+     → expected 1 to be +0 // Object.is equality
+     → 2 avertissement(s) de console dans un fichier NON exempté.
+  · An update to StaffLayerProvider inside a test was not wrapped in act(...).
+  · An update to StaffLayerProvider inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > l'état est « inconnu », pas « éteint » ; la garde reste fermée ; « réessayer » relit 29ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > une réponse MAL FORMÉE (un faux client qui rend `undefined`) est une panne, jamais une couche éteinte (D120, D133) 14ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > un 5xx de K-17 est une panne aussi, et un 401 `UNAUTHENTICATED` (impossible : K-17 ne refuse jamais) de même 47ms
+   ✓ ME-12 — une réponse plus ancienne ne l'emporte jamais sur une plus récente > la première lecture de K-17, retenue, revient APRÈS la connexion : elle est jetée, le membre reste adopté 127ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > la connexion rend le PIN à l'APPELANT et ne change aucun état ; l'adoption suit l'acquittement 62ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > ⛔ rien de ce que le fournisseur expose, ni rien du document, ne contient le PIN — AVANT comme APRÈS l'adoption (le test est CALIBRÉ : il le voit quand il y est) 31ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre PAS la garde (LA-19) 63ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'état à « entrée » (jamais « inconnu ») et K-17 est relu UNE fois de plus 61ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > un 401 passager (la session vit encore) : on retrouve l'application, sans rien démonter de plus 17ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la couche allumée depuis un autre poste pendant une session « éteinte » : l'état passe à « entrée », pas à « éteint » ni « inconnu » (ME-13) 14ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > jamais une boucle : un refus qui arrive PENDANT une lecture n'en déclenche pas une autre 108ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > « Verrouiller » appelle K-16, passe à « entrée » et le membre ne revient pas tout seul 61ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la session ne la rouvre pas 63ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ « Quitter ce poste » : K-16 d'ABORD, la déconnexion du compte ENSUITE (ME-15) 46ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > un K-16 en échec est IGNORÉ : la déconnexion du compte a lieu quand même 50ms
+   ✓ un changement de compte repart de zéro (LA-23) > après la déconnexion du compte, l'état est « inactif » et K-17 n'est pas relu 28ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > la couche éteinte s'ouvre : « éteint », sans promesse ni autre appel 14ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > une valeur directe MAL FORMÉE est une panne, jamais une couche éteinte 10ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  17:40:19
+   Duration  4.83s (transform 1.11s, setup 223ms, collect 2.01s, tests 1.08s, environment 1.06s, prepare 160ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-layer-context.test.tsx
+
+stderr | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115)
+An update to StaffLayerProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115)
+An update to StaffLayerProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115)
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/staff/staff-layer-context.test.tsx:52:36
+     50|     await waitFor(() => expect(phase()).toBe("idle"));
+     51|     await new Promise<void>((resolve) => setTimeout(resolve, 30));
+     52|     expect(admin.count("session")).toBe(0);
+       |                                    ^
+     53|   });
+     54| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115)
+Error: 2 avertissement(s) de console dans un fichier NON exempté.
+  · An update to StaffLayerProvider inside a test was not wrapped in act(...).
+  · An update to StaffLayerProvider inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

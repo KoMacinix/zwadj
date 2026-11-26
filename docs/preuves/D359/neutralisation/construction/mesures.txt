@@ -1,0 +1,51 @@
+def _pro(fichier: str) -> list[str]:
+    return _vitest("@zwadj/pro", fichier)
+
+
+MESURES = {
+    # ── unitaires : l'app Pro (`@zwadj/pro`, jsdom).
+    "etat": _pro("src/staff/staff-layer-state.test.ts"),
+    "erreurs": _pro("src/staff/staff-errors.test.ts"),
+    "refus": _pro("src/staff/staff-refusal.test.ts"),
+    "defaut": _pro("src/staff/staff-default-client.test.ts"),
+    "contexte": _pro("src/staff/staff-layer-context.test.tsx"),
+    "garde": _pro("src/staff/staff-gate.test.tsx"),
+    "entree": _pro("src/staff/staff-entry-screen.test.tsx"),
+    "secret": _pro("src/staff/staff-secret-screen.test.tsx"),
+    "mdp": _pro("src/staff/staff-password-form.test.tsx"),
+    "menu": _pro("src/staff/staff-session-menu.test.tsx"),
+    "propriete": _pro("src/staff/staff-draft-owner.test.tsx"),
+    "liste": _pro("src/staff/staff-venues-gate.test.tsx"),
+    "catalogue": _pro("src/staff/staff-catalog.test.ts"),
+    "sources": _pro("src/staff/staff-source-guard.test.ts"),
+    # ── un test EXISTANT : le brouillon du parcours sur place (D345) — le lot en change le fournisseur.
+    "brouillon": _pro("src/dashboard/walkin-draft.test.tsx"),
+    # ── la spec e2e (`--e2e`) : le navigateur réel ; lue par le lecteur Playwright (D323, D347). Les cibles du navigateur mutent le code de l'APPLICATION, jamais la spec.
+    "e2e-r61": ["pnpm", "--filter", "@zwadj/e2e", "exec", "playwright", "test", "specs/r61-portillon-personnel.e2e.ts", "--reporter=list"],
+}
+MESURES_INT: set[str] = set()
+MESURES_E2E = {"e2e-r61"}
+MODE = {nom: ("e2e" if nom in MESURES_E2E else "vitest") for nom in MESURES}
+AVEC_INT = "--int" in sys.argv
+AVEC_E2E = "--e2e" in sys.argv
+
+ETAT = "apps/pro/src/staff/staff-layer-state.ts"
+ERREURS = "apps/pro/src/staff/staff-errors.ts"
+REFUS = "apps/pro/src/staff/staff-refusal.ts"
+DEFAUT = "apps/pro/src/staff/staff-default-client.ts"
+SETUP = "apps/pro/src/test-setup.ts"
+CONTEXTE = "apps/pro/src/staff/staff-layer-context.tsx"
+GARDE = "apps/pro/src/staff/staff-gate.tsx"
+ENTREE = "apps/pro/src/staff/staff-entry-screen.tsx"
+SECRET = "apps/pro/src/staff/staff-secret-screen.tsx"
+MDP = "apps/pro/src/staff/staff-password-form.tsx"
+DIALOGUE = "apps/pro/src/staff/staff-password-dialog.tsx"
+REQUIRE_PRO = "apps/pro/src/auth/require-pro.tsx"
+AUTH = "apps/pro/src/auth/auth-context.tsx"
+ENTETE = "apps/pro/src/shell/pro-header.tsx"
+BROUILLON = "apps/pro/src/dashboard/walkin-draft-context.tsx"
+FOURNISSEUR = "apps/pro/src/shell/pro-venues-context.tsx"
+APP = "apps/pro/src/App.tsx"
+CATALOGUE_FR = "packages/i18n/messages/fr.json"
+CATALOGUE_AR = "packages/i18n/messages/ar.json"
+

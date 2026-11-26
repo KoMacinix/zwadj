@@ -1,0 +1,94 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-layer-state.test.ts (39 tests | 1 failed) 22ms
+   ✓ les états de départ > sans compte PRO, le portillon est « inactif » : il ne lit rien et ne s'ouvre pas 2ms
+   ✓ les états de départ > avec un compte PRO, il part de « chargement » : aucun enfant (ME-16) 0ms
+   ✓ les états de départ > un changement de compte repart de zéro : l'état d'un compte n'appartient qu'à lui (MD-ADM-10, LA-23) 1ms
+   × les états de départ > le MÊME compte relu ne remet rien à zéro 12ms
+     → expected { ownerId: 'compte-1', …(7) } to be { ownerId: 'compte-1', …(7) } // Object.is equality
+   ✓ les états de départ > la déconnexion du compte rend le portillon « inactif » 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > couche éteinte : « éteint », la garde est ouverte, aucun membre 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > couche allumée, aucun membre, aucun poste reconnu : l'écran du mot de passe 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > couche allumée, aucun membre, des membres reconnus : l'état « PIN » (S-310 : le lot a lui rend l'écran du mot de passe, le lot b le sien) 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > un membre sans rien à changer : « actif », la garde est ouverte 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > un membre dont le mot de passe est à changer : « changement obligatoire », la garde reste FERMÉE 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > ⛔ UNE PANNE DE K-17 N'EST JAMAIS LUE « ÉTEINT » : l'état « inconnu », la garde reste fermée (S-295, R-5) 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > une panne après une couche éteinte la FERME : on ne reste pas ouvert sur une panne 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > une relecture nouvelle, après « inconnu », repart de « chargement » (retry) 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > une lecture qui ne dit pas « allumée » et rend un membre n'invente pas de couche : « éteint », sans membre 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > un membre actif est mis hors de l'application : « entrée », sans membre, et l'application reste MONTÉE (S-311) 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > couche éteinte puis allumée depuis un autre poste : le refus fait passer à « entrée », jamais « éteint » (ME-13) 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > pendant le chargement ou une panne, un refus ne change rien (il n'y a rien à fermer) 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans l'état 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > la lecture qui suit rend le MÊME membre : on retrouve l'application (le 401 était passager), même époque 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > la lecture qui suit rend un AUTRE membre (une autre fenêtre) : on n'adopte PAS, il faut s'identifier (ME-4) 0ms
+   ✓ l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > le premier membre adopté : actif, même époque 0ms
+   ✓ l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > un membre dont le mot de passe est à changer : « changement obligatoire » 0ms
+   ✓ l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > ⛔ UN AUTRE MEMBRE prend la place : l'époque AVANCE (l'application est remontée, la saisie du précédent ne survit pas) 0ms
+   ✓ l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > LE MÊME membre qui revient : l'époque ne bouge pas (tout reprend, DR5) 0ms
+   ✓ « Verrouiller » (le geste voulu, P8, S-313) > met dehors, remonte l'application à la prochaine ouverture (l'époque avance) et EMPÊCHE qu'une lecture rende l'accès sans identification 0ms
+   ✓ « Verrouiller » (le geste voulu, P8, S-313) > l'identification de nouveau (adoption) lève le verrou 0ms
+   ✓ « Verrouiller » (le geste voulu, P8, S-313) > sans session ouverte (chargement, entrée, panne), il ne change rien 0ms
+   ✓ une lecture qui arrive pendant qu'un secret est à l'écran n'adopte PAS le membre (ME-1, LA-19) > « retenir » : le membre rendu par K-17 ne rouvre pas la garde tant que l'écran du secret n'a pas été acquitté 0ms
+   ✓ une lecture qui arrive pendant qu'un secret est à l'écran n'adopte PAS le membre (ME-1, LA-19) > sans « retenir », la même lecture adopte (c'est le démarrage d'une page rechargée avec une session vivante) 0ms
+   ✓ ce que la garde garde MONTÉ (S-311) > avant d'avoir jamais montré l'application, une entrée ou un changement obligatoire n'en monte aucun enfant 0ms
+   ✓ ce que la garde garde MONTÉ (S-311) > une fois montrée, l'application reste montée sous une entrée, un changement obligatoire ou une panne 0ms
+   ✓ ce que la garde garde MONTÉ (S-311) > un autre compte ne garde rien de l'application du précédent 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > le propriétaire DÉPEND du compte, du membre et de l'époque — et de rien d'autre 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ deux comptes communs, le MÊME membre et la même époque : deux propriétaires (le brouillon d'un compte n'est jamais rendu à un autre, D345) 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ le 401 (et plus tard l'inactivité) NE change PAS le propriétaire : le même membre retrouve son brouillon (DR5) 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ un AUTRE membre qui s'identifie change le propriétaire : le brouillon du précédent ne lui est pas rendu 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > couche éteinte : le propriétaire est celui du compte seul, et il ne bouge pas (l'application est celle d'hier) 0ms
+   ✓ l'horloge des opérations (ME-12) : une réponse plus ancienne ne l'emporte jamais sur une plus récente > une opération démarrée plus tard rend la précédente périmée 0ms
+   ✓ l'horloge des opérations (ME-12) : une réponse plus ancienne ne l'emporte jamais sur une plus récente > deux horloges sont indépendantes (aucun état partagé de module) 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 38 passed (39)
+   Start at  17:37:43
+   Duration  1.77s (transform 107ms, setup 219ms, collect 49ms, tests 22ms, environment 1.02s, prepare 184ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-layer-state.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-layer-state.test.ts > les états de départ > le MÊME compte relu ne remet rien à zéro
+AssertionError: expected { ownerId: 'compte-1', …(7) } to be { ownerId: 'compte-1', …(7) } // Object.is equality
+
+- Expected
++ Received
+
+  {
+    "epoch": 0,
+    "knownMembers": [],
+-   "lastMemberId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+-   "member": {
+-     "accountName": "Amine",
+-     "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+-     "mustChangePassword": false,
+-     "role": "MANAGER",
+-   },
++   "lastMemberId": null,
++   "member": null,
+    "ownerId": "compte-1",
+-   "phase": "active",
+-   "shown": true,
++   "phase": "loading",
++   "shown": false,
+    "sticky": false,
+  }
+
+ ❯ src/staff/staff-layer-state.test.ts:52:81
+     50|   it("le MÊME compte relu ne remet rien à zéro", () => {
+     51|     const connecte = after({ type: "read", dto: stateDto({ member: A }…
+     52|     expect(staffLayerReducer(connecte, { type: "owner", ownerId: "comp…
+       |                                                                                 ^
+     53|   });
+     54|   it("la déconnexion du compte rend le portillon « inactif »", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

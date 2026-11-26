@@ -1,0 +1,15 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-entry-screen.test.tsx (14 tests) 985ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  17:35:50
+   Duration  4.90s (transform 1.19s, setup 258ms, collect 2.12s, tests 985ms, environment 1.10s, prepare 178ms)
+
+

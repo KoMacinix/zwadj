@@ -1,0 +1,59 @@
+empreinte du harnais (sha256) : 1f9fb7208fe4645032bd77b392f6a9a028efd673cdec79e98bcdc2f374e731cf  (neutralize-r61.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `2441c31`) :
+  contrôle R-2 ✓ 56 fichier(s) modifié(s) ou nouveau(x) depuis `2441c31` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 99 déclarées · 7 jouées · 0 non jouée(s) (sans --int) · 4 mesure(s) distincte(s) · 7 fichier(s) muté(s)
+  pré-vol e2e-r61 : code 0 · ok 3 · x 0
+  pré-vol entree : code 0 · passés 14 · en échec 0
+  pré-vol liste : code 0 · passés 4 · en échec 0
+  pré-vol menu : code 0 · passés 6 · en échec 0
+■ N-8. ⛔ R-3 — le PIN part dans l'adresse (`#`) — il survit à l'écran qui le montre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r61] code 1 · ROUGE — ok 2 · x 1
+   [entree] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  src/staff/staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ H-4. ⛔ ME-15 — « Quitter ce poste » ne passe plus par K-16 (déconnexion du compte seule)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [e2e-r61] code 1 · ROUGE — ok 2 · x 1
+   [menu] code 1 · ROUGE — passés 5 · en échec 1
+      FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15)
+         ↳ AssertionError: expected +0 to be 1 // Object.is equality
+■ V-1. ⛔ LA-14 — la lecture refusée n'est plus retentée à l'ouverture du portillon (la liste reste « indisponible »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [liste] code 1 · ROUGE — passés 3 · en échec 1
+      FAIL  src/staff/staff-venues-gate.test.tsx > ⛔ LA-14 — couche allumée, aucune session : la lecture refusée est RETENTÉE à l'ouverture du portillon > la liste passe par « erreur » (le refus), puis, le 
+         ↳ AssertionError: expected 'error' to be 'ready' // Object.is equality
+   [e2e-r61] code 1 · ROUGE — ok 2 · x 1
+■ X-1. ⛔ R-1 — le portillon est retiré de la garde du PRO : l'application est montée sous une couche allumée (dans le vrai navigateur)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [e2e-r61] code 1 · ROUGE — ok 1 · x 2
+■ X-2. ⛔ ME-13 — l'enveloppeur ne signale plus le refus : la couche allumée ailleurs ne met personne dehors (dans le vrai navigateur)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r61] code 1 · ROUGE — ok 2 · x 1
+■ X-3. ⛔ S-311 — l'application verrouillée n'est plus masquée NI inerte dans le vrai navigateur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r61] code 1 · ROUGE — ok 1 · x 2
+■ X-4. ⛔ S-309 — le vrai client du personnel est remplacé par un client « couche éteinte » : K-17 n'est jamais lu (dans le vrai navigateur)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r61] code 1 · ROUGE — ok 0 · x 3
+  empreintes : 19 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 7 cible(s) jouée(s) sur 99, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+CODE=0

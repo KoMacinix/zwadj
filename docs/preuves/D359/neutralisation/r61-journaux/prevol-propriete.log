@@ -1,0 +1,15 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-draft-owner.test.tsx (6 tests) 391ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  17:36:29
+   Duration  4.07s (transform 1.07s, setup 227ms, collect 1.97s, tests 391ms, environment 1.03s, prepare 159ms)
+
+

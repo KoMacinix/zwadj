@@ -1,0 +1,140 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-draft-owner.test.tsx (6 tests | 5 failed) 420ms
+   × ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu 168ms
+     → expected 'brouillon-de-A' to be 'rien' // Object.is equality
+   ✓ ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > contre-épreuve : le MÊME membre qui s'identifie de nouveau retrouve son brouillon (DR5) 53ms
+   × ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > le brouillon écrit PAR B appartient à B : A, qui revient ensuite, ne le trouve pas 85ms
+     → expected { venueId: 'salle-1', …(2) } to be null
+   × S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > après « Verrouiller » puis la reconnexion du MÊME membre, le brouillon n'est plus là 69ms
+     → expected { venueId: 'salle-1', …(2) } to be null
+   × S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > « Quitter ce poste » l'efface aussi (le compte commun se déconnecte) 32ms
+     → expected { venueId: 'salle-1', …(2) } to be null
+   × couche éteinte : le comportement d'hier > le brouillon survit à tout, comme avant ; le compte qui change l'efface toujours (D345) 12ms
+     → expected { venueId: 'salle-1', …(2) } to be null
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  17:47:20
+   Duration  3.93s (transform 1.05s, setup 221ms, collect 1.88s, tests 420ms, environment 976ms, prepare 162ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-draft-owner.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu
+AssertionError: expected 'brouillon-de-A' to be 'rien' // Object.is equality
+
+Expected: "rien"
+Received: "brouillon-de-A"
+
+ ❯ src/staff/staff-draft-owner.test.tsx:80:18
+     78|     await expire(staff);
+     79|     await identifie(b);
+     80|     expect(vu()).toBe("rien");
+       |                  ^
+     81|     expect(draft.lire(SALLE)).toBeNull();
+     82|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > le brouillon écrit PAR B appartient à B : A, qui revient ensuite, ne le trouve pas
+AssertionError: expected { venueId: 'salle-1', …(2) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "guests": "brouillon-de-B",
+  "step": "contact",
+  "venueId": "salle-1",
+}
+
+ ❯ src/staff/staff-draft-owner.test.tsx:100:31
+     98|     await elementAttendu(entree);
+     99|     await identifie(a);
+    100|     expect(draft.lire(SALLE)).toBeNull();
+       |                               ^
+    101|   });
+    102| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx > S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > après « Verrouiller » puis la reconnexion du MÊME membre, le brouillon n'est plus là
+AssertionError: expected { venueId: 'salle-1', …(2) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "guests": "brouillon-de-A",
+  "step": "contact",
+  "venueId": "salle-1",
+}
+
+ ❯ src/staff/staff-draft-owner.test.tsx:111:31
+    109|     await elementAttendu(entree);
+    110|     await identifie(a);
+    111|     expect(draft.lire(SALLE)).toBeNull();
+       |                               ^
+    112|     expect(vu()).toBe("rien");
+    113|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx > S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > « Quitter ce poste » l'efface aussi (le compte commun se déconnecte)
+AssertionError: expected { venueId: 'salle-1', …(2) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "guests": "brouillon-de-A",
+  "step": "contact",
+  "venueId": "salle-1",
+}
+
+ ❯ src/staff/staff-draft-owner.test.tsx:120:31
+    118|     await act(async () => layer.leave());
+    119|     await waitFor(() => expect(layer.phase).toBe("idle"));
+    120|     expect(draft.lire(SALLE)).toBeNull();
+       |                               ^
+    121|   });
+    122| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/staff/staff-draft-owner.test.tsx > couche éteinte : le comportement d'hier > le brouillon survit à tout, comme avant ; le compte qui change l'efface toujours (D345)
+AssertionError: expected { venueId: 'salle-1', …(2) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "guests": "brouillon-sans-couche",
+  "step": "contact",
+  "venueId": "salle-1",
+}
+
+ ❯ src/staff/staff-draft-owner.test.tsx:132:31
+    130|     expect(draft.lire(SALLE)?.guests).toBe("brouillon-sans-couche");
+    131|     await act(async () => auth.logout());
+    132|     expect(draft.lire(SALLE)).toBeNull();
+       |                               ^
+    133|   });
+    134| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+

@@ -1,0 +1,141 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > l'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-password-form.test.tsx (12 tests | 1 failed) 1700ms
+   ✓ le changement OBLIGATOIRE > l'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert 127ms
+   ✓ le changement OBLIGATOIRE > champs natifs : `required`, `autocomplete` « current-password » puis « new-password » (D32) 41ms
+   × le changement OBLIGATOIRE > la confirmation qui ne correspond pas est refusée à l'écran, SANS appel du serveur 1088ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              class="state-panel staff-secret"
+            >
+              <h1>
+                Voici votre code PIN
+              </h1>
+              <p>
+                Notez-le maintenant : il ne sera plus affiché.
+              </p>
+              <p
+                class="staff-secret-value"
+                dir="ltr"
+              >
+                7391
+              </p>
+              <button
+                class="btn btn-accent"
+                type="button"
+              >
+                Je l'ai noté
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ le changement OBLIGATOIRE > un nouveau mot de passe qui ne suit pas la politique est refusé à l'écran avec le message du catalogue 45ms
+   ✓ le changement OBLIGATOIRE > ⛔ le mot de passe actuel faux, un mot de passe identique à l'ancien : des REFUS avec leur message, jamais « indisponible » 87ms
+   ✓ le changement OBLIGATOIRE > une panne et une limite de débit se lisent à part (ME-6) 61ms
+   ✓ le changement OBLIGATOIRE > réussi, avec un PIN déjà valable : l'application s'ouvre tout de suite 58ms
+   ✓ le changement OBLIGATOIRE > réussi, le serveur rend un PIN neuf : l'écran du secret d'abord, l'application APRÈS « Je l'ai noté » ; le PIN disparaît 82ms
+   ✓ le changement OBLIGATOIRE > un double envoi ne part qu'UNE fois (le mot de passe actuel n'est pas consommé deux fois) 46ms
+   ✓ le changement VOLONTAIRE (la boîte de dialogue du menu) > c'est une boîte de dialogue modale, nommée, avec les mêmes champs 16ms
+   ✓ le changement VOLONTAIRE (la boîte de dialogue du menu) > réussi : le message de succès, puis « Fermer » ; le mot de passe a changé côté serveur 30ms
+   ✓ le changement VOLONTAIRE (la boîte de dialogue du menu) > « Annuler » ferme sans rien envoyer 15ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  17:44:37
+   Duration  5.20s (transform 1.05s, setup 218ms, collect 1.90s, tests 1.70s, environment 957ms, prepare 154ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-password-form.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > la confirmation qui ne correspond pas est refusée à l'écran, SANS appel du serveur
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              class="state-panel staff-secret"
+            >
+              <h1>
+                Voici votre code PIN
+              </h1>
+              <p>
+                Notez-le maintenant : il ne sera plus affiché.
+              </p>
+              <p
+                class="staff-secret-value"
+                dir="ltr"
+              >
+                7391
+              </p>
+              <button
+                class="btn btn-accent"
+                type="button"
+              >
+                Je l'ai noté
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

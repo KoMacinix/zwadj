@@ -1,0 +1,53 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-gate.test.tsx (12 tests | 1 failed) 726ms
+   ✓ ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application 144ms
+   ✓ R-1, ME-7 — couche éteinte : l'application d'hier, exactement > le DOM rendu est celui de l'application SEULE : aucun élément de plus, aucun conteneur, aucun attribut 29ms
+   ✓ ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu 111ms
+   ✓ couche allumée, aucune session : un pro n'atteint rien de l'application > l'écran « Profil du personnel » s'affiche, AUCUN enfant n'est monté (ni caché) 33ms
+   ✓ couche allumée, aucune session : un pro n'atteint rien de l'application > une session de personnel restaurée (page rechargée) ouvre l'application 30ms
+   ✓ couche allumée, aucune session : un pro n'atteint rien de l'application > un membre dont le mot de passe est à changer atteint l'écran de changement, jamais l'application 25ms
+   × S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué (display: none) et inerte 52ms
+     → expected false to be true // Object.is equality
+   ✓ S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est copié dans l'écran d'identification 55ms
+   ✓ S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la même valeur (DR5) 97ms
+   ✓ S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précédent a disparu (S-299, R-4) 54ms
+   ✓ ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche ; après l'allumage ailleurs, le prochain appel refusé met dehors — « Profil du personnel », rien d'une panne 44ms
+   ✓ P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté » 48ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  17:41:02
+   Duration  4.41s (transform 1.09s, setup 223ms, collect 1.97s, tests 726ms, environment 1.04s, prepare 165ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-gate.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué (display: none) et inerte
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-gate.test.tsx:125:42
+    123|     const masque = elementPresent(app).parentElement as HTMLElement;
+    124|     expect(getComputedStyle(masque).display).toBe("none");
+    125|     expect(masque.hasAttribute("inert")).toBe(true);
+       |                                          ^
+    126|     expect(masque.hasAttribute("hidden")).toBe(true);
+    127|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

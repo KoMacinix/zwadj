@@ -1,0 +1,1843 @@
+{
+ "S-1": {
+  "libelle": "S-1. ⛔ S-295 — une PANNE de K-17 est lue « couche éteinte » (la garde s'ouvre sur une panne)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 33 · en échec 5",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > la lecture de K-17 (ME-7, R-5) > ⛔ UNE PANNE DE K-17 N'EST JAMAIS LUE « ÉTEINT » : l'état « inconnu », la garde reste fermée (S-295, R-5)",
+      "message": "AssertionError: expected 'off' to be 'unknown' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > la lecture de K-17 (ME-7, R-5) > une panne après une couche éteinte la FERME : on ne reste pas ouvert sur une panne",
+      "message": "AssertionError: expected 'off' to be 'unknown' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > la lecture de K-17 (ME-7, R-5) > une relecture nouvelle, après « inconnu », repart de « chargement » (retry)",
+      "message": "AssertionError: expected 'off' to be 'loading' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > pendant le chargement ou une panne, un refus ne change rien (il n'y a rien à fermer)",
+      "message": "AssertionError: expected 'entry' to be 'unknown' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > ce que la garde garde MONTÉ (S-311) > avant d'avoir jamais montré l'application, une entrée ou un changement obligatoire n'en monte aucun enfant",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-2": {
+  "libelle": "S-2. ⛔ S-295 — la garde est ouverte pendant l'état « inconnu »",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 35 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > la lecture de K-17 (ME-7, R-5) > ⛔ UNE PANNE DE K-17 N'EST JAMAIS LUE « ÉTEINT » : l'état « inconnu », la garde reste fermée (S-295, R-5)",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > la lecture de K-17 (ME-7, R-5) > une panne après une couche éteinte la FERME : on ne reste pas ouvert sur une panne",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > ce que la garde garde MONTÉ (S-311) > avant d'avoir jamais montré l'application, une entrée ou un changement obligatoire n'en monte aucun enfant",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-3": {
+  "libelle": "S-3. ⛔ ME-13 — un refus de session n'est pas lu quand la couche est « éteinte » (allumée depuis un autre poste, rien ne met dehors)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > couche éteinte puis allumée depuis un autre poste : le refus fait passer à « entrée », jamais ",
+      "message": "AssertionError: expected 'off' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-4": {
+  "libelle": "S-4. ⛔ R-4, S-313 — un AUTRE membre qui prend la place ne fait pas avancer l'époque (l'application n'est pas remontée)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > ⛔ UN AUTRE MEMBRE prend la place : l'époque AVANCE (l'application est remontée, la saisi",
+      "message": "AssertionError: expected +0 to be 1 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-5": {
+  "libelle": "S-5. ⛔ DR5 — LE MÊME membre qui revient fait avancer l'époque (sa saisie serait perdue)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 34 · en échec 4",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > la lecture qui suit rend le MÊME membre : on retrouve l'application (le 401 était passager), m",
+      "message": "AssertionError: expected 2 to be 1 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > le premier membre adopté : actif, même époque",
+      "message": "AssertionError: expected 1 to be +0 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > LE MÊME membre qui revient : l'époque ne bouge pas (tout reprend, DR5)",
+      "message": "AssertionError: expected 2 to be 1 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ le 401 (et plus tard l'inactivité) NE change PAS le propriétai",
+      "message": "AssertionError: expected 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' to be 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-6": {
+  "libelle": "S-6. ⛔ S-313 — « Verrouiller » ne fait pas avancer l'époque (le brouillon et la saisie survivent au geste voulu)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 36 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > « Verrouiller » (le geste voulu, P8, S-313) > met dehors, remonte l'application à la prochaine ouverture (l'époque avance) et EMPÊCHE qu'une lecture rende l",
+      "message": "AssertionError: expected +0 to be 1 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > le propriétaire DÉPEND du compte, du membre et de l'époque — et ",
+      "message": "AssertionError: expected 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' not to be 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-7": {
+  "libelle": "S-7. ⛔ P8 — « Verrouiller » ne pose pas le verrou voulu (une lecture qui voit encore la session rend l'accès)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > « Verrouiller » (le geste voulu, P8, S-313) > met dehors, remonte l'application à la prochaine ouverture (l'époque avance) et EMPÊCHE qu'une lecture rende l",
+      "message": "AssertionError: expected 'active' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-8": {
+  "libelle": "S-8. ⛔ P8 — le verrou voulu est ignoré à la lecture",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > « Verrouiller » (le geste voulu, P8, S-313) > met dehors, remonte l'application à la prochaine ouverture (l'époque avance) et EMPÊCHE qu'une lecture rende l",
+      "message": "AssertionError: expected 'active' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-9": {
+  "libelle": "S-9. ⛔ LA-19, ME-1 — un secret à l'écran n'empêche plus une lecture d'adopter le membre (la garde démonte l'écran du PIN)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > une lecture qui arrive pendant qu'un secret est à l'écran n'adopte PAS le membre (ME-1, LA-19) > « retenir » : le membre rendu par K-17 ne rouvre pas la gar",
+      "message": "AssertionError: expected 'active' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-10": {
+  "libelle": "S-10. ⛔ ME-4 — une lecture qui rend un AUTRE membre l'adopte sans identification",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > la lecture qui suit rend un AUTRE membre (une autre fenêtre) : on n'adopte PAS, il faut s'iden",
+      "message": "AssertionError: expected 'active' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-11": {
+  "libelle": "S-11. ⛔ R-4 — le propriétaire du brouillon ne dépend plus de l'époque",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > le propriétaire DÉPEND du compte, du membre et de l'époque — et ",
+      "message": "AssertionError: expected 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' not to be 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-12": {
+  "libelle": "S-12. ⛔ R-4 — le propriétaire du brouillon ne dépend plus du membre",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > le propriétaire DÉPEND du compte, du membre et de l'époque — et ",
+      "message": "AssertionError: expected 'compte-1||0' not to be 'compte-1||0' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-13": {
+  "libelle": "S-13. ⛔ D345 — le propriétaire du brouillon ne dépend plus du compte",
+  "mesures": {
+   "etat": {
+    "verdict": "VERT",
+    "detail": "passés 38 · en échec 0",
+    "echecs": []
+   }
+  }
+ },
+ "S-14": {
+  "libelle": "S-14. ⛔ S-311 — avant d'avoir jamais montré l'application, une entrée en garde déjà les enfants montés",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > ce que la garde garde MONTÉ (S-311) > avant d'avoir jamais montré l'application, une entrée ou un changement obligatoire n'en monte aucun enfant",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-15": {
+  "libelle": "S-15. ⛔ famille D115 — sans compte PRO, le portillon part de « chargement » (il lirait K-17 pour personne)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 36 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > les états de départ > sans compte PRO, le portillon est « inactif » : il ne lit rien et ne s'ouvre pas",
+      "message": "AssertionError: expected 'loading' to be 'idle' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > les états de départ > la déconnexion du compte rend le portillon « inactif »",
+      "message": "AssertionError: expected 'loading' to be 'idle' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-16": {
+  "libelle": "S-16. ⛔ MD-ADM-10 — le même compte relu remet tout à zéro",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > les états de départ > le MÊME compte relu ne remet rien à zéro",
+      "message": "AssertionError: expected { ownerId: 'compte-1', …(7) } to be { ownerId: 'compte-1', …(7) } // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-17": {
+  "libelle": "S-17. ⛔ ME-12 — l'horloge des opérations juge toute réponse « courante » (une réponse plus ancienne l'emporte)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > l'horloge des opérations (ME-12) : une réponse plus ancienne ne l'emporte jamais sur une plus récente > une opération démarrée plus tard rend la précédente ",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-18": {
+  "libelle": "S-18. ⛔ S-310 — le choix « mot de passe » / « PIN » est inversé",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 35 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > la lecture de K-17 (ME-7, R-5) > couche allumée, aucun membre, aucun poste reconnu : l'écran du mot de passe",
+      "message": "AssertionError: expected 'pin' to be 'password' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > la lecture de K-17 (ME-7, R-5) > couche allumée, aucun membre, des membres reconnus : l'état « PIN » (S-310 : le lot a lui rend l'écran du mot de passe, le ",
+      "message": "AssertionError: expected 'password' to be 'pin' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > couche éteinte puis allumée depuis un autre poste : le refus fait passer à « entrée », jamais ",
+      "message": "AssertionError: expected 'pin' to be 'password' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-19": {
+  "libelle": "S-19. ⛔ P8 — l'adoption ne lève pas le verrou voulu",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > « Verrouiller » (le geste voulu, P8, S-313) > l'identification de nouveau (adoption) lève le verrou",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "S-20": {
+  "libelle": "S-20. ⛔ P3 — un mot de passe à changer n'est pas reconnu (le membre entre dans l'application)",
+  "mesures": {
+   "etat": {
+    "verdict": "ROUGE",
+    "detail": "passés 35 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > la lecture de K-17 (ME-7, R-5) > un membre dont le mot de passe est à changer : « changement obligatoire », la garde reste FERMÉE",
+      "message": "AssertionError: expected 'active' to be 'must-change' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > un membre dont le mot de passe est à changer : « changement obligatoire »",
+      "message": "AssertionError: expected 'active' to be 'must-change' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-state.test.ts > ce que la garde garde MONTÉ (S-311) > avant d'avoir jamais montré l'application, une entrée ou un changement obligatoire n'en monte aucun enfant",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-1": {
+  "libelle": "E-1. ⛔ ME-6 — la limite de débit (429) est lue comme une panne",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 429 est la classe « limite de débit » : ni refus d'identifiants ni panne, avec son message",
+      "message": "AssertionError: expected 'refused' to be 'rate-limit' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-2": {
+  "libelle": "E-2. ⛔ S-296 — le 401 de session du personnel n'est plus reconnu (il s'afficherait comme un refus)",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_SESSION_REQUIRED` est la classe « session », pas un message",
+      "message": "AssertionError: expected 'refused' to be 'session' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-3": {
+  "libelle": "E-3. ⛔ ME-6 — une panne serveur (5xx) est lue comme un REFUS",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le réseau coupé et les 5xx sont des PANNES : un message qui invite à réessayer",
+      "message": "AssertionError: expected 'refused' to be 'outage' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-4": {
+  "libelle": "E-4. ⛔ ME-5 — le 403 `STAFF_CAPABILITY_DENIED` n'est plus la classe « droits »",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 403 `STAFF_CAPABILITY_DENIED` est « droits » : « votre profil ne le permet pas », jamais u",
+      "message": "AssertionError: expected 'refused' to be 'rights' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-5": {
+  "libelle": "E-5. ⛔ MD-ADM-15 — une erreur d'API n'est plus reconnue (tout devient « panne »)",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 19",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_SESSION_REQUIRED` est la classe « session », pas un message",
+      "message": "AssertionError: expected 'outage' to be 'session' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_INVALID_CREDENTIALS` est « identifiants » : un seul message, celui du catalogue",
+      "message": "AssertionError: expected 'outage' to be 'credentials' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 403 `STAFF_CAPABILITY_DENIED` est « droits » : « votre profil ne le permet pas », jamais u",
+      "message": "AssertionError: expected 'outage' to be 'rights' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 429 est la classe « limite de débit » : ni refus d'identifiants ni panne, avec son message",
+      "message": "AssertionError: expected 'outage' to be 'rate-limit' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > une erreur d'API qui n'est pas du personnel (4xx inconnu) est un refus GÉNÉRIQUE, pas une pan",
+      "message": "AssertionError: expected 'outage' to be 'refused' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > une validation du serveur (400 avec des issues) est « validation » et garde ses clés",
+      "message": "AssertionError: expected 'outage' to be 'validation' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_SESSION_REQUIRED",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_INVALID_CREDENTIALS",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_ALREADY_ACTIVATED",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_EMAIL_NOT_VERIFIED",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_ACCOUNT_NAME_TAKEN",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_PASSWORD_COMMON",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_PASSWORD_REUSED",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_CURRENT_PASSWORD_INVALID",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_CAPABILITY_DENIED",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_MEMBER_NOT_FOUND",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_MEMBER_DISABLED",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_LAST_MANAGER",
+      "message": "AssertionError: expected 'outage' not to be 'outage' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > tout message du classement existe dans les DEUX catalogues (R-6) > les trois classes se lisent différemment : refus ≠ limite de débit ≠ panne",
+      "message": "AssertionError: expected 1 to be 3 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-6": {
+  "libelle": "E-6. ⛔ D217 — un refus de code inconnu est lu comme une panne",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > une erreur d'API qui n'est pas du personnel (4xx inconnu) est un refus GÉNÉRIQUE, pas une pan",
+      "message": "AssertionError: expected 'outage' to be 'refused' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-7": {
+  "libelle": "E-7. ⛔ ME-6 — le message d'une panne est celui d'un refus générique",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le réseau coupé et les 5xx sont des PANNES : un message qui invite à réessayer",
+      "message": "AssertionError: expected 'staff.ui.errors.refusedGeneric' to be 'staff.ui.errors.outage' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-8": {
+  "libelle": "E-8. ⛔ ME-6 — le message de la limite de débit est celui d'une panne",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 36 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 429 est la classe « limite de débit » : ni refus d'identifiants ni panne, avec son message",
+      "message": "AssertionError: expected 'staff.ui.errors.outage' to be 'staff.ui.errors.rateLimited' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > tout message du classement existe dans les DEUX catalogues (R-6) > les trois classes se lisent différemment : refus ≠ limite de débit ≠ panne",
+      "message": "AssertionError: expected 2 to be 3 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "E-9": {
+  "libelle": "E-9. ⛔ R-3 de D341 — le refus d'identifiants n'a plus son message du catalogue",
+  "mesures": {
+   "erreurs": {
+    "verdict": "ROUGE",
+    "detail": "passés 37 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_INVALID_CREDENTIALS` est « identifiants » : un seul message, celui du catalogue",
+      "message": "AssertionError: expected 'staff.ui.errors.refusedGeneric' to be 'staff.errors.invalidCredentials' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "R-1": {
+  "libelle": "R-1. ⛔ S-296 — l'enveloppeur ne signale plus le refus de session",
+  "mesures": {
+   "refus": {
+    "verdict": "ROUGE",
+    "detail": "passés 7 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-refusal.test.ts > l'enveloppeur de `authedRequest` > signale UNE fois un refus de session et RELANCE la MÊME erreur (jamais une autre, jamais avalée)",
+      "message": "AssertionError: expected \"spy\" to be called 1 times, but got 0 times"
+     }
+    ]
+   }
+  }
+ },
+ "R-2": {
+  "libelle": "R-2. ⛔ S-296 — l'enveloppeur signale TOUT 401, y compris celui du compte commun",
+  "mesures": {
+   "refus": {
+    "verdict": "ROUGE",
+    "detail": "passés 6 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-refusal.test.ts > ce qui est un refus de session du personnel > le 401 portant `STAFF_SESSION_REQUIRED`, et rien d'autre",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-refusal.test.ts > l'enveloppeur de `authedRequest` > ne signale RIEN pour les autres erreurs, et les relance telles quelles",
+      "message": "AssertionError: expected \"spy\" to be called +0 times, but got 1 times"
+     }
+    ]
+   }
+  }
+ },
+ "R-3": {
+  "libelle": "R-3. ⛔ S-296 — l'enveloppeur AVALE le refus (l'appelant croit à un succès)",
+  "mesures": {
+   "refus": {
+    "verdict": "ROUGE",
+    "detail": "passés 7 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-refusal.test.ts > l'enveloppeur de `authedRequest` > signale UNE fois un refus de session et RELANCE la MÊME erreur (jamais une autre, jamais avalée)",
+      "message": "AssertionError: promise resolved \"undefined\" instead of rejecting"
+     }
+    ]
+   }
+  }
+ },
+ "R-4": {
+  "libelle": "R-4. ⛔ LA-21 — l'enveloppeur ne transmet plus les arguments tels quels (le second est perdu)",
+  "mesures": {
+   "refus": {
+    "verdict": "ROUGE",
+    "detail": "passés 7 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-refusal.test.ts > l'enveloppeur de `authedRequest` > transmet les arguments TELS QUELS : un appel à un seul argument reste un appel à un seul argument (LA-21)",
+      "message": "AssertionError: expected [ '/pro/x' ] to deeply equal [ '/pro/x', …(1) ]"
+     }
+    ]
+   }
+  }
+ },
+ "D-1": {
+  "libelle": "D-1. ⛔ S-309 — la valeur de PRODUCTION n'est plus le vrai client",
+  "mesures": {
+   "defaut": {
+    "verdict": "ROUGE",
+    "detail": "passés 4 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-default-client.test.ts > la valeur de PRODUCTION : le vrai client, bâti sur `authedRequest` (S-309) > rend un client dont K-17 appelle la route RÉELLE du serveur",
+      "message": "AssertionError: expected { enabled: false, member: null, …(1) } to deeply equal { enabled: true, member: null, …(1) }"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-default-client.test.ts > la valeur de PRODUCTION : le vrai client, bâti sur `authedRequest` (S-309) > et ses écritures partent aussi : se connecter, se déconnecter, changer son m",
+      "message": "AssertionError: expected [] to deeply equal [ 'POST /pro/staff/login', …(2) ]"
+     }
+    ]
+   }
+  }
+ },
+ "D-2": {
+  "libelle": "D-2. ⛔ S-309 — `test-setup.ts` remplace un AUTRE module que la seule fabrique du personnel",
+  "mesures": {
+   "defaut": {
+    "verdict": "ROUGE",
+    "detail": "passés 5 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-default-client.test.ts > garde de SOURCE : le remplacement de test ne remplace que cette fabrique > `test-setup.ts` mocke UN module du personnel, `./staff/staff-default-client`, ",
+      "message": "AssertionError: expected [ './auth/require-pro', …(1) ] to deeply equal [ './staff/staff-default-client' ]"
+     }
+    ]
+   }
+  }
+ },
+ "P-1": {
+  "libelle": "P-1. ⛔ S-295, D120 — une réponse de K-17 mal formée est lue « couche éteinte »",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 18 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > une réponse MAL FORMÉE (un faux client qui rend `undefined`) est une panne, jamais",
+      "message": "AssertionError: expected 'off' to be 'unknown' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > un client qui rend directement la valeur (le défaut de test, S-309) > une valeur directe MAL FORMÉE est une panne, jamais une couche éteinte",
+      "message": "AssertionError: expected 'off' to be 'unknown' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "P-2": {
+  "libelle": "P-2. ⛔ S-295 — une PANNE de K-17 (la requête échoue) est lue « couche éteinte »",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 18 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > l'état est « inconnu », pas « éteint » ; la garde reste fermée ; « réessayer » rel",
+      "message": "AssertionError: expected 'off' to be 'unknown' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > un 5xx de K-17 est une panne aussi, et un 401 `UNAUTHENTICATED` (impossible : K-17",
+      "message": "AssertionError: expected 'off' to be 'unknown' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "P-3": {
+  "libelle": "P-3. ⛔ ME-12 — une réponse de K-17 plus ancienne est appliquée",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-12 — une réponse plus ancienne ne l'emporte jamais sur une plus récente > la première lecture de K-17, retenue, revient APRÈS la connexion : elle est ",
+      "message": "AssertionError: expected 'entry' to be 'active' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "P-4": {
+  "libelle": "P-4. ⛔ ME-1, LA-19 — la connexion adopte le membre AVANT l'acquittement (la garde démonte l'écran du secret)",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 10 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la mê",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté »",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   },
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > la connexion rend le PIN à l'APPELANT et ne change aucun état ; l'adoption s",
+      "message": "AssertionError: expected 'active' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "P-5": {
+  "libelle": "P-5. ⛔ LA-19 — une lecture n'est plus « retenue » pendant qu'un secret est à l'écran",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "P-6": {
+  "libelle": "P-6. ⛔ S-296 — un refus qui arrive pendant une lecture en déclenche une autre (boucle)",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > jamais une boucle : un refus qui arrive PENDANT ",
+      "message": "AssertionError: expected 2 to be 1 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "P-7": {
+  "libelle": "P-7. ⛔ ME-13 — un refus de session ne relit pas K-17",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 17 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre",
+      "message": "AssertionError: expected 1 to be 2 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'ét",
+      "message": "AssertionError: expected 1 to be 2 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > un 401 passager (la session vit encore) : on ret",
+      "message": "AssertionError: expected 'entry' to be 'active' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "P-8": {
+  "libelle": "P-8. ⛔ P8 — un K-16 en échec empêche le verrou (l'erreur remonte)",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la sessio",
+      "message": "NetworkError: network"
+     }
+    ]
+   }
+  }
+ },
+ "P-9": {
+  "libelle": "P-9. ⛔ ME-15 — « Quitter ce poste » ne tente plus K-16 avant la déconnexion du compte",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ « Quitter ce poste » : K-16 d'ABORD, la déconnexion du compte ENSUITE (ME-15)",
+      "message": "AssertionError: expected [ 'compte AVANT K-16' ] to deeply equal [ 'K-16 puis compte' ]"
+     }
+    ]
+   }
+  }
+ },
+ "P-10": {
+  "libelle": "P-10. ⛔ famille D115 — le portillon lit K-17 pour tout compte (un ADMIN, un CLIENT)",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115)",
+      "message": "AssertionError: expected 1 to be +0 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115)",
+      "message": "Error: 2 avertissement(s) de console dans un fichier NON exempté."
+     }
+    ]
+   }
+  }
+ },
+ "P-11": {
+  "libelle": "P-11. ⛔ ME-6 — « Verrouiller » ne met pas l'application dehors",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 19 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la sessio",
+      "message": "AssertionError: expected 'active' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "G-1": {
+  "libelle": "G-1. ⛔ R-1, ME-7 — couche éteinte, la garde ne rend plus les enfants tels quels (le portillon masque l'application)",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > R-1, ME-7 — couche éteinte : l'application d'hier, exactement > le DOM rendu est celui de l'application SEULE : aucun élément de plus, aucun conteneur, aucun attr",
+      "message": "AssertionError: expected '<div class=\"staff-app\" style=\"display…' to be '<p data-testid=\"application-protegee\"…' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "G-2": {
+  "libelle": "G-2. ⛔ ME-16 — pendant le chargement de K-17, les enfants sont montés",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 5 · en échec 7",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'applicat",
+      "message": "AssertionError: expected <div …(1)>…(2)</div> to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > R-1, ME-7 — couche éteinte : l'application d'hier, exactement > le DOM rendu est celui de l'application SEULE : aucun élément de plus, aucun conteneur, aucun attr",
+      "message": "AssertionError: expected '<div class=\"staff-app\" style=\"display…' to be '<p data-testid=\"application-protegee\"…' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué",
+      "message": "AssertionError: expected 'none' not to be 'none' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la mê",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précéden",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche ; après l'allumage ailleurs, le prochain ",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "G-3": {
+  "libelle": "G-3. ⛔ S-295 — pendant une panne de K-17, les enfants sont montés",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu",
+      "message": "AssertionError: expected <div …(1)>…(2)</div> to be null"
+     }
+    ]
+   }
+  }
+ },
+ "G-4": {
+  "libelle": "G-4. ⛔ ME-3 — l'application verrouillée n'est plus masquée (`display: none` et `hidden` retirés)",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué",
+      "message": "AssertionError: expected 'contents' to be 'none' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "G-5": {
+  "libelle": "G-5. ⛔ ME-3 — l'application verrouillée n'est plus INERTE (au clavier, au lecteur d'écran)",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué",
+      "message": "AssertionError: expected false to be true // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "G-6": {
+  "libelle": "G-6. ⛔ R-4, S-313 — l'époque n'est plus la clé du conteneur (un autre membre trouve la saisie du précédent)",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précéden",
+      "message": "AssertionError: expected <input data-testid=\"saisie\" …(1)></input> not to be <input data-testid=\"saisie\" …(1)></input> // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "G-7": {
+  "libelle": "G-7. ⛔ S-311 — un refus DÉMONTE l'application (sa saisie est perdue)",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 9 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la mê",
+      "message": "AssertionError: expected <input data-testid=\"saisie\" …(1)></input> to be <input data-testid=\"saisie\" …(1)></input> // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "G-8": {
+  "libelle": "G-8. ⛔ P3 — le changement obligatoire n'affiche plus son écran",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > un membre dont le mot de passe est à changer atteint l'écran de changement, jamais l'app",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "G-9": {
+  "libelle": "G-9. ⛔ S-295 — « Réessayer » ne relit rien",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "G-10": {
+  "libelle": "G-10. ⛔ S-294 — le portillon n'est plus posé dans la garde du PRO",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 2 · en échec 10",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'applicat",
+      "message": "AssertionError: expected <div …(1)>…(2)</div> to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > l'écran « Profil du personnel » s'affiche, AUCUN enfant n'est monté (ni caché)",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > un membre dont le mot de passe est à changer atteint l'écran de changement, jamais l'app",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la mê",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précéden",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche ; après l'allumage ailleurs, le prochain ",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté »",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   },
+   "sources": {
+    "verdict": "ROUGE",
+    "detail": "passés 20 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-source-guard.test.ts > S-294 — le montage > le portillon se pose dans `RequireProSession`, APRÈS le refus d'un autre rôle : pour un PRO seulement",
+      "message": "AssertionError: expected false to be true // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "N-1": {
+  "libelle": "N-1. ⛔ ME-10 — un second envoi part pendant le premier (deux essais consommés)",
+  "mesures": {
+   "entree": {
+    "verdict": "ROUGE",
+    "detail": "passés 13 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi",
+      "message": "AssertionError: expected 2 to be 1 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "N-2": {
+  "libelle": "N-2. ⛔ ME-1 — le membre est adopté avant le PIN (l'application s'ouvre, le PIN n'est jamais montré)",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 10 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la mê",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté »",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   },
+   "entree": {
+    "verdict": "ROUGE",
+    "detail": "passés 10 · en échec 4",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > le PIN est montré à l'écran du secret : chiffres de gauche à droite même en page arabe, UN seul bout",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > le gabarit de l'écran du secret ne se confond pas avec un champ > le secret n'est jamais dans un champ de saisie (un gestionnaire de mots de passe ne le v",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "N-3": {
+  "libelle": "N-3. ⛔ ME-6 — toute erreur de connexion est lue comme une panne",
+  "mesures": {
+   "entree": {
+    "verdict": "ROUGE",
+    "detail": "passés 10 · en échec 4",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > identifiants refusés : le message UNIQUE du catalogue ; limite de ",
+      "message": "AssertionError: expected 'Service momentanément indisponible. R…' to be 'Nom de compte ou mot de passe incorre…' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > ⛔ un compte inconnu, un mauvais mot de passe : le MÊME message à l",
+      "message": "AssertionError: expected 'Service momentanément indisponible. R…' to be 'Nom de compte ou mot de passe incorre…' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > le gabarit de l'écran du secret ne se confond pas avec un champ > le formulaire ne retient pas de mot de passe après un refus (le champ est conservé tel q",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "N-4": {
+  "libelle": "N-4. ⛔ S-302 — l'aide « demandez à votre responsable » n'apparaît qu'après un refus (un oracle)",
+  "mesures": {
+   "entree": {
+    "verdict": "ROUGE",
+    "detail": "passés 13 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "N-5": {
+  "libelle": "N-5. ⛔ ME-11 — le nom de compte est un champ « e-mail »",
+  "mesures": {
+   "entree": {
+    "verdict": "ROUGE",
+    "detail": "passés 13 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)",
+      "message": "AssertionError: expected 'email' to be 'text' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "N-6": {
+  "libelle": "N-6. ⛔ D32 — la validation partagée n'est plus rejouée avant l'envoi (un champ vide part au serveur)",
+  "mesures": {
+   "entree": {
+    "verdict": "ROUGE",
+    "detail": "passés 13 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : jamais de validation native)",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "N-7": {
+  "libelle": "N-7. ⛔ P8 — « Quitter ce poste » de l'écran d'identification ne fait rien",
+  "mesures": {
+   "entree": {
+    "verdict": "ROUGE",
+    "detail": "passés 13 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-entry-screen.test.tsx > « Quitter ce poste » depuis l'écran d'identification (P8, ME-15) > K-16 est tenté, puis le compte commun est déconnecté",
+      "message": "AssertionError: expected \"spy\" to be called 1 times, but got 0 times"
+     }
+    ]
+   }
+  }
+ },
+ "W-1": {
+  "libelle": "W-1. ⛔ ME-8 — les chiffres du secret ne sont plus de gauche à droite en page arabe",
+  "mesures": {
+   "secret": {
+    "verdict": "ROUGE",
+    "detail": "passés 4 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-secret-screen.test.tsx > l'écran du secret > montre le titre, l'avertissement et le secret, ce dernier en chiffres de gauche à droite (`dir=\"ltr\"`)",
+      "message": "AssertionError: expected null to be 'ltr' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-secret-screen.test.tsx > l'écran du secret > sert un secret d'une autre longueur et d'une autre nature (le mot de passe temporaire du lot e) sans rien changer",
+      "message": "AssertionError: expected null to be 'ltr' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "W-2": {
+  "libelle": "W-2. ⛔ S-300 — un bouton « copier » apparaît à côté de « Je l'ai noté »",
+  "mesures": {
+   "secret": {
+    "verdict": "ROUGE",
+    "detail": "passés 5 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-secret-screen.test.tsx > l'écran du secret > ⛔ UN SEUL bouton : « Je l'ai noté » — ni copier, ni imprimer, ni afficher (S-300)",
+      "message": "AssertionError: expected [ 'copier', 'Je l\\'ai noté' ] to deeply equal [ 'Je l\\'ai noté' ]"
+     }
+    ]
+   },
+   "sources": {
+    "verdict": "ROUGE",
+    "detail": "passés 20 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > aucun bouton « copier » ou « imprimer » : aucun libellé de ce genre dans les textes de l'écran du secret",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "W-3": {
+  "libelle": "W-3. ⛔ R-3 — « Je l'ai noté » ne fait rien",
+  "mesures": {
+   "secret": {
+    "verdict": "ROUGE",
+    "detail": "passés 5 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-secret-screen.test.tsx > l'écran du secret > « Je l'ai noté » appelle l'acquittement UNE fois ; l'écran ne se ferme pas tout seul",
+      "message": "AssertionError: expected \"spy\" to be called 1 times, but got 0 times"
+     }
+    ]
+   }
+  }
+ },
+ "W-4": {
+  "libelle": "W-4. ⛔ ME-1 — le secret est copié dans un attribut du document",
+  "mesures": {
+   "secret": {
+    "verdict": "ROUGE",
+    "detail": "passés 5 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-secret-screen.test.tsx > l'écran du secret > le secret n'est ni dans un champ, ni dans un attribut, ni dans un lien : une seule occurrence, un texte",
+      "message": "AssertionError: expected 2 to be 1 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "W-5": {
+  "libelle": "W-5. ⛔ ME-1 — l'écran du secret importe un crochet d'état",
+  "mesures": {
+   "sources": {
+    "verdict": "ROUGE",
+    "detail": "passés 20 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > l'écran du secret n'importe AUCUN fournisseur, AUCUN crochet d'état ni de routage : il ne peut rien confie",
+      "message": "AssertionError: expected true to be false // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "M-1": {
+  "libelle": "M-1. ⛔ P3 — la confirmation n'est plus vérifiée à l'écran",
+  "mesures": {
+   "mdp": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > la confirmation qui ne correspond pas est refusée à l'écran, SANS appel du serveur",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "M-2": {
+  "libelle": "M-2. ⛔ D147 — la politique du nouveau mot de passe n'est plus rejouée à l'écran",
+  "mesures": {
+   "mdp": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > un nouveau mot de passe qui ne suit pas la politique est refusé à l'écran avec le message du catalogue",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "M-3": {
+  "libelle": "M-3. ⛔ ME-6 — tout refus du changement est lu comme une panne",
+  "mesures": {
+   "mdp": {
+    "verdict": "ROUGE",
+    "detail": "passés 10 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > ⛔ le mot de passe actuel faux, un mot de passe identique à l'ancien : des REFUS avec leur message, jamais « indisponible »",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > une panne et une limite de débit se lisent à part (ME-6)",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "M-4": {
+  "libelle": "M-4. ⛔ ME-1 — le PIN neuf rendu par K-18 n'est jamais montré",
+  "mesures": {
+   "mdp": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement OBLIGATOIRE > réussi, le serveur rend un PIN neuf : l'écran du secret d'abord, l'application APRÈS « Je l'ai noté » ; le PIN disparaît",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "M-5": {
+  "libelle": "M-5. ⛔ ME-10 — un second envoi du changement part pendant le premier",
+  "mesures": {
+   "mdp": {
+    "verdict": "VERT",
+    "detail": "passés 12 · en échec 0",
+    "echecs": []
+   }
+  }
+ },
+ "M-6": {
+  "libelle": "M-6. ⛔ S-305 — le changement volontaire n'annonce pas son succès",
+  "mesures": {
+   "mdp": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement VOLONTAIRE (la boîte de dialogue du menu) > réussi : le message de succès, puis « Fermer » ; le mot de passe a changé côté serveur",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "M-7": {
+  "libelle": "M-7. ⛔ S-305 — « Annuler » ne ferme pas la boîte de dialogue",
+  "mesures": {
+   "mdp": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement VOLONTAIRE (la boîte de dialogue du menu) > « Annuler » ferme sans rien envoyer",
+      "message": "AssertionError: expected +0 to be 1 // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "M-8": {
+  "libelle": "M-8. ⛔ ME-17 — la boîte de dialogue n'est plus annoncée modale",
+  "mesures": {
+   "mdp": {
+    "verdict": "ROUGE",
+    "detail": "passés 11 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-password-form.test.tsx > le changement VOLONTAIRE (la boîte de dialogue du menu) > c'est une boîte de dialogue modale, nommée, avec les mêmes champs",
+      "message": "AssertionError: expected null to be 'true' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "H-1": {
+  "libelle": "H-1. ⛔ P8 — couche active, le menu garde « Se déconnecter » (ni « Verrouiller » ni « Quitter ce poste »)",
+  "mesures": {
+   "menu": {
+    "verdict": "ROUGE",
+    "detail": "passés 2 · en échec 4",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > cinq entrées : les trois d'hier, « Changer mon mot de passe », « Verrouiller », « Quitter ",
+      "message": "AssertionError: expected [ 'Nouvelle salle', …(2) ] to deeply equal [ 'Nouvelle salle', …(4) ]"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte commun re",
+      "message": "TestingLibraryElementError: Unable to find an accessible element with the role \"menuitem\" and name \"Verrouiller\""
+     },
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15)",
+      "message": "TestingLibraryElementError: Unable to find an accessible element with the role \"menuitem\" and name \"Quitter ce poste\""
+     },
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire",
+      "message": "TestingLibraryElementError: Unable to find an accessible element with the role \"menuitem\" and name \"Changer mon mot de passe\""
+     }
+    ]
+   }
+  }
+ },
+ "H-2": {
+  "libelle": "H-2. ⛔ R-1, ME-7 — couche éteinte, le menu porte les entrées du personnel",
+  "mesures": {
+   "menu": {
+    "verdict": "ROUGE",
+    "detail": "passés 4 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées",
+      "message": "AssertionError: expected [ 'Nouvelle salle', …(4) ] to deeply equal [ 'Nouvelle salle', …(2) ]"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche éteinte : le menu d'aujourd'hui, à l'identique > « Se déconnecter » déconnecte le compte et n'appelle JAMAIS le personnel (K-16 n'a pas de session ",
+      "message": "TestingLibraryElementError: Unable to find an accessible element with the role \"menuitem\" and name \"Déconnexion\""
+     }
+    ]
+   }
+  }
+ },
+ "H-3": {
+  "libelle": "H-3. ⛔ P8 — « Verrouiller » ne verrouille pas : il quitte le poste",
+  "mesures": {
+   "menu": {
+    "verdict": "ROUGE",
+    "detail": "passés 5 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte commun re",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "H-5": {
+  "libelle": "H-5. ⛔ S-305 — « Changer mon mot de passe » n'ouvre rien",
+  "mesures": {
+   "menu": {
+    "verdict": "ROUGE",
+    "detail": "passés 5 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-session-menu.test.tsx > couche active : deux sorties et un changement de mot de passe > « Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "B-1": {
+  "libelle": "B-1. ⛔ R-4 — la boîte du brouillon ne change plus avec le propriétaire (un autre membre retrouve le brouillon du précédent)",
+  "mesures": {
+   "propriete": {
+    "verdict": "ROUGE",
+    "detail": "passés 1 · en échec 5",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne ",
+      "message": "AssertionError: expected 'brouillon-de-A' to be 'rien' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > le brouillon écrit PAR B appartient à B : A, qui revient ensuite, ne le trouve pas",
+      "message": "AssertionError: expected { venueId: 'salle-1', …(2) } to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-draft-owner.test.tsx > S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > après « Verrouiller » puis la reconnexion du MÊME membre, l",
+      "message": "AssertionError: expected { venueId: 'salle-1', …(2) } to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-draft-owner.test.tsx > S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > « Quitter ce poste » l'efface aussi (le compte commun se dé",
+      "message": "AssertionError: expected { venueId: 'salle-1', …(2) } to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-draft-owner.test.tsx > couche éteinte : le comportement d'hier > le brouillon survit à tout, comme avant ; le compte qui change l'efface toujours (D345)",
+      "message": "AssertionError: expected { venueId: 'salle-1', …(2) } to be null"
+     }
+    ]
+   },
+   "brouillon": {
+    "verdict": "ROUGE",
+    "detail": "passés 14 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/dashboard/walkin-draft.test.tsx > R-4 — le brouillon s'efface > à la déconnexion : le même compte qui se reconnecte retrouve un parcours vide",
+      "message": "AssertionError: expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/dashboard/walkin-draft.test.tsx > R-4 — le brouillon s'efface > au changement de compte : un AUTRE compte ne voit pas le brouillon du premier",
+      "message": "AssertionError: expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "B-2": {
+  "libelle": "B-2. ⛔ R-4, D345 — le propriétaire du brouillon se réduit au COMPTE (le membre et l'époque sont ignorés)",
+  "mesures": {
+   "propriete": {
+    "verdict": "ROUGE",
+    "detail": "passés 3 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > A écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne ",
+      "message": "AssertionError: expected 'brouillon-de-A' to be 'rien' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-draft-owner.test.tsx > ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent > le brouillon écrit PAR B appartient à B : A, qui revient ensuite, ne le trouve pas",
+      "message": "AssertionError: expected { venueId: 'salle-1', …(2) } to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-draft-owner.test.tsx > S-313 — « Verrouiller » est un geste voulu : il efface le brouillon, même pour le même membre > après « Verrouiller » puis la reconnexion du MÊME membre, l",
+      "message": "AssertionError: expected { venueId: 'salle-1', …(2) } to be null"
+     }
+    ]
+   }
+  }
+ },
+ "B-3": {
+  "libelle": "B-3. ⛔ R-5 de D345 — le brouillon d'une AUTRE salle est rendu",
+  "mesures": {
+   "brouillon": {
+    "verdict": "ROUGE",
+    "detail": "passés 15 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/dashboard/walkin-draft.test.tsx > R-5 — la salle choisie change : le brouillon d'une autre salle n'est pas montré, il s'efface > le brouillon de la salle 1 n'apparaît pas sur la salle 2, et ",
+      "message": "AssertionError: expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "B-4": {
+  "libelle": "B-4. ⛔ D345 — « effacer » n'efface plus",
+  "mesures": {
+   "brouillon": {
+    "verdict": "ROUGE",
+    "detail": "passés 14 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/dashboard/walkin-draft.test.tsx > R-4 — le brouillon s'efface > à la fin du parcours (réservation créée) : revenir ne rouvre PAS le devis conclu, mais un parcours vide",
+      "message": "AssertionError: expected 'Devis' to be 'Comment joindre le client ?' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/dashboard/walkin-draft.test.tsx > R-4 — le brouillon s'efface > à la fin du parcours (devis remis) : revenir ne rouvre PAS le parcours rempli, mais un parcours vide",
+      "message": "AssertionError: expected 'Devis' to be 'Comment joindre le client ?' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "V-2": {
+  "libelle": "V-2. ⛔ ME-7 — la liste est relue à CHAQUE ouverture du portillon (couche éteinte : une lecture de trop)",
+  "mesures": {
+   "liste": {
+    "verdict": "ROUGE",
+    "detail": "passés 1 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête",
+      "message": "AssertionError: expected \"spy\" to be called 1 times, but got 2 times"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-venues-gate.test.tsx > couche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7) > un seul appel de `listMine`, et la liste est prête",
+      "message": "Error: 2 avertissement(s) de console dans un fichier NON exempté."
+     },
+     {
+      "entete": "FAIL  src/staff/staff-venues-gate.test.tsx > couche allumée, session de personnel déjà ouverte (page rechargée) : une seule lecture > la lecture réussit du premier coup ; l'ouverture du portillon n'en",
+      "message": "AssertionError: expected \"spy\" to be called 1 times, but got 2 times"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-venues-gate.test.tsx > le verrouillage : une liste connue n'est pas relue en vain > verrouillée puis ouverte de nouveau par le MÊME membre, la liste prête n'est pas relue",
+      "message": "AssertionError: expected \"spy\" to be called 1 times, but got 3 times"
+     }
+    ]
+   }
+  }
+ },
+ "V-3": {
+  "libelle": "V-3. ⛔ LA-14 — le refus de session n'est plus retenu (rien à retenter)",
+  "mesures": {
+   "liste": {
+    "verdict": "ROUGE",
+    "detail": "passés 3 · en échec 1",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-venues-gate.test.tsx > ⛔ LA-14 — couche allumée, aucune session : la lecture refusée est RETENTÉE à l'ouverture du portillon > la liste passe par « erreur » (le refus), puis, le ",
+      "message": "AssertionError: expected 'error' to be 'ready' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "A-1": {
+  "libelle": "A-1. ⛔ D128 — `api.authedRequest` n'est plus enveloppé (aucun refus de session n'est observé)",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 7 · en échec 5",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la mê",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précéden",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche ; après l'allumage ailleurs, le prochain ",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   },
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 17 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre",
+      "message": "AssertionError: expected 1 to be 2 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'ét",
+      "message": "AssertionError: expected 'active' to be 'entry' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la couche allumée depuis un autre poste pendant ",
+      "message": "AssertionError: expected 'off' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "A-2": {
+  "libelle": "A-2. ⛔ S-296 — l'enveloppeur signale à PERSONNE (aucun abonné n'est appelé)",
+  "mesures": {
+   "contexte": {
+    "verdict": "ROUGE",
+    "detail": "passés 17 · en échec 3",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre",
+      "message": "AssertionError: expected 1 to be 2 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'ét",
+      "message": "AssertionError: expected 'active' to be 'entry' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-layer-context.test.tsx > ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la couche allumée depuis un autre poste pendant ",
+      "message": "AssertionError: expected 'off' to be 'entry' // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "K-1": {
+  "libelle": "K-1. ⛔ S-309 — le client du personnel injecté est ignoré par le montage",
+  "mesures": {
+   "garde": {
+    "verdict": "ROUGE",
+    "detail": "passés 2 · en échec 10",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'applicat",
+      "message": "AssertionError: expected +0 to be 1 // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > l'écran « Profil du personnel » s'affiche, AUCUN enfant n'est monté (ni caché)",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > couche allumée, aucune session : un pro n'atteint rien de l'application > un membre dont le mot de passe est à changer atteint l'écran de changement, jamais l'app",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la mê",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précéden",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche ; après l'allumage ailleurs, le prochain ",
+      "message": "AssertionError: expected null not to be null"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-gate.test.tsx > P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté »",
+      "message": "AssertionError: expected null not to be null"
+     }
+    ]
+   }
+  }
+ },
+ "K-2": {
+  "libelle": "K-2. ⛔ S-294 — le fournisseur du personnel n'est plus monté au-dessus des routes",
+  "mesures": {
+   "sources": {
+    "verdict": "VERT",
+    "detail": "passés 21 · en échec 0",
+    "echecs": []
+   }
+  }
+ },
+ "C-1": {
+  "libelle": "C-1. ⛔ R-6 — un texte arabe est la copie du français (non traduit)",
+  "mesures": {
+   "catalogue": {
+    "verdict": "ROUGE",
+    "detail": "passés 6 · en échec 2",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)",
+      "message": "AssertionError: expected 'État du personnel indisponible' not to be 'État du personnel indisponible' // Object.is equality"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-catalog.test.ts > la forme des textes > chaque texte arabe est écrit en lettres arabes",
+      "message": "AssertionError: staff.ui.unknown.title: expected false to be true // Object.is equality"
+     }
+    ]
+   }
+  }
+ },
+ "C-2": {
+  "libelle": "C-2. ⛔ R-6 — une clé du catalogue français est renommée (la source écrit une clé qui n'existe plus)",
+  "mesures": {
+   "catalogue": {
+    "verdict": "ROUGE",
+    "detail": "passés 4 · en échec 4",
+    "echecs": [
+     {
+      "entete": "FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE",
+      "message": "AssertionError: expected [ 'staff.ui.errors.refusedGeneric' ] to deeply equal []"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte)",
+      "message": "AssertionError: expected [ 'staff.ui.errors.refuseGenerique' ] to deeply equal []"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité)",
+      "message": "AssertionError: expected [ 'staff.ui.entry.accountName', …(32) ] to deeply equal [ 'staff.ui.entry.accountName', …(32) ]"
+     },
+     {
+      "entete": "FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)",
+      "message": "AssertionError: expected 0 to be greater than 0"
+     }
+    ]
+   }
+  }
+ }
+}

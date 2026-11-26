@@ -1,0 +1,59 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-source-guard.test.ts (21 tests | 1 failed) 43ms
+   ✓ le périmètre parcouru > les fichiers de production du personnel sont trouvés (le « 0 » d'une garde ne vaut rien sur zéro fichier) 2ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-default-client.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-entry-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-errors.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-gate.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-layer-context.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-layer-state.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-password-dialog.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-password-form.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-refusal.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-secret-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-shell.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > l'écran du secret n'importe AUCUN fournisseur, AUCUN crochet d'état ni de routage : il ne peut rien confier (ME-1) 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > ⛔ ni le fournisseur, ni la logique pure, ni la garde ne lisent `.pin` : le secret passe par l'APPELANT, jamais par leur état (ME-1) 1ms
+   × R-3, ME-1 — aucun secret ne s'écrit nulle part > aucun bouton « copier » ou « imprimer » : aucun libellé de ce genre dans les textes de l'écran du secret 8ms
+     → expected true to be false // Object.is equality
+   ✓ S-297 — le navigateur ne mesure aucune durée d'inactivité > aucun fichier de l'app Pro n'importe une durée de `STAFF_LIMITS`, et le portillon n'arme aucune minuterie dans ce lot 4ms
+   ✓ S-294 — le montage > `StaffLayerProvider` est monté sous `AuthProvider` et AU-DESSUS de `VenueProvider`, de `ProVenuesProvider` et du brouillon 1ms
+   ✓ S-294 — le montage > le portillon se pose dans `RequireProSession`, APRÈS le refus d'un autre rôle : pour un PRO seulement 0ms
+   ✓ S-294 — le montage > `RequireAdminSession` ne passe PAS par le portillon (DR5 : « le garde ne s'applique pas à ADMIN ») 0ms
+   ✓ S-294 — le montage > le menu de compte lit l'état du portillon (un seul endroit pour savoir si la couche est active) 0ms
+   ✓ D128 — UN endroit pour l'interrupteur de 401 > seul `auth-context.tsx` enveloppe `authedRequest` ; aucun autre fichier du Pro ne lit `STAFF_SESSION_REQUIRED` 19ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  17:44:19
+   Duration  1.69s (transform 79ms, setup 225ms, collect 24ms, tests 43ms, environment 973ms, prepare 156ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-source-guard.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > aucun bouton « copier » ou « imprimer » : aucun libellé de ce genre dans les textes de l'écran du secret
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-source-guard.test.ts:60:54
+     58|   it("aucun bouton « copier » ou « imprimer » : aucun libellé de ce ge…
+     59|     const source = sansCommentaires(lire("staff/staff-secret-screen.ts…
+     60|     expect(/copy|copier|print|imprim/i.test(source)).toBe(false);
+       |                                                      ^
+     61|   });
+     62| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

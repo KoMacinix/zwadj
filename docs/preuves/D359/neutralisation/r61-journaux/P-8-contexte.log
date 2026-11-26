@@ -1,0 +1,64 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-layer-context.test.tsx (20 tests | 1 failed) 1155ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée 114ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115) 104ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > l'état est « inconnu », pas « éteint » ; la garde reste fermée ; « réessayer » relit 28ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > une réponse MAL FORMÉE (un faux client qui rend `undefined`) est une panne, jamais une couche éteinte (D120, D133) 16ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > un 5xx de K-17 est une panne aussi, et un 401 `UNAUTHENTICATED` (impossible : K-17 ne refuse jamais) de même 29ms
+   ✓ ME-12 — une réponse plus ancienne ne l'emporte jamais sur une plus récente > la première lecture de K-17, retenue, revient APRÈS la connexion : elle est jetée, le membre reste adopté 142ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > la connexion rend le PIN à l'APPELANT et ne change aucun état ; l'adoption suit l'acquittement 46ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > ⛔ rien de ce que le fournisseur expose, ni rien du document, ne contient le PIN — AVANT comme APRÈS l'adoption (le test est CALIBRÉ : il le voit quand il y est) 64ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre PAS la garde (LA-19) 62ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'état à « entrée » (jamais « inconnu ») et K-17 est relu UNE fois de plus 47ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > un 401 passager (la session vit encore) : on retrouve l'application, sans rien démonter de plus 29ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la couche allumée depuis un autre poste pendant une session « éteinte » : l'état passe à « entrée », pas à « éteint » ni « inconnu » (ME-13) 20ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > jamais une boucle : un refus qui arrive PENDANT une lecture n'en déclenche pas une autre 91ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > « Verrouiller » appelle K-16, passe à « entrée » et le membre ne revient pas tout seul 77ms
+   × « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la session ne la rouvre pas 92ms
+     → expected NetworkError: network to be null
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ « Quitter ce poste » : K-16 d'ABORD, la déconnexion du compte ENSUITE (ME-15) 34ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > un K-16 en échec est IGNORÉ : la déconnexion du compte a lieu quand même 61ms
+   ✓ un changement de compte repart de zéro (LA-23) > après la déconnexion du compte, l'état est « inactif » et K-17 n'est pas relu 46ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > la couche éteinte s'ouvre : « éteint », sans promesse ni autre appel 15ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > une valeur directe MAL FORMÉE est une panne, jamais une couche éteinte 32ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  17:40:05
+   Duration  4.83s (transform 1.10s, setup 225ms, collect 1.97s, tests 1.16s, environment 1.03s, prepare 159ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-layer-context.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la session ne la rouvre pas
+AssertionError: expected NetworkError: network to be null
+
+- Expected: 
+null
+
++ Received: 
+NetworkError {
+  "message": "network",
+  "name": "NetworkError",
+}
+
+ ❯ src/staff/staff-layer-context.test.tsx:245:28
+    243|     });
+    244|     // l'échec de K-16 n'est PAS remonté à l'appelant : le verrou loca…
+    245|     expect(erreurDuVerrou).toBeNull();
+       |                            ^
+    246|     expect(staff.sessionMemberId).toBe(m.id);
+    247|     expect(phase()).toBe("entry");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

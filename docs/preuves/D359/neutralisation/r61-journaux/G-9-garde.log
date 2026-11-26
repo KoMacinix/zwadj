@@ -1,0 +1,151 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-gate.test.tsx (12 tests | 1 failed) 1667ms
+   ✓ ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application 133ms
+   ✓ R-1, ME-7 — couche éteinte : l'application d'hier, exactement > le DOM rendu est celui de l'application SEULE : aucun élément de plus, aucun conteneur, aucun attribut 18ms
+   × ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu 1127ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              class="state-panel"
+            >
+              <h1>
+                État du personnel indisponible
+              </h1>
+              <p>
+                L'état de votre profil n'a pas pu être lu. Rien n'est affiché tant qu'il ne l'est pas.
+              </p>
+              <button
+                class="btn btn-accent"
+                type="button"
+              >
+                Réessayer
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ couche allumée, aucune session : un pro n'atteint rien de l'application > l'écran « Profil du personnel » s'affiche, AUCUN enfant n'est monté (ni caché) 28ms
+   ✓ couche allumée, aucune session : un pro n'atteint rien de l'application > une session de personnel restaurée (page rechargée) ouvre l'application 14ms
+   ✓ couche allumée, aucune session : un pro n'atteint rien de l'application > un membre dont le mot de passe est à changer atteint l'écran de changement, jamais l'application 34ms
+   ✓ S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur masqué (display: none) et inerte 31ms
+   ✓ S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > la saisie reste en mémoire dans le DOM masqué, et AUCUN texte de l'application n'est copié dans l'écran d'identification 31ms
+   ✓ S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la même valeur (DR5) 78ms
+   ✓ S-311, ME-3 — un refus de session met l'application dehors SANS la démonter > ⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du précédent a disparu (S-299, R-4) 46ms
+   ✓ ME-13 — la couche allumée depuis un autre poste pendant une session > couche éteinte au départ : l'application s'affiche ; après l'allumage ailleurs, le prochain appel refusé met dehors — « Profil du personnel », rien d'une panne 49ms
+   ✓ P2 → P-PIN → l'application > le PIN est montré, l'application ne s'ouvre qu'APRÈS « Je l'ai noté » 76ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  17:41:28
+   Duration  5.33s (transform 1.07s, setup 219ms, collect 1.97s, tests 1.67s, environment 1.04s, prepare 163ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-gate.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-gate.test.tsx > ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde > aucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              class="state-panel"
+            >
+              <h1>
+                État du personnel indisponible
+              </h1>
+              <p>
+                L'état de votre profil n'a pas pu être lu. Rien n'est affiché tant qu'il ne l'est pas.
+              </p>
+              <button
+                class="btn btn-accent"
+                type="button"
+              >
+                Réessayer
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

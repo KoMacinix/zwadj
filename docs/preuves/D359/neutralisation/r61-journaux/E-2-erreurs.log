@@ -1,0 +1,73 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-errors.test.ts (38 tests | 1 failed) 17ms
+   × les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_SESSION_REQUIRED` est la classe « session », pas un message 9ms
+     → expected 'refused' to be 'session' // Object.is equality
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_INVALID_CREDENTIALS` est « identifiants » : un seul message, celui du catalogue 1ms
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 403 `STAFF_CAPABILITY_DENIED` est « droits » : « votre profil ne le permet pas », jamais une panne 1ms
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 429 est la classe « limite de débit » : ni refus d'identifiants ni panne, avec son message 0ms
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > le réseau coupé et les 5xx sont des PANNES : un message qui invite à réessayer 1ms
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > une valeur levée qui n'est pas une erreur d'API est une panne (l'issue est inconnue), jamais un refus 0ms
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > une erreur d'API qui n'est pas du personnel (4xx inconnu) est un refus GÉNÉRIQUE, pas une panne 0ms
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 du compte commun (`UNAUTHENTICATED`) n'est PAS le refus du personnel : jamais le passage en « entrée » 0ms
+   ✓ les refus du personnel ne se lisent jamais comme une panne (ME-6) > une validation du serveur (400 avec des issues) est « validation » et garde ses clés 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_SESSION_REQUIRED 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_INVALID_CREDENTIALS 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_ALREADY_ACTIVATED 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_EMAIL_NOT_VERIFIED 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_ACCOUNT_NAME_TAKEN 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_PASSWORD_COMMON 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_PASSWORD_REUSED 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_CURRENT_PASSWORD_INVALID 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_CAPABILITY_DENIED 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_MEMBER_NOT_FOUND 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_MEMBER_DISABLED 0ms
+   ✓ chaque code du personnel est un refus qui porte SON message (l'autorité : `StaffErrorCode`) > STAFF_LAST_MANAGER 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.sessionRequired 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.invalidCredentials 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.alreadyActivated 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.emailNotVerified 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.accountNameTaken 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.passwordCommon 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.passwordReused 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.currentPasswordInvalid 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.capabilityDenied 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.memberNotFound 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.memberDisabled 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.errors.lastManager 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.ui.errors.sessionEnded 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.ui.errors.rateLimited 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.ui.errors.outage 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > staff.ui.errors.refusedGeneric 0ms
+   ✓ tout message du classement existe dans les DEUX catalogues (R-6) > les trois classes se lisent différemment : refus ≠ limite de débit ≠ panne 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 37 passed (38)
+   Start at  17:38:06
+   Duration  2.15s (transform 336ms, setup 229ms, collect 435ms, tests 17ms, environment 1.04s, prepare 161ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-errors.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-errors.test.ts > les refus du personnel ne se lisent jamais comme une panne (ME-6) > le 401 `STAFF_SESSION_REQUIRED` est la classe « session », pas un message
+AssertionError: expected 'refused' to be 'session' // Object.is equality
+
+Expected: "session"
+Received: "refused"
+
+ ❯ src/staff/staff-errors.test.ts:16:20
+     14|   it("le 401 `STAFF_SESSION_REQUIRED` est la classe « session », pas u…
+     15|     const p = classifyStaffError(new ApiError(401, StaffErrorCode.STAF…
+     16|     expect(p.kind).toBe("session");
+       |                    ^
+     17|   });
+     18|   it("le 401 `STAFF_INVALID_CREDENTIALS` est « identifiants » : un seu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

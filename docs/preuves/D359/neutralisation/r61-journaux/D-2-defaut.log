@@ -1,0 +1,46 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-default-client.test.ts (6 tests | 1 failed) 136ms
+   ✓ la valeur par défaut de TEST : la couche est éteinte > K-17 répond « éteinte », sans membre ni poste reconnu — et sans appeler le moindre réseau 3ms
+   ✓ la valeur par défaut de TEST : la couche est éteinte > toute autre méthode du client est interdite : une écriture du personnel n'a aucun sens couche éteinte 1ms
+   ✓ la valeur de PRODUCTION : le vrai client, bâti sur `authedRequest` (S-309) > rend un client dont K-17 appelle la route RÉELLE du serveur 119ms
+   ✓ la valeur de PRODUCTION : le vrai client, bâti sur `authedRequest` (S-309) > et ses écritures partent aussi : se connecter, se déconnecter, changer son mot de passe 2ms
+   × garde de SOURCE : le remplacement de test ne remplace que cette fabrique > `test-setup.ts` mocke UN module du personnel, `./staff/staff-default-client`, et aucun autre 9ms
+     → expected [ './auth/require-pro', …(1) ] to deeply equal [ './staff/staff-default-client' ]
+   ✓ garde de SOURCE : le remplacement de test ne remplace que cette fabrique > le module de production ne lit ni l'environnement ni le mode de test : une SEULE valeur, le vrai client 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  17:39:01
+   Duration  1.86s (transform 157ms, setup 229ms, collect 20ms, tests 136ms, environment 1.04s, prepare 175ms)
+
+undefined
+C:\Users\benla\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-default-client.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-default-client.test.ts > garde de SOURCE : le remplacement de test ne remplace que cette fabrique > `test-setup.ts` mocke UN module du personnel, `./staff/staff-default-client`, et aucun autre
+AssertionError: expected [ './auth/require-pro', …(1) ] to deeply equal [ './staff/staff-default-client' ]
+
+- Expected
++ Received
+
+  [
++   "./auth/require-pro",
+    "./staff/staff-default-client",
+  ]
+
+ ❯ src/staff/staff-default-client.test.ts:55:19
+     53|   it("`test-setup.ts` mocke UN module du personnel, `./staff/staff-def…
+     54|     const mocks = [...sansCommentaires.matchAll(/vi\.mock\(\s*"([^"]+)…
+     55|     expect(mocks).toEqual(["./staff/staff-default-client"]);
+       |                   ^
+     56|   });
+     57|   it("le module de production ne lit ni l'environnement ni le mode de …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

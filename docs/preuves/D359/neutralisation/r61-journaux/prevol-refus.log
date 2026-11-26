@@ -1,0 +1,12 @@
+empreinte du harnais (sha256) : 4aa2c735ea4e06c6a43e329b56feaf79164d7f96f10596d2b76438cccb922834  (neutralize-r61.py)
+
+ RUN  v3.2.7 C:/Users/benla/Desktop/MyProjct/Zwadj/apps/pro
+
+ ✓ src/staff/staff-refusal.test.ts (8 tests) 11ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:36:35
+   Duration  2.52s (transform 368ms, setup 245ms, collect 728ms, tests 11ms, environment 1.08s, prepare 162ms)
+
+
