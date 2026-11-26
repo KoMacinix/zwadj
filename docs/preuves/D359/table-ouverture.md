@@ -336,3 +336,12 @@ docs/preuves/D359/controle-fin-de-lot.txt
 docs/preuves/D359/audit-secrets-d359c.txt
 docs/preuves/D359/tri-audit-d359c.txt
 ```
+
+### Extension 6 — ⛔ ÉCART DÉCLARÉ : deux harnais EXISTANTS que le lot a ré-ancrés, déclarés APRÈS leur commit (`03c3165`)
+
+La section C de cette table les couvrait par une CONDITION (« campagnes que le lot TOUCHE, ancres à réviser — `neutralisation/neutralize-*.py` désignés par `lancer-touchees.py` »), jamais par un chemin complet ; or la règle de `AGENTS.md` (D328) veut des **chemins COMPLETS**, une extension en commit propre **avant** le fichier qu'elle couvre. Le contrôle de fin de lot l'a relevé : `neutralize-r37.py` et `neutralize-r47.py` ont été commités (`03c3165`) sans extension. Cette extension les déclare **après coup** ; `git` le prouve et le contrôle de fin de lot le rapporte comme un écart (il ne l'efface pas). Les commits poussés ne se réécrivent pas ; ici ils n'étaient pas encore poussés, mais les hachés cités par les fichiers d'autorité l'étaient déjà.
+
+```
+neutralisation/neutralize-r37.py
+neutralisation/neutralize-r47.py
+```
