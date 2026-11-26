@@ -98,3 +98,10 @@ AGENTS.md
 Aucun fichier d'`apps/api/`, d'`apps/client/` (sauf la condition ci-dessus : une garde de source du Client qui lit le Pro), de `packages/api-client/`, de `packages/types/`, de `packages/ui/`, aucune migration, aucun `.env`, aucun écran qui allume la couche, ni `apps/pro/src/dashboard/walkin-draft-context.tsx` (le brouillon est déjà porté par le propriétaire (compte, membre, époque) depuis D359 : ce lot change la **valeur** de l'époque, pas le mécanisme). Si l'un d'eux devient nécessaire : **arrêt**, extension de cette table dans un commit propre, ou rapport.
 
 ## Extensions de la table
+
+### Extension 1 — les deux pièces du premier audit de secrets (D298), SEULES dans leur commit, AVANT le commit de la consigne, de la règle des portes, de la lecture adverse et des scénarios qu'il audite
+
+```
+docs/preuves/D360/audit-secrets-d360a.txt
+docs/preuves/D360/tri-audit-d360a.txt
+```
