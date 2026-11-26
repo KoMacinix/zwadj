@@ -48,7 +48,9 @@ import {
  * — sinon le jour où le provider cesserait de charger, elle deviendrait un
  * laissez-passer silencieux.
  */
-const EMPREINTE_COQUILLE = ["GET /api/v1/pro/venues"];
+// Rang 61 (D359, L36-4a) : K-17 (`GET /pro/staff/session`) est lu UNE fois par le portillon du personnel au démarrage à froid, et pas à une navigation interne : la coquille l'a déjà — comme la liste des salles. Gelé, et
+// vérifié présent à froid plus bas (`for (const appel of EMPREINTE_COQUILLE)`) : le jour où le portillon cesserait de le lire, ce laissez-passer échouerait.
+const EMPREINTE_COQUILLE = ["GET /api/v1/pro/venues", "GET /api/v1/pro/staff/session"];
 
 const horsCoquille = (empreinte: string[]) => empreinte.filter((appel) => !EMPREINTE_COQUILLE.includes(appel));
 
