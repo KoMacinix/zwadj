@@ -2866,7 +2866,7 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ **RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 61, § 4) : **L36-4b, le PIN et le verrouillage** (le choix du membre, le clavier du PIN, l'écran de verrouillage après inactivité, l'interrogation de K-17, l'effacement quand un autre déverrouille) — **pas arbitré** : le rang 62 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : la ratification de S-310 à S-320 ; la relecture humaine des 33 clés arabes neuves (`docs/preuves/D359/arabe-a-relire.md`) et des 24 clés d'erreur existantes ; **les scénarios de Ko du lot a, différés à la clôture du lot c** (la couche ne s'allume par aucun écran : `docs/preuves/D359/scenarios-ko.md`) ; ses gestes restants (`docs/preuves/D353/scenarios-ko.md`, puis ceux de D352, D351 et D350 s'ils ne sont pas faits) ; ⛔ le fournisseur des fonds de carte de production et la relecture juridique de la note « ce qui part vers le tiers » (BLOQUENT LE LANCEMENT) ; ⛔ la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT, D321).
 
-⛔ **TABLE D'OUVERTURE DU RANG 61 (D359), recopiée à l'IDENTIQUE de `docs/preuves/D359/table-ouverture.md`** (premier commit du lot, `6aa8a7f`, SEUL ; extension 1 `2aa4a53`, extension 2 `72eae2d`, extension 3 `7a026b2`, extension 4 `e088d7e`, extension 5 `ed203fc`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les cinq extensions) :
+⛔ **TABLE D'OUVERTURE DU RANG 61 (D359), recopiée à l'IDENTIQUE de `docs/preuves/D359/table-ouverture.md`** (premier commit du lot, `6aa8a7f`, SEUL ; extension 1 `2aa4a53`, extension 2 `72eae2d`, extension 3 `7a026b2`, extension 4 `e088d7e`, extension 5 `ed203fc`, chacune en commit propre AVANT les fichiers qu'elle couvre — **sauf la sixième, `4087d35`, déclarée APRÈS COUP : écart relevé par le contrôle de fin de lot** ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les six extensions) :
 
 ~~~~markdown
 # D359 — rang 61 — table d'ouverture
@@ -3206,6 +3206,15 @@ docs/preuves/D359/passe-d277.txt
 docs/preuves/D359/controle-fin-de-lot.txt
 docs/preuves/D359/audit-secrets-d359c.txt
 docs/preuves/D359/tri-audit-d359c.txt
+```
+
+### Extension 6 — ⛔ ÉCART DÉCLARÉ : deux harnais EXISTANTS que le lot a ré-ancrés, déclarés APRÈS leur commit (`03c3165`)
+
+La section C de cette table les couvrait par une CONDITION (« campagnes que le lot TOUCHE, ancres à réviser — `neutralisation/neutralize-*.py` désignés par `lancer-touchees.py` »), jamais par un chemin complet ; or la règle de `AGENTS.md` (D328) veut des **chemins COMPLETS**, une extension en commit propre **avant** le fichier qu'elle couvre. Le contrôle de fin de lot l'a relevé : `neutralize-r37.py` et `neutralize-r47.py` ont été commités (`03c3165`) sans extension. Cette extension les déclare **après coup** ; `git` le prouve et le contrôle de fin de lot le rapporte comme un écart (il ne l'efface pas). Les commits poussés ne se réécrivent pas ; ici ils n'étaient pas encore poussés, mais les hachés cités par les fichiers d'autorité l'étaient déjà.
+
+```
+neutralisation/neutralize-r37.py
+neutralisation/neutralize-r47.py
 ```
 ~~~~
 
@@ -5619,7 +5628,7 @@ concerné, et corriger le seul cas connu laisserait les autres armés.
 
 | question | réponse | lue où |
 |---|---|---|
-| rang | **61 : CLOS SUR LE CODE** — L36-4a, `apps/pro` seulement ; arbitré par Ko par adoption de la consigne du relecteur du 22/11/2026 ; **aucune migration, aucune ligne d'`apps/api`, aucun contrat d'API neuf** | ordre des rangs |
+| rang | **61 : CLOS SUR LE CODE** — L36-4a, `apps/pro` seulement ; arbitré par Ko par adoption de la consigne du relecteur du 22/11/2026 ; **aucune migration, aucune ligne d'`apps/api`, aucun contrat d'API neuf** ; ⚠ **un écart de forme déclaré** : deux harnais existants déclarés après coup (extension 6 de la table, section D359 § 7 (10)) | ordre des rangs |
 | rang suivant | **« RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4b, le PIN et le verrouillage** — **pas arbitré** | ordre des rangs |
 | numéros | **D359 est au registre** ; dernier numéro attribué : **D359** ; décisions de la session : **S-310 à S-320**, à ratifier. Un numéro se prend en LISANT le registre | registre |
 | compteur | POUR MÉMOIRE **QUARANTE** (TRENTE-NEUF + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
@@ -9946,7 +9955,7 @@ Dans `apps/pro` seulement, **aucune ligne d'`apps/api`, de `packages/api-client`
 
 ### 7. Limites — écrites pour ne pas se lire comme tenues
 
-(1) **Aucun écran n'allume la couche** : tout ce qui précède est mesuré sur une couche allumée **par l'API**. (2) **Un PIN rendu puis non lu** (page rechargée avant « Je l'ai noté ») est perdu et non réémis (D356) : le chemin de sortie est du lot b (trois échecs verrouillent, le mot de passe en émet un neuf) et du lot e (K-21). (3) Le passage « éteint → entrée » (la couche allumée depuis un autre poste, ME-13) **remonte l'application une fois** (le conteneur apparaît). (4) Une page qui avait échoué sa lecture pendant le verrou garde son état d'erreur après le déverrouillage (seule la liste des salles est retentée). (5) Les 33 clés arabes **n'ont été relues par personne**. (6) Le coût de K-17 (un appel par démarrage de session de pro, couche éteinte comprise) **n'est pas mesuré** ; le seul relevé est celui de l'e2e (au plus deux par montage en développement). (7) **L'audit de secrets (D298) ne lit que `docs/preuves/`** : mon tri « a » disait le contraire pour les fichiers de test, corrigé par le tri « b » ; les constantes de test (mots de passe, PIN) sont jetables. (8) Les pièces versées portent le nom d'utilisateur du poste dans la ligne de commande (précédent de D357, copie octet pour octet). (9) ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
+(1) **Aucun écran n'allume la couche** : tout ce qui précède est mesuré sur une couche allumée **par l'API**. (2) **Un PIN rendu puis non lu** (page rechargée avant « Je l'ai noté ») est perdu et non réémis (D356) : le chemin de sortie est du lot b (trois échecs verrouillent, le mot de passe en émet un neuf) et du lot e (K-21). (3) Le passage « éteint → entrée » (la couche allumée depuis un autre poste, ME-13) **remonte l'application une fois** (le conteneur apparaît). (4) Une page qui avait échoué sa lecture pendant le verrou garde son état d'erreur après le déverrouillage (seule la liste des salles est retentée). (5) Les 33 clés arabes **n'ont été relues par personne**. (6) Le coût de K-17 (un appel par démarrage de session de pro, couche éteinte comprise) **n'est pas mesuré** ; le seul relevé est celui de l'e2e (au plus deux par montage en développement). (7) **L'audit de secrets (D298) ne lit que `docs/preuves/`** : mon tri « a » disait le contraire pour les fichiers de test, corrigé par le tri « b » ; les constantes de test (mots de passe, PIN) sont jetables. (8) Les pièces versées portent le nom d'utilisateur du poste dans la ligne de commande (précédent de D357, copie octet pour octet). (9) ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321). (10) ⛔ **ÉCART DE FORME, déclaré** : les deux harnais existants `neutralize-r37.py` et `neutralize-r47.py`, ré-ancrés par le lot, ont été commités (`03c3165`) **sans extension de table à chemin complet** — la section C les couvrait par une condition, pas par un chemin ; le contrôle de fin de lot l'a relevé et l'extension 6 (`4087d35`) les déclare **après coup** (`docs/preuves/D359/controle-fin-de-lot.txt` rapporte l'écart, il ne l'efface pas). Une table qui couvre un fichier par un motif rend « 0 fichier non déclaré » vrai par construction (D328) ; **à l'ouverture d'un lot, tout harnais que `lancer-touchees.py` désigne se déclare par son chemin complet dès qu'il est désigné.**
 
 ### 8. Phrases périmées par ce lot (annotées, pas réécrites)
 
