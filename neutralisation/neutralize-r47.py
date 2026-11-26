@@ -79,8 +79,8 @@ T_SOURCE = "le module pur et le fournisseur n'accèdent à aucun stockage du nav
 T_SOURCE_PARCOURS = "le parcours lui-même n'y accède pas non plus"
 
 EFFET_DE_COMPTE = (
-    "  useEffect(() => {\r\n    gardeRef.current = null;\r\n  }, [userId]);",
-    "  useEffect(() => {\r\n    void userId;\r\n  }, [userId]);",
+    "  if (boite.proprietaire !== draftOwner) {",
+    "  if (false) {",
 )
 
 CIBLES = [
@@ -148,8 +148,8 @@ CIBLES = [
      "remplacements": [{"fichier": C, "avant": EFFET_DE_COMPTE[0], "apres": EFFET_DE_COMPTE[1]}], "mesure": "brouillon", "titre": T_COMPTE},
     {"libelle": "R47-21. R-2 : le brouillon SURVIT au rechargement — un stockage qui survit à l'arbre, et plus d'effacement au montage (la panne d'un stockage navigateur)",
      "remplacements": [
-         {"fichier": C, "avant": "  const gardeRef = useRef<WalkinDraft | null>(null);",
-          "apres": "  const gardeRef = ((globalThis as { __r47?: { current: WalkinDraft | null } }).__r47 ??= { current: null });"},
+         {"fichier": C, "avant": "  const [boite, setBoite] = useState(() => new BoiteBrouillon(draftOwner));",
+          "apres": "  const [boite, setBoite] = useState(() => ((globalThis as { __r47?: BoiteBrouillon }).__r47 ??= new BoiteBrouillon(draftOwner)));"},
          {"fichier": C, "avant": EFFET_DE_COMPTE[0], "apres": EFFET_DE_COMPTE[1]},
      ],
      "mesure": "brouillon", "titre": T_RELOAD},
@@ -159,7 +159,7 @@ CIBLES = [
      "mesure": "brouillon", "titre": T_RECOMMENCER},
     # ── Garde de SOURCE (R-1, R-6) : un accès au stockage du navigateur dans chaque fichier du brouillon.
     {"libelle": "R47-23. R-1 : le FOURNISSEUR lit le stockage du navigateur (localStorage)",
-     "remplacements": [{"fichier": C, "avant": "  const userId = user?.id ?? null;", "apres": "  const userId = (typeof localStorage, user?.id ?? null);"}],
+     "remplacements": [{"fichier": C, "avant": "  const { draftOwner } = useStaffLayer();", "apres": "  const { draftOwner } = (typeof localStorage, useStaffLayer());"}],
      "mesure": "brouillon", "titre": T_SOURCE},
     {"libelle": "R47-24. R-1 : le MODULE PUR lit le stockage du navigateur (indexedDB)",
      "remplacements": [{"fichier": D, "avant": 'export const WALKIN_STEPS = ["contact", "client", "date", "slot", "services", "quote"] as const;',

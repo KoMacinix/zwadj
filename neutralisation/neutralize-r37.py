@@ -134,7 +134,7 @@ cible("P-7. `count` ne garde plus le dernier compte connu pendant une relecture 
 cible("P-8. le drapeau « liste connue » reste coincé après un échec silencieux : plus aucune relecture d'entrée ensuite", FOURNISSEUR,
       "idleRef.current = silent;", "idleRef.current = false;", {"pro-fournisseur": T_P_ECHEC})
 cible("P-9. ⛔ la relecture VOULUE devient silencieuse : la salle supprimée reste montrée comme présente, et l'échec d'une relecture après écriture est avalé", FOURNISSEUR,
-      "silentRef.current = false;\n    idleRef.current = false;", "silentRef.current = true;\n    idleRef.current = false;", {"pro-relecture": T_SUPPR_HONNETE, "pro-fournisseur": T_P_VOULUE})
+      "silentRef.current = false;\n    idleRef.current = false;\n    setAttempt((n) => n + 1);\n  }, []);", "silentRef.current = true;\n    idleRef.current = false;\n    setAttempt((n) => n + 1);\n  }, []);", {"pro-relecture": T_SUPPR_HONNETE, "pro-fournisseur": T_P_VOULUE})
 cible("P-10. le drapeau « liste connue » n'est plus relevé après une lecture réussie : la relecture d'entrée ne part jamais", FOURNISSEUR,
       'setSnap({ state: { kind: "ready", venues: list }, knownCount: list.length, ownerId });\n        idleRef.current = true;',
       'setSnap({ state: { kind: "ready", venues: list }, knownCount: list.length, ownerId });\n        void 0;', {"pro-relecture": T_ENTREE, "pro-fournisseur": T_P_CONNUE})
