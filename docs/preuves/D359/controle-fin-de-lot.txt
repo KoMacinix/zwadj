@@ -1,0 +1,19 @@
+D359 — sortie du contrôle de fin de lot, relevée AVANT son propre commit (HEAD ci-dessous = le dernier commit du lot hors cette pièce). Outil : controle-fin.py (écrit pour ce contrôle, calibré par le cas connu : le premier commit est la table seule, ✓, et l'extension 6 rend ✗ comme attendu). Le contrôle imprime ce qu'il a EXAMINÉ à côté de chaque verdict (D290).
+D359 — contrôle de fin de lot. SHA de départ 2441c31 ; HEAD examiné bb744dc.
+commits du lot (--first-parent, ordre chronologique) : 18
+[1] premier commit 6aa8a7f : fichiers ['docs/preuves/D359/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 237 ; chemins complets déclarés par la table (extensions comprises) : 238 ; NON déclarés : 0 (attendu 0)
+[2 bis] déclarés et ABSENTS du diff : 1 (à lire : conditionnels non réalisés ou chemins de la table qui n'existent pas)
+      · docs/preuves/D359/controle-fin-de-lot.txt
+[3] lecture adverse versée au commit b446ba3 (rang 2) ; premiers commits des trois .md d'autorité : ['abe0d11', 'abe0d11', 'abe0d11'] (rangs [15, 15, 15]) -> ✓
+[4] pièces des rouges au commit a274a5b (rang 4) ; premier commit de code a8a7981 (rang 6) -> ✓
+[5] extension 1 : 2 fichier(s), premier commit d'un de ses fichiers au rang 2 ; commits de table antérieurs : 2 (attendu >= 2) -> ✓
+[5] extension 2 : 9 fichier(s), premier commit d'un de ses fichiers au rang 4 ; commits de table antérieurs : 3 (attendu >= 3) -> ✓
+[5] extension 3 : 5 fichier(s), premier commit d'un de ses fichiers au rang 6 ; commits de table antérieurs : 4 (attendu >= 4) -> ✓
+[5] extension 4 : 1 fichier(s), premier commit d'un de ses fichiers au rang 11 ; commits de table antérieurs : 5 (attendu >= 5) -> ✓
+[5] extension 5 : 176 fichier(s), premier commit d'un de ses fichiers au rang 13 ; commits de table antérieurs : 6 (attendu >= 6) -> ✓
+[5] extension 6 : ÉCART DÉCLARÉ (déclarée APRÈS COUP, section D359 § 7 (10)) — le contrôle le RAPPORTE et ne l'efface pas : ✗ comme attendu
+[6] git status --short : 0 ligne(s) (attendu 0) 
+[7] R-2 : 237 fichiers examinés, 0 dans le périmètre interdit (attendu 0) []
+[8] .gitattributes touché par le lot : False (attendu False)
+VERDICT : ✓ toutes les conditions tenues, HORS l'écart déclaré de l'extension 6 (rapporté ci-dessus)
