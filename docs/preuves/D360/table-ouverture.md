@@ -105,3 +105,19 @@ Aucun fichier d'`apps/api/`, d'`apps/client/` (sauf la condition ci-dessus : une
 docs/preuves/D360/audit-secrets-d360a.txt
 docs/preuves/D360/tri-audit-d360a.txt
 ```
+
+### Extension 2 — les pièces des rouges (sorties brutes MASQUÉES, lectures, scripts de jeu et de lecture, la sonde contraire de la limite 2), l'outil qui masque le nom d'utilisateur (consigne, 1 c) et la note d'arrêt sur batterie ; le deuxième audit de secrets qui couvrira les pièces est ENCORE À FAIRE (voir la note)
+
+```
+docs/preuves/D360/rouges/jouer-rouges.py
+docs/preuves/D360/rouges/lire-rouges.py
+docs/preuves/D360/rouges/sonde-k17-contraire.e2e.ts
+docs/preuves/D360/rouges/rouge-pro.txt
+docs/preuves/D360/rouges/rouge-sonde.txt
+docs/preuves/D360/rouges/lecture-rouge-pro.txt
+docs/preuves/D360/rouges/lecture-des-rouges.md
+docs/preuves/D360/masquage/masquer-utilisateur.py
+docs/preuves/D360/audit-secrets-d360b.txt
+docs/preuves/D360/tri-audit-d360b.txt
+docs/preuves/D360/etat-arret-batterie.md
+```
