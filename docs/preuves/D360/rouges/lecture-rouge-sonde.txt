@@ -1,0 +1,13 @@
+D360 — lecture de la sonde contraire de K-17 (la limite 2 du cadrage, consigne R-3) — jouée sur le poste RÉINSTALLÉ le 29/11/2026.
+Commande : python3 -X utf8 docs/preuves/D360/rouges/jouer-rouges.py <dossier hors dépôt> rouge sonde (le spec `docs/preuves/D360/rouges/sonde-k17-contraire.e2e.ts` est COPIÉ sous `e2e/specs/zz-r62-sonde-k17-contraire.e2e.ts` le temps du jeu, puis RETIRÉ : vérifié absent après le jeu, `git status` sans lui).
+Arbre : `77dd30a`, propre ; AUCUN fichier de production du lot (la sonde ne lit que le SERVEUR, que ce lot ne touche pas).
+État machine (relevé avant et après, D270) : AVANT 2026-11-29 00:25:08 SECTEUR, RAM libre 6 727 Mo, chrome 0, headless_shell 0, node 0, zwadj-db « Up About an hour » ; APRÈS 00:26:23 SECTEUR, RAM libre 6 645 Mo, chrome 0, headless_shell 0, node 0.
+Démarrage des serveurs, SURVEILLÉ cette fois (la première tentative s'était bloquée avant eux, blocage-sonde-1.md) : API (3101) à 00:25:37, client (3100) à 00:25:48, Pro (5273) à 00:25:58 ; fin à 00:26:28.
+Sortie : rouge-sonde.txt (MASQUÉE : 9 occurrences du nom d'utilisateur, 1 suite de forme jeton ; brut hors dépôt, sha256 dans son en-tête), code de sortie 1, durée 73 s : warmup 1 passé, sonde 1 en échec.
+La première ligne du bloc d'échec (D323 : l'appel `expect` avec l'attendu et le reçu) :
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "Manager sonde"
+    Received: undefined
+    > 44 |     expect(etat.member?.accountName).toBe(MANAGER);
+VERDICT : la sonde ROUGIT sur l'attendu CONTRAIRE — après onze minutes d'inactivité (l'horodatage `last_activity_at` reculé dans la base jetable), K-17 ne rend plus le membre. LE SERVEUR NE CONTREDIT PAS LA LECTURE DU CADRAGE (S-321 : pas d'arrêt).
+⚠ CE QUE LA SONDE SEULE NE DISTINGUE PAS, écrit pour ne pas se lire comme tenu : « Received: undefined » est rendu aussi bien par `member: null` que par un corps qui n'aurait pas de champ `member` (une réponse d'erreur) — la sonde n'exige pas le statut 200 de K-17, et elle ne compte pas les lignes que son `UPDATE` a reculées. C'est le test PROMU qui ferme ces deux trous : E-3 de `e2e/specs/r62-pin-verrouillage.e2e.ts` exige le statut 200, exige au moins une session reculée, et joue le bras NÉGATIF (à neuf minutes, le membre est ENCORE rendu) — un K-17 qui rendrait une erreur ou « personne » à tout échouerait à ce bras.

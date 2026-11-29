@@ -1,0 +1,449 @@
+⛔ PIÈCE MASQUÉE — rouge-sonde. La sortie brute porte 1 occurrence(s) de 1 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 61062 octets, sha256 a3efa90de5bbcce2e7ec6e5c4107128f0eb7128c9c2558f5142062bfea04561f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D360 — pièce « rouge-sonde » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 9 occurrence(s) remplacée(s) sur 444 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 60606 octets, sha256 09e342a1168cc2af7f2d5f1f43703700f14a76c6e99c918148c4bdd889d64899.
+# D360 — rouge — famille « sonde »
+# commande : C:\Program Files\nodejs\pnpm.CMD --filter @zwadj/e2e exec playwright test --project=chromium --reporter=line specs/zz-r62-sonde-k17-contraire.e2e.ts
+# code de sortie : 1 ; durée : 73 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   a9ce8b1697791fefa699e889337c19fb705a35476864c8ee53f3156ac2eaf51e  e2e/fixtures/harness.ts
+#   621981e33976d273139176bf97841dc1025b636ed5edff4cb8ae9e44a3f6c1f7  e2e/playwright.config.ts
+#   f2d82e5c98c60ce319f061ff291f977042303a856099596df343cfa685b2e158  e2e/specs/zz-r62-sonde-k17-contraire.e2e.ts
+# ---- sortie brute, sans codes ANSI ----
+[WebServer] [00:25:29.751] INFO (5536): Starting Nest application... {"context":"NestFactory"}
+
+[WebServer] [00:25:29.751] INFO (5536): ConfigModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): ConfigHostModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): ThrottlerModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): ConfigModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): LoggerModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): PrismaModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): EmailModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): WhatsAppModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): HealthModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): JwtModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): MediaModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): PaymentsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): AppModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): ReferentialsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): DocumentsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): ProClientsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): StaffModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): AuthModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): AccountModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] INFO (5536): VenuesModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [00:25:29.751] WARN (5536): Unsupported route path: "/api/v1/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requires the use of named parameters. For example, instead of using a route like /users/* to capture all routes starting with "/users", you should use /users/*path. For more details, refer to the migration guide. Attempting to auto-convert... {"context":"LegacyRouteConverter"}
+[WebServer] [00:25:29.751] WARN (5536): Unsupported route path: "/api/v1/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requires the use of named parameters. For example, instead of using a route like /users/* to capture all routes starting with "/users", you should use /users/*path. For more details, refer to the migration guide. Attempting to auto-convert... {"context":"LegacyRouteConverter"}
+[WebServer] [00:25:29.751] INFO (5536): AuthController {/api/v1/auth}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/register, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/verify-email/:token, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/resend-verification, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/login, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/google, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/me, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/forgot-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/reset-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/refresh, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/logout, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): AccountController {/api/v1/me}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/me/profile, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/me/change-email, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/me/change-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/me/deletion-request, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/me/deletion-request, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/me/deletion-request/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): AccountPublicController {/api/v1/auth}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/auth/confirm-email-change/:token, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): AccountAdminController {/api/v1/admin/deletion-requests}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/admin/deletion-requests, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/admin/deletion-requests/:id/approve, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/admin/deletion-requests/:id/reject, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): HealthController {/api/v1/health}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/health, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): MediaController {/api/v1/media}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/media/:key, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): ReferentialsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/wilayas, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/amenities, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venue-styles, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): VenuesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/pro/venues, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/pro/venues/:id, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/pro/venues/:id/publication, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): VenueMediaController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/photos, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/photos/order, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/photos/:photoId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/photos/:photoId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/virtual-tour, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): SlotTemplatesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/slot-templates, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/slot-templates/:slotId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/slot-templates/:slotId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): PricingRulesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules/:ruleId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules/:ruleId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): VenuesAdminController {/api/v1/admin/venues}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/admin/venues/pending-publication, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/admin/venues/:id, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/admin/venues/:id/publish, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/admin/venues/:id/reject, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/admin/venues/:id/commission-rate, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): VenuesPublicController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:slug, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): VenueMapController {/api/v1/venue-map}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venue-map, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): AvailabilityController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:slug/availability, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): AvailabilityProController {/api/v1/pro/venues}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/pro/venues/:id/availability, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): AvailabilityBlocksController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/pro/venues/:id/availability-blocks, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/availability-blocks, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/availability-blocks/:blockId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): VisitAvailabilitiesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/pro/venues/:id/visit-availabilities, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/visit-availabilities, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/visit-availabilities/:availabilityId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:id/visit-availabilities/:availabilityId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): VisitSlotsController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:slug/visit-slots, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): VisitBookingsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/venues/:slug/visit-bookings, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.751] INFO (5536): Mapped {/api/v1/me/visit-bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/visit-bookings/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/venues/:id/visit-bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/venues/:id/visit-bookings/:bookingId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): BookingsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/venues/:slug/bookings, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/me/bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/bookings/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): BookingsProController {/api/v1/pro}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/venues/:id/bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/bookings/:id/accept, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/bookings/:id/decline, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/bookings/:id/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): ServicesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/venues/:id/services, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/venues/:id/services, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/services/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/services/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): QuotesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/venues/:id/quotes, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/venues/:id/quotes/conversion, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/venues/:id/quotes, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/quotes/:id/deliver, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/quotes/:id/revise, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/quotes/:id/convert, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/quotes/:id/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/quotes/:id/promote, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/quotes/:id/client-name, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): QuoteDocumentController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/quotes/:id/document, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): ProClientsController {/api/v1/pro/clients}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/clients/lookup, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/clients, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/clients/:id/names, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/clients/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): StaffSessionController {/api/v1/pro/staff}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/activate, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/login, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/pin-login, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/session, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/logout, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/password, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): StaffMembersController {/api/v1/pro/staff/members}: {"context":"RoutesResolver"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/members, GET} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/members, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/members/:id/reset-password, POST} route {"context":"RouterExplorer"}
+
+[WebServer] [00:25:29.752] INFO (5536): Mapped {/api/v1/pro/staff/members/:id/disable, POST} route {"context":"RouterExplorer"}
+[WebServer] [00:25:29.752] INFO (5536): Nest application successfully started {"context":"NestApplication"}
+
+[WebServer] [00:25:30.684] INFO (5536): request completed {"req":{"id":1,"method":"GET","url":"/api/v1/health","query":{},"params":{"path":["health"]},"headers":{"accept":"*/*","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":63477},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","content-type":"application/json; charset=utf-8","content-length":"66","etag":"W/\"42-t0+yUG6oKQ/RsJC7LcYwwtcdMG0\""}},"responseTime":73}
+
+[WebServer] [00:25:52.555] INFO (5536): request errored {"req":{"id":2,"method":"GET","url":"/api/v1/venues?sort=recent&pageSize=6","query":{"sort":"recent","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63514},"res":{"statusCode":500,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"138","etag":"W/\"8a-PiY8zYZhV6d1ll0/O6S0CVl4O+0\""}},"responseTime":75}
+[WebServer]     err: {
+[WebServer]       "type": "Error",
+[WebServer]       "message": "failed with status code 500",
+[WebServer]       "stack":
+[WebServer]           Error: failed with status code 500
+[WebServer]               at onResFinished (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:115:39)
+[WebServer]               at ServerResponse.onResponseComplete (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:178:14)
+[WebServer]               at ServerResponse.emit (node:events:531:35)
+[WebServer]               at onFinish (node:_http_outgoing:1084:10)
+[WebServer]               at callback (node:internal/streams/writable:766:21)
+[WebServer]               at afterWrite (node:internal/streams/writable:710:5)
+[WebServer]               at afterWriteTick (node:internal/streams/writable:696:10)
+[WebServer]               at process.processTicksAndRejections (node:internal/process/task_queues:88:21)
+[WebServer]     }
+
+[WebServer] [00:25:52.562] INFO (5536): request errored {"req":{"id":3,"method":"GET","url":"/api/v1/venues?sort=price_asc&pageSize=6","query":{"sort":"price_asc","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63515},"res":{"statusCode":500,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"141","etag":"W/\"8d-Coq157pNNj1zcOeg55aVcEfe2WE\""}},"responseTime":33}
+[WebServer]     err: {
+[WebServer]       "type": "Error",
+[WebServer]       "message": "failed with status code 500",
+[WebServer]       "stack":
+[WebServer]           Error: failed with status code 500
+[WebServer]               at onResFinished (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:115:39)
+[WebServer]               at ServerResponse.onResponseComplete (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:178:14)
+[WebServer]               at ServerResponse.emit (node:events:531:35)
+[WebServer]               at onFinish (node:_http_outgoing:1084:10)
+[WebServer]               at callback (node:internal/streams/writable:766:21)
+[WebServer]               at afterWrite (node:internal/streams/writable:710:5)
+[WebServer]               at afterWriteTick (node:internal/streams/writable:696:10)
+[WebServer]               at process.processTicksAndRejections (node:internal/process/task_queues:88:21)
+[WebServer]     }
+[WebServer] [00:25:52.676] INFO (5536): request errored {"req":{"id":4,"method":"GET","url":"/api/v1/wilayas","query":{},"params":{"path":["wilayas"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63514},"res":{"statusCode":500,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"116","etag":"W/\"74-vPK9/nya/pCUysCJ6zqqtjAonfw\""}},"responseTime":20}
+[WebServer]     err: {
+[WebServer]       "type": "Error",
+[WebServer]       "message": "failed with status code 500",
+[WebServer]       "stack":
+[WebServer]           Error: failed with status code 500
+[WebServer]               at onResFinished (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:115:39)
+[WebServer]               at ServerResponse.onResponseComplete (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:178:14)
+[WebServer]               at ServerResponse.emit (node:events:531:35)
+[WebServer]               at onFinish (node:_http_outgoing:1084:10)
+[WebServer]               at callback (node:internal/streams/writable:766:21)
+[WebServer]               at afterWrite (node:internal/streams/writable:710:5)
+[WebServer]               at afterWriteTick (node:internal/streams/writable:696:10)
+[WebServer]               at process.processTicksAndRejections (node:internal/process/task_queues:88:21)
+[WebServer]     }
+
+
+> @zwadj/api@0.0.0 prisma:migrate C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> prisma migrate deploy
+
+Datasource "db": PostgreSQL database "zwadj_e2e", schema "public" at "localhost:5432"
+
+33 migrations found in prisma/migrations
+
+Applying migration `20260707000000_init`
+Applying migration `20260707000001_booking_constraints`
+Applying migration `20260717120000_refresh_token_persistent`
+Applying migration `20260718150000_user_google_oauth`
+Applying migration `20260720120000_city_natural_key`
+Applying migration `20260720140000_venue_status_lifecycle`
+Applying migration `20260720160000_venue_cashback_public_read`
+Applying migration `20260722090000_venue_media_tour`
+Applying migration `20260723090000_venue_drop_capacity_min`
+Applying migration `20260723120000_account_profile_email_change`
+Applying migration `20260723120100_account_deletion_request`
+Applying migration `20260726100000_a6a_matterport_replace_360_tour`
+Applying migration `20260727120000_slot_template_base_price`
+Applying migration `20260727130000_pricing_rule_per_slot`
+Applying migration `20260729000000_visits_exclusive_and_pro_channels`
+Applying migration `20260730000000_visit_booking_contact_phone`
+Applying migration `20260730120000_venue_styles_and_ceremony_type`
+Applying migration `20260802120000_booking_request_and_deposit_policy`
+Applying migration `20260802140000_quote_lifecycle`
+Applying migration `20260804120000_refresh_token_rotation_grace`
+Applying migration `20260814120000_quote_sent_via`
+Applying migration `20260814140000_quote_delivery_switch`
+Applying migration `20260815120000_quote_drop_valid_until`
+Applying migration `20260821000000_quote_status_cancelled`
+Applying migration `20260821000100_quote_cancel_without_delivery`
+Applying migration `20260824120000_payment_one_pending_per_booking`
+Applying migration `20260909120000_booking_quote_total_coherent`
+Applying migration `20261015100000_venue_number`
+Applying migration `20261015100100_quote_reference`
+Applying migration `20261022120000_pro_client_records`
+Applying migration `20261024100000_booking_contact_phone_optional`
+Applying migration `20261028100000_quote_unofficial_draft`
+Applying migration `20261104170000_staff_layer`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260707000000_init/
+    └─ migration.sql
+  └─ 20260707000001_booking_constraints/
+    └─ migration.sql
+  └─ 20260717120000_refresh_token_persistent/
+    └─ migration.sql
+  └─ 20260718150000_user_google_oauth/
+    └─ migration.sql
+  └─ 20260720120000_city_natural_key/
+    └─ migration.sql
+  └─ 20260720140000_venue_status_lifecycle/
+    └─ migration.sql
+  └─ 20260720160000_venue_cashback_public_read/
+    └─ migration.sql
+  └─ 20260722090000_venue_media_tour/
+    └─ migration.sql
+  └─ 20260723090000_venue_drop_capacity_min/
+    └─ migration.sql
+  └─ 20260723120000_account_profile_email_change/
+    └─ migration.sql
+  └─ 20260723120100_account_deletion_request/
+    └─ migration.sql
+  └─ 20260726100000_a6a_matterport_replace_360_tour/
+    └─ migration.sql
+  └─ 20260727120000_slot_template_base_price/
+    └─ migration.sql
+  └─ 20260727130000_pricing_rule_per_slot/
+    └─ migration.sql
+  └─ 20260729000000_visits_exclusive_and_pro_channels/
+    └─ migration.sql
+  └─ 20260730000000_visit_booking_contact_phone/
+    └─ migration.sql
+  └─ 20260730120000_venue_styles_and_ceremony_type/
+    └─ migration.sql
+  └─ 20260802120000_booking_request_and_deposit_policy/
+    └─ migration.sql
+  └─ 20260802140000_quote_lifecycle/
+    └─ migration.sql
+  └─ 20260804120000_refresh_token_rotation_grace/
+    └─ migration.sql
+  └─ 20260814120000_quote_sent_via/
+    └─ migration.sql
+  └─ 20260814140000_quote_delivery_switch/
+    └─ migration.sql
+  └─ 20260815120000_quote_drop_valid_until/
+    └─ migration.sql
+  └─ 20260821000000_quote_status_cancelled/
+    └─ migration.sql
+  └─ 20260821000100_quote_cancel_without_delivery/
+    └─ migration.sql
+  └─ 20260824120000_payment_one_pending_per_booking/
+    └─ migration.sql
+  └─ 20260909120000_booking_quote_total_coherent/
+    └─ migration.sql
+  └─ 20261015100000_venue_number/
+    └─ migration.sql
+  └─ 20261015100100_quote_reference/
+    └─ migration.sql
+  └─ 20261022120000_pro_client_records/
+    └─ migration.sql
+  └─ 20261024100000_booking_contact_phone_optional/
+    └─ migration.sql
+  └─ 20261028100000_quote_unofficial_draft/
+    └─ migration.sql
+  └─ 20261104170000_staff_layer/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+Running 2 tests using 1 worker
+
+
+
+
+
+[1/2] [warmup] › specs\warmup.setup.ts:57:5 › préchauffe les routes des deux applications
+[WebServer] [00:26:00.400] INFO (5536): request completed {"req":{"id":7,"method":"GET","url":"/api/v1/wilayas","query":{},"params":{"path":["wilayas"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63533},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"53","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":29}
+
+[WebServer] [00:26:00.401] INFO (5536): request completed {"req":{"id":5,"method":"GET","url":"/api/v1/venues?sort=recent&pageSize=6","query":{"sort":"recent","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63531},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"53","content-type":"application/json; charset=utf-8","content-length":"63","etag":"W/\"3f-F96qtxKkV5hEkn1KpjPZkLgbDOg\""}},"responseTime":36}
+[WebServer] [00:26:00.401] INFO (5536): request completed {"req":{"id":6,"method":"GET","url":"/api/v1/venues?sort=price_asc&pageSize=6","query":{"sort":"price_asc","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63532},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999996","x-ratelimit-reset":"53","content-type":"application/json; charset=utf-8","content-length":"63","etag":"W/\"3f-F96qtxKkV5hEkn1KpjPZkLgbDOg\""}},"responseTime":34}
+
+[WebServer] [00:26:01.450] INFO (5536): request completed {"req":{"id":8,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-118nNzUHAdEOonfnqAWk3UXMj3k\""}},"responseTime":2}
+
+[WebServer] [00:26:01.488] INFO (5536): request completed {"req":{"id":11,"method":"GET","url":"/api/v1/wilayas","query":{},"params":{"path":["wilayas"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63533},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"52","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":6}
+[WebServer] [00:26:01.492] INFO (5536): request completed {"req":{"id":9,"method":"GET","url":"/api/v1/venues?sort=recent&pageSize=6","query":{"sort":"recent","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63531},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999995","x-ratelimit-reset":"52","content-type":"application/json; charset=utf-8","content-length":"63","etag":"W/\"3f-F96qtxKkV5hEkn1KpjPZkLgbDOg\""}},"responseTime":19}
+[WebServer] [00:26:01.493] INFO (5536): request completed {"req":{"id":10,"method":"GET","url":"/api/v1/venues?sort=price_asc&pageSize=6","query":{"sort":"price_asc","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63532},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999994","x-ratelimit-reset":"52","content-type":"application/json; charset=utf-8","content-length":"63","etag":"W/\"3f-F96qtxKkV5hEkn1KpjPZkLgbDOg\""}},"responseTime":15}
+
+[WebServer] [00:26:02.443] INFO (5536): request completed {"req":{"id":12,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9998","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-df6I9NLn6qq1/SoOSuGAHjhVCq8\""}},"responseTime":2}
+
+[WebServer] [00:26:04.455] INFO (5536): request completed {"req":{"id":14,"method":"GET","url":"/api/v1/wilayas","query":{},"params":{"path":["wilayas"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63532},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999996","x-ratelimit-reset":"49","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":8}
+
+[WebServer] [00:26:04.457] INFO (5536): request completed {"req":{"id":13,"method":"GET","url":"/api/v1/venues?sort=recent&page=1&pageSize=12","query":{"sort":"recent","page":"1","pageSize":"12"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63531},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999993","x-ratelimit-reset":"49","content-type":"application/json; charset=utf-8","content-length":"64","etag":"W/\"40-HWTW6wpUKLfRLvzVtF9xcX8IXwI\""}},"responseTime":13}
+[WebServer] [00:26:04.682] INFO (5536): request completed {"req":{"id":15,"method":"GET","url":"/api/v1/venue-styles","query":{},"params":{"path":["venue-styles"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63531},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":6}
+[WebServer] [00:26:04.684] INFO (5536): request completed {"req":{"id":16,"method":"GET","url":"/api/v1/amenities","query":{},"params":{"path":["amenities"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63532},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":5}
+
+[WebServer] [00:26:05.492] INFO (5536): request completed {"req":{"id":17,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9997","x-ratelimit-reset":"896","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-dEiXPsKhR61WRxBwDfID3Wticfc\""}},"responseTime":1}
+
+[WebServer] [00:26:07.994] INFO (5536): request completed {"req":{"id":18,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9996","x-ratelimit-reset":"894","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-ucyYcMeBfH08bb/n3nGn2+TiSVA\""}},"responseTime":2}
+
+[WebServer] [00:26:10.722] INFO (5536): request completed {"req":{"id":19,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9995","x-ratelimit-reset":"891","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-I60TAQMfQZgLSvlA2lMOieb/K7E\""}},"responseTime":1}
+
+[WebServer] [00:26:11.077] INFO (5536): request completed {"req":{"id":20,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9994","x-ratelimit-reset":"891","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-HCEhqzvmZN/4jvufctY0eElNehQ\""}},"responseTime":1}
+[WebServer] [00:26:11.310] INFO (5536): request completed {"req":{"id":21,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9993","x-ratelimit-reset":"891","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-r/df10eykr+tH6s2vws/JS0OTyw\""}},"responseTime":1}
+
+[WebServer] [00:26:11.528] INFO (5536): request completed {"req":{"id":22,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9992","x-ratelimit-reset":"890","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-Uca9tt7VI1I4gyE0suUJ1AFNkXQ\""}},"responseTime":1}
+
+[WebServer] [00:26:11.715] INFO (5536): request completed {"req":{"id":23,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9991","x-ratelimit-reset":"890","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-hQMUGdmfVoG7kjnYb07qs3a8UkM\""}},"responseTime":2}
+
+[WebServer] [00:26:11.925] INFO (5536): request completed {"req":{"id":24,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9990","x-ratelimit-reset":"890","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-726GFf2itCQZTcbbw7jkwN23jO4\""}},"responseTime":1}
+
+[WebServer] [00:26:13.765] INFO (5536): request completed {"req":{"id":25,"method":"GET","url":"/api/v1/venues/prechauffage-route-dynamique","query":{},"params":{"path":["venues","prechauffage-route-dynamique"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63565},"res":{"statusCode":404,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"181","etag":"W/\"b5-uI16cQry/6Gkjbzcr0cD06suGbE\""}},"responseTime":40}
+
+[WebServer] [00:26:14.701] INFO (5536): request completed {"req":{"id":26,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":63548},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9989","x-ratelimit-reset":"887","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-SphbSg2Zn88j+PlrxOZeDaDSjac\""}},"responseTime":1}
+
+
+
+
+
+[2/2] [chromium] › specs\zz-r62-sonde-k17-contraire.e2e.ts:20:5 › SONDE CONTRAIRE — après onze minutes d'inactivité, K-17 rend ENCORE le membre (attendu FAUX : doit rougir)
+[WebServer] [00:26:20.715] INFO (5536): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:5273/auth/verification-email?token=<jeton masqué #1 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":27,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":63574},"context":"EmailDev","to":"e2e-242f1b70-2f37-4348-be61-368531ba332a@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+
+[WebServer] [00:26:20.716] INFO (5536): request completed {"req":{"id":27,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":63574},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"143","etag":"W/\"8f-eP165RhFyqWnGop5OO9tr7G0ltI\""}},"responseTime":96}
+
+[WebServer] [00:26:21.378] INFO (5536): request completed {"req":{"id":28,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","content-type":"application/json","content-length":"106","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":63576},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-iJIEvSs/jWxem5oIsYFHvMSRX+Q\""}},"responseTime":88}
+
+[WebServer] [00:26:21.463] INFO (5536): request completed {"req":{"id":29,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":63577},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9998","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-iJIEvSs/jWxem5oIsYFHvMSRX+Q\""}},"responseTime":69}
+[WebServer] [00:26:21.568] INFO (5536): request completed {"req":{"id":30,"method":"POST","url":"/api/v1/pro/staff/activate","query":{},"params":{"path":["pro","staff","activate"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","authorization":"[Redacted]","content-type":"application/json","content-length":"61","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":63576},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"5","x-ratelimit-remaining":"4","x-ratelimit-reset":"900","cache-control":"no-store","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"143","etag":"W/\"8f-Co0oq7TNk5Tik1zkWM0wgrWHixY\""}},"responseTime":94}
+
+[WebServer] [00:26:21.694] INFO (5536): request completed {"req":{"id":31,"method":"GET","url":"/api/v1/pro/staff/session","query":{},"params":{"path":["pro","staff","session"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","authorization":"[Redacted]","cookie":"[Redacted]","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":63576},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"140","etag":"W/\"8c-y6UX2n0KFOUZqbyrqaOYo/DKWeE\""}},"responseTime":11}
+
+  1) [chromium] › specs\zz-r62-sonde-k17-contraire.e2e.ts:20:5 › SONDE CONTRAIRE — après onze minutes d'inactivité, K-17 rend ENCORE le membre (attendu FAUX : doit rougir) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Manager sonde"
+    Received: undefined
+
+      42 |     const etat = (await lecture.json()) as { member: { accountName: string } | null };
+      43 |     // L'ATTENDU CONTRAIRE : si le serveur fait ce que la lecture dit, `etat.member` est `null` et cette assertion ROUGIT.
+    > 44 |     expect(etat.member?.accountName).toBe(MANAGER);
+         |                                      ^
+      45 |   } finally {
+      46 |     await contexte.close();
+      47 |   }
+        at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e\specs\zz-r62-sonde-k17-contraire.e2e.ts:44:38
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\zz-r62-sonde-k17-contraire-5211a-e-attendu-FAUX-doit-rougir--chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\zz-r62-sonde-k17-contraire-5211a-e-attendu-FAUX-doit-rougir--chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  Slow test file: [warmup] › specs\warmup.setup.ts (17.1s)
+  Consider running tests from slow files in parallel, see https://playwright.dev/docs/test-parallel.
+  1 failed
+    [chromium] › specs\zz-r62-sonde-k17-contraire.e2e.ts:20:5 › SONDE CONTRAIRE — après onze minutes d'inactivité, K-17 rend ENCORE le membre (attendu FAUX : doit rougir) 
+  1 passed (1.2m)
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test --project=chromium --reporter=line specs/zz-r62-sonde-k17-contraire.e2e.ts
+
+--- stderr ---
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+(node:1284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
