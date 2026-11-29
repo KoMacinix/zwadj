@@ -136,3 +136,14 @@ docs/preuves/D360/tri-audit-d360c.txt
 ```
 
 ⚠ **Écrit pour ne pas se lire comme tenu** : le code de production préparé hors dépôt le 26/11/2026 a été PERDU avec le dossier temporaire de la session (réinitialisation de Windows, consigne de reprise, point 1) ; il est RÉÉCRIT depuis la lecture adverse (LB-13 à LB-21), les tests et le cadrage de D358, et n'entre dans l'arbre qu'APRÈS le commit des rouges. Les fichiers qu'il touche sont ceux de la section B, inchangés.
+
+### Extension 4 — les tests EXISTANTS du lot a que le lot b rend faux par construction (relevés par le jeu des tests du personnel après l'entrée du code, depuis un chemin en `C:` majuscule) et la pièce qui déclare les corrections de tests après leurs rouges
+
+Sur un poste RECONNU, l'écran d'identification n'est plus le formulaire du mot de passe (S-310) mais le choix du membre ou l'écran de verrouillage : ces tests attendaient `staff.ui.entry.title` après un refus ou un « Verrouiller ». Leur mesure ne change pas ; ce qui change est la reconnaissance de l'écran d'identification et un clic sur « Me connecter avec mon mot de passe » avant de remplir le formulaire. Chaque fichier est déclaré avec son empreinte avant / après, aucun n'est affaibli.
+
+```
+apps/pro/src/staff/staff-gate.test.tsx
+apps/pro/src/staff/staff-draft-owner.test.tsx
+apps/pro/src/staff/staff-session-menu.test.tsx
+docs/preuves/D360/corrections-tests-apres-rouges.txt
+```
