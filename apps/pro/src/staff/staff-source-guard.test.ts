@@ -19,7 +19,7 @@ const fichiersDuPersonnel = readdirSync(resolve(SRC, "staff"))
 describe("le périmètre parcouru", () => {
   it("les fichiers de production du personnel sont trouvés (le « 0 » d'une garde ne vaut rien sur zéro fichier)", () => {
     expect(fichiersDuPersonnel.length).toBeGreaterThanOrEqual(9);
-    for (const f of ["staff/staff-layer-state.ts", "staff/staff-layer-context.tsx", "staff/staff-gate.tsx", "staff/staff-secret-screen.tsx", "staff/staff-entry-screen.tsx"]) {
+    for (const f of ["staff/staff-layer-state.ts", "staff/staff-layer-context.tsx", "staff/staff-gate.tsx", "staff/staff-secret-screen.tsx", "staff/staff-entry-screen.tsx", "staff/staff-pin-screen.tsx", "staff/staff-pin-input.ts"]) {
       expect(fichiersDuPersonnel.includes(f)).toBe(true);
     }
   });
@@ -69,9 +69,79 @@ describe("S-297 — le navigateur ne mesure aucune durée d'inactivité", () => 
       const source = sansCommentaires(lire(f));
       expect(/IDLE_TIMEOUT|SESSION_MAX_HOURS|PASSWORD_PAUSE|PASSWORD_VALIDITY|PIN_VALIDITY|TEMPORARY_PASSWORD_DAYS/.test(source), f).toBe(false);
     }
-    for (const f of fichiersDuPersonnel) {
-      expect(/\bsetInterval\b/.test(sansCommentaires(lire(f))), `${f} arme une minuterie`).toBe(false);
+    // rang 62 (D360, S-323) : la règle du lot a (« aucune minuterie ») est REMPLACÉE par « UNE seule, celle de l'interrogation » — voir le bloc suivant
+    for (const f of fichiersDuPersonnel.filter((x) => x !== "staff/staff-layer-context.tsx")) {
+      expect(/\bsetInterval\b|\bsetTimeout\b/.test(sansCommentaires(lire(f))), `${f} arme une minuterie`).toBe(false);
     }
+  });
+});
+
+describe("⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit", () => {
+  const fournisseur = () => sansCommentaires(lire("staff/staff-layer-context.tsx"));
+  it("le fournisseur arme UN `setInterval`, désarmé par `clearInterval`, de période `STAFF_POLL_INTERVAL_MS`", () => {
+    const source = fournisseur();
+    expect(source.match(/\bsetInterval\(/g)?.length).toBe(1);
+    expect(source.match(/\bclearInterval\(/g)?.length).toBe(1);
+    expect(/setInterval\([^;]*STAFF_POLL_INTERVAL_MS\)/.test(source)).toBe(true);
+    expect(/import\s*\{[^}]*STAFF_POLL_INTERVAL_MS[^}]*\}\s*from\s*["']\.\/staff-layer-state["']/.test(source)).toBe(true);
+  });
+  it("aucun fichier du personnel n'écrit la période (30 000, 30_000, 30 * 1000) : un seul endroit pour la valeur", () => {
+    const fichiers = fichiersDuPersonnel.filter((f) => f !== "staff/staff-layer-state.ts");
+    expect(fichiers.length).toBeGreaterThanOrEqual(10);
+    for (const f of fichiers) expect(/\b30[_ ]?000\b|\b30\s*\*\s*1000\b/.test(sansCommentaires(lire(f))), f).toBe(false);
+    expect(/STAFF_POLL_INTERVAL_MS\s*=\s*30_?000/.test(sansCommentaires(lire("staff/staff-layer-state.ts")))).toBe(true);
+  });
+  it("l'interrogation ne tourne que pour un membre identifié (`shouldPollStaff`) et lit la visibilité et le focus de la FENÊTRE", () => {
+    const source = fournisseur();
+    expect(/shouldPollStaff\(/.test(source)).toBe(true);
+    expect(/visibilityState/.test(source)).toBe(true);
+    expect(/addEventListener\(\s*["']visibilitychange["']/.test(source)).toBe(true);
+    expect(/addEventListener\(\s*["']focus["']/.test(source)).toBe(true);
+    expect(/removeEventListener\(\s*["']focus["']/.test(source)).toBe(true);
+    // jamais en capture : un écouteur en capture entendrait chaque champ qui prend le focus
+    expect(/addEventListener\(\s*["']focus["'][^)]*true\s*\)/.test(source)).toBe(false);
+  });
+  it("le navigateur ne mesure toujours AUCUNE durée d'inactivité : ni `Date.now`, ni `performance.now`, ni `lastActivity` dans le dossier du personnel", () => {
+    for (const f of fichiersDuPersonnel) {
+      expect(/\bDate\.now\(|\bperformance\.now\(|lastActivity|idleSince/.test(sansCommentaires(lire(f))), f).toBe(false);
+    }
+  });
+});
+
+describe("⛔ rang 62 (D360), R-4, S-301 — le champ du PIN", () => {
+  const ecran = () => sansCommentaires(lire("staff/staff-pin-screen.tsx"));
+  it("le champ est un `password` NUMÉRIQUE, `autoComplete=\"off\"`, de nom `staff-pin`, de gauche à droite", () => {
+    const source = ecran();
+    expect(/type="password"/.test(source)).toBe(true);
+    expect(/inputMode="numeric"/.test(source)).toBe(true);
+    expect(/autoComplete="off"/.test(source)).toBe(true);
+    expect(/name="staff-pin"/.test(source)).toBe(true);
+    expect(/dir="ltr"/.test(source)).toBe(true);
+  });
+  it("⛔ aucun `maxLength` : un collage long ne doit pas être rogné par le navigateur AVANT la règle de saisie (D325)", () => {
+    expect(/maxLength/i.test(ecran())).toBe(false);
+  });
+  it("⛔ l'écran VIDE sa saisie AVANT d'attendre la réponse (le champ contrôlé de React recopie sa valeur dans l'attribut du document, LB-19)", () => {
+    const source = ecran();
+    const debut = source.indexOf("const send");
+    const appel = source.indexOf("pinLogin(");
+    expect(debut).toBeGreaterThan(-1);
+    expect(appel).toBeGreaterThan(debut);
+    // le corps de `send`, de sa première ligne jusqu'à l'appel : c'est LÀ que la saisie est vidée
+    expect(source.slice(debut, appel).includes('setDigits("")')).toBe(true);
+  });
+  it("⛔ l'envoi est à VOL UNIQUE : un drapeau de référence lu avant tout appel", () => {
+    const source = ecran();
+    expect(/useRef\(false\)/.test(source)).toBe(true);
+    expect(/if\s*\(\s*inFlight\.current\s*\)\s*return/.test(source)).toBe(true);
+  });
+  it("la longueur du PIN vient de `@zwadj/types` : aucun 4 écrit dans la règle de saisie", () => {
+    const regle = sansCommentaires(lire("staff/staff-pin-input.ts"));
+    expect(/STAFF_LIMITS\.PIN_LENGTH/.test(regle)).toBe(true);
+    expect(/slice\(\s*0\s*,\s*4\s*\)|\{\s*4\s*\}|length\s*[<>=]=*\s*4\b/.test(regle)).toBe(false);
+  });
+  it("l'écran du PIN ne lit pas `.pin` d'une réponse : K-23 n'en rend jamais", () => {
+    expect(/\.pin\b/.test(ecran())).toBe(false);
   });
 });
 

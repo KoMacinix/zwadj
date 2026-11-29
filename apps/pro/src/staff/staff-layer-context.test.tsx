@@ -305,3 +305,68 @@ describe("un client qui rend directement la valeur (le défaut de test, S-309)",
     await waitFor(() => expect(phase()).toBe("unknown"));
   });
 });
+
+// ── Rang 62 (D360, L36-4b) — la connexion par PIN du fournisseur ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+describe("rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4)", () => {
+  it("un PIN juste : K-23 reçoit le membre et le PIN, le membre est ADOPTÉ (phase « actif »), la réponse est le MEMBRE — jamais un PIN", async () => {
+    const m = aMember({ hasPin: true, pin: "2468" });
+    const staff = makeStaffServerDouble({ members: [m], knownIds: [m.id] });
+    renderStaffApp({ staff, app: <Probe />, gated: false });
+    await waitFor(() => expect(phase()).toBe("entry"));
+    expect(layer.entryKind).toBe("pin");
+    let membre!: Awaited<ReturnType<StaffLayerValue["pinLogin"]>>;
+    await act(async () => {
+      membre = await layer.pinLogin({ memberId: m.id, pin: "2468" });
+    });
+    expect(membre.id).toBe(m.id);
+    expect(staff.calls.find((c) => c[0] === "pinLogin")?.[1]).toEqual({ memberId: m.id, pin: "2468" });
+    await waitFor(() => expect(phase()).toBe("active"));
+    expect(layer.member?.id).toBe(m.id);
+    expect(containsSecret(membre, "2468")).toBe(false);
+    expect(containsSecret({ member: layer.member, known: layer.knownMembers, owner: layer.draftOwner, phase: layer.phase }, "2468")).toBe(false);
+  });
+  it("un PIN refusé : l'erreur est RELANCÉE à l'appelant, aucun membre n'est adopté, la phase ne bouge pas", async () => {
+    const m = aMember({ hasPin: true, pin: "2468" });
+    const staff = makeStaffServerDouble({ members: [m], knownIds: [m.id] });
+    renderStaffApp({ staff, app: <Probe />, gated: false });
+    await waitFor(() => expect(phase()).toBe("entry"));
+    let erreur: unknown = null;
+    await act(async () => {
+      erreur = await layer.pinLogin({ memberId: m.id, pin: "0000" }).catch((e: unknown) => e);
+    });
+    expect((erreur as { status?: number } | null)?.status).toBe(401);
+    expect(phase()).toBe("entry");
+    expect(layer.member).toBeNull();
+  });
+  it("⛔ une réponse sans membre (proxy, faux client) est une ERREUR, jamais une ouverture", async () => {
+    const m = aMember({ hasPin: true });
+    const staff = makeStaffServerDouble({ members: [m], knownIds: [m.id] });
+    (staff.client as { pinLogin: () => unknown }).pinLogin = async () => ({});
+    renderStaffApp({ staff, app: <Probe />, gated: false });
+    await waitFor(() => expect(phase()).toBe("entry"));
+    let erreur: unknown = null;
+    await act(async () => {
+      erreur = await layer.pinLogin({ memberId: m.id, pin: "2468" }).catch((e: unknown) => e);
+    });
+    expect(erreur instanceof Error).toBe(true);
+    expect(phase()).toBe("entry");
+    expect(layer.gateOpen).toBe(false);
+  });
+  it("`locked` et `lastMember` : verrouillé APRÈS avoir été actif, le membre qui l'était est nommé ; à froid, rien n'est verrouillé", async () => {
+    const m = aMember({ hasPin: true });
+    const staff = makeStaffServerDouble({ members: [m], knownIds: [m.id], sessionMemberId: m.id });
+    renderStaffApp({ staff, app: <Probe />, gated: false });
+    await waitFor(() => expect(phase()).toBe("active"));
+    expect(layer.locked).toBe(false);
+    await act(async () => layer.lock());
+    await waitFor(() => expect(phase()).toBe("entry"));
+    expect(layer.locked).toBe(true);
+    expect(layer.lastMember?.id).toBe(m.id);
+    cleanup();
+    const froid = makeStaffServerDouble({ members: [m], knownIds: [m.id] });
+    renderStaffApp({ staff: froid, app: <Probe />, gated: false });
+    await waitFor(() => expect(phase()).toBe("entry"));
+    expect(layer.locked).toBe(false);
+  });
+});

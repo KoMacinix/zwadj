@@ -22,6 +22,12 @@ export interface FakeMember {
   mustChangePassword: boolean;
   /** Vrai quand un PIN VALABLE existe déjà : K-15 n'en réémet pas. */
   hasPin: boolean;
+  /** Rang 62 (D360) — le PIN que le serveur a en mémoire pour ce membre (valable quand `hasPin`). Jetable, sans aucun rapport avec une valeur réelle. */
+  pin: string;
+  /** Rang 62 (D360) — les échecs consécutifs sur CE PIN ; au troisième, le PIN est verrouillé (DR5, D356). */
+  pinFailures: number;
+  /** Rang 62 (D360) — le PIN est verrouillé : K-23 refuse TOUT PIN, le bon compris, du MÊME refus ; seule une connexion par mot de passe le remplace (K-15). */
+  pinLocked: boolean;
 }
 
 export const FAKE_PIN = "4827";
@@ -37,6 +43,9 @@ export function aMember(over: Partial<FakeMember> = {}): FakeMember {
     password: `Mot-de-passe-test-${compteur}`,
     mustChangePassword: false,
     hasPin: false,
+    pin: "2468",
+    pinFailures: 0,
+    pinLocked: false,
     ...over
   };
 }
@@ -121,7 +130,7 @@ export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeM
   const credentialsRefused = () => new ApiError(401, StaffErrorCode.STAFF_INVALID_CREDENTIALS, STAFF_ERROR_MESSAGE_KEYS.STAFF_INVALID_CREDENTIALS);
   const notUsed = (method: StaffMethod) => vi.fn(async () => {
     calls.push([method]);
-    throw new Error(`StaffClient.${method} n'est pas utilisé par L36-4a.`);
+    throw new Error(`StaffClient.${method} n'est pas utilisé par L36-4a ni par L36-4b.`);
   });
 
   double.client = {
@@ -129,14 +138,23 @@ export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeM
       calls.push(["session"]);
       const gate = gates.get("session");
       // La lecture rend l'état À L'APPEL, même si la réponse est retenue ensuite : c'est ce qui permet de rejouer « une réponse plus ancienne arrive après une plus récente » (ME-12).
-      const etat = { enabled: double.enabled, member: memberById(double.sessionMemberId), knownMembers: double.knownIds.map((id) => memberById(id)).filter((m): m is FakeMember => m !== null) };
+      // Rang 62 (D360) : l'ÉTAT est copié À L'APPEL (les DTO aussi, pas seulement les références) — sans quoi une réponse retenue puis relâchée porterait l'état d'APRÈS et ne pourrait jamais être « plus ancienne ».
+      const courant = memberById(double.sessionMemberId);
+      const etat = {
+        enabled: double.enabled,
+        member: courant ? dto(courant) : null,
+        knownMembers: double.knownIds
+          .map((id) => memberById(id))
+          .filter((m): m is FakeMember => m !== null)
+          .map(known)
+      };
       await tick();
       if (gate) {
         gates.delete("session");
         await gate;
       }
       maybeFail("session");
-      return { enabled: etat.enabled, member: etat.member ? dto(etat.member) : null, knownMembers: etat.knownMembers.map(known) };
+      return etat;
     },
     login: (input) =>
       write("login", [input], () => {
@@ -144,8 +162,15 @@ export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeM
         if (!double.enabled || !m || m.password !== input.password) throw credentialsRefused();
         double.sessionMemberId = m.id;
         if (!double.knownIds.includes(m.id)) double.knownIds.push(m.id);
-        const pin = m.hasPin ? null : FAKE_PIN;
-        m.hasPin = true;
+        // La règle d'émission de D356 : un PIN neuf n'est rendu que si celui du membre n'est pas VALABLE (absent ou verrouillé) ; la connexion par mot de passe REMPLACE un PIN verrouillé et remet son compteur à zéro.
+        let pin: string | null = null;
+        if (!m.hasPin || m.pinLocked) {
+          pin = m.hasPin ? FAKE_NEW_PIN : FAKE_PIN;
+          m.pin = pin;
+          m.hasPin = true;
+          m.pinLocked = false;
+          m.pinFailures = 0;
+        }
         return { member: dto(m), pin };
       }),
     logout: () =>
@@ -163,6 +188,7 @@ export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeM
         m.password = input.newPassword;
         m.mustChangePassword = false;
         const pin = m.hasPin ? null : FAKE_NEW_PIN;
+        if (pin !== null) m.pin = pin;
         m.hasPin = true;
         return { member: dto(m), pin };
       }),
@@ -171,7 +197,21 @@ export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeM
     createMember: notUsed("createMember"),
     resetMemberPassword: notUsed("resetMemberPassword"),
     disableMember: notUsed("disableMember"),
-    pinLogin: notUsed("pinLogin")
+    // Rang 62 (D360) — K-23. Le serveur ne répond JAMAIS pourquoi : compte inconnu, membre qui n'est pas reconnu sur ce poste, PIN absent, PIN verrouillé, PIN faux = le MÊME refus. Un membre qui n'a pas d'appareil sur ce poste
+    // ne consomme AUCUN essai (la réservation exige un appareil vivant, D356) ; un PIN faux en consomme un, le troisième verrouille CE PIN, et un PIN juste tapé ensuite est refusé de la même façon.
+    pinLogin: (input) =>
+      write("pinLogin", [input], () => {
+        const m = memberById(input.memberId);
+        if (!double.enabled || m === null || !double.knownIds.includes(m.id) || !m.hasPin || m.pinLocked) throw credentialsRefused();
+        if (input.pin !== m.pin) {
+          m.pinFailures += 1;
+          if (m.pinFailures >= 3) m.pinLocked = true;
+          throw credentialsRefused();
+        }
+        m.pinFailures = 0;
+        double.sessionMemberId = m.id;
+        return { member: dto(m) };
+      })
   } as StaffClient;
 
   return double;

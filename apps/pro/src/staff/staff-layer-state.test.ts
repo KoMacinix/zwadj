@@ -5,12 +5,15 @@
 import { describe, expect, it } from "vitest";
 import type { StaffKnownMemberDTO, StaffMemberDTO, StaffSessionStateDTO } from "@zwadj/types";
 import {
+  STAFF_POLL_INTERVAL_MS,
   createOperationClock,
   draftOwnerOf,
   entryKindOf,
   initialStaffState,
   isGateOpen,
+  isLockedState,
   keepsChildrenMounted,
+  shouldPollStaff,
   staffLayerReducer,
   type StaffLayerState
 } from "./staff-layer-state";
@@ -279,5 +282,91 @@ describe("l'horloge des opérations (ME-12) : une réponse plus ancienne ne l'em
     b.begin();
     b.begin();
     expect(a.isCurrent(t)).toBe(true);
+  });
+});
+
+// ── Rang 62 (D360, L36-4b) ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+describe("⛔ ME-4 — une lecture qui rend un AUTRE membre alors que l'application a été montrée efface le brouillon du premier (LB-14)", () => {
+  const verrouille = () => after({ type: "read", dto: stateDto({ member: A, knownMembers: [knownOf(A)] }) }, { type: "refused" });
+  it("l'époque AVANCE, donc le propriétaire du brouillon change — et l'état n'adopte pas l'autre membre", () => {
+    const avant = verrouille();
+    const autre = staffLayerReducer(avant, { type: "read", dto: stateDto({ member: B, knownMembers: [knownOf(A), knownOf(B)] }) });
+    expect(autre.phase).toBe("entry");
+    expect(autre.member).toBeNull();
+    expect(autre.epoch).toBe(avant.epoch + 1);
+    expect(draftOwnerOf(autre)).not.toBe(draftOwnerOf(avant));
+  });
+  it("⛔ après quoi A qui revient par son PIN ne retrouve PAS le brouillon d'avant (le serveur attribuait ses gestes à B)", () => {
+    const avant = verrouille();
+    const autre = staffLayerReducer(avant, { type: "read", dto: stateDto({ member: B, knownMembers: [knownOf(A), knownOf(B)] }) });
+    const retour = staffLayerReducer(autre, { type: "adopt", member: A });
+    expect(retour.phase).toBe("active");
+    expect(draftOwnerOf(retour)).not.toBe(draftOwnerOf(avant));
+  });
+  it("contre-épreuve : une lecture qui rend le MÊME membre ne touche ni à l'époque ni au propriétaire", () => {
+    const avant = verrouille();
+    const meme = staffLayerReducer(avant, { type: "read", dto: stateDto({ member: A, knownMembers: [knownOf(A)] }) });
+    expect(meme.epoch).toBe(avant.epoch);
+    expect(draftOwnerOf(meme)).toBe(draftOwnerOf(avant));
+  });
+});
+
+describe("⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15)", () => {
+  const actif = () => after({ type: "read", dto: stateDto({ member: A, knownMembers: [knownOf(A), knownOf(B)] }) });
+  it("même membre, mêmes membres reconnus : exactement le même objet", () => {
+    const s = actif();
+    expect(staffLayerReducer(s, { type: "read", dto: stateDto({ member: { ...A }, knownMembers: [{ ...knownOf(A) }, { ...knownOf(B) }] }) })).toBe(s);
+  });
+  it("un membre reconnu de plus : un état NEUF", () => {
+    const s = actif();
+    const c = { id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", accountName: "Chérif", role: "EMPLOYEE" as const };
+    const relu = staffLayerReducer(s, { type: "read", dto: stateDto({ member: A, knownMembers: [knownOf(A), knownOf(B), c] }) });
+    expect(relu).not.toBe(s);
+    expect(relu.knownMembers.length).toBe(3);
+  });
+  it("le mot de passe du membre devient « à changer » : un état NEUF, dans la phase du changement obligatoire", () => {
+    const s = actif();
+    const relu = staffLayerReducer(s, { type: "read", dto: stateDto({ member: { ...A, mustChangePassword: true }, knownMembers: [knownOf(A), knownOf(B)] }) });
+    expect(relu).not.toBe(s);
+    expect(relu.phase).toBe("must-change");
+  });
+  it("le rôle ou le nom du membre change : un état NEUF", () => {
+    const s = actif();
+    expect(staffLayerReducer(s, { type: "read", dto: stateDto({ member: { ...A, role: "EMPLOYEE" }, knownMembers: [knownOf(A), knownOf(B)] }) })).not.toBe(s);
+    expect(staffLayerReducer(s, { type: "read", dto: stateDto({ member: { ...A, accountName: "Amina" }, knownMembers: [knownOf(A), knownOf(B)] }) })).not.toBe(s);
+  });
+  it("une session qui n'existe plus : un état NEUF, couvert", () => {
+    const s = actif();
+    const relu = staffLayerReducer(s, { type: "read", dto: stateDto({ member: null, knownMembers: [knownOf(A), knownOf(B)] }) });
+    expect(relu).not.toBe(s);
+    expect(relu.phase).toBe("entry");
+    expect(isLockedState(relu)).toBe(true);
+  });
+});
+
+describe("S-297, S-323 — qui interroge K-17, et à quelle période", () => {
+  it("la période est de 30 secondes (cadrage D358, S-297) — UNE constante, que la garde de source confronte au fournisseur", () => {
+    expect(STAFF_POLL_INTERVAL_MS).toBe(30_000);
+  });
+  it("⛔ seuls les états où UN MEMBRE est identifié interrogent : actif et changement obligatoire ; ni l'inactif, ni le chargement, ni la couche éteinte, ni la panne, ni l'entrée", () => {
+    const etats: [string, StaffLayerState, boolean][] = [
+      ["inactif", initialStaffState(null), false],
+      ["chargement", initialStaffState("compte-1"), false],
+      ["couche éteinte", after({ type: "read", dto: stateDto({ enabled: false }) }), false],
+      ["panne", after({ type: "read-failed" }), false],
+      ["entrée", after({ type: "read", dto: stateDto() }), false],
+      ["verrouillé", after({ type: "read", dto: stateDto({ member: A }) }, { type: "refused" }), false],
+      ["actif", after({ type: "read", dto: stateDto({ member: A }) }), true],
+      ["changement obligatoire", after({ type: "read", dto: stateDto({ member: { ...A, mustChangePassword: true } }) }), true]
+    ];
+    expect(etats.length).toBe(8);
+    for (const [nom, etat, attendu] of etats) expect(shouldPollStaff(etat), nom).toBe(attendu);
+  });
+  it("« verrouillé » = l'application a été montrée, et l'on est à l'entrée ; une entrée à froid n'est pas un verrou", () => {
+    expect(isLockedState(after({ type: "read", dto: stateDto({ member: A }) }, { type: "refused" }))).toBe(true);
+    expect(isLockedState(after({ type: "read", dto: stateDto({ member: A }) }, { type: "lock" }))).toBe(true);
+    expect(isLockedState(after({ type: "read", dto: stateDto() }))).toBe(false);
+    expect(isLockedState(after({ type: "read", dto: stateDto({ member: A }) }))).toBe(false);
   });
 });

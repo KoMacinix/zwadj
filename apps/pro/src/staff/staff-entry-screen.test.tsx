@@ -66,12 +66,15 @@ describe("l'écran « Profil du personnel »", () => {
     expect(screen.queryByText(V.passwordRequired)).not.toBeNull();
     expect(staff.count("login")).toBe(0);
   });
-  it("un poste RECONNU (des membres déjà vus) voit le même écran du mot de passe tant que le lot b n'est pas livré (S-310)", async () => {
+  it("⛔ rang 62 (D360, L36-4b) — un poste RECONNU (des membres déjà vus) voit le CHOIX DU MEMBRE et son PIN, PAS le formulaire du mot de passe (il n'est qu'à un clic : « Me connecter avec mon mot de passe »)", async () => {
+    // remplace l'attendu du lot a (« un poste reconnu voit le même écran du mot de passe tant que le lot b n'est pas livré », S-310), qui décrivait le comportement d'AVANT le lot b
     const m = aMember({ hasPin: true });
     const staff = makeStaffServerDouble({ members: [m], knownIds: [m.id] });
     renderStaffApp({ staff });
-    await elementAttendu(entree);
-    expect(screen.queryByLabelText(T.entry.accountName)).not.toBeNull();
+    await elementAttendu(() => screen.queryByLabelText(T.pin.label));
+    expect(screen.queryByLabelText(T.entry.accountName)).toBeNull();
+    expect(screen.queryByText(T.entry.title)).toBeNull();
+    expect(screen.queryByText(T.pin.usePassword)).not.toBeNull();
   });
 });
 

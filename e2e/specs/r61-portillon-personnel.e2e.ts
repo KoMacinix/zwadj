@@ -94,8 +94,11 @@ test("E-1 — couche allumée : identification, mot de passe à changer, PIN ren
     // « Verrouiller » : K-16, l'application reste dans la page, masquée ; l'identification revient
     await page.getByRole("button", { name: fr.account.ui.menu.trigger }).click();
     await page.getByRole("menuitem", { name: T.menu.lock }).click();
-    await expect(page.getByText(T.entry.title)).toBeVisible();
+    // rang 62 (D360, L36-4b) : le poste est maintenant RECONNU (le Manager s'y est identifié) — l'écran de verrouillage offre le choix du membre et son PIN ; le formulaire du mot de passe est à un clic
+    await expect(page.getByRole("dialog", { name: T.pin.lockedTitle })).toBeVisible();
     await expect(page.locator(ENTETE)).toBeHidden();
+    await page.getByText(T.pin.usePassword).click();
+    await expect(page.getByText(T.entry.title)).toBeVisible();
 
     // l'employé s'identifie avec son mot de passe TEMPORAIRE : le serveur lui rend son PIN (il n'en avait pas) — l'écran du secret vient AVANT le changement obligatoire (cadrage D358, P2)
     await page.getByLabel(T.entry.accountName).fill(EMPLOYE);
