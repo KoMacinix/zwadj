@@ -141,7 +141,10 @@ describe("⛔ rang 62 (D360), R-4, S-301 — le champ du PIN", () => {
     expect(/slice\(\s*0\s*,\s*4\s*\)|\{\s*4\s*\}|length\s*[<>=]=*\s*4\b/.test(regle)).toBe(false);
   });
   it("l'écran du PIN ne lit pas `.pin` d'une réponse : K-23 n'en rend jamais", () => {
-    expect(/\.pin\b/.test(ecran())).toBe(false);
+    // les chaînes sont retirées d'abord : les clés de catalogue `"staff.ui.pin.…"` portent « .pin » sans rien lire (correction déclarée, D360)
+    const sansChaines = ecran().replace(/"(?:[^"\\\n]|\\.)*"/g, '""');
+    expect(sansChaines.includes("staff.ui.pin")).toBe(false);
+    expect(/\.pin\b/.test(sansChaines)).toBe(false);
   });
 });
 

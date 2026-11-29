@@ -71,7 +71,12 @@ const THROTTLE_OFF = {
   THROTTLE_RESET_LIMIT: "10000",
   THROTTLE_GOOGLE_LIMIT: "10000",
   THROTTLE_CHANGE_PASSWORD_LIMIT: "10000",
-  THROTTLE_CHANGE_EMAIL_LIMIT: "10000"
+  THROTTLE_CHANGE_EMAIL_LIMIT: "10000",
+  // ⚠ Rang 62 (D360) — les trois limites du PERSONNEL (activation 5, connexion 10, PIN 60 par fenêtre et par adresse) : chaque spec du personnel active la couche pour un compte NEUF, et la sixième activation de la
+  // suite rendait 429. Le MÊME levier que les autres (D128) — et les trois mêmes variables que `apps/api/test/int/setup-env.ts` pour l'intégration. Le verrou du PIN au troisième échec, lui, est en base : il n'est pas touché.
+  THROTTLE_STAFF_ACTIVATE_LIMIT: "10000",
+  THROTTLE_STAFF_LOGIN_LIMIT: "10000",
+  THROTTLE_STAFF_PIN_LIMIT: "10000"
 };
 
 export default defineConfig({

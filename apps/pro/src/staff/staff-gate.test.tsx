@@ -30,11 +30,19 @@ function App() {
 }
 const app = () => screen.queryByTestId(APP_TESTID);
 const saisie = () => screen.queryByTestId("saisie") as HTMLInputElement | null;
-const entree = () => screen.queryByText(T.entry.title);
+// Rang 62 (D360) : sur un poste RECONNU, l'écran d'identification est le choix du membre ou l'écran de verrouillage (lot b) — plus le seul formulaire du mot de passe (S-310 du lot a). La mesure ne change pas : un écran
+// d'identification s'affiche, et rien de l'application.
+const entree = () => screen.queryByText(T.entry.title) ?? screen.queryByText(T.pin.lockedTitle) ?? screen.queryByText(T.pin.title);
 
 afterEach(() => cleanup());
 
+/** Rang 62 (D360) : sur un poste reconnu, le formulaire du mot de passe est à UN clic (« Me connecter avec mon mot de passe ») ; ce test identifie par le mot de passe, comme au lot a. */
+function versLeMotDePasse() {
+  const lien = screen.queryByText(T.pin.usePassword);
+  if (lien !== null) fireEvent.click(lien);
+}
 async function seConnecter(m: { accountName: string; password: string }) {
+  versLeMotDePasse();
   fireEvent.change(screen.getByLabelText(T.entry.accountName), { target: { value: m.accountName } });
   fireEvent.change(screen.getByLabelText(T.entry.password), { target: { value: m.password } });
   fireEvent.click(screen.getByRole("button", { name: T.entry.submit }));

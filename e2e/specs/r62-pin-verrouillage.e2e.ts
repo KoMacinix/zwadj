@@ -211,7 +211,7 @@ test("E-2 — dix minutes d'inactivité JOUÉES : l'écran se couvre à la lectu
     await page.clock.fastForward(30_000);
     await expect(boite(page)).toBeVisible({ timeout: 30_000 });
     await page.getByText(T.pin.chooseOther).click();
-    await page.getByText(EMPLOYE).click();
+    await page.getByText(EMPLOYE, { exact: true }).click();
     await tapeLePin(page, poste.pinEmploye);
     await expect(page.locator(ENTETE)).toBeVisible({ timeout: 30_000 });
     await expect(question(page)).toHaveText(W.qContact);
@@ -279,7 +279,7 @@ test("E-4 — ME-4, deux onglets sur un même navigateur : l'autre onglet se con
     await second.getByRole("menuitem", { name: T.menu.lock }).click();
     await expect(boite(second)).toBeVisible({ timeout: 30_000 });
     await second.getByText(T.pin.chooseOther).click();
-    await second.getByText(EMPLOYE).click();
+    await second.getByText(EMPLOYE, { exact: true }).click();
     await tapeLePin(second, poste.pinEmploye);
     await expect(second.locator(ENTETE)).toBeVisible({ timeout: 30_000 });
 
@@ -290,7 +290,7 @@ test("E-4 — ME-4, deux onglets sur un même navigateur : l'autre onglet se con
     await expect(premier.getByLabel(W.nameLatin, { exact: true })).toBeHidden();
     // A revient par son PIN : le parcours est VIDE (il avait été saisi avant que B ne se connecte ailleurs)
     await premier.getByText(T.pin.chooseOther).click();
-    await premier.getByText(MANAGER).click();
+    await premier.getByText(MANAGER, { exact: true }).click();
     await tapeLePin(premier, poste.pinManager);
     await expect(premier.locator(ENTETE)).toBeVisible({ timeout: 30_000 });
     await expect(question(premier)).toHaveText(W.qContact);

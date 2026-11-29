@@ -6,16 +6,29 @@
 // ⛔ CE QUE CE FOURNISSEUR NE FAIT JAMAIS :
 //   · il ne reçoit, ne garde et n'expose JAMAIS un secret (ME-1) : `login` et `changePassword` rendent la réponse à l'APPELANT — l'écran, qui seul affiche le PIN, dans SON état local — et ne changent AUCUN état ;
 //     le membre n'est adopté que par `adopt`, appelé À L'ACQUITTEMENT de l'écran du secret (ou tout de suite quand il n'y a pas de secret). Tant qu'un secret est à l'écran, une lecture de K-17 ne rouvre pas la garde (`hold`, LA-19) ;
-//   · il ne lit pas K-17 en boucle : une lecture au démarrage et après chaque opération qui change l'état ; la détection de l'inactivité est du lot b (S-297) ;
+//   · il ne lit K-17 en boucle QUE tant qu'un membre est identifié (S-297, S-323) : toutes les `STAFF_POLL_INTERVAL_MS` onglet visible, et au retour de visibilité et de focus ; couche éteinte, sans compte, au chargement, à l'entrée : AUCUNE
+//     minuterie. Cette lecture est SILENCIEUSE : sa panne est jetée (S-322), elle ne met personne dehors — un appel de l'application qui échoue le dira lui-même, par le 401 ;
 //   · il ne REJOUE aucun appel refusé (S-296) ;
 //   · il ne dit « éteint » que sur une réponse qui le dit : une panne, une réponse mal formée ou un refus de K-17 donnent « inconnu » (S-295).
 // ⛔ ME-12 : chaque opération prend un numéro à son départ ; une réponse plus ancienne que la dernière opération démarrée est JETÉE.
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { StaffClient } from "@zwadj/api-client";
-import type { StaffKnownMemberDTO, StaffLoginDTO, StaffLoginInput, StaffMemberDTO, StaffPasswordChangeDTO, StaffPasswordChangeInput, StaffSessionStateDTO } from "@zwadj/types";
+import type { StaffKnownMemberDTO, StaffLoginDTO, StaffLoginInput, StaffMemberDTO, StaffPasswordChangeDTO, StaffPasswordChangeInput, StaffPinLoginInput, StaffSessionStateDTO } from "@zwadj/types";
 import { useAuth } from "../auth/auth-context";
 import { createDefaultStaffClient } from "./staff-default-client";
-import { createOperationClock, draftOwnerOf, entryKindOf, initialStaffState, isGateOpen, keepsChildrenMounted, staffLayerReducer, type StaffPhase } from "./staff-layer-state";
+import {
+  STAFF_POLL_INTERVAL_MS,
+  createOperationClock,
+  draftOwnerOf,
+  entryKindOf,
+  initialStaffState,
+  isGateOpen,
+  isLockedState,
+  keepsChildrenMounted,
+  shouldPollStaff,
+  staffLayerReducer,
+  type StaffPhase
+} from "./staff-layer-state";
 
 export interface StaffLayerValue {
   phase: StaffPhase;
@@ -27,6 +40,10 @@ export interface StaffLayerValue {
   /** L'application reste dans l'arbre (ouverte, ou masquée sous un verrou après avoir été montrée). */
   keepMounted: boolean;
   entryKind: "password" | "pin";
+  /** Verrouillé : l'application a été montrée et l'on est revenu à l'entrée (S-298) — l'écran du PIN est alors une boîte modale. */
+  locked: boolean;
+  /** Le membre qui était connecté avant le verrou, s'il est encore reconnu sur ce poste. */
+  lastMember: StaffKnownMemberDTO | null;
   /** +1 quand un AUTRE membre prend la place (l'application est remontée). */
   epoch: number;
   /** (compte, dernier membre actif, époque) — la clé du brouillon du parcours sur place (R-4). */
@@ -35,6 +52,8 @@ export interface StaffLayerValue {
   login(input: StaffLoginInput): Promise<StaffLoginDTO>;
   /** K-18. Même règle que `login`. */
   changePassword(input: StaffPasswordChangeInput): Promise<StaffPasswordChangeDTO>;
+  /** K-23 (rang 62). Rend le MEMBRE — jamais un PIN — et l'ADOPTE : la connexion par PIN n'a aucun secret à garder à l'écran. Une réponse sans membre est une erreur, jamais une ouverture. */
+  pinLogin(input: StaffPinLoginInput): Promise<StaffMemberDTO>;
   /** Le membre est adopté : appelé à l'acquittement de l'écran du secret, ou tout de suite sans secret. */
   adopt(member: StaffMemberDTO): void;
   /** « Verrouiller » (P8) : K-16, puis l'application est mise dehors — même si K-16 a échoué (le verrou local tient). */
@@ -58,6 +77,12 @@ function isSessionState(dto: unknown): dto is StaffSessionStateDTO {
   return d.member === null || (typeof d.member === "object" && d.member !== undefined && typeof d.member.id === "string");
 }
 
+/** Un membre rendu par le serveur est lu avant d'être cru (D120, D133) : une réponse de K-23 sans membre n'ouvre RIEN. */
+function isMember(valeur: unknown): valeur is StaffMemberDTO {
+  const m = valeur as Partial<StaffMemberDTO> | null | undefined;
+  return typeof m === "object" && m !== null && typeof m.id === "string" && typeof m.accountName === "string" && (m.role === "MANAGER" || m.role === "EMPLOYEE") && typeof m.mustChangePassword === "boolean";
+}
+
 export function StaffLayerProvider({ children, client }: { children: React.ReactNode; client?: StaffClient }) {
   const { user, api, logout, subscribeStaffRefusal } = useAuth();
   const ownerId = user?.role === "PRO" ? user.id : null;
@@ -72,7 +97,8 @@ export function StaffLayerProvider({ children, client }: { children: React.React
   const pendingRef = useRef(false);
   const readsInFlight = useRef(0);
 
-  const read = useCallback(async () => {
+  const read = useCallback(async (options: { quiet?: boolean } = {}) => {
+    const quiet = options.quiet === true;
     const ticket = clock.begin();
     readsInFlight.current += 1;
     try {
@@ -82,13 +108,14 @@ export function StaffLayerProvider({ children, client }: { children: React.React
       const dto: unknown = isThenable(pending) ? await pending : pending;
       if (!clock.isCurrent(ticket)) return;
       if (!isSessionState(dto)) {
-        dispatch({ type: "read-failed" });
+        // une lecture SILENCIEUSE (l'interrogation périodique) ne dit rien d'une réponse mal formée : elle ne met personne dehors (S-322)
+        if (!quiet) dispatch({ type: "read-failed" });
         return;
       }
       dispatch({ type: "read", dto, hold: pendingRef.current });
     } catch {
       if (!clock.isCurrent(ticket)) return;
-      dispatch({ type: "read-failed" });
+      if (!quiet) dispatch({ type: "read-failed" });
     } finally {
       readsInFlight.current -= 1;
     }
@@ -101,6 +128,26 @@ export function StaffLayerProvider({ children, client }: { children: React.React
     dispatch({ type: "owner", ownerId });
     if (ownerId !== null) void read();
   }, [ownerId, clock, read]);
+
+  // L'interrogation de K-17 (S-297, S-323) : UNE minuterie, armée seulement tant qu'un membre est identifié, désarmée dès que l'écran se couvre. Elle ne part pas onglet masqué, ni pendant qu'une lecture est déjà en vol (le retour de
+  // visibilité ET le retour de focus arrivent ensemble : une seule lecture). Elle ne mesure aucune durée : elle DEMANDE l'état, et le serveur juge l'inactivité (K-17 applique les dix minutes sans rien prolonger).
+  const polling = shouldPollStaff(state);
+  useEffect(() => {
+    if (!polling) return;
+    const lire = () => {
+      if (document.visibilityState === "hidden") return;
+      if (readsInFlight.current > 0) return;
+      void read({ quiet: true });
+    };
+    const timer = setInterval(lire, STAFF_POLL_INTERVAL_MS);
+    document.addEventListener("visibilitychange", lire);
+    window.addEventListener("focus", lire);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", lire);
+      window.removeEventListener("focus", lire);
+    };
+  }, [polling, read]);
 
   // L'interrupteur de 401 `STAFF_SESSION_REQUIRED` (S-296) : l'état passe à « entrée », puis K-17 est relu — sauf si une lecture est déjà en vol (jamais une boucle : un refus qui arrive pendant une lecture
   // n'en déclenche pas une autre, et ne périme pas celle en vol).
@@ -151,6 +198,17 @@ export function StaffLayerProvider({ children, client }: { children: React.React
     [clock, read]
   );
 
+  const pinLogin = useCallback(
+    async (input: StaffPinLoginInput): Promise<StaffMemberDTO> => {
+      const answer: unknown = await staff.pinLogin(input);
+      const member = (answer as { member?: unknown } | null | undefined)?.member;
+      if (!isMember(member)) throw new Error("Réponse inattendue de la connexion par PIN.");
+      adopt(member);
+      return member;
+    },
+    [staff, adopt]
+  );
+
   const lock = useCallback(async () => {
     try {
       await staff.logout();
@@ -187,16 +245,19 @@ export function StaffLayerProvider({ children, client }: { children: React.React
       gateOpen: isGateOpen(state),
       keepMounted: keepsChildrenMounted(state),
       entryKind: entryKindOf(state),
+      locked: isLockedState(state),
+      lastMember: state.knownMembers.find((m) => m.id === state.lastMemberId) ?? null,
       epoch: state.epoch,
       draftOwner: draftOwnerOf(state),
       login,
       changePassword,
+      pinLogin,
       adopt,
       lock,
       leave,
       retry
     }),
-    [state, login, changePassword, adopt, lock, leave, retry]
+    [state, login, changePassword, pinLogin, adopt, lock, leave, retry]
   );
 
   return <StaffLayerContext.Provider value={value}>{children}</StaffLayerContext.Provider>;

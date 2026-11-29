@@ -17,6 +17,12 @@
 // Le secret rendu par la connexion (le PIN) : aucun état, aucun événement ne le porte (ME-1). `adopt` ne reçoit que le MEMBRE.
 import type { StaffKnownMemberDTO, StaffMemberDTO, StaffSessionStateDTO } from "@zwadj/types";
 
+/**
+ * S-297 (cadrage D358) — la PÉRIODE de l'interrogation de K-17 : trente secondes, UN seul endroit (le fournisseur la lit ici ; la garde de source de `staff-source-guard.test.ts` interdit de l'écrire ailleurs). ⚠ Ce n'est PAS une durée
+ * d'inactivité : le navigateur n'en mesure aucune (le serveur la juge), il DEMANDE l'état — `STAFF_LIMITS` ne lui en donne aucune, et il n'en lit aucune.
+ */
+export const STAFF_POLL_INTERVAL_MS = 30_000;
+
 export type StaffPhase = "idle" | "loading" | "off" | "unknown" | "entry" | "must-change" | "active";
 
 export interface StaffLayerState {
@@ -65,9 +71,19 @@ export function keepsChildrenMounted(state: StaffLayerState): boolean {
   return state.shown && (state.phase === "entry" || state.phase === "must-change" || state.phase === "unknown");
 }
 
-/** Lot a (S-310) : « pin » rend le même écran que « password » ; le lot b y branche le choix du membre. */
+/** Rang 62 (D360) : « pin » — des membres reconnus sur ce poste — rend le CHOIX DU MEMBRE et son PIN ; « password » (aucun membre reconnu) rend le formulaire du mot de passe. */
 export function entryKindOf(state: StaffLayerState): "password" | "pin" {
   return state.knownMembers.length === 0 ? "password" : "pin";
+}
+
+/** S-297, S-323 — l'interrogation de K-17 ne tourne QUE tant qu'un membre est identifié (actif, ou changement obligatoire). Couche éteinte, sans compte, au chargement, en panne, à l'entrée : aucune minuterie, aucun appel de plus (R-1, ME-7). */
+export function shouldPollStaff(state: StaffLayerState): boolean {
+  return state.phase === "active" || state.phase === "must-change";
+}
+
+/** Verrouillé : l'application a été montrée et l'on est revenu à l'entrée (S-298). Une entrée à froid n'est pas un verrou. */
+export function isLockedState(state: StaffLayerState): boolean {
+  return state.phase === "entry" && state.shown;
 }
 
 /** Le propriétaire du brouillon : (compte, dernier membre actif, époque). Le 401 et l'inactivité ne le changent PAS ; un autre membre et « Verrouiller » le changent. */
@@ -81,7 +97,36 @@ function adoptMember(state: StaffLayerState, member: StaffMemberDTO): StaffLayer
   return { ...state, phase, member, lastMemberId: member.id, epoch: changed ? state.epoch + 1 : state.epoch, shown: state.shown || phase === "active", sticky: false };
 }
 
+function sameMember(a: StaffMemberDTO | null, b: StaffMemberDTO | null): boolean {
+  if (a === b) return true;
+  return a !== null && b !== null && a.id === b.id && a.accountName === b.accountName && a.role === b.role && a.mustChangePassword === b.mustChangePassword;
+}
+
+function sameKnownMembers(a: StaffKnownMemberDTO[], b: StaffKnownMemberDTO[]): boolean {
+  return a.length === b.length && a.every((m, i) => m.id === b[i]?.id && m.accountName === b[i]?.accountName && m.role === b[i]?.role);
+}
+
+/** Deux états qui disent la MÊME chose : l'interrogation toutes les 30 s ne doit pas re-rendre la coquille quand rien n'a changé (LB-15). */
+function sameState(a: StaffLayerState, b: StaffLayerState): boolean {
+  return (
+    a.ownerId === b.ownerId &&
+    a.phase === b.phase &&
+    sameMember(a.member, b.member) &&
+    sameKnownMembers(a.knownMembers, b.knownMembers) &&
+    a.lastMemberId === b.lastMemberId &&
+    a.epoch === b.epoch &&
+    a.shown === b.shown &&
+    a.sticky === b.sticky
+  );
+}
+
+/** Une LECTURE qui n'apporte rien rend le MÊME état (rang 62, LB-15) : React ne re-rend rien. Toute autre transition est celle de `reduceStaffLayer`, inchangée. */
 export function staffLayerReducer(state: StaffLayerState, event: StaffLayerEvent): StaffLayerState {
+  const next = reduceStaffLayer(state, event);
+  return event.type === "read" && sameState(state, next) ? state : next;
+}
+
+function reduceStaffLayer(state: StaffLayerState, event: StaffLayerEvent): StaffLayerState {
   switch (event.type) {
     case "owner":
       return event.ownerId === state.ownerId ? state : initialStaffState(event.ownerId);
@@ -105,8 +150,9 @@ export function staffLayerReducer(state: StaffLayerState, event: StaffLayerEvent
       // Un membre est rendu. Un secret à l'écran, ou un verrou voulu, interdit de s'en servir pour ouvrir quoi que ce soit.
       if (event.hold) return { ...state, knownMembers: dto.knownMembers };
       if (state.sticky) return { ...state, phase: "entry", member: null, knownMembers: dto.knownMembers };
-      // Une autre fenêtre a identifié QUELQU'UN D'AUTRE sur ce poste (ME-4) : l'écran ne l'adopte pas, il faut s'identifier.
-      if (state.shown && state.lastMemberId !== null && dto.member.id !== state.lastMemberId) return { ...state, phase: "entry", member: null, knownMembers: dto.knownMembers, sticky: true };
+      // Une autre fenêtre a identifié QUELQU'UN D'AUTRE sur ce poste (ME-4) : l'écran ne l'adopte pas, il faut s'identifier — ET le brouillon du premier est EFFACÉ (l'époque avance : le propriétaire change), parce que le serveur
+      // attribuait déjà à l'autre ce que cet onglet faisait (LB-14, rang 62). La fenêtre entre le retour de focus et la réponse reste ouverte : elle est écrite au cadrage, pas fermée.
+      if (state.shown && state.lastMemberId !== null && dto.member.id !== state.lastMemberId) return { ...state, phase: "entry", member: null, knownMembers: dto.knownMembers, sticky: true, epoch: state.epoch + 1 };
       return adoptMember({ ...state, knownMembers: dto.knownMembers }, dto.member);
     }
   }

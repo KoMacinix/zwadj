@@ -680,7 +680,22 @@
         "submit": "Ouvrir mon profil",
         "submitting": "Ouverture…",
         "help": "Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.",
-        "leave": "Quitter ce poste"
+        "leave": "Quitter ce poste",
+        "backToPin": "Revenir au choix du membre"
+      },
+      "pin": {
+        "title": "Choisissez votre profil",
+        "lockedTitle": "Écran verrouillé",
+        "lockedBy": "Session de {name}",
+        "roleManager": "Responsable",
+        "roleEmployee": "Employé",
+        "forMember": "PIN de {name}",
+        "label": "Votre PIN",
+        "refused": "Ce PIN n'est pas accepté.",
+        "help": "Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.",
+        "chooseOther": "Choisir un autre membre",
+        "usePassword": "Me connecter avec mon mot de passe",
+        "checking": "Vérification…"
       },
       "secret": {
         "pinTitle": "Voici votre code PIN",

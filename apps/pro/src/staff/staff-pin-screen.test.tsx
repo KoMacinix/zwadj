@@ -27,7 +27,7 @@ async function ouvre(options: { known?: "deux" | "un" } = {}) {
   const staff = makeStaffServerDouble({ members: [m1, m2, inconnue], knownIds: options.known === "un" ? [m1.id] : [m1.id, m2.id] });
   const r = renderStaffApp({ staff });
   await elementAttendu(options.known === "un" ? () => screen.queryByLabelText(T.pin.label) : titre);
-  return { m1, m2, inconnue, staff, ...r };
+  return { m1, m2, inconnue, ...r };
 }
 const choisit = (m: FakeMember) => fireEvent.click(elementPresent(() => screen.queryByText(m.accountName)).closest("button") as HTMLButtonElement);
 const champ = () => screen.getByLabelText(T.pin.label) as HTMLInputElement;
@@ -263,7 +263,7 @@ describe("ME-6 — un refus, une limite de débit et une panne se lisent trois f
   });
   it("une réponse de K-23 mal formée est une PANNE, jamais une ouverture", async () => {
     const { m1, staff } = await ouvre();
-    (staff.client as { pinLogin: () => unknown }).pinLogin = async () => ({ pasUnMembre: true });
+    (staff.client as unknown as { pinLogin: () => unknown }).pinLogin = async () => ({ pasUnMembre: true });
     choisit(m1);
     tape("2468");
     const texte = ((await elementAttendu(alerte)).textContent ?? "").trim();

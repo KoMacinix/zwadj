@@ -5,7 +5,9 @@
 // réponse (ce serait un oracle) ; aucun décompte d'essais. ⛔ ME-6 : un refus, une limite de débit et une panne se lisent trois fois différemment (`classifyStaffError`). ⛔ ME-10 : un envoi à la fois — un second
 // clic ou un second `submit` pendant la requête n'en part pas.
 // ⛔ ME-1 : le PIN rendu par la connexion vit dans l'état LOCAL de cet écran, le temps de l'écran du secret ; le fournisseur de la couche ne le reçoit jamais — il ne reçoit que le MEMBRE, à l'acquittement.
-// ⚠ S-310 : tant que le lot b n'est pas livré, un poste reconnu (l'état « pin ») voit CET écran — la connexion par mot de passe marche toujours.
+// ⚠ Rang 62 (D360, L36-4b) : `StaffEntryScreen` est maintenant l'AIGUILLAGE. Un poste RECONNU (des membres déjà vus, l'état « pin ») voit le choix du membre et son PIN (`StaffPinScreen`) ; la connexion par mot de passe — le
+// déblocage d'un PIN verrouillé, un membre neuf sur ce poste — est à UN clic, et le retour au choix du membre aussi. Le mode est décidé UNE fois, au montage : jamais d'un écran à l'autre sous les doigts de quelqu'un, et surtout
+// jamais pendant que l'écran du secret est affiché (le démonter perdrait le PIN rendu une seule fois).
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { staffLoginSchema, type StaffLoginDTO } from "@zwadj/types";
@@ -13,10 +15,18 @@ import { validate, type FieldErrors } from "@zwadj/api-client";
 import { Field, FormError, LangToggle, PasswordField, useValidationMessage } from "../auth/auth-ui";
 import { classifyStaffError, staffProblemMessageKey } from "./staff-errors";
 import { useStaffLayer } from "./staff-layer-context";
+import { StaffPinScreen } from "./staff-pin-screen";
 import { StaffSecretScreen } from "./staff-secret-screen";
 import { StaffShell } from "./staff-shell";
 
 export function StaffEntryScreen() {
+  const layer = useStaffLayer();
+  const [mode, setMode] = useState<"pin" | "password">(() => (layer.entryKind === "pin" ? "pin" : "password"));
+  if (mode === "pin" && layer.entryKind === "pin") return <StaffPinScreen onUsePassword={() => setMode("password")} />;
+  return <StaffPasswordEntry onBackToPin={layer.entryKind === "pin" ? () => setMode("pin") : undefined} />;
+}
+
+function StaffPasswordEntry({ onBackToPin }: { onBackToPin?: () => void }) {
   const { t } = useTranslation();
   const layer = useStaffLayer();
   const tval = useValidationMessage();
@@ -73,6 +83,11 @@ export function StaffEntryScreen() {
     <StaffShell
       footer={
         <>
+          {onBackToPin !== undefined ? (
+            <button type="button" className="link-accent" onClick={onBackToPin}>
+              {t("staff.ui.entry.backToPin")}
+            </button>
+          ) : null}
           <button type="button" className="link-accent" onClick={() => void layer.leave()}>
             {t("staff.ui.entry.leave")}
           </button>

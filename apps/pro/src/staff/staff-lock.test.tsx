@@ -14,7 +14,7 @@ import { useAuth } from "../auth/auth-context";
 import { useWalkinDraft, type WalkinDraftStore } from "../dashboard/walkin-draft-context";
 import type { WalkinDraft } from "../dashboard/walkin-draft";
 import { elementAttendu, elementPresent } from "../test-support/native-presence";
-import { NetworkError, aMember, makeStaffServerDouble, type FakeMember, type StaffServerDouble } from "../test-support/staff-doubles";
+import { NetworkError, aMember, makeStaffServerDouble, type StaffServerDouble } from "../test-support/staff-doubles";
 import { APP_TESTID, renderStaffApp } from "../test-support/staff-harness";
 import { useStaffLayer, type StaffLayerValue } from "./staff-layer-context";
 
@@ -74,7 +74,7 @@ async function monteActif(over: { enabled?: boolean; mustChange?: boolean } = {}
   const staff = makeStaffServerDouble({ enabled: over.enabled ?? true, members: [a, b], knownIds: [a.id, b.id], sessionMemberId: over.enabled === false ? null : a.id });
   const rendu = renderStaffApp({ staff, app: <App /> });
   await elementAttendu(over.enabled === false || over.mustChange ? () => screen.queryByTestId(APP_TESTID) ?? screen.queryByText(T.password.title) : app);
-  return { a, b, staff, ...rendu };
+  return { a, b, ...rendu };
 }
 /** La session du serveur s'arrête (dix minutes sans appel, ou le plafond) puis l'onglet revient : la lecture de K-17 ne rend plus personne. */
 async function verrouillePar(staff: StaffServerDouble) {
@@ -151,7 +151,8 @@ describe("⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; u
     await verrouillePar(staff);
     await elementAttendu(champPin);
     fireEvent.click(screen.getByText(T.pin.chooseOther));
-    await elementAttendu(() => screen.queryByText(T.pin.title));
+    // verrouillé, le titre reste « Écran verrouillé » : on attend la LISTE (le champ du PIN disparaît), pas un autre titre
+    await waitFor(() => expect(champPin()).toBeNull());
     fireEvent.click(elementPresent(() => screen.queryByText(b.accountName)).closest("button") as HTMLButtonElement);
     await elementAttendu(champPin);
     tape("1357");

@@ -342,7 +342,7 @@ describe("rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entr
   it("⛔ une réponse sans membre (proxy, faux client) est une ERREUR, jamais une ouverture", async () => {
     const m = aMember({ hasPin: true });
     const staff = makeStaffServerDouble({ members: [m], knownIds: [m.id] });
-    (staff.client as { pinLogin: () => unknown }).pinLogin = async () => ({});
+    (staff.client as unknown as { pinLogin: () => unknown }).pinLogin = async () => ({});
     renderStaffApp({ staff, app: <Probe />, gated: false });
     await waitFor(() => expect(phase()).toBe("entry"));
     let erreur: unknown = null;

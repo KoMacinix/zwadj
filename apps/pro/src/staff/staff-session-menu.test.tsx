@@ -13,7 +13,9 @@ import { renderStaffApp } from "../test-support/staff-harness";
 const T = messages.fr.staff.ui;
 const declencheur = () => screen.getByRole("button", { name: messages.fr.account.ui.menu.trigger });
 const entrees = () => screen.queryAllByRole("menuitem").map((e) => e.textContent);
-const entree = () => screen.queryByText(T.entry.title);
+// Rang 62 (D360) : sur un poste RECONNU, l'écran d'identification est le choix du membre ou l'écran de verrouillage (lot b) — plus le seul formulaire du mot de passe (S-310 du lot a). La mesure ne change pas : un écran
+// d'identification s'affiche, et rien de l'application.
+const entree = () => screen.queryByText(T.entry.title) ?? screen.queryByText(T.pin.lockedTitle) ?? screen.queryByText(T.pin.title);
 
 afterEach(() => cleanup());
 

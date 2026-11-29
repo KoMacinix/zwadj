@@ -50,3 +50,62 @@
 .staff-dialog .form {
   min-inline-size: 0;
 }
+
+/* Rang 62 (D360, L36-4b) — le choix du membre et le champ du PIN. Aucune couleur en dur (D26) : tokens partagés ; propriétés LOGIQUES (RTL, D19) ; rien ne déborde à 360 px, ni un nom de 40 caractères, arabe ou latin (ME-8). */
+.staff-members {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.staff-member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.staff-member:hover,
+.staff-member:focus-visible {
+  border-color: var(--ink-2);
+}
+
+.staff-member-name {
+  min-inline-size: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.staff-member-role {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* Le champ du PIN : des points, jamais les chiffres (`type="password"`), centrés, dans l'ordre latin même en page arabe (`dir="ltr"` posé sur l'élément). */
+.staff-pin-input {
+  inline-size: 100%;
+  text-align: center;
+  letter-spacing: 0.4em;
+  font-size: 1.5rem;
+}
+
+.staff-pin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-block-start: 12px;
+}

@@ -14,6 +14,7 @@
 // ⚠ Le passage de « éteint » à « entrée » (ME-13, la couche allumée depuis un autre poste) fait apparaître le conteneur : l'application est alors remontée une fois. C'est dit, pas évité : l'appel qui vient d'être
 // refusé a échoué de toute façon, et le brouillon du parcours sur place est en mémoire au-dessus des routes.
 import "./staff.css";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { BrandLoader } from "@zwadj/ui";
 import { LangToggle } from "../auth/auth-ui";
@@ -41,11 +42,33 @@ function StaffUnavailable() {
 export function StaffGate({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const { phase, keepMounted, epoch } = useStaffLayer();
+  const open = phase === "active";
+
+  // ME-17 (rang 62) : le focus RETOURNE à l'élément d'où l'on venait quand l'application se rouvre (le même membre qui déverrouille). Tant qu'elle est ouverte, on retient le dernier élément qui a pris le focus DANS elle ; à la réouverture
+  // on le rend s'il est encore dans le document (un autre membre remonte l'application : l'ancien nœud n'y est plus, rien n'est rendu). Ces crochets sont posés avant tout `return` : l'ordre des crochets ne dépend jamais de la phase.
+  const conteneur = useRef<HTMLDivElement>(null);
+  const dernierFocus = useRef<HTMLElement | null>(null);
+  const etaitOuverte = useRef(false);
+  useEffect(() => {
+    if (!open) return;
+    const retient = (event: FocusEvent) => {
+      const cible = event.target;
+      if (cible instanceof HTMLElement && conteneur.current?.contains(cible)) dernierFocus.current = cible;
+    };
+    document.addEventListener("focusin", retient);
+    return () => document.removeEventListener("focusin", retient);
+  }, [open]);
+  useEffect(() => {
+    if (open && !etaitOuverte.current) {
+      const element = dernierFocus.current;
+      if (element !== null && element.isConnected) element.focus();
+    }
+    etaitOuverte.current = open;
+  }, [open]);
 
   // La couche est éteinte (ou il n'y a pas de PRO) : l'application d'hier, sans une ligne de plus.
   if (phase === "off" || phase === "idle") return <>{children}</>;
 
-  const open = phase === "active";
   const ecran =
     phase === "loading" ? (
       <main className="auth-main" aria-busy="true">
@@ -62,7 +85,7 @@ export function StaffGate({ children }: { children: React.ReactNode }) {
   return (
     <>
       {keepMounted ? (
-        <div key={epoch} className="staff-app" style={{ display: open ? "contents" : "none" }} hidden={!open} inert={!open}>
+        <div key={epoch} ref={conteneur} className="staff-app" style={{ display: open ? "contents" : "none" }} hidden={!open} inert={!open}>
           {children}
         </div>
       ) : null}
