@@ -147,3 +147,11 @@ apps/pro/src/staff/staff-draft-owner.test.tsx
 apps/pro/src/staff/staff-session-menu.test.tsx
 docs/preuves/D360/corrections-tests-apres-rouges.txt
 ```
+
+### Extension 5 — la configuration de l'e2e : les trois limites de débit du personnel passent par le levier EXISTANT `THROTTLE_*` (D128)
+
+Relevé par le premier jeu des specs `r61` et `r62` après l'entrée du code (29/11/2026) : trois tests de `r62` rougissent en **429** (`ThrottlerException`) sur `POST /pro/staff/activate` et `POST /pro/staff/login` — chaque test active la couche pour un compte neuf, et la limite d'activation est de 5 par fenêtre et par adresse. `THROTTLE_OFF` relâche déjà toutes les autres limites de l'e2e, et `apps/api/test/int/setup-env.ts` relâche déjà ces trois-là pour l'intégration : la configuration de l'e2e reçoit les trois mêmes variables (`THROTTLE_STAFF_ACTIVATE_LIMIT`, `THROTTLE_STAFF_LOGIN_LIMIT`, `THROTTLE_STAFF_PIN_LIMIT`), **aucun mécanisme neuf**, aucune ligne d'`apps/api`. En production rien ne change (les variables sont hors du schéma d'environnement validé).
+
+```
+e2e/playwright.config.ts
+```
