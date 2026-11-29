@@ -121,3 +121,18 @@ docs/preuves/D360/audit-secrets-d360b.txt
 docs/preuves/D360/tri-audit-d360b.txt
 docs/preuves/D360/etat-arret-batterie.md
 ```
+
+### Extension 3 — les pièces de la REPRISE après la réinitialisation du poste (consigne de reprise de Ko du 28/11/2026) : la cause du blocage de la première sonde, le rejeu des rouges unitaires sur le poste réinstallé et sa comparaison, la lecture de la sonde, l'incident machine, et les deux audits de secrets qui couvriront ces pièces avant leurs commits
+
+```
+docs/preuves/D360/rouges/blocage-sonde-1.md
+docs/preuves/D360/rouges/rouge-pro-reprise.txt
+docs/preuves/D360/rouges/lecture-rouge-pro-reprise.txt
+docs/preuves/D360/rouges/comparaison-rouges.md
+docs/preuves/D360/rouges/lecture-rouge-sonde.txt
+docs/preuves/D360/incident-machine.md
+docs/preuves/D360/audit-secrets-d360c.txt
+docs/preuves/D360/tri-audit-d360c.txt
+```
+
+⚠ **Écrit pour ne pas se lire comme tenu** : le code de production préparé hors dépôt le 26/11/2026 a été PERDU avec le dossier temporaire de la session (réinitialisation de Windows, consigne de reprise, point 1) ; il est RÉÉCRIT depuis la lecture adverse (LB-13 à LB-21), les tests et le cadrage de D358, et n'entre dans l'arbre qu'APRÈS le commit des rouges. Les fichiers qu'il touche sont ceux de la section B, inchangés.
