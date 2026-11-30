@@ -1,0 +1,274 @@
+D360 — sortie du contrôle de fin de lot, relevée AVANT son propre commit (HEAD ci-dessous = le dernier commit du lot hors cette pièce), puis la passe D277 REJOUÉE après l'écriture des fichiers d'autorité (promis par l'en-tête de passe-d277.txt), puis la couverture des portes. Outils : controle-fin.py et classer-d277.py, écrits pour ce contrôle ; leur source est RECOPIÉE en fin de pièce (D286 : un instrument doit pouvoir se rejouer ; la table ne déclare pas de fichier .py pour ce contrôle, la source entre donc ici). Calibrations : le premier commit est la table seule (✓ attendu) ; un chemin inventé n'est pas déclaré (bras négatif) ; « D361 » est absent des quatre fichiers d'autorité et « D360 » présent. Le push, le fetch et l'égalité local = origin/main (D288) se vérifient APRÈS le commit de cette pièce : ils sont au rapport de fin de lot, pas ici.
+
+════════ 1. LE CONTRÔLE DE FIN DE LOT (controle-fin.py, lancé depuis la racine en C:/…)
+D360 — contrôle de fin de lot. SHA de départ 56f9f2e ; HEAD examiné b57e9cb.
+commits du lot (--first-parent, ordre chronologique) : 19
+[1] premier commit 3076482 : fichiers ['docs/preuves/D360/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 197 ; chemins complets déclarés par la table (extensions comprises) : 204 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « apps/pro/src/staff/invente.ts » déclaré ? False (attendu False)
+[2 bis] déclarés et ABSENTS du diff : 7 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · docs/preuves/D360/controle-fin-de-lot.txt
+      · neutralisation/neutralize-adm2.py
+      · neutralisation/neutralize-r29.py
+      · neutralisation/neutralize-r33.py
+      · neutralisation/neutralize-r38.py
+      · neutralisation/neutralize-r39.py
+      · neutralisation/neutralize-r58.py
+[3] lecture adverse versée au commit 900b2e7 (rang 3) ; premiers commits des trois .md d'autorité : ['38c7c5b', 'b57e9cb', 'b57e9cb'] (rangs [18, 19, 19]) -> ✓
+[4] pièces des rouges au commit 77dd30a (rang 7), leur rejeu au commit 925a530 (rang 8) ; premier commit de code dce6f39 (rang 11) : ['apps/pro/src/staff/staff-entry-screen.tsx', 'apps/pro/src/staff/staff-gate.tsx', 'apps/pro/src/staff/staff-layer-context.tsx']… -> ✓
+[5] extension 1 : 2 fichier(s), commit de l'extension c49bc15 (rang 2) ; premier commit d'un de ses fichiers au rang 3 ; commités : 2 -> ✓
+[5] extension 2 : 11 fichier(s), commit de l'extension ad6c72d (rang 4) ; premier commit d'un de ses fichiers au rang 5 ; commités : 11 -> ✓
+[5] extension 3 : 8 fichier(s), commit de l'extension 2968c3b (rang 6) ; premier commit d'un de ses fichiers au rang 7 ; commités : 8 -> ✓
+[5] extension 4 : 4 fichier(s), commit de l'extension 410ebf3 (rang 9) ; premier commit d'un de ses fichiers au rang 11 ; commités : 4 -> ✓
+[5] extension 5 : 1 fichier(s), commit de l'extension f62e06f (rang 10) ; premier commit d'un de ses fichiers au rang 11 ; commités : 1 -> ✓
+[5] extension 6 : 7 fichier(s), commit de l'extension d05a26f (rang 14) ; premier commit d'un de ses fichiers au rang 15 ; commités : 1 -> ✓
+[5] extension 7 : 142 fichier(s), commit de l'extension 89342b2 (rang 16) ; premier commit d'un de ses fichiers au rang 17 ; commités : 142 -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] R-2 : 197 fichiers examinés, 0 dans le périmètre interdit (attendu 0) []
+[8] .gitattributes touché par le lot : False (attendu False)
+VERDICT : ✓ toutes les conditions tenues
+
+Lecture de [2 bis] : `controle-fin-de-lot.txt` est cette pièce ; les six harnais `neutralize-adm2.py`, `-r29.py`, `-r33.py`, `-r38.py`, `-r39.py`, `-r58.py` sont déclarés par l'extension 6 parce que `lancer-touchees.py` les a DÉSIGNÉS (règle permanente, consigne 1 b) ; ils ont été JOUÉS (84/84, 15/15, 95/95, 46/46, 51/51, 106/106) et ne sont pas modifiés : leurs empreintes avant et après les campagnes sont égales (`neutralisation/empreintes-harnais-avant-campagnes.txt`, `…-apres-campagnes.txt`). Seul `neutralize-r61.py` a changé (trois ancres, `a96edc5`).
+
+════════ 2. LES PORTES COUVRENT-ELLES HEAD ?
+Les six portes ont été passées sur `a96edc5` (`portes/`). Depuis `a96edc5`, hors `docs/preuves/` : AGENTS.md, ZWADJ_BACKLOG.md, ZWADJ_CONTINUITE.md, et rien d'autre (`git diff --name-only a96edc5..HEAD`). Aucune porte ne LIT ces trois fichiers : leurs noms apparaissent dans 16 fichiers de test, tous en COMMENTAIRE (`//`, `*`, `/**`), sauf une chaîne de texte dans `docs/preuves/D325/navigateur/r32-nouvelle-reservation.e2e.ts`, une spec versée HORS de la suite ; aucun `readFileSync` ni chemin construit vers eux. ⇒ les portes de `a96edc5` sont celles du code de HEAD (CLAUDE.md : « les portes se relancent après la dernière modification » — la dernière modification d'un fichier qu'une porte lit est `a96edc5`).
+
+════════ 3. LA PASSE D277 REJOUÉE APRÈS L'ÉCRITURE (passe-d277.py de `neutralisation/construction/`, inchangé), sortie entière
+parcouru : 4 fichiers, 5103696 caractères aplatis
+  calibration · présent (attendu > 0) : [10, 0, 258, 14]
+  calibration · absent (attendu 0) : [9, 0, 236, 16]
+
+■ invalide · le poste reconnu rend l'écran du mot de passe — « rend l'écran du mot de passe jusqu'à L36-4b » : [2, 0, 1, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:211 : - ⛔ **LE PORTILLON DU PERSONNEL EST UN ÉTAT PUR, UN SEUL INTERRUPTEUR DE 401, ET LE SECRET RENDU UNE FOIS N'ENTRE JAMAIS DANS LE FOURNISSEUR (D359, ra
+     AGENTS.md:753 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+
+■ invalide · aucun écran ne saisit le PIN — « (?:ne rend ni ne saisit le PIN|la SAISIE du PIN reste du lot L36-4b) » : [3, 0, 2, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:208 : - ⛔ **LE PIN DU PERSONNEL EST TIRÉ PAR LE SERVEUR, HACHÉ EN HMAC AVEC UN SECRET HORS BASE, RÉSERVÉ AVANT D'ÊTRE VÉRIFIÉ, ET RENDU UNE FOIS (D356, rang
+     AGENTS.md:753 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+     ZWADJ_CONTINUITE.md:10406 : « RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « compteur POUR MÉMOIRE TRENTE-NEUF » (QUARANTE) ; « l'app Pro ne sait rien du personnel » (D358, M
+
+■ invalide · rang 62 en attente — « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » : [2, 0, 8, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:752 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO
+     AGENTS.md:753 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:2863 : - **[3, 4] La forme et la fin** : table d'ouverture seule au premier commit ; lecture adverse de la consigne ET du cadrage avant tout `.md` d'autorité
+     ZWADJ_CONTINUITE.md:2867 : ⇒ ~~**RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D360, 30/11/2026 : **PÉRIMÉ** — le rang 62 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2902 : - **Reprise (consigne, § 0), relevée avant toute écriture** : rang 61 CLOS (D359) ; compteur POUR MÉMOIRE QUARANTE ; « RANG 62 : EN ATTENTE DE CADRAGE
+     ZWADJ_CONTINUITE.md:6003 : | rang suivant | ~~**« RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D360, 30/11/2026 : PÉRIMÉ — le rang 62 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:6025 : | rang suivant | ~~**« RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D359, 26/11/2026 : PÉRIMÉ — le rang 61 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+     ZWADJ_CONTINUITE.md:31633 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+
+■ invalide · S-310 à S-320 à ratifier — « S-310 à S-320(?:\*\*)?,? (?:sont )?à ratifier » : [1, 0, 5, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:752 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO
+     ZWADJ_CONTINUITE.md:2865 : ⇒ **RANG 61 : CLOS SUR LE CODE (D359, 26/11/2026) — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : lot de CODE, compt
+     ZWADJ_CONTINUITE.md:6004 : | numéros | **D359 est au registre** ; dernier numéro attribué : **D359** ; décisions de la session : **S-310 à S-320**, à ratifier ⛔ *(D360 : RATIFIÉ
+     ZWADJ_CONTINUITE.md:6009 : | décisions prises seule | **S-310 à S-320**, à ratifier ⛔ *(D360 : RATIFIÉES par adoption, consigne du rang 62, 1 b)* | section D359, § 3 |
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+     ZWADJ_CONTINUITE.md:31633 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+
+■ invalide · L36-4b à faire — « L36-4b — LE PIN ET LE VERROUILLAGE » : [0, 0, 1, 2] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+     ZWADJ_BACKLOG.md:2524 : - « L36-4b — LE PIN ET LE VERROUILLAGE » (D358) : **FAIT, rang 62 (D360)** ; L36-4c à e restent à ordonner.
+     ZWADJ_BACKLOG.md:2556 : - [x] ⛔ *(D360, 30/11/2026 : **FAIT — rang 62, clos sur le code** ; ce qui reste est dans « Reports du 30/11/2026 — rang 62 ». Annoté, pas réécrit.)* 
+
+■ invalide · rien tant que L36-4b n'existe pas — « rien tant que L36-4b n'existe pas » : [0, 0, 1, 1] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+     ZWADJ_BACKLOG.md:2536 : - [ ] **[PRO][IDENTITÉ]** **UN PIN RENDU ET JAMAIS LU EST PERDU (LA-18).** K-15 ouvre la session et pose le cookie AVANT que l'écran du secret soit lu
+
+■ invalide · nom d'utilisateur : décision de Ko due — « LES PIÈCES VERSÉES PORTENT LE NOM D'UTILISATEUR » : [0, 0, 1, 2] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+     ZWADJ_BACKLOG.md:2527 : - « LES PIÈCES VERSÉES PORTENT LE NOM D'UTILISATEUR DU POSTE » (D359) : **RÉPONDUE par Ko** (consigne du rang 62, 1 c) — l'entrée neuve ci-dessus dit 
+     ZWADJ_BACKLOG.md:2540 : - [x] ⛔ *(D360, 30/11/2026 : **RÉPONDUE par Ko** (consigne du rang 62, 1 c) — masqué dans toute pièce NEUVE ; les pièces d'avant et l'historique git n
+
+■ invalide · la détection de l'inactivité est du lot b — « (?:détection de l'inactivité est du lot b|l'inactivité \(L36-4b\)) » : [0, 0, 2, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:6007 : | ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ⛔ *(D360 : FAIT, rang 62)* ; l'activation (L36-4
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+
+■ permis · L36-4c après a et b — « (?:après a et b|a et b n'ouvrent aucune porte|après les lots a et b) » : [0, 0, 1, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+
+■ permis · candidat L36-4c — « L36-4c » : [2, 0, 10, 4] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:213 : - ⛔ **LE PIN SE SAISIT DANS UN CHAMP MASQUÉ, S'ENVOIE UNE FOIS ET QUITTE LA PAGE AVANT LA RÉPONSE ; LE VERROU EST UNE BOÎTE MODALE ; K-17 N'EST INTERR
+     AGENTS.md:753 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migr
+     ZWADJ_CONTINUITE.md:2875 : - **[3, 4] La forme et la fin** : comme D359 ; `neutralize-r62.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2889 : ⇒ **RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:5979 : | rang suivant | **« RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4c, l'activation par le propriétaire (la porte)** — *
+     ZWADJ_CONTINUITE.md:5983 : | ce que le lot NE livre PAS | l'activation (L36-4c) ; les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fin de session à la déc
+     ZWADJ_CONTINUITE.md:6007 : | ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ⛔ *(D360 : FAIT, rang 62)* ; l'activation (L36-4
+     ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (rati
+     ZWADJ_CONTINUITE.md:10429 : **L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9) · **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7) · **L36-4c** l'activation par le propriéta
+     ZWADJ_CONTINUITE.md:31632 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4
+     ZWADJ_CONTINUITE.md:31634 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+     ZWADJ_BACKLOG.md:2524 : - « L36-4b — LE PIN ET LE VERROUILLAGE » (D358) : **FAIT, rang 62 (D360)** ; L36-4c à e restent à ordonner.
+     ZWADJ_BACKLOG.md:2525 : - « L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE) » (D358) : **sa dépendance « L36-4a ET L36-4b livrés » est REMPLIE** ; il reste candidat du r
+     ZWADJ_BACKLOG.md:2556 : - [x] ⛔ *(D360, 30/11/2026 : **FAIT — rang 62, clos sur le code** ; ce qui reste est dans « Reports du 30/11/2026 — rang 62 ». Annoté, pas réécrit.)* 
+     ZWADJ_BACKLOG.md:2557 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE)** : la carte « Équipe » de la page Compte (avertis
+calibration après écriture · absent (attendu 0) « D361 » : [0, 0, 0, 0]  · présent (attendu > 0) « D360 » : [9, 0, 236, 16]
+
+── classement des occurrences (classer-d277.py)
+occurrences parcourues (lignes de départ) : 49 ; portant « D360 » (annotation ou texte de ce lot) : 27 ; SANS : 22
+   SANS · AGENTS.md:752 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO, UN interrupteur du
+   SANS · ZWADJ_BACKLOG.md:2525 : - « L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE) » (D358) : **sa dépendance « L36-4a ET L36-4b livrés » est REMPLIE** ; il reste candidat du rang 63, pas arbitré.
+   SANS · ZWADJ_BACKLOG.md:2527 : - « LES PIÈCES VERSÉES PORTENT LE NOM D'UTILISATEUR DU POSTE » (D359) : **RÉPONDUE par Ko** (consigne du rang 62, 1 c) — l'entrée neuve ci-dessus dit ce qui reste.
+   SANS · ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migration, aucun contrat
+   SANS · ZWADJ_CONTINUITE.md:2863 : - **[3, 4] La forme et la fin** : table d'ouverture seule au premier commit ; lecture adverse de la consigne ET du cadrage avant tout `.md` d'autorité ; règle des portes 
+   SANS · ZWADJ_CONTINUITE.md:2875 : - **[3, 4] La forme et la fin** : comme D359 ; `neutralize-r62.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touchees.py` sur le même 
+   SANS · ZWADJ_CONTINUITE.md:2902 : - **Reprise (consigne, § 0), relevée avant toute écriture** : rang 61 CLOS (D359) ; compteur POUR MÉMOIRE QUARANTE ; « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (can
+   SANS · ZWADJ_CONTINUITE.md:5979 : | rang suivant | **« RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4c, l'activation par le propriétaire (la porte)** — **pas arbitré** | ord
+   SANS · ZWADJ_CONTINUITE.md:6025 : | rang suivant | ~~**« RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D359, 26/11/2026 : PÉRIMÉ — le rang 61 est arbitré et CLOS SUR LE CODE, « RANG 62 : EN ATTEN
+   SANS · ZWADJ_CONTINUITE.md:10362 : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (ratifiées, consigne 1 b)
+   SANS · ZWADJ_CONTINUITE.md:10429 : **L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9) · **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7) · **L36-4c** l'activation par le propriétaire (≈ 0,2 à 0,3) · 
+   SANS · ZWADJ_CONTINUITE.md:31632 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4, LES ÉCRANS DU PERS
+
+⚠ La calibration « absent (attendu 0) » de passe-d277.py cherche « D360 » : après l'écriture, ce numéro est PRÉSENT par construction — c'est la dernière ligne (« D361 » absent, « D360 » présent) qui calibre la passe rejouée.
+
+Lecture de chaque ligne SANS « D360 » (le reste porte une annotation ou un texte de ce lot) :
+  · AGENTS.md:752 — la ligne de chaîne de D359 ; la ligne de D360, juste dessous, dit que son « RANG 62 : EN ATTENTE » et son « S-310 à S-320 sont à ratifier » sont PÉRIMÉS (le patron de la chaîne).
+  · ZWADJ_BACKLOG.md:2525 et :2527 — deux lignes de la sous-section « Entrées existantes ANNOTÉES par ce lot » de D360 : texte de ce lot.
+  · ZWADJ_CONTINUITE.md:2852 — la clôture du rang 60 (D358) qui décrit le découpage L36-4a à e : historique et vrai (sens 2 : rien n'y autorise à tort).
+  · ZWADJ_CONTINUITE.md:2863 — la consigne du rang 61, adoptée par Ko, qui DEMANDAIT d'écrire « RANG 62 : EN ATTENTE » à la clôture : une instruction exécutée, pas un état ; laissée telle quelle (section D360, § 9).
+  · ZWADJ_CONTINUITE.md:2875 — la consigne du rang 62 (bloc d'arbitrage de D360) qui nomme le candidat L36-4c : texte de ce lot.
+  · ZWADJ_CONTINUITE.md:2902 — la table d'ouverture de D360 recopiée, qui RELÈVE l'état de départ (« RANG 62 : EN ATTENTE ») : relevé daté, à l'identique.
+  · ZWADJ_CONTINUITE.md:5979 — la ligne « rang suivant » du bloc d'état de D360 (RANG 63, L36-4c) : texte de ce lot.
+  · ZWADJ_CONTINUITE.md:6025 — le bloc d'état du rang 60 (titre barré par D359), dont l'annotation de D359 dit « RANG 62 : EN ATTENTE » à sa date ; l'état courant est le bloc de D360, deux blocs au-dessus (le patron : seul le bloc précédent est annoté).
+  · ZWADJ_CONTINUITE.md:10362 — le § 9 de la section D360, qui LISTE les phrases périmées : texte de ce lot.
+  · ZWADJ_CONTINUITE.md:10429 — la section D358, découpage L36-4a à e : historique et vrai.
+  · ZWADJ_CONTINUITE.md:31632 — la ligne de registre de D358 : historique et vrai.
+⇒ 0 phrase périmée laissée sans annotation, hors l'instruction exécutée de 2863 (dite).
+
+════════ 4. SOURCES DES OUTILS, RECOPIÉES TELLES QUELLES
+
+──── controle-fin.py
+"""D360 — contrôle de fin de lot (D288, D328, D334 item 5). Lecture seule. Imprime ce qu'il a EXAMINÉ à côté de chaque verdict (D290).
+Calibration par les cas connus : le premier commit est la table seule (✓ attendu) ; un chemin INVENTÉ n'est pas déclaré (bras négatif)."""
+import re, subprocess, sys
+sys.stdout.reconfigure(encoding="utf-8")
+DEPART = "56f9f2e"
+TABLE = "docs/preuves/D360/table-ouverture.md"
+AUTORITE = ["ZWADJ_CONTINUITE.md", "ZWADJ_BACKLOG.md", "AGENTS.md"]
+INTERDITS = ("apps/api/", "packages/api-client/", "packages/types/", "packages/ui/", "apps/api/prisma/migrations/")
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+
+head = git("rev-parse", "--short", "HEAD").strip()
+commits = git("log", "--first-parent", "--reverse", "--format=%h", f"{DEPART}..HEAD").split()
+rang = {c: i + 1 for i, c in enumerate(commits)}
+fichiers_de = {c: [l for l in git("show", "--name-only", "--format=", c).splitlines() if l] for c in commits}
+print(f"D360 — contrôle de fin de lot. SHA de départ {DEPART} ; HEAD examiné {head}.")
+print(f"commits du lot (--first-parent, ordre chronologique) : {len(commits)}")
+ok = True
+
+def premier_commit(chemin):
+    for c in commits:
+        if chemin in fichiers_de[c]:
+            return c
+    return None
+
+# [1] premier commit = la table seule
+p = fichiers_de[commits[0]]
+v = p == [TABLE]
+ok &= v
+print(f"[1] premier commit {commits[0]} : fichiers {p} -> {'✓' if v else '✗'} (attendu : table-ouverture.md seul)")
+
+# chemins déclarés : toute ligne d'un bloc ``` de la table qui ressemble à un chemin
+table = open(TABLE, encoding="utf-8").read()
+declares, dans = set(), False
+for l in table.splitlines():
+    if l.startswith("```"):
+        dans = not dans
+        continue
+    if dans and l.strip() and not l.startswith("#") and re.fullmatch(r"[A-Za-z0-9_./@\-]+", l.strip()):
+        declares.add(l.strip())
+diff = [l for l in git("diff", "--name-only", f"{DEPART}..HEAD").splitlines() if l]
+non = [f for f in diff if f not in declares]
+ok &= not non
+print(f"[2] fichiers modifiés ou ajoutés depuis le départ : {len(diff)} ; chemins complets déclarés par la table (extensions comprises) : {len(declares)} ; NON déclarés : {len(non)} (attendu 0) {non}")
+print(f"    calibration, bras négatif : un chemin inventé « apps/pro/src/staff/invente.ts » déclaré ? {'apps/pro/src/staff/invente.ts' in declares} (attendu False)")
+absents = sorted(d for d in declares if d not in diff)
+print(f"[2 bis] déclarés et ABSENTS du diff : {len(absents)} (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)")
+for a in absents:
+    print(f"      · {a}")
+
+# [3] lecture adverse avant tout .md d'autorité
+c_la = premier_commit("docs/preuves/D360/lecture-adverse/lecture-adverse.md")
+c_aut = [premier_commit(f) for f in AUTORITE]
+v = c_la is not None and all(c is not None and rang[c] > rang[c_la] for c in c_aut)
+ok &= v
+print(f"[3] lecture adverse versée au commit {c_la} (rang {rang.get(c_la)}) ; premiers commits des trois .md d'autorité : {c_aut} (rangs {[rang.get(c) for c in c_aut]}) -> {'✓' if v else '✗'}")
+
+# [4] rouges avant le code (D334, item 5) : le premier commit d'un fichier de production (apps/ ou e2e/, hors tests et specs)
+def est_code(f):
+    return (f.startswith("apps/") or f.startswith("e2e/")) and not re.search(r"\.(test|spec|e2e)\.(ts|tsx)$", f) and "/test-support/" not in f
+c_code = next(c for c in commits if any(est_code(f) for f in fichiers_de[c]))
+c_rouges = premier_commit("docs/preuves/D360/rouges/rouge-pro.txt")
+c_rejeu = premier_commit("docs/preuves/D360/rouges/rouge-pro-reprise.txt")
+v = rang[c_rouges] < rang[c_code] and rang[c_rejeu] < rang[c_code]
+ok &= v
+print(f"[4] pièces des rouges au commit {c_rouges} (rang {rang[c_rouges]}), leur rejeu au commit {c_rejeu} (rang {rang[c_rejeu]}) ; premier commit de code {c_code} (rang {rang[c_code]}) : {[f for f in fichiers_de[c_code] if est_code(f)][:3]}… -> {'✓' if v else '✗'}")
+
+# [5] chaque extension est commitée AVANT le premier commit d'un de ses fichiers
+blocs = re.split(r"^### Extension (\d+)", table, flags=re.M)
+for i in range(1, len(blocs), 2):
+    n, corps = blocs[i], blocs[i + 1]
+    chemins, dans = [], False
+    for l in corps.splitlines():
+        if l.startswith("```"):
+            dans = not dans
+            continue
+        if dans and re.fullmatch(r"[A-Za-z0-9_./@\-]+", l.strip() or "-"):
+            chemins.append(l.strip())
+    marque = f"### Extension {n}"
+    c_ext = next(c for c in commits if TABLE in fichiers_de[c] and marque in git("show", f"{c}:{TABLE}"))
+    premiers = [premier_commit(f) for f in chemins]
+    rangs_f = [rang[c] for c in premiers if c]
+    v = all(r > rang[c_ext] for r in rangs_f)
+    ok &= v
+    print(f"[5] extension {n} : {len(chemins)} fichier(s), commit de l'extension {c_ext} (rang {rang[c_ext]}) ; premier commit d'un de ses fichiers au rang {min(rangs_f) if rangs_f else '—'} ; commités : {len(rangs_f)} -> {'✓' if v else '✗'}")
+
+# [6] arbre propre
+st = [l for l in git("status", "--short").splitlines() if l]
+v = not st
+ok &= v
+print(f"[6] git status --short : {len(st)} ligne(s) (attendu 0) {st[:5]}")
+
+# [7] R-2
+interdits = [f for f in diff if f.startswith(INTERDITS)]
+ok &= not interdits
+print(f"[7] R-2 : {len(diff)} fichiers examinés, {len(interdits)} dans le périmètre interdit (attendu 0) {interdits}")
+
+# [8] .gitattributes
+ga = ".gitattributes" in diff
+ok &= not ga
+print(f"[8] .gitattributes touché par le lot : {ga} (attendu False)")
+
+print("VERDICT :", "✓ toutes les conditions tenues" if ok else "✗ au moins une condition n'est pas tenue (lire ci-dessus)")
+
+──── classer-d277.py
+"""Après l'écriture : chaque occurrence rendue par la passe D277 est-elle traitée ? Une ligne qui porte « D360 » est une annotation de ce lot
+ou un texte de ce lot ; les autres s'impriment pour être justifiées une par une. Imprime ce qu'il a parcouru (D290)."""
+import re, sys
+sys.stdout.reconfigure(encoding="utf-8")
+sortie = open(sys.argv[1], encoding="utf-8").read().splitlines()
+R = re.compile(r"^     (\S+\.md):(\d+) : ")
+textes = {}
+vues, avec, sans = 0, 0, []
+for l in sortie:
+    m = R.match(l)
+    if not m:
+        continue
+    f, n = m.group(1), int(m.group(2))
+    if f not in textes:
+        textes[f] = open(f, encoding="utf-8").read().split("\n")
+    ligne = textes[f][n - 1]
+    vues += 1
+    if "D360" in ligne:
+        avec += 1
+    else:
+        sans.append((f, n, ligne.strip()[:170]))
+print(f"occurrences parcourues (lignes de départ) : {vues} ; portant « D360 » (annotation ou texte de ce lot) : {avec} ; SANS : {len(sans)}")
+for f, n, x in sorted(set(sans)):
+    print(f"   SANS · {f}:{n} : {x}")
