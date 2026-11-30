@@ -4,7 +4,7 @@
 // personne n'appelle K-17). Le client du personnel est injectable (comme `AdminClientProvider`, D350) ; sans client injecté, la fabrique par défaut rend le VRAI client (S-309).
 //
 // ⛔ CE QUE CE FOURNISSEUR NE FAIT JAMAIS :
-//   · il ne reçoit, ne garde et n'expose JAMAIS un secret (ME-1) : `login` et `changePassword` rendent la réponse à l'APPELANT — l'écran, qui seul affiche le PIN, dans SON état local — et ne changent AUCUN état ;
+//   · il ne reçoit, ne garde et n'expose JAMAIS un secret (ME-1) : `login`, `changePassword` et `activate` (K-14, rang 63) rendent la réponse à l'APPELANT — l'écran, qui seul affiche le PIN, dans SON état local — et ne changent AUCUN état ;
 //     le membre n'est adopté que par `adopt`, appelé À L'ACQUITTEMENT de l'écran du secret (ou tout de suite quand il n'y a pas de secret). Tant qu'un secret est à l'écran, une lecture de K-17 ne rouvre pas la garde (`hold`, LA-19) ;
 //   · il ne lit K-17 en boucle QUE tant qu'un membre est identifié (S-297, S-323) : toutes les `STAFF_POLL_INTERVAL_MS` onglet visible, et au retour de visibilité et de focus ; couche éteinte, sans compte, au chargement, à l'entrée : AUCUNE
 //     minuterie. Cette lecture est SILENCIEUSE : sa panne est jetée (S-322), elle ne met personne dehors — un appel de l'application qui échoue le dira lui-même, par le 401 ;
@@ -13,7 +13,19 @@
 // ⛔ ME-12 : chaque opération prend un numéro à son départ ; une réponse plus ancienne que la dernière opération démarrée est JETÉE.
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { StaffClient } from "@zwadj/api-client";
-import type { StaffKnownMemberDTO, StaffLoginDTO, StaffLoginInput, StaffMemberDTO, StaffPasswordChangeDTO, StaffPasswordChangeInput, StaffPinLoginInput, StaffSessionStateDTO } from "@zwadj/types";
+import {
+  StaffErrorCode,
+  type StaffActivateInput,
+  type StaffActivationDTO,
+  type StaffKnownMemberDTO,
+  type StaffLoginDTO,
+  type StaffLoginInput,
+  type StaffMemberDTO,
+  type StaffPasswordChangeDTO,
+  type StaffPasswordChangeInput,
+  type StaffPinLoginInput,
+  type StaffSessionStateDTO
+} from "@zwadj/types";
 import { useAuth } from "../auth/auth-context";
 import { createDefaultStaffClient } from "./staff-default-client";
 import {
@@ -52,6 +64,9 @@ export interface StaffLayerValue {
   login(input: StaffLoginInput): Promise<StaffLoginDTO>;
   /** K-18. Même règle que `login`. */
   changePassword(input: StaffPasswordChangeInput): Promise<StaffPasswordChangeDTO>;
+  /** K-14 (rang 63, D361) — la PORTE : la seule section « Équipe » l'appelle. Même règle que `login` : la réponse (le Manager ET son PIN) va À L'APPELANT, AUCUN état ne change, et le Manager n'est adopté qu'à
+   *  l'acquittement de l'écran du secret. Un 409 « déjà activée » fait relire K-17 (un autre onglet l'a fait) ; l'erreur est toujours relancée. */
+  activate(input: StaffActivateInput): Promise<StaffActivationDTO>;
   /** K-23 (rang 62). Rend le MEMBRE — jamais un PIN — et l'ADOPTE : la connexion par PIN n'a aucun secret à garder à l'écran. Une réponse sans membre est une erreur, jamais une ouverture. */
   pinLogin(input: StaffPinLoginInput): Promise<StaffMemberDTO>;
   /** Le membre est adopté : appelé à l'acquittement de l'écran du secret, ou tout de suite sans secret. */
@@ -188,6 +203,23 @@ export function StaffLayerProvider({ children, client }: { children: React.React
     [staff]
   );
 
+  // K-14 (rang 63, D361) : la réponse va à l'APPELANT, telle quelle ; tant que son PIN est à l'écran, une lecture de K-17 ne change pas la phase (`pendingRef`). Un 409 « déjà activée » : K-17 est relu — l'écran se couvre
+  // si la couche a été allumée ailleurs — et l'erreur est relancée à l'appelant, qui affiche le refus. Aucun autre refus ne relit quoi que ce soit.
+  const activate = useCallback(
+    async (input: StaffActivateInput) => {
+      const before = pendingRef.current;
+      pendingRef.current = true;
+      try {
+        return await staff.activate(input);
+      } catch (error) {
+        pendingRef.current = before;
+        if ((error as { code?: unknown } | null)?.code === StaffErrorCode.STAFF_ALREADY_ACTIVATED) void read();
+        throw error;
+      }
+    },
+    [read, staff]
+  );
+
   const adopt = useCallback(
     (member: StaffMemberDTO) => {
       pendingRef.current = false;
@@ -251,13 +283,14 @@ export function StaffLayerProvider({ children, client }: { children: React.React
       draftOwner: draftOwnerOf(state),
       login,
       changePassword,
+      activate,
       pinLogin,
       adopt,
       lock,
       leave,
       retry
     }),
-    [state, login, changePassword, pinLogin, adopt, lock, leave, retry]
+    [state, login, changePassword, activate, pinLogin, adopt, lock, leave, retry]
   );
 
   return <StaffLayerContext.Provider value={value}>{children}</StaffLayerContext.Provider>;

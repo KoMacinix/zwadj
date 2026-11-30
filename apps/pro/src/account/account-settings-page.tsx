@@ -8,6 +8,9 @@
 // `<label>` (porté par `Field`), `noValidate` sur le `<form>`, erreurs Zod
 // localisées. Propriétés CSS logiques uniquement (RTL).
 //
+// Rang 63 (D361, L36-4c) : une cinquième section, « Équipe » (`StaffTeamSection`), est LA PORTE de la couche du personnel ; elle n'appelle rien tant qu'on n'a pas confirmé. La section e-mail porte
+// l'ancre (`ACCOUNT_EMAIL_SECTION_ID`) vers laquelle « Équipe » renvoie un compte dont l'e-mail n'est pas vérifié.
+//
 // Le client est injectable par prop — simplification assumée face au
 // `VenueProvider` d'A5 : il n'y a qu'UN consommateur. Le défaut est construit
 // sur `api.authedRequest`, donc partage le mutex single-flight du refresh.
@@ -29,6 +32,7 @@ import { useAuth } from "../auth/auth-context";
 import { Field } from "../auth/auth-ui";
 import { ApiError, NetworkError } from "../lib/auth-client";
 import { ProHeader } from "../shell/pro-header";
+import { ACCOUNT_EMAIL_SECTION_ID, StaffTeamSection } from "../staff/staff-team-section";
 
 /** Traduit une clé i18n de champ, ou rien. */
 function useFieldError() {
@@ -242,7 +246,7 @@ function EmailSection({ client }: { client: AccountClient }) {
   }
 
   return (
-    <section className="account-section">
+    <section className="account-section" id={ACCOUNT_EMAIL_SECTION_ID}>
       <h2>{t("account.ui.email.title")}</h2>
       <p className="account-hint">{t("account.ui.email.current", { email: user?.email ?? "" })}</p>
       {pending ? (
@@ -552,6 +556,7 @@ export function AccountSettingsPage({ client }: { client?: AccountClient }) {
         <ProfileSection client={accountClient} />
         <EmailSection client={accountClient} />
         <PasswordSection client={accountClient} />
+        <StaffTeamSection />
         <DeletionSection client={accountClient} />
       </main>
     </>

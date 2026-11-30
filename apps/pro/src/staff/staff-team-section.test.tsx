@@ -37,7 +37,7 @@ function Probe() {
 const phase = () => screen.queryByTestId("phase")?.textContent ?? null;
 
 /** La section seule, sous la garde (comme dans la page Compte), avec une sonde du fournisseur À CÔTÉ. */
-function monte(staff: StaffServerDouble, user: Parameters<typeof renderStaffApp>[0]["user"] = PRO_USER) {
+function monte(staff: StaffServerDouble, user?: Parameters<typeof renderStaffApp>[0]["user"]) {
   return renderStaffApp({
     staff,
     user,
@@ -338,7 +338,7 @@ describe("un 409 « déjà activée » : un autre onglet l'a fait — K-17 est r
 describe("e-mail NON vérifié — la précondition (P1, S-334)", () => {
   it("⛔ la carte renvoie vers la section e-mail : ni formulaire, ni bouton de mise en place, aucun appel à K-14", async () => {
     const staff = makeStaffServerDouble({ enabled: false });
-    monte(staff, { ...PRO_USER, emailVerified: false });
+    monte(staff, { ...PRO_USER, emailVerified: false } as never);
     await elementAttendu(titre);
     await settled(staff);
     await elementAttendu(() => screen.queryByText(TEAM.emailRequired));
@@ -352,7 +352,7 @@ describe("e-mail NON vérifié — la précondition (P1, S-334)", () => {
     const staff = makeStaffServerDouble({ enabled: false });
     const sansChamp: Partial<typeof PRO_USER> = { ...PRO_USER };
     delete sansChamp.emailVerified;
-    monte(staff, sansChamp as typeof PRO_USER);
+    monte(staff, sansChamp as never);
     await elementAttendu(titre);
     await elementAttendu(() => screen.queryByText(TEAM.emailRequired));
     expect(screen.queryByRole("button", { name: TEAM.start })).toBeNull();
@@ -368,7 +368,7 @@ describe("e-mail NON vérifié — la précondition (P1, S-334)", () => {
       cancelDeletion: vi.fn(),
       reloadUser: vi.fn()
     } as unknown as AccountClient;
-    renderStaffApp({ staff, user: { ...PRO_USER, emailVerified: false }, app: <AccountSettingsPage client={compte} />, route: "/compte" });
+    renderStaffApp({ staff, user: { ...PRO_USER, emailVerified: false } as never, app: <AccountSettingsPage client={compte} />, route: "/compte" });
     await elementAttendu(titre);
     const cible = elementPresent(() => document.getElementById(ACCOUNT_EMAIL_SECTION_ID));
     expect(cible.querySelector("h2")?.textContent).toBe(FR.account.ui.email.title);
