@@ -3,6 +3,7 @@ import { Client } from "pg";
 import fr from "../../packages/i18n/messages/fr.json";
 import { DATABASE_URL, PRO } from "../playwright.config";
 import { createPublishedVenue, createVerifiedAccount, loginContext, seedReferentials } from "../fixtures/harness";
+import { LOGIN_PATH } from "../../apps/pro/src/routes";
 
 /**
  * RANG 63 (D361), LOT L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE, LA SEULE PORTE DE LA COUCHE DU PERSONNEL : LE CHEMIN RÉEL, DANS UN VRAI NAVIGATEUR, SUR LA BASE JETABLE `zwadj_e2e`.
@@ -145,15 +146,22 @@ test("E-1 — le chemin réel : l'avertissement, la confirmation, le PIN UNE foi
     await expect(verrou).toHaveCount(0, { timeout: 30_000 });
     await expect(page.locator(ENTETE)).toBeVisible();
 
-    // « Quitter ce poste » → la connexion du compte de la salle → le poste est reconnu → « Me connecter avec mon mot de passe » → l'application
+    // « Quitter ce poste » → la connexion du compte de la salle → le poste est reconnu → « Me connecter avec mon mot de passe » → l'application.
+    // ⚠ On ATTEND l'adresse de connexion, et le libellé se cherche EXACT : la page Compte, encore affichée un instant pendant K-16 et la déconnexion, porte un champ « Nouvelle adresse email » que « Email »
+    // trouve en sous-chaîne (correction déclarée après le rouge : la première passe y a tapé l'e-mail, `corrections-tests-apres-rouges.txt`).
     await page.getByRole("button", { name: fr.account.ui.menu.trigger }).click();
     await page.getByRole("menuitem", { name: T.menu.leave }).click();
-    await expect(page.getByLabel(fr.auth.ui.login.email)).toBeVisible({ timeout: 30_000 });
-    await page.getByLabel(fr.auth.ui.login.email).fill(pro.email);
+    await expect(page).toHaveURL(new RegExp(`${LOGIN_PATH}$`), { timeout: 30_000 });
+    const courriel = page.getByLabel(fr.auth.ui.login.email, { exact: true });
+    await expect(courriel).toBeVisible({ timeout: 30_000 });
+    await courriel.fill(pro.email);
     await page.getByLabel(fr.auth.ui.login.password, { exact: true }).fill(pro.password);
     await page.getByRole("button", { name: fr.auth.ui.login.submit }).click();
     await expect(page.getByText(T.pin.usePassword)).toBeVisible({ timeout: 30_000 });
     await expect(page.locator(ENTETE)).toBeHidden();
+    // ⚠ Sous le verrou de « Verrouiller », l'application remontée (l'époque avance, lot a) relit ses données SANS session et reçoit des 401 `STAFF_SESSION_REQUIRED` : c'est le comportement des lots a et b,
+    // pas une mesure de ce lot. « Aucun refus » se mesure donc sur ce qui en dépend : l'application du Manager (plus haut) et, ici, celle qu'ouvre la connexion par mot de passe.
+    refus.length = 0;
     await page.getByText(T.pin.usePassword).click();
     await page.getByLabel(T.entry.accountName).fill(MANAGER);
     await page.getByLabel(T.entry.password).fill(SECRET_MANAGER);
