@@ -150,7 +150,7 @@ describe("⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; u
     act(() => draft.ecrire(brouillon("brouillon-de-A")));
     await verrouillePar(staff);
     await elementAttendu(champPin);
-    fireEvent.click(screen.getByText(T.pin.chooseOther));
+    fireEvent.click(elementPresent(() => screen.queryByText(T.pin.chooseOther)));
     // verrouillé, le titre reste « Écran verrouillé » : on attend la LISTE (le champ du PIN disparaît), pas un autre titre
     await waitFor(() => expect(champPin()).toBeNull());
     fireEvent.click(elementPresent(() => screen.queryByText(b.accountName)).closest("button") as HTMLButtonElement);
@@ -260,14 +260,22 @@ describe("S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, ong
   });
   it("⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là", async () => {
     const { staff } = await monteActif();
+    const base = staff.count("session");
     staff.failNext("session", new NetworkError());
     await avance(30_000);
-    expect(app()).not.toBeNull();
+    // la lecture qui échoue a BIEN eu lieu (sans cette ligne, une lecture sautée laissait le test vert À VIDE — relevé par la découverte de `neutralize-r62.py`, cible F-8, correction déclarée)
+    expect(staff.count("session")).toBe(base + 1);
+    expect(saisieAccessible()).not.toBeNull();
     expect(screen.queryByText(T.unknown.title)).toBeNull();
     expect(boite()).toBeNull();
-    (staff.client as { session: () => unknown }).session = async () => ({ pasUnEtat: true });
+    let luesMalFormees = 0;
+    (staff.client as { session: () => unknown }).session = async () => {
+      luesMalFormees += 1;
+      return { pasUnEtat: true };
+    };
     await avance(30_000);
-    expect(app()).not.toBeNull();
+    expect(luesMalFormees).toBe(1);
+    expect(saisieAccessible()).not.toBeNull();
     expect(screen.queryByText(T.unknown.title)).toBeNull();
   });
   it("⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant", async () => {

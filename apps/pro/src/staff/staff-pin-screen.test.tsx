@@ -61,7 +61,7 @@ describe("P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5
     const { m1 } = await ouvre();
     choisit(m1);
     await elementAttendu(() => screen.queryByLabelText(T.pin.label));
-    fireEvent.click(screen.getByText(T.pin.chooseOther));
+    fireEvent.click(elementPresent(() => screen.queryByText(T.pin.chooseOther)));
     await elementAttendu(titre);
     expect(screen.queryByLabelText(T.pin.label)).toBeNull();
   });
@@ -211,10 +211,11 @@ describe("P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le débloc
     choisit(m1);
     await elementAttendu(() => screen.queryByLabelText(T.pin.label));
     expect(screen.queryByText(T.pin.usePassword)).not.toBeNull();
-    fireEvent.click(screen.getByText(T.pin.usePassword));
+    fireEvent.click(elementPresent(() => screen.queryByText(T.pin.usePassword)));
     await elementAttendu(() => screen.queryByLabelText(T.entry.accountName));
     expect(screen.queryByLabelText(T.pin.label)).toBeNull();
-    fireEvent.click(screen.getByText(T.entry.backToPin));
+    // présence NATIVE (D352) : une requête de Testing Library qui lève n'est pas une morsure — relevé par la découverte, cible W-2, correction déclarée
+    fireEvent.click(elementPresent(() => screen.queryByText(T.entry.backToPin)));
     await elementAttendu(titre);
   });
   it("⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE fois (un seul bouton), puis l'application s'ouvre et le PIN neuf n'est plus nulle part", async () => {
@@ -225,7 +226,7 @@ describe("P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le débloc
       await waitFor(() => expect(staff.count("pinLogin")).toBe(["0001", "0002", "0003"].indexOf(faux) + 1));
       await waitFor(() => expect(champ().disabled).toBe(false));
     }
-    fireEvent.click(screen.getByText(T.pin.usePassword));
+    fireEvent.click(elementPresent(() => screen.queryByText(T.pin.usePassword)));
     await elementAttendu(() => screen.queryByLabelText(T.entry.accountName));
     fireEvent.change(screen.getByLabelText(T.entry.accountName), { target: { value: m1.accountName } });
     fireEvent.change(screen.getByLabelText(T.entry.password), { target: { value: m1.password } });
@@ -275,7 +276,7 @@ describe("ME-6 — un refus, une limite de débit et une panne se lisent trois f
 describe("« Quitter ce poste » reste offert sur l'écran du PIN (P8)", () => {
   it("K-16 est tenté, puis le compte commun est déconnecté", async () => {
     const { auth, staff } = await ouvre();
-    fireEvent.click(screen.getByText(T.entry.leave));
+    fireEvent.click(elementPresent(() => screen.queryByText(T.entry.leave)));
     await waitFor(() => expect(auth.logout).toHaveBeenCalledTimes(1));
     expect(staff.count("logout")).toBe(1);
   });
