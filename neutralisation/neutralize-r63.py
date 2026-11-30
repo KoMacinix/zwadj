@@ -1,0 +1,586 @@
+#!/usr/bin/env python3
+"""Campagne de neutralisation — RANG 63 (D361), lot L36-4c : l'activation par le propriétaire, la SEULE PORTE de la couche du personnel (la section « Équipe » de la page Compte, l'avertissement avant la confirmation,
+K-14, la précondition « e-mail vérifié », le PIN du Manager montré une fois, le Manager adopté).
+
+Ce que le lot ajoute, et que chaque cible neutralise (une garde neuve dont on n'a pas montré qu'elle mord est une assurance sans mesure) :
+  · la SECTION (`staff-team-section.tsx`) : l'avertissement avant tout geste et redit dans la boîte, la boîte avant K-14, « Annuler » qui n'appelle rien, la précondition `emailVerified === true`, la carte qui renvoie vers la
+    section e-mail, le formulaire fermé d'office, la confirmation du mot de passe, le contrat importé, le vol unique, l'adoption à l'acquittement et au démontage, les refus distingués, le Manager seul (S-*) ;
+  · la PAGE Compte (`account-settings-page.tsx`) : l'ancre de la section e-mail (P-*) ;
+  · le FOURNISSEUR (`staff-layer-context.tsx`) : K-14 rendu À L'APPELANT sans état changé ni secret lu, la retenue des lectures pendant le PIN, le 409 qui relit K-17 et lui seul (F-*) ;
+  · les CATALOGUES (C-*) ;
+  · le navigateur réel (`--e2e`) : la spec `e2e/specs/r63-activation-equipe.e2e.ts` (X-*).
+Usage, depuis la RACINE du monorepo :
+    python3 neutralisation/neutralize-r63.py            # les cibles unitaires (aucune base, aucun navigateur) — les cibles du navigateur sont COMPTÉES « non jouées »
+    python3 neutralisation/neutralize-r63.py --e2e      # + les cibles du navigateur réel (Playwright, la pile e2e : serveurs de développement sur 3100/3101/5273/5274)
+    R63_DECOUVERTE=1 python3 neutralisation/neutralize-r63.py [--e2e]   # n'écrit AUCUN verdict : liste les tests qui rougissent, par cible
+Codes de sortie : 0 = tout joué, tout a mordu ; 1 = au moins une garde MUETTE ; 2 = pré-vol rouge, ERREUR DE SCRIPT, vitest non attendu, calibration manquée, contrôle R-1 manqué, ou arbre non conforme.
+
+⛔ L'EMPREINTE DU HARNAIS EN TÊTE DE CHAQUE JOURNAL : première ligne de la sortie et de CHAQUE journal de mesure ; un harnais modifié en cours de campagne ⇒ la campagne rejouée EN ENTIER.
+⛔ UNE MORSURE SE LIT, ELLE NE SE DÉDUIT PAS D'UN CODE DE SORTIE (D304, D305, D312, D316) : la ligne « Tests » compte au moins un test en échec ; le titre attendu y est marqué en échec ET la PREMIÈRE ligne du bloc
+« FAIL … > titre » — en-têtes regroupés sautés — est une `AssertionError`. Un plantage (`TypeError`), un délai, un plafond de console, une collecte à zéro, une ERREUR DE REQUÊTE de Testing Library (D352) : jamais une morsure.
+Une garde ne rougit que par une assertion NATIVE (`toBe`, `toEqual`, `not.toBeNull()`…). Dans le navigateur, une assertion web-first expirée qui porte l'appel `expect(` est une morsure (D323).
+⛔ VITEST 3.2.7 : la lecture est calibrée sur SA sortie ; toute autre version ⇒ refus de juger.
+⛔ LA MUTATION SE PROUVE POSÉE (D286) : ancre 1 → 0 ET marqueur n → n + 1 pour une SUBSTITUTION ; ancre 1 → 1 ET marqueur n → n + 1 pour une INSERTION. ⚠ Le remplacement d'une substitution n'est jamais une
+SOUS-CHAÎNE de son ancre (D325). ⛔ UNE MUTATION ÉQUIVALENTE SE RETIRE PAR ÉCRIT, avec sa mesure, à la place de la cible retirée.
+⛔ SURVIVRE À UN SIGNAL : sauvegarde sur DISQUE avant toute mutation, restaurée au démarrage suivant.
+⛔ LES TITRES ATTENDUS SE RELÈVENT, ILS NE S'ÉCRIVENT PAS DE MÉMOIRE : `R63_DECOUVERTE=1` liste, par cible, ce qui rougit.
+⛔ LE CONTRÔLE R-1 (consigne du rang 63) n'est pas une mutation : une COMPARAISON — aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `588dfeb`. Il imprime
+ce qu'il a COMPARÉ à côté de son verdict (D290) et se calibre sur deux bras, en mémoire. (Le cadre copié l'appelle « R-2 », du nom qu'il portait au rang 62 : c'est la même règle, numérotée R-1 par la consigne du rang 63.)
+⛔ CE QUE CETTE CAMPAGNE NE MESURE PAS (écrit, pas tu) : (1) un VRAI NAVIGATEUR pour les écrans, hors des cibles `--e2e` : les tests d'écran tournent sous jsdom ; (2) l'ARABE : sa parité est mesurée, sa justesse de
+traduction ne l'est pas (`docs/preuves/D361/arabe-a-relire.md`) ; (3) le rendu réel à 360 px et le gestionnaire de mots de passe (gestes de Ko, `docs/preuves/D361/scenarios-ko.md`) ; (4) la couche éteinte à l'échelle des
+trente-deux fichiers de test existants et de la suite e2e : leur garde est de rester verts sans modification (relevé aux portes) ; (5) ME-15, la fenêtre de la déconnexion du compte : MESURÉE à part, dans un navigateur
+(`docs/preuves/D361/me15/`), NON corrigée (L36-3c).
+
+POURQUOI IL EXISTE : CLAUDE.md, « une garde qui ne mord pas n'est pas une garde ». Lecteur, calibration et boucle : COPIÉS de `neutralize-r62.py` (lui-même copié de `neutralize-r61.py`, calibré D316 / D325 / D332 / D333 /
+D347 / D352 / D360) par `docs/preuves/D361/neutralisation/construction/assembler-r63.py` ; changent le jeu de cibles, la table des mesures et le SHA du contrôle d'invariance.
+"""
+
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+if not os.path.isfile("pnpm-workspace.yaml"):
+    print("✗ À LANCER DEPUIS LA RACINE DU MONOREPO (pnpm-workspace.yaml introuvable).")
+    print(f"  dossier courant : {os.getcwd()}")
+    print(f"  → python3 neutralisation/{os.path.basename(__file__)}")
+    sys.exit(2)
+
+# ⛔ LA PREMIÈRE LIGNE DE LA SORTIE : l'empreinte du fichier qui joue la passe.
+EMPREINTE_HARNAIS = hashlib.sha256(open(__file__, "rb").read()).hexdigest()
+print(f"empreinte du harnais (sha256) : {EMPREINTE_HARNAIS}  ({os.path.basename(__file__)})")
+
+SAUVEGARDE = ".neutralisation-r63"
+MANIFESTE = os.path.join(SAUVEGARDE, "manifeste.json")
+JOURNAUX = os.path.join(".neutralisation-journaux", "r63")  # ignoré par git ; ce qu'une décision cite se COPIE (D291), MASQUÉ
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+VITEST_ATTENDU = "v3.2.7"
+DECOUVERTE = os.environ.get("R63_DECOUVERTE") == "1"
+# `R63_FILTRE="N-,F-"` ne joue que les cibles dont l'identifiant commence par l'un de ces préfixes — POUR LA DÉCOUVERTE SEULEMENT : une campagne filtrée n'est pas une campagne verte.
+FILTRE = [p for p in os.environ.get("R63_FILTRE", "").split(",") if p]
+# `R63_SEULEMENT="N-3,N-4"` rejoue certaines cibles (reprise après un arrêt externe) : DÉCLARÉE, jamais après une modification du harnais (alors : EN ENTIER).
+SEULEMENT = [p for p in os.environ.get("R63_SEULEMENT", "").split(",") if p]
+
+
+def _vitest(paquet: str, fichier: str) -> list[str]:
+    return ["pnpm", "--filter", paquet, "exec", "vitest", "run", fichier]
+
+
+def _vitest_int(fichier: str) -> list[str]:
+    # ⚠ `pnpm exec vitest run -c vitest.config.int.ts` échoue sur TOUT fichier d'intégration (« Nest can't resolve dependencies of the JwtAuthGuard »), mesuré à D349 ; la porte passe par le script du paquet.
+    return ["pnpm", "--filter", "@zwadj/api", "run", "test:int", fichier]
+
+
+def _pro(fichier: str) -> list[str]:
+    return _vitest("@zwadj/pro", fichier)
+
+
+MESURES = {
+    # ── unitaires : l'app Pro (`@zwadj/pro`, jsdom).
+    "equipe": _pro("src/staff/staff-team-section.test.tsx"),
+    "contexte": _pro("src/staff/staff-layer-context.test.tsx"),
+    "catalogue": _pro("src/staff/staff-catalog.test.ts"),
+    "sources": _pro("src/staff/staff-source-guard.test.ts"),
+    # ── la spec e2e (`--e2e`) : le navigateur réel ; lue par le lecteur Playwright (D323, D347). Les cibles du navigateur mutent le code de l'APPLICATION, jamais la spec.
+    "e2e-r63": ["pnpm", "--filter", "@zwadj/e2e", "exec", "playwright", "test", "specs/r63-activation-equipe.e2e.ts", "--reporter=list"],
+}
+MESURES_INT: set[str] = set()
+MESURES_E2E = {"e2e-r63"}
+MODE = {nom: ("e2e" if nom in MESURES_E2E else "vitest") for nom in MESURES}
+AVEC_INT = "--int" in sys.argv
+AVEC_E2E = "--e2e" in sys.argv
+
+SECTION = "apps/pro/src/staff/staff-team-section.tsx"
+CONTEXTE = "apps/pro/src/staff/staff-layer-context.tsx"
+PAGE = "apps/pro/src/account/account-settings-page.tsx"
+CATALOGUE_FR = "packages/i18n/messages/fr.json"
+CATALOGUE_AR = "packages/i18n/messages/ar.json"
+
+CIBLES: list[dict] = []
+
+
+def cible(libelle: str, fichier: str, avant: str, apres: str, mesures: dict[str, str], genre: str = "substitution") -> None:
+    """`mesures` : {nom de mesure → sous-chaîne du titre du test qui doit rougir}. Chaque mesure doit mordre.
+    `genre` (D286 — chaque genre a SON arithmétique) : « substitution » = ancre 1→0 ET marqueur n→n+1 ; « insertion » = le remplacement CONTIENT l'ancre, qui doit
+    donc SURVIVRE (1→1) tandis que le marqueur passe de n à n+1."""
+    CIBLES.append({"libelle": libelle, "fichier": fichier, "avant": avant, "apres": apres, "mesures": mesures, "genre": genre})
+
+
+A_DECOUVRIR = "?"
+
+# ═══ LES CIBLES (rang 63, D361) — chaque garde neuve est neutralisée ; les titres se RELÈVENT par `R63_DECOUVERTE=1`, ils ne s'écrivent pas de mémoire ═══════════════════════════════════════════════════════════
+
+# ── S — la SECTION « Équipe » (`staff-team-section.tsx`).
+cible("S-1. ⛔ S-337 — l'avertissement « cela ne se défait pas » n'est plus dans la carte AVANT tout geste (il n'apparaît qu'avec le formulaire)", SECTION,
+      '<strong>{t("staff.ui.team.warning")}</strong>', '<strong>{open ? t("staff.ui.team.warning") : ""}</strong>',
+      {"equipe": "⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste"})
+cible("S-2. ⛔ S-337 — la boîte de confirmation ne redit plus l'avertissement", SECTION,
+      ' ${t("staff.ui.team.warning")}`}', '` /* avertissement retiré de la boîte */}',
+      {"equipe": "⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT"})
+cible("S-3. ⛔ P1 — envoyer le formulaire appelle K-14 DIRECTEMENT (aucune boîte de confirmation)", SECTION,
+      "    setPending(checked.data);", "    void send(checked.data);",
+      {"equipe": "⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT"})
+cible("S-4. ⛔ P1 — « Annuler » dans la boîte appelle K-14 quand même", SECTION,
+      "onCancel={() => setPending(null)}", "onCancel={() => { const input = pending; setPending(null); if (input !== null) void send(input); }}",
+      {"equipe": "⛔ « Annuler » dans la boîte : aucun appel, la couche reste éteinte"})
+cible("S-5. ⛔ S-334 — la porte s'ouvre à un e-mail qui n'est pas DIT vérifié (`!== false` au lieu de `=== true`)", SECTION,
+      "if (user?.emailVerified === true) return <TeamActivation />;", "if (user?.emailVerified !== false) return <TeamActivation />;",
+      {"equipe": "⛔ un compte dont la vérification n'est pas dite VRAIE (champ absent)", "sources": "⛔ la porte n'est offerte qu'à un e-mail DIT vérifié"})
+cible("S-6. ⛔ P1 — un e-mail NON vérifié reçoit le formulaire au lieu de la carte qui renvoie vers la section e-mail", SECTION,
+      "  return <TeamEmailRequired />;", "  return <TeamActivation />;",
+      {"equipe": "⛔ la carte renvoie vers la section e-mail : ni formulaire"})
+cible("S-7. ⛔ P1 — la carte « e-mail à vérifier » renvoie vers la MAUVAISE section", SECTION,
+      'href={`#${ACCOUNT_EMAIL_SECTION_ID}`}', 'href={`#${ACCOUNT_TEAM_SECTION_ID}`}',
+      {"equipe": "⛔ la carte renvoie vers la section e-mail : ni formulaire"})
+cible("S-8. ⛔ ME-1, S-300 — le formulaire est ouvert d'office (des champs et des libellés de plus sur la page d'un pro qui ne s'en sert pas, S-333)", SECTION,
+      "const [open, setOpen] = useState(false);", "const [open, setOpen] = useState(true);",
+      {"equipe": "⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste"})
+cible("S-9. ⛔ la confirmation du mot de passe n'est plus vérifiée à l'écran", SECTION,
+      'if (confirmation !== password) errors.confirmation = "staff.ui.password.mismatch";', "/* confirmation non vérifiée */",
+      {"equipe": "⛔ refusés À L'ÉCRAN, sans boîte ni appel"})
+cible("S-10. ⛔ D147 — les règles du CONTRAT (`staffActivateSchema`) ne sont plus appliquées à l'écran", SECTION,
+      "const checked = validate(staffActivateSchema, { accountName, password });", "const checked = { errors: undefined as FieldErrors | undefined, data: { accountName, password } };",
+      {"equipe": "⛔ refusés À L'ÉCRAN, sans boîte ni appel"})
+cible("S-11. ⛔ ME-10 — l'envoi n'est plus à vol unique (un second envoi pendant que K-14 est en vol en fait un second)", SECTION,
+      "if (inFlight.current) return;", "/* garde retirée */",
+      {"equipe": "⛔ ME-10 — un second envoi PENDANT que K-14 est en vol"})
+cible("S-12. ⛔ P-PIN — « Je l'ai noté » n'adopte plus le Manager (la couche reste « éteinte » à l'écran)", SECTION,
+      "            setIssued(null);\n            layer.adopt(member);", "            setIssued(null);\n            void member;",
+      {"equipe": "⛔ le PIN du Manager est montré UNE fois, un seul bouton"})
+cible("S-13. ⛔ S-335 — quitter la section pendant que le PIN est affiché n'adopte plus le Manager", SECTION,
+      "      adoptRef.current(member);", "      void member;",
+      {"equipe": "⛔ S-335 — la section disparaît pendant que le PIN est affiché"})
+cible("S-14. ⛔ ME-6 — un refus métier et une limite de débit se lisent comme une PANNE", SECTION,
+      "setFormError(t(staffProblemMessageKey(classifyStaffError(error))));", 'setFormError(t("staff.ui.errors.outage"));',
+      {"equipe": "409 déjà activée : son message", "equipe#2": "429 limite de débit : son message"})
+cible("S-15. ⛔ P1 — un EMPLOYÉ voit la carte « équipe activée » (« ensuite, le Manager seulement »)", SECTION,
+      'if (layer.phase === "active" && layer.member?.role === "MANAGER") return', 'if (layer.phase === "active" && layer.member !== null) return',
+      {"equipe": "⛔ un EMPLOYÉ ne voit RIEN de la section"})
+cible("S-16. ⛔ P1 — la porte est offerte dans une autre phase qu'« éteinte » (un employé identifié la voit)", SECTION,
+      'if (layer.phase !== "off") return null;', 'if (layer.phase === "loading") return null;',
+      {"equipe": "⛔ un EMPLOYÉ ne voit RIEN de la section"})
+cible("S-17. ⛔ ME-1 — la section confie le PIN au fournisseur (`adopt` reçoit le secret avec le membre)", SECTION,
+      "      setIssued({ member: result.member, pin: result.pin });", "      setIssued({ member: result.member, pin: result.pin });\n      layer.adopt({ ...result.member, pin: result.pin } as typeof result.member);",
+      {"equipe": "⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose"}, "insertion")
+
+# ── P — la PAGE Compte (`account-settings-page.tsx`).
+cible("P-1. ⛔ P1 — la section e-mail perd son ancre : la carte renvoie vers RIEN", PAGE,
+      ' id={ACCOUNT_EMAIL_SECTION_ID}>', ' data-ancre-retiree>',
+      {"equipe": "dans la page Compte, l'ancre vise bien la section e-mail"})
+
+# ── F — le FOURNISSEUR (`staff-layer-context.tsx`).
+cible("F-1. ⛔ ME-1 — le fournisseur ADOPTE le Manager dès la réponse de K-14 (avant que le PIN soit acquitté)", CONTEXTE,
+      "        return await staff.activate(input);", "        const reponse = await staff.activate(input);\n        adopt(reponse.member);\n        return reponse;",
+      {"contexte": "`activate` rend { membre, PIN } à l'appelant et ne change AUCUN état", "sources": "⛔ le fournisseur rend la réponse de K-14 telle quelle à l'appelant"})
+cible("F-2. ⛔ ME-1 — le fournisseur LIT le PIN de la réponse de K-14", CONTEXTE,
+      "        return await staff.activate(input);", "        const reponse = await staff.activate(input);\n        void reponse.pin;\n        return reponse;",
+      {"sources": "⛔ ni le fournisseur, ni la logique pure, ni la garde ne lisent `.pin`", "sources#2": "⛔ le fournisseur rend la réponse de K-14 telle quelle à l'appelant"})
+cible("F-3. ⛔ un 409 « déjà activée » ne relit plus K-17 (l'onglet ne voit pas que la couche est allumée ailleurs)", CONTEXTE,
+      "        if ((error as { code?: unknown } | null)?.code === StaffErrorCode.STAFF_ALREADY_ACTIVATED) void read();", "        /* relecture retirée */",
+      {"contexte": "⛔ un 409 « déjà activée » : l'erreur est RELANCÉE à l'appelant ET K-17 est relu", "equipe": "la couche allumée ailleurs pendant la saisie"})
+cible("F-4. ⛔ TOUT refus de K-14 relit K-17 (une relecture sans objet sur un 403, un 400, une panne)", CONTEXTE,
+      "        if ((error as { code?: unknown } | null)?.code === StaffErrorCode.STAFF_ALREADY_ACTIVATED) void read();", "        void read();",
+      {"contexte": "un autre refus (403 e-mail non vérifié, panne) est relancé SANS relecture", "equipe": "un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture"})
+cible("F-5. ⛔ LA-19 — pendant que le PIN de l'activation est à l'écran, une lecture de K-17 rouvre la garde (la retenue n'est plus posée)", CONTEXTE,
+      "      pendingRef.current = true;\n      try {\n        return await staff.activate(input);", "      pendingRef.current = before;\n      try {\n        return await staff.activate(input);",
+      {"contexte": "⛔ une lecture de K-17 qui arrive pendant que le PIN de l'activation est à l'écran"})
+
+# ── C — les CATALOGUES.
+cible("C-1. ⛔ R-5 — une clé de l'activation manque en ARABE (la porte de parité)", CATALOGUE_AR,
+      '"confirmCta": "تأكيد",', '"confirmCtaRetiree": "تأكيد",',
+      {"catalogue": "chaque clé écrite dans une source existe en FRANÇAIS et en ARABE"})
+cible("C-2. ⛔ R-5 — un texte de l'activation est recopié en français dans le catalogue arabe", CATALOGUE_AR,
+      '"submit": "متابعة",', '"submit": "Continuer",',
+      {"catalogue": "aucun texte arabe identique au français"})
+cible("C-3. ⛔ R-5 — un paramètre de l'arabe ne correspond plus au français", CATALOGUE_AR,
+      '"confirmBody": "سيُنشأ الملف «{name}» بصفته المسؤول.",', '"confirmBody": "سيُنشأ الملف «{nom}» بصفته المسؤول.",',
+      {"catalogue": "les paramètres `{…}` sont les mêmes des deux côtés"})
+cible("C-4. ⛔ LC-16, ME-11 — le libellé du mot de passe du responsable devient celui du changement de mot de passe (deux champs du même nom sur la page)", CATALOGUE_FR,
+      '"password": "Mot de passe du responsable",', '"password": "Nouveau mot de passe",',
+      {"equipe": "« Mettre en place l'équipe » ouvre le formulaire : des libellés DISTINCTS"})
+
+# ── E2E — les gardes de la SPEC (`--e2e`) : le navigateur réel. Chaque cible mute le code de l'APPLICATION, jamais la spec.
+cible("X-1. ⛔ P1 — dans le navigateur, la section « Équipe » n'est pas montée sur la page Compte", PAGE,
+      "        <StaffTeamSection />", "        {null /* section retirée */}",
+      {"e2e-r63": "E-1 — le chemin réel", "e2e-r63#2": "E-2 — un pro dont l'e-mail n'est PAS vérifié"})
+cible("X-2. ⛔ P1 — dans le navigateur, envoyer le formulaire appelle K-14 sans confirmation", SECTION,
+      "    setPending(checked.data);", "    void send(checked.data);",
+      {"e2e-r63": "E-1 — le chemin réel"})
+cible("X-3. ⛔ P-PIN — dans le navigateur, « Je l'ai noté » n'ouvre pas l'application comme le Manager", SECTION,
+      "            setIssued(null);\n            layer.adopt(member);", "            setIssued(null);\n            void member;",
+      {"e2e-r63": "E-1 — le chemin réel"})
+cible("X-4. ⛔ P1 — dans le navigateur, un e-mail NON vérifié reçoit le formulaire", SECTION,
+      "  return <TeamEmailRequired />;", "  return <TeamActivation />;",
+      {"e2e-r63": "E-2 — un pro dont l'e-mail n'est PAS vérifié"})
+
+
+def _est_int(c: dict) -> bool:
+    return any(_mesure_de(m) in MESURES_INT for m in c["mesures"])
+
+
+def _est_e2e(c: dict) -> bool:
+    return any(_mesure_de(m) in MESURES_E2E for m in c["mesures"])
+
+
+def _jouees() -> list[dict]:
+    """Les cibles jouées. Sans `--int`, les cibles d'INTÉGRATION (PostgreSQL réel) ne sont pas jouées : elles sont COMPTÉES comme telles, jamais comme mordues.
+    ⚠ Une cible qui a une mesure d'intégration ET une mesure unitaire n'est jouée qu'avec `--int` : ses deux mesures se jugent ensemble."""
+    return [{**c, "mesures": dict(c["mesures"])} for c in CIBLES if (AVEC_INT or not _est_int(c)) and (AVEC_E2E or not _est_e2e(c))]
+
+
+def _mesure_de(cle: str) -> str:
+    return cle.split("#")[0]
+
+
+def _binaire(nom: str) -> str:
+    """Résout l'exécutable AVANT `subprocess.run` (Windows : `pnpm.cmd`)."""
+    return shutil.which(nom) or nom
+
+
+def lancer(mesure: str) -> tuple[int, str]:
+    cmd = MESURES[_mesure_de(mesure)]
+    r = subprocess.run([_binaire(cmd[0]), *cmd[1:]], capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "NO_COLOR": "1", "FORCE_COLOR": "0"})
+    return r.returncode, ANSI.sub("", (r.stdout or "") + "\n" + (r.stderr or ""))
+
+
+def lire_vitest(sortie: str, titre: str | None) -> tuple[str, str]:
+    """Rend (verdict, détail). Verdicts : VERT, ROUGE, MORD, SANS-TITRE, PAS-ASSERTION, NON-DÉMARRÉE, VERSION.
+    Copie du lecteur de `neutralize-r43.py` (calibré par D316 et D325) — mêmes verdicts, mêmes bras de calibration ci-dessous."""
+    if f"RUN  {VITEST_ATTENDU}" not in sortie:
+        m = re.search(r"RUN\s+(v\S+)", sortie)
+        return "VERSION", f"vitest {m.group(1) if m else 'introuvable'}, {VITEST_ATTENDU} attendu"
+    ligne = re.search(r"^\s*Tests\s+(.*)$", sortie, re.M)
+    if not ligne:
+        return "NON-DÉMARRÉE", "aucune ligne « Tests »"
+    echecs = int(m.group(1)) if (m := re.search(r"(\d+) failed", ligne.group(1))) else 0
+    passes = int(m.group(1)) if (m := re.search(r"(\d+) passed", ligne.group(1))) else 0
+    if passes + echecs == 0:
+        return "NON-DÉMARRÉE", f"exécutés 0 ({ligne.group(0).strip()})"
+    if titre is None or echecs == 0:
+        return ("VERT" if echecs == 0 else "ROUGE"), f"passés {passes} · en échec {echecs}"
+    if not any("×" in l and titre in l for l in sortie.splitlines()):
+        return "SANS-TITRE", f"en échec {echecs}, aucun « × » ne porte « {titre} »"
+    lignes = sortie.splitlines()
+    premiere = "—"
+    for i, l in enumerate(lignes):
+        if l.strip().startswith("FAIL ") and titre in l:
+            premiere = next((x.strip() for x in lignes[i + 1:] if x.strip() and not x.strip().startswith("FAIL ")), "—")
+            break
+    if premiere.startswith("AssertionError"):
+        return "MORD", f"passés {passes} · en échec {echecs} · {premiere[:140]}"
+    # ⛔ (D352, S-192 REFUSÉE) : une erreur de REQUÊTE de Testing Library (`TestingLibraryElementError`, « Unable to find an element… ») n'est PLUS une morsure — comme un plantage (`TypeError`, délai dépassé,
+    # plafond de console) elle tombe ici en PAS-ASSERTION, et la cible est MUETTE : la garde doit recevoir une assertion NATIVE dans son test (`apps/pro/src/test-support/native-presence.ts`).
+    return "PAS-ASSERTION", f"première ligne du bloc : {premiere[:140]}"
+
+
+def echecs_de(sortie: str) -> list[tuple[str, str]]:
+    """Mode DÉCOUVERTE : (titre, première ligne de son bloc) pour chaque test en échec. Les en-têtes REGROUPÉS partagent le message qui les suit."""
+    lignes = sortie.splitlines()
+    rendus: list[tuple[str, str]] = []
+    i = 0
+    while i < len(lignes):
+        if lignes[i].strip().startswith("FAIL ") and ">" in lignes[i]:
+            titres = []
+            while i < len(lignes) and (lignes[i].strip().startswith("FAIL ") or not lignes[i].strip()):
+                if lignes[i].strip():
+                    titres.append(lignes[i].strip())
+                i += 1
+            message = lignes[i].strip() if i < len(lignes) else "—"
+            rendus += [(t, message) for t in titres]
+        else:
+            i += 1
+    return rendus
+
+
+def lire_playwright(sortie: str, titre: str | None) -> tuple[str, str]:
+    """Copie du lecteur de `neutralize-r49.py` (calibré D323, D347) : une assertion web-first de Playwright qui expire EST un échec d'assertion si le bloc d'erreur porte l'appel `expect(` (décision du relecteur de D323)."""
+    echecs = [l for l in sortie.splitlines() if re.match(r"^\s+x\s+\d+ \[chromium\]", l)]
+    oks = [l for l in sortie.splitlines() if re.match(r"^\s+ok\s+\d+ \[chromium\]", l)]
+    if not echecs and not oks:
+        return "NON-DÉMARRÉE", "aucune ligne de test [chromium] (serveurs ? base ?)"
+    if titre is None or not echecs:
+        return ("VERT" if not echecs else "ROUGE"), f"ok {len(oks)} · x {len(echecs)}"
+    if not any(titre in l for l in echecs):
+        return "SANS-TITRE", f"x {len(echecs)}, aucun ne porte « {titre} »"
+    # Un `beforeAll` en échec marque le test « x … (0ms) » : son CORPS n'a jamais tourné — mesure NON DÉMARRÉE, le harnais refuse de juger (D298, D312).
+    if any(titre in l and l.rstrip().endswith("(0ms)") for l in echecs):
+        return "NON-DÉMARRÉE", "le test visé a échoué en 0 ms : son corps n'a pas tourné (crochet en échec)"
+    bloc = re.search(rf"\d+\) \[chromium\] .*{re.escape(titre)}.*?\n(.*?)attachment #1", sortie, re.S)
+    texte = bloc.group(1) if bloc else ""
+    if "expect(" not in texte:
+        return "PAS-ASSERTION", "le bloc d'erreur ne porte pas « expect( »"
+    premiere = next((l.strip() for l in texte.splitlines() if l.strip().startswith("Error:")), "—")
+    return "MORD", f"ok {len(oks)} · x {len(echecs)} · {premiere[:140]}"
+
+
+def lire(mesure: str, sortie: str, titre: str | None) -> tuple[str, str]:
+    return lire_playwright(sortie, titre) if MODE[mesure] == "e2e" else lire_vitest(sortie, titre)
+
+
+CALIBRATION_E2E = [
+    ("playwright, assertion", "  x  2 [chromium] › specs\\a.e2e.ts:1:1 › titre (1.0s)\n\n  1) [chromium] › specs\\a.e2e.ts:1:1 › titre \n\n    Error: message\n\n    Timed out 7000ms waiting for expect(locator).toHaveCount(expected)\n\n    attachment #1: screenshot\n", "titre", "MORD"),
+    ("playwright, plantage sans expect(", "  x  2 [chromium] › specs\\a.e2e.ts:1:1 › titre (1.0s)\n\n  1) [chromium] › specs\\a.e2e.ts:1:1 › titre \n\n    TypeError: x is not a function\n\n    attachment #1: screenshot\n", "titre", "PAS-ASSERTION"),
+    ("playwright, rien d'exécuté", "Error: Timed out waiting 180000ms from config.webServer.\n", "titre", "NON-DÉMARRÉE"),
+    ("playwright, crochet en échec (0 ms)", "  x  2 [chromium] › specs\\a.e2e.ts:1:1 › titre (0ms)\n", "titre", "NON-DÉMARRÉE"),
+]
+
+
+# ── CALIBRATION DU LECTEUR, à chaque lancement (D286) — les bras de `neutralize-r43.py`, formes réelles versées sous `docs/preuves/D316/` et `docs/preuves/D304/`.
+_V = " RUN  v3.2.7 C:/x\n"
+CALIBRATION = [
+    ("en-têtes REGROUPÉS puis AssertionError", _V
+     + "   × d > 93 jour(s) : t 8ms\n   × d > 182 jour(s) : t 1ms\n"
+       " FAIL  a.test.ts > d > 93 jour(s) : t\n FAIL  a.test.ts > d > 182 jour(s) : t\n"
+       "AssertionError: expected false to be true // Object.is equality\n      Tests  7 failed | 9 passed (16)\n",
+     "182 jour(s) : t", "MORD"),
+    ("plantage (TypeError)", _V
+     + "   × d > t 219ms\n FAIL  a.test.ts > d > t\nTypeError: .toMatch() expects to receive a string, but got undefined\n"
+       "      Tests  1 failed | 18 passed (19)\n", "t", "PAS-ASSERTION"),
+    ("erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352)", _V
+     + "   × d > t 1105ms\n FAIL  a.test.ts > d > t\nTestingLibraryElementError: Unable to find an element with the text: x\n"
+       "      Tests  1 failed | 13 passed (14)\n", "t", "PAS-ASSERTION"),
+    ("plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite", _V
+     + "   × d > t 40ms\n FAIL  a.test.ts > d > t\nTypeError: Cannot read properties of undefined (reading 'x')\n"
+       "      Tests  1 failed | 13 passed (14)\n", "t", "PAS-ASSERTION"),
+    ("rien d'exécuté sous filtre", _V + "      Tests  25 skipped (25)\n", "t", "NON-DÉMARRÉE"),
+    ("autre version", " RUN  v3.2.6 C:/x\n      Tests  1 failed (1)\n", "t", "VERSION"),
+    ("crochet en échec (bloc de FICHIER, 1 skipped)", _V
+     + " Test Files  1 failed (1)\n      Tests  1 skipped (1)\n FAIL  cas/crochet.cas.ts [ cas/crochet.cas.ts ]\n"
+       "Error: crochet en panne\n", "t", "NON-DÉMARRÉE"),
+    ("le titre attendu n'échoue pas (un autre, si)", _V
+     + "   × d > une autre garde 3ms\n FAIL  a.test.ts > d > une autre garde\nAssertionError: expected 1 to be 2\n"
+       "      Tests  1 failed | 4 passed (5)\n", "garde visée par la cible", "SANS-TITRE"),
+    ("délai dépassé (jamais une morsure)", _V
+     + "   × d > t 5001ms\n FAIL  a.test.ts > d > t\nError: Test timed out in 5000ms.\n      Tests  1 failed | 7 passed (8)\n", "t", "PAS-ASSERTION"),
+    ("plafond de console (Error de test-setup, pas une assertion)", _V
+     + "   × d > t 30ms\n FAIL  a.test.ts > d > t\nError: 3 avertissement(s) de console dans un fichier NON exempté.\n      Tests  1 failed | 3 passed (4)\n", "t", "PAS-ASSERTION"),
+]
+
+
+def calibrer() -> bool:
+    manques = 0
+    for nom, texte, titre, attendu in CALIBRATION:
+        verdict, _ = lire_vitest(texte, titre)
+        manques += verdict != attendu
+        print(f"  calibration {'✓' if verdict == attendu else '✗'} {nom} : {verdict} (attendu {attendu})")
+    for nom, texte, titre, attendu in CALIBRATION_E2E:
+        verdict, _ = lire_playwright(texte, titre)
+        manques += verdict != attendu
+        print(f"  calibration {'✓' if verdict == attendu else '✗'} {nom} : {verdict} (attendu {attendu})")
+    decouverte = echecs_de(_V + " FAIL  a.test.ts > d > un\n FAIL  a.test.ts > d > deux\nAssertionError: m1\n\n FAIL  a.test.ts > d > trois\nTypeError: m2\n")
+    attendu_decouverte = [("FAIL  a.test.ts > d > un", "AssertionError: m1"), ("FAIL  a.test.ts > d > deux", "AssertionError: m1"),
+                          ("FAIL  a.test.ts > d > trois", "TypeError: m2")]
+    ok = decouverte == attendu_decouverte
+    manques += not ok
+    print(f"  calibration {'✓' if ok else '✗'} découverte : {len(decouverte)} échec(s) lu(s) (attendu 3)")
+    print(f"  calibration : {len(CALIBRATION) + len(CALIBRATION_E2E) + 1} bras · {manques} manqué(s) (attendu 0)")
+    return manques == 0
+
+
+# ── LE CONTRÔLE D'INVARIANCE DE R-2 (« AUCUNE ligne d'apps/api, aucune migration, aucun contrat d'API neuf ») — pas une mutation : une COMPARAISON à l'état de départ du lot.
+SHA_DEPART = "588dfeb5f873af720f79a6c4d506b3bc9c0a3ff5"
+PERIMETRE_INTERDIT = ("apps/api/", "packages/api-client/", "packages/types/", "packages/ui/")
+
+
+def _interdit(chemin: str) -> bool:
+    c = chemin.replace("\\", "/")
+    return c.startswith(PERIMETRE_INTERDIT) or "/migrations/" in c
+
+
+def controle_r2() -> bool:
+    """Compare l'arbre d'AUJOURD'HUI à `588dfeb` (`git diff --name-only`, plus les fichiers non suivis) : aucun chemin du périmètre interdit. Calibration à deux bras, en mémoire : un chemin d'`apps/api`
+    ou une migration est reconnu interdit, un fichier de `apps/pro` ne l'est pas. Le contrôle imprime ce qu'il a COMPARÉ (le nombre de fichiers examinés) à côté du verdict (D290)."""
+    positifs = ["apps/api/src/a.ts", "packages/api-client/src/a.ts", "packages/types/src/a.ts", "packages/ui/src/a.tsx", "apps/api/prisma/migrations/x/migration.sql"]
+    negatifs = ["apps/pro/src/staff/a.ts", "apps/client/src/a.ts", "e2e/specs/a.ts", "packages/i18n/messages/fr.json"]
+    cal_pos, cal_neg = all(_interdit(p) for p in positifs), not any(_interdit(n) for n in negatifs)
+    if not (cal_pos and cal_neg):
+        print(f"  contrôle R-2 ✗ calibration manquée (positifs {cal_pos}, négatifs {cal_neg})")
+        return False
+    r = subprocess.run(["git", "diff", "--name-only", SHA_DEPART], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    n = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0 or n.returncode != 0:
+        print(f"  contrôle R-2 ✗ `git` a échoué : {(r.stderr or n.stderr).strip()[:200]}")
+        return False
+    fichiers = sorted({l.strip() for l in (r.stdout + "\n" + n.stdout).splitlines() if l.strip()})
+    interdits = [f for f in fichiers if _interdit(f)]
+    print(f"  contrôle R-2 {'✓' if not interdits else '✗'} {len(fichiers)} fichier(s) modifié(s) ou nouveau(x) depuis `{SHA_DEPART[:7]}` examiné(s) · {len(interdits)} dans le périmètre interdit (attendu 0) · calibration 2 bras ✓")
+    for f in interdits[:10]:
+        print(f"      ✗ {f}")
+    return not interdits
+
+
+def _ecrire_manifeste(actions: list) -> None:
+    os.makedirs(SAUVEGARDE, exist_ok=True)
+    io.open(MANIFESTE, "w", encoding="utf-8", newline="").write(json.dumps(actions, ensure_ascii=False))
+
+
+def _defaire(actions: list) -> None:
+    for action in reversed(actions):
+        io.open(action["chemin"], "w", encoding="utf-8", newline="").write(action["contenu"])
+
+
+def restaurer_si_interrompu() -> None:
+    if os.path.isfile(MANIFESTE):
+        actions = json.load(io.open(MANIFESTE, encoding="utf-8"))
+        _defaire(actions)
+        print(f"↺ arbre restauré après une exécution interrompue ({len(actions)} fichier(s)).")
+    shutil.rmtree(SAUVEGARDE, ignore_errors=True)
+
+
+def empreintes() -> dict[str, str]:
+    return {f: hashlib.sha256(open(f, "rb").read()).hexdigest() for f in sorted({c["fichier"] for c in CIBLES})}
+
+
+def _adapter(texte: str, source: str) -> str:
+    """Les ancres multi-lignes sont écrites en `\\n` : un fichier en CRLF les porte en `\\r\\n` (D325 : « un motif multi-lignes doit porter `\\r\\n` »)."""
+    return texte.replace("\n", "\r\n") if "\r\n" in source else texte
+
+
+def verifier_arbre(moment: str, depart: dict[str, str] | None = None) -> bool:
+    """Chaque ancre est là, UNE fois ; à l'arrivée, chaque fichier ciblé a l'EMPREINTE du départ (restauration prouvée à l'octet)."""
+    ecarts = []
+    for c in CIBLES:
+        src = io.open(c["fichier"], encoding="utf-8", newline="").read()
+        n = src.count(_adapter(c["avant"], src))
+        if n != 1:
+            ecarts.append(f"{c['libelle'][:5]} : ancre ×{n}")
+    if depart is not None:
+        maintenant = empreintes()
+        ecarts += [f"{f} : empreinte changée" for f in depart if depart[f] != maintenant[f]]
+        print(f"  empreintes : {len(depart)} fichier(s) ciblé(s) comparé(s) au départ · {sum(depart[f] != maintenant[f] for f in depart)} différent(s) (attendu 0)")
+    if ecarts:
+        print(f"✗ ARBRE NON CONFORME {moment} : " + " ; ".join(ecarts))
+        return False
+    return True
+
+
+def _entete_journal() -> str:
+    """⛔ R-9 : la PREMIÈRE ligne de chaque journal est l'empreinte du harnais."""
+    return f"empreinte du harnais (sha256) : {EMPREINTE_HARNAIS}  ({os.path.basename(__file__)})\n"
+
+
+def main() -> int:
+    restaurer_si_interrompu()
+    if not calibrer():
+        print("✗ ABANDON : le lecteur manque un bras de sa calibration — rien n'est mesuré.")
+        return 2
+    if not verifier_arbre("AU DÉPART"):
+        return 2
+    print("contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `588dfeb`) :")
+    if not controle_r2():
+        print("✗ ABANDON : R-2 n'est pas tenu (le lot a touché un fichier interdit) — rien n'est mesuré.")
+        return 2
+    if FILTRE and not DECOUVERTE:
+        print("✗ R63_FILTRE n'est admis qu'avec R63_DECOUVERTE=1 : une campagne filtrée n'est pas une campagne verte, aucun verdict n'est rendu.")
+        return 2
+    toutes = _jouees()
+    sans_titre = [c["libelle"].split(".")[0] for c in toutes for t in c["mesures"].values() if t == A_DECOUVRIR]
+    if sans_titre and not DECOUVERTE:
+        print(f"✗ TITRE NON RELEVÉ pour {len(sans_titre)} mesure(s) ({', '.join(sorted(set(sans_titre)))}) : relever par R63_DECOUVERTE=1, puis écrire le titre — aucun verdict n'est rendu sur « ? ».")
+        return 2
+    actives = [c for c in toutes if (not FILTRE or any(c["libelle"].startswith(p) for p in FILTRE))
+               and (not SEULEMENT or c["libelle"].split(".")[0] in SEULEMENT)]
+    if SEULEMENT:
+        print(f"⚠ REPRISE DÉCLARÉE : seules les cibles {', '.join(SEULEMENT)} sont jouées (R63_SEULEMENT) — jamais après une modification du harnais.")
+    depart = empreintes()
+    os.makedirs(JOURNAUX, exist_ok=True)
+    mesures_utilisees = sorted({_mesure_de(m) for c in actives for m in c["mesures"]})
+    non_jouees = sum(1 for c in CIBLES if (_est_int(c) and not AVEC_INT) or (_est_e2e(c) and not AVEC_E2E))
+    print(f"cibles : {len(CIBLES)} déclarées · {len(actives)} jouées · {non_jouees} non jouée(s) (sans --int) · {len(mesures_utilisees)} mesure(s) distincte(s) · {len({c['fichier'] for c in actives})} fichier(s) muté(s)")
+
+    # ── PRÉ-VOL : chaque mesure, SANS mutation, doit être verte et avoir DÉMARRÉ.
+    for mesure in mesures_utilisees:
+        code, sortie = lancer(mesure)
+        io.open(os.path.join(JOURNAUX, f"prevol-{mesure}.log"), "w", encoding="utf-8").write(_entete_journal() + sortie)
+        verdict, detail = lire(mesure, sortie, None)
+        if code != 0 or verdict != "VERT":
+            print(f"✗ PRÉ-VOL {mesure} : code {code}, {verdict} — {detail}")
+            print(sortie[-3000:])
+            return 2
+        print(f"  pré-vol {mesure} : code 0 · {detail}")
+
+    mordu, muettes, erreurs = 0, [], []
+    for cible_ in actives:
+        chemin = cible_["fichier"]
+        source = io.open(chemin, encoding="utf-8", newline="").read()
+        avant, apres = _adapter(cible_["avant"], source), _adapter(cible_["apres"], source)
+        ancre_avant, marque_avant = source.count(avant), source.count(apres)
+        if ancre_avant != 1:
+            print(f"✗ {cible_['libelle']}\n   ERREUR DE SCRIPT : {ancre_avant} occurrence(s), 1 attendue dans {chemin}")
+            erreurs.append(cible_["libelle"])
+            break
+        mute = source.replace(avant, apres)
+        ancre_apres, marque_apres = mute.count(avant), mute.count(apres)
+        ancre_attendue = 1 if cible_["genre"] == "insertion" else 0
+        if (ancre_apres, marque_apres) != (ancre_attendue, marque_avant + 1):
+            print(f"✗ {cible_['libelle']}\n   MUTATION NON POSÉE : ancre {ancre_avant}→{ancre_apres}, "
+                  f"marqueur {marque_avant}→{marque_apres} (attendu 1→{ancre_attendue} et {marque_avant}→{marque_avant + 1}, genre {cible_['genre']})")
+            erreurs.append(cible_["libelle"])
+            break
+        annuler = [{"chemin": chemin, "contenu": source}]
+        _ecrire_manifeste(annuler)
+        io.open(chemin, "w", encoding="utf-8", newline="").write(mute)
+        sorties: dict[str, tuple[int, str]] = {}
+        try:
+            for mesure in {_mesure_de(m) for m in cible_["mesures"]}:
+                sorties[mesure] = lancer(mesure)
+        finally:
+            _defaire(annuler)
+            shutil.rmtree(SAUVEGARDE, ignore_errors=True)
+        ident = cible_["libelle"].split(".")[0]
+        posee = f"ancre 1→{ancre_attendue} · marqueur {marque_avant}→{marque_avant + 1} · genre {cible_['genre']}"
+        # La sortie ENTIÈRE se journalise, après l'empreinte du harnais (R-9) : un rouge qu'on ne peut plus relire se relance sans être lu (D270).
+        for mesure, (code, sortie) in sorties.items():
+            io.open(os.path.join(JOURNAUX, f"{ident}-{mesure}.log"), "w", encoding="utf-8").write(_entete_journal() + sortie)
+        if DECOUVERTE:
+            print(f"■ {cible_['libelle']}\n   {posee}")
+            for mesure, (code, sortie) in sorties.items():
+                verdict, detail = lire(mesure, sortie, None)
+                print(f"   [{mesure}] code {code} · {verdict} — {detail}")
+                for titre, message in echecs_de(sortie):
+                    print(f"      {titre[:200]}\n         ↳ {message[:150]}")
+            continue
+        verdicts = []
+        for cle, titre in cible_["mesures"].items():
+            code, sortie = sorties[_mesure_de(cle)]
+            verdict, detail = lire(_mesure_de(cle), sortie, titre)
+            verdicts.append((cle, code, verdict, detail))
+        if any(v in ("NON-DÉMARRÉE", "VERSION") for _, _, v, _ in verdicts):
+            for mesure, code, verdict, detail in verdicts:
+                print(f"✗ {cible_['libelle']}\n   [{mesure}] MESURE NON DÉMARRÉE ({verdict}) : {detail}")
+            erreurs.append(cible_["libelle"])
+            break
+        if all(v == "MORD" and code != 0 for _, code, v, _ in verdicts):
+            mordu += 1
+            print(f"✓ {cible_['libelle']}\n   {posee}")
+            for mesure, code, verdict, detail in verdicts:
+                print(f"   [{mesure}] code {code} · {detail}")
+        else:
+            muettes.append(cible_["libelle"])
+            print(f"✗ {cible_['libelle']}\n   {posee}")
+            for mesure, code, verdict, detail in verdicts:
+                print(f"   [{mesure}] code {code} · {verdict} — {detail}")
+
+    conforme = verifier_arbre("À L'ARRIVÉE", depart)
+    if DECOUVERTE:
+        print(f"\nDÉCOUVERTE : {len(actives)} cible(s) jouée(s) sur {len(CIBLES)}, aucun verdict écrit.")
+    else:
+        print(f"\n{mordu} garde(s) mordue(s) sur {len(actives)} cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · {len(muettes)} muette(s) · {len(erreurs)} non mesurée(s) · {non_jouees} non jouée(s) (sans --int ni --e2e) "
+              f"(attendu : {len(actives)} sur {len(actives)}, 0, 0, {0 if AVEC_INT else non_jouees})")
+    if conforme:
+        print("arbre rendu à son état de départ : vérifié.")
+    if erreurs or not conforme:
+        return 2
+    return 1 if muettes else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
