@@ -1,0 +1,226 @@
+D361 — sortie du contrôle de fin de lot, relevée AVANT son propre commit (HEAD ci-dessous = le dernier commit du lot hors cette pièce ; la pièce est écrite HORS de l'arbre puis mise en place, sans quoi le contrôle [6] verrait le fichier qu'il est en train d'écrire — première tentative, ✗ sur [6] pour cette seule raison, refaite), puis la passe D277 REJOUÉE après l'écriture des fichiers d'autorité (promise par docs/preuves/D361/passe-d277.txt), puis la SOURCE du script de contrôle (il n'est pas versé à part : il tient ici, rejouable tel quel depuis la racine).
+
+════════ 1. LE CONTRÔLE DE FIN DE LOT (controle-fin.py, source en § 4, lancé depuis la racine en C:/…)
+D361 — contrôle de fin de lot. SHA de départ 588dfeb ; HEAD examiné af8ba06.
+commits du lot (--first-parent, ordre chronologique) : 14
+[1] premier commit 24de014 : fichiers ['docs/preuves/D361/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 124 ; chemins complets déclarés par la table (extensions comprises) : 131 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « apps/pro/src/staff/invente.ts » déclaré ? False (attendu False)
+[2 bis] déclarés et ABSENTS du diff : 7 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · docs/preuves/D361/controle-fin-de-lot.txt
+      · neutralisation/neutralize-adm2.py
+      · neutralisation/neutralize-r32.py
+      · neutralisation/neutralize-r33.py
+      · neutralisation/neutralize-r38.py
+      · neutralisation/neutralize-r39.py
+      · neutralisation/neutralize-r58.py
+[3] lecture adverse versée au commit 70e7ea6 (rang 2) ; premiers commits des trois .md d'autorité : ['61b948d', 'af8ba06', 'af8ba06'] (rangs [13, 14, 14]) ; la PREMIÈRE écriture d'autorité (61b948d) ne porte que ZWADJ_CONTINUITE.md : True -> ✓
+[4] pièces des rouges au commit c8f7d80 (rang 4) ; premier commit de code bfb612e (rang 6) : ['apps/pro/src/account/account-settings-page.tsx', 'apps/pro/src/staff/staff-layer-context.tsx', 'apps/pro/src/staff/staff-team-section.test.tsx', 'apps/pro/src/staff/staff-team-section.tsx', 'packages/i18n/messages/ar.json', 'packages/i18n/messages/fr.json'] -> ✓
+[5] extension 1 : 9 fichier(s), commit de l'extension ee485dc (rang 3, SEUL : True) ; premier commit d'un de ses fichiers au rang 4 ; commités : 9 -> ✓
+[5] extension 2 : 10 fichier(s), commit de l'extension 2d41e13 (rang 5, SEUL : True) ; premier commit d'un de ses fichiers au rang 12 ; commités : 10 -> ✓
+[5] extension 3 : 0 fichier(s), commit de l'extension a156c22 (rang 7, SEUL : True) ; premier commit d'un de ses fichiers au rang — ; commités : 0 -> ✓
+[5] extension 4 : 8 fichier(s), commit de l'extension e407a6a (rang 10, SEUL : True) ; premier commit d'un de ses fichiers au rang 12 ; commités : 2 -> ✓
+[5] extension 5 : 94 fichier(s), commit de l'extension ae5f690 (rang 11, SEUL : True) ; premier commit d'un de ses fichiers au rang 12 ; commités : 94 -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] R-1 : 124 fichiers examinés, 0 dans le périmètre interdit (attendu 0) []
+[8] .gitattributes touché par le lot : False (attendu False)
+VERDICT : ✓ toutes les conditions tenues
+
+Lecture de [2 bis] : `controle-fin-de-lot.txt` est cette pièce ; les six harnais `neutralize-adm2.py`, `-r32.py`, `-r33.py`, `-r38.py`, `-r39.py`, `-r58.py` sont déclarés par l'extension 4 parce que `lancer-touchees.py` les a DÉSIGNÉS (règle permanente) ; aucun n'a eu besoin d'une ancre révisée (77 empreintes identiques avant et après les campagnes) : ils ont été JOUÉS, pas modifiés — c'est leur condition, écrite. Lecture de [5], extension 3 : elle ne porte aucun fichier neuf (la correction de la spec e2e, déjà en section B) ; son commit (rang 7) précède celui de la spec corrigée (`81838f8`, rang 8). L'extension 2 couvre aussi la correction du test de la section (déjà en section B), commitée au rang 6, après elle (rang 5).
+
+════════ 2. LES PORTES COUVRENT-ELLES HEAD ?
+Les six portes et la seconde passe e2e ont été passées sur `e407a6a` (`portes/`). Depuis `e407a6a`, hors `docs/preuves/` (`git diff --name-only e407a6a..HEAD`) : AGENTS.md ZWADJ_BACKLOG.md ZWADJ_CONTINUITE.md — des fichiers d'autorité (`.md`), et rien d'autre : aucune porte ne lit ces fichiers ; aucune ligne de code, de test, de configuration ni de harnais n'a changé depuis la passe.
+
+════════ 3. LA PASSE D277 REJOUÉE APRÈS L'ÉCRITURE (passe-d277.py de `neutralisation/construction/`, inchangé), sortie entière
+parcouru : 4 fichiers, 5170056 caractères aplatis
+  calibration · présent (attendu > 0) : [11, 0, 251, 17]
+  calibration · absent (attendu 0 avant l'écriture) : [13, 0, 204, 18]
+
+■ invalide · aucun écran n'allume la couche — « (?:[Aa]ucun écran n'allume la couche|[Aa]ucun écran ne permet d'allumer la couche|la couche ne s'allume par aucun écran) » : [6, 0, 23, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:211 : - ⛔ **LE PORTILLON DU PERSONNEL EST UN ÉTAT PUR, UN SEUL INTERRUPTEUR DE 401, ET LE SECRET RENDU UNE FOIS N'ENTRE JAMAIS DANS LE FOURNISSEUR (D359, ra
+     AGENTS.md:213 : - ⛔ **LE PIN SE SAISIT DANS UN CHAMP MASQUÉ, S'ENVOIE UNE FOIS ET QUITTE LA PAGE AVANT LA RÉPONSE ; LE VERROU EST UNE BOÎTE MODALE ; K-17 N'EST INTERR
+     AGENTS.md:753 : ⛔ *(D358, 22/11/2026 : **RANG 60 CLOS (cadrage) — le cadrage de L36-4, les écrans du personnel et du PIN : AUCUN CODE** — lot DOCUMENTAIRE (il ne comp
+     AGENTS.md:754 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO
+     AGENTS.md:755 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     AGENTS.md:756 : ⛔ *(D361, 30/11/2026 : **RANG 63 CLOS SUR LE CODE — L36-4c, l'activation par le propriétaire, la SEULE porte de la couche du personnel, dans `apps/pro
+     ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migr
+     ZWADJ_CONTINUITE.md:2862 : - **[R-1 à R-8]** ce lot n'ouvre AUCUNE porte (aucun écran n'allume la couche) ; aucune ligne d'`apps/api`, aucune migration, aucun contrat d'API neuf
+     ZWADJ_CONTINUITE.md:2865 : ⇒ **RANG 61 : CLOS SUR LE CODE (D359, 26/11/2026) — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : lot de CODE, compt
+     ZWADJ_CONTINUITE.md:2867 : ⇒ ~~**RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D360, 30/11/2026 : **PÉRIMÉ** — le rang 62 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2887 : ⇒ **RANG 62 : CLOS SUR LE CODE (D360, 30/11/2026) — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : lot de CODE, compteur PO
+     ZWADJ_CONTINUITE.md:3175 : Lot : **L36-4b, le PIN et le verrouillage, à l'écran (deuxième des cinq lots d'écrans du cadrage de D358).** Dans `apps/pro` seulement : le choix du m
+     ZWADJ_CONTINUITE.md:3500 : Lot : **L36-4a, le portillon du personnel, par mot de passe (les écrans, premier des cinq lots d'écrans du cadrage de D358).** Dans `apps/pro` seuleme
+     ZWADJ_CONTINUITE.md:6272 : ## ~~PROCHAIN LOT — rang 62~~ ⛔ *(D361 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 63 » juste au-dessus ; le bloc du rang 62 qui suit gar
+     ZWADJ_CONTINUITE.md:6278 : ⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement (neuve depuis la réinitialisatio
+     ZWADJ_CONTINUITE.md:6296 : ## ~~PROCHAIN LOT — rang 61~~ ⛔ *(D360 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 62 » juste au-dessus ; le bloc du rang 61 qui suit gar
+     ZWADJ_CONTINUITE.md:6302 : ⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement, ni un `.env`. **Ce qui attend K
+     ZWADJ_CONTINUITE.md:10647 : **Sens 1, ce que le lot rend FAUX** : « aucun écran n'allume la couche » là où il se lit comme un état (les invariants de D359 et D360, les listes « c
+     ZWADJ_CONTINUITE.md:10649 : ## Session du 26/11/2026 au 30/11/2026 — D360 · rang 62 CLOS SUR LE CODE, lot de CODE : L36-4b, le PIN et le verrouillage, à l'écran (aucun écran n'al
+     ZWADJ_CONTINUITE.md:10705 : **Différés à la clôture du lot c**, comme ceux du lot a : la couche ne s'allume par aucun écran (R-6) ⛔ *(D361 : PÉRIMÉ — la section « Équipe » l'allu
+     ZWADJ_CONTINUITE.md:10722 : ## Session du 26/11/2026 — D359 · rang 61 CLOS SUR LE CODE, lot de CODE : L36-4a, le portillon du personnel par mot de passe (les écrans de l'app Pro,
+     ZWADJ_CONTINUITE.md:10756 : **Les scénarios du lot a sont DIFFÉRÉS à la clôture du lot c** ⛔ *(D361 : PÉRIMÉ — réunis et dus, `docs/preuves/D361/scenarios-ko.md` ; la couche s'al
+     ZWADJ_CONTINUITE.md:10760 : (1) **Aucun écran n'allume la couche** ⛔ *(D361 : PÉRIMÉ — la section « Équipe », rang 63)* : tout ce qui précède est mesuré sur une couche allumée **
+     ZWADJ_CONTINUITE.md:10777 : - **Aucun écran n'allume la couche, aucune route ne l'éteint** (M06) ⛔ *(D361 : « aucun écran n'allume la couche » est PÉRIMÉ — la section « Équipe » 
+     ZWADJ_CONTINUITE.md:31990 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4
+     ZWADJ_CONTINUITE.md:31991 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+     ZWADJ_CONTINUITE.md:31992 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+
+■ invalide · rang 63 en attente — « RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR » : [2, 0, 8, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:755 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     AGENTS.md:756 : ⛔ *(D361, 30/11/2026 : **RANG 63 CLOS SUR LE CODE — L36-4c, l'activation par le propriétaire, la SEULE porte de la couche du personnel, dans `apps/pro
+     ZWADJ_CONTINUITE.md:2875 : - **[3, 4] La forme et la fin** : comme D359 ; `neutralize-r62.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2889 : ⇒ ~~**RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D361, 30/11/2026 : **PÉRIMÉ** — le rang 63 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2914 : - **Reprise (consigne, § 0), relevée avant toute écriture** : rang 62 CLOS (D360) ; compteur POUR MÉMOIRE QUARANTE ET UN ; « RANG 63 : EN ATTENTE DE C
+     ZWADJ_CONTINUITE.md:6283 : | rang suivant | ~~**« RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D361, 30/11/2026 : PÉRIMÉ — le rang 63 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:6307 : | rang suivant | ~~**« RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D360, 30/11/2026 : PÉRIMÉ — le rang 62 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:10647 : **Sens 1, ce que le lot rend FAUX** : « aucun écran n'allume la couche » là où il se lit comme un état (les invariants de D359 et D360, les listes « c
+     ZWADJ_CONTINUITE.md:31991 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+     ZWADJ_CONTINUITE.md:31992 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+
+■ invalide · S-321 à S-332 à ratifier — « S-321 à S-332(?:\*\*)?,? (?:sont )?à ratifier » : [1, 0, 5, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:755 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:2887 : ⇒ **RANG 62 : CLOS SUR LE CODE (D360, 30/11/2026) — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : lot de CODE, compteur PO
+     ZWADJ_CONTINUITE.md:6284 : | numéros | **D360 est au registre** ; dernier numéro attribué : **D360** ; décisions de la session : **S-321 à S-332**, à ratifier ⛔ *(D361 : RATIFIÉ
+     ZWADJ_CONTINUITE.md:6290 : | décisions prises seule | **S-321 à S-332**, à ratifier ⛔ *(D361 : RATIFIÉES par adoption)* | section D360, § 4 |
+     ZWADJ_CONTINUITE.md:10647 : **Sens 1, ce que le lot rend FAUX** : « aucun écran n'allume la couche » là où il se lit comme un état (les invariants de D359 et D360, les listes « c
+     ZWADJ_CONTINUITE.md:31992 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+
+■ invalide · L36-4c à faire — « L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE » : [0, 0, 0, 3] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_BACKLOG.md:2521 : - « L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE) » (D358) : **FAIT, rang 63 (D361)**.
+     ZWADJ_BACKLOG.md:2545 : - « L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE) » (D358) : **sa dépendance « L36-4a ET L36-4b livrés » est REMPLIE** ; il reste candidat du r
+     ZWADJ_BACKLOG.md:2577 : - [x] ⛔ *(D361, 30/11/2026 : **FAIT — rang 63, clos sur le code** ; ce qui reste est dans « Reports du 30/11/2026 — rang 63 ». Annoté, pas réécrit.)* 
+
+■ invalide · ME-15 lue, non jouée — « Constat de lecture \(non joué\) » : [0, 0, 0, 1] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_BACKLOG.md:2580 : - [ ] **[API][IDENTITÉ][À ORDONNER PAR KO]** **L36-3c — FIN DE SESSION CÔTÉ SERVEUR : `/auth/logout` FERME LA SESSION DU PERSONNEL (M13, ME-15) ET LA 
+
+■ invalide · scénarios différés au lot c — « différés? (?:à|au) (?:la clôture du )?lot c » : [4, 0, 11, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:213 : - ⛔ **LE PIN SE SAISIT DANS UN CHAMP MASQUÉ, S'ENVOIE UNE FOIS ET QUITTE LA PAGE AVANT LA RÉPONSE ; LE VERROU EST UNE BOÎTE MODALE ; K-17 N'EST INTERR
+     AGENTS.md:754 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO
+     AGENTS.md:755 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     AGENTS.md:756 : ⛔ *(D361, 30/11/2026 : **RANG 63 CLOS SUR LE CODE — L36-4c, l'activation par le propriétaire, la SEULE porte de la couche du personnel, dans `apps/pro
+     ZWADJ_CONTINUITE.md:2862 : - **[R-1 à R-8]** ce lot n'ouvre AUCUNE porte (aucun écran n'allume la couche) ; aucune ligne d'`apps/api`, aucune migration, aucun contrat d'API neuf
+     ZWADJ_CONTINUITE.md:2867 : ⇒ ~~**RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D360, 30/11/2026 : **PÉRIMÉ** — le rang 62 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2875 : - **[3, 4] La forme et la fin** : comme D359 ; `neutralize-r62.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2889 : ⇒ ~~**RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D361, 30/11/2026 : **PÉRIMÉ** — le rang 63 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:6278 : ⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement (neuve depuis la réinitialisatio
+     ZWADJ_CONTINUITE.md:6293 : | gestes de Ko | scénarios des lots a et b différés au lot c ⛔ *(D361 : réunis avec ceux du lot c et dus, `docs/preuves/D361/scenarios-ko.md`)* ; rele
+     ZWADJ_CONTINUITE.md:6302 : ⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement, ni un `.env`. **Ce qui attend K
+     ZWADJ_CONTINUITE.md:6315 : | gestes de Ko | scénarios du lot a différés au lot c ; relecture de l'arabe | section D359, § 6 |
+     ZWADJ_CONTINUITE.md:10647 : **Sens 1, ce que le lot rend FAUX** : « aucun écran n'allume la couche » là où il se lit comme un état (les invariants de D359 et D360, les listes « c
+     ZWADJ_CONTINUITE.md:31991 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+     ZWADJ_CONTINUITE.md:31992 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+
+■ permis · L36-4d (les capacités) après c — « L36-4d » : [1, 0, 12, 4] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:756 : ⛔ *(D361, 30/11/2026 : **RANG 63 CLOS SUR LE CODE — L36-4c, l'activation par le propriétaire, la SEULE porte de la couche du personnel, dans `apps/pro
+     ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migr
+     ZWADJ_CONTINUITE.md:2897 : - **[3, 4] La forme et la fin** : comme D360 ; `neutralize-r63.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2901 : ⇒ **RANG 64 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:6258 : | rang suivant | **« RANG 64 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4d, les capacités à l'écran** — **pas arbitré** | ord
+     ZWADJ_CONTINUITE.md:6262 : | ce que le lot NE livre PAS | les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fermeture de ME-15 et la fin de session à la ro
+     ZWADJ_CONTINUITE.md:6287 : | ce que le lot NE livre PAS | l'activation (L36-4c) ; les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fin de session à la déc
+     ZWADJ_CONTINUITE.md:6311 : | ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ⛔ *(D360 : FAIT, rang 62)* ; l'activation (L36-4
+     ZWADJ_CONTINUITE.md:6333 : | ce que le lot NE livre PAS | aucune ligne de code ; aucune exécution de l'app ni de l'API ; la lecture des appels d'écriture par écran (première tâc
+     ZWADJ_CONTINUITE.md:10647 : **Sens 1, ce que le lot rend FAUX** : « aucun écran n'allume la couche » là où il se lit comme un état (les invariants de D359 et D360, les listes « c
+     ZWADJ_CONTINUITE.md:10787 : **L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9) · **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7) · **L36-4c** l'activation par le propriéta
+     ZWADJ_CONTINUITE.md:31990 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4
+     ZWADJ_CONTINUITE.md:31993 : | D361 | A | D361 — rang 63 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 63 — L36-4c : L'ACTIVATI
+     ZWADJ_BACKLOG.md:2522 : - « L36-4d — LES CAPACITÉS À L'ÉCRAN » (D358) : **sa condition « la porte avant d » est REMPLIE** ; candidat du rang 64, pas arbitré.
+     ZWADJ_BACKLOG.md:2577 : - [x] ⛔ *(D361, 30/11/2026 : **FAIT — rang 63, clos sur le code** ; ce qui reste est dans « Reports du 30/11/2026 — rang 63 ». Annoté, pas réécrit.)* 
+     ZWADJ_BACKLOG.md:2578 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4d — LES CAPACITÉS À L'ÉCRAN** : la table « entrée → capacité » côté Pro lue par `peut()`, une gard
+     ZWADJ_BACKLOG.md:2579 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4e — LA GESTION DES MEMBRES** : la liste (K-19), la création (K-20), la réinitialisation (K-21), la
+
+■ permis · candidat L36-4c (condition remplie) — « condition d'ordre[^.]{0,80}(?:est \*\*remplie\*\*|est REMPLIE) » : [0, 0, 2, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2889 : ⇒ ~~**RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D361, 30/11/2026 : **PÉRIMÉ** — le rang 63 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2901 : ⇒ **RANG 64 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+
+Lecture : chaque occurrence « invalide » qui reste sans annotation D361 sur sa ligne est l'une de celles que le traitement écrit AVANT l'écriture (passe-d277.txt, section « traitement ») laisse avec son motif — lignes de rang clos et annotations de chaîne qui disent la PORTÉE de leur lot, copies de tables d'ouverture, blocs d'état déjà barrés, titres de sections, instructions des consignes adoptées — ou ma propre section D361 (§ 8), qui les cite ; la ligne « Reprise » de la copie de la table de D361 dit l'état relevé À L'OUVERTURE. La calibration « absent » ne rend plus 0 : D361 est maintenant écrit (attendu après l'écriture).
+
+════════ 4. LA SOURCE DU SCRIPT DE CONTRÔLE (controle-fin.py)
+"""D361 — CONTRÔLE DE FIN DE LOT (D288, D328, D334 item 5 ; `--first-parent`), en lecture seule, depuis la RACINE. Imprime ce qu'il a examiné à côté de chaque verdict (D290) et se calibre sur un bras négatif (un chemin
+inventé n'est pas « déclaré »). Conditions : [1] le premier commit du lot = la table seule ; [2] tout fichier modifié ou ajouté depuis le départ est déclaré par la table (chemins COMPLETS, extensions comprises) ;
+[3] la lecture adverse est commitée AVANT le premier commit de chaque fichier d'autorité, et l'arbitrage de Ko est la première écriture d'autorité ; [4] les pièces des rouges AVANT le premier commit de code ;
+[5] chaque extension est commitée AVANT le premier commit de ses fichiers ; [6] arbre propre ; [7] R-1 : aucun chemin d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration ;
+[8] `.gitattributes` non touché."""
+import re
+import subprocess
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+DEPART = "588dfeb5f873af720f79a6c4d506b3bc9c0a3ff5"
+TABLE = "docs/preuves/D361/table-ouverture.md"
+
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8").stdout
+
+
+commits = git("log", "--first-parent", "--reverse", "--format=%h", f"{DEPART}..HEAD").split()
+fichiers_de = {c: [f for f in git("show", "--name-only", "--format=", c).split("\n") if f] for c in commits}
+rang = {c: i + 1 for i, c in enumerate(commits)}
+print(f"D361 — contrôle de fin de lot. SHA de départ {DEPART[:7]} ; HEAD examiné {git('rev-parse', '--short', 'HEAD').strip()}.")
+print(f"commits du lot (--first-parent, ordre chronologique) : {len(commits)}")
+ok = True
+
+premier = commits[0]
+c1 = fichiers_de[premier] == [TABLE]
+ok &= c1
+print(f"[1] premier commit {premier} : fichiers {fichiers_de[premier]} -> {'✓' if c1 else '✗'} (attendu : table-ouverture.md seul)")
+
+table = open(TABLE, encoding="utf-8").read()
+declares = set()
+for bloc in re.findall(r"```\n(.*?)```", table, re.S):
+    for l in bloc.split("\n"):
+        l = l.strip()
+        if l and not l.endswith("/"):
+            declares.add(l)
+diff = [f for f in git("diff", "--name-only", f"{DEPART}..HEAD").split("\n") if f]
+non_declares = [f for f in diff if f not in declares]
+c2 = not non_declares
+ok &= c2
+print(f"[2] fichiers modifiés ou ajoutés depuis le départ : {len(diff)} ; chemins complets déclarés par la table (extensions comprises) : {len(declares)} ; NON déclarés : {len(non_declares)} (attendu 0) {non_declares}")
+print(f"    calibration, bras négatif : un chemin inventé « apps/pro/src/staff/invente.ts » déclaré ? {'apps/pro/src/staff/invente.ts' in declares} (attendu False)")
+absents = sorted(d for d in declares if d not in diff)
+print(f"[2 bis] déclarés et ABSENTS du diff : {len(absents)} (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)")
+for a in absents:
+    print(f"      · {a}")
+
+
+def premier_commit(fichier):
+    return next((c for c in commits if fichier in fichiers_de[c]), None)
+
+
+la = premier_commit("docs/preuves/D361/lecture-adverse/lecture-adverse.md")
+autorite = {f: premier_commit(f) for f in ("ZWADJ_CONTINUITE.md", "ZWADJ_BACKLOG.md", "AGENTS.md")}
+premiere_autorite = min((rang[c] for c in autorite.values() if c), default=0)
+arbitrage_seul = fichiers_de[autorite["ZWADJ_CONTINUITE.md"]] == ["ZWADJ_CONTINUITE.md"] and rang[autorite["ZWADJ_CONTINUITE.md"]] == premiere_autorite
+c3 = la is not None and all(c and rang[la] < rang[c] for c in autorite.values()) and arbitrage_seul
+ok &= c3
+print(f"[3] lecture adverse versée au commit {la} (rang {rang.get(la)}) ; premiers commits des trois .md d'autorité : {list(autorite.values())} (rangs {[rang.get(c) for c in autorite.values()]}) ; la PREMIÈRE écriture d'autorité ({autorite['ZWADJ_CONTINUITE.md']}) ne porte que ZWADJ_CONTINUITE.md : {arbitrage_seul} -> {'✓' if c3 else '✗'}")
+
+rouges = premier_commit("docs/preuves/D361/rouges/rouge-pro.txt")
+code = [c for c in commits if any(f.startswith(("apps/", "packages/")) and ".test." not in f and "test-support/" not in f for f in fichiers_de[c])]
+c4 = rouges is not None and code and rang[rouges] < rang[code[0]]
+ok &= c4
+print(f"[4] pièces des rouges au commit {rouges} (rang {rang.get(rouges)}) ; premier commit de code {code[0] if code else None} (rang {rang.get(code[0]) if code else None}) : {fichiers_de[code[0]] if code else []} -> {'✓' if c4 else '✗'}")
+
+sections = re.split(r"\n### Extension (\d+) — ", table)
+for k in range(1, len(sections), 2):
+    num, corps = sections[k], sections[k + 1]
+    ses = {l.strip() for b in re.findall(r"```\n(.*?)```", corps, re.S) for l in b.split("\n") if l.strip() and not l.strip().endswith("/")}
+    ext_commit = next((c for c in commits if TABLE in fichiers_de[c] and f"### Extension {num} — " in git("show", c, "--", TABLE)), None)
+    premiers = [rang[premier_commit(f)] for f in ses if premier_commit(f)]
+    seul = ext_commit is not None and fichiers_de[ext_commit] == [TABLE]
+    cx = seul and (not premiers or rang[ext_commit] < min(premiers))
+    ok &= cx
+    print(f"[5] extension {num} : {len(ses)} fichier(s), commit de l'extension {ext_commit} (rang {rang.get(ext_commit)}, SEUL : {seul}) ; premier commit d'un de ses fichiers au rang {min(premiers) if premiers else '—'} ; commités : {len(premiers)} -> {'✓' if cx else '✗'}")
+
+statut = [l for l in git("status", "--short").split("\n") if l]
+ok &= not statut
+print(f"[6] git status --short : {len(statut)} ligne(s) (attendu 0) {statut}")
+interdits = [f for f in diff if f.startswith(("apps/api/", "packages/api-client/", "packages/types/", "packages/ui/")) or "/migrations/" in f]
+ok &= not interdits
+print(f"[7] R-1 : {len(diff)} fichiers examinés, {len(interdits)} dans le périmètre interdit (attendu 0) {interdits}")
+ga = ".gitattributes" in diff
+ok &= not ga
+print(f"[8] .gitattributes touché par le lot : {ga} (attendu False)")
+print("VERDICT : " + ("✓ toutes les conditions tenues" if ok else "✗ au moins une condition manque"))
