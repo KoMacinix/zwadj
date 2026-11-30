@@ -131,3 +131,7 @@ docs/preuves/D361/neutralisation/construction/r63-cibles-sans-titres.py
 docs/preuves/D361/neutralisation/construction/remplir-titres.py
 docs/preuves/D361/neutralisation/construction/decouverte-unit.txt
 ```
+
+### Extension 3 — une SECONDE correction déclarée après le rouge (la spec e2e du lot, `e2e/specs/r63-activation-equipe.e2e.ts`, déjà en section B : un libellé cherché en sous-chaîne qui trouvait un champ de la page Compte, et la portée du compte des refus) ; SEULE dans son commit, AVANT le commit de la spec corrigée
+
+Aucun fichier neuf : la correction est déclarée, empreintes avant / après et motif mesuré, dans `docs/preuves/D361/corrections-tests-apres-rouges.txt` (déjà déclaré par l'extension 2). La spec lit désormais `LOGIN_PATH` dans `apps/pro/src/routes.ts` (import d'une constante, aucune ligne de ce fichier ne change).
