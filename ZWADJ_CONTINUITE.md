@@ -2862,9 +2862,9 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 - **[R-1 à R-8]** ce lot n'ouvre AUCUNE porte (aucun écran n'allume la couche) ; aucune ligne d'`apps/api`, aucune migration, aucun contrat d'API neuf ; les secrets rendus une fois (un seul écran, sans bouton copier) ; le brouillon du parcours sur place porte son propriétaire (compte, membre), rouge d'abord ; un refus de l'API n'est jamais une panne et une panne de K-17 n'est jamais « éteint » ; textes FR et AR sous la parité, les clés arabes neuves listées « à relire » ; les scénarios de Ko écrits avant le code et **différés au lot c** si la couche ne s'allume pas par un écran ; hors lot : b, c, d, e, L36-3c.
 - **[3, 4] La forme et la fin** : table d'ouverture seule au premier commit ; lecture adverse de la consigne ET du cadrage avant tout `.md` d'autorité ; règle des portes commitée avant ; rouges avant code ; `neutralize-r61.py` ; `lancer-touchees.py` sur le même arbre ; journaux masqués ; audits de secrets ; six portes et deux passes e2e vertes de suite ; contrôle de fin de lot (D288, D328, `--first-parent`) ; ordre des rangs « RANG 61 : CLOS » puis « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : L36-4b).
 
-⇒ **RANG 61 : CLOS SUR LE CODE (D359, 26/11/2026) — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : lot de CODE, compteur POUR MÉMOIRE TRENTE-NEUF → QUARANTE (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** `StaffLayerProvider` (sous `AuthProvider`, au-dessus de `VenueProvider`) et `StaffGate` (dans `RequireProSession`, pour un PRO seulement) ; K-17 lu par un PRO seul ; **UN interrupteur du 401 `STAFF_SESSION_REQUIRED` autour de `authedRequest`** (aucun rejeu) ; un classement unique des erreurs du personnel (refus ≠ limite de débit ≠ panne) ; l'écran « Profil du personnel » (connexion K-15 par mot de passe) ; **l'écran du secret rendu une fois** (un seul bouton, jamais dans le fournisseur) ; le changement de mot de passe (K-18, obligatoire et volontaire) ; « Verrouiller » et « Quitter ce poste » dans le menu de compte ; **le brouillon du parcours sur place porte son propriétaire (compte, dernier membre actif, époque)** ; **la liste des salles refusée est retentée à l'ouverture du portillon** ; 33 clés FR et AR. **Aucun écran n'allume la couche** (R-1) : un pro dont la couche est éteinte voit l'application exactement comme avant. **Décisions de la session : S-310 à S-320, à ratifier.** Une défaillance du cadrage trouvée par la lecture adverse (LA-14) et réparée : `ProVenuesProvider` lisait la liste au-dessus du portillon. Un test e2e existant (`a5`) a désigné K-17 comme appel de démarrage de plus. `docs/preuves/D359/`, section D359.
+⇒ **RANG 61 : CLOS SUR LE CODE (D359, 26/11/2026) — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : lot de CODE, compteur POUR MÉMOIRE TRENTE-NEUF → QUARANTE (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** `StaffLayerProvider` (sous `AuthProvider`, au-dessus de `VenueProvider`) et `StaffGate` (dans `RequireProSession`, pour un PRO seulement) ; K-17 lu par un PRO seul ; **UN interrupteur du 401 `STAFF_SESSION_REQUIRED` autour de `authedRequest`** (aucun rejeu) ; un classement unique des erreurs du personnel (refus ≠ limite de débit ≠ panne) ; l'écran « Profil du personnel » (connexion K-15 par mot de passe) ; **l'écran du secret rendu une fois** (un seul bouton, jamais dans le fournisseur) ; le changement de mot de passe (K-18, obligatoire et volontaire) ; « Verrouiller » et « Quitter ce poste » dans le menu de compte ; **le brouillon du parcours sur place porte son propriétaire (compte, dernier membre actif, époque)** ; **la liste des salles refusée est retentée à l'ouverture du portillon** ; 33 clés FR et AR. **Aucun écran n'allume la couche** (R-1) : un pro dont la couche est éteinte voit l'application exactement comme avant. **Décisions de la session : S-310 à S-320, à ratifier.** ⛔ *(D360, 30/11/2026 : **RATIFIÉES par adoption** — consigne du rang 62, 1 b. Annoté, pas réécrit.)* Une défaillance du cadrage trouvée par la lecture adverse (LA-14) et réparée : `ProVenuesProvider` lisait la liste au-dessus du portillon. Un test e2e existant (`a5`) a désigné K-17 comme appel de démarrage de plus. `docs/preuves/D359/`, section D359.
 
-⇒ **RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 61, § 4) : **L36-4b, le PIN et le verrouillage** (le choix du membre, le clavier du PIN, l'écran de verrouillage après inactivité, l'interrogation de K-17, l'effacement quand un autre déverrouille) — **pas arbitré** : le rang 62 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : la ratification de S-310 à S-320 ; la relecture humaine des 33 clés arabes neuves (`docs/preuves/D359/arabe-a-relire.md`) et des 24 clés d'erreur existantes ; **les scénarios de Ko du lot a, différés à la clôture du lot c** (la couche ne s'allume par aucun écran : `docs/preuves/D359/scenarios-ko.md`) ; ses gestes restants (`docs/preuves/D353/scenarios-ko.md`, puis ceux de D352, D351 et D350 s'ils ne sont pas faits) ; ⛔ le fournisseur des fonds de carte de production et la relecture juridique de la note « ce qui part vers le tiers » (BLOQUENT LE LANCEMENT) ; ⛔ la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT, D321).
+⇒ ~~**RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D360, 30/11/2026 : **PÉRIMÉ** — le rang 62 est arbitré par Ko (adoption de la consigne du 26/11/2026, reprise du 28/11/2026) et CLOS SUR LE CODE, voir juste dessous ; le candidat proposé, L36-4b, EST le lot du rang 62. Barré avec son motif, pas effacé, D276.)* *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 61, § 4) : **L36-4b, le PIN et le verrouillage** (le choix du membre, le clavier du PIN, l'écran de verrouillage après inactivité, l'interrogation de K-17, l'effacement quand un autre déverrouille) — **pas arbitré** : le rang 62 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : la ratification de S-310 à S-320 ; la relecture humaine des 33 clés arabes neuves (`docs/preuves/D359/arabe-a-relire.md`) et des 24 clés d'erreur existantes ; **les scénarios de Ko du lot a, différés à la clôture du lot c** (la couche ne s'allume par aucun écran : `docs/preuves/D359/scenarios-ko.md`) ; ses gestes restants (`docs/preuves/D353/scenarios-ko.md`, puis ceux de D352, D351 et D350 s'ils ne sont pas faits) ; ⛔ le fournisseur des fonds de carte de production et la relecture juridique de la note « ce qui part vers le tiers » (BLOQUENT LE LANCEMENT) ; ⛔ la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT, D321).
 
 ⛔ **ARBITRÉ LE 26/11/2026 PAR KO — LE RANG 62 (D360)** : adoption, tel quel, de la consigne du relecteur du 26/11/2026 « RANG 62 — L36-4b : LE PIN ET LE VERROUILLAGE, À L'ÉCRAN » — **texte versé en entier : `docs/preuves/D360/consigne.md`** (première écriture d'autorité du lot D360 ; la table d'ouverture `3076482`, son extension 1 `c49bc15`, la consigne avec la lecture adverse `900b2e7` et les pièces des rouges `77dd30a` et `925a530` la précèdent — `git` le prouve). ⚠ Le texte est celui du relecteur, **adopté par Ko par ce collage** ; aucune phrase de cette consigne n'est une dérivation de la session.
 
@@ -2883,6 +2883,335 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 - **[3]** la sonde « K-17 ne rend plus personne après dix minutes » : lire d'abord les journaux de la première tentative et écrire la cause du blocage (Docker/WSL déjà défaillant est une piste à vérifier, pas à affirmer), ou « non établie » ; puis la jouer ; si le serveur contredit la lecture du cadrage : arrêt (S-321).
 - **[4]** la suite telle que la consigne la prévoit ; au premier push, une fenêtre GitHub (Git Credential Manager) peut demander à Ko de se reconnecter : le dire au lieu de contourner ; si le poste repasse sur batterie : même arrêt propre, note à jour, rien de poussé.
 - **[5]** S-321 à S-326 relues à la clôture avec les suivantes ; un rapport final avec une section « incident machine » ; **une entrée de backlog : la montée de Node 22 vers une version plus récente, un lot dédié avant le lancement (pas maintenant).**
+
+⇒ **RANG 62 : CLOS SUR LE CODE (D360, 30/11/2026) — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : lot de CODE, compteur POUR MÉMOIRE QUARANTE → QUARANTE ET UN (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Le choix du membre **parmi ceux reconnus sur ce poste** (P4) ; **le champ du PIN** (`password`, numérique, `autoComplete="off"`, `name="staff-pin"`, de gauche à droite, sans `maxLength`), chiffres arabo-indiens convertis, **envoi unique à la dernière frappe**, **saisie vidée AVANT l'attente** (le PIN tapé n'est jamais dans le document) ; **l'aide « trois essais » permanente, sans décompte** ; le déblocage par le mot de passe et le PIN neuf rendu une fois ; **l'écran de verrouillage en boîte modale** par-dessus l'application montée, invisible et inerte, qui nomme le membre qui était connecté et ne porte rien d'autre ; **l'interrogation de K-17 toutes les 30 s (onglet visible) et au retour de focus, SEULEMENT tant qu'un membre est identifié** (couche éteinte : aucune minuterie, mesuré dans le navigateur) ; **un autre membre vu par une lecture, ou qui déverrouille, trouve une saisie et un brouillon vides** ; le focus rendu à l'élément d'où l'on venait ; 13 clés FR et AR. **La limite 2 du cadrage est JOUÉE** (la sonde contraire a rougi, le test promu E-3 joue ses deux bras sur la base jetable). **Aucun écran n'allume la couche** (R-1). **Incident machine** : le lot a été interrompu sur batterie le 26/11, le poste réinitialisé par Ko, le code réécrit. **Décisions de la session : S-321 à S-332, à ratifier.** `docs/preuves/D360/`, section D360.
+
+⇒ **RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 62, § 4) : **L36-4c, l'activation par le propriétaire** (la carte « Équipe » de la page Compte, l'avertissement « cela ne se défait pas », la confirmation, la précondition e-mail vérifié, K-14, l'écran du secret) — **la porte** : sa condition d'ordre (l'ordre a → b → c, « la porte s'ouvre en dernier », S-307) est **remplie** — **pas arbitré** : le rang 63 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : la ratification de S-321 à S-332 ; la relecture humaine des 13 clés arabes neuves (`docs/preuves/D360/arabe-a-relire.md`), des 33 du lot a et des 24 clés d'erreur existantes ; **les scénarios de Ko des lots a et b, différés à la clôture du lot c** (`docs/preuves/D359/scenarios-ko.md`, `docs/preuves/D360/scenarios-ko.md`) ; ses gestes restants (`docs/preuves/D353/scenarios-ko.md`, puis ceux de D352, D351 et D350 s'ils ne sont pas faits) ; ⛔ le fournisseur des fonds de carte de production et la relecture juridique de la note « ce qui part vers le tiers » (BLOQUENT LE LANCEMENT) ; ⛔ la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT, D321).
+
+⛔ **TABLE D'OUVERTURE DU RANG 62 (D360), recopiée à l'IDENTIQUE de `docs/preuves/D360/table-ouverture.md`** (premier commit du lot, `3076482`, SEUL ; extension 1 `c49bc15`, extension 2 `ad6c72d`, extension 3 `2968c3b`, extension 4 `410ebf3`, extension 5 `f62e06f`, extension 6 `d05a26f`, extension 7 `89342b2`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les sept extensions) :
+
+~~~~markdown
+# D360 — rang 62 — table d'ouverture
+
+Lot : **L36-4b, le PIN et le verrouillage, à l'écran (deuxième des cinq lots d'écrans du cadrage de D358).** Dans `apps/pro` seulement : le choix du membre parmi ceux reconnus sur ce poste (P4), le champ du PIN (chiffres arabo-indiens convertis, saisie masquée, un seul envoi par saisie, K-23), l'aide permanente sans décompte (P5), la connexion par mot de passe sur un poste reconnu (le déblocage, puis le PIN neuf rendu une fois), l'écran de verrouillage par-dessus l'application montée mais invisible et inerte (P6, P7, ME-3), l'interrogation de K-17 toutes les 30 secondes (onglet visible) et au retour de focus (S-297, ME-4), l'effacement de la saisie et du brouillon quand une AUTRE personne déverrouille (S-299), le retour du focus à l'élément d'où l'on vient (ME-17), les textes FR et AR. **Aucun écran ne permet d'allumer la couche** (M06 du cadrage) : un pro dont la couche n'est pas allumée voit l'application exactement comme aujourd'hui, et K-17 n'est pas interrogé en boucle quand elle est éteinte (R-1). **Aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types` ni de `packages/ui`, aucune migration, aucun contrat d'API neuf** (consigne, R-2 ; K-17 et K-23 existent). Lot de **CODE** : il compte (D283), compteur POUR MÉMOIRE **QUARANTE → QUARANTE ET UN**. Méthode **NORMALE**, forme C (les scénarios de Ko écrits AVANT le code).
+
+## A. Le départ
+
+- **SHA de départ** : `56f9f2ef8438e06c24e808aeb10e36a147626f70` (clôture de D359). `HEAD` = `origin/main` après `git fetch` (les deux sur ce SHA), arbre propre (`git status --short` : 0 ligne), aucun stash (0), branche `main`.
+- **Numéro** : D360, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (314 lignes `| Dnnn |`, dernier : D359). Compte sur le texte APLATI des quatre fichiers d'autorité, calibré sur le cas connu : `D359` rend `[7, 0, 243, 11]` (donc le motif voit) ; `D360` rend `[0, 0, 0, 0]` ; `S-320` rend `[1, 0, 8, 0]` ; `S-321` rend `[0, 0, 0, 0]` ; caractères aplatis examinés : 5 026 313. **S-321** est le premier numéro de décision de la session (la suite de S-320, D359).
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 61 CLOS (D359) ; compteur POUR MÉMOIRE QUARANTE ; « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : L36-4b) ; `origin/main` = `56f9f2e` ; arbre propre, sans stash, sur `main` : **aucun écart**. Lus : `CLAUDE.md` et `AGENTS.md` (importés), `docs/preuves/D358/cadrage.md` **en entier** (§ 0 à § 9 : § 6 L36-4b ; P4, P5, P6, P7, P11 ; ME-3, ME-4 ; scénarios du lot b), le bloc « ÉTAT À LA CLÔTURE DU RANG 61 » de `ZWADJ_CONTINUITE.md`, le registre (dernier : D359), DR5 (lignes 2105 à 2121), le code du lot a (`apps/pro/src/staff/` : la logique pure, le fournisseur, la garde, l'écran d'identification, l'écran du secret, le classement des erreurs, l'interrupteur de 401, la coquille, la feuille de style, la garde de source, le catalogue), `apps/pro/src/test-support/staff-doubles.ts` et `staff-harness.tsx`, `e2e/specs/r61-portillon-personnel.e2e.ts`, `packages/types/src/staff.ts` (K-23, `PIN_LENGTH`).
+- **Poste à l'ouverture** (26/11/2026) : **sur secteur** (`BatteryStatus` = 2, charge 100), RAM libre 4 310 Mo, `chrome` 0, `headless_shell` 0, Docker 29.8.0 lancé (`zwadj-db` « Up 5 days »), ports 3100, 3101, 5273 et 5274 libres, Node 22.14.0, pnpm 10.34.4. **Le NOM `STAFF_PIN_HMAC_SECRET` figure 1 fois dans `apps/api/.env`** (compte seul, aucune valeur lue) : l'API de l'e2e démarre.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 62 = L36-4b ; **1 b** — S-310 à S-320 ratifiées par adoption ; l'écart de forme de l'extension 6 de D359 est accepté ; **règle devenue permanente : tout harnais désigné par `lancer-touchees.py` est déclaré par son chemin complet dès sa désignation** (voir C) ; **1 c** — le nom d'utilisateur Windows est masqué dans toute pièce NEUVE à partir de ce lot (les pièces déjà versées ne sont pas retouchées, D295, et l'historique n'est pas réécrit) ; **R-1 à R-7** (aucune porte ouverte ; aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types` ni de `packages/ui`, aucune migration, aucun contrat neuf ; rouges d'abord dont la limite 2 du cadrage ; le PIN ne s'écrit nulle part ; textes FR et AR ; scénarios de Ko avant le code, joués à la clôture du lot c ; hors lot : c, d, e, L36-3c).
+- **Base de développement de Ko** : aucune lecture, aucune écriture. `test:int` travaille sur `zwadj_test` et l'e2e sur `zwadj_e2e`, jetables. **Aucun `.env` n'est lu ni modifié** (le nom du secret est COMPTÉ, sans valeur).
+- **Ordre des commits de ce lot** (règle de `AGENTS.md`, D328 et D334 ; consigne, § 3) : (1) **ce fichier, SEUL** ; (2) extension 1 (les deux pièces du premier audit de secrets), SEULE ; (3) la consigne en pièce, la règle des portes (commitée AVANT toute passe), la sortie de la lecture adverse contre le dépôt, les scénarios de Ko (R-6, avant le code), le premier audit de secrets et son tri — **avant tout `.md` d'autorité et avant tout code** ; (4) extension 2 (les pièces des rouges et le deuxième audit), SEULE ; (5) **les pièces des rouges** (sorties lues contre l'état d'avant, empreinte sha256 de chaque fichier de test joué) — **AVANT le premier commit de code** (D334, item 5) ; (6) le code et ses tests ; (7) le harnais `neutralize-r62.py` ; (8) les extensions suivantes, chacune en commit propre AVANT les pièces ou les fichiers qu'elle couvre ; (9) les pièces des campagnes et des portes ; (10) les trois fichiers d'autorité, **les arbitrages de Ko en première écriture**, la table recopiée à l'identique ; (11) la sortie du contrôle de fin de lot ; push puis fetch, local = `origin/main`.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt, et le dire (aucun écart relevé). **Un besoin serveur découvert ⇒ ARRÊT de ce point**, rapporté (R-2). Une migration devenue nécessaire ⇒ ARRÊT (DR8). Un écran qui permettrait d'allumer la couche ⇒ interdit (R-1, M06).
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord, qu'un écran masque ce qu'il doit masquer, que K-17 se tait quand la couche est éteinte ni que le PIN n'est lisible nulle part : chacun se **mesure** (rouge d'abord, neutralisation ensuite) et se rapporte avec ses chiffres.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**La logique pure du PIN, sans React** (D187 : une règle du chemin d'identité vit dans un module sans dépendance, rejouable en millisecondes) : la règle de SAISIE du champ du PIN — chiffres arabo-indiens et arabo-indiens étendus convertis vers l'ASCII, tout caractère qui n'est pas un chiffre écarté, au plus `PIN_LENGTH` chiffres, saisie complète ou non (ME-8, S-301 ; patron de `applyPhoneInput`, D325). Fichier **neuf** :
+
+```
+apps/pro/src/staff/staff-pin-input.ts
+```
+
+**L'écran du choix du membre et du PIN** (P4, P5, P6) : fichier **neuf** :
+
+```
+apps/pro/src/staff/staff-pin-screen.tsx
+```
+
+**Les fichiers EXISTANTS du lot a que ce lot modifie** : la logique pure du portillon (le verrou d'un autre membre efface le brouillon, une lecture qui ne change rien rend le même état, le membre dont la session s'est arrêtée) ; le fournisseur (la connexion par PIN, l'interrogation toutes les 30 s et au retour de focus, le membre verrouillé) ; l'écran d'identification (il devient l'aiguillage entre le choix du membre et le mot de passe) ; la garde (le focus rendu à l'élément d'où l'on vient, l'écran de verrouillage en boîte modale) ; la feuille de style ; les deux catalogues :
+
+```
+apps/pro/src/staff/staff-layer-state.ts
+apps/pro/src/staff/staff-layer-context.tsx
+apps/pro/src/staff/staff-entry-screen.tsx
+apps/pro/src/staff/staff-gate.tsx
+apps/pro/src/staff/staff.css
+packages/i18n/messages/fr.json
+packages/i18n/messages/ar.json
+```
+
+**Les tests du lot** (écrits AVANT le code, leurs rouges versés avant le premier commit de code) — la règle de saisie ; l'écran du PIN (attributs du champ, un seul envoi, trois sortes d'échec, aide permanente sans décompte, le PIN nulle part) ; le verrouillage (l'application invisible, inerte et exposée à personne ; la saisie masquée jamais copiée dans l'écran de verrouillage ; la même personne reprend ; une autre personne trouve un brouillon vide ; deux onglets ; les réponses dans le désordre ; l'interrogation et ce qu'elle ne fait pas quand la couche est éteinte) — et trois fichiers **existants** que le lot fait évoluer (l'état pur, le fournisseur, l'écran d'identification dont le test S-310 « un poste reconnu voit l'écran du mot de passe » devient faux par construction), plus la garde de source du lot a (la règle sur la minuterie) et le faux serveur du personnel (la connexion par PIN, le compteur d'échecs, l'inactivité) :
+
+```
+apps/pro/src/staff/staff-pin-input.test.ts
+apps/pro/src/staff/staff-pin-screen.test.tsx
+apps/pro/src/staff/staff-lock.test.tsx
+apps/pro/src/staff/staff-layer-state.test.ts
+apps/pro/src/staff/staff-layer-context.test.tsx
+apps/pro/src/staff/staff-entry-screen.test.tsx
+apps/pro/src/staff/staff-source-guard.test.ts
+apps/pro/src/test-support/staff-doubles.ts
+```
+
+**L'e2e** (exigée pour ce lot : auth et concurrence, patron de `r61`) — un spec **neuf** qui rejoue, dans un vrai navigateur et sur la base jetable, le PIN, les trois échecs, le déblocage, **le verdict de K-17 après dix minutes d'inactivité (limite 2 du cadrage, lue jusqu'ici et jamais jouée)** et deux onglets ; et le spec du lot a, **existant**, dont le parcours « poste reconnu » change d'écran par construction ; le harnais de neutralisation (nommé `neutralize-<lot>.py`, D272), **neuf** :
+
+```
+e2e/specs/r62-pin-verrouillage.e2e.ts
+e2e/specs/r61-portillon-personnel.e2e.ts
+neutralisation/neutralize-r62.py
+```
+
+**Les pièces de preuve de ce lot** (`docs/preuves/D360/`, exemptées du compteur par D292) :
+
+```
+docs/preuves/D360/table-ouverture.md
+docs/preuves/D360/consigne.md
+docs/preuves/D360/regle-portes.md
+docs/preuves/D360/scenarios-ko.md
+docs/preuves/D360/lecture-adverse/lecture-adverse.md
+docs/preuves/D360/arabe-a-relire.md
+docs/preuves/D360/passe-d277.txt
+docs/preuves/D360/controle-fin-de-lot.txt
+```
+
+**Les fichiers d'autorité** (écrits APRÈS la lecture adverse, l'arbitrage de Ko en première écriture, la table recopiée à l'identique) :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+
+## C. Fichiers CONDITIONNELS — chacun avec sa condition (le rapport dit lesquels existent)
+
+- **Une extension de cette table** : si un fichier hors de la liste ci-dessus doit être touché, un commit propre l'ajoute ICI, avant le fichier qu'elle couvre. **Un fichier de test ou de production du lot dont le nom précis se fixe à l'écriture** entre par cette voie.
+- **Règle permanente de ce lot (consigne, 1 b — l'écart de l'extension 6 de D359 devient la règle)** : **tout harnais désigné par `neutralisation/lancer-touchees.py` est déclaré par son CHEMIN COMPLET, par une extension, dès sa désignation, AVANT le commit de ses ancres révisées.** Un harnais désigné et non déclaré est un écart de forme, et se rapporte comme tel.
+- **`neutralisation/neutralize-r61.py`** (chemin complet, déclaré dès l'ouverture) : **condition** — il mute des fichiers que ce lot modifie (`staff-layer-state.ts`, `staff-layer-context.tsx`, `staff-entry-screen.tsx`, `staff-gate.tsx`, les catalogues) ; une ancre périmée arrête la campagne en « ERREUR DE SCRIPT » ; chaque ancre révisée est déclarée (avant / après) et la campagne rejouée EN ENTIER (empreinte du harnais en tête, un harnais modifié en cours de campagne ⇒ rejeu entier).
+- **Tests EXISTANTS de `apps/pro` qui échouent parce que le comportement du portillon sur un poste reconnu a changé** (le lot a rendait l'écran du mot de passe à un poste reconnu, S-310 ; le lot b rend le choix du membre) : **condition** — un échec relevé aux portes, déclaré avec l'empreinte avant / après ; **un test n'est jamais affaibli** ; ce qui est changé est la valeur attendue qui décrivait l'ancien comportement, et le motif s'écrit. Les trente fichiers de test qui montent `AppProviders` restent **sans modification de leurs assertions** (R-1).
+- **`apps/client/src/lib/*-guard.test.ts` et les gardes de source qui lisent les sources du Pro** (adresses, `Intl`, téléphone, couleurs) : **condition** — l'une rougit sur un fichier neuf du lot (précédent de D350 : FC-6) ; le défaut est celui du lot, il se corrige dans le lot.
+- **Campagnes que le lot TOUCHE, ancres à réviser** — les `neutralisation/neutralize-*.py` désignés par `lancer-touchees.py` (la copie de `docs/preuves/D355/neutralisation/`, rejouée telle quelle sur le diff du lot, `<SHA de départ> = 56f9f2e`) : **condition** — le lanceur en désigne ; chacun entre dans cette table par une extension, par son chemin complet, avant le commit de ses ancres.
+- **`docs/preuves/D360/rouges/`**, **`docs/preuves/D360/neutralisation/`**, **`docs/preuves/D360/portes/`**, **`docs/preuves/D360/audit-secrets-d360*.txt`** et **`tri-audit-d360*.txt`**, **`docs/preuves/D360/lecture-adverse/`** (autres pièces), **`docs/preuves/D360/mesures/`**, **`docs/preuves/D360/masquage/`** (l'outil qui masque le nom d'utilisateur dans les pièces neuves, 1 c, avec sa calibration à deux bras et l'empreinte du brut gardé HORS dépôt) : **condition** — elles existent quand la mesure qui les produit a eu lieu ; les noms exacts se relèvent à l'écriture et la table est étendue AVANT leur commit.
+- **`docs/preuves/D360/intermittence/`** : **condition** — l'intermittence d'amorçage des tests d'intégration (« Nest can't resolve dependencies of the JwtAuthGuard … Reflector », D355) revient ; alors la trace complète de la première occurrence est versée, rien n'est commité dans la configuration.
+
+## D. Ce que cette table NE déclare PAS
+
+Aucun fichier d'`apps/api/`, d'`apps/client/` (sauf la condition ci-dessus : une garde de source du Client qui lit le Pro), de `packages/api-client/`, de `packages/types/`, de `packages/ui/`, aucune migration, aucun `.env`, aucun écran qui allume la couche, ni `apps/pro/src/dashboard/walkin-draft-context.tsx` (le brouillon est déjà porté par le propriétaire (compte, membre, époque) depuis D359 : ce lot change la **valeur** de l'époque, pas le mécanisme). Si l'un d'eux devient nécessaire : **arrêt**, extension de cette table dans un commit propre, ou rapport.
+
+## Extensions de la table
+
+### Extension 1 — les deux pièces du premier audit de secrets (D298), SEULES dans leur commit, AVANT le commit de la consigne, de la règle des portes, de la lecture adverse et des scénarios qu'il audite
+
+```
+docs/preuves/D360/audit-secrets-d360a.txt
+docs/preuves/D360/tri-audit-d360a.txt
+```
+
+### Extension 2 — les pièces des rouges (sorties brutes MASQUÉES, lectures, scripts de jeu et de lecture, la sonde contraire de la limite 2), l'outil qui masque le nom d'utilisateur (consigne, 1 c) et la note d'arrêt sur batterie ; le deuxième audit de secrets qui couvrira les pièces est ENCORE À FAIRE (voir la note)
+
+```
+docs/preuves/D360/rouges/jouer-rouges.py
+docs/preuves/D360/rouges/lire-rouges.py
+docs/preuves/D360/rouges/sonde-k17-contraire.e2e.ts
+docs/preuves/D360/rouges/rouge-pro.txt
+docs/preuves/D360/rouges/rouge-sonde.txt
+docs/preuves/D360/rouges/lecture-rouge-pro.txt
+docs/preuves/D360/rouges/lecture-des-rouges.md
+docs/preuves/D360/masquage/masquer-utilisateur.py
+docs/preuves/D360/audit-secrets-d360b.txt
+docs/preuves/D360/tri-audit-d360b.txt
+docs/preuves/D360/etat-arret-batterie.md
+```
+
+### Extension 3 — les pièces de la REPRISE après la réinitialisation du poste (consigne de reprise de Ko du 28/11/2026) : la cause du blocage de la première sonde, le rejeu des rouges unitaires sur le poste réinstallé et sa comparaison, la lecture de la sonde, l'incident machine, et les deux audits de secrets qui couvriront ces pièces avant leurs commits
+
+```
+docs/preuves/D360/rouges/blocage-sonde-1.md
+docs/preuves/D360/rouges/rouge-pro-reprise.txt
+docs/preuves/D360/rouges/lecture-rouge-pro-reprise.txt
+docs/preuves/D360/rouges/comparaison-rouges.md
+docs/preuves/D360/rouges/lecture-rouge-sonde.txt
+docs/preuves/D360/incident-machine.md
+docs/preuves/D360/audit-secrets-d360c.txt
+docs/preuves/D360/tri-audit-d360c.txt
+```
+
+⚠ **Écrit pour ne pas se lire comme tenu** : le code de production préparé hors dépôt le 26/11/2026 a été PERDU avec le dossier temporaire de la session (réinitialisation de Windows, consigne de reprise, point 1) ; il est RÉÉCRIT depuis la lecture adverse (LB-13 à LB-21), les tests et le cadrage de D358, et n'entre dans l'arbre qu'APRÈS le commit des rouges. Les fichiers qu'il touche sont ceux de la section B, inchangés.
+
+### Extension 4 — les tests EXISTANTS du lot a que le lot b rend faux par construction (relevés par le jeu des tests du personnel après l'entrée du code, depuis un chemin en `C:` majuscule) et la pièce qui déclare les corrections de tests après leurs rouges
+
+Sur un poste RECONNU, l'écran d'identification n'est plus le formulaire du mot de passe (S-310) mais le choix du membre ou l'écran de verrouillage : ces tests attendaient `staff.ui.entry.title` après un refus ou un « Verrouiller ». Leur mesure ne change pas ; ce qui change est la reconnaissance de l'écran d'identification et un clic sur « Me connecter avec mon mot de passe » avant de remplir le formulaire. Chaque fichier est déclaré avec son empreinte avant / après, aucun n'est affaibli.
+
+```
+apps/pro/src/staff/staff-gate.test.tsx
+apps/pro/src/staff/staff-draft-owner.test.tsx
+apps/pro/src/staff/staff-session-menu.test.tsx
+docs/preuves/D360/corrections-tests-apres-rouges.txt
+```
+
+### Extension 5 — la configuration de l'e2e : les trois limites de débit du personnel passent par le levier EXISTANT `THROTTLE_*` (D128)
+
+Relevé par le premier jeu des specs `r61` et `r62` après l'entrée du code (29/11/2026) : trois tests de `r62` rougissent en **429** (`ThrottlerException`) sur `POST /pro/staff/activate` et `POST /pro/staff/login` — chaque test active la couche pour un compte neuf, et la limite d'activation est de 5 par fenêtre et par adresse. `THROTTLE_OFF` relâche déjà toutes les autres limites de l'e2e, et `apps/api/test/int/setup-env.ts` relâche déjà ces trois-là pour l'intégration : la configuration de l'e2e reçoit les trois mêmes variables (`THROTTLE_STAFF_ACTIVATE_LIMIT`, `THROTTLE_STAFF_LOGIN_LIMIT`, `THROTTLE_STAFF_PIN_LIMIT`), **aucun mécanisme neuf**, aucune ligne d'`apps/api`. En production rien ne change (les variables sont hors du schéma d'environnement validé).
+
+```
+e2e/playwright.config.ts
+```
+
+### Extension 6 — les harnais EXISTANTS désignés par `lancer-touchees.py` (règle permanente de la consigne, 1 b : déclarés par leur chemin complet DÈS leur désignation)
+
+`python3 docs/preuves/D355/neutralisation/lancer-touchees.py 56f9f2ef8438e06c24e808aeb10e36a147626f70 <dossier> --liste` sur l'arbre de `b9d10c0` : 51 fichiers modifiés depuis `56f9f2e`, **8 campagnes concernées sur 76** — `neutralize-r62.py` (le harnais du lot, déjà en section B) et les sept ci-dessous. **Condition** : chacun n'est MODIFIÉ que si une de ses ancres est périmée par ce lot (alors : ancre révisée déclarée avant / après, campagne rejouée EN ENTIER) ; sinon il est seulement JOUÉ.
+
+```
+neutralisation/neutralize-adm2.py
+neutralisation/neutralize-r29.py
+neutralisation/neutralize-r33.py
+neutralisation/neutralize-r38.py
+neutralisation/neutralize-r39.py
+neutralisation/neutralize-r58.py
+neutralisation/neutralize-r61.py
+```
+
+### Extension 7 — les pièces des portes, des campagnes et de la construction du harnais (sorties brutes MASQUÉES : jetons et nom d'utilisateur, consigne 1 c), la déclaration des corrections de tests, la passe D277 et le quatrième audit de secrets qui les couvre
+
+Liste DÉRIVÉE des fichiers présents (`git ls-files --others --exclude-standard docs/preuves/D360`, 140 fichiers), plus les deux pièces du quatrième audit. `portes/` : la passe des six portes du pilote de D340 sur `a96edc5` (sur secteur, 0 échantillon sur batterie sur 33) et la seconde passe e2e ; `neutralisation/` : les deux campagnes de `neutralize-r62.py` (la première, muette sur F-4 par un titre mal relevé ; la finale, 69 sur 69), leurs journaux, les campagnes touchées (`r29`, `r38`, `adm2`, `r33`, `r39`, `r58`, `r61` avant et après la révision de ses ancres), les empreintes des harnais avant et après, la construction du harnais (en-tête, cibles, assembleur, vérificateur d'ancres, lecteurs de découverte, scripts d'échafaudage).
+
+```
+docs/preuves/D360/corrections-tests-apres-rouges.txt
+docs/preuves/D360/neutralisation/campagne-r62-premiere.txt
+docs/preuves/D360/neutralisation/campagne-r62.txt
+docs/preuves/D360/neutralisation/construction/appliquer-code.py
+docs/preuves/D360/neutralisation/construction/assembler-r62.py
+docs/preuves/D360/neutralisation/construction/decouverte-e2e.txt
+docs/preuves/D360/neutralisation/construction/decouverte-unit.txt
+docs/preuves/D360/neutralisation/construction/jouer-touchees.sh
+docs/preuves/D360/neutralisation/construction/lire-decouverte.py
+docs/preuves/D360/neutralisation/construction/passe-d277.py
+docs/preuves/D360/neutralisation/construction/r62-cibles-sans-titres.py
+docs/preuves/D360/neutralisation/construction/r62-cibles.py
+docs/preuves/D360/neutralisation/construction/r62-entete.py
+docs/preuves/D360/neutralisation/construction/reancrer-r61.py
+docs/preuves/D360/neutralisation/construction/remplir-titres.py
+docs/preuves/D360/neutralisation/construction/titres-e2e.py
+docs/preuves/D360/neutralisation/construction/verifier-ancres.py
+docs/preuves/D360/neutralisation/construction/verser-pieces.py
+docs/preuves/D360/neutralisation/empreintes-harnais-apres-campagnes.txt
+docs/preuves/D360/neutralisation/empreintes-harnais-avant-campagnes.txt
+docs/preuves/D360/neutralisation/etat-campagne-r62.txt
+docs/preuves/D360/neutralisation/r62-journaux/C-1-catalogue.log
+docs/preuves/D360/neutralisation/r62-journaux/C-2-catalogue.log
+docs/preuves/D360/neutralisation/r62-journaux/C-3-catalogue.log
+docs/preuves/D360/neutralisation/r62-journaux/F-1-contexte.log
+docs/preuves/D360/neutralisation/r62-journaux/F-1-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/F-10-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-11-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-12-contexte.log
+docs/preuves/D360/neutralisation/r62-journaux/F-12-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-13-contexte.log
+docs/preuves/D360/neutralisation/r62-journaux/F-13-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-14-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/F-2-contexte.log
+docs/preuves/D360/neutralisation/r62-journaux/F-2-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/F-3-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-4-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-5-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-6-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-7-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-8-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/F-9-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/I-1-regle.log
+docs/preuves/D360/neutralisation/r62-journaux/I-2-regle.log
+docs/preuves/D360/neutralisation/r62-journaux/I-3-regle.log
+docs/preuves/D360/neutralisation/r62-journaux/I-4-regle.log
+docs/preuves/D360/neutralisation/r62-journaux/I-5-regle.log
+docs/preuves/D360/neutralisation/r62-journaux/I-6-regle.log
+docs/preuves/D360/neutralisation/r62-journaux/I-7-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-1-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-1-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-10-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-11-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-12-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-13-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-14-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-15-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-16-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/N-17-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/N-18-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/N-19-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/N-2-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-2-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-20-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-20-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/N-21-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-22-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-23-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-24-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-25-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-26-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-27-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-3-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-3-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-4-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-4-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-5-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-5-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-6-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-6-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-7-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-7-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-8-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/N-8-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/N-9-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/T-1-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/T-1-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/T-2-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/T-3-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/T-4-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/T-5-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/T-5-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/T-6-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/T-6-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/T-7-contexte.log
+docs/preuves/D360/neutralisation/r62-journaux/T-7-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/T-8-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/T-8-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/W-1-entree.log
+docs/preuves/D360/neutralisation/r62-journaux/W-1-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/W-2-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/X-1-e2e-r62.log
+docs/preuves/D360/neutralisation/r62-journaux/X-2-e2e-r62.log
+docs/preuves/D360/neutralisation/r62-journaux/X-3-e2e-r62.log
+docs/preuves/D360/neutralisation/r62-journaux/X-4-e2e-r62.log
+docs/preuves/D360/neutralisation/r62-journaux/X-5-e2e-r62.log
+docs/preuves/D360/neutralisation/r62-journaux/X-6-e2e-r62.log
+docs/preuves/D360/neutralisation/r62-journaux/Y-1-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/Y-2-verrou.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-catalogue.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-contexte.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-e2e-r62.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-entree.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-etat.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-pin.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-regle.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-sources.log
+docs/preuves/D360/neutralisation/r62-journaux/prevol-verrou.log
+docs/preuves/D360/neutralisation/touchees/_index.txt
+docs/preuves/D360/neutralisation/touchees/adm2-int-e2e.log
+docs/preuves/D360/neutralisation/touchees/lanceur.log
+docs/preuves/D360/neutralisation/touchees/lanceur/neutralize-r29.py.log
+docs/preuves/D360/neutralisation/touchees/lanceur/neutralize-r38.py.log
+docs/preuves/D360/neutralisation/touchees/r33-int.log
+docs/preuves/D360/neutralisation/touchees/r39-int.log
+docs/preuves/D360/neutralisation/touchees/r58-int.log
+docs/preuves/D360/neutralisation/touchees/r61-e2e-reancre.log
+docs/preuves/D360/neutralisation/touchees/r61-e2e.log
+docs/preuves/D360/passe-d277.txt
+docs/preuves/D360/portes/FIN
+docs/preuves/D360/portes/_index.txt
+docs/preuves/D360/portes/build.txt
+docs/preuves/D360/portes/etat-machine-pendant.txt
+docs/preuves/D360/portes/lint.txt
+docs/preuves/D360/portes/test-e2e-passe-2-etat.txt
+docs/preuves/D360/portes/test-e2e-passe-2.txt
+docs/preuves/D360/portes/test-e2e.txt
+docs/preuves/D360/portes/test-int.txt
+docs/preuves/D360/portes/test.txt
+docs/preuves/D360/portes/typecheck.txt
+docs/preuves/D360/audit-secrets-d360d.txt
+docs/preuves/D360/tri-audit-d360d.txt
+```
+~~~~
 
 ⛔ **TABLE D'OUVERTURE DU RANG 61 (D359), recopiée à l'IDENTIQUE de `docs/preuves/D359/table-ouverture.md`** (premier commit du lot, `6aa8a7f`, SEUL ; extension 1 `2aa4a53`, extension 2 `72eae2d`, extension 3 `7a026b2`, extension 4 `e088d7e`, extension 5 `ed203fc`, chacune en commit propre AVANT les fichiers qu'elle couvre — **sauf la sixième, `4087d35`, déclarée APRÈS COUP : écart relevé par le contrôle de fin de lot** ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les six extensions) :
 
@@ -5636,7 +5965,31 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 61 · `[CODE]` **L36-4a, le portillon du personnel par mot de passe (les écrans de l'app Pro, aucun écran n'allume la couche)** ⛔ **CLOS SUR LE CODE LE 26/11/2026 (D359)** *(ouvert le 26/11/2026 : la table d'ouverture seule, la consigne et la lecture adverse, les rouges et l'arbitrage de Ko écrits avant le code)*
+## PROCHAIN LOT — rang 62 · `[CODE]` **L36-4b, le PIN et le verrouillage, à l'écran (le choix du membre, le champ du PIN, l'écran de verrouillage, l'interrogation de K-17 ; aucun écran n'allume la couche)** ⛔ **CLOS SUR LE CODE LE 30/11/2026 (D360)** *(ouvert le 26/11/2026 : la table d'ouverture seule, la consigne et la lecture adverse, les rouges et l'arbitrage de Ko écrits avant le code ; interrompu sur batterie le 26/11, repris le 28/11 après la réinitialisation du poste)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 62 (D360, 30/11/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement (neuve depuis la réinitialisation du poste), ni un `.env`. **Ce qui attend Ko** : les scénarios des lots a et b, **différés à la clôture du lot c** (aucun écran n'allume la couche), la relecture de l'arabe, et, au push, une éventuelle reconnexion à GitHub (Git Credential Manager, poste réinstallé).
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **62 : CLOS SUR LE CODE** — L36-4b, `apps/pro` seulement (plus la configuration de l'e2e : trois limites du personnel par le levier `THROTTLE_*` existant) ; arbitré par Ko par adoption de la consigne du relecteur du 26/11/2026, repris par sa consigne du 28/11/2026 ; **aucune migration, aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types` ni de `packages/ui`, aucun contrat d'API neuf** | ordre des rangs |
+| rang suivant | **« RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4c, l'activation par le propriétaire (la porte)** — **pas arbitré** | ordre des rangs |
+| numéros | **D360 est au registre** ; dernier numéro attribué : **D360** ; décisions de la session : **S-321 à S-332**, à ratifier. Un numéro se prend en LISANT le registre | registre |
+| compteur | POUR MÉMOIRE **QUARANTE ET UN** (QUARANTE + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| ce que le lot livre | le choix du membre reconnu, le champ du PIN (règle de saisie pure, envoi unique, saisie vidée avant l'attente), l'aide permanente sans décompte, le déblocage par le mot de passe, l'écran de verrouillage modal, l'interrogation de K-17 pour un membre identifié seulement, l'effacement du brouillon quand un autre membre est vu ou déverrouille, le focus rendu, 13 clés FR et AR | section D360 |
+| ce que le lot NE livre PAS | l'activation (L36-4c) ; les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fin de session à la déconnexion du compte et à la rotation (L36-3c) ; un clavier de boutons à l'écran (S-324) ; la fermeture de la fenêtre d'ME-4 | section D360, § 8 |
+| portes | typecheck 0 · lint 0 · test 0 (api-client 9 fichiers / 82 tests, api 96 / 1 772, client 47 / 583, pro 75 / 1 136) · build 0 · test:int 0 (65 / 1 017) · test:e2e 0 (117 passés + 1 ignoré, **deux passes consécutives vertes**) — passe unique sur secteur, 0 échantillon sur batterie sur 33, sur `a96edc5`, **toutes à 0 dès la première passe** | `docs/preuves/D360/portes/` |
+| campagnes | `neutralize-r62.py` **69 sur 69** (première passe : 68, une muette par un titre mal relevé, corrigée, rejouée EN ENTIER) ; touchées : `r61` 99/99 (après la révision de trois ancres), `r58` 106/106, `r33` 95/95, `adm2` 84/84, `r39` 51/51, `r38` 46/46, `r29` 15/15 | `docs/preuves/D360/neutralisation/` |
+| décisions prises seule | **S-321 à S-332**, à ratifier | section D360, § 4 |
+| écritures sur la machine de Ko | **aucune** | section D360, § 6 |
+| incident machine | poste passé sur batterie le 26/11 (arrêt propre, R-9), réinitialisé par Ko ; **perdus** : le code préparé hors dépôt (réécrit), la base de développement de Ko (neuve) ; **mesuré** : les rouges rejoués donnent les 59 mêmes échecs | `docs/preuves/D360/incident-machine.md` |
+| gestes de Ko | scénarios des lots a et b différés au lot c ; relecture de l'arabe ; reconnexion GitHub au push si demandée | section D360, § 7 |
+| ce qui RESTE | (1) le rang 63, à cadrer ; (2) la ratification de S-321 à S-332 ; (3) les 13 + 33 clés arabes à relire ; (4) L36-3c avant tout déploiement ; (5) la montée de Node 22 (lot dédié, avant le lancement) ; (6) ⛔ le fournisseur des fonds de carte et la relecture juridique : BLOQUENT LE LANCEMENT ; (7) ⛔ la MFA et la relecture du rôle en base : BLOQUENT TOUT DÉPLOIEMENT ; (8) les entrées de backlog neuves (« Reports du 30/11/2026 — rang 62 ») | backlog |
+
+## ~~PROCHAIN LOT — rang 61~~ ⛔ *(D360 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 62 » juste au-dessus ; le bloc du rang 61 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **L36-4a, le portillon du personnel par mot de passe (les écrans de l'app Pro, aucun écran n'allume la couche)** ⛔ **CLOS SUR LE CODE LE 26/11/2026 (D359)** *(ouvert le 26/11/2026 : la table d'ouverture seule, la consigne et la lecture adverse, les rouges et l'arbitrage de Ko écrits avant le code)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 61 (D359, 26/11/2026) — À LIRE EN PREMIER
 
@@ -5647,16 +6000,16 @@ concerné, et corriger le seul cas connu laisserait les autres armés.
 | question | réponse | lue où |
 |---|---|---|
 | rang | **61 : CLOS SUR LE CODE** — L36-4a, `apps/pro` seulement ; arbitré par Ko par adoption de la consigne du relecteur du 22/11/2026 ; **aucune migration, aucune ligne d'`apps/api`, aucun contrat d'API neuf** ; ⚠ **un écart de forme déclaré** : deux harnais existants déclarés après coup (extension 6 de la table, section D359 § 7 (10)) | ordre des rangs |
-| rang suivant | **« RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4b, le PIN et le verrouillage** — **pas arbitré** | ordre des rangs |
-| numéros | **D359 est au registre** ; dernier numéro attribué : **D359** ; décisions de la session : **S-310 à S-320**, à ratifier. Un numéro se prend en LISANT le registre | registre |
+| rang suivant | ~~**« RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D360, 30/11/2026 : PÉRIMÉ — le rang 62 est arbitré et CLOS SUR LE CODE, « RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; barré, pas effacé)* — candidat proposé : **L36-4b, le PIN et le verrouillage** — **pas arbitré** | ordre des rangs |
+| numéros | **D359 est au registre** ; dernier numéro attribué : **D359** ; décisions de la session : **S-310 à S-320**, à ratifier ⛔ *(D360 : RATIFIÉES par adoption, consigne du rang 62, 1 b)*. Un numéro se prend en LISANT le registre | registre |
 | compteur | POUR MÉMOIRE **QUARANTE** (TRENTE-NEUF + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
 | ce que le lot livre | l'état pur de la couche, le fournisseur, la garde, l'interrupteur unique du 401, le classement des erreurs, l'identification, le secret rendu une fois, le changement de mot de passe (obligatoire et volontaire), « Verrouiller » et « Quitter ce poste », le brouillon porteur de son propriétaire, la liste des salles retentée à l'ouverture du portillon, 33 clés FR et AR | section D359 |
-| ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ; l'activation (L36-4c) ; les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fin de session à la déconnexion du compte et à la rotation, avec sa valeur d'énumération (L36-3c) | section D359, § 7 |
+| ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ⛔ *(D360 : FAIT, rang 62)* ; l'activation (L36-4c) ; les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fin de session à la déconnexion du compte et à la rotation, avec sa valeur d'énumération (L36-3c) | section D359, § 7 |
 | portes | typecheck 0 · lint 0 · test 0 (api-client 9 fichiers / 82 tests, api 96 / 1 772, client 47 / 583, pro 72 / 1 062) · build 0 · test:int 0 (65 fichiers / 1 017 tests) · test:e2e 0 (112 passés + 1 ignoré, **deux passes consécutives vertes**) — passe unique sur secteur, 0 relevé sur batterie sur 42, sur `5db0409` ; la PREMIÈRE passe a été rouge sur une seule spec EXISTANTE (`a5-cold-reload-vs-spa`, quatre tests, K-17 lu au démarrage à froid : défaut du lot, corrigé, passe rejouée en entier) | `docs/preuves/D359/portes/` |
-| décisions prises seule | **S-310 à S-320**, à ratifier | section D359, § 3 |
+| décisions prises seule | **S-310 à S-320**, à ratifier ⛔ *(D360 : RATIFIÉES par adoption, consigne du rang 62, 1 b)* | section D359, § 3 |
 | écritures sur la machine de Ko | **aucune** | section D359, § 5 |
 | gestes de Ko | scénarios du lot a différés au lot c ; relecture de l'arabe | section D359, § 6 |
-| ce qui RESTE | (1) le rang 62, à cadrer ; (2) la ratification de S-310 à S-320 ; (3) les 33 clés arabes à relire ; (4) L36-3c avant tout déploiement ; (5) ⛔ le fournisseur des fonds de carte et la relecture juridique : BLOQUENT LE LANCEMENT ; (6) ⛔ la MFA et la relecture du rôle en base : BLOQUENT TOUT DÉPLOIEMENT ; (7) les entrées de backlog neuves (« Reports du 26/11/2026 — rang 61 ») | backlog |
+| ce qui RESTE | (1) le rang 62, à cadrer ⛔ *(D360 : arbitré et clos)* ; (2) la ratification de S-310 à S-320 ⛔ *(D360 : faite)* ; (3) les 33 clés arabes à relire ; (4) L36-3c avant tout déploiement ; (5) ⛔ le fournisseur des fonds de carte et la relecture juridique : BLOQUENT LE LANCEMENT ; (6) ⛔ la MFA et la relecture du rôle en base : BLOQUENT TOUT DÉPLOIEMENT ; (7) les entrées de backlog neuves (« Reports du 26/11/2026 — rang 61 ») | backlog |
 
 ## ~~PROCHAIN LOT — rang 60~~ ⛔ *(D359 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 61 » juste au-dessus ; le bloc du rang 60 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[DOC]` **le cadrage de L36-4, les écrans du personnel et du PIN (aucun code)** ⛔ **CLOS LE 22/11/2026 (D358)** *(ouvert le 22/11/2026 : la table d'ouverture seule, la consigne et la lecture adverse, les mesures et l'arbitrage de Ko écrits avant le cadrage)*
 
@@ -9935,6 +10288,79 @@ vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
 
+## Session du 26/11/2026 au 30/11/2026 — D360 · rang 62 CLOS SUR LE CODE, lot de CODE : L36-4b, le PIN et le verrouillage, à l'écran (aucun écran n'allume la couche) — interrompu sur batterie, repris après la réinitialisation du poste
+
+⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Tous les chiffres sont ceux des pièces versées : `docs/preuves/D360/`.
+
+### 1. Ce que le lot livre
+
+Dans `apps/pro` seulement (et la configuration de l'e2e), **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** (contrôle R-2 du harnais : 0 fichier dans le périmètre interdit sur 51 examinés depuis `56f9f2e`, calibration à deux bras ✓).
+- **La règle de saisie du PIN** (`apps/pro/src/staff/staff-pin-input.ts`, module PUR) : chiffres arabo-indiens (U+0660–0669) et arabo-indiens étendus (U+06F0–06F9) convertis vers l'ASCII, tout le reste écarté, coupé à `STAFF_LIMITS.PIN_LENGTH` APRÈS la conversion ; `isPinComplete`.
+- **L'écran du PIN** (`staff-pin-screen.tsx`) : le choix du membre parmi les membres reconnus sur ce poste (nom et rôle, rien d'autre ; un seul membre, ou celui qui était connecté avant un verrou, est choisi d'office) ; **le champ** (`type="password"`, `inputMode="numeric"`, `autoComplete="off"`, `name="staff-pin"`, `dir="ltr"`, sans `maxLength`, libellé visible) ; **l'envoi à la dernière frappe, à vol unique** ; **la saisie vidée AVANT l'attente de K-23** ; trois sortes d'échec (PIN refusé, limite de débit, panne) ; **l'aide « trois essais au plus » permanente, sans décompte** ; « Me connecter avec mon mot de passe » toujours visible ; « Choisir un autre membre » à partir de deux membres ; « Quitter ce poste ». **Verrouillé** (l'application a été montrée) : une **boîte modale nommée** (`role="dialog"`, `aria-modal`) qui dit qui était connecté et rien d'autre ; le focus entre dans le champ.
+- **L'aiguillage** (`staff-entry-screen.tsx`) : un poste reconnu voit le choix du membre ; le formulaire du mot de passe est à un clic, avec le retour au choix du membre ; le mode est décidé au montage (S-329).
+- **Le fournisseur** (`staff-layer-context.tsx`) : `pinLogin` (K-23, adopte le membre, une réponse sans membre est une erreur) ; `locked`, `lastMember` ; **UNE minuterie** (`setInterval` de `STAFF_POLL_INTERVAL_MS` = 30 000 ms), armée **seulement tant qu'un membre est identifié** (`shouldPollStaff` : actif ou changement obligatoire), qui ne part pas onglet masqué ni pendant une lecture en vol, plus la relecture au retour de visibilité et au retour de focus de la fenêtre ; **une lecture périodique SILENCIEUSE** (sa panne ne met personne dehors, S-322).
+- **La logique pure** (`staff-layer-state.ts`) : **une lecture qui rend un AUTRE membre fait avancer l'époque** (le brouillon du premier est effacé, ME-4, S-327) ; **une lecture qui n'apporte rien rend le MÊME état** (S-328) ; `shouldPollStaff`, `isLockedState`.
+- **La garde** (`staff-gate.tsx`) : le focus rendu à l'élément d'où l'on venait quand l'application se rouvre pour le même membre (ME-17).
+- **13 clés FR et AR** (`staff.ui.pin.*`, `staff.ui.entry.backToPin`) sous la porte de parité ; **à relire par un arabophone** (`docs/preuves/D360/arabe-a-relire.md`).
+- **La configuration de l'e2e** (`e2e/playwright.config.ts`) : `THROTTLE_STAFF_ACTIVATE_LIMIT`, `THROTTLE_STAFF_LOGIN_LIMIT`, `THROTTLE_STAFF_PIN_LIMIT` par le levier EXISTANT (D128, les trois mêmes variables que l'intégration) — sans elles, trois tests de `r62` rendaient 429 (mesuré).
+
+### 2. Ce que la lecture adverse a trouvé (LB-1 à LB-21, `lecture-adverse/lecture-adverse.md`, commitée `900b2e7` avant tout `.md` d'autorité)
+
+Tient (LB-1 à LB-11) : le départ (`56f9f2e`, arbre propre), D360 libre, K-17 et K-23 existent côté serveur et client, K-17 ne prolonge pas la session et applique l'inactivité et le plafond (`peekSession`), `PIN_LENGTH` est la seule constante que le navigateur peut lire, le limiteur de K-23 est large (60 par fenêtre), aucune minuterie dans l'app Pro avant le lot, l'état « poste reconnu » existe et rendait l'écran du mot de passe. ⚠ **LB-9** : « trente fichiers de test montent `AppProviders` » (cadrage) — **32** aujourd'hui ; l'écart de deux n'est **pas expliqué fichier par fichier**. Contredit ou absent (LB-12 à LB-21) : **LB-12** un test d'un fait du serveur déjà codé ne peut pas être rouge « faute de code » (⇒ S-321) ; **LB-13** la consigne cite « (S-296) » pour l'interrogation, c'est **S-297** au cadrage ; **LB-14** l'onglet qui voit un autre membre se couvrait mais n'effaçait pas le brouillon (⇒ S-327, rouge d'abord) ; **LB-15** une lecture qui ne change rien rendait un état neuf (⇒ S-328, rouge d'abord) ; **LB-16** une lecture périodique en échec aurait mis l'application dehors (⇒ S-322) ; **LB-17** « toutes les 30 s » ne disait pas dans quels états (⇒ S-323) ; **LB-18** « un clavier » pouvait se lire comme des boutons (⇒ S-324) ; **LB-19** un champ contrôlé de React recopie sa valeur dans l'attribut `value` (⇒ S-325) ; **LB-20** un test du lot a décrit l'ancien comportement (S-310) ; **LB-21** la fenêtre d'ME-4 n'est pas fermée, et reste écrite.
+
+### 3. Ce qui est MESURÉ
+
+- **Les rouges** (D334, item 5 : commités AVANT le premier commit de code, `77dd30a` et `925a530` avant `dce6f39`) : unitaires **59 tests en échec sur 157, 1 fichier tombé à la collecte** (`TypeError` 38, `AssertionError` 15, `Error` 6) — joués le 26/11 sur l'ancienne installation, **rejoués le 29/11 sur le poste réinstallé : les 59 mêmes échecs, de la même classe, sur les 10 mêmes empreintes** (`rouges/comparaison-rouges.md`) ; trois rouges de DÉFAUT par `AssertionError` sur du code existant (ME-4 : 2 ; « même état » : 1) ; la garde posée « couche éteinte, aucune minuterie » VERTE avant le code, comme prédit ; **trois prédictions de la règle des portes contredites, écrites** (`rouges/lecture-des-rouges.md`).
+- **La limite 2 du cadrage, JOUÉE** : la sonde contraire (« après onze minutes d'inactivité, K-17 rend ENCORE le membre ») **rougit** sur la chaîne réelle (`expect(received).toBe(expected)`, attendu « Manager sonde », reçu `undefined`) ; **le serveur ne contredit pas la lecture** (pas d'arrêt, S-321) ; le test promu E-3 de `r62` joue le bras négatif (neuf minutes : le membre est rendu), le bras positif (onze minutes : plus personne, les membres reconnus restent), l'absence de prolongation et le plafond de douze heures.
+- **La première tentative de la sonde (26/11) : cause du blocage NON ÉTABLIE** (`rouges/blocage-sonde-1.md`) : le battement de Docker s'arrête à 11:31:13 et ne reprend qu'à 19:32:17 ; deux pistes compatibles (mise en veille du poste, Docker/WSL figé), le journal système qui les départagerait n'existe plus.
+- **`neutralize-r62.py`** : **69 gardes mordues sur 69**, toutes lues en `AssertionError`, 0 muette, 0 non mesurée, dont 6 dans le vrai navigateur (`neutralisation/campagne-r62.txt`). ⚠ **La première campagne rendait 68 sur 69** (F-4 muette : son titre attendu, relevé par la découverte, était celui d'un test du focus qui avait échoué par INTERMITTENCE) : titre corrigé, test du focus rendu ATTENDU au lieu d'être lu à l'instant, campagne rejouée EN ENTIER (`neutralisation/campagne-r62-premiere.txt`). ⚠ **La découverte avait vu F-8 verte** : le test S-322 pouvait passer À VIDE (la lecture périodique sautée) ; il exige maintenant que la lecture ait eu lieu. ⚠ **W-2 et F-2 ne rougissaient que par une requête de Testing Library ou un `TypeError`** : W-2 passe par une présence native, F-2 garde sa seule mesure qui mord en `AssertionError`.
+- **Les campagnes touchées** (`lancer-touchees.py 56f9f2e`, 8 sur 76, toutes déclarées par chemin complet dès leur désignation, extension 6) : `r29` 15/15, `r38` 46/46, `adm2 --int --e2e` 84/84, `r33 --int` 95/95, `r39 --int` 51/51, `r58 --int` 106/106, `r61 --e2e` **99/99 après la révision de trois ancres** (P-1, P-2, G-6, que ce lot avait périmées ; la campagne s'était arrêtée au départ, rien muté) ; empreintes des 76 harnais avant et après : **une seule différente, `neutralize-r61.py`, déclarée**.
+- **Les six portes** (pilote de D340, sur secteur, 0 échantillon sur batterie sur 33, sur `a96edc5`, **toutes à 0 dès la première passe**) : typecheck 0, lint 0, test 0 (api-client 9 / 82, api 96 / 1 772, client 47 / 583, pro 75 / 1 136), build 0, test:int 0 (65 / 1 017), test:e2e 0 (117 passés + 1 ignoré) ; **seconde passe e2e : 117 passés + 1 ignoré** (deux passes vertes de suite). **La couche éteinte reste l'application d'hier** : la suite e2e entière verte, et E-5 de `r62` mesure dans le navigateur qu'aucune lecture de K-17 ne part en dix minutes d'horloge, couche éteinte.
+
+### 4. Décisions prises SEULE par la session (S-321 à S-332) — à ratifier ; aucune n'est une parole de Ko
+
+- **S-321** — « Rouge d'abord » pour un fait du serveur déjà codé = la sonde est prouvée capable de rougir (attendu contraire, rouge par `expect`) avant que le test à l'attendu vrai soit cru ; si le serveur contredit la lecture, arrêt et rapport. *Pour Ko :* la limite 2 du cadrage est jouée, pas seulement lue.
+- **S-322** — La lecture périodique de K-17 est silencieuse : sa panne ou une réponse mal formée ne change rien. *Pour Ko :* une coupure réseau d'une seconde ne couvre pas l'écran ; c'est le prochain appel refusé qui le fera.
+- **S-323** — L'interrogation ne tourne que tant qu'un membre est identifié. *Pour Ko :* un pro dont la couche est éteinte n'envoie aucune requête de plus.
+- **S-324** — Le « clavier » du PIN est le champ lui-même (le clavier numérique du système), pas un pavé de boutons. *Pour Ko :* sur une tablette le clavier du système s'ouvre ; un pavé de boutons serait un lot de plus.
+- **S-325** — Le PIN tapé est vidé du champ avant l'attente de la réponse. *Pour Ko :* pendant la vérification, le PIN n'est plus dans la page.
+- **S-326** — Un membre seul, ou celui qui était connecté avant un verrou, est choisi d'office. *Pour Ko :* un geste de moins pour reprendre son propre poste.
+- **S-327** — Un onglet qui voit un autre membre sur ce poste efface aussi le brouillon (l'époque avance). *Pour Ko :* la personne qui revient ne retrouve pas un client saisi pendant que le serveur attribuait ses gestes à quelqu'un d'autre.
+- **S-328** — Une lecture qui n'apporte rien rend le même état. *Pour Ko :* l'interrogation toutes les 30 s ne redessine pas l'écran.
+- **S-329** — Le choix « PIN » ou « mot de passe » de l'écran d'identification est décidé à son ouverture, jamais basculé tout seul. *Pour Ko :* l'écran qui montre un PIN neuf ne peut pas disparaître sous les yeux de la personne.
+- **S-330** — Un PIN refusé a son propre message (« Ce PIN n'est pas accepté. »), pas « PIN incorrect » (le refus couvre aussi le verrou, que l'écran ne voit pas) ni le message des identifiants (qui parle de mot de passe). *Pour Ko :* le message reste vrai dans tous les cas.
+- **S-331** — Les trois limites de débit du personnel sont relâchées dans l'e2e par le levier existant `THROTTLE_*`. *Pour Ko :* rien ne change en production.
+- **S-332** — Les tests du lot a que le lot b rend faux par construction sont adaptés sans changer ce qu'ils mesurent (l'écran d'identification reconnaît aussi l'écran du PIN ; l'identification par mot de passe passe par « Me connecter avec mon mot de passe »). *Pour Ko :* neuf tests du lot a ont changé de valeur attendue, déclarés un par un.
+
+⚠ **Une lecture, pas une décision** : la consigne de reprise attendait « 5 tests d'`apps/pro/src/staff` et `staff-doubles.ts` » modifiés ; l'arbre portait **4 tests et `staff-doubles.ts`** (5 fichiers), exactement la liste de la note d'arrêt — la session a lu « 5 » comme ce compte.
+
+### 5. L'incident machine (`docs/preuves/D360/incident-machine.md`)
+
+Le 26/11/2026, le lot s'est arrêté proprement sur batterie (R-9 : rien lancé, note d'arrêt commitée, rien poussé) ; Ko a ensuite réinitialisé Windows. **Réinstallé** : Node 22.14.0 → **22.23.5**, pnpm 10.34.4 (par corepack au lieu de npm), Python 3.14.3 → **3.15.2**, Git → **2.56.1**, Docker 29.8.0 → **29.9.3** ; Playwright 1.50.1 et vitest 3.2.7 inchangés. **Perdus** : le code de production préparé hors dépôt (réécrit), la base de développement de Ko (volume neuf), le journal système de l'ancienne installation. **Différences MESURÉES dues au poste neuf** : aucune sur les verdicts (les rouges identiques) ; une occurrence masquée de moins (le chemin de `pnpm`). ⚠ **Un piège relevé en chemin, qui n'est pas dû au poste neuf mais au répertoire de travail de la session** : lancé depuis `c:\…` (lettre de lecteur minuscule), vitest charge React DEUX fois et tous les tests qui montent `AppProviders` tombent en « Invalid hook call » ; depuis `C:\…` ils passent (mesuré : 12 échecs contre 4 sur `staff-gate.test.tsx`). Les portes passent par `git rev-parse --show-toplevel`, qui rend `C:/…` (backlog).
+
+### 6. Ce que le lot a écrit sur la machine de Ko (règle de D337)
+
+**Rien** sur la base de développement de Ko (ni lecture, ni écriture : elle est neuve depuis la réinitialisation, migrée et semée par Ko) ; **aucun `.env`** lu ni modifié (le NOM `STAFF_PIN_HMAC_SECRET` compté, 1 fois) ; **aucune migration**. `test:int` a travaillé sur `zwadj_test` et l'e2e sur `zwadj_e2e`, jetables. **Lectures faites hors du dépôt, et dites** : les journaux de Docker de l'ancienne installation sous `C:\Windows.old\Users\<utilisateur masqué>\AppData\Local\Docker\log\` (leurs heures seulement, rien n'est recopié), et le journal système actuel (sa première date).
+
+### 7. Les gestes de Ko
+
+**Différés à la clôture du lot c**, comme ceux du lot a : la couche ne s'allume par aucun écran (R-6) ; `docs/preuves/D360/scenarios-ko.md` (dix gestes, dont l'arabe à 360 px et le gestionnaire de mots de passe). **Maintenant** : la relecture des 13 clés arabes neuves ; au push, la reconnexion à GitHub si Git Credential Manager la demande.
+
+### 8. Ce qui n'est PAS tenu — écrit pour ne pas se lire comme tenu
+
+1. **La fenêtre d'ME-4 n'est pas fermée** : entre le retour de focus et la réponse de K-17 (quelques centaines de millisecondes), un clic peut partir au nom du membre affiché alors que le serveur l'attribue à un autre ; seules les actions qui journalisent le membre sont concernées ; E-4 de `r62` ne la mesure pas.
+2. **Le coût de l'interrogation** (un appel toutes les 30 s par onglet visible et par membre identifié) **n'est pas mesuré**.
+3. **Un PIN rendu et jamais lu reste perdu** (LA-18) : le chemin de sortie existe maintenant (trois PIN faux puis le mot de passe, qui rend un PIN neuf), il n'est pas plus court.
+4. **Aucun clavier de boutons** (S-324) ; **le gestionnaire de mots de passe du navigateur** et **l'arabe à 360 px** ne sont pas mesurables en test (gestes de Ko).
+5. **Les 13 clés arabes neuves ne sont relues par personne.**
+6. **La cause du blocage de la première sonde n'est pas établie.**
+7. **Les pièces versées AVANT ce lot portent encore le nom d'utilisateur, et l'historique git aussi** (consigne 1 c : non retouchées, non réécrit).
+8. ⛔ **La MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement** (D321).
+
+### 9. Phrases périmées par ce lot (annotées, pas réécrites — la passe D277 dans les deux sens : `docs/preuves/D360/passe-d277.txt`, rejouée après l'écriture dans `controle-fin-de-lot.txt`)
+
+« RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » (ordre des rangs, bloc d'état du rang 61, registre, `AGENTS.md`) ; « S-310 à S-320 à ratifier » (ratifiées, consigne 1 b) ; « l'état « pin » (un poste reconnu) rend l'écran du mot de passe jusqu'à L36-4b » (invariant de D359) ; « la SAISIE du PIN reste du lot L36-4b » (invariant de D356) ; « l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) » ne sont pas livrés (bloc d'état du rang 61) ; « L36-4b — LE PIN ET LE VERROUILLAGE » à faire (backlog) ; « rien tant que L36-4b n'existe pas » (backlog, LA-18) ; « LES PIÈCES VERSÉES PORTENT LE NOM D'UTILISATEUR », décision de Ko due (backlog : répondue). **Sens 2, ce que le lot rend PERMIS** : L36-4c, dont la condition d'ordre « après a et b » (S-307) est remplie — il reste candidat, pas arbitré. ⚠ **Laissée telle quelle, avec son motif** : la phrase de la consigne du rang 61 (bloc d'arbitrage de D359, « [3, 4] ») qui demandait d'écrire « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » à la clôture — c'est une INSTRUCTION adoptée par Ko, exécutée, pas un état.
+
 ## Session du 26/11/2026 — D359 · rang 61 CLOS SUR LE CODE, lot de CODE : L36-4a, le portillon du personnel par mot de passe (les écrans de l'app Pro, aucun écran n'allume la couche)
 
 ⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Tous les chiffres sont ceux des pièces versées : `docs/preuves/D359/`.
@@ -9951,7 +10377,7 @@ Dans `apps/pro` seulement, **aucune ligne d'`apps/api`, de `packages/api-client`
 
 **LA-14 (le seul qui change la liste des fichiers)** : le cadrage place le portillon dans la garde, mais `ProVenuesProvider` est monté AU-DESSUS des routes et lit `GET /pro/venues` dès qu'un PRO est connecté : couche allumée et sans session, la lecture est refusée et **rien ne la relisait** après la connexion — un pro identifié voyait l'application et une liste « indisponible ». Réparé (S-312). **LA-15** : « Verrouiller » (lot a) retombe sur P4 (lot b) — l'état « pin » rend l'écran du mot de passe (S-310). **LA-16** : l'interrupteur de 401 est du lot a, l'écran de verrouillage du lot b — le lot a livre le mécanisme (S-311). **LA-17** : « Verrouiller » efface le brouillon, le 401 non (S-313). **LA-18** : un PIN rendu et jamais lu (limite). **LA-19** : la connexion ne doit pas adopter le membre avant l'acquittement (S-315).
 
-### 3. Les décisions de la session (S-310 à S-320) — À RATIFIER, aucune n'est une parole de Ko
+### 3. Les décisions de la session (S-310 à S-320) — À RATIFIER, aucune n'est une parole de Ko ⛔ *(D360 : RATIFIÉES par adoption — consigne du rang 62, 1 b.)*
 
 **S-310** l'état « pin » (un poste reconnu) rend, au lot a, l'écran du mot de passe · **S-311** « verrouillé » = l'application reste montée, masquée (`display: none` + `hidden` — **écart de forme** avec le cadrage, qui disait `visibility: hidden` : `display: none` ne laisse pas la hauteur de l'application pousser l'écran de connexion) et inerte · **S-312** la liste des salles refusée est retentée à l'ouverture du portillon, et seulement alors (couche éteinte : UNE lecture, comme avant) · **S-313** « Verrouiller » et « Quitter ce poste » effacent le brouillon, le 401 et plus tard l'inactivité non ; le propriétaire est (compte, dernier membre actif, époque) · **S-314** un PIN rendu et jamais lu est une limite écrite · **S-315** la connexion rend `{ member, pin }` à l'écran sans rien poser dans le fournisseur, le membre est adopté à l'acquittement, une lecture de K-17 pendant qu'un secret est à l'écran ne rouvre pas la garde · **S-316** un K-16 en échec n'empêche pas le verrou local (le verrou voulu interdit qu'une lecture rouvre l'accès) · **S-317** le brouillon vit dans UNE boîte par propriétaire, remplacée DANS le rendu (un effacement dans un effet arriverait après le premier rendu du parcours remonté) · **S-318** le fournisseur lit aussi une valeur rendue DIRECTEMENT par le client de test (trente fichiers de test existants laissaient tomber une mise à jour hors de `act(…)` avec l'attente la plus courte ; mesuré : trois fichiers rouges sans cette tolérance) · **S-319** l'e2e allume la couche PAR L'API (un moyen du test, jamais du produit) et crée l'employé par la session du navigateur · **S-320** les 33 clés arabes sont écrites par la session, « PIN » laissé en lettres latines, à faire relire.
 
@@ -9977,7 +10403,7 @@ Dans `apps/pro` seulement, **aucune ligne d'`apps/api`, de `packages/api-client`
 
 ### 8. Phrases périmées par ce lot (annotées, pas réécrites)
 
-« RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « compteur POUR MÉMOIRE TRENTE-NEUF » (QUARANTE) ; « l'app Pro ne sait rien du personnel » (D358, M01) ; « aucun écran ne rend ni ne saisit le PIN (L36-4) » (D356 : un écran RENDU existe, la saisie est du lot b) ; « S-294 à S-309 à ratifier » (ratifiées) ; les cinq questions Q1 à Q5 du cadrage (répondues) ; la valeur de fin de session pour la rotation (décidée, dans L36-3c).
+« RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « compteur POUR MÉMOIRE TRENTE-NEUF » (QUARANTE) ; « l'app Pro ne sait rien du personnel » (D358, M01) ; « aucun écran ne rend ni ne saisit le PIN (L36-4) » (D356 : un écran RENDU existe, la saisie est du lot b) ⛔ *(D360 : la saisie est FAITE, rang 62)* ; « S-294 à S-309 à ratifier » (ratifiées) ; les cinq questions Q1 à Q5 du cadrage (répondues) ; la valeur de fin de session pour la rotation (décidée, dans L36-3c).
 
 ## Session du 22/11/2026 — D358 · rang 60 CLOS (cadrage), lot DOCUMENTAIRE : les écrans du personnel et du PIN (L36-4), cadrés et découpés en cinq lots
 
@@ -31204,4 +31630,5 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D356 | A | D356 — rang 58 ARBITRÉ PAR KO le 20/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 58 — L36-3b : LE PIN, CÔTÉ SERVEUR (TIRÉ, HACHÉ AVEC UN SECRET, TROIS ESSAIS, VERROUILLAGE, DÉBLOCAGE, EXPIRATION, CONNEXION PAR PIN) », verbatim : `docs/preuves/D356/consigne.md`) et **CLOS SUR LE CODE le 21/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran, sans code d'erreur neuf** : **le PIN du personnel côté serveur** — tiré (quatre chiffres, liste fermée de 210 PIN triviaux, aléa du système), **haché en HMAC-SHA-256 avec un secret HORS base** (`STAFF_PIN_HMAC_SECRET`, obligatoire partout, `min(32)`, sans défaut, exigé en production), rendu UNE fois (`no-store`) par K-14, K-15 et K-18, effacé par K-21 et K-22 ; **K-23** (`POST /pro/staff/pin-login`) : un refus, un corps, un coût ; la tentative se RÉSERVE en UNE instruction avant d'être vérifiée (vingt requêtes parallèles = trois comptées) ; le verrou se pose au troisième ÉCHEC sur CE PIN ; l'ouverture est CONDITIONNÉE sous verrou et tout est annulé si l'appareil n'est plus vivant ; **quatre lignes de journal** (`staff.pin_login`, `staff.pin_login_failed`, `staff.pin_lock`, `staff.pin_unlock`) dans la transaction, sans PIN ni haché, mesurées sur le journal RÉEL ; **`quote.promote` porte `actor_member_id`** (R-6) ; les **rouges précèdent le code** (`107547b` < `4f18431`) ; **`neutralize-r58.py` : 106 gardes mordues sur 106**, 0 muette (première passe : 105 sur 106, une muette rejouée) ; **vingt ancres et deux mutations de r44, r56 et r57 révisées** ; **les six portes à 0 dès la première passe** (`test:int` 63 / 1 003, `test` api 95 / 1 745) ; l'e2e : deux passes vertes de suite ; **UN geste de Ko, NÉCESSAIRE** (sans `STAFF_PIN_HMAC_SECRET` dans `apps/api/.env`, l'API refuse de démarrer : `docs/preuves/D356/secret-pin-ko.md`) ; **S-252 à S-268 (D355) ratifiées par adoption ; S-269 à S-282 prises seule, à ratifier** ; compteur POUR MÉMOIRE TRENTE-SEPT → TRENTE-HUIT (limite de cinq SUSPENDUE, aucune certification) ; « RANG 59 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : L36-4, pas arbitré). Détail : `ZWADJ_CONTINUITE.md`, « ÉTAT À LA CLÔTURE DU RANG 58 (D356) » et section D356. |
 | D357 | A | D357 — rang 59 ARBITRÉ PAR KO le 21/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 59 — DEUX FINITIONS DU PIN AVANT LES ÉCRANS : LE HACHÉ LIÉ AU MEMBRE, ET LA ROTATION DU SECRET PAR EFFACEMENT », verbatim : `docs/preuves/D357/consigne.md`) et **CLOS SUR LE CODE le 21/11/2026**, lot de **CODE** (il compte, D283), **sans migration, sans écran, sans contrat d'API neuf** : **R-1** — le haché du PIN LIE LE MEMBRE (le HMAC porte sur `JSON.stringify([étiquette v2, identifiant, PIN])`, injectif ; l'activation tire l'identifiant d'avance, `allocateMemberId` ; K-23 vérifie avec l'identifiant lu en base ; le refus factice paie le même calcul ; **S-271 de D356 REFUSÉE**) ; **R-2** — la rotation du secret par EFFACEMENT : `staff:rotate-pins` (`--dry-run`, `--confirmer <nom de la base>`, UNE ligne `staff.pin_rotate` d'acteur `SCRIPT` dans la transaction, **aucune session ni aucun appareil touché : aucune notion de « session ouverte par PIN »**, jamais joué sur la base de Ko) ; **lecture adverse : « équivaut à un effacement » est FAUX tel quel (C-1)** ; rouges AVANT le code (19 + 21, le défaut reproduit sur PostgreSQL réel) ; `neutralize-r59.py` 34 sur 34 ; r58 réancré (onze ancres, quatre titres) et rejoué en entier 106/106 ; r44, r56, r57 rejouées `--int` ; six portes à 0 dès la première passe (api 96 / 1 772, intégration 65 / 1 017, e2e 109 + 1 ignoré, deux passes) ; S-269 à S-282 ratifiées sauf S-271 ; S-283 à S-293 à ratifier ; compteur POUR MÉMOIRE TRENTE-HUIT → TRENTE-NEUF ; rang 60 EN ATTENTE DE CADRAGE DU RELECTEUR (candidat : L36-4). `docs/preuves/D357/`, section D357. |
 | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4, LES ÉCRANS DU PERSONNEL ET DU PIN (AUCUN CODE) », verbatim : `docs/preuves/D358/consigne.md`) et **CLOS (cadrage) le 22/11/2026**, lot **DOCUMENTAIRE** (il ne compte pas, D283 ; **aucune ligne de code, aucune migration, aucun contrat d'API neuf**) : **L36-4 se livre en CINQ lots d'écrans** — L36-4a le portillon par mot de passe, L36-4b le PIN et le verrouillage, L36-4c l'activation (la seule porte), L36-4d les capacités à l'écran, L36-4e la gestion des membres — **dans cet ordre, « la porte s'ouvre en dernier »**, plus un lot serveur à part (L36-3c : la fin de session à la déconnexion du compte commun et à la rotation du secret) ; tailles ESTIMÉES relatives à ADM-2 (1 556 lignes de production, 1 798 de tests, mesurées) ; constats de la mesure : l'app Pro ne sait rien du personnel (0 fichier sur 77), aucun écran n'allume la couche et aucune route ne l'éteint, `/auth/logout` ne ferme pas la session du personnel, « sans migration » pour la rotation cache une valeur manquante de `end_reason`, aucun fichier de design ; 17 modes de défaillance, 16 décisions de la session (S-294 à S-309, à ratifier), 5 questions à Ko ; S-283 à S-293 ratifiées par adoption ; C-1 juste (erreur du relecteur, nommée) ; réponse de Ko : fermer les sessions à la rotation, OUI ; compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; rang 61 EN ATTENTE DE CADRAGE DU RELECTEUR. `docs/preuves/D358/`, section D358. |
-| D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILLON DU PERSONNEL, PAR MOT DE PASSE », verbatim : `docs/preuves/D359/consigne.md`) et **CLOS SUR LE CODE le 26/11/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE TRENTE-NEUF → QUARANTE ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **le portillon du personnel dans `apps/pro` seulement** — `StaffLayerProvider` et `StaffGate` (dans `RequireProSession`, pour un PRO), K-17 lu par un PRO seul, UN interrupteur du 401 `STAFF_SESSION_REQUIRED` autour de `authedRequest` (aucun rejeu), un classement unique des erreurs (refus ≠ limite de débit ≠ panne), l'identification par mot de passe (K-15), **le secret rendu une fois sans jamais entrer dans le fournisseur**, le changement de mot de passe (K-18, obligatoire et volontaire), « Verrouiller » et « Quitter ce poste », **le brouillon du parcours sur place porteur de son propriétaire (compte, dernier membre actif, époque)**, la liste des salles retentée à l'ouverture du portillon (LA-14), 33 clés FR et AR ; **aucun écran n'allume la couche** (R-1), **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** (contrôle R-2 du harnais) ; décisions de la session **S-310 à S-320**, à ratifier ; S-294 à S-309 ratifiées par adoption ; réponses de Ko à Q1 à Q5 (Q1 (a)/(b), Q2 (a), Q3 (a), Q4 (a)/(b), Q5 (a)) et à LA-13 (UNE valeur de plus à `end_reason`, migration autorisée, **dans L36-3c**) ; les rouges ont précédé le premier commit de code (`a274a5b` avant `a8a7981`) ; `neutralize-r61.py` **99 sur 99** ; six portes à 0, deux passes e2e vertes de suite (112 passés + 1 ignoré) ; **rang suivant : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4b) ; ⚠ **les 33 clés arabes ne sont relues par personne** ; les scénarios de Ko du lot a sont **différés à la clôture du lot c** ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D359/`, section D359. |
+| D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILLON DU PERSONNEL, PAR MOT DE PASSE », verbatim : `docs/preuves/D359/consigne.md`) et **CLOS SUR LE CODE le 26/11/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE TRENTE-NEUF → QUARANTE ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **le portillon du personnel dans `apps/pro` seulement** — `StaffLayerProvider` et `StaffGate` (dans `RequireProSession`, pour un PRO), K-17 lu par un PRO seul, UN interrupteur du 401 `STAFF_SESSION_REQUIRED` autour de `authedRequest` (aucun rejeu), un classement unique des erreurs (refus ≠ limite de débit ≠ panne), l'identification par mot de passe (K-15), **le secret rendu une fois sans jamais entrer dans le fournisseur**, le changement de mot de passe (K-18, obligatoire et volontaire), « Verrouiller » et « Quitter ce poste », **le brouillon du parcours sur place porteur de son propriétaire (compte, dernier membre actif, époque)**, la liste des salles retentée à l'ouverture du portillon (LA-14), 33 clés FR et AR ; **aucun écran n'allume la couche** (R-1), **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** (contrôle R-2 du harnais) ; décisions de la session **S-310 à S-320**, à ratifier ⛔ *(D360 : RATIFIÉES par adoption)* ; S-294 à S-309 ratifiées par adoption ; réponses de Ko à Q1 à Q5 (Q1 (a)/(b), Q2 (a), Q3 (a), Q4 (a)/(b), Q5 (a)) et à LA-13 (UNE valeur de plus à `end_reason`, migration autorisée, **dans L36-3c**) ; les rouges ont précédé le premier commit de code (`a274a5b` avant `a8a7981`) ; `neutralize-r61.py` **99 sur 99** ; six portes à 0, deux passes e2e vertes de suite (112 passés + 1 ignoré) ; ~~**rang suivant : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D360 : PÉRIMÉ — rang 62 clos, « RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »)* (candidat : L36-4b) ; ⚠ **les 33 clés arabes ne sont relues par personne** ; les scénarios de Ko du lot a sont **différés à la clôture du lot c** ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D359/`, section D359. |
+| D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET LE VERROUILLAGE, À L'ÉCRAN », verbatim : `docs/preuves/D360/consigne.md`), **interrompu sur batterie le 26/11/2026** (arrêt propre, R-9 : note d'arrêt commitée, rien poussé), **repris le 28/11/2026 par la consigne de reprise de Ko après la réinitialisation de Windows** (le code de production préparé hors dépôt perdu, RÉÉCRIT après le commit des rouges ; la base de développement de Ko perdue), et **CLOS SUR LE CODE le 30/11/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE → QUARANTE ET UN ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **le PIN et le verrouillage dans `apps/pro` seulement** — le choix du membre parmi ceux reconnus sur ce poste, la règle de saisie du PIN (module pur, chiffres arabo-indiens convertis), le champ masqué, l'envoi unique, **la saisie vidée avant l'attente de K-23**, l'aide « trois essais » permanente sans décompte, le déblocage par le mot de passe, **l'écran de verrouillage en boîte modale**, **l'interrogation de K-17 toutes les 30 s et au retour de focus, seulement tant qu'un membre est identifié**, **un autre membre vu ou qui déverrouille trouve une saisie et un brouillon vides** (l'époque avance), le focus rendu, 13 clés FR et AR, trois limites du personnel par le levier `THROTTLE_*` existant dans l'e2e ; **aucun écran n'allume la couche** (R-1), **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** (contrôle R-2 du harnais) ; **la limite 2 du cadrage est JOUÉE** (la sonde contraire a rougi ; E-3 de `r62` joue ses deux bras) ; les rouges ont précédé le premier commit de code (`77dd30a` et `925a530` avant `dce6f39`) et, rejoués sur le poste réinstallé, donnent les 59 mêmes échecs ; S-310 à S-320 ratifiées par adoption ; règle permanente : tout harnais désigné par `lancer-touchees.py` est déclaré par son chemin complet dès sa désignation ; le nom d'utilisateur masqué dans toute pièce neuve ; décisions de la session **S-321 à S-332**, à ratifier ; `neutralize-r62.py` **69 sur 69** ; six portes à 0, deux passes e2e vertes de suite (117 passés + 1 ignoré) ; **rang suivant : « RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4c) ; ⚠ **les 13 clés arabes neuves ne sont relues par personne** ; la fenêtre d'ME-4 n'est pas fermée ; les scénarios de Ko des lots a et b sont **différés à la clôture du lot c** ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D360/`, section D360. |
