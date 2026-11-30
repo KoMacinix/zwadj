@@ -264,10 +264,10 @@ cible("D-2. ⛔ S-309 — `test-setup.ts` remplace un AUTRE module que la seule 
 
 # ── P — le FOURNISSEUR de l'état (`staff-layer-context.tsx`).
 cible("P-1. ⛔ S-295, D120 — une réponse de K-17 mal formée est lue « couche éteinte »", CONTEXTE,
-      'if (!isSessionState(dto)) {\n        dispatch({ type: "read-failed" });', 'if (!isSessionState(dto)) {\n        dispatch({ type: "read", dto: { enabled: false, member: null, knownMembers: [] } });',
+      '        if (!quiet) dispatch({ type: "read-failed" });\n        return;', '        if (!quiet) dispatch({ type: "read", dto: { enabled: false, member: null, knownMembers: [] } });\n        return;',
       {"contexte": "une réponse MAL FORMÉE (un faux client qui rend `undefined`) est une panne, jama"})
 cible("P-2. ⛔ S-295 — une PANNE de K-17 (la requête échoue) est lue « couche éteinte »", CONTEXTE,
-      '      if (!clock.isCurrent(ticket)) return;\n      dispatch({ type: "read-failed" });\n    } finally {', '      if (!clock.isCurrent(ticket)) return;\n      dispatch({ type: "read", dto: { enabled: false, member: null, knownMembers: [] } });\n    } finally {',
+      '      if (!clock.isCurrent(ticket)) return;\n      if (!quiet) dispatch({ type: "read-failed" });\n    } finally {', '      if (!clock.isCurrent(ticket)) return;\n      if (!quiet) dispatch({ type: "read", dto: { enabled: false, member: null, knownMembers: [] } });\n    } finally {',
       {"contexte": "l'état est « inconnu », pas « éteint » ; la garde reste fermée ; « réessayer » r"})
 cible("P-3. ⛔ ME-12 — une réponse de K-17 plus ancienne est appliquée", CONTEXTE,
       "if (!clock.isCurrent(ticket)) return;\n      if (!isSessionState(dto)) {", "if (false) return;\n      if (!isSessionState(dto)) {",
@@ -314,7 +314,7 @@ cible("G-5. ⛔ ME-3 — l'application verrouillée n'est plus INERTE (au clavie
       'style={{ display: open ? "contents" : "none" }} hidden={!open} inert={!open}>', 'style={{ display: open ? "contents" : "none" }} hidden={!open}>',
       {"garde": "l'application reste dans l'arbre mais n'est NI visible NI exposée : conteneur ma"})
 cible("G-6. ⛔ R-4, S-313 — l'époque n'est plus la clé du conteneur (un autre membre trouve la saisie du précédent)", GARDE,
-      '<div key={epoch} className="staff-app"', '<div className="staff-app"',
+      '<div key={epoch} ref={conteneur} className="staff-app"', '<div ref={conteneur} className="staff-app"',
       {"garde": "⛔ UN AUTRE membre qui s'identifie trouve l'application NEUVE : la saisie du préc"})
 cible("G-7. ⛔ S-311 — un refus DÉMONTE l'application (sa saisie est perdue)", GARDE,
       "{keepMounted ? (", "{open ? (",
