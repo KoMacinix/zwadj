@@ -114,3 +114,20 @@ docs/preuves/D361/outils/verser-pieces.py
 docs/preuves/D361/audit-secrets-d361b.txt
 docs/preuves/D361/tri-audit-d361b.txt
 ```
+
+### Extension 2 — la CORRECTION DÉCLARÉE d'un test après son rouge, et les pièces de CONSTRUCTION (le script qui a appliqué le code après les rouges, celui de la correction, le générateur de la liste arabe, la construction du harnais et sa découverte) ; SEULE dans son commit, AVANT le commit du code qui porte la correction
+
+`apps/pro/src/staff/staff-team-section.test.tsx` (déjà en section B) est CORRIGÉ après son rouge : `tsc` refusait quatre sites (TS2739, TS2345 : des utilisateurs de test de type `AuthenticatedProUser` passés au banc d'essai, qui attend un `AuthUserDTO`) ; vitest ne type pas. La correction est un TRANSTYPAGE (`as never`, patron de `staff-layer-context.test.tsx:49`) et un paramètre rendu facultatif : aucune assertion, aucune valeur ne change. Empreintes avant (celle que porte `rouges/rouge-pro.txt`) et après : dans `corrections-tests-apres-rouges.txt`. Les pièces ci-dessous entrent dans le commit final des pièces, couvertes par le dernier audit de secrets.
+
+```
+docs/preuves/D361/corrections-tests-apres-rouges.txt
+docs/preuves/D361/construction/appliquer-code.py
+docs/preuves/D361/construction/corriger-types-test.py
+docs/preuves/D361/arabe/generer-arabe.py
+docs/preuves/D361/neutralisation/construction/assembler-r63.py
+docs/preuves/D361/neutralisation/construction/r63-entete.py
+docs/preuves/D361/neutralisation/construction/r63-cibles.py
+docs/preuves/D361/neutralisation/construction/r63-cibles-sans-titres.py
+docs/preuves/D361/neutralisation/construction/remplir-titres.py
+docs/preuves/D361/neutralisation/construction/decouverte-unit.txt
+```
