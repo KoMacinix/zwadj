@@ -1,0 +1,266 @@
+# D360 — pièce « D361 — rouges, rouge-pro » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 5 occurrence(s) remplacée(s) sur 266 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 26126 octets, sha256 2c6a0c7b678b2b3adc96ae0e4c19d903c1ca8c5dcf671f1c4a78abb371b79041.
+⛔ PIÈCE MASQUÉE — D361 — rouges, rouge-pro. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 25366 octets, sha256 868977386fe090ffcb051bdd5a7096bf5a8e92e4d121ef8759d7247716c06a83. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D361 — rouge — famille « pro »
+# commande : C:\Program Files\nodejs\pnpm.CMD --filter @zwadj/pro exec vitest run src/staff/staff-team-section.test.tsx src/staff/staff-layer-context.test.tsx src/staff/staff-source-guard.test.ts
+# code de sortie : 1 ; durée : 13 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   5a064a274ef7ff25e5353609487d8bcd7a40127664379174ee9f0d8ea6dc34aa  apps/pro/src/staff/staff-layer-context.test.tsx
+#   e96d867eca15b72e8b86b374d03a191db4f47dfd6410e70348cdbf386fdd0606  apps/pro/src/staff/staff-source-guard.test.ts
+#   dcdd7cdea89cbc78590c87839da6a762f59935527741c5f1f036a5a49fd8b28a  apps/pro/src/staff/staff-team-section.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   329dc757e5c51cef3452e8c50afa1acba02305d4a310912a4d0e05f7393b143e  apps/pro/src/test-support/staff-doubles.ts
+#   c675c0461d2eb7db05c2f4da460f02c48e140fc1ad5d940cecc1696218a34774  apps/pro/src/test-support/staff-harness.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-source-guard.test.ts (38 tests | 4 failed) 629ms
+   ✓ le périmètre parcouru > les fichiers de production du personnel sont trouvés (le « 0 » d'une garde ne vaut rien sur zéro fichier) 4ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-default-client.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-entry-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-errors.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-gate.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-layer-context.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-layer-state.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-password-dialog.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-password-form.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-pin-input.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-pin-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-refusal.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-secret-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-shell.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > l'écran du secret n'importe AUCUN fournisseur, AUCUN crochet d'état ni de routage : il ne peut rien confier (ME-1) 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > ⛔ ni le fournisseur, ni la logique pure, ni la garde ne lisent `.pin` : le secret passe par l'APPELANT, jamais par leur état (ME-1) 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > aucun bouton « copier » ou « imprimer » : aucun libellé de ce genre dans les textes de l'écran du secret 0ms
+   ✓ S-297 — le navigateur ne mesure aucune durée d'inactivité > aucun fichier de l'app Pro n'importe une durée de `STAFF_LIMITS`, et le portillon n'arme aucune minuterie dans ce lot 9ms
+   ✓ ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > le fournisseur arme UN `setInterval`, désarmé par `clearInterval`, de période `STAFF_POLL_INTERVAL_MS` 1ms
+   ✓ ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > aucun fichier du personnel n'écrit la période (30 000, 30_000, 30 * 1000) : un seul endroit pour la valeur 4ms
+   ✓ ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > l'interrogation ne tourne que pour un membre identifié (`shouldPollStaff`) et lit la visibilité et le focus de la FENÊTRE 1ms
+   ✓ ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > le navigateur ne mesure toujours AUCUNE durée d'inactivité : ni `Date.now`, ni `performance.now`, ni `lastActivity` dans le dossier du personnel 4ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > le champ est un `password` NUMÉRIQUE, `autoComplete="off"`, de nom `staff-pin`, de gauche à droite 1ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ aucun `maxLength` : un collage long ne doit pas être rogné par le navigateur AVANT la règle de saisie (D325) 1ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ l'écran VIDE sa saisie AVANT d'attendre la réponse (le champ contrôlé de React recopie sa valeur dans l'attribut du document, LB-19) 1ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ l'envoi est à VOL UNIQUE : un drapeau de référence lu avant tout appel 1ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > la longueur du PIN vient de `@zwadj/types` : aucun 4 écrit dans la règle de saisie 1ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > l'écran du PIN ne lit pas `.pin` d'une réponse : K-23 n'en rend jamais 1ms
+   ✓ S-294 — le montage > `StaffLayerProvider` est monté sous `AuthProvider` et AU-DESSUS de `VenueProvider`, de `ProVenuesProvider` et du brouillon 2ms
+   ✓ S-294 — le montage > le portillon se pose dans `RequireProSession`, APRÈS le refus d'un autre rôle : pour un PRO seulement 5ms
+   ✓ S-294 — le montage > `RequireAdminSession` ne passe PAS par le portillon (DR5 : « le garde ne s'applique pas à ADMIN ») 4ms
+   ✓ S-294 — le montage > le menu de compte lit l'état du portillon (un seul endroit pour savoir si la couche est active) 7ms
+   ✓ D128 — UN endroit pour l'interrupteur de 401 > seul `auth-context.tsx` enveloppe `authedRequest` ; aucun autre fichier du Pro ne lit `STAFF_SESSION_REQUIRED` 89ms
+   × ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > le fichier de la section « Équipe » est dans le périmètre des gardes du personnel (aucun stockage, aucune adresse, aucune minuterie pour lui non plus) 8ms
+     → expected false to be true // Object.is equality
+   × ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > UN SEUL fichier de production appelle K-14 sur le client du personnel : le fournisseur ; UN SEUL appelle l'`activate` du fournisseur : la section « Équipe » 387ms
+     → expected [] to deeply equal [ 'staff/staff-layer-context.tsx' ]
+   ✓ ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > aucun autre fichier de production ne construit un client du personnel (un second client pourrait appeler K-14 sans passer par la porte) 82ms
+   × ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ la porte n'est offerte qu'à un e-mail DIT vérifié : `emailVerified === true`, jamais une négation (un champ absent n'ouvre rien) 1ms
+     → ENOENT: no such file or directory, open 'C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-team-section.tsx'
+   × ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ le fournisseur rend la réponse de K-14 telle quelle à l'appelant : il ne la lit pas (`.pin`, déjà gardé plus haut) et ne la confie à aucun état 1ms
+     → expected -1 to be greater than -1
+stdout | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-layer-context.test.tsx (28 tests | 4 failed) 1984ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée 88ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115) 93ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > l'état est « inconnu », pas « éteint » ; la garde reste fermée ; « réessayer » relit 63ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > une réponse MAL FORMÉE (un faux client qui rend `undefined`) est une panne, jamais une couche éteinte (D120, D133) 48ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > un 5xx de K-17 est une panne aussi, et un 401 `UNAUTHENTICATED` (impossible : K-17 ne refuse jamais) de même 121ms
+   ✓ ME-12 — une réponse plus ancienne ne l'emporte jamais sur une plus récente > la première lecture de K-17, retenue, revient APRÈS la connexion : elle est jetée, le membre reste adopté 121ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > la connexion rend le PIN à l'APPELANT et ne change aucun état ; l'adoption suit l'acquittement 50ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > ⛔ rien de ce que le fournisseur expose, ni rien du document, ne contient le PIN — AVANT comme APRÈS l'adoption (le test est CALIBRÉ : il le voit quand il y est) 62ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre PAS la garde (LA-19) 78ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'état à « entrée » (jamais « inconnu ») et K-17 est relu UNE fois de plus 62ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > un 401 passager (la session vit encore) : on retrouve l'application, sans rien démonter de plus 47ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la couche allumée depuis un autre poste pendant une session « éteinte » : l'état passe à « entrée », pas à « éteint » ni « inconnu » (ME-13) 47ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > jamais une boucle : un refus qui arrive PENDANT une lecture n'en déclenche pas une autre 119ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > « Verrouiller » appelle K-16, passe à « entrée » et le membre ne revient pas tout seul 84ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la session ne la rouvre pas 84ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ « Quitter ce poste » : K-16 d'ABORD, la déconnexion du compte ENSUITE (ME-15) 87ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > un K-16 en échec est IGNORÉ : la déconnexion du compte a lieu quand même 65ms
+   ✓ un changement de compte repart de zéro (LA-23) > après la déconnexion du compte, l'état est « inactif » et K-17 n'est pas relu 34ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > la couche éteinte s'ouvre : « éteint », sans promesse ni autre appel 32ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > une valeur directe MAL FORMÉE est une panne, jamais une couche éteinte 44ms
+   ✓ rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > un PIN juste : K-23 reçoit le membre et le PIN, le membre est ADOPTÉ (phase « actif »), la réponse est le MEMBRE — jamais un PIN 44ms
+   ✓ rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > un PIN refusé : l'erreur est RELANCÉE à l'appelant, aucun membre n'est adopté, la phase ne bouge pas 44ms
+   ✓ rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > ⛔ une réponse sans membre (proxy, faux client) est une ERREUR, jamais une ouverture 47ms
+   ✓ rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > `locked` et `lastMember` : verrouillé APRÈS avoir été actif, le membre qui l'était est nommé ; à froid, rien n'est verrouillé 85ms
+   × rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > `activate` rend { membre, PIN } à l'appelant et ne change AUCUN état ; la couche ne s'ouvre qu'à l'adoption 58ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ un 409 « déjà activée » : l'erreur est RELANCÉE à l'appelant ET K-17 est relu (une autre fenêtre l'a fait) — l'écran se couvre 120ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ une lecture de K-17 qui arrive pendant que le PIN de l'activation est à l'écran ne rouvre PAS la garde (la retenue de LA-19, étendue à K-14) 75ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > un autre refus (403 e-mail non vérifié, panne) est relancé SANS relecture de K-17 ni changement d'état 75ms
+     → expected 'undefined' to be 'function' // Object.is equality
+
+ Test Files  3 failed (3)
+      Tests  8 failed | 58 passed (66)
+   Start at  11:18:20
+   Duration  9.02s (transform 1.91s, setup 1.42s, collect 3.46s, tests 2.61s, environment 6.75s, prepare 1.22s)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-team-section.test.tsx src/staff/staff-layer-context.test.tsx src/staff/staff-source-guard.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx [ src/staff/staff-team-section.test.tsx ]
+Error: Failed to resolve import "./staff-team-section" from "src/staff/staff-team-section.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-team-section.test.tsx:20:84
+  11 |  import { renderStaffApp, settled } from "../test-support/staff-harness";
+  12 |  import { useStaffLayer } from "./staff-layer-context";
+  13 |  import { ACCOUNT_EMAIL_SECTION_ID, ACCOUNT_TEAM_SECTION_ID, StaffTeamSection } from "./staff-team-section";
+     |                                                                                       ^
+  14 |  const FR = messages.fr;
+  15 |  const T = FR.staff.ui;
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > `activate` rend { membre, PIN } à l'appelant et ne change AUCUN état ; la couche ne s'ouvre qu'à l'adoption
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ src/staff/staff-layer-context.test.tsx:379:35
+    377|     renderStaffApp({ staff, app: <Probe />, gated: false });
+    378|     await waitFor(() => expect(phase()).toBe("off"));
+    379|     expect(typeof layer.activate).toBe("function");
+       |                                   ^
+    380|     let resultat!: Awaited<ReturnType<StaffLayerValue["activate"]>>;
+    381|     await act(async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ un 409 « déjà activée » : l'erreur est RELANCÉE à l'appelant ET K-17 est relu (une autre fenêtre l'a fait) — l'écran se couvre
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ src/staff/staff-layer-context.test.tsx:401:35
+    399|     await waitFor(() => expect(phase()).toBe("off"));
+    400|     await settled(staff);
+    401|     expect(typeof layer.activate).toBe("function");
+       |                                   ^
+    402|     staff.actElsewhere((s) => (s.enabled = true));
+    403|     const avant = staff.count("session");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ une lecture de K-17 qui arrive pendant que le PIN de l'activation est à l'écran ne rouvre PAS la garde (la retenue de LA-19, étendue à K-14)
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ src/staff/staff-layer-context.test.tsx:418:35
+    416|     renderStaffApp({ staff, app: <Probe />, gated: false, auth: { auth…
+    417|     await waitFor(() => expect(phase()).toBe("off"));
+    418|     expect(typeof layer.activate).toBe("function");
+       |                                   ^
+    419|     await act(async () => {
+    420|       await layer.activate({ accountName: "Responsable", password: "Mo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > un autre refus (403 e-mail non vérifié, panne) est relancé SANS relecture de K-17 ni changement d'état
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ src/staff/staff-layer-context.test.tsx:439:37
+    437|       await waitFor(() => expect(phase()).toBe("off"));
+    438|       await settled(staff);
+    439|       expect(typeof layer.activate).toBe("function");
+       |                                     ^
+    440|       const avant = staff.count("session");
+    441|       let erreur: unknown = null;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > le fichier de la section « Équipe » est dans le périmètre des gardes du personnel (aucun stockage, aucune adresse, aucune minuterie pour lui non plus)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-source-guard.test.ts:191:74
+    189|       .filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.(ts|tsx)$/.tes…
+    190|   it("le fichier de la section « Équipe » est dans le périmètre des ga…
+    191|     expect(fichiersDuPersonnel.includes("staff/staff-team-section.tsx"…
+       |                                                                          ^
+    192|   });
+    193|   it("UN SEUL fichier de production appelle K-14 sur le client du pers…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > UN SEUL fichier de production appelle K-14 sur le client du personnel : le fournisseur ; UN SEUL appelle l'`activate` du fournisseur : la section « Équipe »
+AssertionError: expected [] to deeply equal [ 'staff/staff-layer-context.tsx' ]
+
+- Expected
++ Received
+
+- [
+-   "staff/staff-layer-context.tsx",
+- ]
++ []
+
+ ❯ src/staff/staff-source-guard.test.ts:199:31
+    197|     const appellentLeFournisseur = tous.filter((f) => /\blayer\.activa…
+    198|     const toutAppel = tous.filter((f) => /\.activate\(/.test(sansComme…
+    199|     expect(appellentLeClient).toEqual(["staff/staff-layer-context.tsx"…
+       |                               ^
+    200|     expect(appellentLeFournisseur).toEqual(["staff/staff-team-section.…
+    201|     expect(toutAppel.sort()).toEqual(["staff/staff-layer-context.tsx",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ la porte n'est offerte qu'à un e-mail DIT vérifié : `emailVerified === true`, jamais une négation (un champ absent n'ouvre rien)
+Error: ENOENT: no such file or directory, open 'C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-team-section.tsx'
+ ❯ lire src/staff/staff-source-guard.test.ts:12:34
+     10| 
+     11| const SRC = resolve(__dirname, "..");
+     12| const lire = (chemin: string) => readFileSync(resolve(SRC, chemin), "u…
+       |                                  ^
+     13| const sansCommentaires = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g,…
+     14| 
+ ❯ src/staff/staff-source-guard.test.ts:208:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ le fournisseur rend la réponse de K-14 telle quelle à l'appelant : il ne la lit pas (`.pin`, déjà gardé plus haut) et ne la confie à aucun état
+AssertionError: expected -1 to be greater than -1
+ ❯ src/staff/staff-source-guard.test.ts:215:19
+    213|     const source = sansCommentaires(lire("staff/staff-layer-context.ts…
+    214|     const debut = source.indexOf("const activate = useCallback(");
+    215|     expect(debut).toBeGreaterThan(-1);
+       |                   ^
+    216|     // le corps de `activate` : de sa déclaration jusqu'au `useCallbac…
+    217|     const suivant = source.indexOf("useCallback(", debut + "const acti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+

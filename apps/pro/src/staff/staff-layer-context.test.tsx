@@ -370,3 +370,85 @@ describe("rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entr
     expect(layer.locked).toBe(false);
   });
 });
+
+describe("rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1)", () => {
+  it("`activate` rend { membre, PIN } à l'appelant et ne change AUCUN état ; la couche ne s'ouvre qu'à l'adoption", async () => {
+    const staff = makeStaffServerDouble({ enabled: false });
+    renderStaffApp({ staff, app: <Probe />, gated: false });
+    await waitFor(() => expect(phase()).toBe("off"));
+    expect(typeof layer.activate).toBe("function");
+    let resultat!: Awaited<ReturnType<StaffLayerValue["activate"]>>;
+    await act(async () => {
+      resultat = await layer.activate({ accountName: "Responsable", password: "Mot-de-passe-test-1" });
+    });
+    expect(resultat.pin).toBe(FAKE_PIN);
+    expect(resultat.member.accountName).toBe("Responsable");
+    // le serveur a allumé la couche ; l'écran, lui, n'a encore rien changé
+    expect(staff.enabled).toBe(true);
+    expect(phase()).toBe("off");
+    expect(layer.member).toBeNull();
+    expect(containsSecret(layer, FAKE_PIN)).toBe(false);
+    await act(async () => layer.adopt(resultat.member));
+    await waitFor(() => expect(phase()).toBe("active"));
+    expect(layer.member?.id).toBe(resultat.member.id);
+    expect(containsSecret(layer, FAKE_PIN)).toBe(false);
+  });
+  it("⛔ un 409 « déjà activée » : l'erreur est RELANCÉE à l'appelant ET K-17 est relu (une autre fenêtre l'a fait) — l'écran se couvre", async () => {
+    const staff = makeStaffServerDouble({ enabled: false });
+    renderStaffApp({ staff, app: <Probe />, gated: false });
+    await waitFor(() => expect(phase()).toBe("off"));
+    await settled(staff);
+    expect(typeof layer.activate).toBe("function");
+    staff.actElsewhere((s) => (s.enabled = true));
+    const avant = staff.count("session");
+    let erreur: unknown = null;
+    await act(async () => {
+      erreur = await layer
+        .activate({ accountName: "Responsable", password: "Mot-de-passe-test-1" })
+        .catch((e: unknown) => e);
+    });
+    expect((erreur as { code?: unknown } | null)?.code).toBe(StaffErrorCode.STAFF_ALREADY_ACTIVATED);
+    await waitFor(() => expect(staff.count("session")).toBe(avant + 1));
+    await waitFor(() => expect(phase()).toBe("entry"));
+  });
+  it("⛔ une lecture de K-17 qui arrive pendant que le PIN de l'activation est à l'écran ne rouvre PAS la garde (la retenue de LA-19, étendue à K-14)", async () => {
+    const staff = makeStaffServerDouble({ enabled: false });
+    renderStaffApp({ staff, app: <Probe />, gated: false, auth: { authedRequest: vi.fn().mockRejectedValue(refus()) } });
+    await waitFor(() => expect(phase()).toBe("off"));
+    expect(typeof layer.activate).toBe("function");
+    await act(async () => {
+      await layer.activate({ accountName: "Responsable", password: "Mot-de-passe-test-1" });
+    });
+    // un refus passager déclenche une relecture, qui VOIT le Manager (sa session vient de s'ouvrir) : tant que le PIN n'est pas acquitté, la garde reste fermée et personne n'est adopté
+    const avant = staff.count("session");
+    await act(async () => {
+      await auth.api.authedRequest("/pro/venues").catch(() => undefined);
+      await new Promise<void>((resolve) => setTimeout(resolve, 20));
+    });
+    expect(staff.count("session")).toBe(avant + 1);
+    expect(layer.gateOpen).toBe(false);
+    expect(layer.member).toBeNull();
+  });
+  it("un autre refus (403 e-mail non vérifié, panne) est relancé SANS relecture de K-17 ni changement d'état", async () => {
+    for (const verifie of [false, true]) {
+      const staff = makeStaffServerDouble({ enabled: false, emailVerified: verifie });
+      if (verifie) staff.failNext("activate", new NetworkError());
+      renderStaffApp({ staff, app: <Probe />, gated: false });
+      await waitFor(() => expect(phase()).toBe("off"));
+      await settled(staff);
+      expect(typeof layer.activate).toBe("function");
+      const avant = staff.count("session");
+      let erreur: unknown = null;
+      await act(async () => {
+        erreur = await layer
+          .activate({ accountName: "Responsable", password: "Mot-de-passe-test-1" })
+          .catch((e: unknown) => e);
+      });
+      expect(erreur instanceof Error).toBe(true);
+      await new Promise<void>((resolve) => setTimeout(resolve, 30));
+      expect(staff.count("session")).toBe(avant);
+      expect(phase()).toBe("off");
+      cleanup();
+    }
+  });
+});

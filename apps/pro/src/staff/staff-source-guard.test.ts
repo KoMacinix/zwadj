@@ -181,3 +181,43 @@ describe("D128 — UN endroit pour l'interrupteur de 401", () => {
     expect(/observeStaffRefusals/.test(sansCommentaires(lire("auth/auth-context.tsx")))).toBe(true);
   });
 });
+
+describe("⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran)", () => {
+  const production = () =>
+    readdirSync(SRC, { recursive: true, encoding: "utf8" })
+      .map((f) => f.replace(/\\/g, "/"))
+      .filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.(ts|tsx)$/.test(f) && !f.startsWith("test-support/"));
+  it("le fichier de la section « Équipe » est dans le périmètre des gardes du personnel (aucun stockage, aucune adresse, aucune minuterie pour lui non plus)", () => {
+    expect(fichiersDuPersonnel.includes("staff/staff-team-section.tsx")).toBe(true);
+  });
+  it("UN SEUL fichier de production appelle K-14 sur le client du personnel : le fournisseur ; UN SEUL appelle l'`activate` du fournisseur : la section « Équipe »", () => {
+    const tous = production();
+    expect(tous.length).toBeGreaterThan(60);
+    const appellentLeClient = tous.filter((f) => /\bstaff\.activate\(/.test(sansCommentaires(lire(f))));
+    const appellentLeFournisseur = tous.filter((f) => /\blayer\.activate\(/.test(sansCommentaires(lire(f))));
+    const toutAppel = tous.filter((f) => /\.activate\(/.test(sansCommentaires(lire(f))));
+    expect(appellentLeClient).toEqual(["staff/staff-layer-context.tsx"]);
+    expect(appellentLeFournisseur).toEqual(["staff/staff-team-section.tsx"]);
+    expect(toutAppel.sort()).toEqual(["staff/staff-layer-context.tsx", "staff/staff-team-section.tsx"]);
+  });
+  it("aucun autre fichier de production ne construit un client du personnel (un second client pourrait appeler K-14 sans passer par la porte)", () => {
+    const construisent = production().filter((f) => /\bcreateStaffClient\(/.test(sansCommentaires(lire(f))));
+    expect(construisent).toEqual(["staff/staff-default-client.ts"]);
+  });
+  it("⛔ la porte n'est offerte qu'à un e-mail DIT vérifié : `emailVerified === true`, jamais une négation (un champ absent n'ouvre rien)", () => {
+    const source = sansCommentaires(lire("staff/staff-team-section.tsx"));
+    expect(/emailVerified\s*===\s*true/.test(source)).toBe(true);
+    expect(/!\s*user\??\.emailVerified|emailVerified\s*!==\s*false|emailVerified\s*\?\?\s*true/.test(source)).toBe(false);
+  });
+  it("⛔ le fournisseur rend la réponse de K-14 telle quelle à l'appelant : il ne la lit pas (`.pin`, déjà gardé plus haut) et ne la confie à aucun état", () => {
+    const source = sansCommentaires(lire("staff/staff-layer-context.tsx"));
+    const debut = source.indexOf("const activate = useCallback(");
+    expect(debut).toBeGreaterThan(-1);
+    // le corps de `activate` : de sa déclaration jusqu'au `useCallback(` suivant
+    const suivant = source.indexOf("useCallback(", debut + "const activate = useCallback(".length);
+    expect(suivant).toBeGreaterThan(debut);
+    const corps = source.slice(debut, suivant);
+    expect(/return await staff\.activate\(input\)/.test(corps)).toBe(true);
+    expect(/dispatch\(/.test(corps)).toBe(false);
+  });
+});

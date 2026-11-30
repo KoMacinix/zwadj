@@ -1,0 +1,28 @@
+calibration du lecteur (cinq bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D361/rouges/rouge-pro.txt — 266 lignes parcourues, 9 échec(s) lu(s)
+  résumé de l'outil : Test Files  3 failed (3)
+  résumé de l'outil : Tests  8 failed | 58 passed (66)
+  [collecte (fichier tombé)] src/staff/staff-team-section.test.tsx [ src/staff/staff-team-section.test.tsx ]
+  [AssertionError] src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > `activate` rend { membre, PI
+  [AssertionError] src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ un 409 « déjà activée » : 
+  [AssertionError] src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ une lecture de K-17 qui ar
+  [AssertionError] src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > un autre refus (403 e-mail n
+  [AssertionError] src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > le fichier de la section « Équi
+  [AssertionError] src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > UN SEUL fichier de production a
+  [erreur de fichier (ENOENT)] src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ la porte n'est offerte qu'à u
+  [AssertionError] src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ le fournisseur rend la répons
+  ventilation : {'collecte (fichier tombé)': 1, 'AssertionError': 7, 'erreur de fichier (ENOENT)': 1}
+
+docs/preuves/D361/rouges/rouge-e2e.txt — 528 lignes parcourues, 2 échec(s) lu(s)
+  résumé de l'outil : 2 failed
+  résumé de l'outil : 1 passed (3.4m)
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r63-activation-equipe.e2e.ts:61:5 › E-1 — le chemin réel : l'avertissement, la confirmation, le PIN UNE fois et nulle part ensuite, l'application entiè
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r63-activation-equipe.e2e.ts:170:5 › E-2 — un pro dont l'e-mail n'est PAS vérifié : la carte renvoie vers la section e-mail ; ni formulaire, ni bouton 
+  ventilation : {'web-first expiré (attendu et reçu lus : morsure, D323)': 2}

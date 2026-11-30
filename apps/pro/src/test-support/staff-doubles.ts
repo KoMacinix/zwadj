@@ -64,6 +64,8 @@ export interface StaffServerDouble {
   knownIds: string[];
   /** Le membre dont la session est ouverte (le cookie de session), ou `null`. */
   sessionMemberId: string | null;
+  /** Rang 63 (D361) — l'e-mail du compte de la salle est-il vérifié ? K-14 le relit AU SERVEUR (403 `STAFF_EMAIL_NOT_VERIFIED` sinon), quoi que l'écran ait cru. */
+  emailVerified: boolean;
   /** Change le serveur SANS passer par le client. */
   actElsewhere(change: (s: StaffServerDouble) => void): void;
   /** Retient la PROCHAINE réponse de `method` ; rend la fonction qui la relâche. */
@@ -78,7 +80,7 @@ export interface StaffServerDouble {
   guardedCall<T>(result: T): Promise<T>;
 }
 
-export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeMember[]; knownIds?: string[]; sessionMemberId?: string | null } = {}): StaffServerDouble {
+export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeMember[]; knownIds?: string[]; sessionMemberId?: string | null; emailVerified?: boolean } = {}): StaffServerDouble {
   const calls: unknown[][] = [];
   const failures = new Map<StaffMethod, Error>();
   const gates = new Map<StaffMethod, Promise<void>>();
@@ -89,6 +91,7 @@ export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeM
     members: [...(init.members ?? [])],
     knownIds: [...(init.knownIds ?? [])],
     sessionMemberId: init.sessionMemberId ?? null,
+    emailVerified: init.emailVerified ?? true,
     calls,
     count: (method) => calls.filter((c) => c[0] === method).length,
     actElsewhere: (change) => change(double),
@@ -130,7 +133,7 @@ export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeM
   const credentialsRefused = () => new ApiError(401, StaffErrorCode.STAFF_INVALID_CREDENTIALS, STAFF_ERROR_MESSAGE_KEYS.STAFF_INVALID_CREDENTIALS);
   const notUsed = (method: StaffMethod) => vi.fn(async () => {
     calls.push([method]);
-    throw new Error(`StaffClient.${method} n'est pas utilisé par L36-4a ni par L36-4b.`);
+    throw new Error(`StaffClient.${method} n'est pas utilisé par les lots L36-4a à L36-4c.`);
   });
 
   double.client = {
@@ -192,7 +195,19 @@ export function makeStaffServerDouble(init: { enabled?: boolean; members?: FakeM
         m.hasPin = true;
         return { member: dto(m), pin };
       }),
-    activate: notUsed("activate"),
+    // Rang 63 (D361) — K-14, dans l'ORDRE du serveur (`staff-store.prisma.ts`, `activate`) : l'e-mail d'abord (403), puis le drapeau en check-and-set (409 si déjà allumé), puis le Manager, son appareil et sa session — tout
+    // n'existe qu'À LA RÉPONSE (le patron `write`). Le PIN est rendu UNE fois, dans la réponse ; `session()` ne le rend jamais.
+    activate: (input) =>
+      write("activate", [input], () => {
+        if (!double.emailVerified) throw new ApiError(403, StaffErrorCode.STAFF_EMAIL_NOT_VERIFIED, STAFF_ERROR_MESSAGE_KEYS.STAFF_EMAIL_NOT_VERIFIED);
+        if (double.enabled) throw new ApiError(409, StaffErrorCode.STAFF_ALREADY_ACTIVATED, STAFF_ERROR_MESSAGE_KEYS.STAFF_ALREADY_ACTIVATED);
+        const m = aMember({ accountName: input.accountName, password: input.password, role: "MANAGER", hasPin: true, pin: FAKE_PIN });
+        double.members.push(m);
+        double.enabled = true;
+        double.sessionMemberId = m.id;
+        if (!double.knownIds.includes(m.id)) double.knownIds.push(m.id);
+        return { member: dto(m), pin: m.pin };
+      }),
     listMembers: notUsed("listMembers"),
     createMember: notUsed("createMember"),
     resetMemberPassword: notUsed("resetMemberPassword"),
