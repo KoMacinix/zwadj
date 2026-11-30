@@ -98,3 +98,19 @@ AGENTS.md
 Aucun fichier d'`apps/api/`, d'`apps/client/` (sauf la condition ci-dessus : une garde de source du Client qui lit le Pro), de `packages/api-client/`, de `packages/types/`, de `packages/ui/`, aucune migration, aucun `.env`, aucun écran qui crée un employé (lot e), aucun écran qui cache une entrée de navigation selon le rôle (lot d), aucune correction de ME-15 (L36-3c, côté serveur). Si l'un d'eux devient nécessaire : **arrêt**, extension de cette table dans un commit propre, ou rapport.
 
 ## Extensions de la table
+
+### Extension 1 — les pièces des ROUGES (sorties brutes MASQUÉES, scripts de jeu et de lecture, lecture versée et lecture écrite), l'outil qui verse une sortie brute masquée, et le deuxième audit de secrets qui couvrira ces pièces avant leur commit ; SEULE dans son commit, AVANT les pièces qu'elle couvre
+
+Les tests du lot (section B) entrent dans LE MÊME commit que ces pièces, ANTÉRIEUR au premier commit de code (D334, item 5).
+
+```
+docs/preuves/D361/rouges/jouer-rouges.py
+docs/preuves/D361/rouges/lire-rouges.py
+docs/preuves/D361/rouges/rouge-pro.txt
+docs/preuves/D361/rouges/rouge-e2e.txt
+docs/preuves/D361/rouges/lecture-rouges.txt
+docs/preuves/D361/rouges/lecture-des-rouges.md
+docs/preuves/D361/outils/verser-pieces.py
+docs/preuves/D361/audit-secrets-d361b.txt
+docs/preuves/D361/tri-audit-d361b.txt
+```
