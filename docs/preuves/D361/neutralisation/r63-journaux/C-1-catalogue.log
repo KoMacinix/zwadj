@@ -1,0 +1,98 @@
+# D360 — pièce « D361 — journal C-1-catalogue.log de neutralize-r63.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 98 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5244 octets, sha256 4766774d61eef47a74d245e9b39aea6de06937af8a84def7fd1d2b8f328378d0.
+⛔ PIÈCE MASQUÉE — D361 — journal C-1-catalogue.log de neutralize-r63.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4456 octets, sha256 4dfa395b7acefe768d685c233bfda7d1ae7e973ba328e4982ba041742b9d4546. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-catalog.test.ts (8 tests | 3 failed) 16ms
+   ✓ les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290) 1ms
+   × les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE 6ms
+     → expected [ 'staff.ui.team.confirmCta' ] to deeply equal []
+   ✓ les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte) 0ms
+   × les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité) 1ms
+     → expected [ 'staff.ui.entry.accountName', …(66) ] to deeply equal [ 'staff.ui.entry.accountName', …(66) ]
+   × la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite) 3ms
+     → expected 0 to be greater than 0
+   ✓ la forme des textes > chaque texte arabe est écrit en lettres arabes 1ms
+   ✓ la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés 1ms
+   ✓ la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302) 1ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  12:29:04
+   Duration  1.18s (transform 196ms, setup 127ms, collect 272ms, tests 16ms, environment 471ms, prepare 96ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-catalog.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE
+AssertionError: expected [ 'staff.ui.team.confirmCta' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "staff.ui.team.confirmCta",
++ ]
+
+ ❯ src/staff/staff-catalog.test.ts:57:24
+     55|     nonVide();
+     56|     const manquantes = [...utilisees].filter((k) => !fr.has(k) || !ar.…
+     57|     expect(manquantes).toEqual([]);
+       |                        ^
+     58|   });
+     59|   it("⛔ chaque clé du catalogue est UTILISÉE par une source (aucune cl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité)
+AssertionError: expected [ 'staff.ui.entry.accountName', …(66) ] to deeply equal [ 'staff.ui.entry.accountName', …(66) ]
+
+- Expected
++ Received
+
+@@ -48,11 +48,11 @@
+    "staff.ui.team.cancel",
+    "staff.ui.team.changesAccount",
+    "staff.ui.team.changesManager",
+    "staff.ui.team.changesPin",
+    "staff.ui.team.confirmBody",
+-   "staff.ui.team.confirmCta",
++   "staff.ui.team.confirmCtaRetiree",
+    "staff.ui.team.confirmTitle",
+    "staff.ui.team.confirmation",
+    "staff.ui.team.emailLink",
+    "staff.ui.team.emailRequired",
+    "staff.ui.team.formIntro",
+
+ ❯ src/staff/staff-catalog.test.ts:66:35
+     64|   it("les deux catalogues portent EXACTEMENT les mêmes clés (parité)",…
+     65|     nonVide();
+     66|     expect([...ar.keys()].sort()).toEqual([...fr.keys()].sort());
+       |                                   ^
+     67|   });
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+AssertionError: expected 0 to be greater than 0
+ ❯ src/staff/staff-catalog.test.ts:75:45
+     73|     for (const [k, v] of fr) {
+     74|       expect(v.trim().length > 0).toBe(true);
+     75|       expect(ar.get(k)?.trim().length ?? 0).toBeGreaterThan(0);
+       |                                             ^
+     76|       expect(ar.get(k)).not.toBe(v);
+     77|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

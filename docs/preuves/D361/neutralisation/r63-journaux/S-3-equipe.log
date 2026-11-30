@@ -1,0 +1,4101 @@
+# D360 — pièce « D361 — journal S-3-equipe.log de neutralize-r63.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 4101 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 117383 octets, sha256 fa4b930fd3b6926bf34f4e0298c473aa4ec77ebb09a4b7feaa7dd711230f3722.
+⛔ PIÈCE MASQUÉE — D361 — journal S-3-equipe.log de neutralize-r63.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 116596 octets, sha256 782cb2e0224e906c2709c243fc248722908c69d286261928c306049eeb85442b. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-team-section.test.tsx (24 tests | 15 failed) 16515ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337) 127ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > « Mettre en place l'équipe » ouvre le formulaire : des libellés DISTINCTS de ceux du changement de mot de passe et de la connexion du personnel (LC-16, ME-11) 30ms
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT que cela ne se défait pas et nomme le responsable (S-337) 1084ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_7_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_7_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Annuler » dans la boîte : aucun appel, la couche reste éteinte 1059ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_c_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_c_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ refusés À L'ÉCRAN, sans boîte ni appel : une confirmation qui ne correspond pas, un nom trop court, un mot de passe sans chiffre (le contrat `staffActivateSchema`, importé) 109ms
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Confirmer » : K-14 reçoit EXACTEMENT le nom et le mot de passe — ni la confirmation, ni un rôle 1060ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_m_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_m_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ le PIN du Manager est montré UNE fois, un seul bouton ; à l'acquittement il disparaît du document et le Manager est ADOPTÉ (la carte « équipe activée » à son nom) 1091ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_r_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_r_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose ne le contient (le détecteur est CALIBRÉ) 1041ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_10_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_10_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ S-335 — la section disparaît pendant que le PIN est affiché (on quitte la page) : cela VAUT acquittement — le Manager est adopté, le PIN n'est plus nulle part 1057ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <button
+        type="button"
+      >
+        quitter la page
+      </button>
+      <section
+        aria-labelledby="_r_15_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_15_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel 1059ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1a_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1a_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1c_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_1c_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1d_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1d_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1e_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1e_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            disabled=""
+            type="submit"
+          >
+            Mise en place…
+          </button>
+          <button
+            class="btn btn-ghost"
+            disabled=""
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 409 déjà activée : son message, aucun PIN, aucun membre adopté 1060ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1f_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1f_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            La gestion du personnel est déjà activée pour cette salle.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1h_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_1h_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1i_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1i_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1j_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1j_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 403 e-mail non vérifié au serveur : son message, aucun PIN, aucun membre adopté 1064ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1k_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1k_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Vérifiez votre adresse e-mail avant d'activer la gestion du personnel.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1m_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_1m_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1n_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1n_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1o_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1o_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 400 mot de passe trop courant : son message, aucun PIN, aucun membre adopté 1062ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1p_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1p_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Ce mot de passe est trop courant : choisissez-en un autre.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1r_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_1r_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1s_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1s_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1t_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1t_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 429 limite de débit : son message, aucun PIN, aucun membre adopté 1060ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1u_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1u_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Trop de tentatives. Réessayez dans quelques minutes.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_20_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_20_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_21_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_21_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_22_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_22_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > panne réseau : son message, aucun PIN, aucun membre adopté 1067ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_23_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_23_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Service momentanément indisponible. Réessayez.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_25_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_25_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_26_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_26_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_27_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_27_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 500 : son message, aucun PIN, aucun membre adopté 1052ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_28_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_28_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Service momentanément indisponible. Réessayez.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2a_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_2a_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2b_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_2b_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2c_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_2c_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > les messages d'un refus, d'une limite et d'une panne sont DISTINCTS les uns des autres 0ms
+   × un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > la couche allumée ailleurs pendant la saisie : le refus s'affiche, K-17 est relu UNE fois de plus, et la garde couvre l'application 1114ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <p
+          data-testid="phase"
+        >
+          entry
+        </p>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_2i_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_2i_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_2j_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_2j_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17 1085ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_2k_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_2k_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Ce mot de passe est trop courant : choisissez-en un autre.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2m_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_2m_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2n_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_2n_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2o_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_2o_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > ⛔ la carte renvoie vers la section e-mail : ni formulaire, ni bouton de mise en place, aucun appel à K-14 77ms
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > ⛔ un compte dont la vérification n'est pas dite VRAIE (champ absent) n'a pas la porte : `=== true`, jamais `!== false` 27ms
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > dans la page Compte, l'ancre vise bien la section e-mail (son titre y est) 34ms
+   ✓ couche allumée > le Manager identifié voit « équipe activée » à son nom ; aucun formulaire, aucun bouton de mise en place 19ms
+   ✓ couche allumée > ⛔ un EMPLOYÉ ne voit RIEN de la section (P1 : « ensuite, le Manager seulement ») 72ms
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 9 passed (24)
+   Start at  12:26:27
+   Duration  18.94s (transform 807ms, setup 136ms, collect 1.54s, tests 16.51s, environment 453ms, prepare 104ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-team-section.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT que cela ne se défait pas et nomme le responsable (S-337)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_7_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_7_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Annuler » dans la boîte : aucun appel, la couche reste éteinte
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_c_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_c_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Confirmer » : K-14 reçoit EXACTEMENT le nom et le mot de passe — ni la confirmation, ni un rôle
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_m_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_m_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ le PIN du Manager est montré UNE fois, un seul bouton ; à l'acquittement il disparaît du document et le Manager est ADOPTÉ (la carte « équipe activée » à son nom)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_r_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_r_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose ne le contient (le détecteur est CALIBRÉ)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_10_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_10_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ S-335 — la section disparaît pendant que le PIN est affiché (on quitte la page) : cela VAUT acquittement — le Manager est adopté, le PIN n'est plus nulle part
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <button
+        type="button"
+      >
+        quitter la page
+      </button>
+      <section
+        aria-labelledby="_r_15_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_15_"
+        >
+          Équipe
+        </h2>
+        <div
+          class="state-panel staff-secret"
+        >
+          <h1>
+            Voici votre code PIN
+          </h1>
+          <p>
+            Notez-le maintenant : il ne sera plus affiché.
+          </p>
+          <p
+            class="staff-secret-value"
+            dir="ltr"
+          >
+            4827
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Je l'ai noté
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1a_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1a_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1c_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_1c_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1d_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1d_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1e_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1e_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            disabled=""
+            type="submit"
+          >
+            Mise en place…
+          </button>
+          <button
+            class="btn btn-ghost"
+            disabled=""
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 409 déjà activée : son message, aucun PIN, aucun membre adopté
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1f_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1f_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            La gestion du personnel est déjà activée pour cette salle.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1h_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_1h_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1i_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1i_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1j_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1j_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 403 e-mail non vérifié au serveur : son message, aucun PIN, aucun membre adopté
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1k_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1k_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Vérifiez votre adresse e-mail avant d'activer la gestion du personnel.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1m_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_1m_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1n_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1n_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1o_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1o_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 400 mot de passe trop courant : son message, aucun PIN, aucun membre adopté
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1p_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1p_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Ce mot de passe est trop courant : choisissez-en un autre.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1r_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_1r_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1s_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1s_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_1t_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_1t_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 429 limite de débit : son message, aucun PIN, aucun membre adopté
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_1u_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_1u_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Trop de tentatives. Réessayez dans quelques minutes.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_20_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_20_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_21_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_21_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_22_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_22_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > panne réseau : son message, aucun PIN, aucun membre adopté
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_23_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_23_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Service momentanément indisponible. Réessayez.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_25_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_25_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_26_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_26_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_27_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_27_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 500 : son message, aucun PIN, aucun membre adopté
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_28_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_28_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Service momentanément indisponible. Réessayez.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2a_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_2a_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2b_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_2b_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2c_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_2c_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > la couche allumée ailleurs pendant la saisie : le refus s'affiche, K-17 est relu UNE fois de plus, et la garde couvre l'application
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <p
+          data-testid="phase"
+        >
+          entry
+        </p>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_2i_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_2i_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_2j_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_2j_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_2k_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_2k_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Ce mot de passe est trop courant : choisissez-en un autre.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2m_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_2m_"
+              required=""
+              type="text"
+              value="Responsable salle"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2n_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_2n_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_2o_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_2o_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+

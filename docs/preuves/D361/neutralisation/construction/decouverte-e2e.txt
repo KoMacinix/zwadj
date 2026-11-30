@@ -1,0 +1,70 @@
+# D360 — pièce « D361 — découverte --e2e de neutralize-r63.py (pré-vol rouge) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 70 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6547 octets, sha256 116c1ad37dadb5b9193e9f5d73e51e9d88855b743128acb739fddd89249b8359.
+⛔ PIÈCE MASQUÉE — D361 — découverte --e2e de neutralize-r63.py (pré-vol rouge). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5750 octets, sha256 1f5eeeade2ad313e6f0510b226eade1846613687d76eb16412279e340063e5c2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `588dfeb`) :
+  contrôle R-2 ✓ 31 fichier(s) modifié(s) ou nouveau(x) depuis `588dfeb` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 31 déclarées · 4 jouées · 0 non jouée(s) (sans --int) · 1 mesure(s) distincte(s) · 2 fichier(s) muté(s)
+✗ PRÉ-VOL e2e-r63 : code 1, ROUGE — ok 1 · x 1
+.getByText(T.pin.usePassword).click();
+      158 |     await page.getByLabel(T.entry.accountName).fill(MANAGER);
+        at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e\specs\r63-activation-equipe.e2e.ts:155:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\r63-activation-equipe.e2e.-bf96f-econnexion-par-mot-de-passe-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\r63-activation-equipe.e2e.-bf96f-econnexion-par-mot-de-passe-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\r63-activation-equipe.e2e.-bf96f-econnexion-par-mot-de-passe-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [warmup] › specs\warmup.setup.ts (15.2s)
+  Consider running tests from slow files in parallel, see https://playwright.dev/docs/test-parallel.
+  1 failed
+    [chromium] › specs\r63-activation-equipe.e2e.ts:61:5 › E-1 — le chemin réel : l'avertissement, la confirmation, le PIN UNE fois et nulle part ensuite, l'application entière pour le Manager, « Verrouiller », « Quitter ce poste », la reconnexion par mot de passe 
+  2 passed (1.5m)
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test specs/r63-activation-equipe.e2e.ts --reporter=list
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+(node:17264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16400) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+[WebServer] (Use `node --trace-deprecation ...` to show where the warning was created)
+(node:25756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+

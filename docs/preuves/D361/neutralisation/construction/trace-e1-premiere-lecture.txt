@@ -1,0 +1,31 @@
+# D360 — pièce « D361 — lecture de la trace du pré-vol rouge » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 31 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2940 octets, sha256 94f8441ee34733e4e85adf6757edc22d405de13a60201afbeecedabb2c9af83f.
+⛔ PIÈCE MASQUÉE — D361 — lecture de la trace du pré-vol rouge. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2161 octets, sha256 9194dfb160644aefaf202c488281fda9e89d1a43d621f23b1bc3fc0928701844. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+D361 — lecture de la trace Playwright du pré-vol rouge de la découverte --e2e (E-1), chronologie extraite de 0-trace.trace et 0-trace.network ; la trace elle-même (cookies, jetons de session) reste HORS dépôt
+actions examinées : 90 ; requêtes examinées : 1616
+-- actions à partir du clic « Quitter ce poste » (ms depuis ce clic) ; la valeur tapée dans le champ e-mail est remplacée par <e-mail de test>
+0 click {"selector": "internal:role=menuitem[name=\"Quitter ce poste\"i]", "strict": true}
+37 expect {"selector": "internal:label=\"Email\"i", "expression": "to.be.visible", "expectedValue": {"value": {"v": "undefined"}, "handles": []}, "isNot": false, "timeout
+45 fill {"selector": "internal:label=\"Email\"i", "strict": true, "value": "<e-mail de test>"}
+60 fill {"selector": "internal:label=\"Mot de passe\"s", "strict": true, "value": "<mot de passe de test>"}
+94 click {"selector": "internal:role=button[name=\"Se connecter\"i]", "strict": true}
+143 expect {"selector": "internal:text=\"Me connecter avec mon mot de passe\"i", "expression": "to.be.visible", "expectedValue": {"value": {"v": "undefined"}, "handles": [
+-- les dix dernières requêtes vers l API (méthode, chemin, statut), dans l ordre de départ
+GET /api/v1/me/deletion-request 200
+POST /api/v1/pro/staff/logout 200
+GET /api/v1/pro/staff/session 200
+GET /api/v1/me/deletion-request 401
+GET /api/v1/me/deletion-request 401
+GET /api/v1/pro/staff/session 200
+POST /api/v1/pro/staff/pin-login 200
+GET /api/v1/pro/staff/session 200
+POST /api/v1/pro/staff/logout 200
+POST /api/v1/auth/logout 200
+requêtes /auth/login après le clic : 0 (une requête de connexion aurait suivi un envoi valide)
+-- départ des requêtes vers l API après le clic, sur la MÊME horloge monotone que les actions (ms depuis le clic) :
+33 POST /api/v1/pro/staff/logout 200
+51 POST /api/v1/auth/logout 200
+⇒ le champ « Email » est trouvé visible à +37 ms et l e-mail tapé à +45 ms, AVANT le départ de la déconnexion du compte (+51 ms) : la page affichée est encore la page Compte, dont le champ « Nouvelle adresse email » répond à « Email » en sous-chaîne.

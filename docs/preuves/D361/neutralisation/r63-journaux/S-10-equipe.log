@@ -1,0 +1,505 @@
+# D360 — pièce « D361 — journal S-10-equipe.log de neutralize-r63.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 505 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 18558 octets, sha256 d6a4af791fe437651ae792f364eb116b8924e07978a216d06cf5c56ef38dda1b.
+⛔ PIÈCE MASQUÉE — D361 — journal S-10-equipe.log de neutralize-r63.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 17771 octets, sha256 0420bec240d8019512e49c6b4b4daace65ffdac470d337c467824db117f4b5ff. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-team-section.test.tsx (24 tests | 1 failed) 2976ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337) 126ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > « Mettre en place l'équipe » ouvre le formulaire : des libellés DISTINCTS de ceux du changement de mot de passe et de la connexion du personnel (LC-16, ME-11) 46ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT que cela ne se défait pas et nomme le responsable (S-337) 95ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Annuler » dans la boîte : aucun appel, la couche reste éteinte 110ms
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ refusés À L'ÉCRAN, sans boîte ni appel : une confirmation qui ne correspond pas, un nom trop court, un mot de passe sans chiffre (le contrat `staffActivateSchema`, importé) 1087ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style="overflow: hidden;"
+  >
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_h_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_h_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_j_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_j_"
+              required=""
+              type="text"
+              value="A"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_k_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_k_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_l_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_l_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+    <div
+      class="dialog-overlay"
+    >
+      <div
+        aria-describedby="_r_i_-desc"
+        aria-labelledby="_r_i_-title"
+        aria-modal="true"
+        class="dialog-panel"
+        role="dialog"
+      >
+        <h2
+          class="dialog-title"
+          id="_r_i_-title"
+        >
+          Mettre en place l'équipe ?
+        </h2>
+        <p
+          class="dialog-desc"
+          id="_r_i_-desc"
+        >
+          Le profil « A » sera créé comme responsable. Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+        </p>
+        <div
+          class="dialog-actions"
+        >
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Confirmer
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Confirmer » : K-14 reçoit EXACTEMENT le nom et le mot de passe — ni la confirmation, ni un rôle 86ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ le PIN du Manager est montré UNE fois, un seul bouton ; à l'acquittement il disparaît du document et le Manager est ADOPTÉ (la carte « équipe activée » à son nom) 114ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose ne le contient (le détecteur est CALIBRÉ) 63ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ S-335 — la section disparaît pendant que le PIN est affiché (on quitte la page) : cela VAUT acquittement — le Manager est adopté, le PIN n'est plus nulle part 95ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel 152ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 409 déjà activée : son message, aucun PIN, aucun membre adopté 53ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 403 e-mail non vérifié au serveur : son message, aucun PIN, aucun membre adopté 70ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 400 mot de passe trop courant : son message, aucun PIN, aucun membre adopté 78ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 429 limite de débit : son message, aucun PIN, aucun membre adopté 80ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > panne réseau : son message, aucun PIN, aucun membre adopté 72ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 500 : son message, aucun PIN, aucun membre adopté 104ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > les messages d'un refus, d'une limite et d'une panne sont DISTINCTS les uns des autres 0ms
+   ✓ un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > la couche allumée ailleurs pendant la saisie : le refus s'affiche, K-17 est relu UNE fois de plus, et la garde couvre l'application 127ms
+   ✓ un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17 159ms
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > ⛔ la carte renvoie vers la section e-mail : ni formulaire, ni bouton de mise en place, aucun appel à K-14 81ms
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > ⛔ un compte dont la vérification n'est pas dite VRAIE (champ absent) n'a pas la porte : `=== true`, jamais `!== false` 30ms
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > dans la page Compte, l'ancre vise bien la section e-mail (son titre y est) 46ms
+   ✓ couche allumée > le Manager identifié voit « équipe activée » à son nom ; aucun formulaire, aucun bouton de mise en place 19ms
+   ✓ couche allumée > ⛔ un EMPLOYÉ ne voit RIEN de la section (P1 : « ensuite, le Manager seulement ») 80ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  12:27:26
+   Duration  5.40s (transform 852ms, setup 119ms, collect 1.57s, tests 2.98s, environment 445ms, prepare 106ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-team-section.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ refusés À L'ÉCRAN, sans boîte ni appel : une confirmation qui ne correspond pas, un nom trop court, un mot de passe sans chiffre (le contrat `staffActivateSchema`, importé)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style="overflow: hidden;"
+  >
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+      <section
+        aria-labelledby="_r_h_"
+        class="account-section"
+        id="account-team"
+      >
+        <h2
+          id="_r_h_"
+        >
+          Équipe
+        </h2>
+        <p
+          class="account-hint"
+        >
+          Donnez à chaque personne qui travaille sur ce compte son propre profil du personnel.
+        </p>
+        <ul
+          class="account-hint"
+        >
+          <li>
+            Chaque poste demandera un nom de compte et un mot de passe du personnel.
+          </li>
+          <li>
+            Chaque personne aura un code PIN pour reprendre la main sur un poste déjà reconnu.
+          </li>
+          <li>
+            Le premier profil est celui du responsable, que vous créez maintenant.
+          </li>
+        </ul>
+        <p
+          class="account-hint"
+        >
+          <strong>
+            Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+          </strong>
+        </p>
+        <form
+          novalidate=""
+        >
+          <p
+            class="account-hint"
+          >
+            Le profil du responsable : ce nom de compte et ce mot de passe l'identifieront sur chaque poste.
+          </p>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_j_"
+                >
+                  Nom de compte du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+            </div>
+            <input
+              autocomplete="username"
+              id="_r_j_"
+              required=""
+              type="text"
+              value="A"
+            />
+            <p
+              class="field-hint"
+            >
+              Ce n'est pas l'adresse e-mail du compte de la salle.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_k_"
+                >
+                  Mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_k_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <div
+              class="field-head"
+            >
+              <span>
+                <label
+                  for="_r_l_"
+                >
+                  Confirmer le mot de passe du responsable
+                </label>
+                <span
+                  aria-hidden="true"
+                  class="req"
+                >
+                  *
+                </span>
+              </span>
+              <button
+                class="pw-toggle"
+                type="button"
+              >
+                Afficher
+              </button>
+            </div>
+            <input
+              autocomplete="new-password"
+              dir="ltr"
+              id="_r_l_"
+              required=""
+              type="password"
+              value="Mot-de-passe-test-9"
+            />
+          </div>
+          <button
+            class="btn btn-accent"
+            type="submit"
+          >
+            Continuer
+          </button>
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+        </form>
+      </section>
+    </div>
+    <div
+      class="dialog-overlay"
+    >
+      <div
+        aria-describedby="_r_i_-desc"
+        aria-labelledby="_r_i_-title"
+        aria-modal="true"
+        class="dialog-panel"
+        role="dialog"
+      >
+        <h2
+          class="dialog-title"
+          id="_r_i_-title"
+        >
+          Mettre en place l'équipe ?
+        </h2>
+        <p
+          class="dialog-desc"
+          id="_r_i_-desc"
+        >
+          Le profil « A » sera créé comme responsable. Cela ne se défait pas : une fois l'équipe mise en place, elle le reste.
+        </p>
+        <div
+          class="dialog-actions"
+        >
+          <button
+            class="btn btn-ghost"
+            type="button"
+          >
+            Annuler
+          </button>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Confirmer
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

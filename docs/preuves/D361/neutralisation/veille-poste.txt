@@ -1,0 +1,41 @@
+# D360 — pièce « D361 — transitions d'alimentation du poste (journal système) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 41 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3778 octets, sha256 5232a2c64701e13e999e7d99555619d0b25b4df6c0b5e5bcd9bacdd872290b02.
+⛔ PIÈCE MASQUÉE — D361 — transitions d'alimentation du poste (journal système). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2982 octets, sha256 e54e40cc10b28ee86ee63d77107165a784b46873218d375ce620e68694565a60. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+﻿D361 — transitions d'alimentation du poste le 30/11/2026, journal système Windows (Get-WinEvent, LogName=System, fournisseur Microsoft-Windows-Kernel-Power, identifiants 506 = entrée en veille moderne, 507 = sortie, 566 = transition de session), depuis 09:50 ; relevé à 17:20:33 ; 34 événement(s) examiné(s)
+2026-11-30 09:54:13 · id 566 · The system session has transitioned from 39 to 40.
+2026-11-30 09:54:13 · id 506 · The system is entering Modern Standby
+2026-11-30 09:54:24 · id 566 · The system session has transitioned from 40 to 41.
+2026-11-30 09:54:24 · id 507 · The system is exiting Modern Standby
+2026-11-30 09:54:24 · id 566 · The system session has transitioned from 41 to 42.
+2026-11-30 09:54:24 · id 506 · The system is entering Modern Standby
+2026-11-30 09:57:49 · id 507 · The system is exiting Modern Standby
+2026-11-30 09:57:49 · id 566 · The system session has transitioned from 42 to 44.
+2026-11-30 10:02:59 · id 566 · The system session has transitioned from 44 to 45.
+2026-11-30 10:02:59 · id 506 · The system is entering Modern Standby
+2026-11-30 10:03:24 · id 566 · The system session has transitioned from 45 to 46.
+2026-11-30 11:02:11 · id 507 · The system is exiting Modern Standby
+2026-11-30 11:02:11 · id 566 · The system session has transitioned from 46 to 47.
+2026-11-30 11:02:11 · id 506 · The system is entering Modern Standby
+2026-11-30 12:02:11 · id 566 · The system session has transitioned from 47 to 48.
+2026-11-30 12:02:12 · id 507 · The system is exiting Modern Standby
+2026-11-30 12:02:12 · id 566 · The system session has transitioned from 48 to 49.
+2026-11-30 12:02:12 · id 506 · The system is entering Modern Standby
+2026-11-30 12:03:24 · id 566 · The system session has transitioned from 49 to 50.
+2026-11-30 12:03:25 · id 507 · The system is exiting Modern Standby
+2026-11-30 12:03:25 · id 566 · The system session has transitioned from 50 to 51.
+2026-11-30 12:03:25 · id 506 · The system is entering Modern Standby
+2026-11-30 12:04:34 · id 566 · The system session has transitioned from 51 to 52.
+2026-11-30 12:04:35 · id 507 · The system is exiting Modern Standby
+2026-11-30 12:04:35 · id 566 · The system session has transitioned from 52 to 53.
+2026-11-30 12:04:35 · id 506 · The system is entering Modern Standby
+2026-11-30 13:04:35 · id 566 · The system session has transitioned from 53 to 54.
+2026-11-30 14:06:20 · id 507 · The system is exiting Modern Standby
+2026-11-30 14:06:20 · id 566 · The system session has transitioned from 54 to 55.
+2026-11-30 14:06:20 · id 506 · The system is entering Modern Standby
+2026-11-30 15:06:20 · id 566 · The system session has transitioned from 55 to 56.
+2026-11-30 16:08:14 · id 507 · The system is exiting Modern Standby
+2026-11-30 16:08:14 · id 566 · The system session has transitioned from 56 to 57.
+2026-11-30 16:08:14 · id 506 · The system is entering Modern Standby

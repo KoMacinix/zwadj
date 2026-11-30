@@ -1,0 +1,114 @@
+# D360 — pièce « D361 — journal S-11-equipe.log de neutralize-r63.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 114 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10053 octets, sha256 cd783c013f2a741ee346f0950985de8e96161935e4fc40cc58ce844ccde9ac58.
+⛔ PIÈCE MASQUÉE — D361 — journal S-11-equipe.log de neutralize-r63.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 9267 octets, sha256 1023c5fe6fd5ddc19871f29ed96f483ca2764354acc4d77b2303d2a3b5cda7fa. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-team-section.test.tsx (24 tests | 1 failed) 1840ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337) 109ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > « Mettre en place l'équipe » ouvre le formulaire : des libellés DISTINCTS de ceux du changement de mot de passe et de la connexion du personnel (LC-16, ME-11) 46ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT que cela ne se défait pas et nomme le responsable (S-337) 91ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Annuler » dans la boîte : aucun appel, la couche reste éteinte 99ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ refusés À L'ÉCRAN, sans boîte ni appel : une confirmation qui ne correspond pas, un nom trop court, un mot de passe sans chiffre (le contrat `staffActivateSchema`, importé) 105ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Confirmer » : K-14 reçoit EXACTEMENT le nom et le mot de passe — ni la confirmation, ni un rôle 59ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ le PIN du Manager est montré UNE fois, un seul bouton ; à l'acquittement il disparaît du document et le Manager est ADOPTÉ (la carte « équipe activée » à son nom) 103ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose ne le contient (le détecteur est CALIBRÉ) 80ms
+   ✓ couche éteinte, e-mail vérifié — la porte (P1) > ⛔ S-335 — la section disparaît pendant que le PIN est affiché (on quitte la page) : cela VAUT acquittement — le Manager est adopté, le PIN n'est plus nulle part 80ms
+   × couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel 152ms
+     → expected 2 to be 1 // Object.is equality
+     → 2 avertissement(s) de console dans un fichier NON exempté.
+  · An update to TeamActivation inside a test was not wrapped in act(...).
+  · An update to TeamActivation inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 409 déjà activée : son message, aucun PIN, aucun membre adopté 63ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 403 e-mail non vérifié au serveur : son message, aucun PIN, aucun membre adopté 70ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 400 mot de passe trop courant : son message, aucun PIN, aucun membre adopté 64ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 429 limite de débit : son message, aucun PIN, aucun membre adopté 71ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > panne réseau : son message, aucun PIN, aucun membre adopté 72ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 500 : son message, aucun PIN, aucun membre adopté 79ms
+   ✓ ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > les messages d'un refus, d'une limite et d'une panne sont DISTINCTS les uns des autres 0ms
+   ✓ un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > la couche allumée ailleurs pendant la saisie : le refus s'affiche, K-17 est relu UNE fois de plus, et la garde couvre l'application 112ms
+   ✓ un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17 159ms
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > ⛔ la carte renvoie vers la section e-mail : ni formulaire, ni bouton de mise en place, aucun appel à K-14 80ms
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > ⛔ un compte dont la vérification n'est pas dite VRAIE (champ absent) n'a pas la porte : `=== true`, jamais `!== false` 31ms
+   ✓ e-mail NON vérifié — la précondition (P1, S-334) > dans la page Compte, l'ancre vise bien la section e-mail (son titre y est) 41ms
+   ✓ couche allumée > le Manager identifié voit « équipe activée » à son nom ; aucun formulaire, aucun bouton de mise en place 7ms
+   ✓ couche allumée > ⛔ un EMPLOYÉ ne voit RIEN de la section (P1 : « ensuite, le Manager seulement ») 64ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  12:27:32
+   Duration  4.26s (transform 837ms, setup 127ms, collect 1.52s, tests 1.84s, environment 453ms, prepare 130ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-team-section.test.tsx
+
+stderr | src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel
+An update to TeamActivation inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TeamActivation inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/staff/staff-team-section.test.tsx:266:37
+    264|       await new Promise<void>((resolve) => setTimeout(resolve, 20));
+    265|     });
+    266|     expect(staff.count("activate")).toBe(1);
+       |                                     ^
+    267|   });
+    268| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel
+Error: 2 avertissement(s) de console dans un fichier NON exempté.
+  · An update to TeamActivation inside a test was not wrapped in act(...).
+  · An update to TeamActivation inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

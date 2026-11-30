@@ -1,0 +1,27 @@
+D361 — corrections de tests APRÈS leurs rouges (règle des portes, § 1 : « toute correction d'un test après son rouge est DÉCLARÉE, empreinte avant / après, motif » ; extension 2 de la table, commitée seule avant le commit du code qui la porte).
+
+UNE correction, UN fichier : apps/pro/src/staff/staff-team-section.test.tsx
+  - avant : sha256 dcdd7cdea89cbc78590c87839da6a762f59935527741c5f1f036a5a49fd8b28a — l'empreinte que porte docs/preuves/D361/rouges/rouge-pro.txt (le fichier tel qu'il a été joué contre l'état d'avant, et commité ainsi avec les rouges)
+  - après : sha256 85ca672ae35960267d6889140a3b13ca02034224f6011a30bf45cd50cc7c727f — le fichier du commit du code
+  - procédure : docs/preuves/D361/construction/corriger-types-test.py (chaque site compte son ancre, attendu 1, et relit son marqueur ; quatre sites, quatre ancres à 1, quatre marqueurs à 1)
+  - motif : `pnpm --filter @zwadj/pro typecheck` refusait quatre sites, relevé APRÈS l'entrée du code (vitest transpile sans typer : le fichier passait vert) —
+      (40)  TS2739 : `PRO_USER` (de type `AuthenticatedProUser`) en valeur par défaut d'un paramètre typé `AuthUserDTO | null | undefined` ;
+      (341) TS2345 : `{ ...PRO_USER, emailVerified: false }` passé à `monte` ;
+      (355) TS2345 : `sansChamp as typeof PRO_USER` passé à `monte` ;
+      (371) TS2739 : `{ ...PRO_USER, emailVerified: false }` passé au banc d'essai.
+  - ce qui change : le paramètre `user` de `monte` devient FACULTATIF (le banc pose `PRO_USER` lui-même quand il est absent : `staff-harness.tsx`, `options.user === undefined ? PRO_USER : options.user`) ; trois transtypages `as never` (le patron de `staff-layer-context.test.tsx:49`, `{ ...PRO_USER, role: "ADMIN" } as never`).
+  - ce qui NE change PAS : aucune assertion, aucune valeur, aucun titre ; les mêmes utilisateurs arrivent au banc (le compte vérifié par défaut, le compte non vérifié, le compte sans le champ). Mesuré : 24 tests sur 24 verts avant et après (vitest), typecheck 0 erreur après.
+SECONDE correction, UN fichier : e2e/specs/r63-activation-equipe.e2e.ts (déclarée dans l'extension 3 de la table, commitée seule avant elle)
+  - avant : sha256 8d5b5cf988dd99f592bfd126edf82f854446dd477488cac05808476c74175644 — l'empreinte que porte docs/preuves/D361/rouges/rouge-e2e.txt (le spec tel qu'il a été joué en rouge, et commité ainsi)
+  - après : sha256 93631a410dfe9c2d128fc456f5c2b586b4c88f9ba1711ac034c70f2198bc4e18
+  - motif, MESURÉ (le pré-vol de la découverte `--e2e` de `neutralize-r63.py`, code en place : E-1 rouge, E-2 vert ; la trace Playwright lue, `0-trace.trace` et `0-trace.network`) :
+      (a) après « Quitter ce poste », la spec cherchait le champ de connexion par `getByLabel("Email")` — en SOUS-CHAÎNE, sans casse. 37 ms après le clic, la page Compte était ENCORE affichée (K-16 puis la
+          déconnexion en cours) et son champ « Nouvelle adresse email » répondait : l'e-mail y a été tapé à 45 ms ; le mot de passe (libellé exact) a attendu le vrai formulaire ; l'envoi est parti avec un e-mail vide
+          (« Adresse email invalide », AUCUNE requête `/auth/login` dans la trace). Correction : la spec ATTEND l'adresse de connexion (`LOGIN_PATH`, lu dans `apps/pro/src/routes.ts`, l'autorité) et cherche le libellé EXACT.
+      (b) la spec exigeait « aucun refus 401 ou 403 » jusqu'à la FIN ; or, sous le verrou de « Verrouiller », l'application remontée (l'époque avance, lot a) relit ses données SANS session et reçoit deux 401
+          (`GET /api/v1/me/deletion-request`, mesurés dans la trace) — le comportement des lots a et b, pas une mesure de ce lot. Correction : le compte des refus est REMIS À ZÉRO avant la connexion par mot de passe ; il
+          reste exigé vide sur ce qu'il mesure : l'application du Manager après l'activation (toutes les routes) et celle qu'ouvre la connexion par mot de passe.
+  - ce qui NE change PAS : les étapes, l'ordre, chaque autre assertion, les deux tests ; E-2 n'est pas touché. Mesuré après : `3 passed` (le préchauffage, E-1, E-2), typecheck et lint de l'e2e à 0.
+  - ce qui n'est PAS affaibli : « aucun refus » reste exigé sur les deux applications du Manager ; ce qui est retiré de sa portée (les 401 de l'application masquée sous le verrou) est écrit, et rapporté au backlog comme
+    observation croisée (l'application remontée sous un verrou fait des appels voués au refus).
+Aucun autre test n'est modifié après son rouge.

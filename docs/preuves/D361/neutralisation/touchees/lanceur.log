@@ -1,0 +1,45 @@
+# D360 — pièce « D361 — lancer-touchees.py (r32, r38) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 45 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3176 octets, sha256 378897a645428c8844ed0af25d025719747896d4f133e2fc6fb159b5e9a708c1.
+⛔ PIÈCE MASQUÉE — D361 — lancer-touchees.py (r32, r38). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2405 octets, sha256 ad07727c11ede6bcae3b740356057c98a0ec95e688795934e7c13816e80677a4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+27 fichier(s) modifié(s) depuis 588dfeb → 9 campagne(s) concernée(s) sur 77 ; campagnes sans fichier détecté : 0 []
+  · neutralize-adm2.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r32.py  (1 fichier(s) en commun)
+      apps/pro/src/account/account-settings-page.tsx
+  · neutralize-r33.py  (2 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r38.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-r39.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r58.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r61.py  (3 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/staff/staff-layer-context.tsx
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r62.py  (3 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/staff/staff-layer-context.tsx
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r63.py  (5 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/account/account-settings-page.tsx
+      apps/pro/src/staff/staff-layer-context.tsx
+      apps/pro/src/staff/staff-team-section.tsx
+
+2 campagne(s) jouée(s) ici, en série (jamais en parallèle : chacune MUTE des fichiers sources) ; 7 jouée(s) à part.
+
+[1/2] neutralisation\neutralize-r32.py …
+    code 0 · 664 s · 65 garde(s) mordue(s) sur 65 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 65 sur 65)
+
+[2/2] neutralisation\neutralize-r38.py …
+    code 0 · 545 s · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+
+== BILAN : 2 campagne(s) examinée(s), durée 1209 s ==
+  neutralize-r32.py                        code 0 · 65 garde(s) mordue(s) sur 65 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 65 sur 65)
+  neutralize-r38.py                        code 0 · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+codes : 0 = 2 · 1 (muette) = 0 · 2 (pré-vol / erreur de script) = 0 · 3 (incomplète, cibles hors exécution) = 0 · autre = 0

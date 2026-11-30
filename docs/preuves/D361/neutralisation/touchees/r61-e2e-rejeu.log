@@ -1,0 +1,352 @@
+# D360 — pièce « D361 — rejeu de neutralize-r61.py --e2e » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 352 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 31927 octets, sha256 0bff3e321f79c30f26dcb2efc240990c2bcc5eadafadf8f3955c1a47b3ae9b12.
+⛔ PIÈCE MASQUÉE — D361 — rejeu de neutralize-r61.py --e2e. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 31152 octets, sha256 c4b5c74cf98f015bcbe745132927c2bbd7238baf50e80cb3c6a29c2d14495c0d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : cabbb03162aa608792b42712aeb4fdc8258b0a7fcbb4679facff986254cd92d5  (neutralize-r61.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `2441c31`) :
+  contrôle R-2 ✓ 437 fichier(s) modifié(s) ou nouveau(x) depuis `2441c31` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 99 déclarées · 99 jouées · 0 non jouée(s) (sans --int) · 16 mesure(s) distincte(s) · 19 fichier(s) muté(s)
+  pré-vol brouillon : code 0 · passés 16 · en échec 0
+  pré-vol catalogue : code 0 · passés 8 · en échec 0
+  pré-vol contexte : code 0 · passés 28 · en échec 0
+  pré-vol defaut : code 0 · passés 6 · en échec 0
+  pré-vol e2e-r61 : code 0 · ok 3 · x 0
+  pré-vol entree : code 0 · passés 14 · en échec 0
+  pré-vol erreurs : code 0 · passés 38 · en échec 0
+  pré-vol etat : code 0 · passés 50 · en échec 0
+  pré-vol garde : code 0 · passés 12 · en échec 0
+  pré-vol liste : code 0 · passés 4 · en échec 0
+  pré-vol mdp : code 0 · passés 12 · en échec 0
+  pré-vol menu : code 0 · passés 6 · en échec 0
+  pré-vol propriete : code 0 · passés 6 · en échec 0
+  pré-vol refus : code 0 · passés 8 · en échec 0
+  pré-vol secret : code 0 · passés 6 · en échec 0
+  pré-vol sources : code 0 · passés 39 · en échec 0
+✓ S-1. ⛔ S-295 — une PANNE de K-17 est lue « couche éteinte » (la garde s'ouvre sur une panne)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 45 · en échec 5 · AssertionError: expected 'off' to be 'unknown' // Object.is equality
+✓ S-2. ⛔ S-295 — la garde est ouverte pendant l'état « inconnu »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 47 · en échec 3 · AssertionError: expected true to be false // Object.is equality
+✓ S-3. ⛔ ME-13 — un refus de session n'est pas lu quand la couche est « éteinte » (allumée depuis un autre poste, rien ne met dehors)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected 'off' to be 'entry' // Object.is equality
+✓ S-4. ⛔ R-4, S-313 — un AUTRE membre qui prend la place ne fait pas avancer l'époque (l'application n'est pas remontée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected +0 to be 1 // Object.is equality
+✓ S-5. ⛔ DR5 — LE MÊME membre qui revient fait avancer l'époque (sa saisie serait perdue)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 44 · en échec 6 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ S-6. ⛔ S-313 — « Verrouiller » ne fait pas avancer l'époque (le brouillon et la saisie survivent au geste voulu)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 48 · en échec 2 · AssertionError: expected +0 to be 1 // Object.is equality
+✓ S-7. ⛔ P8 — « Verrouiller » ne pose pas le verrou voulu (une lecture qui voit encore la session rend l'accès)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected 'active' to be 'entry' // Object.is equality
+✓ S-8. ⛔ P8 — le verrou voulu est ignoré à la lecture
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected 'active' to be 'entry' // Object.is equality
+✓ S-9. ⛔ LA-19, ME-1 — un secret à l'écran n'empêche plus une lecture d'adopter le membre (la garde démonte l'écran du PIN)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected 'active' to be 'entry' // Object.is equality
+✓ S-10. ⛔ ME-4 — une lecture qui rend un AUTRE membre l'adopte sans identification
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 48 · en échec 2 · AssertionError: expected 'active' to be 'entry' // Object.is equality
+✓ S-11. ⛔ R-4 — le propriétaire du brouillon ne dépend plus de l'époque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 47 · en échec 3 · AssertionError: expected 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' not to be 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' // Object.is equality
+✓ S-12. ⛔ R-4 — le propriétaire du brouillon ne dépend plus du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected 'compte-1||0' not to be 'compte-1||0' // Object.is equality
+✓ S-13. ⛔ D345 — le propriétaire du brouillon ne dépend plus du compte
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected '|aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa…' not to be '|aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa…' // Object.is equality
+✓ S-14. ⛔ S-311 — avant d'avoir jamais montré l'application, une entrée en garde déjà les enfants montés
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ S-15. ⛔ famille D115 — sans compte PRO, le portillon part de « chargement » (il lirait K-17 pour personne)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [etat] code 1 · passés 48 · en échec 2 · AssertionError: expected 'loading' to be 'idle' // Object.is equality
+✓ S-16. ⛔ MD-ADM-10 — le même compte relu remet tout à zéro
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected { ownerId: 'compte-1', …(7) } to be { ownerId: 'compte-1', …(7) } // Object.is equality
+✓ S-17. ⛔ ME-12 — l'horloge des opérations juge toute réponse « courante » (une réponse plus ancienne l'emporte)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ S-18. ⛔ S-310 — le choix « mot de passe » / « PIN » est inversé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 47 · en échec 3 · AssertionError: expected 'pin' to be 'password' // Object.is equality
+✓ S-19. ⛔ P8 — l'adoption ne lève pas le verrou voulu
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 49 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ S-20. ⛔ P3 — un mot de passe à changer n'est pas reconnu (le membre entre dans l'application)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 46 · en échec 4 · AssertionError: expected 'active' to be 'must-change' // Object.is equality
+✓ E-1. ⛔ ME-6 — la limite de débit (429) est lue comme une panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [erreurs] code 1 · passés 37 · en échec 1 · AssertionError: expected 'refused' to be 'rate-limit' // Object.is equality
+✓ E-2. ⛔ S-296 — le 401 de session du personnel n'est plus reconnu (il s'afficherait comme un refus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [erreurs] code 1 · passés 37 · en échec 1 · AssertionError: expected 'refused' to be 'session' // Object.is equality
+✓ E-3. ⛔ ME-6 — une panne serveur (5xx) est lue comme un REFUS
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [erreurs] code 1 · passés 37 · en échec 1 · AssertionError: expected 'refused' to be 'outage' // Object.is equality
+✓ E-4. ⛔ ME-5 — le 403 `STAFF_CAPABILITY_DENIED` n'est plus la classe « droits »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [erreurs] code 1 · passés 37 · en échec 1 · AssertionError: expected 'refused' to be 'rights' // Object.is equality
+✓ E-5. ⛔ MD-ADM-15 — une erreur d'API n'est plus reconnue (tout devient « panne »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [erreurs] code 1 · passés 19 · en échec 19 · AssertionError: expected 'outage' to be 'session' // Object.is equality
+✓ E-6. ⛔ D217 — un refus de code inconnu est lu comme une panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [erreurs] code 1 · passés 37 · en échec 1 · AssertionError: expected 'outage' to be 'refused' // Object.is equality
+✓ E-7. ⛔ ME-6 — le message d'une panne est celui d'un refus générique
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [erreurs] code 1 · passés 37 · en échec 1 · AssertionError: expected 'staff.ui.errors.refusedGeneric' to be 'staff.ui.errors.outage' // Object.is equality
+✓ E-8. ⛔ ME-6 — le message de la limite de débit est celui d'une panne
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [erreurs] code 1 · passés 36 · en échec 2 · AssertionError: expected 'staff.ui.errors.outage' to be 'staff.ui.errors.rateLimited' // Object.is equality
+✓ E-9. ⛔ R-3 de D341 — le refus d'identifiants n'a plus son message du catalogue
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [erreurs] code 1 · passés 37 · en échec 1 · AssertionError: expected 'staff.ui.errors.refusedGeneric' to be 'staff.errors.invalidCredentials' // Object.is equality
+✓ R-1. ⛔ S-296 — l'enveloppeur ne signale plus le refus de session
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 7 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+✓ R-2. ⛔ S-296 — l'enveloppeur signale TOUT 401, y compris celui du compte commun
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 6 · en échec 2 · AssertionError: expected true to be false // Object.is equality
+✓ R-3. ⛔ S-296 — l'enveloppeur AVALE le refus (l'appelant croit à un succès)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 7 · en échec 1 · AssertionError: promise resolved "undefined" instead of rejecting
+✓ R-4. ⛔ LA-21 — l'enveloppeur ne transmet plus les arguments tels quels (le second est perdu)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 7 · en échec 1 · AssertionError: expected [ '/pro/x' ] to deeply equal [ '/pro/x', …(1) ]
+✓ D-1. ⛔ S-309 — la valeur de PRODUCTION n'est plus le vrai client
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [defaut] code 1 · passés 4 · en échec 2 · AssertionError: expected { enabled: false, member: null, …(1) } to deeply equal { enabled: true, member: null, …(1) }
+✓ D-2. ⛔ S-309 — `test-setup.ts` remplace un AUTRE module que la seule fabrique du personnel
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [defaut] code 1 · passés 5 · en échec 1 · AssertionError: expected [ './auth/require-pro', …(1) ] to deeply equal [ './staff/staff-default-client' ]
+✓ P-1. ⛔ S-295, D120 — une réponse de K-17 mal formée est lue « couche éteinte »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 26 · en échec 2 · AssertionError: expected 'off' to be 'unknown' // Object.is equality
+✓ P-2. ⛔ S-295 — une PANNE de K-17 (la requête échoue) est lue « couche éteinte »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 26 · en échec 2 · AssertionError: expected 'off' to be 'unknown' // Object.is equality
+✓ P-3. ⛔ ME-12 — une réponse de K-17 plus ancienne est appliquée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected 'entry' to be 'active' // Object.is equality
+✓ P-4. ⛔ ME-1, LA-19 — la connexion adopte le membre AVANT l'acquittement (la garde démonte l'écran du secret)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected 'active' to be 'entry' // Object.is equality
+   [garde] code 1 · passés 10 · en échec 2 · AssertionError: expected null not to be null
+✓ P-5. ⛔ LA-19 — une lecture n'est plus « retenue » pendant qu'un secret est à l'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 26 · en échec 2 · AssertionError: expected true to be false // Object.is equality
+✓ P-6. ⛔ S-296 — un refus qui arrive pendant une lecture en déclenche une autre (boucle)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ P-7. ⛔ ME-13 — un refus de session ne relit pas K-17
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 24 · en échec 4 · AssertionError: expected 1 to be 2 // Object.is equality
+✓ P-8. ⛔ P8 — un K-16 en échec empêche le verrou (l'erreur remonte)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected NetworkError: network to be null
+✓ P-9. ⛔ ME-15 — « Quitter ce poste » ne tente plus K-16 avant la déconnexion du compte
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected [ 'compte AVANT K-16' ] to deeply equal [ 'K-16 puis compte' ]
+✓ P-10. ⛔ famille D115 — le portillon lit K-17 pour tout compte (un ADMIN, un CLIENT)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+✓ P-11. ⛔ ME-6 — « Verrouiller » ne met pas l'application dehors
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected 'active' to be 'entry' // Object.is equality
+✓ G-1. ⛔ R-1, ME-7 — couche éteinte, la garde ne rend plus les enfants tels quels (le portillon masque l'application)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 11 · en échec 1 · AssertionError: expected '<div class="staff-app" style="display…' to be '<p data-testid="application-protegee"…' // Object.is equality
+✓ G-2. ⛔ ME-16 — pendant le chargement de K-17, les enfants sont montés
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 5 · en échec 7 · AssertionError: expected <div …(1)>…(2)</div> to be null
+✓ G-3. ⛔ S-295 — pendant une panne de K-17, les enfants sont montés
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 11 · en échec 1 · AssertionError: expected <div …(1)>…(2)</div> to be null
+✓ G-4. ⛔ ME-3 — l'application verrouillée n'est plus masquée (`display: none` et `hidden` retirés)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 11 · en échec 1 · AssertionError: expected 'contents' to be 'none' // Object.is equality
+✓ G-5. ⛔ ME-3 — l'application verrouillée n'est plus INERTE (au clavier, au lecteur d'écran)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 11 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ G-6. ⛔ R-4, S-313 — l'époque n'est plus la clé du conteneur (un autre membre trouve la saisie du précédent)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 11 · en échec 1 · AssertionError: expected <input data-testid="saisie" …(1)></input> not to be <input data-testid="saisie" …(1)></input> // Object.is equality
+✓ G-7. ⛔ S-311 — un refus DÉMONTE l'application (sa saisie est perdue)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 9 · en échec 3 · AssertionError: expected null not to be null
+✓ G-8. ⛔ P3 — le changement obligatoire n'affiche plus son écran
+   ancre 1→0 · marqueur 6→7 · genre substitution
+   [garde] code 1 · passés 11 · en échec 1 · AssertionError: expected null not to be null
+✓ G-9. ⛔ S-295 — « Réessayer » ne relit rien
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 11 · en échec 1 · AssertionError: expected null not to be null
+✓ G-10. ⛔ S-294 — le portillon n'est plus posé dans la garde du PRO
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [garde] code 1 · passés 2 · en échec 10 · AssertionError: expected <div …(1)>…(2)</div> to be null
+   [sources] code 1 · passés 38 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-1. ⛔ ME-10 — un second envoi part pendant le premier (deux essais consommés)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · passés 13 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ N-2. ⛔ ME-1 — le membre est adopté avant le PIN (l'application s'ouvre, le PIN n'est jamais montré)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · passés 10 · en échec 4 · AssertionError: expected null not to be null
+   [garde] code 1 · passés 10 · en échec 2 · AssertionError: expected null not to be null
+✓ N-3. ⛔ ME-6 — toute erreur de connexion est lue comme une panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · passés 10 · en échec 4 · AssertionError: expected null not to be null
+✓ N-4. ⛔ S-302 — l'aide « demandez à votre responsable » n'apparaît qu'après un refus (un oracle)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [entree] code 1 · passés 13 · en échec 1 · AssertionError: expected null not to be null
+✓ N-5. ⛔ ME-11 — le nom de compte est un champ « e-mail »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · passés 13 · en échec 1 · AssertionError: expected 'email' to be 'text' // Object.is equality
+✓ N-6. ⛔ D32 — la validation partagée n'est plus rejouée avant l'envoi (un champ vide part au serveur)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · passés 13 · en échec 1 · AssertionError: expected null not to be null
+✓ N-7. ⛔ P8 — « Quitter ce poste » de l'écran d'identification ne fait rien
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · passés 13 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+✓ N-8. ⛔ R-3 — le PIN part dans l'adresse (`#`) — il survit à l'écran qui le montre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · passés 13 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+   [e2e-r61] code 1 · ok 2 · x 1 · Error: expect(received).not.toContain(expected) // indexOf
+✓ W-1. ⛔ ME-8 — les chiffres du secret ne sont plus de gauche à droite en page arabe
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [secret] code 1 · passés 4 · en échec 2 · AssertionError: expected null to be 'ltr' // Object.is equality
+✓ W-2. ⛔ S-300 — un bouton « copier » apparaît à côté de « Je l'ai noté »
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [secret] code 1 · passés 5 · en échec 1 · AssertionError: expected [ 'copier', 'Je l\'ai noté' ] to deeply equal [ 'Je l\'ai noté' ]
+   [sources] code 1 · passés 38 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ W-3. ⛔ R-3 — « Je l'ai noté » ne fait rien
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [secret] code 1 · passés 5 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+✓ W-4. ⛔ ME-1 — le secret est copié dans un attribut du document
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [secret] code 1 · passés 5 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ W-5. ⛔ ME-1 — l'écran du secret importe un crochet d'état
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · passés 38 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ M-1. ⛔ P3 — la confirmation n'est plus vérifiée à l'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · passés 11 · en échec 1 · AssertionError: expected null not to be null
+✓ M-2. ⛔ D147 — la politique du nouveau mot de passe n'est plus rejouée à l'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · passés 11 · en échec 1 · AssertionError: expected null not to be null
+✓ M-3. ⛔ ME-6 — tout refus du changement est lu comme une panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · passés 10 · en échec 2 · AssertionError: expected null not to be null
+✓ M-4. ⛔ ME-1 — le PIN neuf rendu par K-18 n'est jamais montré
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · passés 11 · en échec 1 · AssertionError: expected null not to be null
+✓ M-5. ⛔ ME-10 — un second envoi du changement part pendant le premier
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · passés 11 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ M-6. ⛔ S-305 — le changement volontaire n'annonce pas son succès
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · passés 11 · en échec 1 · AssertionError: expected null not to be null
+✓ M-7. ⛔ S-305 — « Annuler » ne ferme pas la boîte de dialogue
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · passés 11 · en échec 1 · AssertionError: expected +0 to be 1 // Object.is equality
+✓ M-8. ⛔ ME-17 — la boîte de dialogue n'est plus annoncée modale
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [mdp] code 1 · passés 11 · en échec 1 · AssertionError: expected null to be 'true' // Object.is equality
+✓ H-1. ⛔ P8 — couche active, le menu garde « Se déconnecter » (ni « Verrouiller » ni « Quitter ce poste »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [menu] code 1 · passés 2 · en échec 4 · AssertionError: expected [ 'Nouvelle salle', …(2) ] to deeply equal [ 'Nouvelle salle', …(4) ]
+✓ H-2. ⛔ R-1, ME-7 — couche éteinte, le menu porte les entrées du personnel
+   ancre 1→0 · marqueur 3→4 · genre substitution
+   [menu] code 1 · passés 4 · en échec 2 · AssertionError: expected [ 'Nouvelle salle', …(4) ] to deeply equal [ 'Nouvelle salle', …(2) ]
+✓ H-3. ⛔ P8 — « Verrouiller » ne verrouille pas : il quitte le poste
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [menu] code 1 · passés 5 · en échec 1 · AssertionError: expected null not to be null
+✓ H-4. ⛔ ME-15 — « Quitter ce poste » ne passe plus par K-16 (déconnexion du compte seule)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [menu] code 1 · passés 5 · en échec 1 · AssertionError: expected +0 to be 1 // Object.is equality
+   [e2e-r61] code 1 · ok 2 · x 1 · Error: expect(received).toBeGreaterThanOrEqual(expected)
+✓ H-5. ⛔ S-305 — « Changer mon mot de passe » n'ouvre rien
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [menu] code 1 · passés 5 · en échec 1 · AssertionError: expected null not to be null
+✓ B-1. ⛔ R-4 — la boîte du brouillon ne change plus avec le propriétaire (un autre membre retrouve le brouillon du précédent)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [propriete] code 1 · passés 1 · en échec 5 · AssertionError: expected 'brouillon-de-A' to be 'rien' // Object.is equality
+   [brouillon] code 1 · passés 14 · en échec 2 · AssertionError: expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality
+✓ B-2. ⛔ R-4, D345 — le propriétaire du brouillon se réduit au COMPTE (le membre et l'époque sont ignorés)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [propriete] code 1 · passés 3 · en échec 3 · AssertionError: expected 'brouillon-de-A' to be 'rien' // Object.is equality
+✓ B-3. ⛔ R-5 de D345 — le brouillon d'une AUTRE salle est rendu
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [brouillon] code 1 · passés 15 · en échec 1 · AssertionError: expected 'Quelle date ?' to be 'Comment joindre le client ?' // Object.is equality
+✓ B-4. ⛔ D345 — « effacer » n'efface plus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [brouillon] code 1 · passés 14 · en échec 2 · AssertionError: expected 'Devis' to be 'Comment joindre le client ?' // Object.is equality
+✓ V-1. ⛔ LA-14 — la lecture refusée n'est plus retentée à l'ouverture du portillon (la liste reste « indisponible »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [liste] code 1 · passés 3 · en échec 1 · AssertionError: expected 'error' to be 'ready' // Object.is equality
+   [e2e-r61] code 1 · ok 2 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toHaveCount(expected)
+✓ V-2. ⛔ ME-7 — la liste est relue à CHAQUE ouverture du portillon (couche éteinte : une lecture de trop)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [liste] code 1 · passés 1 · en échec 3 · AssertionError: expected "spy" to be called 1 times, but got 2 times
+✓ V-3. ⛔ LA-14 — le refus de session n'est plus retenu (rien à retenter)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [liste] code 1 · passés 3 · en échec 1 · AssertionError: expected 'error' to be 'ready' // Object.is equality
+✓ A-1. ⛔ D128 — `api.authedRequest` n'est plus enveloppé (aucun refus de session n'est observé)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 24 · en échec 4 · AssertionError: expected 1 to be 2 // Object.is equality
+   [garde] code 1 · passés 7 · en échec 5 · AssertionError: expected null not to be null
+✓ A-2. ⛔ S-296 — l'enveloppeur signale à PERSONNE (aucun abonné n'est appelé)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 24 · en échec 4 · AssertionError: expected 1 to be 2 // Object.is equality
+✓ K-1. ⛔ S-309 — le client du personnel injecté est ignoré par le montage
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 2 · en échec 10 · AssertionError: expected +0 to be 1 // Object.is equality
+✓ K-2. ⛔ S-294 — le brouillon du parcours sur place est monté AU-DESSUS du fournisseur du personnel (il ne peut plus lire le propriétaire)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · passés 38 · en échec 1 · AssertionError: expected [ 2710, 2758, 2779, 2838, 3156 ] to deeply equal [ 2710, 2779, 2838, 3156, 2758 ]
+✓ C-1. ⛔ R-6 — un texte arabe est la copie du français (non traduit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 6 · en échec 2 · AssertionError: expected 'État du personnel indisponible' not to be 'État du personnel indisponible' // Object.is equality
+✓ C-2. ⛔ R-6 — une clé du catalogue français est renommée (la source écrit une clé qui n'existe plus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 4 · en échec 4 · AssertionError: expected [ 'staff.ui.errors.refusedGeneric' ] to deeply equal []
+✓ X-1. ⛔ R-1 — le portillon est retiré de la garde du PRO : l'application est montée sous une couche allumée (dans le vrai navigateur)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [e2e-r61] code 1 · ok 1 · x 2 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+✓ X-2. ⛔ ME-13 — l'enveloppeur ne signale plus le refus : la couche allumée ailleurs ne met personne dehors (dans le vrai navigateur)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r61] code 1 · ok 2 · x 1 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+✓ X-3. ⛔ S-311 — l'application verrouillée n'est plus masquée NI inerte dans le vrai navigateur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r61] code 1 · ok 1 · x 2 · Error: Timed out 7000ms waiting for expect(locator).toBeHidden()
+✓ X-4. ⛔ S-309 — le vrai client du personnel est remplacé par un client « couche éteinte » : K-17 n'est jamais lu (dans le vrai navigateur)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r61] code 1 · ok 0 · x 3 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+  empreintes : 19 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+99 garde(s) mordue(s) sur 99 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 99 sur 99, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

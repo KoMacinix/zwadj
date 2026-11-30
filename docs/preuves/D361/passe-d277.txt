@@ -1,0 +1,97 @@
+D361 — passe D277 dans les DEUX sens (ce que le lot rend FAUX, ce qu'il rend PERMIS), sur le texte APLATI des quatre fichiers d'autorité, AVANT leur écriture (30/11/2026, arbre e407a6a). Outil : docs/preuves/D361/neutralisation/construction/passe-d277.py (lecture seule, calibré sur « D360 » présent et « D361 » absent).
+Chaque occurrence ci-dessous est traitée à l'écriture des fichiers d'autorité (barrée ou annotée avec son motif, jamais effacée, D276), ou LAISSÉE avec son motif (section « traitement » en fin de pièce) ; la passe est REJOUÉE après l'écriture et sa sortie entre dans controle-fin-de-lot.txt.
+
+parcouru : 4 fichiers, 5103696 caractères aplatis
+  calibration · présent (attendu > 0) : [9, 0, 236, 16]
+  calibration · absent (attendu 0 avant l'écriture) : [0, 0, 0, 0]
+
+■ invalide · aucun écran n'allume la couche — « (?:[Aa]ucun écran n'allume la couche|[Aa]ucun écran ne permet d'allumer la couche|la couche ne s'allume par aucun écran) » : [5, 0, 20, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:211 : - ⛔ **LE PORTILLON DU PERSONNEL EST UN ÉTAT PUR, UN SEUL INTERRUPTEUR DE 401, ET LE SECRET RENDU UNE FOIS N'ENTRE JAMAIS DANS LE FOURNISSEUR (D359, ra
+     AGENTS.md:213 : - ⛔ **LE PIN SE SAISIT DANS UN CHAMP MASQUÉ, S'ENVOIE UNE FOIS ET QUITTE LA PAGE AVANT LA RÉPONSE ; LE VERROU EST UNE BOÎTE MODALE ; K-17 N'EST INTERR
+     AGENTS.md:751 : ⛔ *(D358, 22/11/2026 : **RANG 60 CLOS (cadrage) — le cadrage de L36-4, les écrans du personnel et du PIN : AUCUN CODE** — lot DOCUMENTAIRE (il ne comp
+     AGENTS.md:752 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO
+     AGENTS.md:753 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migr
+     ZWADJ_CONTINUITE.md:2862 : - **[R-1 à R-8]** ce lot n'ouvre AUCUNE porte (aucun écran n'allume la couche) ; aucune ligne d'`apps/api`, aucune migration, aucun contrat d'API neuf
+     ZWADJ_CONTINUITE.md:2865 : ⇒ **RANG 61 : CLOS SUR LE CODE (D359, 26/11/2026) — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : lot de CODE, compt
+     ZWADJ_CONTINUITE.md:2867 : ⇒ ~~**RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D360, 30/11/2026 : **PÉRIMÉ** — le rang 62 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2887 : ⇒ **RANG 62 : CLOS SUR LE CODE (D360, 30/11/2026) — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : lot de CODE, compteur PO
+     ZWADJ_CONTINUITE.md:2896 : Lot : **L36-4b, le PIN et le verrouillage, à l'écran (deuxième des cinq lots d'écrans du cadrage de D358).** Dans `apps/pro` seulement : le choix du m
+     ZWADJ_CONTINUITE.md:3221 : Lot : **L36-4a, le portillon du personnel, par mot de passe (les écrans, premier des cinq lots d'écrans du cadrage de D358).** Dans `apps/pro` seuleme
+     ZWADJ_CONTINUITE.md:5968 : ## PROCHAIN LOT — rang 62 · `[CODE]` **L36-4b, le PIN et le verrouillage, à l'écran (le choix du membre, le champ du PIN, l'écran de verrouillage, l'i
+     ZWADJ_CONTINUITE.md:5974 : ⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement (neuve depuis la réinitialisatio
+     ZWADJ_CONTINUITE.md:5992 : ## ~~PROCHAIN LOT — rang 61~~ ⛔ *(D360 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 62 » juste au-dessus ; le bloc du rang 61 qui suit gar
+     ZWADJ_CONTINUITE.md:5998 : ⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement, ni un `.env`. **Ce qui attend K
+     ZWADJ_CONTINUITE.md:10291 : ## Session du 26/11/2026 au 30/11/2026 — D360 · rang 62 CLOS SUR LE CODE, lot de CODE : L36-4b, le PIN et le verrouillage, à l'écran (aucun écran n'al
+     ZWADJ_CONTINUITE.md:10347 : **Différés à la clôture du lot c**, comme ceux du lot a : la couche ne s'allume par aucun écran (R-6) ; `docs/preuves/D360/scenarios-ko.md` (dix geste
+     ZWADJ_CONTINUITE.md:10364 : ## Session du 26/11/2026 — D359 · rang 61 CLOS SUR LE CODE, lot de CODE : L36-4a, le portillon du personnel par mot de passe (les écrans de l'app Pro,
+     ZWADJ_CONTINUITE.md:10398 : **Les scénarios du lot a sont DIFFÉRÉS à la clôture du lot c** (`docs/preuves/D359/scenarios-ko.md`) : aucun écran n'allume la couche, et la session n
+     ZWADJ_CONTINUITE.md:10402 : (1) **Aucun écran n'allume la couche** : tout ce qui précède est mesuré sur une couche allumée **par l'API**. (2) **Un PIN rendu puis non lu** (page r
+     ZWADJ_CONTINUITE.md:10419 : - **Aucun écran n'allume la couche, aucune route ne l'éteint** (M06) : c'est ce qui permet de livrer le portillon et ses écrans **sans exposer personn
+     ZWADJ_CONTINUITE.md:31632 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4
+     ZWADJ_CONTINUITE.md:31633 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+     ZWADJ_CONTINUITE.md:31634 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+
+■ invalide · rang 63 en attente — « RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR » : [1, 0, 6, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:753 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:2875 : - **[3, 4] La forme et la fin** : comme D359 ; `neutralize-r62.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2889 : ⇒ **RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:5979 : | rang suivant | **« RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4c, l'activation par le propriétaire (la porte)** — *
+     ZWADJ_CONTINUITE.md:6003 : | rang suivant | ~~**« RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D360, 30/11/2026 : PÉRIMÉ — le rang 62 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:31633 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+     ZWADJ_CONTINUITE.md:31634 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+
+■ invalide · S-321 à S-332 à ratifier — « S-321 à S-332(?:\*\*)?,? (?:sont )?à ratifier » : [1, 0, 4, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:753 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:2887 : ⇒ **RANG 62 : CLOS SUR LE CODE (D360, 30/11/2026) — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : lot de CODE, compteur PO
+     ZWADJ_CONTINUITE.md:5980 : | numéros | **D360 est au registre** ; dernier numéro attribué : **D360** ; décisions de la session : **S-321 à S-332**, à ratifier. Un numéro se pren
+     ZWADJ_CONTINUITE.md:5986 : | décisions prises seule | **S-321 à S-332**, à ratifier | section D360, § 4 |
+     ZWADJ_CONTINUITE.md:31634 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+
+■ invalide · L36-4c à faire — « L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE » : [0, 0, 0, 2] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_BACKLOG.md:2525 : - « L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE) » (D358) : **sa dépendance « L36-4a ET L36-4b livrés » est REMPLIE** ; il reste candidat du r
+     ZWADJ_BACKLOG.md:2557 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE)** : la carte « Équipe » de la page Compte (avertis
+
+■ invalide · ME-15 lue, non jouée — « Constat de lecture \(non joué\) » : [0, 0, 0, 1] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_BACKLOG.md:2560 : - [ ] **[API][IDENTITÉ][À ORDONNER PAR KO]** **L36-3c — FIN DE SESSION CÔTÉ SERVEUR : `/auth/logout` FERME LA SESSION DU PERSONNEL (M13, ME-15) ET LA 
+
+■ invalide · scénarios différés au lot c — « différés? (?:à|au) (?:la clôture du )?lot c » : [3, 0, 10, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:213 : - ⛔ **LE PIN SE SAISIT DANS UN CHAMP MASQUÉ, S'ENVOIE UNE FOIS ET QUITTE LA PAGE AVANT LA RÉPONSE ; LE VERROU EST UNE BOÎTE MODALE ; K-17 N'EST INTERR
+     AGENTS.md:752 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO
+     AGENTS.md:753 : ⛔ *(D360, 30/11/2026 : **RANG 62 CLOS SUR LE CODE — L36-4b, le PIN et le verrouillage, à l'écran, dans `apps/pro` seulement : le choix du membre recon
+     ZWADJ_CONTINUITE.md:2862 : - **[R-1 à R-8]** ce lot n'ouvre AUCUNE porte (aucun écran n'allume la couche) ; aucune ligne d'`apps/api`, aucune migration, aucun contrat d'API neuf
+     ZWADJ_CONTINUITE.md:2867 : ⇒ ~~**RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D360, 30/11/2026 : **PÉRIMÉ** — le rang 62 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2875 : - **[3, 4] La forme et la fin** : comme D359 ; `neutralize-r62.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2889 : ⇒ **RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:5974 : ⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement (neuve depuis la réinitialisatio
+     ZWADJ_CONTINUITE.md:5989 : | gestes de Ko | scénarios des lots a et b différés au lot c ; relecture de l'arabe ; reconnexion GitHub au push si demandée | section D360, § 7 |
+     ZWADJ_CONTINUITE.md:5998 : ⛔ **AUCUN GESTE DE KO N'EST NÉCESSAIRE POUR LA SUITE TECHNIQUE** : le lot n'a ni lu ni écrit la base de développement, ni un `.env`. **Ce qui attend K
+     ZWADJ_CONTINUITE.md:6011 : | gestes de Ko | scénarios du lot a différés au lot c ; relecture de l'arabe | section D359, § 6 |
+     ZWADJ_CONTINUITE.md:31633 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+     ZWADJ_CONTINUITE.md:31634 : | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET 
+
+■ permis · L36-4d (les capacités) après c — « L36-4d » : [0, 0, 6, 3] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migr
+     ZWADJ_CONTINUITE.md:5983 : | ce que le lot NE livre PAS | l'activation (L36-4c) ; les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fin de session à la déc
+     ZWADJ_CONTINUITE.md:6007 : | ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ⛔ *(D360 : FAIT, rang 62)* ; l'activation (L36-4
+     ZWADJ_CONTINUITE.md:6029 : | ce que le lot NE livre PAS | aucune ligne de code ; aucune exécution de l'app ni de l'API ; la lecture des appels d'écriture par écran (première tâc
+     ZWADJ_CONTINUITE.md:10429 : **L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9) · **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7) · **L36-4c** l'activation par le propriéta
+     ZWADJ_CONTINUITE.md:31632 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4
+     ZWADJ_BACKLOG.md:2557 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE)** : la carte « Équipe » de la page Compte (avertis
+     ZWADJ_BACKLOG.md:2558 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4d — LES CAPACITÉS À L'ÉCRAN** : la table « entrée → capacité » côté Pro lue par `peut()`, une gard
+     ZWADJ_BACKLOG.md:2559 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4e — LA GESTION DES MEMBRES** : la liste (K-19), la création (K-20), la réinitialisation (K-21), la
+
+■ permis · candidat L36-4c (condition remplie) — « condition d'ordre[^.]{0,80}(?:est \*\*remplie\*\*|est REMPLIE) » : [0, 0, 1, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2889 : ⇒ **RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+
+══ TRAITEMENT, groupe par groupe (décidé AVANT l'écriture) ══
+• « aucun écran n'allume la couche » [5, 0, 20, 0] :
+  - ANNOTÉES (elles se lisent comme un ÉTAT d'aujourd'hui) : AGENTS.md:211 et :213 (les invariants de D359 et D360, « Écrit pour ne pas se lire comme tenu ») ; ZWADJ_CONTINUITE.md:5974 (« ce qui attend Ko » du bloc d'état du rang 62) ; :10347, :10398, :10402 (les listes « différés au lot c » et « ce qui n'est pas tenu » des sections D360 et D359) ; :10419 (le constat M06 du cadrage, recopié en section D358, écrit au présent).
+  - LAISSÉES, motif : AGENTS.md:751-753 et ZWADJ_CONTINUITE.md:2852, :2862, :2865, :2887 (les annotations de chaîne et les lignes de rang clos disent la PORTÉE du lot qu'elles closent : « ce lot n'ouvre aucune porte » reste vrai de ce lot-là) ; :2896, :3221 (copies de tables d'ouverture, à l'identique) ; :2867 (la ligne « RANG 62 : EN ATTENTE », déjà barrée par D360) ; :5968, :5992, :5998, :10291, :10364 (titres et blocs d'état DÉJÀ barrés ou datés par leur titre ; le bloc du rang 62 reçoit sa barre de titre) ; :31632-31634 (lignes de registre : localisateurs datés — celle de D360 reçoit une annotation pour ses phrases d'état, ci-dessous).
+• « RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR » [1, 0, 6, 0] : ANNOTÉES PÉRIMÉES : ZWADJ_CONTINUITE.md:2889 (barrée), :5979 (barrée), :31634 (registre D360) ; AGENTS.md:753 (par l'annotation de chaîne de D361, « ci-dessus est PÉRIMÉ », patron de D360). LAISSÉES : :2875 (une INSTRUCTION de la consigne du rang 62, exécutée), :6003 (déjà barrée par D360).
+• « S-321 à S-332, à ratifier » [1, 0, 4, 0] : ANNOTÉES RATIFIÉES : ZWADJ_CONTINUITE.md:2887, :5980, :5986, :31634 ; AGENTS.md:753 (par l'annotation de chaîne de D361).
+• « L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE » [0, 0, 0, 2] : ZWADJ_BACKLOG.md:2557 passe à [x] FAIT (annotée) ; :2525 (la liste des entrées annotées par D360) annotée FAIT.
+• « Constat de lecture (non joué) » [0, 0, 0, 1] : ZWADJ_BACKLOG.md:2560 (L36-3c) annotée MESURÉ (D361, `docs/preuves/D361/me15/`).
+• « différés à la clôture du lot c » [3, 0, 10, 0] : ANNOTÉES : AGENTS.md:213 (invariant de D360) et :752-753 (par l'annotation de chaîne de D361 : les scénarios des lots a, b, c sont RÉUNIS et jouables, sauf B-8/B-9 au lot e) ; ZWADJ_CONTINUITE.md:5974, :5989, :10347, :10398, :31633-31634. LAISSÉES : :2862, :2875 (instructions des consignes adoptées), :5998, :6011 (bloc d'état du rang 61, déjà barré).
+• Sens 2 — « L36-4d » [0, 0, 6, 3] : ZWADJ_BACKLOG.md:2558 (L36-4d) annotée « condition remplie, candidat du rang 64, pas arbitré » ; :2559 (L36-4e) annotée « recevra B-8 et B-9 » ; les mentions de ZWADJ_CONTINUITE.md (cadrage, blocs d'état) LAISSÉES : elles décrivent l'ordre a → e, qui ne change pas. Le rang 64 s'écrit « EN ATTENTE DE CADRAGE DU RELECTEUR », candidat L36-4d.
+• Sens 2 — « condition d'ordre … remplie » [0, 0, 1, 0] : ZWADJ_CONTINUITE.md:2889, traitée avec la ligne du rang 63 (barrée).

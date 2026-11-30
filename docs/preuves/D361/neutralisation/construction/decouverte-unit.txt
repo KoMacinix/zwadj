@@ -1,0 +1,271 @@
+# D360 — pièce « D361 — découverte des cibles unitaires de neutralize-r63.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 271 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 30330 octets, sha256 e60555d10858c6eae29dbd35a75331f9c48dca7660c3cf6a053972b3567d67f4.
+⛔ PIÈCE MASQUÉE — D361 — découverte des cibles unitaires de neutralize-r63.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 29534 octets, sha256 192987804b8ae08d1933d1dbad233e9e80fb139a0c1a639fb37d855c6940a6e8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 66c407bd5d8063fc249e2eea3aeb889b93d3fa259f9067a6ffa662f732d5441d  (neutralize-r63.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `588dfeb`) :
+  contrôle R-2 ✓ 25 fichier(s) modifié(s) ou nouveau(x) depuis `588dfeb` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 31 déclarées · 27 jouées · 4 non jouée(s) (sans --int) · 4 mesure(s) distincte(s) · 5 fichier(s) muté(s)
+  pré-vol catalogue : code 0 · passés 8 · en échec 0
+  pré-vol contexte : code 0 · passés 28 · en échec 0
+  pré-vol equipe : code 0 · passés 24 · en échec 0
+  pré-vol sources : code 0 · passés 39 · en échec 0
+■ S-1. ⛔ S-337 — l'avertissement « cela ne se défait pas » n'est plus dans la carte AVANT tout geste (il n'apparaît qu'avec le formulaire)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, auc
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ S-2. ⛔ S-337 — la boîte de confirmation ne redit plus l'avertissement
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT que cela ne se défai
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ S-3. ⛔ P1 — envoyer le formulaire appelle K-14 DIRECTEMENT (aucune boîte de confirmation)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 9 · en échec 15
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT que cela ne se défai
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Annuler » dans la boîte : aucun appel, la couche reste éteinte
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Confirmer » : K-14 reçoit EXACTEMENT le nom et le mot de passe — ni la confirmation, ni un rôle
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ le PIN du Manager est montré UNE fois, un seul bouton ; à l'acquittement il disparaît du document et le
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose ne le contient (le détecteur
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ S-335 — la section disparaît pendant que le PIN est affiché (on quitte la page) : cela VAUT acquittemen
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 409 déjà activée : son message, aucun PIN, aucun membre adopt
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 403 e-mail non vérifié au serveur : son message, aucun PIN, a
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 400 mot de passe trop courant : son message, aucun PIN, aucun
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 429 limite de débit : son message, aucun PIN, aucun membre ad
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > panne réseau : son message, aucun PIN, aucun membre adopté
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 500 : son message, aucun PIN, aucun membre adopté
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > la couche allumée ailleurs pendant la saisie : le refus s'affiche, K-17 est relu UNE 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17
+         ↳ AssertionError: expected null not to be null
+■ S-4. ⛔ P1 — « Annuler » dans la boîte appelle K-14 quand même
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Annuler » dans la boîte : aucun appel, la couche reste éteinte
+         ↳ AssertionError: expected 1 to be +0 // Object.is equality
+■ S-5. ⛔ S-334 — la porte s'ouvre à un e-mail qui n'est pas DIT vérifié (`!== false` au lieu de `=== true`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · ROUGE — passés 38 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ la porte n'est offerte qu'à un e-mail DIT vérifié : `
+         ↳ AssertionError: expected false to be true // Object.is equality
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > e-mail NON vérifié — la précondition (P1, S-334) > ⛔ un compte dont la vérification n'est pas dite VRAIE (champ absent) n'a pas la porte : `=== true`, jam
+         ↳ AssertionError: expected null not to be null
+■ S-6. ⛔ P1 — un e-mail NON vérifié reçoit le formulaire au lieu de la carte qui renvoie vers la section e-mail
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 22 · en échec 2
+      FAIL  src/staff/staff-team-section.test.tsx > e-mail NON vérifié — la précondition (P1, S-334) > ⛔ la carte renvoie vers la section e-mail : ni formulaire, ni bouton de mise en place, aucun appel à K-
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > e-mail NON vérifié — la précondition (P1, S-334) > ⛔ un compte dont la vérification n'est pas dite VRAIE (champ absent) n'a pas la porte : `=== true`, jam
+         ↳ AssertionError: expected null not to be null
+■ S-7. ⛔ P1 — la carte « e-mail à vérifier » renvoie vers la MAUVAISE section
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > e-mail NON vérifié — la précondition (P1, S-334) > ⛔ la carte renvoie vers la section e-mail : ni formulaire, ni bouton de mise en place, aucun appel à K-
+         ↳ AssertionError: expected '#account-team' to be '#account-email' // Object.is equality
+■ S-8. ⛔ ME-1, S-300 — le formulaire est ouvert d'office (des champs et des libellés de plus sur la page d'un pro qui ne s'en sert pas, S-333)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 6 · en échec 18
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, auc
+         ↳ AssertionError: expected <input id="_r_1_" …(4)></input> to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > « Mettre en place l'équipe » ouvre le formulaire : des libellés DISTINCTS de ceux du changement de mot de
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ envoyer le formulaire n'appelle PAS K-14 : la boîte de confirmation s'ouvre, REDIT que cela ne se défai
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Annuler » dans la boîte : aucun appel, la couche reste éteinte
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ refusés À L'ÉCRAN, sans boîte ni appel : une confirmation qui ne correspond pas, un nom trop court, un 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ « Confirmer » : K-14 reçoit EXACTEMENT le nom et le mot de passe — ni la confirmation, ni un rôle
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ le PIN du Manager est montré UNE fois, un seul bouton ; à l'acquittement il disparaît du document et le
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose ne le contient (le détecteur
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ S-335 — la section disparaît pendant que le PIN est affiché (on quitte la page) : cela VAUT acquittemen
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 409 déjà activée : son message, aucun PIN, aucun membre adopt
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 403 e-mail non vérifié au serveur : son message, aucun PIN, a
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 400 mot de passe trop courant : son message, aucun PIN, aucun
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 429 limite de débit : son message, aucun PIN, aucun membre ad
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > panne réseau : son message, aucun PIN, aucun membre adopté
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 500 : son message, aucun PIN, aucun membre adopté
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > la couche allumée ailleurs pendant la saisie : le refus s'affiche, K-17 est relu UNE 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17
+         ↳ AssertionError: expected null not to be null
+■ S-9. ⛔ la confirmation du mot de passe n'est plus vérifiée à l'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ refusés À L'ÉCRAN, sans boîte ni appel : une confirmation qui ne correspond pas, un nom trop court, un 
+         ↳ AssertionError: expected null not to be null
+■ S-10. ⛔ D147 — les règles du CONTRAT (`staffActivateSchema`) ne sont plus appliquées à l'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ refusés À L'ÉCRAN, sans boîte ni appel : une confirmation qui ne correspond pas, un nom trop court, un 
+         ↳ AssertionError: expected null not to be null
+■ S-11. ⛔ ME-10 — l'envoi n'est plus à vol unique (un second envoi pendant que K-14 est en vol en fait un second)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel
+         ↳ AssertionError: expected 2 to be 1 // Object.is equality
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel
+         ↳ Error: 2 avertissement(s) de console dans un fichier NON exempté.
+■ S-12. ⛔ P-PIN — « Je l'ai noté » n'adopte plus le Manager (la couche reste « éteinte » à l'écran)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ le PIN du Manager est montré UNE fois, un seul bouton ; à l'acquittement il disparaît du document et le
+         ↳ AssertionError: expected 'off' to be 'active' // Object.is equality
+■ S-13. ⛔ S-335 — quitter la section pendant que le PIN est affiché n'adopte plus le Manager
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ S-335 — la section disparaît pendant que le PIN est affiché (on quitte la page) : cela VAUT acquittemen
+         ↳ AssertionError: expected 'off' to be 'active' // Object.is equality
+■ S-14. ⛔ ME-6 — un refus métier et une limite de débit se lisent comme une PANNE
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 19 · en échec 5
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 409 déjà activée : son message, aucun PIN, aucun membre adopt
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 403 e-mail non vérifié au serveur : son message, aucun PIN, a
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 400 mot de passe trop courant : son message, aucun PIN, aucun
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > ME-6 — un refus métier, une limite de débit et une panne se lisent TROIS fois différemment > 429 limite de débit : son message, aucun PIN, aucun membre ad
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17
+         ↳ AssertionError: expected null not to be null
+■ S-15. ⛔ P1 — un EMPLOYÉ voit la carte « équipe activée » (« ensuite, le Manager seulement »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche allumée > ⛔ un EMPLOYÉ ne voit RIEN de la section (P1 : « ensuite, le Manager seulement »)
+         ↳ AssertionError: expected <h2 id="_r_3a_"></h2> to be null
+■ S-16. ⛔ P1 — la porte est offerte dans une autre phase qu'« éteinte » (un employé identifié la voit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche allumée > ⛔ un EMPLOYÉ ne voit RIEN de la section (P1 : « ensuite, le Manager seulement »)
+         ↳ AssertionError: expected <h2 id="_r_3b_"></h2> to be null
+■ S-17. ⛔ ME-1 — la section confie le PIN au fournisseur (`adopt` reçoit le secret avec le membre)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [equipe] code 1 · ROUGE — passés 21 · en échec 3
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ le PIN du Manager est montré UNE fois, un seul bouton ; à l'acquittement il disparaît du document et le
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose ne le contient (le détecteur
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ S-335 — la section disparaît pendant que le PIN est affiché (on quitte la page) : cela VAUT acquittemen
+         ↳ AssertionError: expected null not to be null
+■ P-1. ⛔ P1 — la section e-mail perd son ancre : la carte renvoie vers RIEN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > e-mail NON vérifié — la précondition (P1, S-334) > dans la page Compte, l'ancre vise bien la section e-mail (son titre y est)
+         ↳ AssertionError: expected null not to be null
+■ F-1. ⛔ ME-1 — le fournisseur ADOPTE le Manager dès la réponse de K-14 (avant que le PIN soit acquitté)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · ROUGE — passés 38 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ le fournisseur rend la réponse de K-14 telle quelle à
+         ↳ AssertionError: expected false to be true // Object.is equality
+   [contexte] code 1 · ROUGE — passés 26 · en échec 2
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > `activate` rend { membre, PIN } à l'appelant et ne c
+         ↳ AssertionError: expected 'active' to be 'off' // Object.is equality
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ une lecture de K-17 qui arrive pendant que le PIN 
+         ↳ AssertionError: expected 2 to be 3 // Object.is equality
+■ F-2. ⛔ ME-1 — le fournisseur LIT le PIN de la réponse de K-14
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · ROUGE — passés 37 · en échec 2
+      FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > ⛔ ni le fournisseur, ni la logique pure, ni la garde ne lisent `.pin` : le secret passe par l'APPELANT, ja
+         ↳ AssertionError: staff/staff-layer-context.tsx lit .pin: expected true to be false // Object.is equality
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 63 (D361) — LA SEULE PORTE : un seul chemin de l'app Pro allume la couche (M06 côté écran) > ⛔ le fournisseur rend la réponse de K-14 telle quelle à
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ F-3. ⛔ un 409 « déjà activée » ne relit plus K-17 (l'onglet ne voit pas que la couche est allumée ailleurs)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · ROUGE — passés 27 · en échec 1
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ un 409 « déjà activée » : l'erreur est RELANCÉE à 
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > la couche allumée ailleurs pendant la saisie : le refus s'affiche, K-17 est relu UNE 
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+■ F-4. ⛔ TOUT refus de K-14 relit K-17 (une relecture sans objet sur un 403, un 400, une panne)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · ROUGE — passés 27 · en échec 1
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > un autre refus (403 e-mail non vérifié, panne) est r
+         ↳ AssertionError: expected 2 to be 1 // Object.is equality
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > un autre refus (403 e-mail non vérifié, panne) est r
+         ↳ Error: 1 avertissement(s) de console dans un fichier NON exempté.
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu > un autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17
+         ↳ AssertionError: expected 2 to be 1 // Object.is equality
+■ F-5. ⛔ LA-19 — pendant que le PIN de l'activation est à l'écran, une lecture de K-17 rouvre la garde (la retenue n'est plus posée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · ROUGE — passés 27 · en échec 1
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ une lecture de K-17 qui arrive pendant que le PIN 
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ C-1. ⛔ R-5 — une clé de l'activation manque en ARABE (la porte de parité)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · ROUGE — passés 5 · en échec 3
+      FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE
+         ↳ AssertionError: expected [ 'staff.ui.team.confirmCta' ] to deeply equal []
+      FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité)
+         ↳ AssertionError: expected [ 'staff.ui.entry.accountName', …(66) ] to deeply equal [ 'staff.ui.entry.accountName', …(66) ]
+      FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+         ↳ AssertionError: expected 0 to be greater than 0
+■ C-2. ⛔ R-5 — un texte de l'activation est recopié en français dans le catalogue arabe
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · ROUGE — passés 6 · en échec 2
+      FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+         ↳ AssertionError: expected 'Continuer' not to be 'Continuer' // Object.is equality
+      FAIL  src/staff/staff-catalog.test.ts > la forme des textes > chaque texte arabe est écrit en lettres arabes
+         ↳ AssertionError: staff.ui.team.submit: expected false to be true // Object.is equality
+■ C-3. ⛔ R-5 — un paramètre de l'arabe ne correspond plus au français
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · ROUGE — passés 7 · en échec 1
+      FAIL  src/staff/staff-catalog.test.ts > la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés
+         ↳ AssertionError: expected [ '{nom}' ] to deeply equal [ '{name}' ]
+■ C-4. ⛔ LC-16, ME-11 — le libellé du mot de passe du responsable devient celui du changement de mot de passe (deux champs du même nom sur la page)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [equipe] code 1 · ROUGE — passés 23 · en échec 1
+      FAIL  src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > « Mettre en place l'équipe » ouvre le formulaire : des libellés DISTINCTS de ceux du changement de mot de
+         ↳ AssertionError: expected true to be false // Object.is equality
+  empreintes : 5 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 27 cible(s) jouée(s) sur 31, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

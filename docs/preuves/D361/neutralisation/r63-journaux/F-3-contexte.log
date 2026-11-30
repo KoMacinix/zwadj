@@ -1,0 +1,112 @@
+# D360 — pièce « D361 — journal F-3-contexte.log de neutralize-r63.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 112 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9449 octets, sha256 9ea8d74a7b5d324a903b7af0a9d26d8cfac8525279f4e0be196b3858e2b982f0.
+⛔ PIÈCE MASQUÉE — D361 — journal F-3-contexte.log de neutralize-r63.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8662 octets, sha256 e7df67fe7159b621a489a450207855bc077c7a75b656068e0236045437f28db0. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-layer-context.test.tsx (28 tests | 1 failed) 2794ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée 97ms
+   ✓ la couche éteinte : l'application d'hier (ME-7) > il ne lit RIEN avant qu'un PRO soit connecté : personne, ou un ADMIN, n'appelle K-17 (famille D115) 93ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > l'état est « inconnu », pas « éteint » ; la garde reste fermée ; « réessayer » relit 33ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > une réponse MAL FORMÉE (un faux client qui rend `undefined`) est une panne, jamais une couche éteinte (D120, D133) 7ms
+   ✓ ⛔ une PANNE de K-17 n'est jamais lue « couche éteinte » (S-295, R-5) > un 5xx de K-17 est une panne aussi, et un 401 `UNAUTHENTICATED` (impossible : K-17 ne refuse jamais) de même 40ms
+   ✓ ME-12 — une réponse plus ancienne ne l'emporte jamais sur une plus récente > la première lecture de K-17, retenue, revient APRÈS la connexion : elle est jetée, le membre reste adopté 128ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > la connexion rend le PIN à l'APPELANT et ne change aucun état ; l'adoption suit l'acquittement 64ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > ⛔ rien de ce que le fournisseur expose, ni rien du document, ne contient le PIN — AVANT comme APRÈS l'adoption (le test est CALIBRÉ : il le voit quand il y est) 48ms
+   ✓ ME-1 — le secret rendu par la connexion n'entre JAMAIS dans le fournisseur > une lecture de K-17 qui arrive pendant que le secret est à l'écran ne rouvre PAS la garde (LA-19) 64ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la session a expiré : un appel refusé passe l'état à « entrée » (jamais « inconnu ») et K-17 est relu UNE fois de plus 62ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > un 401 passager (la session vit encore) : on retrouve l'application, sans rien démonter de plus 48ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > la couche allumée depuis un autre poste pendant une session « éteinte » : l'état passe à « entrée », pas à « éteint » ni « inconnu » (ME-13) 48ms
+   ✓ ME-6, ME-13 — le refus 401 `STAFF_SESSION_REQUIRED` met dehors, il ne s'affiche jamais comme une panne > jamais une boucle : un refus qui arrive PENDANT une lecture n'en déclenche pas une autre 96ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > « Verrouiller » appelle K-16, passe à « entrée » et le membre ne revient pas tout seul 80ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ même si K-16 ÉCHOUE, l'application est verrouillée : une lecture qui voit encore la session ne la rouvre pas 64ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > ⛔ « Quitter ce poste » : K-16 d'ABORD, la déconnexion du compte ENSUITE (ME-15) 49ms
+   ✓ « Verrouiller » et « Quitter ce poste » (P8, ME-15, S-303) > un K-16 en échec est IGNORÉ : la déconnexion du compte a lieu quand même 46ms
+   ✓ un changement de compte repart de zéro (LA-23) > après la déconnexion du compte, l'état est « inactif » et K-17 n'est pas relu 31ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > la couche éteinte s'ouvre : « éteint », sans promesse ni autre appel 17ms
+   ✓ un client qui rend directement la valeur (le défaut de test, S-309) > une valeur directe MAL FORMÉE est une panne, jamais une couche éteinte 16ms
+   ✓ rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > un PIN juste : K-23 reçoit le membre et le PIN, le membre est ADOPTÉ (phase « actif »), la réponse est le MEMBRE — jamais un PIN 65ms
+   ✓ rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > un PIN refusé : l'erreur est RELANCÉE à l'appelant, aucun membre n'est adopté, la phase ne bouge pas 32ms
+   ✓ rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > ⛔ une réponse sans membre (proxy, faux client) est une ERREUR, jamais une ouverture 16ms
+   ✓ rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > `locked` et `lastMember` : verrouillé APRÈS avoir été actif, le membre qui l'était est nommé ; à froid, rien n'est verrouillé 82ms
+   ✓ rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > `activate` rend { membre, PIN } à l'appelant et ne change AUCUN état ; la couche ne s'ouvre qu'à l'adoption 48ms
+   × rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ un 409 « déjà activée » : l'erreur est RELANCÉE à l'appelant ET K-17 est relu (une autre fenêtre l'a fait) — l'écran se couvre 1114ms
+     → expected 1 to be 2 // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+    </div>
+  </body>
+</html>
+   ✓ rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ une lecture de K-17 qui arrive pendant que le PIN de l'activation est à l'écran ne rouvre PAS la garde (la retenue de LA-19, étendue à K-14) 83ms
+   ✓ rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > un autre refus (403 e-mail non vérifié, panne) est relancé SANS relecture de K-17 ni changement d'état 223ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  12:28:41
+   Duration  5.22s (transform 857ms, setup 125ms, collect 1.58s, tests 2.79s, environment 436ms, prepare 92ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-layer-context.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-layer-context.test.tsx > rang 63 (D361) — `activate` : K-14 rendu À L'APPELANT, aucun état changé, aucun secret reçu (ME-1) > ⛔ un 409 « déjà activée » : l'erreur est RELANCÉE à l'appelant ET K-17 est relu (une autre fenêtre l'a fait) — l'écran se couvre
+AssertionError: expected 1 to be 2 // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <p
+        data-testid="phase"
+      >
+        off
+      </p>
+    </div>
+  </body>
+</html>
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/staff/staff-layer-context.test.tsx:411:56
+    409|     });
+    410|     expect((erreur as { code?: unknown } | null)?.code).toBe(StaffErro…
+    411|     await waitFor(() => expect(staff.count("session")).toBe(avant + 1)…
+       |                                                        ^
+    412|     await waitFor(() => expect(phase()).toBe("entry"));
+    413|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

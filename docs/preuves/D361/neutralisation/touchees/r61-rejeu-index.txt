@@ -1,0 +1,25 @@
+# D360 — pièce « D361 — index du rejeu de r61 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 25 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3233 octets, sha256 bf9d790eccb1294cf436b0e5ad8b18ff432450c7967a82043948be4edf7a5d57.
+⛔ PIÈCE MASQUÉE — D361 — index du rejeu de r61. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2470 octets, sha256 31333bb5f06ecebbb1ad52bc9694de64a73abbad71bfe2c640ad1699c15a0d8f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant.txt) : 77 fichier(s)
+=== r61-e2e-rejeu — départ — 2026-11-30 16:36:51 | SECTEUR | RAM libre 5,728 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD e407a6a · porcelain [0 ligne(s)]
+    r61-e2e-rejeu : code 0 · 1090 s · fin — 2026-11-30 16:55:02 | SECTEUR | RAM libre 5,768 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD e407a6a · porcelain [0 ligne(s)]
+         [liste] code 1 · passés 1 · en échec 3 · AssertionError: expected "spy" to be called 1 times, but got 2 times
+         [liste] code 1 · passés 3 · en échec 1 · AssertionError: expected 'error' to be 'ready' // Object.is equality
+         [contexte] code 1 · passés 24 · en échec 4 · AssertionError: expected 1 to be 2 // Object.is equality
+         [garde] code 1 · passés 7 · en échec 5 · AssertionError: expected null not to be null
+         [contexte] code 1 · passés 24 · en échec 4 · AssertionError: expected 1 to be 2 // Object.is equality
+         [garde] code 1 · passés 2 · en échec 10 · AssertionError: expected +0 to be 1 // Object.is equality
+         [sources] code 1 · passés 38 · en échec 1 · AssertionError: expected [ 2710, 2758, 2779, 2838, 3156 ] to deeply equal [ 2710, 2779, 2838, 3156, 2758 ]
+         [catalogue] code 1 · passés 6 · en échec 2 · AssertionError: expected 'État du personnel indisponible' not to be 'État du personnel indisponible' // Object.is equality
+         [catalogue] code 1 · passés 4 · en échec 4 · AssertionError: expected [ 'staff.ui.errors.refusedGeneric' ] to deeply equal []
+         [e2e-r61] code 1 · ok 1 · x 2 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+         [e2e-r61] code 1 · ok 2 · x 1 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+         [e2e-r61] code 1 · ok 1 · x 2 · Error: Timed out 7000ms waiting for expect(locator).toBeHidden()
+         [e2e-r61] code 1 · ok 0 · x 3 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+      99 garde(s) mordue(s) sur 99 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 99 sur 99, 0, 0, 0)
+    empreintes des harnais (empreintes-harnais-apres.txt) : 77 fichier(s)
+FIN 2026-11-30 16:55:03 | SECTEUR | RAM libre 5,792 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD e407a6a · porcelain [0 ligne(s)]

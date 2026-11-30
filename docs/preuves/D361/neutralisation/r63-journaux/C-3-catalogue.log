@@ -1,0 +1,54 @@
+# D360 — pièce « D361 — journal C-3-catalogue.log de neutralize-r63.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 54 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3333 octets, sha256 892cb62d88551c22339d0d5ea201ce9a715d78aadd172f7e19b1eaf46830dbeb.
+⛔ PIÈCE MASQUÉE — D361 — journal C-3-catalogue.log de neutralize-r63.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2545 octets, sha256 e52a2edb0f226bc4be4b8eae8fceb35ea79ac23454d97c635d55e600b5639dbf. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-catalog.test.ts (8 tests | 1 failed) 19ms
+   ✓ les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290) 2ms
+   ✓ les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE 1ms
+   ✓ les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte) 1ms
+   ✓ les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité) 1ms
+   ✓ la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite) 5ms
+   ✓ la forme des textes > chaque texte arabe est écrit en lettres arabes 1ms
+   × la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés 6ms
+     → expected [ '{nom}' ] to deeply equal [ '{name}' ]
+   ✓ la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302) 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:29:08
+   Duration  1.16s (transform 227ms, setup 120ms, collect 296ms, tests 19ms, environment 444ms, prepare 102ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-catalog.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés
+AssertionError: expected [ '{nom}' ] to deeply equal [ '{name}' ]
+
+- Expected
++ Received
+
+  [
+-   "{name}",
++   "{nom}",
+  ]
+
+ ❯ src/staff/staff-catalog.test.ts:88:62
+     86|     nonVide();
+     87|     const params = (t: string) => [...t.matchAll(/\{[a-zA-Z]+\}/g)].ma…
+     88|     for (const [k, v] of fr) expect(params(ar.get(k) ?? "")).toEqual(p…
+       |                                                              ^
+     89|   });
+     90|   it("aucun texte du portillon ne dit la longueur du PIN ni un nombre …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
