@@ -254,7 +254,7 @@ cible("F-3. ⛔ R-1, S-323 — K-17 est interrogé aussi COUCHE ÉTEINTE (une mi
       {"verrou": "⛔ R-1, S-323 : COUCHE ÉTEINTE — a"})
 cible("F-4. ⛔ S-297 — la période de l'interrogation double", CONTEXTE,
       "const timer = setInterval(lire, STAFF_POLL_INTERVAL_MS);", "const timer = setInterval(lire, STAFF_POLL_INTERVAL_MS * 2);",
-      {"verrou": "le même membre : sa saisie est là, son brouillon aussi, et le focus rev"})
+      {"verrou": "⛔ rien avant 30 secondes, une lecture à 30 secondes, une de plus à 60"})
 cible("F-5. ⛔ S-297 — un onglet MASQUÉ est interrogé", CONTEXTE,
       'if (document.visibilityState === "hidden") return;', "/* visibilité ignorée */",
       {"verrou": "onglet MASQUÉ : aucune lecture ;"})

@@ -142,7 +142,8 @@ describe("⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; u
     await elementAttendu(saisieAccessible);
     expect(saisie().value).toBe(SAISIE);
     expect(draft.lire(SALLE)?.guests).toBe("brouillon-de-A");
-    expect(document.activeElement === saisie()).toBe(true);
+    // le focus est rendu par un EFFET de la garde, qui peut passer un tour après l'apparition de la saisie : on l'ATTEND, on ne le lit pas à l'instant (intermittence relevée par la campagne, correction déclarée)
+    await waitFor(() => expect(document.activeElement === saisie()).toBe(true));
   });
   it("un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu", async () => {
     const { staff, b } = await monteActif();
