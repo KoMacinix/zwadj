@@ -155,3 +155,17 @@ Relevé par le premier jeu des specs `r61` et `r62` après l'entrée du code (29
 ```
 e2e/playwright.config.ts
 ```
+
+### Extension 6 — les harnais EXISTANTS désignés par `lancer-touchees.py` (règle permanente de la consigne, 1 b : déclarés par leur chemin complet DÈS leur désignation)
+
+`python3 docs/preuves/D355/neutralisation/lancer-touchees.py 56f9f2ef8438e06c24e808aeb10e36a147626f70 <dossier> --liste` sur l'arbre de `b9d10c0` : 51 fichiers modifiés depuis `56f9f2e`, **8 campagnes concernées sur 76** — `neutralize-r62.py` (le harnais du lot, déjà en section B) et les sept ci-dessous. **Condition** : chacun n'est MODIFIÉ que si une de ses ancres est périmée par ce lot (alors : ancre révisée déclarée avant / après, campagne rejouée EN ENTIER) ; sinon il est seulement JOUÉ.
+
+```
+neutralisation/neutralize-adm2.py
+neutralisation/neutralize-r29.py
+neutralisation/neutralize-r33.py
+neutralisation/neutralize-r38.py
+neutralisation/neutralize-r39.py
+neutralisation/neutralize-r58.py
+neutralisation/neutralize-r61.py
+```
