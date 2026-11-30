@@ -1,0 +1,77 @@
+# D360 — pièce « r62-journaux/N-2-sources.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 77 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8313 octets, sha256 13057348486c5546cfb74e17c583b864a83e32f5279137e43e2d86422e126158.
+⛔ PIÈCE MASQUÉE — r62-journaux/N-2-sources.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7552 octets, sha256 f39118323611215b53ee399def0b14a12961a481df581c3a32fd629d4396c6c8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-source-guard.test.ts (33 tests | 1 failed) 38ms
+   ✓ le périmètre parcouru > les fichiers de production du personnel sont trouvés (le « 0 » d'une garde ne vaut rien sur zéro fichier) 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-default-client.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-entry-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-errors.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-gate.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-layer-context.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-layer-state.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-password-dialog.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-password-form.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-pin-input.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-pin-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-refusal.ts n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-secret-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-shell.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-papiers 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > l'écran du secret n'importe AUCUN fournisseur, AUCUN crochet d'état ni de routage : il ne peut rien confier (ME-1) 0ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > ⛔ ni le fournisseur, ni la logique pure, ni la garde ne lisent `.pin` : le secret passe par l'APPELANT, jamais par leur état (ME-1) 1ms
+   ✓ R-3, ME-1 — aucun secret ne s'écrit nulle part > aucun bouton « copier » ou « imprimer » : aucun libellé de ce genre dans les textes de l'écran du secret 0ms
+   ✓ S-297 — le navigateur ne mesure aucune durée d'inactivité > aucun fichier de l'app Pro n'importe une durée de `STAFF_LIMITS`, et le portillon n'arme aucune minuterie dans ce lot 3ms
+   ✓ ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > le fournisseur arme UN `setInterval`, désarmé par `clearInterval`, de période `STAFF_POLL_INTERVAL_MS` 0ms
+   ✓ ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > aucun fichier du personnel n'écrit la période (30 000, 30_000, 30 * 1000) : un seul endroit pour la valeur 1ms
+   ✓ ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > l'interrogation ne tourne que pour un membre identifié (`shouldPollStaff`) et lit la visibilité et le focus de la FENÊTRE 0ms
+   ✓ ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > le navigateur ne mesure toujours AUCUNE durée d'inactivité : ni `Date.now`, ni `performance.now`, ni `lastActivity` dans le dossier du personnel 1ms
+   × ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > le champ est un `password` NUMÉRIQUE, `autoComplete="off"`, de nom `staff-pin`, de gauche à droite 7ms
+     → expected false to be true // Object.is equality
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ aucun `maxLength` : un collage long ne doit pas être rogné par le navigateur AVANT la règle de saisie (D325) 0ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ l'écran VIDE sa saisie AVANT d'attendre la réponse (le champ contrôlé de React recopie sa valeur dans l'attribut du document, LB-19) 0ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ l'envoi est à VOL UNIQUE : un drapeau de référence lu avant tout appel 0ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > la longueur du PIN vient de `@zwadj/types` : aucun 4 écrit dans la règle de saisie 0ms
+   ✓ ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > l'écran du PIN ne lit pas `.pin` d'une réponse : K-23 n'en rend jamais 0ms
+   ✓ S-294 — le montage > `StaffLayerProvider` est monté sous `AuthProvider` et AU-DESSUS de `VenueProvider`, de `ProVenuesProvider` et du brouillon 1ms
+   ✓ S-294 — le montage > le portillon se pose dans `RequireProSession`, APRÈS le refus d'un autre rôle : pour un PRO seulement 0ms
+   ✓ S-294 — le montage > `RequireAdminSession` ne passe PAS par le portillon (DR5 : « le garde ne s'applique pas à ADMIN ») 0ms
+   ✓ S-294 — le montage > le menu de compte lit l'état du portillon (un seul endroit pour savoir si la couche est active) 0ms
+   ✓ D128 — UN endroit pour l'interrupteur de 401 > seul `auth-context.tsx` enveloppe `authedRequest` ; aucun autre fichier du Pro ne lit `STAFF_SESSION_REQUIRED` 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed (33)
+   Start at  21:33:48
+   Duration  1.05s (transform 70ms, setup 136ms, collect 28ms, tests 38ms, environment 496ms, prepare 120ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-source-guard.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > le champ est un `password` NUMÉRIQUE, `autoComplete="off"`, de nom `staff-pin`, de gauche à droite
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-source-guard.test.ts:116:48
+    114|     const source = ecran();
+    115|     expect(/type="password"/.test(source)).toBe(true);
+    116|     expect(/inputMode="numeric"/.test(source)).toBe(true);
+       |                                                ^
+    117|     expect(/autoComplete="off"/.test(source)).toBe(true);
+    118|     expect(/name="staff-pin"/.test(source)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

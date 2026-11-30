@@ -1,0 +1,155 @@
+# D360 — pièce « r62-journaux/F-2-pin.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 12 occurrence(s) remplacée(s) sur 155 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 13928 octets, sha256 4e428faba67e42a2b876e33495662d95371acf5a10603f50f6cb69d16cc69dd6.
+⛔ PIÈCE MASQUÉE — r62-journaux/F-2-pin.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 13170 octets, sha256 525e8740fb7582a139110d2b539ce174b56126e577e154841679591645064ec0. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-pin-screen.test.tsx (20 tests | 1 failed) 2080ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle 65ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > ⛔ la liste ne porte rien d'autre que le nom et le rôle : ni identifiant, ni PIN, ni mot de passe dans le document 10ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un seul membre reconnu : il est choisi d'office, le champ est là, « Choisir un autre membre » n'est pas offert (S-326) 27ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > deux membres reconnus : « Choisir un autre membre » ramène à la liste 31ms
+   ✓ ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, avec un libellé VISIBLE (D143) 32ms
+   ✓ ME-9, ME-8, ME-17 — le champ du PIN > le focus entre DANS le champ (ME-17), et le membre choisi est nommé 37ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l'application s'ouvre 60ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 » 15ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est un essai sur trois qu'on ne perd pas 48ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable après un refus 18ms
+   ✓ R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recopie la valeur d'un champ contrôlé dans l'attribut) 45ms
+   ✓ R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document 33ms
+   ✓ R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN 15ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ l'aide « trois essais au plus » est là AVANT toute saisie, après chaque refus, et ne compte jamais : le même texte à l'octet 81ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'octet — l'écran ne peut pas voir que le PIN est verrouillé 78ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la liste, le champ) et mène au formulaire du mot de passe, d'où l'on peut revenir au choix du membre 80ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE fois (un seul bouton), puis l'application s'ouvre et le PIN neuf n'est plus nulle part 174ms
+   ✓ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : la limite de débit ; réseau coupé ou 5xx : la panne 159ms
+   × ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture 1043ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div />
+  </body>
+</html>
+     → 2 avertissement(s) de console dans un fichier NON exempté.
+  · Cannot read properties of undefined (reading 'mustChangePassword')
+  · An error occurred in the <StaffLayerProvider> component.
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ « Quitter ce poste » reste offert sur l'écran du PIN (P8) > K-16 est tenté, puis le compte commun est déconnecté 28ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+     Errors  1 error
+   Start at  21:37:17
+   Duration  4.74s (transform 892ms, setup 159ms, collect 1.64s, tests 2.08s, environment 519ms, prepare 121ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-screen.test.tsx
+
+stderr | src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture
+TypeError: Cannot read properties of undefined (reading 'mustChangePassword')
+    at adoptMember (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-layer-state.ts:96:36)
+    at reduceStaffLayer (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-layer-state.ts:144:47)
+    at staffLayerReducer (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-layer-state.ts:125:16)
+    at updateReducerImpl (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:8048:17)
+    at updateReducer (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:7968:14)
+    at Object.useReducer (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:26495:18)
+    at process.env.NODE_ENV.exports.useReducer (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react@19.2.7\node_modules\react\cjs\react.development.js:1257:34)
+    at StaffLayerProvider (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\staff\staff-layer-context.tsx:91:30)
+    at Object.react_stack_bottom_frame (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:25904:20)
+    at renderWithHooks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:7662:22)
+An error occurred in the <StaffLayerProvider> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div />
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture
+Error: 2 avertissement(s) de console dans un fichier NON exempté.
+  · Cannot read properties of undefined (reading 'mustChangePassword')
+  · An error occurred in the <StaffLayerProvider> component.
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'mustChangePassword')
+ ❯ adoptMember src/staff/staff-layer-state.ts:96:36
+     94| function adoptMember(state: StaffLayerState, member: StaffMemberDTO): …
+     95|   const changed = state.lastMemberId !== null && state.lastMemberId !=…
+     96|   const phase: StaffPhase = member.mustChangePassword ? "must-change" …
+       |                                    ^
+     97|   return { ...state, phase, member, lastMemberId: member.id, epoch: ch…
+     98| }
+ ❯ reduceStaffLayer src/staff/staff-layer-state.ts:144:47
+ ❯ staffLayerReducer src/staff/staff-layer-state.ts:125:16
+ ❯ updateReducerImpl ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:8048:17
+ ❯ updateReducer ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:7968:14
+ ❯ Object.useReducer ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:26495:18
+ ❯ process.env.NODE_ENV.exports.useReducer ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:1257:34
+ ❯ StaffLayerProvider src/staff/staff-layer-context.tsx:91:30
+ ❯ Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+
+This error originated in "src/staff/staff-pin-screen.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "une réponse de K-23 mal formée est une PANNE, jamais une ouverture". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

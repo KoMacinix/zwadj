@@ -1,0 +1,67 @@
+# D360 — pièce « r62-journaux/N-22-pin.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 67 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6717 octets, sha256 57d9e59f7fb43973d82f000893b99b2e3a2012f8cb6d1df08fb45fe22ac38634.
+⛔ PIÈCE MASQUÉE — r62-journaux/N-22-pin.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5959 octets, sha256 0c97be65e29335f70ea24e79b160422c539687ee41ebc8f3941d6885c540f118. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-pin-screen.test.tsx (20 tests | 1 failed) 996ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle 47ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > ⛔ la liste ne porte rien d'autre que le nom et le rôle : ni identifiant, ni PIN, ni mot de passe dans le document 10ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un seul membre reconnu : il est choisi d'office, le champ est là, « Choisir un autre membre » n'est pas offert (S-326) 10ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > deux membres reconnus : « Choisir un autre membre » ramène à la liste 40ms
+   ✓ ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, avec un libellé VISIBLE (D143) 29ms
+   ✓ ME-9, ME-8, ME-17 — le champ du PIN > le focus entre DANS le champ (ME-17), et le membre choisi est nommé 32ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l'application s'ouvre 31ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 » 31ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est un essai sur trois qu'on ne perd pas 48ms
+   × S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable après un refus 39ms
+     → expected false to be true // Object.is equality
+   ✓ R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recopie la valeur d'un champ contrôlé dans l'attribut) 24ms
+   ✓ R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document 32ms
+   ✓ R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN 48ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ l'aide « trois essais au plus » est là AVANT toute saisie, après chaque refus, et ne compte jamais : le même texte à l'octet 42ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'octet — l'écran ne peut pas voir que le PIN est verrouillé 72ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la liste, le champ) et mène au formulaire du mot de passe, d'où l'on peut revenir au choix du membre 61ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE fois (un seul bouton), puis l'application s'ouvre et le PIN neuf n'est plus nulle part 141ms
+   ✓ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : la limite de débit ; réseau coupé ou 5xx : la panne 160ms
+   ✓ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture 48ms
+   ✓ « Quitter ce poste » reste offert sur l'écran du PIN (P8) > K-16 est tenté, puis le compte commun est déconnecté 49ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  21:35:55
+   Duration  3.45s (transform 834ms, setup 120ms, collect 1.57s, tests 996ms, environment 440ms, prepare 112ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-screen.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable après un refus
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-pin-screen.test.tsx:134:30
+    132|     tape("9999");
+    133|     await waitFor(() => expect(staff.count("pinLogin")).toBe(1));
+    134|     expect(champ().disabled).toBe(true);
+       |                              ^
+    135|     expect(screen.queryByText(T.pin.checking)).not.toBeNull();
+    136|     release();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

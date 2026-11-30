@@ -1,0 +1,917 @@
+# D360 — pièce « r62-journaux/N-24-pin.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 917 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 31674 octets, sha256 3af9503291362fea30e3a5e51a7943cd445a48dd428281131a4cc2d810a951da.
+⛔ PIÈCE MASQUÉE — r62-journaux/N-24-pin.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 30915 octets, sha256 b6cd813cd973a8f9e7d3c545fb6c75e40f487276f1d5d7c08f427f2457978f1a. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-pin-screen.test.tsx (20 tests | 5 failed) 4867ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle 58ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > ⛔ la liste ne porte rien d'autre que le nom et le rôle : ni identifiant, ni PIN, ni mot de passe dans le document 10ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un seul membre reconnu : il est choisi d'office, le champ est là, « Choisir un autre membre » n'est pas offert (S-326) 24ms
+   ✓ P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > deux membres reconnus : « Choisir un autre membre » ramène à la liste 27ms
+   ✓ ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, avec un libellé VISIBLE (D143) 49ms
+   ✓ ME-9, ME-8, ME-17 — le champ du PIN > le focus entre DANS le champ (ME-17), et le membre choisi est nommé 15ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l'application s'ouvre 32ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 » 47ms
+   ✓ S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est un essai sur trois qu'on ne perd pas 65ms
+   × S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable après un refus 1038ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1
+              id="_r_r_"
+            >
+              Choisissez votre profil
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                PIN de Karima caisse
+              </p>
+              <div
+                class="field"
+              >
+                <label
+                  for="_r_s_"
+                >
+                  Votre PIN
+                </label>
+                <input
+                  aria-describedby="_r_t_"
+                  aria-invalid="true"
+                  autocomplete="off"
+                  class="staff-pin-input"
+                  dir="ltr"
+                  id="_r_s_"
+                  inputmode="numeric"
+                  name="staff-pin"
+                  type="password"
+                  value=""
+                />
+              </div>
+            </form>
+            <p
+              class="staff-help"
+              id="_r_t_"
+            >
+              Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+            </p>
+            <div
+              class="staff-pin-actions"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Choisir un autre membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Me connecter avec mon mot de passe
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recopie la valeur d'un champ contrôlé dans l'attribut) 42ms
+   × R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document 1021ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1
+              id="_r_11_"
+            >
+              Choisissez votre profil
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                PIN de Karima caisse
+              </p>
+              <div
+                class="field"
+              >
+                <label
+                  for="_r_12_"
+                >
+                  Votre PIN
+                </label>
+                <input
+                  aria-describedby="_r_13_"
+                  aria-invalid="true"
+                  autocomplete="off"
+                  class="staff-pin-input"
+                  dir="ltr"
+                  id="_r_12_"
+                  inputmode="numeric"
+                  name="staff-pin"
+                  type="password"
+                  value=""
+                />
+              </div>
+            </form>
+            <p
+              class="staff-help"
+              id="_r_13_"
+            >
+              Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+            </p>
+            <div
+              class="staff-pin-actions"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Choisir un autre membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Me connecter avec mon mot de passe
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN 63ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ l'aide « trois essais au plus » est là AVANT toute saisie, après chaque refus, et ne compte jamais : le même texte à l'octet 47ms
+   × P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'octet — l'écran ne peut pas voir que le PIN est verrouillé 17ms
+     → expected null not to be null
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la liste, le champ) et mène au formulaire du mot de passe, d'où l'on peut revenir au choix du membre 61ms
+   ✓ P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE fois (un seul bouton), puis l'application s'ouvre et le PIN neuf n'est plus nulle part 159ms
+   × ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : la limite de débit ; réseau coupé ou 5xx : la panne 1054ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1
+              id="_r_1q_"
+            >
+              Choisissez votre profil
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                PIN de Karima caisse
+              </p>
+              <div
+                class="field"
+              >
+                <label
+                  for="_r_1r_"
+                >
+                  Votre PIN
+                </label>
+                <input
+                  aria-describedby="_r_1s_"
+                  aria-invalid="true"
+                  autocomplete="off"
+                  class="staff-pin-input"
+                  dir="ltr"
+                  id="_r_1r_"
+                  inputmode="numeric"
+                  name="staff-pin"
+                  type="password"
+                  value=""
+                />
+              </div>
+            </form>
+            <p
+              class="staff-help"
+              id="_r_1s_"
+            >
+              Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+            </p>
+            <div
+              class="staff-pin-actions"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Choisir un autre membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Me connecter avec mon mot de passe
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture 1021ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1
+              id="_r_1t_"
+            >
+              Choisissez votre profil
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                PIN de Karima caisse
+              </p>
+              <div
+                class="field"
+              >
+                <label
+                  for="_r_1u_"
+                >
+                  Votre PIN
+                </label>
+                <input
+                  aria-describedby="_r_1v_"
+                  aria-invalid="true"
+                  autocomplete="off"
+                  class="staff-pin-input"
+                  dir="ltr"
+                  id="_r_1u_"
+                  inputmode="numeric"
+                  name="staff-pin"
+                  type="password"
+                  value=""
+                />
+              </div>
+            </form>
+            <p
+              class="staff-help"
+              id="_r_1v_"
+            >
+              Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+            </p>
+            <div
+              class="staff-pin-actions"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Choisir un autre membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Me connecter avec mon mot de passe
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ « Quitter ce poste » reste offert sur l'écran du PIN (P8) > K-16 est tenté, puis le compte commun est déconnecté 17ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 15 passed (20)
+   Start at  21:36:04
+   Duration  7.31s (transform 845ms, setup 121ms, collect 1.53s, tests 4.87s, environment 470ms, prepare 117ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-screen.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable après un refus
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1
+              id="_r_r_"
+            >
+              Choisissez votre profil
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                PIN de Karima caisse
+              </p>
+              <div
+                class="field"
+              >
+                <label
+                  for="_r_s_"
+                >
+                  Votre PIN
+                </label>
+                <input
+                  aria-describedby="_r_t_"
+                  aria-invalid="true"
+                  autocomplete="off"
+                  class="staff-pin-input"
+                  dir="ltr"
+                  id="_r_s_"
+                  inputmode="numeric"
+                  name="staff-pin"
+                  type="password"
+                  value=""
+                />
+              </div>
+            </form>
+            <p
+              class="staff-help"
+              id="_r_t_"
+            >
+              Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+            </p>
+            <div
+              class="staff-pin-actions"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Choisir un autre membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Me connecter avec mon mot de passe
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1
+              id="_r_11_"
+            >
+              Choisissez votre profil
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                PIN de Karima caisse
+              </p>
+              <div
+                class="field"
+              >
+                <label
+                  for="_r_12_"
+                >
+                  Votre PIN
+                </label>
+                <input
+                  aria-describedby="_r_13_"
+                  aria-invalid="true"
+                  autocomplete="off"
+                  class="staff-pin-input"
+                  dir="ltr"
+                  id="_r_12_"
+                  inputmode="numeric"
+                  name="staff-pin"
+                  type="password"
+                  value=""
+                />
+              </div>
+            </form>
+            <p
+              class="staff-help"
+              id="_r_13_"
+            >
+              Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+            </p>
+            <div
+              class="staff-pin-actions"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Choisir un autre membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Me connecter avec mon mot de passe
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'octet — l'écran ne peut pas voir que le PIN est verrouillé
+AssertionError: expected null not to be null
+ ❯ elementPresent src/test-support/native-presence.ts:15:31
+     13| export function elementPresent<T extends Element>(requete: () => T | n…
+     14|   const trouve = requete();
+     15|   expect(trouve, message).not.toBeNull();
+       |                               ^
+     16|   return trouve as T;
+     17| }
+ ❯ src/staff/staff-pin-screen.test.tsx:201:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : la limite de débit ; réseau coupé ou 5xx : la panne
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1
+              id="_r_1q_"
+            >
+              Choisissez votre profil
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                PIN de Karima caisse
+              </p>
+              <div
+                class="field"
+              >
+                <label
+                  for="_r_1r_"
+                >
+                  Votre PIN
+                </label>
+                <input
+                  aria-describedby="_r_1s_"
+                  aria-invalid="true"
+                  autocomplete="off"
+                  class="staff-pin-input"
+                  dir="ltr"
+                  id="_r_1r_"
+                  inputmode="numeric"
+                  name="staff-pin"
+                  type="password"
+                  value=""
+                />
+              </div>
+            </form>
+            <p
+              class="staff-help"
+              id="_r_1s_"
+            >
+              Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+            </p>
+            <div
+              class="staff-pin-actions"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Choisir un autre membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Me connecter avec mon mot de passe
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1
+              id="_r_1t_"
+            >
+              Choisissez votre profil
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                PIN de Karima caisse
+              </p>
+              <div
+                class="field"
+              >
+                <label
+                  for="_r_1u_"
+                >
+                  Votre PIN
+                </label>
+                <input
+                  aria-describedby="_r_1v_"
+                  aria-invalid="true"
+                  autocomplete="off"
+                  class="staff-pin-input"
+                  dir="ltr"
+                  id="_r_1u_"
+                  inputmode="numeric"
+                  name="staff-pin"
+                  type="password"
+                  value=""
+                />
+              </div>
+            </form>
+            <p
+              class="staff-help"
+              id="_r_1v_"
+            >
+              Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+            </p>
+            <div
+              class="staff-pin-actions"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Choisir un autre membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Me connecter avec mon mot de passe
+              </button>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+

@@ -1,0 +1,915 @@
+# D360 — pièce « r62-journaux/F-6-verrou.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 915 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 32117 octets, sha256 31dcf4d35d3d28a943e25bea36c3bd04249984df609c97f0eb1f1b03fcf20624.
+⛔ PIÈCE MASQUÉE — r62-journaux/F-6-verrou.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 31356 octets, sha256 fa313445c589864fb31225cda386e41750b24c81550e84e91d85f914e2dafda5. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-lock.test.tsx (18 tests | 10 failed) 9985ms
+   × ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne 1104ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'application : ni la saisie, ni le libellé du champ, ni le brouillon, ni son texte 1018ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17) 1034ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326) 1035ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17) 1019ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu 1019ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES 1019ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ rien avant 30 secondes, une lecture à 30 secondes, une de plus à 60 — et la période est LA constante, pas un chiffre recopié 127ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > onglet MASQUÉ : aucune lecture ; au retour de visibilité : une lecture 80ms
+   × S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > le retour de focus de la fenêtre : une lecture 51ms
+     → expected 1 to be 2 // Object.is equality
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBLE : UNE seule lecture (jamais deux requêtes pour un même retour sur l'onglet) 44ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule 60ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus 98ms
+   × S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert 1034ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là 99ms
+   × S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant 1064ms
+     → expected 1 to be 2 // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1>
+              Changer mon mot de passe
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                Votre mot de passe doit être changé avant de continuer.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_3_"
+                    >
+                      Mot de passe actuel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_3_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_4_"
+                    >
+                      Nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_4_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_5_"
+                    >
+                      Confirmer le nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_5_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Changer le mot de passe
+              </button>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé 59ms
+   ✓ une garde posée, pas un rouge — la couche éteinte reste l'application d'hier > aucun élément de l'écran du personnel, aucun conteneur : l'application seule 18ms
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 8 passed (18)
+   Start at  21:37:36
+   Duration  12.39s (transform 793ms, setup 124ms, collect 1.47s, tests 9.98s, environment 481ms, prepare 99ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'application : ni la saisie, ni le libellé du champ, ni le brouillon, ni son texte
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17)
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17)
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > le retour de focus de la fenêtre : une lecture
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/staff/staff-lock.test.tsx:225:36
+    223|     retourFocus();
+    224|     await laisseRepondre();
+    225|     expect(staff.count("session")).toBe(base + 1);
+       |                                    ^
+    226|   });
+    227|   it("⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBL…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:97:7
+ ❯ waitFor ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:36:10
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:164:54
+ ❯ Object.asyncWrapper ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/pure.js:87:28
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:164:35
+ ❯ elementAttendu src/test-support/native-presence.ts:21:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant
+AssertionError: expected 1 to be 2 // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <h1>
+              Changer mon mot de passe
+            </h1>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <p
+                class="staff-intro"
+              >
+                Votre mot de passe doit être changé avant de continuer.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_3_"
+                    >
+                      Mot de passe actuel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_3_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_4_"
+                    >
+                      Nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_4_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_5_"
+                    >
+                      Confirmer le nouveau mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="new-password"
+                  dir="ltr"
+                  id="_r_5_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Changer le mot de passe
+              </button>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/staff/staff-lock.test.tsx:287:56
+    285|     const release = staff.hold("session");
+    286|     retourFocus();
+    287|     await waitFor(() => expect(staff.count("session")).toBe(2));
+       |                                                        ^
+    288|     await laisseRepondre(); // la lecture retenue a PRIS sa porte avan…
+    289|     fireEvent.change(screen.getByLabelText(T.password.current, { exact…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:97:7
+ ❯ waitFor ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:36:10
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:164:54
+ ❯ Object.asyncWrapper ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/pure.js:87:28
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:164:35
+ ❯ src/staff/staff-lock.test.tsx:287:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+

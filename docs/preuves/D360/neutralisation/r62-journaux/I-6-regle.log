@@ -1,0 +1,53 @@
+# D360 — pièce « r62-journaux/I-6-regle.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 53 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3672 octets, sha256 2f56539fa94a88c0ff7d78697de66176bc947286c75a30209b02b0999996d5c1.
+⛔ PIÈCE MASQUÉE — r62-journaux/I-6-regle.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2913 octets, sha256 3c804f5233e2b36054c189977de44536fcbca3f6141cf5de7067c33eae0d53b8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-pin-input.test.ts (9 tests | 1 failed) 14ms
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > des chiffres ASCII sont gardés tels quels, jusqu'à la longueur du PIN 2ms
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ les chiffres ARABO-INDIENS sont convertis vers l'ASCII (sans quoi un PIN juste est refusé sans raison visible) 0ms
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > les chiffres arabo-indiens ÉTENDUS (clavier persan, ourdou) sont convertis de même 0ms
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > un mélange des trois alphabets de chiffres est converti chiffre par chiffre 0ms
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > tout ce qui n'est pas un chiffre est écarté (espaces, tirets, lettres, signes, retours à la ligne) 0ms
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ la longueur est celle de `STAFF_LIMITS.PIN_LENGTH` : un collage plus long est COUPÉ APRÈS la conversion, jamais avant 0ms
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > la règle est idempotente : ce qu'elle a produit, elle le laisse tel quel 0ms
+   ✓ isPinComplete > vrai à `PIN_LENGTH` chiffres, faux avant 0ms
+   × isPinComplete > faux pour une chaîne de la bonne longueur qui n'est pas faite de chiffres ASCII (la règle de saisie ne l'a pas produite) 8ms
+     → expected true to be false // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  21:33:37
+   Duration  1.27s (transform 194ms, setup 124ms, collect 256ms, tests 14ms, environment 537ms, prepare 142ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-input.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-input.test.ts > isPinComplete > faux pour une chaîne de la bonne longueur qui n'est pas faite de chiffres ASCII (la règle de saisie ne l'a pas produite)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-pin-input.test.ts:59:42
+     57|   it("faux pour une chaîne de la bonne longueur qui n'est pas faite de…
+     58|     expect(isPinComplete("ab".repeat(N))).toBe(false);
+     59|     expect(isPinComplete("٤".repeat(N))).toBe(false);
+       |                                          ^
+     60|   });
+     61| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

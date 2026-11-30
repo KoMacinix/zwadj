@@ -1,0 +1,66 @@
+=== lanceur — départ — 2026-11-29 21:51:36 | SECTEUR | RAM libre 5,740 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+    lanceur : code 0 · 4213 s · fin — 2026-11-29 23:01:51 | SECTEUR | RAM libre 5,701 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+      51 fichier(s) modifié(s) depuis 56f9f2e → 8 campagne(s) concernée(s) sur 76 ; campagnes sans fichier détecté : 0 []
+          code 0 · 107 s · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+          code 0 · 4105 s · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+        neutralize-r29.py                        code 0 · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+        neutralize-r38.py                        code 0 · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+=== r61-e2e — départ — 2026-11-29 23:01:52 | SECTEUR | RAM libre 5,697 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+    r61-e2e : code 2 · 1 s · fin — 2026-11-29 23:01:53 | SECTEUR | RAM libre 5,680 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+=== adm2-int-e2e — départ — 2026-11-29 23:01:54 | SECTEUR | RAM libre 5,678 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+    adm2-int-e2e : code 0 · 4824 s · fin — 2026-11-30 00:22:19 | SECTEUR | RAM libre 5,748 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+         [refus] code 1 · passés 4 · en échec 8 · AssertionError: expected null not to be null
+         [refus] code 1 · passés 9 · en échec 3 · AssertionError: expected <span …(1)><span …(1)></span></span> to be null
+         [compte] code 1 · passés 0 · en échec 3 · AssertionError: la liste de A ne survit pas à sa déconnexion: expected 'Salle de A' not to contain 'Salle de A'
+         [parite] code 1 · passés 4 · en échec 1 · AssertionError: expected { …(2) } to deeply equal { frOnly: [], arOnly: [] }
+         [refus] code 1 · passés 11 · en échec 1 · AssertionError: expected [ 'loadError', 'noticeDate', …(4) ] to deeply equal [ 'loadError', 'noticeDate', …(4) ]
+         [e2e-r52] code 1 · ok 0 · x 5 · Error: Timed out 15000ms waiting for expect(locator).toHaveURL(expected)
+         [e2e-r52] code 1 · ok 4 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toHaveAttribute(expected)
+         [e2e-r52] code 1 · ok 4 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+         [e2e-r52] code 1 · ok 4 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+         [e2e-r52] code 1 · ok 4 · x 1 · Error: Timed out 15000ms waiting for expect(locator).toBeVisible()
+         [e2e-r52] code 1 · ok 4 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+      84 garde(s) mordue(s) sur 84 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 84 sur 84, 0, 0, 0)
+=== r33-int — départ — 2026-11-30 00:22:20 | SECTEUR | RAM libre 5,749 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+    r33-int : code 0 · 1260 s · fin — 2026-11-30 00:43:20 | SECTEUR | RAM libre 5,883 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+         [pro-assistant] code 1 · passés 18 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+         [pro-creation] code 1 · passés 2 · en échec 2 · AssertionError: expected "spy" to be called 2 times, but got 1 times
+         [pro-creation-reponse] code 1 · passés 2 · en échec 2 · AssertionError: expected "spy" to be called 2 times, but got 1 times
+         [pro-feuille] code 1 · passés 6 · en échec 2 · AssertionError: valeur gagnante à 360 px : 292px minmax(0, 1fr): expected 2 to be 1 // Object.is equality
+         [int-document] code 1 · passés 29 · en échec 1 · AssertionError: expected 200 to be 404 // Object.is equality
+         [int-document] code 1 · passés 29 · en échec 1 · AssertionError: expected 200 to be 404 // Object.is equality
+         [int-document] code 1 · passés 28 · en échec 2 · AssertionError: expected 200 to be 409 // Object.is equality
+         [int-document] code 1 · passés 29 · en échec 1 · AssertionError: expected '<!doctype html>\n<html lang="fr" dir=…' to contain '123\u202f450 DA'
+         [int-document] code 1 · passés 29 · en échec 1 · AssertionError: expected 'public, max-age=3600' to be 'private, no-store' // Object.is equality
+         [int-document] code 1 · passés 29 · en échec 1 · AssertionError: expected 404 to be 403 // Object.is equality
+         [int-document] code 1 · passés 29 · en échec 1 · AssertionError: expected 500 to be 400 // Object.is equality
+      95 garde(s) mordue(s) sur 95 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 95 sur 95, 0, 0, 0)
+=== r39-int — départ — 2026-11-30 00:43:21 | SECTEUR | RAM libre 5,875 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+    r39-int : code 0 · 596 s · fin — 2026-11-30 00:53:18 | SECTEUR | RAM libre 5,913 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+         [int-numerotation] code 1 · passés 19 · en échec 1 · AssertionError: promise resolved "1" instead of rejecting
+         [int-numerotation] code 1 · passés 14 · en échec 6 · AssertionError: expected [ 500, 500, 500, 500, 500, 500, …(14) ] to deeply equal [ 201, 201, 201, 201, 201, 201, …(14) ]
+         [int-numerotation#2] code 1 · passés 14 · en échec 6 · AssertionError: expected [] to deeply equal [ 1 ]
+         [int-numerotation] code 1 · passés 16 · en échec 4 · AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+         [int-numerotation#2] code 1 · passés 16 · en échec 4 · AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+         [int-numerotation] code 1 · passés 19 · en échec 1 · AssertionError: {"statusCode":500,"message":"Internal server error","path":"/api/v1/quotes/01a22b02-b911-7ad3-952e-5e230371edb8/revise","tim
+         [int-numerotation] code 1 · passés 19 · en échec 1 · AssertionError: expected { …(2) } to deeply equal { …(2) }
+         [int-numerotation] code 1 · passés 18 · en échec 2 · AssertionError: expected [ 2026, 2026 ] to deeply equal [ 2026, 2027 ]
+         [int-numerotation#2] code 1 · passés 18 · en échec 2 · AssertionError: expected [ 2026, 1, 2026, 2, 2026, 3 ] to deeply equal [ 2026, 1, 2026, 2, 2027, 1 ]
+         [int-numerotation] code 1 · passés 19 · en échec 1 · AssertionError: expected { …(2) } to deeply equal { …(2) }
+         [int-document] code 1 · passés 28 · en échec 2 · AssertionError: expected 'attachment; filename="DEVIS-2026-0001…' to be 'attachment; filename="DEVIS-2026-0001…' // Object.is equality
+      51 garde(s) mordue(s) sur 51 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 51 sur 51, 0, 0, 0)
+=== r58-int — départ — 2026-11-30 00:53:19 | SECTEUR | RAM libre 5,895 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+    r58-int : code 0 · 1155 s · fin — 2026-11-30 01:12:35 | SECTEUR | RAM libre 6,148 Mo | chrome 0 | headless_shell 0 | node 0 — HEAD d05a26f · porcelain [0 ligne(s)]
+         [magasin-devis] code 1 · passés 62 · en échec 2 · AssertionError: expected { …(8) } to deeply equal { …(8) }
+         [int-promote] code 1 · passés 2 · en échec 2 · AssertionError: expected { …(5) } to deeply equal { …(5) }
+         [service-devis] code 1 · passés 48 · en échec 1 · AssertionError: R-6 (D356) : le MEMBRE du garde est passé au port, qui l'écrit dans la ligne d'audit: expected null to be '018f0000-0000-700
+         [int-promote] code 1 · passés 2 · en échec 2 · AssertionError: expected { …(5) } to deeply equal { …(5) }
+         [int-promote] code 1 · passés 2 · en échec 2 · AssertionError: expected { …(5) } to deeply equal { …(5) }
+         [sources] code 1 · passés 36 · en échec 1 · AssertionError: expected [ 'config/env.ts', …(2) ] to deeply equal [ 'config/env.ts', …(1) ]
+         [sources] code 1 · passés 36 · en échec 1 · AssertionError: expected [ 'staff/staff-pin-hasher.ts', …(1) ] to deeply equal [ 'staff/staff-pin-hasher.ts' ]
+         [sources] code 1 · passés 36 · en échec 1 · AssertionError: staff/staff-store.prisma.ts: expected true to be false // Object.is equality
+         [sources] code 1 · passés 36 · en échec 1 · AssertionError: expected { 'auth/auth.controller.ts': 1, …(1) } to deeply equal { 'auth/auth.controller.ts': 1, …(1) }
+         [int-garde] code 1 · passés 16 · en échec 2 · AssertionError: expected [ 'GET /api/v1/auth/me', …(5) ] to deeply equal [ 'GET /api/v1/auth/me', …(4) ]
+         [sources] code 1 · passés 36 · en échec 1 · AssertionError: la ligne du nom ne porte aucune valeur: expected false to be true // Object.is equality
+      106 garde(s) mordue(s) sur 106 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 106 sur 106, 0, 0, 0)
+FIN 2026-11-30 01:12:36 | SECTEUR | RAM libre 6,127 Mo | chrome 0 | headless_shell 0 | node 0

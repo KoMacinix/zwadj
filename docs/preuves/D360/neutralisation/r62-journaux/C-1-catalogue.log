@@ -1,0 +1,65 @@
+# D360 — pièce « r62-journaux/C-1-catalogue.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 65 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3865 octets, sha256 70623baed3c8536e8601d16e636a1739d61a130fa9b03b8617739277b4eb6c70.
+⛔ PIÈCE MASQUÉE — r62-journaux/C-1-catalogue.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3102 octets, sha256 641b54458a6f4ed2116e2bc1935a4872b938d4aaf4cc063e3ffd89cc409e5abb. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-catalog.test.ts (8 tests | 2 failed) 13ms
+   ✓ les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290) 1ms
+   ✓ les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE 1ms
+   ✓ les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte) 0ms
+   ✓ les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité) 0ms
+   × la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite) 5ms
+     → expected 'Vérification…' not to be 'Vérification…' // Object.is equality
+   × la forme des textes > chaque texte arabe est écrit en lettres arabes 3ms
+     → staff.ui.pin.checking: expected false to be true // Object.is equality
+   ✓ la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés 1ms
+   ✓ la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302) 1ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  21:39:40
+   Duration  1.17s (transform 193ms, setup 127ms, collect 265ms, tests 13ms, environment 440ms, prepare 118ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-catalog.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+AssertionError: expected 'Vérification…' not to be 'Vérification…' // Object.is equality
+ ❯ src/staff/staff-catalog.test.ts:76:29
+     74|       expect(v.trim().length > 0).toBe(true);
+     75|       expect(ar.get(k)?.trim().length ?? 0).toBeGreaterThan(0);
+     76|       expect(ar.get(k)).not.toBe(v);
+       |                             ^
+     77|     }
+     78|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > chaque texte arabe est écrit en lettres arabes
+AssertionError: staff.ui.pin.checking: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-catalog.test.ts:82:34
+     80|     nonVide();
+     81|     for (const [k, v] of ar) {
+     82|       expect(/[؀-ۿ]/.test(v), k).toBe(true);
+       |                                  ^
+     83|     }
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

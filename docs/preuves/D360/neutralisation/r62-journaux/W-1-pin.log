@@ -1,0 +1,5727 @@
+# D360 — pièce « r62-journaux/W-1-pin.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 5727 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 175121 octets, sha256 efff354f0f8dde69a7cc4b087d69d5f42e3843d1c81fc5425fadff870d89041b.
+⛔ PIÈCE MASQUÉE — r62-journaux/W-1-pin.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 174362 octets, sha256 e0d722a992a492b6e31b0d6bff637687fc39629ebf0c6a566b5e9a8fa7550105. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-pin-screen.test.tsx (20 tests | 20 failed) 20326ms
+   × P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle 1038ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_0_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_0_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_1_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_1_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > ⛔ la liste ne porte rien d'autre que le nom et le rôle : ni identifiant, ni PIN, ni mot de passe dans le document 1016ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_2_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_2_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_3_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_3_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un seul membre reconnu : il est choisi d'office, le champ est là, « Choisir un autre membre » n'est pas offert (S-326) 1017ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_4_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_4_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_5_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_5_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > deux membres reconnus : « Choisir un autre membre » ramène à la liste 1019ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_6_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_6_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_7_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_7_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, avec un libellé VISIBLE (D143) 1018ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_8_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_8_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_9_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_9_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × ME-9, ME-8, ME-17 — le champ du PIN > le focus entre DANS le champ (ME-17), et le membre choisi est nommé 1019ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_a_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_a_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_b_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_b_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l'application s'ouvre 1016ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_c_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_c_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_d_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_d_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 » 1015ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_e_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_e_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_f_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_f_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est un essai sur trois qu'on ne perd pas 1012ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_g_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_g_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_h_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_h_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable après un refus 1018ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_i_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_i_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_j_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_j_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recopie la valeur d'un champ contrôlé dans l'attribut) 1015ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_k_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_k_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_l_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_l_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document 1013ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_m_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_m_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_n_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_n_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN 1013ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_o_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_o_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_p_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_p_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ l'aide « trois essais au plus » est là AVANT toute saisie, après chaque refus, et ne compte jamais : le même texte à l'octet 1017ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_q_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_q_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_r_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_r_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'octet — l'écran ne peut pas voir que le PIN est verrouillé 1014ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_s_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_s_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_t_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_t_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la liste, le champ) et mène au formulaire du mot de passe, d'où l'on peut revenir au choix du membre 1011ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_u_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_u_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_v_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_v_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE fois (un seul bouton), puis l'application s'ouvre et le PIN neuf n'est plus nulle part 1014ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_10_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_10_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_11_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_11_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : la limite de débit ; réseau coupé ou 5xx : la panne 1015ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_12_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_12_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_13_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_13_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture 1007ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_14_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_14_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_15_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_15_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × « Quitter ce poste » reste offert sur l'écran du PIN (P8) > K-16 est tenté, puis le compte commun est déconnecté 1015ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_16_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_16_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_17_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_17_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+
+ Test Files  1 failed (1)
+      Tests  20 failed (20)
+   Start at  21:36:32
+   Duration  22.83s (transform 807ms, setup 129ms, collect 1.52s, tests 20.33s, environment 485ms, prepare 144ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-screen.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_0_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_0_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_1_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_1_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > ⛔ la liste ne porte rien d'autre que le nom et le rôle : ni identifiant, ni PIN, ni mot de passe dans le document
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_2_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_2_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_3_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_3_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un seul membre reconnu : il est choisi d'office, le champ est là, « Choisir un autre membre » n'est pas offert (S-326)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_4_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_4_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_5_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_5_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > deux membres reconnus : « Choisir un autre membre » ramène à la liste
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_6_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_6_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_7_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_7_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, avec un libellé VISIBLE (D143)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_8_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_8_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_9_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_9_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > le focus entre DANS le champ (ME-17), et le membre choisi est nommé
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_a_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_a_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_b_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_b_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l'application s'ouvre
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_c_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_c_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_d_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_d_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 »
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_e_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_e_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_f_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_f_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est un essai sur trois qu'on ne perd pas
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_g_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_g_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_h_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_h_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable après un refus
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_i_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_i_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_j_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_j_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recopie la valeur d'un champ contrôlé dans l'attribut)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_k_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_k_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_l_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_l_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_m_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_m_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_n_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_n_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_o_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_o_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_p_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_p_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ l'aide « trois essais au plus » est là AVANT toute saisie, après chaque refus, et ne compte jamais : le même texte à l'octet
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_q_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_q_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_r_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_r_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'octet — l'écran ne peut pas voir que le PIN est verrouillé
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_s_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_s_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_t_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_t_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la liste, le champ) et mène au formulaire du mot de passe, d'où l'on peut revenir au choix du membre
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_u_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_u_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_v_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_v_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE fois (un seul bouton), puis l'application s'ouvre et le PIN neuf n'est plus nulle part
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_10_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_10_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_11_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_11_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : la limite de débit ; réseau coupé ou 5xx : la panne
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_12_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_12_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_13_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_13_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une PANNE, jamais une ouverture
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_14_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_14_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_15_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_15_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+ FAIL  src/staff/staff-pin-screen.test.tsx > « Quitter ce poste » reste offert sur l'écran du PIN (P8) > K-16 est tenté, puis le compte commun est déconnecté
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_16_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_16_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_17_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_17_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯
+

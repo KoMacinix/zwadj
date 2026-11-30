@@ -1,0 +1,141 @@
+# D360 — pièce « r62-journaux/Y-2-verrou.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 141 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8978 octets, sha256 d76fafc9e3835351aa71022cda3bcb4384ae14ead79eb17423a8babd2e2d6103.
+⛔ PIÈCE MASQUÉE — r62-journaux/Y-2-verrou.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8218 octets, sha256 fc23cdc5a04593e6b2c3b78a644e9e704417bcf0edaf06b9b9bb99cbc5d989e8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-lock.test.tsx (18 tests | 1 failed) 2312ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne 117ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'application : ni la saisie, ni le libellé du champ, ni le brouillon, ni son texte 43ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17) 29ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326) 69ms
+   × ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17) 1040ms
+     → expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu 108ms
+   ✓ ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES 59ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ rien avant 30 secondes, une lecture à 30 secondes, une de plus à 60 — et la période est LA constante, pas un chiffre recopié 127ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > onglet MASQUÉ : aucune lecture ; au retour de visibilité : une lecture 96ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > le retour de focus de la fenêtre : une lecture 64ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBLE : UNE seule lecture (jamais deux requêtes pour un même retour sur l'onglet) 49ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule 53ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus 91ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert 49ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là 80ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant 157ms
+   ✓ « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé 56ms
+   ✓ une garde posée, pas un rouge — la couche éteinte reste l'application d'hier > aucun élément de l'écran du personnel, aucun conteneur : l'application seule 24ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:39:35
+   Duration  4.68s (transform 802ms, setup 118ms, collect 1.47s, tests 2.31s, environment 462ms, prepare 120ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17)
+AssertionError: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-lock.test.tsx:146:69
+
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

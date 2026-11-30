@@ -1,0 +1,18 @@
+# D360 — pièce « r62-journaux/prevol-catalogue.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1195 octets, sha256 e4abbfef5b6c7d58f086d1fe3e08345e41294d154be632b541b08cab2e21269b.
+⛔ PIÈCE MASQUÉE — r62-journaux/prevol-catalogue.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 430 octets, sha256 6e8af379fa8772ea3eb6f877db5089b66462019f87e5a1723c6971c833963f3c. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ✓ src/staff/staff-catalog.test.ts (8 tests) 8ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  21:31:56
+   Duration  1.18s (transform 213ms, setup 123ms, collect 284ms, tests 8ms, environment 444ms, prepare 112ms)
+
+

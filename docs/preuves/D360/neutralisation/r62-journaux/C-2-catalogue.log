@@ -1,0 +1,120 @@
+# D360 — pièce « r62-journaux/C-2-catalogue.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 120 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6011 octets, sha256 2b1bdfc2f90f4b20769f7b741f5a9948f0ecf2268d38f6674ce9c7f3b2deec88.
+⛔ PIÈCE MASQUÉE — r62-journaux/C-2-catalogue.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5248 octets, sha256 359403b9c75b8cb061cdbc741347b202c420b0e912b923482722f3a9af09aa70. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-catalog.test.ts (8 tests | 4 failed) 25ms
+   ✓ les clés du portillon, dérivées des sources > les sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290) 2ms
+   × les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE 10ms
+     → expected [ 'staff.ui.pin.usePassword' ] to deeply equal []
+   × les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte) 2ms
+     → expected [ 'staff.ui.pin.utiliseMotDePasse' ] to deeply equal []
+   × les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité) 2ms
+     → expected [ 'staff.ui.entry.accountName', …(45) ] to deeply equal [ 'staff.ui.entry.accountName', …(45) ]
+   × la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite) 3ms
+     → expected 0 to be greater than 0
+   ✓ la forme des textes > chaque texte arabe est écrit en lettres arabes 1ms
+   ✓ la forme des textes > les paramètres `{…}` sont les mêmes des deux côtés 2ms
+   ✓ la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302) 2ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  21:39:43
+   Duration  1.24s (transform 224ms, setup 151ms, collect 311ms, tests 25ms, environment 441ms, prepare 114ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-catalog.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE
+AssertionError: expected [ 'staff.ui.pin.usePassword' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "staff.ui.pin.usePassword",
++ ]
+
+ ❯ src/staff/staff-catalog.test.ts:57:24
+     55|     nonVide();
+     56|     const manquantes = [...utilisees].filter((k) => !fr.has(k) || !ar.…
+     57|     expect(manquantes).toEqual([]);
+       |                        ^
+     58|   });
+     59|   it("⛔ chaque clé du catalogue est UTILISÉE par une source (aucune cl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte)
+AssertionError: expected [ 'staff.ui.pin.utiliseMotDePasse' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "staff.ui.pin.utiliseMotDePasse",
++ ]
+
+ ❯ src/staff/staff-catalog.test.ts:62:20
+     60|     nonVide();
+     61|     const mortes = [...fr.keys()].filter((k) => !utilisees.has(k));
+     62|     expect(mortes).toEqual([]);
+       |                    ^
+     63|   });
+     64|   it("les deux catalogues portent EXACTEMENT les mêmes clés (parité)",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité)
+AssertionError: expected [ 'staff.ui.entry.accountName', …(45) ] to deeply equal [ 'staff.ui.entry.accountName', …(45) ]
+
+- Expected
++ Received
+
+@@ -36,11 +36,11 @@
+    "staff.ui.pin.lockedTitle",
+    "staff.ui.pin.refused",
+    "staff.ui.pin.roleEmployee",
+    "staff.ui.pin.roleManager",
+    "staff.ui.pin.title",
+-   "staff.ui.pin.utiliseMotDePasse",
++   "staff.ui.pin.usePassword",
+    "staff.ui.secret.ack",
+    "staff.ui.secret.pinNotice",
+    "staff.ui.secret.pinTitle",
+    "staff.ui.unknown.body",
+    "staff.ui.unknown.retry",
+
+ ❯ src/staff/staff-catalog.test.ts:66:35
+     64|   it("les deux catalogues portent EXACTEMENT les mêmes clés (parité)",…
+     65|     nonVide();
+     66|     expect([...ar.keys()].sort()).toEqual([...fr.keys()].sort());
+       |                                   ^
+     67|   });
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+AssertionError: expected 0 to be greater than 0
+ ❯ src/staff/staff-catalog.test.ts:75:45
+     73|     for (const [k, v] of fr) {
+     74|       expect(v.trim().length > 0).toBe(true);
+     75|       expect(ar.get(k)?.trim().length ?? 0).toBeGreaterThan(0);
+       |                                             ^
+     76|       expect(ar.get(k)).not.toBe(v);
+     77|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

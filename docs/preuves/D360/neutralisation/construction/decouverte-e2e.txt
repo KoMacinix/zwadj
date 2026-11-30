@@ -1,0 +1,44 @@
+empreinte du harnais (sha256) : 1be6e8829193b283c4f11474ba493ff360c8c823d8e6b5b089d4f40028be7a9e  (neutralize-r62.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `56f9f2e`) :
+  contrôle R-2 ✓ 52 fichier(s) modifié(s) ou nouveau(x) depuis `56f9f2e` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 69 déclarées · 6 jouées · 0 non jouée(s) (sans --int) · 1 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol e2e-r62 : code 0 · ok 5 · x 0
+■ X-1. ⛔ ME-9 — dans le navigateur, le champ du PIN montre les chiffres
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ROUGE — ok 4 · x 1
+■ X-2. ⛔ S-297 — dans le navigateur, la période de l'interrogation passe à une heure : l'écran ne se couvre plus tout seul
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ROUGE — ok 2 · x 3
+■ X-3. ⛔ P4 — dans le navigateur, un poste reconnu voit TOUJOURS le formulaire du mot de passe
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ROUGE — ok 2 · x 3
+■ X-4. ⛔ K-23 — dans le navigateur, un PIN juste n'ouvre pas l'application
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ROUGE — ok 2 · x 3
+■ X-5. ⛔ ME-4 — dans le navigateur, le brouillon du premier onglet survit à un autre membre vu ailleurs
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ROUGE — ok 4 · x 1
+■ X-6. ⛔ R-1 — dans le navigateur, K-17 est interrogé couche ÉTEINTE
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ROUGE — ok 4 · x 1
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 6 cible(s) jouée(s) sur 69, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+code=0

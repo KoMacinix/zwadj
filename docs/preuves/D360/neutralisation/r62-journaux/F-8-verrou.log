@@ -1,0 +1,58 @@
+# D360 — pièce « r62-journaux/F-8-verrou.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 58 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 7416 octets, sha256 d1211c6073c8b40be50155b02dda700f22a6ae47ef4c5c4e251033fa4c4f2718.
+⛔ PIÈCE MASQUÉE — r62-journaux/F-8-verrou.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6656 octets, sha256 68e2abfe90b438cb3fa4b0225d083b6f217736f3d750644b292f892101e1c7c9. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-lock.test.tsx (18 tests | 1 failed) 1278ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne 110ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'application : ni la saisie, ni le libellé du champ, ni le brouillon, ni son texte 53ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17) 47ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326) 78ms
+   ✓ ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17) 48ms
+   ✓ ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu 129ms
+   ✓ ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES 70ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ rien avant 30 secondes, une lecture à 30 secondes, une de plus à 60 — et la période est LA constante, pas un chiffre recopié 119ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > onglet MASQUÉ : aucune lecture ; au retour de visibilité : une lecture 81ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > le retour de focus de la fenêtre : une lecture 63ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBLE : UNE seule lecture (jamais deux requêtes pour un même retour sur l'onglet) 49ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule 69ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus 73ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert 40ms
+   × S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là 52ms
+     → expected null not to be null
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant 149ms
+   ✓ « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé 39ms
+   ✓ une garde posée, pas un rouge — la couche éteinte reste l'application d'hier > aucun élément de l'écran du personnel, aucun conteneur : l'application seule 8ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:37:55
+   Duration  3.83s (transform 832ms, setup 125ms, collect 1.56s, tests 1.28s, environment 510ms, prepare 145ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là
+AssertionError: expected null not to be null
+ ❯ src/staff/staff-lock.test.tsx:269:36
+    267|     // la lecture qui échoue a BIEN eu lieu (sans cette ligne, une lec…
+    268|     expect(staff.count("session")).toBe(base + 1);
+    269|     expect(saisieAccessible()).not.toBeNull();
+       |                                    ^
+    270|     expect(screen.queryByText(T.unknown.title)).toBeNull();
+    271|     expect(boite()).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

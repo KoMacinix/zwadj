@@ -1,0 +1,50 @@
+D360 — passe D277 dans les DEUX sens (ce que le lot rend FAUX, ce qu'il rend PERMIS), sur le texte APLATI des quatre fichiers d'autorité, AVANT leur écriture (30/11/2026, arbre a96edc5). Outil : docs/preuves/D360/neutralisation/construction/passe-d277.py (lecture seule, calibré : D359 présent, D360 absent).
+Chaque occurrence ci-dessous est traitée à l'écriture des fichiers d'autorité (barrée ou annotée avec son motif, jamais effacée, D276) ; la passe est REJOUÉE après l'écriture et sa sortie entre dans controle-fin-de-lot.txt.
+
+parcouru : 4 fichiers, 5026313 caractères aplatis
+  calibration · présent (attendu > 0) : [7, 0, 243, 11]
+  calibration · absent (attendu 0) : [0, 0, 0, 0]
+
+■ invalide · le poste reconnu rend l'écran du mot de passe — « rend l'écran du mot de passe jusqu'à L36-4b » : [1, 0, 0, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:211 : - ⛔ **LE PORTILLON DU PERSONNEL EST UN ÉTAT PUR, UN SEUL INTERRUPTEUR DE 401, ET LE SECRET RENDU UNE FOIS N'ENTRE JAMAIS DANS LE FOURNISSEUR (D359, ra
+
+■ invalide · aucun écran ne saisit le PIN — « (?:ne rend ni ne saisit le PIN|la SAISIE du PIN reste du lot L36-4b) » : [2, 0, 1, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:208 : - ⛔ **LE PIN DU PERSONNEL EST TIRÉ PAR LE SERVEUR, HACHÉ EN HMAC AVEC UN SECRET HORS BASE, RÉSERVÉ AVANT D'ÊTRE VÉRIFIÉ, ET RENDU UNE FOIS (D356, rang
+     ZWADJ_CONTINUITE.md:9962 : « RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « compteur POUR MÉMOIRE TRENTE-NEUF » (QUARANTE) ; « l'app Pro ne sait rien du personnel » (D358, M
+
+■ invalide · rang 62 en attente — « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR » : [1, 0, 5, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:750 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO
+     ZWADJ_CONTINUITE.md:2863 : - **[3, 4] La forme et la fin** : table d'ouverture seule au premier commit ; lecture adverse de la consigne ET du cadrage avant tout `.md` d'autorité
+     ZWADJ_CONTINUITE.md:2867 : ⇒ **RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:5632 : | rang suivant | **« RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4b, le PIN et le verrouillage** — **pas arbitré** | o
+     ZWADJ_CONTINUITE.md:5654 : | rang suivant | ~~**« RANG 61 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D359, 26/11/2026 : PÉRIMÉ — le rang 61 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:31189 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+
+■ invalide · S-310 à S-320 à ratifier — « S-310 à S-320(?:\*\*)?,? (?:sont )?à ratifier » : [1, 0, 4, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:750 : ⛔ *(D359, 26/11/2026 : **RANG 61 CLOS SUR LE CODE — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : K-17 lu par un PRO
+     ZWADJ_CONTINUITE.md:2865 : ⇒ **RANG 61 : CLOS SUR LE CODE (D359, 26/11/2026) — L36-4a, le portillon du personnel par mot de passe, dans `apps/pro` seulement : lot de CODE, compt
+     ZWADJ_CONTINUITE.md:5633 : | numéros | **D359 est au registre** ; dernier numéro attribué : **D359** ; décisions de la session : **S-310 à S-320**, à ratifier. Un numéro se pren
+     ZWADJ_CONTINUITE.md:5638 : | décisions prises seule | **S-310 à S-320**, à ratifier | section D359, § 3 |
+     ZWADJ_CONTINUITE.md:31189 : | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILL
+
+■ invalide · L36-4b à faire — « L36-4b — LE PIN ET LE VERROUILLAGE » : [0, 0, 0, 1] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_BACKLOG.md:2533 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4b — LE PIN ET LE VERROUILLAGE** : le choix du membre sur un poste reconnu et le clavier du PIN (K-
+
+■ invalide · rien tant que L36-4b n'existe pas — « rien tant que L36-4b n'existe pas » : [0, 0, 0, 1] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_BACKLOG.md:2513 : - [ ] **[PRO][IDENTITÉ]** **UN PIN RENDU ET JAMAIS LU EST PERDU (LA-18).** K-15 ouvre la session et pose le cookie AVANT que l'écran du secret soit lu
+
+■ invalide · nom d'utilisateur : décision de Ko due — « LES PIÈCES VERSÉES PORTENT LE NOM D'UTILISATEUR » : [0, 0, 0, 1] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_BACKLOG.md:2517 : - [ ] **[MÉTHODE]** **LES PIÈCES VERSÉES PORTENT LE NOM D'UTILISATEUR DU POSTE** (la ligne de commande du jeu des rouges : `C:\\Users\\<nom>\\AppData\
+
+■ invalide · la détection de l'inactivité est du lot b — « (?:détection de l'inactivité est du lot b|l'inactivité \(L36-4b\)) » : [0, 0, 1, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:5636 : | ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ; l'activation (L36-4c) ; les capacités à l'écra
+
+■ permis · L36-4c après a et b — « (?:après a et b|a et b n'ouvrent aucune porte|après les lots a et b) » : [0, 0, 0, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+
+■ permis · candidat L36-4c — « L36-4c » : [0, 0, 4, 2] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migr
+     ZWADJ_CONTINUITE.md:5636 : | ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ; l'activation (L36-4c) ; les capacités à l'écra
+     ZWADJ_CONTINUITE.md:9985 : **L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9) · **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7) · **L36-4c** l'activation par le propriéta
+     ZWADJ_CONTINUITE.md:31188 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4
+     ZWADJ_BACKLOG.md:2533 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4b — LE PIN ET LE VERROUILLAGE** : le choix du membre sur un poste reconnu et le clavier du PIN (K-
+     ZWADJ_BACKLOG.md:2534 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4c — L'ACTIVATION PAR LE PROPRIÉTAIRE (LA PORTE)** : la carte « Équipe » de la page Compte (avertis

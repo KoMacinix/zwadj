@@ -1,0 +1,325 @@
+# D360 — pièce « r62-journaux/W-1-entree.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 325 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 12931 octets, sha256 55d12c56a53e118d35fafafd4898ef3aa32effe7e1f5a319e8a76a0f00cdc583.
+⛔ PIÈCE MASQUÉE — r62-journaux/W-1-entree.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 12170 octets, sha256 fc3c101e77a4c754b99017c780e4063344da7540b4d9934bba6d69eff526ce77. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-entry-screen.test.tsx (14 tests | 1 failed) 1750ms
+   ✓ l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11) 71ms
+   ✓ l'écran « Profil du personnel » > ⛔ n'a ni titre, ni libellé, ni bouton en commun avec la connexion du compte commun (ME-11), en français comme en arabe 0ms
+   ✓ l'écran « Profil du personnel » > l'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-302) 60ms
+   ✓ l'écran « Profil du personnel » > sans nom ni mot de passe : les messages du catalogue, AUCUN appel du serveur (D32 : jamais de validation native) 33ms
+   × l'écran « Profil du personnel » > ⛔ rang 62 (D360, L36-4b) — un poste RECONNU (des membres déjà vus) voit le CHOIX DU MEMBRE et son PIN, PAS le formulaire du mot de passe (il n'est qu'à un clic : « Me connecter avec mon mot de passe ») 1027ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_6_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_6_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_7_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_7_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > identifiants refusés : le message UNIQUE du catalogue ; limite de débit : le sien ; panne : le sien 163ms
+   ✓ ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment > ⛔ un compte inconnu, un mauvais mot de passe : le MÊME message à l'octet près (R-3 de D341) 91ms
+   ✓ ME-10 — un double envoi ne consomme qu'UN essai > deux clics rapprochés, la réponse retenue : UN appel de K-15 ; le bouton est désactivé pendant l'envoi 84ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > le PIN est montré à l'écran du secret : chiffres de gauche à droite même en page arabe, UN seul bouton, aucun bouton copier 35ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > « Je l'ai noté » : le PIN n'est NULLE PART dans le document, ni dans l'adresse, ni dans l'historique, ni dans un stockage 61ms
+   ✓ P-PIN — le secret rendu une fois (ME-1, R-3, S-300) > un membre qui a déjà un PIN valable n'en voit pas : l'application s'ouvre tout de suite 26ms
+   ✓ « Quitter ce poste » depuis l'écran d'identification (P8, ME-15) > K-16 est tenté, puis le compte commun est déconnecté 29ms
+   ✓ le gabarit de l'écran du secret ne se confond pas avec un champ > le secret n'est jamais dans un champ de saisie (un gestionnaire de mots de passe ne le voit pas) 39ms
+   ✓ le gabarit de l'écran du secret ne se confond pas avec un champ > le formulaire ne retient pas de mot de passe après un refus (le champ est conservé tel que saisi : un refus n'efface rien d'autre que le secret) 28ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  21:36:27
+   Duration  4.16s (transform 821ms, setup 124ms, collect 1.52s, tests 1.75s, environment 445ms, prepare 129ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-entry-screen.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > ⛔ rang 62 (D360, L36-4b) — un poste RECONNU (des membres déjà vus) voit le CHOIX DU MEMBRE et son PIN, PAS le formulaire du mot de passe (il n'est qu'à un clic : « Me connecter avec mon mot de passe »)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Profil du personnel
+              </h1>
+              <p
+                class="staff-intro"
+              >
+                Identifiez-vous avec votre nom de compte du personnel. Ce n'est pas l'adresse e-mail du compte de la salle.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_6_"
+                    >
+                      Nom de compte du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="username"
+                  id="_r_6_"
+                  required=""
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_7_"
+                    >
+                      Mot de passe du personnel
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_7_"
+                  required=""
+                  type="password"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Ouvrir mon profil
+              </button>
+              <p
+                class="staff-help"
+              >
+                Mot de passe oublié ou expiré ? Demandez à votre responsable d'en créer un nouveau.
+              </p>
+            </form>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Revenir au choix du membre
+              </button>
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

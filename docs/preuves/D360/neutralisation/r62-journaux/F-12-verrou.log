@@ -1,0 +1,1215 @@
+# D360 — pièce « r62-journaux/F-12-verrou.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 1215 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 40597 octets, sha256 1d38f682474d803e8da58f48a6b078764af4aae540eb93e89dfb1f1d7262de3f.
+⛔ PIÈCE MASQUÉE — r62-journaux/F-12-verrou.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 39835 octets, sha256 33cef25973eedb6c3e5b9092f9bee4f95c5e64f93cb8ac494bc4dd7b45b396aa. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-lock.test.tsx (18 tests | 6 failed) 5131ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne 93ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'application : ni la saisie, ni le libellé du champ, ni le brouillon, ni son texte 38ms
+   × ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17) 24ms
+     → expected null not to be null
+   × ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326) 1059ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              aria-labelledby="_r_9_"
+              aria-modal="true"
+              role="dialog"
+            >
+              <h1
+                id="_r_9_"
+              >
+                Écran verrouillé
+              </h1>
+              <ul
+                class="staff-members"
+              >
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Karima caisse
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Responsable
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Yacine salle
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Employé
+                    </span>
+                  </button>
+                </li>
+              </ul>
+              <p
+                class="staff-help"
+                id="_r_b_"
+              >
+                Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+              </p>
+              <div
+                class="staff-pin-actions"
+              >
+                <button
+                  class="link-accent"
+                  type="button"
+                >
+                  Me connecter avec mon mot de passe
+                </button>
+              </div>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17) 1048ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              aria-labelledby="_r_c_"
+              aria-modal="true"
+              role="dialog"
+            >
+              <h1
+                id="_r_c_"
+              >
+                Écran verrouillé
+              </h1>
+              <ul
+                class="staff-members"
+              >
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Karima caisse
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Responsable
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Yacine salle
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Employé
+                    </span>
+                  </button>
+                </li>
+              </ul>
+              <p
+                class="staff-help"
+                id="_r_e_"
+              >
+                Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+              </p>
+              <div
+                class="staff-pin-actions"
+              >
+                <button
+                  class="link-accent"
+                  type="button"
+                >
+                  Me connecter avec mon mot de passe
+                </button>
+              </div>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu 1038ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              aria-labelledby="_r_f_"
+              aria-modal="true"
+              role="dialog"
+            >
+              <h1
+                id="_r_f_"
+              >
+                Écran verrouillé
+              </h1>
+              <ul
+                class="staff-members"
+              >
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Karima caisse
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Responsable
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Yacine salle
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Employé
+                    </span>
+                  </button>
+                </li>
+              </ul>
+              <p
+                class="staff-help"
+                id="_r_h_"
+              >
+                Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+              </p>
+              <div
+                class="staff-pin-actions"
+              >
+                <button
+                  class="link-accent"
+                  type="button"
+                >
+                  Me connecter avec mon mot de passe
+                </button>
+              </div>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES 1050ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              aria-labelledby="_r_i_"
+              aria-modal="true"
+              role="dialog"
+            >
+              <h1
+                id="_r_i_"
+              >
+                Écran verrouillé
+              </h1>
+              <ul
+                class="staff-members"
+              >
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Karima caisse
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Responsable
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Yacine salle
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Employé
+                    </span>
+                  </button>
+                </li>
+              </ul>
+              <p
+                class="staff-help"
+                id="_r_k_"
+              >
+                Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+              </p>
+              <div
+                class="staff-pin-actions"
+              >
+                <button
+                  class="link-accent"
+                  type="button"
+                >
+                  Me connecter avec mon mot de passe
+                </button>
+              </div>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ rien avant 30 secondes, une lecture à 30 secondes, une de plus à 60 — et la période est LA constante, pas un chiffre recopié 112ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > onglet MASQUÉ : aucune lecture ; au retour de visibilité : une lecture 77ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > le retour de focus de la fenêtre : une lecture 48ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBLE : UNE seule lecture (jamais deux requêtes pour un même retour sur l'onglet) 48ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule 68ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus 90ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert 37ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là 91ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant 159ms
+   × « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé 23ms
+     → expected null not to be null
+   ✓ une garde posée, pas un rouge — la couche éteinte reste l'application d'hier > aucun élément de l'écran du personnel, aucun conteneur : l'application seule 25ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 12 passed (18)
+   Start at  21:38:15
+   Duration  7.73s (transform 849ms, setup 126ms, collect 1.58s, tests 5.13s, environment 536ms, prepare 146ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17)
+AssertionError: expected null not to be null
+ ❯ src/staff/staff-lock.test.tsx:123:85
+    121|     const dialogue = elementPresent(boite);
+    122|     expect(dialogue.getAttribute("aria-modal")).toBe("true");
+    123|     expect(screen.queryByText(T.pin.lockedBy.replace("{name}", a.accou…
+       |                                                                                     ^
+    124|   });
+    125|   it("le focus entre dans le champ du PIN : le membre qui était connec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              aria-labelledby="_r_9_"
+              aria-modal="true"
+              role="dialog"
+            >
+              <h1
+                id="_r_9_"
+              >
+                Écran verrouillé
+              </h1>
+              <ul
+                class="staff-members"
+              >
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Karima caisse
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Responsable
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Yacine salle
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Employé
+                    </span>
+                  </button>
+                </li>
+              </ul>
+              <p
+                class="staff-help"
+                id="_r_b_"
+              >
+                Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+              </p>
+              <div
+                class="staff-pin-actions"
+              >
+                <button
+                  class="link-accent"
+                  type="button"
+                >
+                  Me connecter avec mon mot de passe
+                </button>
+              </div>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              aria-labelledby="_r_c_"
+              aria-modal="true"
+              role="dialog"
+            >
+              <h1
+                id="_r_c_"
+              >
+                Écran verrouillé
+              </h1>
+              <ul
+                class="staff-members"
+              >
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Karima caisse
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Responsable
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Yacine salle
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Employé
+                    </span>
+                  </button>
+                </li>
+              </ul>
+              <p
+                class="staff-help"
+                id="_r_e_"
+              >
+                Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+              </p>
+              <div
+                class="staff-pin-actions"
+              >
+                <button
+                  class="link-accent"
+                  type="button"
+                >
+                  Me connecter avec mon mot de passe
+                </button>
+              </div>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value="Dupont-Secret"
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              aria-labelledby="_r_f_"
+              aria-modal="true"
+              role="dialog"
+            >
+              <h1
+                id="_r_f_"
+              >
+                Écran verrouillé
+              </h1>
+              <ul
+                class="staff-members"
+              >
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Karima caisse
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Responsable
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Yacine salle
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Employé
+                    </span>
+                  </button>
+                </li>
+              </ul>
+              <p
+                class="staff-help"
+                id="_r_h_"
+              >
+                Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+              </p>
+              <div
+                class="staff-pin-actions"
+              >
+                <button
+                  class="link-accent"
+                  type="button"
+                >
+                  Me connecter avec mon mot de passe
+                </button>
+              </div>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        hidden=""
+        inert=""
+        style="display: none;"
+      >
+        <div
+          data-testid="application-protegee"
+        >
+          <label>
+            Nom du client
+            <input
+              data-testid="saisie"
+              value=""
+            />
+          </label>
+          <p
+            data-testid="vu"
+          >
+            rien
+          </p>
+          <button
+            data-testid="agir"
+            type="button"
+          >
+            agir
+          </button>
+        </div>
+      </div>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card staff-card"
+        >
+          <section
+            class="auth-formpane"
+          >
+            <div
+              aria-labelledby="_r_i_"
+              aria-modal="true"
+              role="dialog"
+            >
+              <h1
+                id="_r_i_"
+              >
+                Écran verrouillé
+              </h1>
+              <ul
+                class="staff-members"
+              >
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Karima caisse
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Responsable
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="staff-member"
+                    type="button"
+                  >
+                    <span
+                      class="staff-member-name"
+                    >
+                      Yacine salle
+                    </span>
+                    <span
+                      class="staff-member-role"
+                    >
+                      Employé
+                    </span>
+                  </button>
+                </li>
+              </ul>
+              <p
+                class="staff-help"
+                id="_r_k_"
+              >
+                Trois essais au plus : au-delà, ce PIN est verrouillé. Connectez-vous alors avec votre mot de passe.
+              </p>
+              <div
+                class="staff-pin-actions"
+              >
+                <button
+                  class="link-accent"
+                  type="button"
+                >
+                  Me connecter avec mon mot de passe
+                </button>
+              </div>
+            </div>
+            <div
+              class="staff-foot"
+            >
+              <button
+                class="link-accent"
+                type="button"
+              >
+                Quitter ce poste
+              </button>
+              <button
+                aria-label="Langue"
+                class="btn btn-ghost"
+                type="button"
+              >
+                العربية
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé
+AssertionError: expected null not to be null
+ ❯ src/staff/staff-lock.test.tsx:307:85
+    305|     await act(async () => layer.lock());
+    306|     await elementAttendu(boite);
+    307|     expect(screen.queryByText(T.pin.lockedBy.replace("{name}", a.accou…
+       |                                                                                     ^
+    308|     expect(app()).not.toBeNull();
+    309|     expect(saisieAccessible()).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

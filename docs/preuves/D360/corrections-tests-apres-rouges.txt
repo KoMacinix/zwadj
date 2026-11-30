@@ -1,0 +1,55 @@
+D360 — les tests MODIFIÉS après leur rouge (règle des portes, § 1 : « un test modifié n'est jamais affaibli : toute correction d'un test après son rouge est DÉCLARÉE, empreinte avant / après »).
+Relevé le 29/11/2026, après l'entrée du code de production et avant son commit. « avant » = les octets de l'arbre de travail JOUÉS par les rouges (en-tête de rouges/rouge-pro.txt et rouges/rouge-pro-reprise.txt, identiques) ou, pour un fichier
+qui n'a pas été joué, relevé avant sa modification ; « après » = les octets de l'arbre de travail au moment de ce relevé. AUCUNE assertion n'est affaiblie : ce qui change est dit ligne à ligne.
+
+1. apps/pro/src/staff/staff-lock.test.tsx
+   avant f3be462cf4efaff8b9e4244cc9415af09c165e872afa49f3f1b0b311bc827828 (joué) · après 8b55574540eb78e39d522c8e9fe1fb77ecc5486b00a04f7e7152ccdffe84face
+   (a) DÉFAUT DU TEST : « un AUTRE membre … » attendait, après « Choisir un autre membre » sur un écran VERROUILLÉ, le titre `staff.ui.pin.title` ; verrouillé, le titre reste `staff.ui.pin.lockedTitle` (la boîte modale nomme
+       ce qu'elle est). L'attente porte maintenant sur la disparition du champ du PIN (la liste est revenue) ; les assertions qui suivent (saisie vide, brouillon nul, membre B) sont INCHANGÉES.
+   (b) TYPAGE : `monteActif` rendait `{ a, b, staff, ...rendu }` alors que `rendu` porte déjà `staff` (TS2783) — `staff,` retiré, la valeur rendue est la même.
+   (c) LINT : l'import de type `FakeMember`, inutilisé, est retiré.
+2. apps/pro/src/staff/staff-pin-screen.test.tsx
+   avant e0bcd424f7642606eb6a0bab85821b029426f5897f0141ea503f1da2643d1ec6 (joué) · après 9edfc953ac4d660f6b48ff0925b17ffd78f57f58486a2d21bbb3675dba4fef15
+   (a) TYPAGE : la même double propriété `staff` que 1 (b) — retirée. (b) TYPAGE : `staff.client as { pinLogin: … }` refusé par TS2352 — passe par `as unknown as`. Aucune assertion ne change.
+3. apps/pro/src/staff/staff-layer-context.test.tsx
+   avant a1d108749b109bd52a1bae95bffb4499b323d5b5400d225427c9eef5300c06a1 (joué) · après 340b6c741a75bd740b4540049ab5014847772606c9d70f06c6b7074e46f7e11f
+   TYPAGE : le même `as unknown as` que 2 (b). Aucune assertion ne change.
+4. apps/pro/src/staff/staff-source-guard.test.ts
+   avant 63f73c900b598c5b14d0fb18758274790663ab515a06e0215f62c2d5ee60596d (joué) · après e3f47b78f92ae674eb9bbb681642de9f03b010a433c6349840d847ed1d7d0835
+   DÉFAUT DU TEST : « l'écran du PIN ne lit pas `.pin` d'une réponse » cherchait `\.pin\b` dans la source BRUTE et trouvait les clés de catalogue (`"staff.ui.pin.roleManager"`…) — un faux positif. Les chaînes sont retirées
+   avant la recherche, ET une assertion de calibration est AJOUTÉE (après retrait, `"staff.ui.pin"` n'est plus nulle part : le retrait a bien eu lieu). Plus stricte qu'avant sur ce qu'elle mesure, pas plus lâche.
+5. apps/pro/src/staff/staff-gate.test.tsx (lot a)
+   avant 5b6e1b79066778a21436c81c42b5d8d5d7e5d2704d538c2271291fd879b5a7a4 · après d28288fd6e48d5a4fb26cf0b45a9380ba2eeb16977dd9212919a84febd5d4dec
+6. apps/pro/src/staff/staff-draft-owner.test.tsx (lot a)
+   avant 700a58699910eb95bcaf966d96290d0f56b00d514d16253f433e5d2caa550de1 · après ce4bcc8de9715996aebcaa9e559559a1676cba388b59df5dfbf70c7a1a346abb
+7. apps/pro/src/staff/staff-session-menu.test.tsx (lot a)
+   avant 52ace404003940b78340226d0a5354f12eab0c0c66b2a3af06d0bacedc31c647 · après 0504b9a6ea6e6dac8d48bd9a453f8e23056e2ba4e2d917de2b3047015b62a2cf
+   5 à 7 — LA VALEUR ATTENDUE QUI DÉCRIVAIT L'ANCIEN COMPORTEMENT (S-310 du lot a) : sur un poste RECONNU, l'écran d'identification n'est plus le seul formulaire du mot de passe mais le choix du membre ou l'écran de
+   verrouillage. `entree()` reconnaît maintenant les trois titres (`staff.ui.entry.title`, `staff.ui.pin.lockedTitle`, `staff.ui.pin.title`) ; les aides qui identifient par mot de passe (`seConnecter`, `identifie`) cliquent
+   d'abord « Me connecter avec mon mot de passe » s'il est offert. Ce que ces tests MESURENT est inchangé : un écran d'identification et rien de l'application, la saisie gardée ou effacée selon le membre, K-16 appelé.
+   ⚠ Ces neuf tests (4 + 4 + 1) avaient rougi par la PREMIÈRE entrée du code, dans le jeu des tests du personnel — relevé avant cette correction, pas après.
+8. e2e/specs/r62-pin-verrouillage.e2e.ts
+   avant 34609b671b99887f6dd8824626d7db13f7bc249fa670ad10859f71d79291e4e7 · après d69ec8ad362f24fd58d9072871809692fbf59b3f15f37b18ce5c1a364a358e19
+   DÉFAUT DU TEST : trois `getByText(<nom de compte>)` sans `exact` trouvaient aussi « Session de <nom> » sur l'écran de verrouillage (mode strict de Playwright : deux éléments) — `{ exact: true }` ajouté. Aucune attente
+   ne change.
+9. e2e/playwright.config.ts (extension 5 de la table)
+   avant 8db5e27885f45aa7ae536885f919316a41536cf7a19c72572ccfc97d013a3a40 (contenu commité, octets LF de l'index : l'arbre de travail n'avait pas été relevé avant la modification) · après d70567eefa3fee7b63e950e6168735dbe1eea595aca22151844af84425d68328
+   Trois variables du levier EXISTANT `THROTTLE_*` (D128) pour les limites du personnel ; sans elles, trois tests de `r62` rendaient 429 (mesuré). Pas un test : la configuration de la pile e2e.
+
+10. apps/pro/src/staff/staff-lock.test.tsx — DEUX corrections de plus, APRÈS la découverte puis la première campagne de `neutralize-r62.py`
+   avant 8b55574540eb78e39d522c8e9fe1fb77ecc5486b00a04f7e7152ccdffe84face (l'« après » du point 1) · après 7bd8fc9247a80f08a7f06b978be3493e8a2e03e9d48c3a3634bce00658e2d440 (commits bd00f6f puis b9d10c0)
+   (a) DURCI — « S-322 : une lecture SILENCIEUSE qui échoue ne met PERSONNE dehors » pouvait passer À VIDE : la découverte l'a vu VERT sous la cible F-8, puis ROUGE deux fois sur deux au rejeu de la même cible. Le test EXIGE
+       maintenant que la lecture qui échoue ait eu lieu (`staff.count("session")` = base + 1, et la lecture mal formée comptée une fois), et la présence de l'application se lit par le champ ACCESSIBLE (l'élément masqué se
+       trouvait aussi par son `data-testid`). Plus strict, jamais plus lâche.
+   (b) COURSE — « le même membre : … et le focus revient » lisait le focus À L'INSTANT où la saisie réapparaissait ; l'effet de la garde qui le rend peut passer un tour plus tard (échec intermittent relevé par la première
+       campagne sous F-4, cinq passes vertes sans mutation). L'assertion est ATTENDUE (`waitFor`), elle reste exigée : sous la cible Y-1 (le focus n'est plus rendu), elle rougit toujours.
+   (c) les clics par `getByText` passent par une présence NATIVE (`elementPresent`), D352.
+11. apps/pro/src/staff/staff-pin-screen.test.tsx — APRÈS la découverte
+   avant 9edfc953ac4d660f6b48ff0925b17ffd78f57f58486a2d21bbb3675dba4fef15 (l'« après » du point 2) · après c91e9f38ee7cce191bfc5e4f1258339db8e6fbe44af52db0641f36814dde37a2 (commit bd00f6f)
+   Le seul test que la cible W-2 faisait rougir le faisait par une ERREUR DE REQUÊTE de Testing Library (« Unable to find an element with the text: Revenir au choix du membre ») — pas une morsure (D352, S-192 refusée). Les
+   quatre clics par `getByText` du fichier passent par une présence native : la même assertion, lue en `AssertionError`.
+
+Ce que ces corrections ont coûté en vérification : le dossier `src/staff` de l'app Pro rejoué EN ENTIER (17 fichiers, 274 tests verts), les suites complètes de l'app Pro (75 fichiers, 1 136 tests) et du Client (47 fichiers, 583 tests) vertes,
+`pnpm typecheck` et `pnpm lint` à 0, les specs `r61` (3 tests) et `r62` (5 tests) vertes dans le vrai navigateur — en vérification de DÉVELOPPEMENT, pas la passe des portes (elle vient après le dernier changement).
+⚠ Piège relevé en chemin, écrit pour la suite (backlog) : lancé depuis un répertoire de travail dont la lettre de lecteur est en MINUSCULE (`c:\…`), vitest charge React DEUX fois (« Invalid hook call », `useRef` de `null`)
+et TOUS les tests qui montent `AppProviders` tombent ; depuis `C:\…` ils passent (mesuré sur `staff-gate.test.tsx` : 12 échecs contre 4, ceux attendus). Les portes passent par `git rev-parse --show-toplevel`, qui rend `C:/…`.

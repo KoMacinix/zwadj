@@ -1,0 +1,88 @@
+# D360 — pièce « r62-journaux/I-1-regle.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 88 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5400 octets, sha256 0fba6e6d0e261446cbb768907b448c877ad94d6bd14ebf83cab87206eb4aa534.
+⛔ PIÈCE MASQUÉE — r62-journaux/I-1-regle.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4641 octets, sha256 f8e6f4cf6ade5d392b8a27a87f775dbb9adb6abd77a1abf13088b139eaa724d3. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-pin-input.test.ts (9 tests | 3 failed) 14ms
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > des chiffres ASCII sont gardés tels quels, jusqu'à la longueur du PIN 1ms
+   × applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ les chiffres ARABO-INDIENS sont convertis vers l'ASCII (sans quoi un PIN juste est refusé sans raison visible) 7ms
+     → expected '' to be '4827' // Object.is equality
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > les chiffres arabo-indiens ÉTENDUS (clavier persan, ourdou) sont convertis de même 0ms
+   × applyPinInput — ce que le champ garde de ce qu'on tape ou colle > un mélange des trois alphabets de chiffres est converti chiffre par chiffre 2ms
+     → expected '827' to be '4827' // Object.is equality
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > tout ce qui n'est pas un chiffre est écarté (espaces, tirets, lettres, signes, retours à la ligne) 0ms
+   × applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ la longueur est celle de `STAFF_LIMITS.PIN_LENGTH` : un collage plus long est COUPÉ APRÈS la conversion, jamais avant 1ms
+     → expected '' to be '3333' // Object.is equality
+   ✓ applyPinInput — ce que le champ garde de ce qu'on tape ou colle > la règle est idempotente : ce qu'elle a produit, elle le laisse tel quel 0ms
+   ✓ isPinComplete > vrai à `PIN_LENGTH` chiffres, faux avant 0ms
+   ✓ isPinComplete > faux pour une chaîne de la bonne longueur qui n'est pas faite de chiffres ASCII (la règle de saisie ne l'a pas produite) 0ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 passed (9)
+   Start at  21:33:26
+   Duration  1.30s (transform 187ms, setup 129ms, collect 244ms, tests 14ms, environment 578ms, prepare 124ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-input.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ les chiffres ARABO-INDIENS sont convertis vers l'ASCII (sans quoi un PIN juste est refusé sans raison visible)
+AssertionError: expected '' to be '4827' // Object.is equality
+
+- Expected
++ Received
+
+- 4827
+
+ ❯ src/staff/staff-pin-input.test.ts:22:34
+     20|   });
+     21|   it("⛔ les chiffres ARABO-INDIENS sont convertis vers l'ASCII (sans q…
+     22|     expect(applyPinInput(arabo)).toBe(quatre);
+       |                                  ^
+     23|     expect(applyPinInput("٤٨")).toBe("48");
+     24|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > un mélange des trois alphabets de chiffres est converti chiffre par chiffre
+AssertionError: expected '827' to be '4827' // Object.is equality
+
+Expected: "4827"
+Received: "827"
+
+ ❯ src/staff/staff-pin-input.test.ts:29:35
+     27|   });
+     28|   it("un mélange des trois alphabets de chiffres est converti chiffre …
+     29|     expect(applyPinInput("٤8۲7")).toBe(quatre);
+       |                                   ^
+     30|   });
+     31|   it("tout ce qui n'est pas un chiffre est écarté (espaces, tirets, le…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ la longueur est celle de `STAFF_LIMITS.PIN_LENGTH` : un collage plus long est COUPÉ APRÈS la conversion, jamais avant
+AssertionError: expected '' to be '3333' // Object.is equality
+
+- Expected
++ Received
+
+- 3333
+
+ ❯ src/staff/staff-pin-input.test.ts:41:53
+     39|     expect(applyPinInput(trop).length).toBe(N);
+     40|     // coupé APRÈS conversion : des lettres au début ne mangent pas la…
+     41|     expect(applyPinInput(`ab${"٣".repeat(N + 2)}`)).toBe("3".repeat(N)…
+       |                                                     ^
+     42|   });
+     43|   it("la règle est idempotente : ce qu'elle a produit, elle le laisse …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

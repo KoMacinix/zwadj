@@ -1,0 +1,25 @@
+D340 — PASSE SUR SECTEUR (R-8) — départ 30/11/2026 02:33:38
+SHA: a96edc5e67734b3dd0247e9c9596237c2b1f8941
+origin/main: 56f9f2ef8438e06c24e808aeb10e36a147626f70
+arbre (git status --short): []
+stash: []
+état machine JUSTE AVANT: 02:33:38 | SECTEUR | RAM libre 5,908 Mo | chrome 0 | headless_shell 0 | node 0
+docker: zwadj-db Up 27 hours
+ports d'e2e occupés (3100 3101 5273 5274): []
+=== typecheck — départ 02:33:44 — 02:33:44 | SECTEUR | RAM libre 5,863 Mo | chrome 0 | headless_shell 0 | node 0
+    typecheck : code de sortie 0 · durée 18 s · fin 02:34:02 — 02:34:03 | SECTEUR | RAM libre 5,893 Mo | chrome 0 | headless_shell 0 | node 0
+=== lint — départ 02:34:03 — 02:34:03 | SECTEUR | RAM libre 5,889 Mo | chrome 0 | headless_shell 0 | node 0
+    lint : code de sortie 0 · durée 13 s · fin 02:34:16 — 02:34:17 | SECTEUR | RAM libre 5,871 Mo | chrome 0 | headless_shell 0 | node 0
+=== test — départ 02:34:17 — 02:34:17 | SECTEUR | RAM libre 5,873 Mo | chrome 0 | headless_shell 0 | node 0
+    test : code de sortie 0 · durée 99 s · fin 02:35:56 — 02:35:57 | SECTEUR | RAM libre 5,970 Mo | chrome 0 | headless_shell 0 | node 0
+=== build — départ 02:35:57 — 02:35:57 | SECTEUR | RAM libre 5,980 Mo | chrome 0 | headless_shell 0 | node 0
+    build : code de sortie 0 · durée 29 s · fin 02:36:26 — 02:36:27 | SECTEUR | RAM libre 5,994 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-int — départ 02:36:27 — 02:36:27 | SECTEUR | RAM libre 6,002 Mo | chrome 0 | headless_shell 0 | node 0
+    test-int : code de sortie 0 · durée 475 s · fin 02:44:22 — 02:44:23 | SECTEUR | RAM libre 5,400 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-e2e — départ 02:44:23 — 02:44:23 | SECTEUR | RAM libre 5,400 Mo | chrome 0 | headless_shell 0 | node 0
+    test-e2e : code de sortie 0 · durée 371 s · fin 02:50:34 — 02:50:35 | SECTEUR | RAM libre 5,577 Mo | chrome 0 | headless_shell 0 | node 0
+état machine JUSTE APRÈS: 02:50:35 | SECTEUR | RAM libre 5,553 Mo | chrome 0 | headless_shell 0 | node 0
+arbre après la passe (git status --short): []
+fin 30/11/2026 02:50:36
+PASSE TERMINEE — échantillons sur BATTERIE pendant la passe : 0 sur 33
+pilote=0

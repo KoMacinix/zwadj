@@ -1,0 +1,35 @@
+51 fichier(s) modifié(s) depuis 56f9f2e → 8 campagne(s) concernée(s) sur 76 ; campagnes sans fichier détecté : 0 []
+  · neutralize-adm2.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r29.py  (1 fichier(s) en commun)
+      e2e/playwright.config.ts
+  · neutralize-r33.py  (2 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r38.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-r39.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r58.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r61.py  (6 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/staff/staff-entry-screen.tsx
+      apps/pro/src/staff/staff-gate.tsx
+      apps/pro/src/staff/staff-layer-context.tsx
+  · neutralize-r62.py  (8 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/staff/staff-entry-screen.tsx
+      apps/pro/src/staff/staff-gate.tsx
+      apps/pro/src/staff/staff-layer-context.tsx
+
+2 campagne(s) jouée(s) ici, en série (jamais en parallèle : chacune MUTE des fichiers sources) ; 6 jouée(s) à part.
+
+[1/2] neutralisation\neutralize-r29.py …
+    code 0 · 107 s · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+
+[2/2] neutralisation\neutralize-r38.py …
+    code 0 · 4105 s · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+
+== BILAN : 2 campagne(s) examinée(s), durée 4213 s ==
+  neutralize-r29.py                        code 0 · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+  neutralize-r38.py                        code 0 · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+codes : 0 = 2 · 1 (muette) = 0 · 2 (pré-vol / erreur de script) = 0 · 3 (incomplète, cibles hors exécution) = 0 · autre = 0
