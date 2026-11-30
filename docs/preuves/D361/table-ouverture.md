@@ -135,3 +135,27 @@ docs/preuves/D361/neutralisation/construction/decouverte-unit.txt
 ### Extension 3 — une SECONDE correction déclarée après le rouge (la spec e2e du lot, `e2e/specs/r63-activation-equipe.e2e.ts`, déjà en section B : un libellé cherché en sous-chaîne qui trouvait un champ de la page Compte, et la portée du compte des refus) ; SEULE dans son commit, AVANT le commit de la spec corrigée
 
 Aucun fichier neuf : la correction est déclarée, empreintes avant / après et motif mesuré, dans `docs/preuves/D361/corrections-tests-apres-rouges.txt` (déjà déclaré par l'extension 2). La spec lit désormais `LOGIN_PATH` dans `apps/pro/src/routes.ts` (import d'une constante, aucune ligne de ce fichier ne change).
+
+### Extension 4 — les harnais EXISTANTS désignés par `lancer-touchees.py` (règle permanente de la consigne du rang 62, 1 b : déclarés par leur chemin complet DÈS leur désignation), et les pièces des campagnes, des portes et de la clôture ; SEULE dans son commit, AVANT tout commit de ces fichiers
+
+`python3 docs/preuves/D355/neutralisation/lancer-touchees.py 588dfeb5f873af720f79a6c4d506b3bc9c0a3ff5 <dossier> --liste` sur l'arbre de `63a7964` : 27 fichiers modifiés depuis `588dfeb`, **9 campagnes concernées sur 77** — `neutralize-r63.py` (le harnais du lot, section B), `neutralize-r61.py` et `neutralize-r62.py` (section C, déclarés dès l'ouverture) et les six ci-dessous. **Condition** : chacun n'est MODIFIÉ que si une de ses ancres est périmée par ce lot (alors : ancre révisée déclarée avant / après, campagne rejouée EN ENTIER) ; sinon il est seulement JOUÉ (`r32` et `r38` par le lanceur ; `adm2` en `--int --e2e`, `r33`, `r39` et `r58` en `--int`, `r61`, `r62` et `r63` en `--e2e`, à part).
+
+```
+neutralisation/neutralize-adm2.py
+neutralisation/neutralize-r32.py
+neutralisation/neutralize-r33.py
+neutralisation/neutralize-r38.py
+neutralisation/neutralize-r39.py
+neutralisation/neutralize-r58.py
+```
+
+Les pièces que ces campagnes, les six portes et la clôture produiront (sorties brutes MASQUÉES : jetons et nom d'utilisateur), dont les noms exacts se fixent à l'écriture sous ces dossiers — chacune entre dans le commit final des pièces, couvert par le dernier audit de secrets et son tri :
+
+```
+docs/preuves/D361/neutralisation/
+docs/preuves/D361/portes/
+docs/preuves/D361/audit-secrets-d361c.txt
+docs/preuves/D361/tri-audit-d361c.txt
+```
+
+⚠ **Écrit pour ne pas se lire comme un préfixe qui couvre tout** (règle de D328) : sous `neutralisation/`, ce sont les journaux de `neutralize-r63.py` (première passe et finale), sa découverte `--e2e`, la lecture de la trace du pré-vol rouge (`construction/trace-e1-premiere-lecture.txt`) et le journal de ce pré-vol, les journaux des campagnes touchées et leur index, le script qui les joue, et les empreintes de TOUS les harnais avant et après ; sous `portes/`, les journaux des six portes du pilote de D340, la seconde passe e2e et l'état machine pendant. La liste EXACTE est dérivée des fichiers présents et recopiée dans la copie de cette table au fichier d'autorité, à la clôture.
