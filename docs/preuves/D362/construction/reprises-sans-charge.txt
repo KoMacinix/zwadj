@@ -1,0 +1,18 @@
+D362 — le troisième échec de la première passe de la suite Pro après le code (`staff-lock.test.tsx`, fichier existant, non modifié par le lot) : les reprises SANS CHARGE.
+
+Ce qui est observé : la première passe de la suite entière après l'entrée du code (30/11/2026, 23:10:43, sortie `suite-pro-premiere-apres-code.txt`) a démarré 23 secondes après l'audit de secrets « b » (23:10:20 à 23:52:23), qui occupait la machine.
+D'autres reprises lancées pendant ce même audit ont fait tomber un test DIFFÉRENT du même fichier d'une passe à l'autre, et une passe est sortie verte ; leurs sorties n'ont pas été conservées (écrit : ce point repose sur le relevé de la session, sans pièce).
+
+Après la fin de l'audit, aucune autre charge (0 processus node, python, chrome au départ ; poste sur secteur), même arbre :
+  lock-1.log (1051 octets, sha256 6b30291b7f5493c2…) : Test Files 1 passed (1) · Tests 18 passed (18) · Start at 23:54:06 · Duration 3.71s (transform 827ms, setup 123ms, collect 1.58s, tests 1.24s, environment 479ms, prepare 81ms) · blocs FAIL 0
+  lock-2.log (1051 octets, sha256 5dc371f1d97f7199…) : Test Files 1 passed (1) · Tests 18 passed (18) · Start at 23:54:11 · Duration 3.67s (transform 753ms, setup 113ms, collect 1.44s, tests 1.30s, environment 500ms, prepare 85ms) · blocs FAIL 0
+  lock-3.log (1051 octets, sha256 8683fe47ac70f0ab…) : Test Files 1 passed (1) · Tests 18 passed (18) · Start at 23:54:15 · Duration 3.53s (transform 751ms, setup 120ms, collect 1.44s, tests 1.20s, environment 492ms, prepare 96ms) · blocs FAIL 0
+  lock-4.log (1051 octets, sha256 5bbe706e9771f5b3…) : Test Files 1 passed (1) · Tests 18 passed (18) · Start at 23:54:20 · Duration 3.62s (transform 775ms, setup 117ms, collect 1.47s, tests 1.28s, environment 450ms, prepare 83ms) · blocs FAIL 0
+  lock-5.log (1051 octets, sha256 0006d5393b6879b9…) : Test Files 1 passed (1) · Tests 18 passed (18) · Start at 23:54:25 · Duration 3.59s (transform 782ms, setup 113ms, collect 1.48s, tests 1.26s, environment 459ms, prepare 81ms) · blocs FAIL 0
+  pro-1.log (47672 octets, sha256 19d4146f850e2b78…) : Test Files 81 passed (81) · Tests 1273 passed (1273) · Start at 23:54:32 · Duration 58.91s (transform 2.06s, setup 10.67s, collect 43.77s, tests 92.94s, environment 59.92s, prepare 10.82s) · blocs FAIL 0
+  pro-2.log (51780 octets, sha256 486758cdc9d7fa30…) : Test Files 81 passed (81) · Tests 1273 passed (1273) · Start at 23:55:32 · Duration 63.01s (transform 2.15s, setup 11.15s, collect 46.05s, tests 99.27s, environment 65.12s, prepare 11.38s) · blocs FAIL 0
+  pro-3.log (50649 octets, sha256 e0643c0bc5e68ae6…) : Test Files 81 passed (81) · Tests 1273 passed (1273) · Start at 23:56:37 · Duration 63.54s (transform 2.20s, setup 11.48s, collect 47.05s, tests 99.66s, environment 65.29s, prepare 11.89s) · blocs FAIL 0
+
+Parcouru : 8 sorties (attendu 8 : cinq du fichier seul, trois de la suite entière).
+Ce qui est établi : sans charge, le fichier passe 5 fois sur 5 et la suite entière 3 fois sur 3.
+Ce qui ne l'est PAS (INFÉRENCE, D291) : que la charge de l'audit soit la cause. Aucune reprise sous charge contrôlée n'a été faite, et l'état d'avant le code n'a pas été rejoué sous la même charge.

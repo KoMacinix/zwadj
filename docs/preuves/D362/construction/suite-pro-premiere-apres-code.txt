@@ -1,0 +1,712 @@
+# D360 — pièce « D362 - premiere passe de la suite Pro apres le code (3 echecs) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 712 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 101935 octets, sha256 2efa7ea8ea971ca542bbcee4def67ba222b43bce0225ef7a8c36d41fcec53641.
+⛔ PIÈCE MASQUÉE — D362 - premiere passe de la suite Pro apres le code (3 echecs). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 101138 octets, sha256 9e46135b3ddd7827ed5b54365b2bd9c91d407b02a3bd5f0769850c4c55678ad4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+
+> @zwadj/pro@0.0.0 test C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro[39m
+
+ [32m✓[39m src/staff/staff-layer-state.test.ts [2m([22m[2m54 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [31m❯[39m src/staff/staff-access-source-guard.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 21[2mms[22m[39m
+   [32m✓[39m la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru[2m > [22mau moins 25 contrôleurs, 90 routes et 55 méthodes de client[32m 1[2mms[22m[39m
+   [32m✓[39m la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru[2m > [22mquatre cas connus : devis, exempte, la déclaration de CLASSE d'un contrôleur aux rôles mêlés, deux classes dans un fichier[32m 0[2mms[22m[39m
+   [32m✓[39m ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige[2m > [22mchaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de sa route est CELLE de la ligne[32m 3[2mms[22m[39m
+   [32m✓[39m ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige[2m > [22mchaque ligne d'ENTRÉE nomme la route qui la justifie, et sa capacité est CELLE de la ligne[32m 1[2mms[22m[39m
+   [32m✓[39m ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige[2m > [22m⛔ TOUTE écriture d'un client de l'app Pro a SA ligne, ou une exemption que le serveur confirme — une ligne retirée rougit ici[32m 1[2mms[22m[39m
+   [32m✓[39m ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige[2m > [22mles capacités de la table sont des capacités du serveur[32m 1[2mms[22m[39m
+   [32m✓[39m ⛔ aucune entrée sans capacité[2m > [22mchaque route PRO de `App.tsx` (sous `RequireProSession`) passe par `StaffScreen`, avec une entrée de la table[32m 1[2mms[22m[39m
+[31m   [31m×[31m ⛔ aucune entrée sans capacité[2m > [22mchaque entrée de la navigation et du panneau porte son `access`[39m[32m 10[2mms[22m[39m
+[31m     → shell/pro-nav.tsx : {
+  to: string;
+  
+  access: ProEntryId;
+  label:: expected false to be true // Object.is equality[39m
+[90mstdout[2m | src/staff/staff-capabilities-actions.test.tsx[2m > [22m[2m« Demandes » et « Réservations » — la vraie table[2m > [22m[2m« Accepter », « Refuser » et « Annuler le rendez-vous »
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-capability-refusal.test.tsx[2m > [22m[2m« Ma salle » — refus[2m > [22m[2mchanger la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-capabilities-screens.test.tsx[2m > [22m[2m⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu[2m > [22m[2mla navigation : quatre entrées, sans « Ma salle »
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-access.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/staff/staff-capabilities-actions.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 5425[2mms[22m[39m
+   [33m[2m✓[22m[39m les issues du devis — « Bloquer la date » écrit AUSSI les demandes[2m > [22mla vraie table : « Bloquer la date » et « Enregistrer sans bloquer » [33m 1163[2mms[22m[39m
+   [33m[2m✓[22m[39m les issues du devis — « Bloquer la date » écrit AUSSI les demandes[2m > [22mla table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste [33m 1348[2mms[22m[39m
+   [33m[2m✓[22m[39m l'assistant d'une salle (Manager) — la vraie table[2m > [22mles tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 [33m 317[2mms[22m[39m
+ [32m✓[39m src/staff/staff-capabilities-screens.test.tsx [2m([22m[2m30 tests[22m[2m)[22m[33m 5858[2mms[22m[39m
+   [33m[2m✓[22m[39m la couche ÉTEINTE : l'application d'hier — garde posée[2m > [22mla navigation, le panneau et le menu d'hier (trois entrées) [33m 331[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié[2m > [22mla saisie d'un Manager survit à son propre déverrouillage (la page n'a pas changé sous le voile) [33m 384[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié[2m > [22mun AUTRE membre qui déverrouille donne SES entrées : l'employé puis le Manager voit « Ma salle » [33m 566[2mms[22m[39m
+[90mstdout[2m | src/dashboard/walkin-journey.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/dashboard/walkin-draft.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-capability-refusal.test.tsx [2m([22m[2m32 tests[22m[2m)[22m[33m 10064[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — refus[2m > [22mchanger la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus [33m 322[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — refus[2m > [22msupprimer depuis la liste [33m 369[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — panne[2m > [22msupprimer depuis la liste [33m 398[2mms[22m[39m
+   [33m[2m✓[22m[39m l'assistant d'une salle — refus[2m > [22msupprimer la salle [33m 664[2mms[22m[39m
+   [33m[2m✓[22m[39m l'assistant d'une salle — refus[2m > [22ml'ordre des photos [33m 550[2mms[22m[39m
+   [33m[2m✓[22m[39m l'assistant d'une salle — refus[2m > [22mle rafraîchissement de la galerie après une suppression [33m 595[2mms[22m[39m
+   [33m[2m✓[22m[39m l'assistant d'une salle — panne[2m > [22msupprimer la salle [33m 519[2mms[22m[39m
+   [33m[2m✓[22m[39m l'assistant d'une salle — panne[2m > [22mle rafraîchissement de la galerie après une suppression [33m 503[2mms[22m[39m
+   [33m[2m✓[22m[39m le calendrier — refus[2m > [22mla lecture des disponibilités [33m 304[2mms[22m[39m
+   [33m[2m✓[22m[39m le catalogue du parcours sur place — refus[2m > [22mles prestations refusées [33m 960[2mms[22m[39m
+   [33m[2m✓[22m[39m le catalogue du parcours sur place — panne[2m > [22mles prestations refusées [33m 1041[2mms[22m[39m
+[90mstdout[2m | src/venues/venue-form.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — rejet décimal strict (invariant argent)[2m > [22m[2mformulaire : « 150000.5 » bloque l'envoi — AUCUN appel API, aucun calcul de centimes
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — rejet décimal strict (invariant argent)[2m > [22m[2mformulaire : « 150000,5 » (virgule) refusé de la même façon
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — rejet décimal strict (invariant argent)[2m > [22m[2mformulaire : « 150000 » part bien en 15 000 000 centimes, puis redirige vers l'édition
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mCréation — rejeu de validate() et mapping des erreurs API[2m > [22m[2mCITY_NOT_FOUND → message porté par le champ Commune
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstdout[2m | src/venues/ma-salle-relecture.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — affichage groupé + unité (lisibilité de la saisie)[2m > [22m[2mle champ AFFICHE la valeur groupée + l'unité, mais ENVOIE bien 15000000 centimes
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — affichage groupé + unité (lisibilité de la saisie)[2m > [22m[2mD43 — l'unité a quitté le LIBELLÉ : une description masquée la porte, et aucun id décrit n'est orphelin
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ [32m✓[39m src/venues/venue-form.test.tsx [2m([22m[2m45 tests[22m[2m)[22m[33m 7514[2mms[22m[39m
+   [33m[2m✓[22m[39m Prix — rejet décimal strict (invariant argent)[2m > [22mformulaire : « 150000.5 » bloque l'envoi — AUCUN appel API, aucun calcul de centimes [33m 705[2mms[22m[39m
+   [33m[2m✓[22m[39m Prix — rejet décimal strict (invariant argent)[2m > [22mformulaire : « 150000,5 » (virgule) refusé de la même façon [33m 344[2mms[22m[39m
+   [33m[2m✓[22m[39m Prix — rejet décimal strict (invariant argent)[2m > [22mformulaire : « 150000 » part bien en 15 000 000 centimes, puis redirige vers l'édition [33m 534[2mms[22m[39m
+   [33m[2m✓[22m[39m Création — rejeu de validate() et mapping des erreurs API[2m > [22mCITY_NOT_FOUND → message porté par le champ Commune [33m 439[2mms[22m[39m
+   [33m[2m✓[22m[39m Référentiels (ajout B) — chargement, échec, submit bloqué[2m > [22méchec : bandeau + retry qui recharge réellement, et submit BLOQUÉ entre-temps [33m 483[2mms[22m[39m
+   [33m[2m✓[22m[39m Édition — PATCH par diff, 404 indistinct, équipements[2m > [22méquipements : remplacement d'ENSEMBLE complet, jamais un delta [33m 366[2mms[22m[39m
+   [33m[2m✓[22m[39m Édition — PATCH par diff, 404 indistinct, équipements[2m > [22mA13c — styles : remplacement d'ENSEMBLE, comme les équipements (D65) [33m 347[2mms[22m[39m
+   [33m[2m✓[22m[39m Édition — PATCH par diff, 404 indistinct, équipements[2m > [22mA13c — le type de mariage part tel quel quand le pro le déclare (D66) [33m 324[2mms[22m[39m
+   [33m[2m✓[22m[39m Édition — PATCH par diff, 404 indistinct, équipements[2m > [22mA13c — EFFACER le type envoie `null`, jamais rien : omettre voudrait dire « ne change pas » [33m 312[2mms[22m[39m
+   [33m[2m✓[22m[39m Édition — PATCH par diff, 404 indistinct, équipements[2m > [22mAMENITY_NOT_FOUND → message porté par la section Équipements [33m 372[2mms[22m[39m
+   [33m[2m✓[22m[39m Prix — affichage groupé + unité (lisibilité de la saisie)[2m > [22mle champ AFFICHE la valeur groupée + l'unité, mais ENVOIE bien 15000000 centimes [33m 302[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-draft.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 8772[2mms[22m[39m
+   [33m[2m✓[22m[39m R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies[2m > [22mà l'étape DATE : on revient à la question de la date, et le récapitulatif des réponses est le même [33m 1130[2mms[22m[39m
+   [33m[2m✓[22m[39m R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies[2m > [22mà l'étape CLIENT : le nom et le nombre d'invités tapés et non validés sont toujours dans leurs champs [33m 353[2mms[22m[39m
+   [33m[2m✓[22m[39m R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies[2m > [22mR-3 : un devis déjà calculé n'est PAS restauré tel quel — « à recalculer » ; la chaîne est gardée, donc le clic RÉVISE au lieu de créer [33m 1326[2mms[22m[39m
+   [33m[2m✓[22m[39m R-2 / R-3 — les prestations cochées et leur quantité[2m > [22mà l'étape PRESTATIONS : la prestation cochée et la quantité saisie sont toujours là [33m 871[2mms[22m[39m
+   [33m[2m✓[22m[39m R-2 — rechargement : tout est vide[2m > [22mun arbre neuf (rechargement de la page) rouvre le parcours sur la première question, champs vides [33m 487[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — le brouillon s'efface[2m > [22mpar « Recommencer » : le parcours est vide, et il le reste après un aller-retour d'onglet [33m 641[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — le brouillon s'efface[2m > [22mà la déconnexion : le même compte qui se reconnecte retrouve un parcours vide [33m 596[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — le brouillon s'efface[2m > [22mau changement de compte : un AUTRE compte ne voit pas le brouillon du premier [33m 566[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — le brouillon s'efface[2m > [22mà la fin du parcours (réservation créée) : revenir ne rouvre PAS le devis conclu, mais un parcours vide [33m 927[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — le brouillon s'efface[2m > [22mà la fin du parcours (devis remis) : revenir ne rouvre PAS le parcours rempli, mais un parcours vide [33m 1159[2mms[22m[39m
+   [33m[2m✓[22m[39m R-5 — la salle choisie change : le brouillon d'une autre salle n'est pas montré, il s'efface[2m > [22mle brouillon de la salle 1 n'apparaît pas sur la salle 2, et ne revient pas sur la salle 1 [33m 446[2mms[22m[39m
+ [32m✓[39m src/venues/ma-salle-relecture.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 6500[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — ÉDITION : un enregistrement réussi fait relire la liste[2m > [22m⛔ la salle courante et le compte sont ceux du SERVEUR après l'enregistrement, sans visiter la liste (S4 de D327) [33m 1074[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — ÉDITION : un enregistrement réussi fait relire la liste[2m > [22m⛔ RÈGLE DES MONTANTS : la liste montre le prix TEL QUE LE SERVEUR L'A ENREGISTRÉ (formaté par le formateur partagé), pas l'ancien, après un retour sans rechargement (S8 de D327) [33m 470[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — ÉDITION : un enregistrement réussi fait relire la liste[2m > [22m⛔ F-4 : la relecture part APRÈS la réponse du serveur, pas avant — tant que la réponse est retenue, la liste n'est pas relue (le serveur n'a rien enregistré) [33m 503[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — ÉDITION : un enregistrement réussi fait relire la liste[2m > [22mF-17 : le libellé « Mes salles » ne retombe PAS à « Ma salle » pendant la relecture qui suit l'enregistrement (le compte connu est conservé) [33m 437[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — ÉDITION : un enregistrement réussi fait relire la liste[2m > [22mF-10 : si la relecture qui suit l'enregistrement ÉCHOUE, l'état est « error » — l'écran ne dit pas « à jour » ce qu'il ne sait pas [33m 496[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — ÉDITION : un enregistrement réussi fait relire la liste[2m > [22mF-11 : un enregistrement REFUSÉ par le serveur ne relit PAS la liste, et l'écran le dit [33m 371[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — SUPPRESSION depuis l'assistant : la liste est relue[2m > [22m⛔ le compte et la salle courante sont ceux du SERVEUR après la suppression (S6 de D327) [33m 466[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — SUPPRESSION depuis l'assistant : la liste est relue[2m > [22m⛔ la salle SUPPRIMÉE n'est jamais montrée comme présente dans la liste pendant la relecture (« Chargement », pas la carte périmée) [33m 399[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — SUPPRESSION depuis l'assistant : la liste est relue[2m > [22m⛔ F-4 : la relecture part APRÈS la réponse du serveur, pas avant — tant que la suppression est retenue, la liste n'est pas relue et la salle est encore là [33m 503[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — SUPPRESSION depuis l'assistant : la liste est relue[2m > [22mà la dernière salle supprimée, la liste dit « aucune salle » sans rechargement (S6 de D327, le cas où le pro n'en a qu'une) [33m 527[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-team-section.test.tsx[2m > [22m[2mcouche éteinte, e-mail vérifié — la porte (P1)[2m > [22m[2m⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337)
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-layer-context.test.tsx[2m > [22m[2mla couche éteinte : l'application d'hier (ME-7)[2m > [22m[2mK-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-layer-context.test.tsx [2m([22m[2m28 tests[22m[2m)[22m[33m 2219[2mms[22m[39m
+[90mstdout[2m | src/venues/photos-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-team-section.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 5002[2mms[22m[39m
+   [33m[2m✓[22m[39m couche éteinte, e-mail vérifié — la porte (P1)[2m > [22m⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337) [33m 500[2mms[22m[39m
+   [33m[2m✓[22m[39m couche éteinte, e-mail vérifié — la porte (P1)[2m > [22m⛔ refusés À L'ÉCRAN, sans boîte ni appel : une confirmation qui ne correspond pas, un nom trop court, un mot de passe sans chiffre (le contrat `staffActivateSchema`, importé) [33m 337[2mms[22m[39m
+   [33m[2m✓[22m[39m couche éteinte, e-mail vérifié — la porte (P1)[2m > [22m⛔ ME-1 — tant que le PIN est à l'écran, RIEN de ce que le fournisseur expose ne le contient (le détecteur est CALIBRÉ) [33m 327[2mms[22m[39m
+   [33m[2m✓[22m[39m couche éteinte, e-mail vérifié — la porte (P1)[2m > [22m⛔ ME-10 — un second envoi PENDANT que K-14 est en vol n'en fait pas un second : UN seul appel [33m 315[2mms[22m[39m
+   [33m[2m✓[22m[39m un 409 « déjà activée » : un autre onglet l'a fait — K-17 est relu[2m > [22mun autre refus (403, 400, 429, panne) n'entraîne AUCUNE relecture de K-17 [33m 301[2mms[22m[39m
+[90mstdout[2m | src/venues/venue-list.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/photos-section.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 4880[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet photos — upload[2m > [22majout : la photo retournée par le serveur apparaît EN FIN de galerie [33m 438[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet photos — upload[2m > [22mexcédent : refusé AVANT de démarrer la file, avec le nombre de places restantes [33m 595[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet photos — upload[2m > [22mplafond atteint : l'entrée de fichiers est désactivée et le message le dit [33m 401[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet photos — réordonnancement SÉRIALISÉ[2m > [22mpendant le PATCH en vol, TOUTES les flèches sont disabled ; l'ordre ne change qu'au retour serveur [33m 454[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet photos — réordonnancement SÉRIALISÉ[2m > [22méchec d'ordre : REFETCH + « rafraîchissez puis réessayez », jamais un rollback local [33m 381[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet photos — alt FR/AR[2m > [22mles DEUX champs partent toujours, et un champ vidé part en `null` (jamais en chaîne vide) [33m 571[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet photos — alt FR/AR[2m > [22m400 de validation : la clé arrive en `issues` et atterrit SUR LE CHAMP, pas en message générique [33m 305[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet photos — suppression[2m > [22mconfirmée : 204 puis REFETCH, et la couverture est re-résolue depuis l'état rechargé [33m 318[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-lock.test.tsx[2m > [22m[2m⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22m[2mle conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/venue-list.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 3344[2mms[22m[39m
+   [33m[2m✓[22m[39m Liste des salles — rendu des cartes[2m > [22maffiche nom, commune (data), capacité et prix formaté depuis les CENTIMES [33m 684[2mms[22m[39m
+   [33m[2m✓[22m[39m Liste — suppression (soft delete)[2m > [22m« Supprimer » ouvre le ConfirmDialog ; confirmer appelle softDelete puis recharge [33m 305[2mms[22m[39m
+[90mstdout[2m | src/venues/slots-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [31m❯[39m src/staff/staff-lock.test.tsx [2m([22m[2m18 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 2632[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22mle conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne [33m 484[2mms[22m[39m
+   [32m✓[39m ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22m⛔ l'écran de verrouillage ne porte RIEN de l'application : ni la saisie, ni le libellé du champ, ni le brouillon, ni son texte[32m 133[2mms[22m[39m
+   [32m✓[39m ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22ml'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17)[32m 71[2mms[22m[39m
+   [32m✓[39m ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22mle focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326)[32m 97[2mms[22m[39m
+   [32m✓[39m ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide[2m > [22mle même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17)[32m 158[2mms[22m[39m
+   [32m✓[39m ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide[2m > [22mun AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu[32m 241[2mms[22m[39m
+   [32m✓[39m ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface[2m > [22mle serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES[32m 137[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ rien avant 30 secondes, une lecture à 30 secondes, une de plus à 60 — et la période est LA constante, pas un chiffre recopié[32m 158[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22monglet MASQUÉ : aucune lecture ; au retour de visibilité : une lecture[32m 104[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22mle retour de focus de la fenêtre : une lecture[32m 64[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBLE : UNE seule lecture (jamais deux requêtes pour un même retour sur l'onglet)[32m 95[2mms[22m[39m
+[31m   [31m×[31m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule[39m[32m 147[2mms[22m[39m
+[31m     → expected null not to be null[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus[32m 87[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22mune minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert[32m 110[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là[32m 198[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant[32m 255[2mms[22m[39m
+   [32m✓[39m « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office[2m > [22maprès « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé[32m 60[2mms[22m[39m
+   [32m✓[39m une garde posée, pas un rouge — la couche éteinte reste l'application d'hier[2m > [22maucun élément de l'écran du personnel, aucun conteneur : l'application seule[32m 15[2mms[22m[39m
+[90mstdout[2m | src/venues/venue-wizard.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstderr[2m | src/venues/venue-wizard.test.tsx[2m > [22m[2mAssistant — l'étape 1 est CRÉATRICE (décision (a))[2m > [22m[2m⚠ au succès, la salle EXISTE et l'assistant reprend à l'ÉTAPE 2 dans l'URL
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ [32m✓[39m src/venues/slots-section.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 2471[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet créneaux — affichage[2m > [22mune soirée 20h→02h s'affiche en heures MURALES et annonce le lendemain [33m 407[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet créneaux — D52, la fin est DÉDUITE[2m > [22m20:00 → 02:00 part en endMinutes 1560, PAS 120 — le créneau que B1 avait interdit [33m 445[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet créneaux — D52, la fin est DÉDUITE[2m > [22mun créneau de journée n'est PAS décalé : 10:00 → 15:00 reste 900 [33m 453[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet créneaux — D52, la fin est DÉDUITE[2m > [22ml'écran DIT ce qu'il a déduit, avant même l'envoi [33m 358[2mms[22m[39m
+[90mstderr[2m | src/venues/venue-wizard.test.tsx[2m > [22m[2mAssistant — l'étape 1 est CRÉATRICE (décision (a))[2m > [22m[2mun seul appel : jamais POST puis PATCH dans le même geste
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-wizard.test.tsx[2m > [22m[2mAssistant — « Suivant » et la raison de son inactivité[2m > [22m[2m⚠ un champ REMPLI mais invalide montre son message SANS attendre un clic
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstdout[2m | src/venues/blocks-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/venue-wizard.test.tsx
+[22m[39mPLAFOND ABAISSABLE  "src/venues/venue-wizard.test.tsx": 3 observé(s) sous un plafond de 4. Confirmer sur plusieurs passes avant d'abaisser.
+
+ [32m✓[39m src/venues/venue-wizard.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 2015[2mms[22m[39m
+   [33m[2m✓[22m[39m Assistant — l'étape 1 est CRÉATRICE (décision (a))[2m > [22m⚠ au succès, la salle EXISTE et l'assistant reprend à l'ÉTAPE 2 dans l'URL [33m 667[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — le stepper de l'assistant est le rail PARTAGÉ[2m > [22mcliquer une étape du rail l'ouvre — l'étape vit dans l'URL (« ?etape=5 »), et le nom accessible du bouton est le TITRE de l'étape [33m 304[2mms[22m[39m
+[90mstdout[2m | src/venues/pricing-rules-editor.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/blocks-section.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 2223[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet blocages — chargement[2m > [22mcharge sa fenêtre au montage : les blocages ne sont pas dans le DTO [33m 678[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet blocages — la borne de fin est INCLUSIVE à l'écran[2m > [22m« du 3 au 10 » part en endsAt 2027-08-11T00:00, sinon le 10 resterait libre [33m 342[2mms[22m[39m
+   [33m[2m✓[22m[39m Volet blocages — isolation de la page[2m > [22mne rappelle JAMAIS getMine : les saisies du formulaire principal survivent [33m 314[2mms[22m[39m
+[90mstdout[2m | src/account/account-settings-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/pricing-rules-editor.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 3673[2mms[22m[39m
+   [33m[2m✓[22m[39m Variantes de prix — lecture[2m > [22ml'ordre affiché est celui de la RÉSOLUTION : férié, puis jour, puis saison [33m 832[2mms[22m[39m
+   [33m[2m✓[22m[39m Variantes de prix — lecture[2m > [22mles prix sont ABSOLUS : aucun pourcentage à l'écran [33m 341[2mms[22m[39m
+   [33m[2m✓[22m[39m Variantes de prix — la saison peut enjamber décembre[2m > [22mnovembre → février est ACCEPTÉ et part tel quel, sans inversion [33m 529[2mms[22m[39m
+   [33m[2m✓[22m[39m Variantes de prix — la saison peut enjamber décembre[2m > [22mles mois COUVERTS sont affichés, y compris en enjambant l'année [33m 368[2mms[22m[39m
+   [33m[2m✓[22m[39m Variantes de prix — le type n'est pas modifiable (B2)[2m > [22mle formulaire d'édition n'offre pas le type et l'explique [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m Variantes de prix — jours de la semaine[2m > [22mles jours cochés partent triés, en index 0=dimanche du contrat API [33m 457[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-pin-screen.test.tsx[2m > [22m[2mP4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5)[2m > [22m[2mun poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/account/account-settings-page.test.tsx [2m([22m[2m31 tests[22m[2m)[22m[33m 3894[2mms[22m[39m
+   [33m[2m✓[22m[39m AccountMenu — accessibilité[2m > [22mfermé par défaut : aria-expanded=false et aucun menu dans l'arbre [33m 319[2mms[22m[39m
+   [33m[2m✓[22m[39m écran mot de passe — D42, deux modes[2m > [22mhasPassword=true : trois champs, dont « Mot de passe actuel » [33m 334[2mms[22m[39m
+   [33m[2m✓[22m[39m écran suppression — trois états (D37/D41)[2m > [22maucune demande : conséquences + promesse d'archivage AVANT le bouton [33m 324[2mms[22m[39m
+ [32m✓[39m src/staff/staff-pin-screen.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 1958[2mms[22m[39m
+   [33m[2m✓[22m[39m P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5)[2m > [22mun poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle [33m 309[2mms[22m[39m
+[90mstdout[2m | src/venues/publication-review.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/services-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/publication-review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2140[2mms[22m[39m
+   [33m[2m✓[22m[39m une salle REFUSÉE : le pro lit le refus[2m > [22mà l'étape « Publication » : le titre, le motif de l'admin tel quel (`dir="auto"`), la date, et ce que le pro peut faire [33m 568[2mms[22m[39m
+   [33m[2m✓[22m[39m une PANNE de lecture n'est pas « pas refusée » (D133, D142)[2m > [22ml'étape « Publication » le dit et propose de réessayer ; l'en-tête garde le badge d'avant (on ne SAIT pas) ; « réessayer » relit [33m 349[2mms[22m[39m
+[90mstdout[2m | src/App.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/services-section.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1771[2mms[22m[39m
+   [33m[2m✓[22m[39m Catalogue pro — l'avertissement qui évite l'erreur la plus chère[2m > [22mPER_GUEST affiche que le montant sera MULTIPLIÉ par les invités [33m 323[2mms[22m[39m
+   [33m[2m✓[22m[39m Catalogue pro — le corps dépend du TYPE[2m > [22mFIXED n'envoie que `fixedPriceCents` [33m 475[2mms[22m[39m
+   [33m[2m✓[22m[39m Catalogue pro — le corps dépend du TYPE[2m > [22mTIERED envoie un premier palier : un TIERED sans palier est inchoisissable [33m 303[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 1295[2mms[22m[39m
+[90mstdout[2m | src/venues/create-venue-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-entry-screen.test.tsx[2m > [22m[2ml'écran « Profil du personnel »[2m > [22m[2mdemande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/create-venue-page.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1725[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — la salle créée apparaît dans la liste, sans rafraîchir[2m > [22m⛔ après la création, une navigation INTERNE vers la liste montre la nouvelle salle [33m 759[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — la salle créée apparaît dans la liste, sans rafraîchir[2m > [22mla relecture ne se fait PAS quand la création ÉCHOUE : une salle qui n'existe pas n'a aucune raison de faire relire la liste [33m 404[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-password-form.test.tsx[2m > [22m[2mle changement OBLIGATOIRE[2m > [22m[2ml'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-entry-screen.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 2185[2mms[22m[39m
+   [33m[2m✓[22m[39m l'écran « Profil du personnel »[2m > [22ml'aide « demandez à votre responsable » est là AVANT toute réponse, et après un refus : la MÊME, jamais conditionnée (S-302) [33m 408[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment[2m > [22midentifiants refusés : le message UNIQUE du catalogue ; limite de débit : le sien ; panne : le sien [33m 444[2mms[22m[39m
+ [32m✓[39m src/staff/staff-password-form.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2245[2mms[22m[39m
+   [33m[2m✓[22m[39m le changement OBLIGATOIRE[2m > [22ml'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert [33m 534[2mms[22m[39m
+[90mstdout[2m | src/venues/quotes-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/admin/venue-review-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/quotes-section.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 2567[2mms[22m[39m
+   [33m[2m✓[22m[39m Devis pro — les montants viennent du SERVEUR[2m > [22maffiche le total et l'acompte tels que l'API les rend [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m Devis pro — accepter n'est pas une action[2m > [22mle bouton dit « Créer la demande », jamais « Accepter » [33m 310[2mms[22m[39m
+   [33m[2m✓[22m[39m Devis pro — accepter n'est pas une action[2m > [22mla conversion exige nom, prénom et TÉLÉPHONE — plus l'e-mail (D135) [33m 366[2mms[22m[39m
+[90mstdout[2m | src/shell/pro-venues-context.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/admin/venue-review-page.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 2123[2mms[22m[39m
+   [33m[2m✓[22m[39m le détail — ce que l'admin lit[2m > [22mle nom français en `<h1>`, le nom arabe en `lang="ar" dir="rtl"`, le numéro, la ville, le professionnel, les créneaux actifs, l'état « brouillon » [33m 408[2mms[22m[39m
+ [32m✓[39m src/shell/pro-venues-context.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 1759[2mms[22m[39m
+   [33m[2m✓[22m[39m Provider des salles — la relecture d'ENTRÉE (`revalidate`) est silencieuse et ne s'ajoute à rien[2m > [22mF-7 : relire une liste CONNUE ne la masque pas — l'état reste « ready » et le compte ne bouge pas tant que la réponse n'est pas là ; la liste neuve la remplace ensuite [33m 361[2mms[22m[39m
+[90mstdout[2m | src/venues/edit-venue-save.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/routes.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/edit-venue-save.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1056[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 14 — « Enregistrer » à la dernière étape dit TOUJOURS ce qu'il a fait[2m > [22mU-a : sans rien de modifié, aucune requête ne part — et l'écran le DIT, au lieu de se taire [33m 325[2mms[22m[39m
+[90mstdout[2m | src/admin/deletion-requests-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/routes.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[33m 1330[2mms[22m[39m
+   [33m[2m✓[22m[39m LOGIN_PATH du Pro — vérifiée contre sa page (rang 29, D321)[2m > [22mà LOGIN_PATH, la page de connexion se rend, et l'adresse RESTE celle demandée [33m 351[2mms[22m[39m
+ [32m✓[39m src/admin/deletion-requests-page.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 931[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-gate.test.tsx[2m > [22m[2mME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17[2m > [22m[2mavant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/auth/require-admin.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/calendar-link.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-gate.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1953[2mms[22m[39m
+   [33m[2m✓[22m[39m ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17[2m > [22mavant la réponse : le loader de marque, aucun élément de l'application ; après : l'application [33m 300[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ S-295 — une PANNE de K-17 n'ouvre jamais la garde[2m > [22maucun enfant, un message et « Réessayer » ; l'application ne se montre qu'une fois K-17 relu [33m 351[2mms[22m[39m
+   [33m[2m✓[22m[39m S-311, ME-3 — un refus de session met l'application dehors SANS la démonter[2m > [22m⛔ le MÊME membre qui s'identifie de nouveau retrouve SA saisie : le même nœud, la même valeur (DR5) [33m 331[2mms[22m[39m
+ [32m✓[39m src/auth/require-admin.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1860[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — un ADMIN : sous `/admin`, et nulle part ailleurs[2m > [22mun ADMIN sur `/admin` voit l'écran de la file (la garde le laisse entrer) [33m 480[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — un ADMIN : sous `/admin`, et nulle part ailleurs[2m > [22mun ADMIN qui SE CONNECTE arrive sous `/admin` — la destination suit le rôle [33m 324[2mms[22m[39m
+ [32m✓[39m src/venues/calendar-link.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 1684[2mms[22m[39m
+   [33m[2m✓[22m[39m Le lien « Calendrier de la salle » de l'assistant (rang 30, D322, K-a à K-c)[2m > [22mK-a, K-c : sa cible est une route DÉCLARÉE — la table de routes y rend le calendrier, et l'adresse reste [33m 1122[2mms[22m[39m
+   [33m[2m✓[22m[39m Le lien « Calendrier de la salle » de l'assistant (rang 30, D322, K-a à K-c)[2m > [22mK-b : le calendrier ouvert est celui de la salle ÉDITÉE, pas de la première de la liste [33m 543[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-session-menu.test.tsx[2m > [22m[2mcouche éteinte : le menu d'aujourd'hui, à l'identique[2m > [22m[2mtrois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-draft-owner.test.tsx[2m > [22m[2m⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent[2m > [22m[2mA écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/dashboard/dashboard-aside.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-session-menu.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1734[2mms[22m[39m
+   [33m[2m✓[22m[39m couche éteinte : le menu d'aujourd'hui, à l'identique[2m > [22mtrois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues [33m 672[2mms[22m[39m
+   [33m[2m✓[22m[39m couche active : deux sorties et un changement de mot de passe[2m > [22m« Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte commun reste connecté [33m 304[2mms[22m[39m
+ [32m✓[39m src/staff/staff-draft-owner.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1480[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent[2m > [22mA écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu [33m 725[2mms[22m[39m
+ [32m✓[39m src/dashboard/dashboard-aside.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 1553[2mms[22m[39m
+   [33m[2m✓[22m[39m Panneau gauche — les onglets (R2b)[2m > [22mrange les onglets Ma salle → Demandes → Calendrier → Réservations [33m 471[2mms[22m[39m
+[90mstdout[2m | src/admin/venue-queue-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-venues-gate.test.tsx[2m > [22m[2mcouche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7)[2m > [22m[2mun seul appel de `listMine`, et la liste est prête
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-venues-gate.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 637[2mms[22m[39m
+ [32m✓[39m src/admin/venue-queue-page.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1384[2mms[22m[39m
+   [33m[2m✓[22m[39m la file — ce que l'admin lit[2m > [22mune salle : son nom français, son nom arabe en `lang="ar" dir="rtl"`, sa ville, son professionnel, ses créneaux, et un lien vers SON détail [33m 452[2mms[22m[39m
+[90mstdout[2m | src/venues/booking-requests-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/booking-requests-section.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1006[2mms[22m[39m
+[90mstdout[2m | src/venues/a3-unexpected-responses.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/admin/session-switch.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/a3-unexpected-responses.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 843[2mms[22m[39m
+ [32m✓[39m src/admin/session-switch.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 834[2mms[22m[39m
+   [33m[2m✓[22m[39m MD-ADM-10 — PRO → ADMIN → PRO dans un même navigateur : rien ne reste de l'autre compte[2m > [22mle PRO A lit ses salles et garde un brouillon ; il se déconnecte : ni la liste ni le brouillon ne restent lisibles [33m 500[2mms[22m[39m
+[90mstdout[2m | src/admin/admin-shell.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/admin/admin-shell.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 846[2mms[22m[39m
+   [33m[2m✓[22m[39m la coquille `/admin`[2m > [22mle titre de l'administration, un `<nav>` nommé, le contenu dans un `<main>` [33m 467[2mms[22m[39m
+ [32m✓[39m src/staff/staff-source-guard.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 320[2mms[22m[39m
+[90mstdout[2m | src/venues/time-select.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/time-select.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 711[2mms[22m[39m
+   [33m[2m✓[22m[39m TimeSelect — 24 h garanti[2m > [22mn'utilise AUCUN input natif de type time [33m 306[2mms[22m[39m
+[90mstdout[2m | src/admin/use-no-index.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/admin/use-no-index.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 686[2mms[22m[39m
+   [33m[2m✓[22m[39m la coquille de l'administration appelle la garde — mesuré sous la table de routes RÉELLE[2m > [22msur `/admin` et sur `/admin/suppressions` : la balise est là ; elle disparaît quand on quitte l'administration [33m 387[2mms[22m[39m
+[90mstdout[2m | src/venues/venue-pin-map.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/venue-pin-map.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 644[2mms[22m[39m
+   [33m[2m✓[22m[39m VenuePinMap — poser le point de la salle[2m > [22mle geste ouvre la carte en mode « POSER » (aucun point de salle), avec la consigne ; sans position connue, aucun point [33m 317[2mms[22m[39m
+ [32m✓[39m src/ui-phone-field.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 675[2mms[22m[39m
+[90mstdout[2m | src/venues/visits-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/visits-section.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 505[2mms[22m[39m
+[90mstdout[2m | src/venues/calendar-source.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/calendar-source.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 547[2mms[22m[39m
+ [32m✓[39m src/venues/confirm-dialog.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 675[2mms[22m[39m
+ [32m✓[39m src/ui-choice-dialog.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 632[2mms[22m[39m
+[90mstdout[2m | src/venues/place-fields-map.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/request-scope.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/place-fields-map.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 506[2mms[22m[39m
+   [33m[2m✓[22m[39m PlaceFields — la carte et les deux champs[2m > [22m⛔ poser le point écrit la latitude ET la longitude, ensemble — et la paire passe le contrat partagé [33m 302[2mms[22m[39m
+ [32m✓[39m src/venues/request-scope.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 454[2mms[22m[39m
+ [32m✓[39m src/staff/staff-secret-screen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 379[2mms[22m[39m
+ [32m✓[39m src/auth/brand-loader.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 274[2mms[22m[39m
+ [32m✓[39m src/venues/quote-amount.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 335[2mms[22m[39m
+ [32m✓[39m src/admin/admin-texts.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/staff/staff-default-client.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m src/venues/pro-calendar.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m src/venues/intl-locale-pro.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [31m❯[39m src/staff/staff-catalog.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 77[2mms[22m[39m
+   [32m✓[39m les clés du portillon, dérivées des sources[2m > [22mles sources écrivent des clés (le détecteur voit quelque chose : un « 0 » sur zéro fichier parcouru ne mesure rien, D290)[32m 3[2mms[22m[39m
+   [32m✓[39m les clés du portillon, dérivées des sources[2m > [22mchaque clé écrite dans une source existe en FRANÇAIS et en ARABE[32m 2[2mms[22m[39m
+[31m   [31m×[31m les clés du portillon, dérivées des sources[2m > [22m⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte)[39m[32m 14[2mms[22m[39m
+[31m     → expected [ 'staff.ui.denied.short' ] to deeply equal [][39m
+   [32m✓[39m les clés du portillon, dérivées des sources[2m > [22mles deux catalogues portent EXACTEMENT les mêmes clés (parité)[32m 1[2mms[22m[39m
+   [32m✓[39m la forme des textes[2m > [22maucun texte vide ; aucun texte arabe identique au français (une copie non traduite)[32m 9[2mms[22m[39m
+   [32m✓[39m la forme des textes[2m > [22mchaque texte arabe est écrit en lettres arabes[32m 6[2mms[22m[39m
+   [32m✓[39m la forme des textes[2m > [22mles paramètres `{…}` sont les mêmes des deux côtés[32m 9[2mms[22m[39m
+   [32m✓[39m la forme des textes[2m > [22maucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302)[32m 26[2mms[22m[39m
+ [32m✓[39m src/venues/calendar-style.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/lib/reveal.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-services.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/staff/staff-refusal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-contact.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m src/dashboard/remittance.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/admin/admin-source-guard.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/staff/staff-errors.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-client.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/venues/slot-time.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/venues/block-time.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/venues/layout-style.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/shell/venues-label.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-journey.test.tsx [2m([22m[2m175 tests[22m[2m)[22m[33m 127312[2mms[22m[39m
+   [33m[2m✓[22m[39m Flux par étapes — une seule question à l'écran[2m > [22ms'ouvre sur la question du CONTACT (rang 41 : la première étape), et sur elle seule [33m 385[2mms[22m[39m
+   [33m[2m✓[22m[39m Flux par étapes — une seule question à l'écran[2m > [22m⚠ l'étape répondue QUITTE l'écran — c'est là que se mesure l'exclusivité [33m 467[2mms[22m[39m
+   [33m[2m✓[22m[39m Flux par étapes — une seule question à l'écran[2m > [22mchaque réponse fait apparaître la suivante, dans l'ordre arbitré [33m 710[2mms[22m[39m
+   [33m[2m✓[22m[39m Récapitulatif — des réponses, JAMAIS des montants[2m > [22mfige la réponse validée en ligne de récapitulatif [33m 424[2mms[22m[39m
+   [33m[2m✓[22m[39m Récapitulatif — des réponses, JAMAIS des montants[2m > [22m⚠ AUCUN MONTANT dans le récapitulatif avant l'étape Devis [33m 659[2mms[22m[39m
+   [33m[2m✓[22m[39m Récapitulatif — des réponses, JAMAIS des montants[2m > [22mn'affiche PAS l'étape en cours dans le récapitulatif — elle est déjà à l'écran [33m 506[2mms[22m[39m
+   [33m[2m✓[22m[39m Retour en arrière — les réponses survivent, les montants non[2m > [22m« Modifier » ramène à l'étape, sans rien effacer [33m 490[2mms[22m[39m
+   [33m[2m✓[22m[39m Retour en arrière — les réponses survivent, les montants non[2m > [22m⚠ NE REPLIE PAS le récapitulatif — écart assumé avec la maquette [33m 663[2mms[22m[39m
+   [33m[2m✓[22m[39m Retour en arrière — les réponses survivent, les montants non[2m > [22mvalider une étape corrigée renvoie à la PREMIÈRE question sans réponse [33m 782[2mms[22m[39m
+   [33m[2m✓[22m[39m Rail latéral, numéros cliquables et remise à zéro[2m > [22m⚠ cliquer le NUMÉRO d'une étape répondue vaut « Modifier » [33m 598[2mms[22m[39m
+   [33m[2m✓[22m[39m Rail latéral, numéros cliquables et remise à zéro[2m > [22m« Recommencer » remet tout à zéro et ramène à la première question [33m 559[2mms[22m[39m
+   [33m[2m✓[22m[39m Rail latéral, numéros cliquables et remise à zéro[2m > [22m⚠ « Recommencer » DISPARAÎT une fois l'affaire conclue — il n'annulerait rien [33m 1047[2mms[22m[39m
+   [33m[2m✓[22m[39m Date et créneau sont DEUX écrans[2m > [22ml'étape date montre la grille du mois, jamais les créneaux [33m 414[2mms[22m[39m
+   [33m[2m✓[22m[39m Date et créneau sont DEUX écrans[2m > [22m⚠ l'étape créneau montre les créneaux, PAS la grille du mois [33m 523[2mms[22m[39m
+   [33m[2m✓[22m[39m La date vient du calendrier réel[2m > [22mune date VENDUE ne mène à AUCUN créneau réservable — le moteur décide [33m 504[2mms[22m[39m
+   [33m[2m✓[22m[39m La date vient du calendrier réel[2m > [22m⚠ changer la date EFFACE le créneau, le DIT, et repose la question [33m 860[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Rang 39 (D333, DB-10, F-14) — la référence du devis, après « Calculer le devis »[2m > [22m⛔ la référence rendue par le serveur s'affiche juste après le calcul, avec son libellé, isolée de gauche à droite [33m 677[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Rang 39 (D333, DB-10, F-14) — la référence du devis, après « Calculer le devis »[2m > [22m⛔ la révision remplace la référence par CELLE du serveur : même numéro, version 2 — l'écran n'incrémente rien, il affiche la réponse [33m 848[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Rang 39 (D333, DB-10, F-14) — la référence du devis, après « Calculer le devis »[2m > [22m⛔ en arabe : le libellé est arabe, la référence reste LATINE et isolée de gauche à droite [33m 789[2mms[22m[39m
+   [33m[2m✓[22m[39m Un seul devis, révisé[2m > [22m⚠ le second calcul RÉVISE la chaîne, il ne crée PAS un devis de plus [33m 758[2mms[22m[39m
+   [33m[2m✓[22m[39m Un seul devis, révisé[2m > [22maucun montant total avant que le SERVEUR ait chiffré [33m 676[2mms[22m[39m
+   [33m[2m✓[22m[39m Un seul devis, révisé[2m > [22mle total et l'acompte affichés sont ceux du devis, à l'unité près [33m 715[2mms[22m[39m
+   [33m[2m✓[22m[39m Un seul devis, révisé[2m > [22m⚠ changer une condition JETTE le total et le dit — un total périmé est un mensonge [33m 1011[2mms[22m[39m
+   [33m[2m✓[22m[39m Le focus suit la question (R2d, désormais structurel)[2m > [22memmène le focus sur la carte de l'étape à chaque transition [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m Les deux issues (décision ⑥)[2m > [22m« Bloquer la date » enchaîne convert → accept : c'est ACCEPT qui verrouille [33m 880[2mms[22m[39m
+   [33m[2m✓[22m[39m Les deux issues (décision ⑥)[2m > [22m⚠ « Enregistrer » n'appelle JAMAIS accept — le standby ne verrouille rien [33m 903[2mms[22m[39m
+   [33m[2m✓[22m[39m Les deux issues (décision ⑥)[2m > [22mla date prise entre-temps remonte l'erreur de la BASE, et l'écran ne dit pas « bloquée » [33m 544[2mms[22m[39m
+   [33m[2m✓[22m[39m Les deux issues (décision ⑥)[2m > [22m⚠ sans e-mail, la clé est ABSENTE du corps — jamais une chaîne vide (D135) [33m 731[2mms[22m[39m
+   [33m[2m✓[22m[39m La remise par canal (Q2) et le catalogue[2m > [22mles cinq canaux sont RENDUS une fois le devis calculé ; tous sont actifs sauf « e-mail », qui exige une adresse valide (rang 33) [33m 499[2mms[22m[39m
+   [33m[2m✓[22m[39m La remise par canal (Q2) et le catalogue[2m > [22menregistre le canal cliqué sur le devis en cours [33m 734[2mms[22m[39m
+   [33m[2m✓[22m[39m La remise par canal (Q2) et le catalogue[2m > [22mle catalogue affiché est celui de la SALLE — aucune prestation inventée [33m 660[2mms[22m[39m
+   [33m[2m✓[22m[39m La remise par canal (Q2) et le catalogue[2m > [22m⚠ un catalogue ILLISIBLE le dit — jamais « aucune prestation », qui est un autre fait (D133) [33m 471[2mms[22m[39m
+   [33m[2m✓[22m[39m Point D — chrome partagée[2m > [22m⚠⚠ LA CARTE EST REMONTÉE À CHAQUE ÉTAPE : c'est ce qui fait rejouer l'animation [33m 366[2mms[22m[39m
+   [33m[2m✓[22m[39m Point D — chrome partagée[2m > [22mle bouton « Modifier » est le composant partagé, identique au client [33m 415[2mms[22m[39m
+   [33m[2m✓[22m[39m Point D — chrome partagée[2m > [22m⚠ TRAIT DE LIAISON : absent tant qu'il n'y a rien à relier, présent ensuite [33m 304[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 1 — le téléphone : le champ PARTAGÉ, la règle du CONTRAT[2m > [22mseuls les chiffres passent, au plus la longueur du modèle [33m 329[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 1 — le téléphone : le champ PARTAGÉ, la règle du CONTRAT[2m > [22m⚠ LE FORMAT ENVOYÉ À L'API n'a pas changé : l'indicatif puis les chiffres saisis, à la conversion [33m 735[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 4 — un exemple du format dans chaque champ, qui ne remplace JAMAIS le libellé[2m > [22mchaque champ porte son exemple, ET son libellé visible reste là, lié au champ (D143) [33m 538[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 8 — les libellés du rail sont cliquables comme leur pastille, avec les mêmes règles[2m > [22mle LIBELLÉ d'une étape répondue ramène à elle, sans rien effacer [33m 546[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 8 — les libellés du rail sont cliquables comme leur pastille, avec les mêmes règles[2m > [22m⚠ le libellé et la pastille sont UN seul bouton — deux commandes de même nom côte à côte seraient deux arrêts de tabulation [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 9 — « Précédent » à gauche, « Continuer » à droite[2m > [22mde l'étape des prestations à celle du créneau, le créneau retenu SURVIT [33m 424[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 9 — « Précédent » à gauche, « Continuer » à droite[2m > [22m⚠ DANS LE DOM, « Précédent » PRÉCÈDE « Voir le devis » : à gauche en français, et la page arabe le reflète (le sens de la page, pas une propriété physique) [33m 449[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 9 — « Précédent » à gauche, « Continuer » à droite[2m > [22mune fois l'affaire conclue, « Précédent » disparaît — il ne propose plus de modifier ce qui est écrit [33m 805[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22m⚠ après « Enregistrer sans bloquer » : « Nouveau devis » REMPLACE « Recommencer », et il repart de l'étape 1, formulaire vidé [33m 831[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22m⚠ la fenêtre ne s'ouvre PAS avant la réponse du serveur : elle attend `convert` [33m 365[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22m⚠ « Bloquer la date » : la fenêtre attend `accept` aussi, et ne s'ouvre pas si la date a été prise [33m 388[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22m⚠ un ÉCHEC du serveur laisse la fenêtre fermée — l'erreur s'affiche, aucune confirmation [33m 821[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22mla fenêtre dit l'ACTION, la DATE et le CLIENT — « enregistrée » pour l'un, « bloquée » pour l'autre [33m 513[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22m« Bloquer la date » : « Date bloquée », avec la date et le client [33m 353[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22men ARABE, la fenêtre se dit dans la langue de la page, avec la date dans cette langue [33m 781[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22mla fenêtre se ferme par son bouton, sans rien défaire : la demande reste inscrite à l'écran [33m 1040[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mcinq canaux, dans l'ordre de la liste d'autorité — l'e-mail est le CINQUIÈME bouton, rangé à côté du SMS [33m 846[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mle canal « e-mail » est INACTIF sans adresse, et la raison est liée au bouton ; le mobile saisi active le SMS et le téléphone [33m 931[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mavec une adresse valide à l'étape Contact, le canal « e-mail » est ACTIF [33m 905[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ chaque bouton fait DEUX choses, APRÈS le choix de la langue : enregistre le canal sur le devis en cours ET demande le PDF de CE devis dans la langue CHOISIE, et rien d'autre [33m 3386[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mle fichier téléchargé porte le nom que le SERVEUR donne : une seule formule, sans donnée personnelle [33m 726[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ rang 39 (F-15) : le nom du fichier porte la langue CHOISIE dans la boîte, pas celle de l'interface — « العربية » sur une page française donne `_ar_`, « Français » sur une page arabe donne `_fr_` [33m 919[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ rang 39 (F-15) : la fenêtre de remise COMMENCE par la référence du devis remis, isolée de gauche à droite, avant le canal et le PDF [33m 792[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⚠ la fenêtre de remise ne s'ouvre PAS avant les réponses : elle attend l'enregistrement ET le PDF (la boîte de langue, elle, est déjà fermée) [33m 601[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22missue 1 — tout a réussi : « Remise enregistrée », le canal nommé, le PDF téléchargé ; et le texte déjà affiché reste (« en plus du texte déjà affiché ») [33m 545[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22missue 2 — enregistrée, mais le PDF refusé (une version plus récente existe) : la fenêtre le DIT, avec le motif du serveur, et rien n'est téléchargé [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22missue 3 — le PDF est téléchargé, mais l'enregistrement a échoué : la fenêtre le DIT, le PDF est tout de même sauvé, et le texte d'état n'affiche aucune remise [33m 665[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22missue 4 — les deux échouent : « Rien n'a pu être fait », avec les DEUX motifs (une panne du moteur n'est pas un refus) [33m 603[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mun échec du TÉLÉCHARGEMENT lui-même (le navigateur refuse le lien) est dit comme un PDF non téléchargé — jamais « téléchargé » [33m 373[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ AUCUN TEXTE NE DIT QUE ZWADJ A ENVOYÉ QUOI QUE CE SOIT : pour le SMS et l'e-mail la fenêtre dit « n'envoie pas encore » ; pour les autres canaux, rien de tel [33m 3653[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mla phrase « Zwadj n'imprime rien et n'envoie rien à votre place » a DISPARU de l'écran, et l'aide dit ce que font les boutons [33m 792[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ le point de branchement de l'envoi réel est appelé pour le SMS et l'e-mail, UNE fois, avec le devis rendu par le serveur — et pour AUCUN autre canal [33m 4512[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mle point de branchement n'est PAS appelé quand l'enregistrement a échoué : on n'enverra pas ce que le serveur n'a pas enregistré [33m 1043[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⚠ pendant le travail les boutons sont VERROUILLÉS : un double clic ne fait ni deux remises ni deux téléchargements [33m 711[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mla fenêtre se ferme par son bouton, sans rien défaire : la remise reste inscrite à l'écran [33m 680[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22men ARABE : le libellé du cinquième canal, la boîte de langue ET la fenêtre de remise dans la langue de la page, la langue du PDF choisie dans la boîte [33m 1116[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22m⛔ P-10/P-13 : chacun des CINQ boutons ouvre la boîte (français, arabe, annuler) — et RIEN n'est enregistré ni téléchargé tant que le pro n'a pas choisi [33m 2374[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22m⛔ P-10 : ANNULER — par le bouton, par Échap ou par le clic sur le fond — n'enregistre RIEN, ne télécharge RIEN, n'ouvre PAS la fenêtre de remise (décision 2 du relecteur) [33m 1914[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22m⛔ P-11 : la langue du PDF est celle CHOISIE, pas celle de l'interface — « العربية » sur une page française envoie `ar`, « Français » sur une page arabe envoie `fr` [33m 1634[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22m⛔ P-12 : le canal retenu est celui du DERNIER clic — SMS, annuler, puis impression et « Français » enregistre l'IMPRESSION, une seule fois [33m 1252[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22mP-13 : un canal GRISÉ n'ouvre pas la boîte (l'e-mail sans adresse) ; un double clic sur un canal actif en ouvre UNE seule [33m 958[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22mP-13 : choisir une langue FERME la boîte tout de suite et verrouille les boutons — même quand l'enregistrement n'a pas répondu [33m 714[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22m⛔ P-14 : la boîte est accessible — rôle `dialog`, nom et description, focus initial sur « Annuler », boutons de langue qui déclarent leur `lang` ET leur `dir` [33m 939[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ S-57 — la recherche porte d'abord sur le NUMÉRO, puis sur l'E-MAIL ; un numéro trouvé ne cherche pas l'e-mail [33m 300[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mune fiche TROUVÉE PRÉREMPLIT les noms de CE devis, modifiables ; aucune fiche n'est créée ; le devis porte la fiche et les noms DE L'ÉCRAN [33m 317[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ MD-6 — une fiche LIÉE : les deux champs de nom sont GRISÉS, le texte le dit, et le devis porte les noms de la FICHE [33m 744[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ MD-6 — une fiche LIÉE RENDUE par la création (K-2, `created: false`) : ses noms s'IMPOSENT au devis, quels que soient les noms tapés [33m 1028[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mune fiche ABSENTE se CRÉE (K-2) au « Continuer » de l'étape Client, avec le contact et les noms TAPÉS — et le devis porte la fiche CRÉÉE [33m 813[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ MD-17 — AUCUNE écriture de fiche après la création : ni au calcul, ni à la conversion, ni à la remise [33m 1287[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ MD-9 — la conversion est PRÉREMPLIE depuis la copie (coupée au PREMIER espace) et la fiche ; les deux champs restent MODIFIABLES ; l'envoi porte la valeur de l'ÉCRAN [33m 967[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mMD-9 — interface en ARABE : la copie ARABE est découpée ; à défaut, l'autre écriture [33m 1837[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mMD-9 — une copie SANS espace : tout au NOM, le PRÉNOM vide — et la conclusion RETENUE jusqu'à ce qu'il soit saisi [33m 986[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ L36-1 — une fiche SANS numéro (trouvée par l'e-mail) : la conversion n'EXIGE PLUS le numéro, le corps n'en porte pas, la fiche n'est PAS réécrite [33m 941[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mL36-1 — le pro PEUT ajouter un numéro à la conversion : il part avec l'e-mail ; la fiche n'est pas réécrite [33m 951[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mML-1 — ni numéro ni e-mail à la conversion (le pro les efface) : « Enregistrer » redevient inerte, et la raison est « un numéro ou un e-mail » [33m 875[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mML-6 — SANS numéro, les canaux qui l'exigent (SMS, appel) ne sont PAS proposés ; l'e-mail et les canaux sans contact le sont [33m 1434[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ K-5 — la boîte de langue DEMANDE le nom qui manque à la langue choisie, le COMPLÈTE sur le devis, PUIS remet et télécharge dans cette langue [33m 1124[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mK-5 — la copie de la langue choisie est LÀ : aucune question, la remise part (le français d'un devis à copie latine) [33m 1043[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mK-5 — ANNULER la question du nom : rien n'est complété, rien n'est remis ni téléchargé [33m 1027[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mK-5 — le nom saisi passe la règle PARTAGÉE : un chiffre retient la validation, rien ne part [33m 367[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mK-5 — le serveur REFUSE le complément (409 : déjà complété entre-temps) : l'erreur est DITE, rien n'est remis ni téléchargé [33m 1023[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ la CRÉATION du brouillon envoie `isOfficial: false` et RIEN d'autre que le devis : ni fiche, ni nom — le corps exact [33m 772[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-21 — le brouillon affiche sa référence `BROUILLON-…` (celle du SERVEUR) et son bandeau ; AUCUN canal de remise, AUCUN bouton de conclusion, AUCUN champ de conversion [33m 792[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-21 (R-3) — « Télécharger le brouillon » ouvre la boîte de langue, télécharge le PDF dans la langue CHOISIE, sous le nom `BROUILLON-…` — sans `deliver`, sans la question du nom [33m 810[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ la langue ARABE du PDF : `document(id, "ar")` et le nom `_ar_` ; « Annuler » dans la boîte ne télécharge RIEN [33m 985[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ un téléchargement qui ÉCHOUE est dit (l'erreur du serveur), n'enregistre rien et n'affiche pas « téléchargé » [33m 841[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-23 (R-1 côté écran) — modifier un brouillon RÉVISE la chaîne avec un corps SANS fiche, SANS nom, SANS `isOfficial` ; la création n'est pas rejouée [33m 961[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-22 — « Ajouter les coordonnées » ramène au CONTACT ; après la fiche et les noms, le total du brouillon est TOUJOURS là (D-23) et « Rendre le devis officiel » envoie la fiche et les noms de l'écran — rien d'autre [33m 1175[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ après la promotion : l'écran prend le DTO du SERVEUR (`DEVIS-…`, même numéro), le bandeau disparaît, les cinq canaux et la conclusion APPARAISSENT, et le message le dit [33m 1242[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ une promotion REFUSÉE est dite (le message du catalogue) et le devis reste un BROUILLON : le bandeau est là, aucun canal n'apparaît [33m 1378[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ « Recommencer » (la remise à zéro) EFFACE le mode brouillon : le devis suivant, par le chemin ordinaire, est créé SANS `isOfficial` et AVEC sa fiche et ses noms [33m 1428[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-13 côté écran — le chemin ORDINAIRE (« Continuer » du contact) ne crée jamais un brouillon : le corps ne porte pas `isOfficial` [33m 904[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ parité FR = AR — l'étape Contact porte le bouton ARABE ; le devis brouillon, son bandeau et son téléchargement se lisent en arabe, avec les chaînes du catalogue arabe [33m 1005[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-23 (R-1) — APRÈS avoir ajouté des coordonnées, modifier le brouillon le RÉVISE encore SANS fiche ni nom : la fiche ne part que dans la promotion [33m 1425[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ le second bouton n'est plus offert quand une chaîne OFFICIELLE est en cours : un devis officiel ne redevient pas un brouillon (R-1) [33m 1021[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ « Rendre le devis officiel » reste GRISÉ tant que l'étape Client n'est pas répondue : un nom effacé après la fiche retient le geste (la promotion n'envoie que ce que l'écran affiche) [33m 1241[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ garde native — le bandeau du brouillon est rendu, avec le téléchargement et le geste qui AJOUTE des coordonnées ; « Rendre officiel » n'y est PAS (aucune fiche) [33m 599[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ garde native — le parcours d'un brouillon ATTEINT le devis : sans fiche, aucune étape n'est jugée « non répondue » en route [33m 617[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ garde native — le téléchargement d'un brouillon DIT qu'il a eu lieu [33m 841[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ garde native — le TOTAL du brouillon survit à l'ajout des coordonnées (la fiche, les noms, la recherche ne le jettent pas) ; aucune version de plus n'est demandée [33m 993[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ garde native — après la promotion, le message « officiel » est rendu [33m 1227[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22m⛔ MD-1, MD-11 : une prestation PAR FORMULE cochée propose ses paliers ACTIFS, et aucun n'est choisi d'avance [33m 606[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22m⛔ MD-1 : sans palier, « Voir le devis » reste INACTIF et la raison est DITE ; le palier choisi, il s'active [33m 622[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22m⛔ MD-2, MD-3 : la quantité est bornée par le CATALOGUE (de 2 à 30 ici) — vide ou hors bornes, « Voir le devis » reste inactif [33m 896[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22m⛔ MD-5, MD-9 : le corps du devis porte le palier CHOISI et la quantité SAISIE — à la création ET à la révision [33m 1207[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22m⛔ MD-7 : décocher EFFACE le détail — recocher ne renvoie pas l'ancien palier [33m 868[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22m⛔ MD-6 : changer la quantité APRÈS le calcul jette le devis affiché — il faut recalculer [33m 917[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22mMD-10 : en arabe, le palier et l'unité s'écrivent en arabe [33m 737[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22m⛔ le 409 relit la liste des devis de LA SALLE, dit le refus, et ne remet ni ne télécharge rien [33m 1136[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22m⛔ la copie du SERVEUR est gardée : la remise suivante en arabe part sans reposer la question, et rien n'est écrit par le pro [33m 1354[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22m⛔ le devis relu est cherché PAR SON IDENTIFIANT : la copie d'un AUTRE devis de la salle ne passe pas au devis courant [33m 1237[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22mune relecture qui ÉCHOUE ne change rien : le refus reste dit, rien n'est remis, la question du nom se repose (la copie n'est pas inventée) [33m 701[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22m⛔ un AUTRE refus (500) ne relit PAS la liste : seul le 409 de la copie déjà là la justifie [33m 1083[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ la révision porte la copie ARABE que la boîte de langue a complétée sur la version précédente, avec le nom latin [33m 1419[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ la copie est reprise MÊME quand le devis affiché a été jeté par une modification (le total périmé n'est plus dans l'état) [33m 1510[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ un nom TAPÉ à la révision l'emporte sur celui de la version ; l'autre écriture est reprise [33m 1455[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ « Recommencer » puis un NOUVEAU devis pour la même fiche : la copie de l'ancien n'est pas reprise (la version gardée est celle de LA CHAÎNE en cours) [33m 2106[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ une fiche LIÉE n'en reçoit rien : la révision ne porte pas le nom arabe que la fiche n'a pas (le serveur le refuserait, 409) [33m 1154[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-revision.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/ui-tokens.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/venues/venue-client-narrowing.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/staff/staff-pin-input.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/staff/staff-access-source-guard.test.ts[2m > [22m⛔ aucune entrée sans capacité[2m > [22mchaque entrée de la navigation et du panneau porte son `access`
+[31m[1mAssertionError[22m: shell/pro-nav.tsx : {
+  to: string;
+  
+  access: ProEntryId;
+  label:: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/staff/staff-access-source-guard.test.ts:[2m230:104[22m[39m
+    [90m228| [39m      [35mconst[39m entrees [33m=[39m source[33m.[39m[34mmatch[39m([36m/\{\s*to:\s*[^}]*?label:/g[39m) [33m??[39m [][33m;[39m
+    [90m229| [39m      [34mexpect[39m(entrees[33m.[39mlength[33m,[39m f)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m4[39m)[33m;[39m
+    [90m230| [39m      for (const entree of entrees) expect(/access:\s*"(nav|menu)\./.t…
+    [90m   | [39m                                                                                                       [31m^[39m
+    [90m231| [39m    }
+    [90m232| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/staff/staff-catalog.test.ts[2m > [22mles clés du portillon, dérivées des sources[2m > [22m⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte)
+[31m[1mAssertionError[22m: expected [ 'staff.ui.denied.short' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "staff.ui.denied.short",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/staff/staff-catalog.test.ts:[2m62:20[22m[39m
+    [90m 60| [39m    [34mnonVide[39m()[33m;[39m
+    [90m 61| [39m    [35mconst[39m mortes [33m=[39m [[33m...[39mfr[33m.[39m[34mkeys[39m()][33m.[39m[34mfilter[39m((k) [33m=>[39m [33m![39mutilisees[33m.[39m[34mhas[39m(k))[33m;[39m
+    [90m 62| [39m    [34mexpect[39m(mortes)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   | [39m                   [31m^[39m
+    [90m 63| [39m  })[33m;[39m
+    [90m 64| [39m  it("les deux catalogues portent EXACTEMENT les mêmes clés (parité)",…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/staff/staff-lock.test.tsx[2m > [22mS-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule
+[31m[1mAssertionError[22m: expected null not to be null[39m
+[36m [2m❯[22m src/staff/staff-lock.test.tsx:[2m242:25[22m[39m
+    [90m240| [39m    [34mexpect[39m([34mboite[39m())[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m241| [39m    [35mawait[39m [34mavance[39m([34m30_000[39m)[33m;[39m
+    [90m242| [39m    [34mexpect[39m([34mboite[39m())[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m   | [39m                        [31m^[39m
+    [90m243| [39m    [34mexpect[39m([34msaisieAccessible[39m())[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m244| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m78 passed[39m[22m[90m (81)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m1270 passed[39m[22m[90m (1273)[39m
+[2m   Start at [22m 23:10:43
+[2m   Duration [22m 140.37s[2m (transform 3.01s, setup 24.63s, collect 74.56s, tests 250.71s, environment 144.74s, prepare 28.84s)[22m
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/pro@0.0.0 test: `vitest run`
+Exit status 1
