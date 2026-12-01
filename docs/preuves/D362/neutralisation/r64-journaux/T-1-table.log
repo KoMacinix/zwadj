@@ -1,0 +1,56 @@
+# D360 — pièce « D362 — journal T-1-table.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 56 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3421 octets, sha256 00dd0b73aa7e992872cee4d6eb042f0e5764d22074bb26c462f3530429e5902a.
+⛔ PIÈCE MASQUÉE — D362 — journal T-1-table.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2637 octets, sha256 905de786a472ab7d5408444d3fe093882d720e2a2d2c6c0264f784b0de819a4f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-access.test.ts (7 tests | 1 failed) 12ms
+   ✓ le périmètre parcouru (un « 0 » sur zéro ligne ne mesure rien) > la table porte les sept entrées et des actions 1ms
+   ✓ le périmètre parcouru (un « 0 » sur zéro ligne ne mesure rien) > chaque ligne nomme une capacité que le serveur connaît, et un mode lu ou écrit ; une action écrit 2ms
+   × R-3, Q2 (a) — ce que chaque rôle voit > ⛔ l'EMPLOYÉ voit le tableau de bord, les demandes, le calendrier et les réservations — et RIEN d'autre 6ms
+     → expected [ Array(5) ] to deeply equal [ Array(4) ]
+   ✓ R-3, Q2 (a) — ce que chaque rôle voit > ⛔ le MANAGER voit tout 0ms
+   ✓ R-3, Q2 (a) — ce que chaque rôle voit > ⛔ la couche ÉTEINTE (aucun rôle) : tout, comme aujourd'hui 0ms
+   ✓ R-3, Q2 (a) — ce que chaque rôle voit > ⛔ chaque ligne se lit par `peut()` : une seule table de droits (jamais recopiée) 1ms
+   ✓ R-3, Q2 (a) — ce que chaque rôle voit > ⛔ un identifiant inconnu est refusé à un rôle (fermé par défaut), même à un Manager 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  00:14:52
+   Duration  1.06s (transform 157ms, setup 111ms, collect 210ms, tests 12ms, environment 452ms, prepare 85ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-access.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-access.test.ts > R-3, Q2 (a) — ce que chaque rôle voit > ⛔ l'EMPLOYÉ voit le tableau de bord, les demandes, le calendrier et les réservations — et RIEN d'autre
+AssertionError: expected [ Array(5) ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+  [
+    "nav.bookings",
+    "nav.calendar",
+    "nav.dashboard",
+    "nav.requests",
++   "nav.venues",
+  ]
+
+ ❯ src/staff/staff-access.test.ts:31:67
+     29| describe("R-3, Q2 (a) — ce que chaque rôle voit", () => {
+     30|   it("⛔ l'EMPLOYÉ voit le tableau de bord, les demandes, le calendrier…
+     31|     expect(ENTREES.filter((id) => canUse("EMPLOYEE", id)).sort()).toEq…
+       |                                                                   ^
+     32|   });
+     33|   it("⛔ le MANAGER voit tout", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

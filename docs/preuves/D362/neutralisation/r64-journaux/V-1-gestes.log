@@ -1,0 +1,212 @@
+# D360 — pièce « D362 — journal V-1-gestes.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 212 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 11508 octets, sha256 106f008fdb4c0d172624acf1224a87f0f10734d2e8ab5f7d6036059c8ed0e464.
+⛔ PIÈCE MASQUÉE — D362 — journal V-1-gestes.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 10722 octets, sha256 35201d631a00375a397884189cf95599ac97bbcc705ae4b1cfc3993c128392c7. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la vraie table > « Accepter », « Refuser » et « Annuler le rendez-vous »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx (20 tests | 8 failed) 2360ms
+   ✓ calibration : le remplacement de la table change bien le verdict > la vraie table autorise l'employé sur les demandes ; la table refusée le refuse 1ms
+   ✓ « Demandes » et « Réservations » — la vraie table > « Accepter », « Refuser » et « Annuler le rendez-vous » 173ms
+   ✓ « Demandes » et « Réservations » — la vraie table > « Annuler » sur une date verrouillée 79ms
+   × « Demandes » et « Réservations » — la table refuse d'ÉCRIRE les demandes > « Accepter », « Refuser » et « Annuler le rendez-vous » 91ms
+     → expected true to be false // Object.is equality
+   × « Demandes » et « Réservations » — la table refuse d'ÉCRIRE les demandes > « Annuler » sur une date verrouillée 76ms
+     → expected true to be false // Object.is equality
+   ✓ le contact du parcours — la vraie table > « Continuer » (la recherche de la fiche) 86ms
+   × le contact du parcours — la table refuse d'ÉCRIRE les clients > « Continuer » (la recherche de la fiche) 64ms
+     → expected true to be false // Object.is equality
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la vraie table : « Bloquer la date » et « Enregistrer sans bloquer »  385ms
+   × les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste 377ms
+     → expected <button type="button" …(1)></button> to be null
+   ✓ l'assistant d'une salle (Manager) — la vraie table > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 127ms
+   ✓ l'assistant d'une salle (Manager) — la vraie table > les prestations, à l'étape 5 105ms
+   × l'assistant d'une salle (Manager) — la table refuse d'écrire les prix > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 103ms
+     → expected true to be false // Object.is equality
+   ✓ l'assistant d'une salle (Manager) — la table refuse d'écrire les prix > les prestations, à l'étape 5 90ms
+   × l'assistant d'une salle (Manager) — la table refuse d'écrire l'agenda > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 107ms
+     → expected true to be false // Object.is equality
+   ✓ l'assistant d'une salle (Manager) — la table refuse d'écrire l'agenda > les prestations, à l'étape 5 98ms
+   ✓ l'assistant d'une salle (Manager) — la table refuse d'écrire les prestations > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 128ms
+   × l'assistant d'une salle (Manager) — la table refuse d'écrire les prestations > les prestations, à l'étape 5 112ms
+     → expected true to be false // Object.is equality
+   ✓ le lien « Calendrier » — la vraie table > ni dans la navigation ni au pied de l'assistant 68ms
+   × le lien « Calendrier » — la table refuse de LIRE l'agenda > ni dans la navigation ni au pied de l'assistant 64ms
+     → expected true to be false // Object.is equality
+   ✓ la table refuse d'écrire les devis : le tableau de bord est un écran fermé, sans boucle vers lui-même > un refus, et AUCUN lien « retour au tableau de bord » 21ms
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 12 passed (20)
+   Start at  00:16:04
+   Duration  4.61s (transform 738ms, setup 109ms, collect 1.43s, tests 2.36s, environment 436ms, prepare 80ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-capabilities-actions.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la table refuse d'ÉCRIRE les demandes > « Accepter », « Refuser » et « Annuler le rendez-vous »
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:65:48
+     63|     await elementAttendu(() => screen.queryByText(/Visiteur/));
+     64|     await laisserPasser();
+     65|     expect(bouton(V.requests.accept) !== null).toBe(!refuse);
+       |                                                ^
+     66|     expect(bouton(V.requests.decline) !== null).toBe(!refuse);
+     67|     expect(bouton(V.visits.cancel) !== null).toBe(!refuse);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la table refuse d'ÉCRIRE les demandes > « Annuler » sur une date verrouillée
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:73:48
+     71|     await elementAttendu(() => screen.queryByText(/Verrouillee/));
+     72|     await laisserPasser();
+     73|     expect(bouton(V.requests.cancel) !== null).toBe(!refuse);
+       |                                                ^
+     74|   });
+     75| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > le contact du parcours — la table refuse d'ÉCRIRE les clients > « Continuer » (la recherche de la fiche)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:86:41
+     84|     await elementAttendu(() => screen.queryByRole("button", { name: W.…
+     85|     await laisserPasser();
+     86|     expect(bouton(W.continue) !== null).toBe(!refuse);
+       |                                         ^
+     87|     // le brouillon sans coordonnées n'écrit aucune fiche : il reste o…
+     88|     expect(bouton(W.noContactButton)).not.toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste
+AssertionError: expected <button type="button" …(1)></button> to be null
+
+- Expected: 
+null
+
++ Received: 
+<button
+  class="wk-btn"
+  type="button"
+>
+  Bloquer la date
+</button>
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:144:32
+    142|     refuser("demandes");
+    143|     await jusquAuDevis();
+    144|     expect(bouton(W.lockDate)).toBeNull();
+       |                                ^
+    145|     expect(bouton(W.standby)).not.toBeNull();
+    146|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > l'assistant d'une salle (Manager) — la table refuse d'écrire les prix > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:163:45
+    161|     await elementAttendu(() => screen.queryByRole("heading", { name: V…
+    162|     await laisserPasser(60);
+    163|     expect(bouton(V.rules.toggle) !== null).toBe(capacite !== "prix");
+       |                                             ^
+    164|     // la section se reconnaît à sa PHRASE d'aide (son titre est aussi…
+    165|     expect(screen.queryByText(V.blocks.hint) !== null).toBe(capacite !…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > l'assistant d'une salle (Manager) — la table refuse d'écrire l'agenda > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:165:56
+    163|     expect(bouton(V.rules.toggle) !== null).toBe(capacite !== "prix");
+    164|     // la section se reconnaît à sa PHRASE d'aide (son titre est aussi…
+    165|     expect(screen.queryByText(V.blocks.hint) !== null).toBe(capacite !…
+       |                                                        ^
+    166|   });
+    167|   it("les prestations, à l'étape 5", async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > l'assistant d'une salle (Manager) — la table refuse d'écrire les prestations > les prestations, à l'étape 5
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:171:58
+    169|     await elementAttendu(() => screen.queryByRole("heading", { level: …
+    170|     await laisserPasser(60);
+    171|     expect(screen.queryByText(V.services.hint) !== null).toBe(capacite…
+       |                                                          ^
+    172|   });
+    173| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > le lien « Calendrier » — la table refuse de LIRE l'agenda > ni dans la navigation ni au pied de l'assistant
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:185:30
+    183|     await laisserPasser();
+    184|     const liens = Array.from(document.querySelectorAll('a[href="/calen…
+    185|     expect(liens.length > 0).toBe(!refuse);
+       |                              ^
+    186|   });
+    187| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+

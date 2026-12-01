@@ -1,0 +1,49 @@
+# D360 — pièce « D362 — journal T-7-garde.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 49 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3957 octets, sha256 d8c0db2ea3d5820557ce1b351260867228eb75823bd1a8dba1266525498beb92.
+⛔ PIÈCE MASQUÉE — D362 — journal T-7-garde.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3173 octets, sha256 540d6fdfabbad34efacd0e33418ef0589be5c00c73bbdbd8c73d80346df5322d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-access-source-guard.test.ts (8 tests | 1 failed) 13ms
+   ✓ la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru > au moins 25 contrôleurs, 90 routes et 55 méthodes de client 1ms
+   ✓ la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru > quatre cas connus : devis, exempte, la déclaration de CLASSE d'un contrôleur aux rôles mêlés, deux classes dans un fichier 0ms
+   × ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de sa route est CELLE de la ligne 8ms
+     → venue.deletePricingRule (DELETE /venues/*/slot-templates/*/pricing-rules/*): expected 'prix' to be 'salle' // Object.is equality
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ENTRÉE nomme la route qui la justifie, et sa capacité est CELLE de la ligne 0ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > ⛔ TOUTE écriture d'un client de l'app Pro a SA ligne, ou une exemption que le serveur confirme — une ligne retirée rougit ici 1ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > les capacités de la table sont des capacités du serveur 1ms
+   ✓ ⛔ aucune entrée sans capacité > chaque route PRO de `App.tsx` (sous `RequireProSession`) passe par `StaffScreen`, avec une entrée de la table 1ms
+   ✓ ⛔ aucune entrée sans capacité > chaque entrée de la navigation et du panneau porte son `access` 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  00:15:21
+   Duration  1.49s (transform 183ms, setup 123ms, collect 670ms, tests 13ms, environment 429ms, prepare 81ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-access-source-guard.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-access-source-guard.test.ts > ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de sa route est CELLE de la ligne
+AssertionError: venue.deletePricingRule (DELETE /venues/*/slot-templates/*/pricing-rules/*): expected 'prix' to be 'salle' // Object.is equality
+
+Expected: "salle"
+Received: "prix"
+
+ ❯ src/staff/staff-access-source-guard.test.ts:182:57
+    180|       expect(appel, `${id} : aucune méthode de client`).not.toBeUndefi…
+    181|       expect(appel?.startsWith("GET "), `${id} n'écrit pas`).toBe(fals…
+    182|       expect(route(id)?.capability, `${id} (${appel})`).toBe(PRO_ACCES…
+       |                                                         ^
+    183|       expect(PRO_ACCESS[id].mode, id).toBe("write");
+    184|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,67 @@
+# D360 — pièce « D362 — journal G-7-gestes.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 67 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5615 octets, sha256 8566cab758956ed51e47508a2fbec163e1eed22c3ab8491c78dce774f411d6ef.
+⛔ PIÈCE MASQUÉE — D362 — journal G-7-gestes.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4830 octets, sha256 bb2dc0b835e573193a043713ef0139473c3e91fddb01270456f294dcfd39fe7f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la vraie table > « Accepter », « Refuser » et « Annuler le rendez-vous »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx (20 tests | 1 failed) 2327ms
+   ✓ calibration : le remplacement de la table change bien le verdict > la vraie table autorise l'employé sur les demandes ; la table refusée le refuse 1ms
+   ✓ « Demandes » et « Réservations » — la vraie table > « Accepter », « Refuser » et « Annuler le rendez-vous » 175ms
+   ✓ « Demandes » et « Réservations » — la vraie table > « Annuler » sur une date verrouillée 61ms
+   ✓ « Demandes » et « Réservations » — la table refuse d'ÉCRIRE les demandes > « Accepter », « Refuser » et « Annuler le rendez-vous » 78ms
+   ✓ « Demandes » et « Réservations » — la table refuse d'ÉCRIRE les demandes > « Annuler » sur une date verrouillée 61ms
+   ✓ le contact du parcours — la vraie table > « Continuer » (la recherche de la fiche) 85ms
+   ✓ le contact du parcours — la table refuse d'ÉCRIRE les clients > « Continuer » (la recherche de la fiche) 77ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la vraie table : « Bloquer la date » et « Enregistrer sans bloquer »  374ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste  381ms
+   ✓ l'assistant d'une salle (Manager) — la vraie table > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 121ms
+   ✓ l'assistant d'une salle (Manager) — la vraie table > les prestations, à l'étape 5 117ms
+   ✓ l'assistant d'une salle (Manager) — la table refuse d'écrire les prix > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 120ms
+   ✓ l'assistant d'une salle (Manager) — la table refuse d'écrire les prix > les prestations, à l'étape 5 92ms
+   × l'assistant d'une salle (Manager) — la table refuse d'écrire l'agenda > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 110ms
+     → expected true to be false // Object.is equality
+   ✓ l'assistant d'une salle (Manager) — la table refuse d'écrire l'agenda > les prestations, à l'étape 5 98ms
+   ✓ l'assistant d'une salle (Manager) — la table refuse d'écrire les prestations > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4 106ms
+   ✓ l'assistant d'une salle (Manager) — la table refuse d'écrire les prestations > les prestations, à l'étape 5 100ms
+   ✓ le lien « Calendrier » — la vraie table > ni dans la navigation ni au pied de l'assistant 72ms
+   ✓ le lien « Calendrier » — la table refuse de LIRE l'agenda > ni dans la navigation ni au pied de l'assistant 63ms
+   ✓ la table refuse d'écrire les devis : le tableau de bord est un écran fermé, sans boucle vers lui-même > un refus, et AUCUN lien « retour au tableau de bord » 32ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  00:18:30
+   Duration  4.69s (transform 782ms, setup 117ms, collect 1.49s, tests 2.33s, environment 472ms, prepare 82ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-capabilities-actions.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-capabilities-actions.test.tsx > l'assistant d'une salle (Manager) — la table refuse d'écrire l'agenda > les tarifs d'un créneau (prix) et les blocages de dates (agenda), à l'étape 4
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/staff/staff-capabilities-actions.test.tsx:165:56
+    163|     expect(bouton(V.rules.toggle) !== null).toBe(capacite !== "prix");
+    164|     // la section se reconnaît à sa PHRASE d'aide (son titre est aussi…
+    165|     expect(screen.queryByText(V.blocks.hint) !== null).toBe(capacite !…
+       |                                                        ^
+    166|   });
+    167|   it("les prestations, à l'étape 5", async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

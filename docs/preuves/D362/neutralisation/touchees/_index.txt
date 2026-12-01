@@ -1,0 +1,82 @@
+# D360 — pièce « D362 — index des campagnes » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 82 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 13523 octets, sha256 47eca86a4d594092fdf9340fbd0c049af7f5c4da83ae17fbff2c1c39e7b1212f.
+⛔ PIÈCE MASQUÉE — D362 — index des campagnes. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 12699 octets, sha256 8d4b6184c0ad023a3367b483724027f3f4623df1fe8a12c6a29e91e965107bf2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant.txt) : 78 fichier(s)
+=== r64-e2e — départ — 2026-12-01 00:13:17 | SECTEUR | RAM libre 5,052 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r64-e2e : code 0 · 829 s · fin — 2026-12-01 00:27:08 | SECTEUR | RAM libre 5,690 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      72 garde(s) mordue(s) sur 72 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 72 sur 72, 0, 0, 0)
+=== lanceur — départ — 2026-12-01 00:27:09 | SECTEUR | RAM libre 5,695 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    lanceur : code 0 · 3346 s · fin — 2026-12-01 01:22:56 | SECTEUR | RAM libre 5,514 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      70 fichier(s) modifié(s) depuis 1f55363 → 28 campagne(s) concernée(s) sur 78 ; campagnes sans fichier détecté : 0 []
+          code 0 · 54 s · 11 garde(s) mordue(s) sur 11 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 11 sur 11, 0, 0)
+          code 0 · 54 s · 12 garde(s) mordue(s) sur 12 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 12 sur 12, 0, 0)
+          code 0 · 582 s · 18 garde(s) mordue(s) sur 18 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 18 sur 18, 0, 0)
+          code 0 · 254 s · 6 garde(s) mordue(s) sur 6 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 6 sur 6, 0, 0)
+          code 0 · 301 s · 10 garde(s) mordue(s) sur 10 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 10 sur 10, 0, 0)
+          code 0 · 380 s · 7 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+          code 0 · 100 s · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+          code 0 · 42 s · 8 garde(s) mordue(s) sur 8 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 8 sur 8)
+          code 0 · 649 s · 65 garde(s) mordue(s) sur 65 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 65 sur 65)
+          code 0 · 149 s · 20 garde(s) mordue(s) sur 20 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 20 sur 20, 0, 0)
+          code 0 · 528 s · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+          code 0 · 133 s · 25 garde(s) mordue(s) sur 25 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 25 sur 25 · 0 · 0)
+          code 0 · 82 s · 11 garde(s) mordue(s) sur 11 cible(s) jouée(s) · toutes lues en AssertionError · 0 muette(s) · 0 non mesurée(s) (attendu : 11 sur 11, 0, 0)
+          code 0 · 30 s · 6 garde(s) mordue(s) sur 6 cible(s) RÉELLEMENT MESURÉE(S).
+        neutralize-fc5.py                        code 0 · 11 garde(s) mordue(s) sur 11 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 11 sur 11, 0, 0)
+        neutralize-fc6.py                        code 0 · 12 garde(s) mordue(s) sur 12 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 12 sur 12, 0, 0)
+        neutralize-fp1.py                        code 0 · 18 garde(s) mordue(s) sur 18 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 18 sur 18, 0, 0)
+        neutralize-fp2.py                        code 0 · 6 garde(s) mordue(s) sur 6 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 6 sur 6, 0, 0)
+        neutralize-fp3.py                        code 0 · 10 garde(s) mordue(s) sur 10 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 10 sur 10, 0, 0)
+        neutralize-journey.py                    code 0 · 7 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+        neutralize-r29.py                        code 0 · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+        neutralize-r30.py                        code 0 · 8 garde(s) mordue(s) sur 8 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 8 sur 8)
+        neutralize-r32.py                        code 0 · 65 garde(s) mordue(s) sur 65 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 65 sur 65)
+        neutralize-r37.py                        code 0 · 20 garde(s) mordue(s) sur 20 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 20 sur 20, 0, 0)
+        neutralize-r38.py                        code 0 · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+        neutralize-r47.py                        code 0 · 25 garde(s) mordue(s) sur 25 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 25 sur 25 · 0 · 0)
+        neutralize-r54.py                        code 0 · 11 garde(s) mordue(s) sur 11 cible(s) jouée(s) · toutes lues en AssertionError · 0 muette(s) · 0 non mesurée(s) (attendu : 11 sur 11, 0, 0)
+        neutralize-s9.py                         code 0 · 6 garde(s) mordue(s) sur 6 cible(s) RÉELLEMENT MESURÉE(S).
+=== r61-e2e — départ — 2026-12-01 01:22:57 | SECTEUR | RAM libre 5,506 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r61-e2e : code 0 · 1004 s · fin — 2026-12-01 01:39:43 | SECTEUR | RAM libre 5,627 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      99 garde(s) mordue(s) sur 99 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 99 sur 99, 0, 0, 0)
+=== r62-e2e — départ — 2026-12-01 01:39:44 | SECTEUR | RAM libre 5,617 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r62-e2e : code 2 · 79 s · fin — 2026-12-01 01:41:05 | SECTEUR | RAM libre 5,652 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      ✗ PRÉ-VOL verrou : code 1, ROUGE — passés 17 · en échec 1
+=== r63-e2e — départ — 2026-12-01 01:41:07 | SECTEUR | RAM libre 5,626 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r63-e2e : code 0 · 524 s · fin — 2026-12-01 01:49:52 | SECTEUR | RAM libre 5,479 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      31 garde(s) mordue(s) sur 31 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 31 sur 31, 0, 0, 0)
+=== r26-e2e — départ — 2026-12-01 01:49:54 | SECTEUR | RAM libre 5,459 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r26-e2e : code 0 · 327 s · fin — 2026-12-01 01:55:22 | SECTEUR | RAM libre 5,421 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      4 garde(s) mordue(s) sur 4 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 4 sur 4)
+=== r49-e2e — départ — 2026-12-01 01:55:24 | SECTEUR | RAM libre 5,416 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r49-e2e : code 0 · 2882 s · fin — 2026-12-01 02:43:28 | SECTEUR | RAM libre 6,036 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      36 garde(s) mordue(s) sur 36 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 36 sur 36)
+=== pub1-e2e — départ — 2026-12-01 02:43:30 | SECTEUR | RAM libre 6,037 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    pub1-e2e : code 0 · 1609 s · fin — 2026-12-01 03:10:21 | SECTEUR | RAM libre 6,304 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      20 garde(s) mordue(s) sur 20 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 20 sur 20)
+=== adm2-int-e2e — départ — 2026-12-01 03:10:23 | SECTEUR | RAM libre 6,291 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    adm2-int-e2e : code 0 · 1208 s · fin — 2026-12-01 03:30:34 | SECTEUR | RAM libre 6,159 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      84 garde(s) mordue(s) sur 84 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 84 sur 84, 0, 0, 0)
+=== r33-int — départ — 2026-12-01 03:30:36 | SECTEUR | RAM libre 6,180 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r33-int : code 0 · 1363 s · fin — 2026-12-01 03:53:24 | SECTEUR | RAM libre 6,157 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      95 garde(s) mordue(s) sur 95 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 95 sur 95, 0, 0, 0)
+=== r39-int — départ — 2026-12-01 03:53:28 | SECTEUR | RAM libre 6,143 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r39-int : code 0 · 681 s · fin — 2026-12-01 04:04:52 | SECTEUR | RAM libre 6,071 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      51 garde(s) mordue(s) sur 51 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 51 sur 51, 0, 0, 0)
+=== r41-int — départ — 2026-12-01 04:04:56 | SECTEUR | RAM libre 6,066 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r41-int : code 0 · 1224 s · fin — 2026-12-01 04:25:21 | SECTEUR | RAM libre 6,150 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      70 garde(s) mordue(s) sur 70 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 70 sur 70, 0, 0, 0)
+=== r42-int — départ — 2026-12-01 04:25:23 | SECTEUR | RAM libre 6,123 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r42-int : code 0 · 545 s · fin — 2026-12-01 04:34:29 | SECTEUR | RAM libre 6,136 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      28 garde(s) mordue(s) sur 28 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 28 sur 28, 0, 0, 0)
+=== r43-int — départ — 2026-12-01 04:34:31 | SECTEUR | RAM libre 6,132 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r43-int : code 0 · 2499 s · fin — 2026-12-01 05:16:12 | SECTEUR | RAM libre 6,250 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      87 garde(s) mordue(s) sur 87 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 87 sur 87, 0, 0, 0)
+=== r58-int — départ — 2026-12-01 05:16:14 | SECTEUR | RAM libre 6,212 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+    r58-int : code 0 · 1389 s · fin — 2026-12-01 05:39:29 | SECTEUR | RAM libre 6,145 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]
+      106 garde(s) mordue(s) sur 106 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 106 sur 106, 0, 0, 0)
+    empreintes des harnais (empreintes-harnais-apres.txt) : 78 fichier(s)
+FIN 2026-12-01 05:39:34 | SECTEUR | RAM libre 6,127 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 5c3e5bf · porcelain [0 ligne(s)]

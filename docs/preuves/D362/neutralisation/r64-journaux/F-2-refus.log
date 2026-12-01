@@ -1,0 +1,5945 @@
+# D360 — pièce « D362 — journal F-2-refus.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 5945 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 170237 octets, sha256 bfbff08ab826b1a57f1a4e0441e45cb043e21d00a590839e83768f1837c98faa.
+⛔ PIÈCE MASQUÉE — D362 — journal F-2-refus.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 169451 octets, sha256 7c83628fabee1580a3f5a9b2b724771a841815ef246b9c5e3e4aca8899c94557. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-capability-refusal.test.tsx (32 tests | 16 failed) 19251ms
+   × « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus 1183ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 1080px; margin-inline: auto;"
+      >
+        <div
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px;"
+        >
+          <h1
+            style="font-weight: 500; font-size: 24px; margin: 0px;"
+          >
+            Ma salle
+          </h1>
+        </div>
+        <p
+          class="alert alert-error"
+          role="alert"
+          style="margin-block-end: 14px;"
+        >
+          Le changement de visibilité a échoué. Réessayez.
+        </p>
+        <ul
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; list-style: none; margin: 0px; padding: 0px;"
+        >
+          <li
+            style="display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;"
+          >
+            <div
+              style="block-size: 150px; display: flex; align-items: center; justify-content: center; background: var(--bg-2); color: var(--ink-mute); font-size: 12.5px;"
+            >
+              Aucune photo
+            </div>
+            <div
+              style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 0%;"
+            >
+              <h2
+                style="font-size: 16px; font-weight: 500; margin: 0px;"
+              >
+                Salle El Ryad
+              </h2>
+              <p
+                style="margin: 0px; font-size: 13px; color: var(--ink-2);"
+              >
+                Jusqu'à 400 invités
+              </p>
+              <p
+                style="margin: 0px; font-size: 15px; font-weight: 600;"
+              >
+                150 000 DA
+              </p>
+              <div
+                style="margin-block-start: auto; padding-block-start: 10px; display: flex; flex-direction: column; gap: 10px;"
+              >
+                <span
+                  style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.4; padding-block: 4px; padding-inline: 8px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-2);"
+                >
+                  <span
+                    style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);"
+                  >
+                    Publication
+                  </span>
+                  En attente de publication par Zwadj
+                </span>
+                <div
+                  class="field"
+                  style="gap: 4px;"
+                >
+                  <label
+                    for="status-v1"
+                    style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);"
+                  >
+                    Visibilité
+                  </label>
+                  <select
+                    id="status-v1"
+                  >
+                    <option
+                      value="ACTIVE"
+                    >
+                      Visible
+                    </option>
+                    <option
+                      value="HIDDEN"
+                    >
+                      Masquée
+                    </option>
+                    <option
+                      value="TEMPORARILY_UNAVAILABLE"
+                    >
+                      Temporairement indisponible
+                    </option>
+                  </select>
+                </div>
+                <div
+                  style="display: flex; flex-wrap: wrap; gap: 8px;"
+                >
+                  <a
+                    class="btn btn-ghost"
+                    data-discover="true"
+                    href="/salles/v1"
+                  >
+                    Modifier
+                  </a>
+                  <button
+                    class="btn btn-danger"
+                    type="button"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>
+   × « Ma salle » — refus > supprimer depuis la liste 1214ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 1080px; margin-inline: auto;"
+      >
+        <div
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px;"
+        >
+          <h1
+            style="font-weight: 500; font-size: 24px; margin: 0px;"
+          >
+            Ma salle
+          </h1>
+        </div>
+        <p
+          class="alert alert-error"
+          role="alert"
+          style="margin-block-end: 14px;"
+        >
+          La suppression a échoué. Réessayez.
+        </p>
+        <ul
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; list-style: none; margin: 0px; padding: 0px;"
+        >
+          <li
+            style="display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;"
+          >
+            <div
+              style="block-size: 150px; display: flex; align-items: center; justify-content: center; background: var(--bg-2); color: var(--ink-mute); font-size: 12.5px;"
+            >
+              Aucune photo
+            </div>
+            <div
+              style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 0%;"
+            >
+              <h2
+                style="font-size: 16px; font-weight: 500; margin: 0px;"
+              >
+                Salle El Ryad
+              </h2>
+              <p
+                style="margin: 0px; font-size: 13px; color: var(--ink-2);"
+              >
+                Jusqu'à 400 invités
+              </p>
+              <p
+                style="margin: 0px; font-size: 15px; font-weight: 600;"
+              >
+                150 000 DA
+              </p>
+              <div
+                style="margin-block-start: auto; padding-block-start: 10px; display: flex; flex-direction: column; gap: 10px;"
+              >
+                <span
+                  style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.4; padding-block: 4px; padding-inline: 8px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-2);"
+                >
+                  <span
+                    style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);"
+                  >
+                    Publication
+                  </span>
+                  En attente de publication par Zwadj
+                </span>
+                <div
+                  class="field"
+                  style="gap: 4px;"
+                >
+                  <label
+                    for="status-v1"
+                    style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);"
+                  >
+                    Visibilité
+                  </label>
+                  <select
+                    id="status-v1"
+                  >
+                    <option
+                      value="ACTIVE"
+                    >
+                      Visible
+                    </option>
+                    <option
+                      value="HIDDEN"
+                    >
+                      Masquée
+                    </option>
+                    <option
+                      value="TEMPORARILY_UNAVAILABLE"
+                    >
+                      Temporairement indisponible
+                    </option>
+                  </select>
+                </div>
+                <div
+                  style="display: flex; flex-wrap: wrap; gap: 8px;"
+                >
+                  <a
+                    class="btn btn-ghost"
+                    data-discover="true"
+                    href="/salles/v1"
+                  >
+                    Modifier
+                  </a>
+                  <button
+                    class="btn btn-danger"
+                    type="button"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>
+   × « Ma salle » — refus > la liste elle-même refusée à la lecture (la page) 1015ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 1080px; margin-inline: auto;"
+      >
+        <div
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px;"
+        >
+          <h1
+            style="font-weight: 500; font-size: 24px; margin: 0px;"
+          >
+            Ma salle
+          </h1>
+        </div>
+        <div
+          class="state-panel"
+        >
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Impossible de charger vos salles.
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Réessayer
+          </button>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × « Ma salle » — refus > la liste refusée à la lecture (un écran global) : pas de « Réessayer » pour un refus 1014ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        class="page"
+      >
+        <div
+          class="page-head"
+        >
+          <h1>
+            Demandes
+          </h1>
+        </div>
+        <p
+          class="field-hint"
+        >
+          Les demandes de date en attente de votre réponse, et les rendez-vous de visite à venir. Une date acceptée passe dans « Réservations ».
+        </p>
+        <div
+          class="state-panel"
+        >
+          <p
+            role="alert"
+          >
+            Vos salles n'ont pas pu être chargées.
+          </p>
+          <button
+            class="btn"
+            type="button"
+          >
+            Réessayer
+          </button>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × « Ma salle » — refus > le refus de publication illisible sur la carte 1015ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 1080px; margin-inline: auto;"
+      >
+        <div
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px;"
+        >
+          <h1
+            style="font-weight: 500; font-size: 24px; margin: 0px;"
+          >
+            Ma salle
+          </h1>
+        </div>
+        <ul
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; list-style: none; margin: 0px; padding: 0px;"
+        >
+          <li
+            style="display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;"
+          >
+            <div
+              style="block-size: 150px; display: flex; align-items: center; justify-content: center; background: var(--bg-2); color: var(--ink-mute); font-size: 12.5px;"
+            >
+              Aucune photo
+            </div>
+            <div
+              style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 0%;"
+            >
+              <h2
+                style="font-size: 16px; font-weight: 500; margin: 0px;"
+              >
+                Salle El Ryad
+              </h2>
+              <p
+                style="margin: 0px; font-size: 13px; color: var(--ink-2);"
+              >
+                Jusqu'à 400 invités
+              </p>
+              <p
+                style="margin: 0px; font-size: 15px; font-weight: 600;"
+              >
+                150 000 DA
+              </p>
+              <div
+                style="margin-block-start: auto; padding-block-start: 10px; display: flex; flex-direction: column; gap: 10px;"
+              >
+                <span
+                  style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.4; padding-block: 4px; padding-inline: 8px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-2);"
+                >
+                  <span
+                    style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);"
+                  >
+                    Publication
+                  </span>
+                </span>
+                <p
+                  class="field-hint"
+                  style="margin: 0px;"
+                >
+                  Impossible de vérifier si votre salle a été refusée.
+                </p>
+                <div
+                  class="field"
+                  style="gap: 4px;"
+                >
+                  <label
+                    for="status-v1"
+                    style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);"
+                  >
+                    Visibilité
+                  </label>
+                  <select
+                    id="status-v1"
+                  >
+                    <option
+                      value="ACTIVE"
+                    >
+                      Visible
+                    </option>
+                    <option
+                      value="HIDDEN"
+                    >
+                      Masquée
+                    </option>
+                    <option
+                      value="TEMPORARILY_UNAVAILABLE"
+                    >
+                      Temporairement indisponible
+                    </option>
+                  </select>
+                </div>
+                <div
+                  style="display: flex; flex-wrap: wrap; gap: 8px;"
+                >
+                  <a
+                    class="btn btn-ghost"
+                    data-discover="true"
+                    href="/salles/v1"
+                  >
+                    Modifier
+                  </a>
+                  <button
+                    class="btn btn-danger"
+                    type="button"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>
+   ✓ « Ma salle » — panne > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus 157ms
+   ✓ « Ma salle » — panne > supprimer depuis la liste 262ms
+   ✓ « Ma salle » — panne > la liste elle-même refusée à la lecture (la page) 49ms
+   ✓ « Ma salle » — panne > la liste refusée à la lecture (un écran global) : pas de « Réessayer » pour un refus 53ms
+   ✓ « Ma salle » — panne > le refus de publication illisible sur la carte 60ms
+   × l'assistant d'une salle — refus > supprimer la salle 1245ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   × l'assistant d'une salle — refus > la lecture de la salle 1015ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 720px; margin-inline: auto;"
+      >
+        <div
+          class="state-panel"
+        >
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Impossible de charger cette salle.
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Réessayer
+          </button>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × l'assistant d'une salle — refus > l'ordre des photos 1164ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   × l'assistant d'une salle — refus > le rafraîchissement de la galerie après une suppression 1201ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   × l'assistant d'une salle — refus > le refus de publication à l'étape « Publication » 1016ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   ✓ l'assistant d'une salle — panne > supprimer la salle 252ms
+   ✓ l'assistant d'une salle — panne > la lecture de la salle 68ms
+   ✓ l'assistant d'une salle — panne > l'ordre des photos 177ms
+   ✓ l'assistant d'une salle — panne > le rafraîchissement de la galerie après une suppression 208ms
+   ✓ l'assistant d'une salle — panne > le refus de publication à l'étape « Publication » 72ms
+   × le tableau de bord — refus > les deux compteurs du panneau 1019ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   × le tableau de bord — refus > la transformation des devis 1016ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   ✓ le tableau de bord — panne > les deux compteurs du panneau 79ms
+   ✓ le tableau de bord — panne > la transformation des devis 63ms
+   × le calendrier — refus > la lecture des disponibilités 1012ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   ✓ le calendrier — panne > la lecture des disponibilités 60ms
+   × le catalogue du parcours sur place — refus > les prestations refusées 1797ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   ✓ le catalogue du parcours sur place — panne > les prestations refusées 296ms
+   × la page Compte — refus > la lecture de la demande de suppression 1011ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"...
+   ✓ la page Compte — panne > la lecture de la demande de suppression 58ms
+   × une demande refusée RESTE lisible après la relecture de la liste > le refus de capacité d'« Accepter » ne s'efface pas quand la liste se relit 200ms
+     → expected false to be true // Object.is equality
+   ✓ une demande refusée RESTE lisible après la relecture de la liste > contrôle : une action ACCEPTÉE ne laisse aucun message de refus 194ms
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 16 passed (32)
+   Start at  00:19:08
+   Duration  21.55s (transform 737ms, setup 112ms, collect 1.41s, tests 19.25s, environment 484ms, prepare 80ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-capability-refusal.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 1080px; margin-inline: auto;"
+      >
+        <div
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px;"
+        >
+          <h1
+            style="font-weight: 500; font-size: 24px; margin: 0px;"
+          >
+            Ma salle
+          </h1>
+        </div>
+        <p
+          class="alert alert-error"
+          role="alert"
+          style="margin-block-end: 14px;"
+        >
+          Le changement de visibilité a échoué. Réessayez.
+        </p>
+        <ul
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; list-style: none; margin: 0px; padding: 0px;"
+        >
+          <li
+            style="display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;"
+          >
+            <div
+              style="block-size: 150px; display: flex; align-items: center; justify-content: center; background: var(--bg-2); color: var(--ink-mute); font-size: 12.5px;"
+            >
+              Aucune photo
+            </div>
+            <div
+              style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 0%;"
+            >
+              <h2
+                style="font-size: 16px; font-weight: 500; margin: 0px;"
+              >
+                Salle El Ryad
+              </h2>
+              <p
+                style="margin: 0px; font-size: 13px; color: var(--ink-2);"
+              >
+                Jusqu'à 400 invités
+              </p>
+              <p
+                style="margin: 0px; font-size: 15px; font-weight: 600;"
+              >
+                150 000 DA
+              </p>
+              <div
+                style="margin-block-start: auto; padding-block-start: 10px; display: flex; flex-direction: column; gap: 10px;"
+              >
+                <span
+                  style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.4; padding-block: 4px; padding-inline: 8px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-2);"
+                >
+                  <span
+                    style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);"
+                  >
+                    Publication
+                  </span>
+                  En attente de publication par Zwadj
+                </span>
+                <div
+                  class="field"
+                  style="gap: 4px;"
+                >
+                  <label
+                    for="status-v1"
+                    style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);"
+                  >
+                    Visibilité
+                  </label>
+                  <select
+                    id="status-v1"
+                  >
+                    <option
+                      value="ACTIVE"
+                    >
+                      Visible
+                    </option>
+                    <option
+                      value="HIDDEN"
+                    >
+                      Masquée
+                    </option>
+                    <option
+                      value="TEMPORARILY_UNAVAILABLE"
+                    >
+                      Temporairement indisponible
+                    </option>
+                  </select>
+                </div>
+                <div
+                  style="display: flex; flex-wrap: wrap; gap: 8px;"
+                >
+                  <a
+                    class="btn btn-ghost"
+                    data-discover="true"
+                    href="/salles/v1"
+                  >
+                    Modifier
+                  </a>
+                  <button
+                    class="btn btn-danger"
+                    type="button"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > supprimer depuis la liste
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 1080px; margin-inline: auto;"
+      >
+        <div
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px;"
+        >
+          <h1
+            style="font-weight: 500; font-size: 24px; margin: 0px;"
+          >
+            Ma salle
+          </h1>
+        </div>
+        <p
+          class="alert alert-error"
+          role="alert"
+          style="margin-block-end: 14px;"
+        >
+          La suppression a échoué. Réessayez.
+        </p>
+        <ul
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; list-style: none; margin: 0px; padding: 0px;"
+        >
+          <li
+            style="display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;"
+          >
+            <div
+              style="block-size: 150px; display: flex; align-items: center; justify-content: center; background: var(--bg-2); color: var(--ink-mute); font-size: 12.5px;"
+            >
+              Aucune photo
+            </div>
+            <div
+              style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 0%;"
+            >
+              <h2
+                style="font-size: 16px; font-weight: 500; margin: 0px;"
+              >
+                Salle El Ryad
+              </h2>
+              <p
+                style="margin: 0px; font-size: 13px; color: var(--ink-2);"
+              >
+                Jusqu'à 400 invités
+              </p>
+              <p
+                style="margin: 0px; font-size: 15px; font-weight: 600;"
+              >
+                150 000 DA
+              </p>
+              <div
+                style="margin-block-start: auto; padding-block-start: 10px; display: flex; flex-direction: column; gap: 10px;"
+              >
+                <span
+                  style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.4; padding-block: 4px; padding-inline: 8px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-2);"
+                >
+                  <span
+                    style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);"
+                  >
+                    Publication
+                  </span>
+                  En attente de publication par Zwadj
+                </span>
+                <div
+                  class="field"
+                  style="gap: 4px;"
+                >
+                  <label
+                    for="status-v1"
+                    style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);"
+                  >
+                    Visibilité
+                  </label>
+                  <select
+                    id="status-v1"
+                  >
+                    <option
+                      value="ACTIVE"
+                    >
+                      Visible
+                    </option>
+                    <option
+                      value="HIDDEN"
+                    >
+                      Masquée
+                    </option>
+                    <option
+                      value="TEMPORARILY_UNAVAILABLE"
+                    >
+                      Temporairement indisponible
+                    </option>
+                  </select>
+                </div>
+                <div
+                  style="display: flex; flex-wrap: wrap; gap: 8px;"
+                >
+                  <a
+                    class="btn btn-ghost"
+                    data-discover="true"
+                    href="/salles/v1"
+                  >
+                    Modifier
+                  </a>
+                  <button
+                    class="btn btn-danger"
+                    type="button"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > la liste elle-même refusée à la lecture (la page)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 1080px; margin-inline: auto;"
+      >
+        <div
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px;"
+        >
+          <h1
+            style="font-weight: 500; font-size: 24px; margin: 0px;"
+          >
+            Ma salle
+          </h1>
+        </div>
+        <div
+          class="state-panel"
+        >
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Impossible de charger vos salles.
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Réessayer
+          </button>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > la liste refusée à la lecture (un écran global) : pas de « Réessayer » pour un refus
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        class="page"
+      >
+        <div
+          class="page-head"
+        >
+          <h1>
+            Demandes
+          </h1>
+        </div>
+        <p
+          class="field-hint"
+        >
+          Les demandes de date en attente de votre réponse, et les rendez-vous de visite à venir. Une date acceptée passe dans « Réservations ».
+        </p>
+        <div
+          class="state-panel"
+        >
+          <p
+            role="alert"
+          >
+            Vos salles n'ont pas pu être chargées.
+          </p>
+          <button
+            class="btn"
+            type="button"
+          >
+            Réessayer
+          </button>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > le refus de publication illisible sur la carte
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 1080px; margin-inline: auto;"
+      >
+        <div
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px;"
+        >
+          <h1
+            style="font-weight: 500; font-size: 24px; margin: 0px;"
+          >
+            Ma salle
+          </h1>
+        </div>
+        <ul
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; list-style: none; margin: 0px; padding: 0px;"
+        >
+          <li
+            style="display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;"
+          >
+            <div
+              style="block-size: 150px; display: flex; align-items: center; justify-content: center; background: var(--bg-2); color: var(--ink-mute); font-size: 12.5px;"
+            >
+              Aucune photo
+            </div>
+            <div
+              style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 0%;"
+            >
+              <h2
+                style="font-size: 16px; font-weight: 500; margin: 0px;"
+              >
+                Salle El Ryad
+              </h2>
+              <p
+                style="margin: 0px; font-size: 13px; color: var(--ink-2);"
+              >
+                Jusqu'à 400 invités
+              </p>
+              <p
+                style="margin: 0px; font-size: 15px; font-weight: 600;"
+              >
+                150 000 DA
+              </p>
+              <div
+                style="margin-block-start: auto; padding-block-start: 10px; display: flex; flex-direction: column; gap: 10px;"
+              >
+                <span
+                  style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.4; padding-block: 4px; padding-inline: 8px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-2);"
+                >
+                  <span
+                    style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);"
+                  >
+                    Publication
+                  </span>
+                </span>
+                <p
+                  class="field-hint"
+                  style="margin: 0px;"
+                >
+                  Impossible de vérifier si votre salle a été refusée.
+                </p>
+                <div
+                  class="field"
+                  style="gap: 4px;"
+                >
+                  <label
+                    for="status-v1"
+                    style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);"
+                  >
+                    Visibilité
+                  </label>
+                  <select
+                    id="status-v1"
+                  >
+                    <option
+                      value="ACTIVE"
+                    >
+                      Visible
+                    </option>
+                    <option
+                      value="HIDDEN"
+                    >
+                      Masquée
+                    </option>
+                    <option
+                      value="TEMPORARILY_UNAVAILABLE"
+                    >
+                      Temporairement indisponible
+                    </option>
+                  </select>
+                </div>
+                <div
+                  style="display: flex; flex-wrap: wrap; gap: 8px;"
+                >
+                  <a
+                    class="btn btn-ghost"
+                    data-discover="true"
+                    href="/salles/v1"
+                  >
+                    Modifier
+                  </a>
+                  <button
+                    class="btn btn-danger"
+                    type="button"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > supprimer la salle
+ FAIL  src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > l'ordre des photos
+ FAIL  src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > le rafraîchissement de la galerie après une suppression
+ FAIL  src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > le refus de publication à l'étape « Publication »
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > la lecture de la salle
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"
+            >
+              Réservations
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main
+        style="padding: 20px; max-inline-size: 720px; margin-inline: auto;"
+      >
+        <div
+          class="state-panel"
+        >
+          <p
+            class="alert alert-error"
+            role="alert"
+          >
+            Impossible de charger cette salle.
+          </p>
+          <button
+            class="btn btn-accent"
+            type="button"
+          >
+            Réessayer
+          </button>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > le tableau de bord — refus > les deux compteurs du panneau
+ FAIL  src/staff/staff-capability-refusal.test.tsx > le tableau de bord — refus > la transformation des devis
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > le calendrier — refus > la lecture des disponibilités
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > le catalogue du parcours sur place — refus > les prestations refusées
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > la page Compte — refus > la lecture de la demande de suppression
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/reservations"...
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > une demande refusée RESTE lisible après la relecture de la liste > le refus de capacité d'« Accepter » ne s'efface pas quand la liste se relit
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-capability-refusal.test.tsx:194:34
+    192|     await waitFor(() => expect(listForVenue.mock.calls.length).toBeGre…
+    193|     await laisserPasser(60);
+    194|     expect(present(TEXTE_REFUS)).toBe(true);
+       |                                  ^
+    195|     // et rien ne se dit « fait » : la demande est toujours en attente…
+    196|     expect(screen.queryByRole("button", { name: V.requests.accept })).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+

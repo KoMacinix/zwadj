@@ -1,0 +1,21 @@
+# D360 — pièce « D362 — journal prevol-ecrans.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 21 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1600 octets, sha256 39bc14f6ab5b6bfd7e3fe4a0fc9aee03290fc870e75b1f313a6be4365c11887a.
+⛔ PIÈCE MASQUÉE — D362 — journal prevol-ecrans.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 813 octets, sha256 8e0c04fcc5347dcc31ec2a43a29d122068dfb9b4bcaba2e704f0a2cef28b374d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-capabilities-screens.test.tsx (30 tests) 3456ms
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  00:14:18
+   Duration  5.86s (transform 770ms, setup 118ms, collect 1.50s, tests 3.46s, environment 496ms, prepare 86ms)
+
+

@@ -1,0 +1,81 @@
+# D360 — pièce « D362 — journal N-7-ecrans.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 81 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6856 octets, sha256 2ef51fdd1d45894dd5b1890ba75c4f79f98be56c33e25f42323f037fbc4529d7.
+⛔ PIÈCE MASQUÉE — D362 — journal N-7-ecrans.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6071 octets, sha256 2dfb872b3f2875c79b487fd7038e6aef69ac99b353b369275a199e3f5f91d43c. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-capabilities-screens.test.tsx (30 tests | 1 failed) 3542ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle » 169ms
+   × ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le panneau du tableau de bord : sans « Ma salle » 100ms
+     → expected [ 'Ma salle', 'Demandes', …(2) ] to deeply equal [ 'Demandes', 'Calendrier', …(1) ]
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le menu du compte : ni « Ajouter une salle » ni « Paramètres » ; ses trois sorties 135ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > sans aucune salle, le tableau de bord le dit SANS proposer d'en créer une 108ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE / : aucun refus d'écran 111ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /demandes : aucun refus d'écran 106ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /calendrier : aucun refus d'écran 120ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /reservations : aucun refus d'écran 93ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles 80ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles/nouvelle 95ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles/v1 95ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /compte 78ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > la navigation, le panneau et le menu complets 118ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > / s'ouvre sans refus 108ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles s'ouvre sans refus 98ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles/nouvelle s'ouvre sans refus 92ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles/v1 s'ouvre sans refus 121ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /compte s'ouvre sans refus 105ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /demandes s'ouvre sans refus 94ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /calendrier s'ouvre sans refus 96ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /reservations s'ouvre sans refus 93ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > sans aucune salle, « Créer ma salle » est offert 111ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > la navigation, le panneau et le menu d'hier (trois entrées) 112ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /salles s'ouvre sans refus 94ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /salles/v1 s'ouvre sans refus 96ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /compte s'ouvre sans refus 103ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > sous le voile, la navigation d'un employé reste sans « Ma salle » 140ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > la saisie d'un Manager survit à son propre déverrouillage (la page n'a pas changé sous le voile) 252ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > un AUTRE membre qui déverrouille donne SES entrées : l'employé puis le Manager voit « Ma salle »  311ms
+   ✓ la salle de test est celle du montage (calibration du détecteur de liens) > `liensDe` rend une liste VIDE pour une navigation qui n'existe pas 103ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  00:17:48
+   Duration  5.90s (transform 768ms, setup 111ms, collect 1.45s, tests 3.54s, environment 488ms, prepare 99ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-capabilities-screens.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le panneau du tableau de bord : sans « Ma salle »
+AssertionError: expected [ 'Ma salle', 'Demandes', …(2) ] to deeply equal [ 'Demandes', 'Calendrier', …(1) ]
+
+- Expected
++ Received
+
+  [
++   "Ma salle",
+    "Demandes",
+    "Calendrier",
+    "Réservations",
+  ]
+
+ ❯ src/staff/staff-capabilities-screens.test.tsx:48:39
+     46|   it("le panneau du tableau de bord : sans « Ma salle »", async () => {
+     47|     await ouvre();
+     48|     expect(liensDe(PANNEAU.navLabel)).toEqual([NAV.requests, NAV.calen…
+       |                                       ^
+     49|   });
+     50|   it("le menu du compte : ni « Ajouter une salle » ni « Paramètres » ;…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,70 @@
+# D360 — pièce « D362 — campagne r62-e2e » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 70 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6522 octets, sha256 d90c53b305e878ee62548d051df9a80e0e429b593777a1e1d71922a0b8a12892.
+⛔ PIÈCE MASQUÉE — D362 — campagne r62-e2e. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5764 octets, sha256 1044fcb219028817b10a51efe2bb1025513481f30fff8387f7818f395230dd65. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `56f9f2e`) :
+  contrôle R-2 ✓ 378 fichier(s) modifié(s) ou nouveau(x) depuis `56f9f2e` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 69 déclarées · 69 jouées · 0 non jouée(s) (sans --int) · 9 mesure(s) distincte(s) · 8 fichier(s) muté(s)
+  pré-vol catalogue : code 0 · passés 8 · en échec 0
+  pré-vol contexte : code 0 · passés 28 · en échec 0
+  pré-vol e2e-r62 : code 0 · ok 5 · x 0
+  pré-vol entree : code 0 · passés 14 · en échec 0
+  pré-vol etat : code 0 · passés 54 · en échec 0
+  pré-vol pin : code 0 · passés 20 · en échec 0
+  pré-vol regle : code 0 · passés 9 · en échec 0
+  pré-vol sources : code 0 · passés 41 · en échec 0
+✗ PRÉ-VOL verrou : code 1, ROUGE — passés 17 · en échec 1
+ation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBLE : UNE seule lecture (jamais deux requêtes pour un même retour sur l'onglet) 48ms
+   × S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule 52ms
+     → expected null not to be null
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus 75ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert 33ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là 85ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant 142ms
+   ✓ « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé 53ms
+   ✓ une garde posée, pas un rouge — la couche éteinte reste l'application d'hier > aucun élément de l'écran du personnel, aucun conteneur : l'application seule 27ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  01:41:00
+   Duration  3.45s (transform 713ms, setup 113ms, collect 1.39s, tests 1.25s, environment 432ms, prepare 91ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule
+AssertionError: expected null not to be null
+ ❯ src/staff/staff-lock.test.tsx:242:25
+    240|     expect(boite()).toBeNull();
+    241|     await avance(30_000);
+    242|     expect(boite()).not.toBeNull();
+       |                         ^
+    243|     expect(saisieAccessible()).toBeNull();
+    244|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

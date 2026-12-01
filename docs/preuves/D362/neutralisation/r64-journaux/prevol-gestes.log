@@ -1,0 +1,23 @@
+# D360 — pièce « D362 — journal prevol-gestes.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 23 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1951 octets, sha256 784997dbcbb763380ed67f2c9845973b0c67ebb3752574b0ab2d05fb895e63ea.
+⛔ PIÈCE MASQUÉE — D362 — journal prevol-gestes.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1163 octets, sha256 7682706708fd4627ba6da3b0da9d074454401c2a77fe132ed5a3de7774956dad. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la vraie table > « Accepter », « Refuser » et « Annuler le rendez-vous »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-capabilities-actions.test.tsx (20 tests) 2364ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la vraie table : « Bloquer la date » et « Enregistrer sans bloquer »  376ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste  361ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  00:14:29
+   Duration  4.85s (transform 787ms, setup 119ms, collect 1.62s, tests 2.36s, environment 452ms, prepare 86ms)
+
+

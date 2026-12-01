@@ -1,0 +1,8 @@
+# D360 — pièce « D362 — enquête staff-lock : la charge » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 8 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 936 octets, sha256 dc1f182e1c5aaffde470ccfbdc57b69a83fb055c5711096aaee2e3f618493908.
+⛔ PIÈCE MASQUÉE — D362 — enquête staff-lock : la charge. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 164 octets, sha256 6aaa9e2ebf60fac80258891308094ca793870da43df7be51f569bb1f854dcf0f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+05:43:52 charge posee : 12 fils, debridage True, pid 10684
+05:55:43 charge retiree : 7,769 s de CPU consommees sur 711 s de mur (attendu : proche de 12 x le mur)

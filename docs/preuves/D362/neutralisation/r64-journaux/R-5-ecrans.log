@@ -1,0 +1,533 @@
+# D360 — pièce « D362 — journal R-5-ecrans.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 533 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 19740 octets, sha256 4f34b460dc45da4ef8a1b359f56c5152ba353bc6f17c5f5badb66f72ee192b31.
+⛔ PIÈCE MASQUÉE — D362 — journal R-5-ecrans.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 18954 octets, sha256 0bcdefd6e28176469a8f6336b5eac7f48342e9e7c69bd489081a1133d550f4e8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-capabilities-screens.test.tsx (30 tests | 3 failed) 4564ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle » 169ms
+   × ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le panneau du tableau de bord : sans « Ma salle » 107ms
+     → expected [] to deeply equal [ 'Demandes', 'Calendrier', …(1) ]
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le menu du compte : ni « Ajouter une salle » ni « Paramètres » ; ses trois sorties 112ms
+   × ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > sans aucune salle, le tableau de bord le dit SANS proposer d'en créer une 1118ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/reservations"
+              >
+                Réservations
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <main
+          class="page"
+        >
+          <div
+            class="state-panel"
+          >
+            <h1>
+              Écran non disponible
+            </h1>
+            <p>
+              Votre profil ne permet pas d'ouvrir cet écran.
+            </p>
+            <a
+              class="btn btn-accent"
+              data-discover="true"
+              href="/"
+            >
+              Retour au tableau de bord
+            </a>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE / : aucun refus d'écran 90ms
+     → expected <h1></h1> to be null
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /demandes : aucun refus d'écran 98ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /calendrier : aucun refus d'écran 109ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /reservations : aucun refus d'écran 100ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles 100ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles/nouvelle 105ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles/v1 98ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /compte 93ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > la navigation, le panneau et le menu complets 146ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > / s'ouvre sans refus 113ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles s'ouvre sans refus 95ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles/nouvelle s'ouvre sans refus 90ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles/v1 s'ouvre sans refus 121ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /compte s'ouvre sans refus 91ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /demandes s'ouvre sans refus 92ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /calendrier s'ouvre sans refus 110ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /reservations s'ouvre sans refus 79ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > sans aucune salle, « Créer ma salle » est offert 110ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > la navigation, le panneau et le menu d'hier (trois entrées) 117ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /salles s'ouvre sans refus 97ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /salles/v1 s'ouvre sans refus 98ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /compte s'ouvre sans refus 102ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > sous le voile, la navigation d'un employé reste sans « Ma salle » 155ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > la saisie d'un Manager survit à son propre déverrouillage (la page n'a pas changé sous le voile) 265ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > un AUTRE membre qui déverrouille donne SES entrées : l'employé puis le Manager voit « Ma salle » 280ms
+   ✓ la salle de test est celle du montage (calibration du détecteur de liens) > `liensDe` rend une liste VIDE pour une navigation qui n'existe pas 100ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 27 passed (30)
+   Start at  00:16:58
+   Duration  7.49s (transform 959ms, setup 146ms, collect 1.81s, tests 4.56s, environment 560ms, prepare 157ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-capabilities-screens.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le panneau du tableau de bord : sans « Ma salle »
+AssertionError: expected [] to deeply equal [ 'Demandes', 'Calendrier', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Demandes",
+-   "Calendrier",
+-   "Réservations",
+- ]
++ []
+
+ ❯ src/staff/staff-capabilities-screens.test.tsx:48:39
+     46|   it("le panneau du tableau de bord : sans « Ma salle »", async () => {
+     47|     await ouvre();
+     48|     expect(liensDe(PANNEAU.navLabel)).toEqual([NAV.requests, NAV.calen…
+       |                                       ^
+     49|   });
+     50|   it("le menu du compte : ni « Ajouter une salle » ni « Paramètres » ;…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > sans aucune salle, le tableau de bord le dit SANS proposer d'en créer une
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/reservations"
+              >
+                Réservations
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <main
+          class="page"
+        >
+          <div
+            class="state-panel"
+          >
+            <h1>
+              Écran non disponible
+            </h1>
+            <p>
+              Votre profil ne permet pas d'ouvrir cet écran.
+            </p>
+            <a
+              class="btn btn-accent"
+              data-discover="true"
+              href="/"
+            >
+              Retour au tableau de bord
+            </a>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE / : aucun refus d'écran
+AssertionError: expected <h1></h1> to be null
+
+- Expected: 
+null
+
++ Received: 
+<h1>
+  Écran non disponible
+</h1>
+
+ ❯ src/staff/staff-capabilities-screens.test.tsx:61:22
+     59|   it.each(["/", "/demandes", "/calendrier", "/reservations"])("il OUVR…
+     60|     await ouvre({ route });
+     61|     expect(refuse()).toBeNull();
+       |                      ^
+     62|     expect(enTete()).not.toBeNull();
+     63|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

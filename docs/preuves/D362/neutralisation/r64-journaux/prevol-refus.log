@@ -1,0 +1,23 @@
+# D360 — pièce « D362 — journal prevol-refus.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 23 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1754 octets, sha256 78cb33e6a7502a15067995a1f379fce6b4cb7f9d8ad17c96e45e4a3bc2b66c1a.
+⛔ PIÈCE MASQUÉE — D362 — journal prevol-refus.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 968 octets, sha256 8b1269fc13ba5cd4182a0788534d32f74b70088bbe165b0461a126ff4bfc8351. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-capability-refusal.test.tsx (32 tests) 4631ms
+   ✓ le catalogue du parcours sur place — refus > les prestations refusées  310ms
+   ✓ le catalogue du parcours sur place — panne > les prestations refusées  342ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  00:14:35
+   Duration  7.05s (transform 812ms, setup 115ms, collect 1.58s, tests 4.63s, environment 447ms, prepare 83ms)
+
+

@@ -1,0 +1,98 @@
+# D360 — pièce « D362 — enquête staff-lock : les 80 passes, une ligne chacune » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 98 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10823 octets, sha256 96cdbad58be6c2ae056956b71117db90cc56793317d45f40f27041e14d615ba7.
+⛔ PIÈCE MASQUÉE — D362 — enquête staff-lock : les 80 passes, une ligne chacune. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 10026 octets, sha256 0f3b5abbc1ea08b66d19b5b00f4a99f7822d9a2a9475338212a651c6d8dacede. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+départ 2026-12-01T05:39:54-05:00 · HEAD 5c3e5bf · 20 passes par bras · charge 12 fils
+lot-repos 1 : code 0 ·  Tests 18 passed (18)  Duration 4.63s (transform 1.20s, setup 163ms, collect 2.13s  
+lot-repos 2 : code 0 ·  Tests 18 passed (18)  Duration 4.19s (transform 978ms, setup 143ms, collect 1.72s  
+lot-repos 3 : code 0 ·  Tests 18 passed (18)  Duration 4.55s (transform 1.12s, setup 177ms, collect 2.00s  
+lot-repos 4 : code 0 ·  Tests 18 passed (18)  Duration 4.33s (transform 1.01s, setup 151ms, collect 1.86s  
+lot-repos 5 : code 0 ·  Tests 18 passed (18)  Duration 3.92s (transform 871ms, setup 138ms, collect 1.57s  
+lot-repos 6 : code 0 ·  Tests 18 passed (18)  Duration 4.53s (transform 1.13s, setup 221ms, collect 2.05s  
+lot-repos 7 : code 0 ·  Tests 18 passed (18)  Duration 4.53s (transform 1.14s, setup 169ms, collect 2.04s  
+lot-repos 8 : code 0 ·  Tests 18 passed (18)  Duration 4.63s (transform 1.09s, setup 165ms, collect 1.96s  
+lot-repos 9 : code 0 ·  Tests 18 passed (18)  Duration 3.98s (transform 960ms, setup 122ms, collect 1.74s  
+lot-repos 10 : code 0 ·  Tests 18 passed (18)  Duration 4.48s (transform 1.07s, setup 129ms, collect 1.90s  
+lot-repos 11 : code 0 ·  Tests 18 passed (18)  Duration 4.60s (transform 1.08s, setup 171ms, collect 1.92s  
+lot-repos 12 : code 0 ·  Tests 18 passed (18)  Duration 4.17s (transform 1.01s, setup 163ms, collect 1.86s  
+lot-repos 13 : code 0 ·  Tests 18 passed (18)  Duration 4.54s (transform 1.06s, setup 158ms, collect 1.90s  
+lot-repos 14 : code 0 ·  Tests 18 passed (18)  Duration 4.52s (transform 1.03s, setup 152ms, collect 1.87s  
+lot-repos 15 : code 0 ·  Tests 18 passed (18)  Duration 4.36s (transform 1.03s, setup 155ms, collect 1.86s  
+lot-repos 16 : code 0 ·  Tests 18 passed (18)  Duration 4.03s (transform 980ms, setup 166ms, collect 1.73s  
+lot-repos 17 : code 0 ·  Tests 18 passed (18)  Duration 4.91s (transform 1.21s, setup 191ms, collect 2.13s  
+lot-repos 18 : code 0 ·  Tests 18 passed (18)  Duration 4.67s (transform 1.09s, setup 224ms, collect 2.00s  
+lot-repos 19 : code 0 ·  Tests 18 passed (18)  Duration 4.16s (transform 1.00s, setup 181ms, collect 1.79s  
+lot-repos 20 : code 0 ·  Tests 18 passed (18)  Duration 4.45s (transform 1.21s, setup 182ms, collect 2.16s  
+== lot-repos : 20 passes vertes, 0 rouges (sur 20)
+-- arbre remis à 1f55363 pour apps/pro/src packages/i18n/messages : 23 ligne(s) modifiée(s)
+avant-repos 1 : code 0 ·  Tests 18 passed (18)  Duration 4.68s (transform 1.18s, setup 222ms, collect 2.12s  
+avant-repos 2 : code 0 ·  Tests 18 passed (18)  Duration 4.33s (transform 1.09s, setup 168ms, collect 1.92s  
+avant-repos 3 : code 0 ·  Tests 18 passed (18)  Duration 4.21s (transform 1.02s, setup 147ms, collect 1.80s  
+avant-repos 4 : code 0 ·  Tests 18 passed (18)  Duration 4.57s (transform 1.08s, setup 170ms, collect 2.00s  
+avant-repos 5 : code 0 ·  Tests 18 passed (18)  Duration 4.27s (transform 1.07s, setup 155ms, collect 1.94s  
+avant-repos 6 : code 0 ·  Tests 18 passed (18)  Duration 4.52s (transform 1.02s, setup 169ms, collect 1.86s  
+avant-repos 7 : code 0 ·  Tests 18 passed (18)  Duration 4.63s (transform 1.15s, setup 190ms, collect 2.06s  
+avant-repos 8 : code 0 ·  Tests 18 passed (18)  Duration 4.43s (transform 1.05s, setup 144ms, collect 1.90s  
+avant-repos 9 : code 0 ·  Tests 18 passed (18)  Duration 4.73s (transform 1.20s, setup 168ms, collect 2.10s  
+avant-repos 10 : code 0 ·  Tests 18 passed (18)  Duration 4.80s (transform 1.13s, setup 184ms, collect 1.98s  
+avant-repos 11 : code 0 ·  Tests 18 passed (18)  Duration 4.32s (transform 1.01s, setup 192ms, collect 1.80s  
+avant-repos 12 : code 0 ·  Tests 18 passed (18)  Duration 4.82s (transform 1.17s, setup 191ms, collect 2.08s  
+avant-repos 13 : code 0 ·  Tests 18 passed (18)  Duration 4.50s (transform 1.00s, setup 200ms, collect 1.82s  
+avant-repos 14 : code 0 ·  Tests 18 passed (18)  Duration 4.19s (transform 1.02s, setup 172ms, collect 1.82s  
+avant-repos 15 : code 0 ·  Tests 18 passed (18)  Duration 4.39s (transform 1.04s, setup 182ms, collect 1.83s  
+avant-repos 16 : code 0 ·  Tests 18 passed (18)  Duration 4.79s (transform 1.14s, setup 187ms, collect 2.13s  
+avant-repos 17 : code 0 ·  Tests 18 passed (18)  Duration 4.44s (transform 1.16s, setup 170ms, collect 2.07s  
+avant-repos 18 : code 0 ·  Tests 18 passed (18)  Duration 4.62s (transform 1.17s, setup 162ms, collect 2.07s  
+avant-repos 19 : code 0 ·  Tests 18 passed (18)  Duration 4.63s (transform 1.22s, setup 139ms, collect 2.10s  
+avant-repos 20 : code 0 ·  Tests 18 passed (18)  Duration 4.40s (transform 1.11s, setup 121ms, collect 1.95s  
+== avant-repos : 20 passes vertes, 0 rouges (sur 20)
+-- arbre restauré : 0 ligne(s) (attendu 0)
+-- 05:43:52 charge posee : 12 fils, debridage True, pid 10684
+lot-charge 1 : code 0 ·  Tests 18 passed (18)  Duration 11.27s (transform 5.55s, setup 353ms, collect 6.83  
+lot-charge 2 : code 0 ·  Tests 18 passed (18)  Duration 12.47s (transform 6.59s, setup 388ms, collect 7.77  
+lot-charge 3 : code 0 ·  Tests 18 passed (18)  Duration 19.15s (transform 13.06s, setup 286ms, collect 14.  
+lot-charge 4 : code 0 ·  Tests 18 passed (18)  Duration 18.06s (transform 6.92s, setup 1.15s, collect 8.91  
+lot-charge 5 : code 1 ·  Tests 1 failed | 17 passed (18)  Duration 12.52s (transform 5.90s, setup 327ms, collect 7.07  · échec : l'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI é|
+lot-charge 6 : code 0 ·  Tests 18 passed (18)  Duration 12.11s (transform 6.29s, setup 352ms, collect 7.57  
+lot-charge 7 : code 0 ·  Tests 18 passed (18)  Duration 11.60s (transform 5.83s, setup 330ms, collect 7.17  
+lot-charge 8 : code 0 ·  Tests 18 passed (18)  Duration 11.19s (transform 5.24s, setup 330ms, collect 6.45  
+lot-charge 9 : code 0 ·  Tests 18 passed (18)  Duration 11.17s (transform 5.46s, setup 331ms, collect 6.70  
+lot-charge 10 : code 0 ·  Tests 18 passed (18)  Duration 11.69s (transform 5.88s, setup 390ms, collect 7.11  
+lot-charge 11 : code 0 ·  Tests 18 passed (18)  Duration 13.04s (transform 6.99s, setup 340ms, collect 8.49  
+lot-charge 12 : code 0 ·  Tests 18 passed (18)  Duration 12.25s (transform 6.24s, setup 298ms, collect 7.59  
+lot-charge 13 : code 0 ·  Tests 18 passed (18)  Duration 11.48s (transform 5.95s, setup 363ms, collect 7.19  
+lot-charge 14 : code 0 ·  Tests 18 passed (18)  Duration 12.02s (transform 5.65s, setup 352ms, collect 6.99  
+lot-charge 15 : code 0 ·  Tests 18 passed (18)  Duration 10.69s (transform 5.37s, setup 390ms, collect 6.67  
+lot-charge 16 : code 0 ·  Tests 18 passed (18)  Duration 11.95s (transform 6.28s, setup 384ms, collect 7.53  
+lot-charge 17 : code 0 ·  Tests 18 passed (18)  Duration 11.67s (transform 6.13s, setup 374ms, collect 7.46  
+lot-charge 18 : code 0 ·  Tests 18 passed (18)  Duration 11.44s (transform 5.38s, setup 316ms, collect 6.76  
+lot-charge 19 : code 0 ·  Tests 18 passed (18)  Duration 11.73s (transform 6.02s, setup 366ms, collect 7.29  
+lot-charge 20 : code 0 ·  Tests 18 passed (18)  Duration 13.29s (transform 7.46s, setup 345ms, collect 8.76  
+== lot-charge : 19 passes vertes, 1 rouges (sur 20)
+-- arbre remis à 1f55363 pour apps/pro/src packages/i18n/messages : 23 ligne(s) modifiée(s)
+avant-charge 1 : code 0 ·  Tests 18 passed (18)  Duration 11.13s (transform 5.97s, setup 278ms, collect 7.03  
+avant-charge 2 : code 0 ·  Tests 18 passed (18)  Duration 10.70s (transform 5.69s, setup 333ms, collect 6.67  
+avant-charge 3 : code 0 ·  Tests 18 passed (18)  Duration 10.44s (transform 5.54s, setup 296ms, collect 6.56  
+avant-charge 4 : code 0 ·  Tests 18 passed (18)  Duration 11.90s (transform 6.77s, setup 360ms, collect 7.79  
+avant-charge 5 : code 0 ·  Tests 18 passed (18)  Duration 11.42s (transform 6.02s, setup 276ms, collect 7.30  
+avant-charge 6 : code 0 ·  Tests 18 passed (18)  Duration 11.14s (transform 6.08s, setup 297ms, collect 7.02  
+avant-charge 7 : code 0 ·  Tests 18 passed (18)  Duration 10.36s (transform 5.23s, setup 288ms, collect 6.25  
+avant-charge 8 : code 1 ·  Tests 1 failed | 17 passed (18)  Duration 11.84s (transform 5.68s, setup 245ms, collect 6.91  · échec : le focus entre dans le champ du PIN : le membre qui était connecté e|
+avant-charge 9 : code 0 ·  Tests 18 passed (18)  Duration 10.21s (transform 5.14s, setup 234ms, collect 6.16  
+avant-charge 10 : code 0 ·  Tests 18 passed (18)  Duration 10.38s (transform 5.40s, setup 272ms, collect 6.46  
+avant-charge 11 : code 0 ·  Tests 18 passed (18)  Duration 10.32s (transform 5.42s, setup 300ms, collect 6.48  
+avant-charge 12 : code 0 ·  Tests 18 passed (18)  Duration 11.19s (transform 5.76s, setup 364ms, collect 6.85  
+avant-charge 13 : code 0 ·  Tests 18 passed (18)  Duration 11.11s (transform 5.88s, setup 261ms, collect 6.94  
+avant-charge 14 : code 0 ·  Tests 18 passed (18)  Duration 11.40s (transform 6.31s, setup 293ms, collect 7.44  
+avant-charge 15 : code 0 ·  Tests 18 passed (18)  Duration 10.91s (transform 5.56s, setup 334ms, collect 6.70  
+avant-charge 16 : code 0 ·  Tests 18 passed (18)  Duration 11.64s (transform 6.49s, setup 361ms, collect 7.65  
+avant-charge 17 : code 0 ·  Tests 18 passed (18)  Duration 11.41s (transform 6.17s, setup 251ms, collect 7.32  
+avant-charge 18 : code 1 ·  Tests 1 failed | 17 passed (18)  Duration 10.81s (transform 5.84s, setup 376ms, collect 6.75  · échec : le retour de focus de la fenêtre : une lecture|
+avant-charge 19 : code 1 ·  Tests 1 failed | 17 passed (18)  Duration 11.75s (transform 5.64s, setup 300ms, collect 6.63  · échec : le même membre : sa saisie est là, son brouillon aussi, et le focus |
+avant-charge 20 : code 0 ·  Tests 18 passed (18)  Duration 10.61s (transform 5.41s, setup 275ms, collect 6.56  
+== avant-charge : 17 passes vertes, 3 rouges (sur 20)
+-- arbre restauré : 0 ligne(s) (attendu 0)
+-- 05:55:43 charge retiree : 7,769 s de CPU consommees sur 711 s de mur (attendu : proche de 12 x le mur)
+FIN 2026-12-01T05:55:44-05:00 · porcelain 0

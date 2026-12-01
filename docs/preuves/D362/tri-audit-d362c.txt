@@ -1,0 +1,14 @@
+D362 — tri différentiel de l'audit de secrets « c » (AVANT le commit des pièces des campagnes, de l'enquête et des portes).
+Instrument : python3 -I -X utf8 neutralisation/audit-secrets.py --sortie docs/preuves/D362/audit-secrets-d362c.txt (7 238 fichiers audités sur 7 479 parcourus, 241 exclusions imprimées avec leur raison ; lancé à 06:43:30, terminé à 07:25:22 le 01/12/2026, heure du poste ; code de sortie 1, relevé : des alertes existent, D298 ; « chemin local » informatif ; 8 245 contextes d'alerte).
+Tri : python3 -I -X utf8 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D362/audit-secrets-d362b.txt docs/preuves/D362/audit-secrets-d362c.txt (calibration à deux bras : ✓ négatif 0, ✓ positif 2).
+Parcouru (D290) : 8 245 contextes lus contre 7 914 dans la sortie précédente (« b »). Alertes ABSENTES de la sortie scellée précédente : 331, ventilation jeton=326 · mot-de-passe=4 · valeur-nommee-secrete=1.
+Contexte lu (console, jamais versé) :
+  (1) [jeton] ×323 : des adresses de vérification d'e-mail du serveur de développement de la suite e2e, DÉJÀ masquées par la pièce (« token=<jeton masqué #n (43 car.)> ») — 298 dans les deux passes e2e (portes/test-e2e.txt et test-e2e-passe-2.txt, 149 chacune), 25 dans les journaux du navigateur de neutralize-r64.py (cinq fichiers) — des masques, aucun jeton ;
+  (2) [jeton] ×1, tri-audit-d362b.txt : le tri de l'audit « b », écrit après cet audit, qui décrit un masque ;
+  (3) [jeton] ×2, construction/contre-mesure.py : le code de la contre-mesure, qui assemble à l'exécution des valeurs de calibration SYNTHÉTIQUES (« token={faux_jeton} ») — du code, aucune valeur ;
+  (4) [mot-de-passe] ×4 : des TITRES de tests recopiés par les journaux (suite Pro : « hasPassword=true » ; intégration : K-23 « PIN », « forgot-password : … CONSTANTE », « un temporaire VALABLE … mustChangePassword ») ;
+  (5) [valeur-nommee-secrete] ×1, neutralisation/touchees/r61-e2e.log : la ligne de pré-vol d'un harnais dont une mesure s'appelle « secret » (« pré-vol secret : code 0 · passés 6 »).
+Décompte : 323 + 1 + 2 + 4 + 1 = 331.
+Contre-mesure indépendante (calibrée sur quatre bras) sur les 149 fichiers neufs de ce commit hors la sortie de l'audit et le présent tri (47 001 lignes) : 0 suite de forme JWT, 0 suite de forme jeton de 43 caractères, 0 occurrence du nom d'utilisateur du poste.
+⛔ ÉCART, le même qu'à l'audit « b » (tri-audit-d362b.txt) : la SORTIE de l'audit « c » recopie le nom d'utilisateur du poste sur 68 lignes de contexte tirées de pièces de D359 ; même compte qu'aux sorties précédentes ; sortie scellée, non modifiée ; au backlog.
+Verdict : 0 valeur réelle, 331 alertes expliquées. Contrôle « 0 valeur réelle » (docs/preuves/D299/outils/aucune-valeur-reelle.py) non rejoué : aucun journal à valeurs réelles dans cette session.

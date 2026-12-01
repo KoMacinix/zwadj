@@ -1,0 +1,79 @@
+# D360 — pièce « D362 — journal F-23-refus.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 79 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5699 octets, sha256 fad584dff6a4c8db1a78e28d5c6ec13fcd1f4d087d251303b29c448cd51b2f95.
+⛔ PIÈCE MASQUÉE — D362 — journal F-23-refus.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4914 octets, sha256 bdb9a8db05ef3a88b228d9c164a5b774cb938aae709774a0cb3bea5a7b1bc750. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-capability-refusal.test.tsx (32 tests | 1 failed) 4428ms
+   ✓ « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus 232ms
+   ✓ « Ma salle » — refus > supprimer depuis la liste 272ms
+   ✓ « Ma salle » — refus > la liste elle-même refusée à la lecture (la page) 62ms
+   ✓ « Ma salle » — refus > la liste refusée à la lecture (un écran global) : pas de « Réessayer » pour un refus 66ms
+   ✓ « Ma salle » — refus > le refus de publication illisible sur la carte 62ms
+   ✓ « Ma salle » — panne > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus 159ms
+   ✓ « Ma salle » — panne > supprimer depuis la liste 225ms
+   ✓ « Ma salle » — panne > la liste elle-même refusée à la lecture (la page) 63ms
+   ✓ « Ma salle » — panne > la liste refusée à la lecture (un écran global) : pas de « Réessayer » pour un refus 52ms
+   ✓ « Ma salle » — panne > le refus de publication illisible sur la carte 59ms
+   ✓ l'assistant d'une salle — refus > supprimer la salle 254ms
+   ✓ l'assistant d'une salle — refus > la lecture de la salle 68ms
+   ✓ l'assistant d'une salle — refus > l'ordre des photos 177ms
+   ✓ l'assistant d'une salle — refus > le rafraîchissement de la galerie après une suppression 207ms
+   ✓ l'assistant d'une salle — refus > le refus de publication à l'étape « Publication » 84ms
+   ✓ l'assistant d'une salle — panne > supprimer la salle 255ms
+   ✓ l'assistant d'une salle — panne > la lecture de la salle 59ms
+   ✓ l'assistant d'une salle — panne > l'ordre des photos 192ms
+   ✓ l'assistant d'une salle — panne > le rafraîchissement de la galerie après une suppression 196ms
+   ✓ l'assistant d'une salle — panne > le refus de publication à l'étape « Publication » 70ms
+   ✓ le tableau de bord — refus > les deux compteurs du panneau 72ms
+   ✓ le tableau de bord — refus > la transformation des devis 79ms
+   ✓ le tableau de bord — panne > les deux compteurs du panneau 64ms
+   ✓ le tableau de bord — panne > la transformation des devis 65ms
+   ✓ le calendrier — refus > la lecture des disponibilités 85ms
+   ✓ le calendrier — panne > la lecture des disponibilités 78ms
+   ✓ le catalogue du parcours sur place — refus > les prestations refusées  314ms
+   ✓ le catalogue du parcours sur place — panne > les prestations refusées  321ms
+   ✓ la page Compte — refus > la lecture de la demande de suppression 79ms
+   ✓ la page Compte — panne > la lecture de la demande de suppression 64ms
+   × une demande refusée RESTE lisible après la relecture de la liste > le refus de capacité d'« Accepter » ne s'efface pas quand la liste se relit 198ms
+     → expected false to be true // Object.is equality
+   ✓ une demande refusée RESTE lisible après la relecture de la liste > contrôle : une action ACCEPTÉE ne laisse aucun message de refus 189ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 passed (32)
+   Start at  00:22:34
+   Duration  6.71s (transform 735ms, setup 114ms, collect 1.41s, tests 4.43s, environment 484ms, prepare 79ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-capability-refusal.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-capability-refusal.test.tsx > une demande refusée RESTE lisible après la relecture de la liste > le refus de capacité d'« Accepter » ne s'efface pas quand la liste se relit
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-capability-refusal.test.tsx:194:34
+    192|     await waitFor(() => expect(listForVenue.mock.calls.length).toBeGre…
+    193|     await laisserPasser(60);
+    194|     expect(present(TEXTE_REFUS)).toBe(true);
+       |                                  ^
+    195|     // et rien ne se dit « fait » : la demande est toujours en attente…
+    196|     expect(screen.queryByRole("button", { name: V.requests.accept })).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

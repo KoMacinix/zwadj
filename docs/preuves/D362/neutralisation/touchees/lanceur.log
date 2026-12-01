@@ -1,0 +1,146 @@
+# D360 — pièce « D362 — lancer-touchees.py (quatorze campagnes) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 146 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10071 octets, sha256 0e43416e2f402529e1efd59e0ebc3b14de97947f35999651e3ce41786933d13e.
+⛔ PIÈCE MASQUÉE — D362 — lancer-touchees.py (quatorze campagnes). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 9290 octets, sha256 f31bc9fa8068aabbe82875e2a34bacd1eef42be3dd6cc54dc98aae81ac0097e9. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+70 fichier(s) modifié(s) depuis 1f55363 → 28 campagne(s) concernée(s) sur 78 ; campagnes sans fichier détecté : 0 []
+  · neutralize-adm2.py  (5 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/App.tsx
+      apps/pro/src/shell/pro-venues-context.tsx
+      apps/pro/src/venues/edit-venue-page.tsx
+  · neutralize-fc5.py  (2 fichier(s) en commun)
+      apps/pro/src/App.tsx
+      apps/pro/src/shell/pro-nav.tsx
+  · neutralize-fc6.py  (1 fichier(s) en commun)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-fp1.py  (1 fichier(s) en commun)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-fp2.py  (1 fichier(s) en commun)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-fp3.py  (1 fichier(s) en commun)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-journey.py  (1 fichier(s) en commun)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-pub1.py  (1 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/venues/venue-list-page.tsx
+  · neutralize-r26.py  (1 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/venues/booking-requests-section.tsx
+  · neutralize-r29.py  (1 fichier(s) en commun)
+      apps/pro/src/App.tsx
+  · neutralize-r30.py  (1 fichier(s) en commun)
+      apps/pro/src/venues/edit-venue-page.tsx
+  · neutralize-r32.py  (3 fichier(s) en commun)
+      apps/pro/src/account/account-settings-page.tsx
+      apps/pro/src/dashboard/walkin-journey.tsx
+      apps/pro/src/venues/edit-venue-page.tsx
+  · neutralize-r33.py  (3 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/dashboard/walkin-journey.tsx
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r37.py  (3 fichier(s) en commun)
+      apps/pro/src/shell/pro-venues-context.tsx
+      apps/pro/src/venues/edit-venue-page.tsx
+      apps/pro/src/venues/venue-list-page.tsx
+  · neutralize-r38.py  (4 fichier(s) en commun)
+      apps/pro/src/dashboard/walkin-journey.tsx
+      apps/pro/src/shell/pro-nav.tsx
+      apps/pro/src/venues/venue-list-page.tsx
+  · neutralize-r39.py  (2 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/dashboard/walkin-journey.tsx
+      packages/i18n/messages/ar.json
+  · neutralize-r41.py  (1 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-r42.py  (2 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/dashboard/walkin-journey.tsx
+      apps/pro/src/venues/booking-requests-section.tsx
+  · neutralize-r43.py  (1 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-r47.py  (1 fichier(s) en commun)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-r49.py  (1 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/dashboard/walkin-journey.tsx
+  · neutralize-r54.py  (2 fichier(s) en commun)
+      apps/pro/src/venues/publication-review.tsx
+      apps/pro/src/venues/venue-list-page.tsx
+  · neutralize-r58.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r61.py  (8 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/App.tsx
+      apps/pro/src/shell/pro-header.tsx
+      apps/pro/src/shell/pro-venues-context.tsx
+  · neutralize-r62.py  (4 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/staff/staff-layer-context.tsx
+      apps/pro/src/staff/staff-layer-state.ts
+      packages/i18n/messages/ar.json
+  · neutralize-r63.py  (4 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/account/account-settings-page.tsx
+      apps/pro/src/staff/staff-layer-context.tsx
+      packages/i18n/messages/ar.json
+  · neutralize-r64.py  (23 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/App.tsx
+      apps/pro/src/account/account-settings-page.tsx
+      apps/pro/src/dashboard/dashboard-aside.tsx
+  · neutralize-s9.py  (1 fichier(s) en commun)
+      apps/pro/src/venues/slots-section.tsx
+
+14 campagne(s) jouée(s) ici, en série (jamais en parallèle : chacune MUTE des fichiers sources) ; 14 jouée(s) à part.
+
+[1/14] neutralisation\neutralize-fc5.py …
+    code 0 · 54 s · 11 garde(s) mordue(s) sur 11 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 11 sur 11, 0, 0)
+
+[2/14] neutralisation\neutralize-fc6.py …
+    code 0 · 54 s · 12 garde(s) mordue(s) sur 12 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 12 sur 12, 0, 0)
+
+[3/14] neutralisation\neutralize-fp1.py …
+    code 0 · 582 s · 18 garde(s) mordue(s) sur 18 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 18 sur 18, 0, 0)
+
+[4/14] neutralisation\neutralize-fp2.py …
+    code 0 · 254 s · 6 garde(s) mordue(s) sur 6 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 6 sur 6, 0, 0)
+
+[5/14] neutralisation\neutralize-fp3.py …
+    code 0 · 301 s · 10 garde(s) mordue(s) sur 10 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 10 sur 10, 0, 0)
+
+[6/14] neutralisation\neutralize-journey.py …
+    code 0 · 380 s · 7 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+
+[7/14] neutralisation\neutralize-r29.py …
+    code 0 · 100 s · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+
+[8/14] neutralisation\neutralize-r30.py …
+    code 0 · 42 s · 8 garde(s) mordue(s) sur 8 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 8 sur 8)
+
+[9/14] neutralisation\neutralize-r32.py …
+    code 0 · 649 s · 65 garde(s) mordue(s) sur 65 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 65 sur 65)
+
+[10/14] neutralisation\neutralize-r37.py …
+    code 0 · 149 s · 20 garde(s) mordue(s) sur 20 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 20 sur 20, 0, 0)
+
+[11/14] neutralisation\neutralize-r38.py …
+    code 0 · 528 s · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+
+[12/14] neutralisation\neutralize-r47.py …
+    code 0 · 133 s · 25 garde(s) mordue(s) sur 25 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 25 sur 25 · 0 · 0)
+
+[13/14] neutralisation\neutralize-r54.py …
+    code 0 · 82 s · 11 garde(s) mordue(s) sur 11 cible(s) jouée(s) · toutes lues en AssertionError · 0 muette(s) · 0 non mesurée(s) (attendu : 11 sur 11, 0, 0)
+
+[14/14] neutralisation\neutralize-s9.py …
+    code 0 · 30 s · 6 garde(s) mordue(s) sur 6 cible(s) RÉELLEMENT MESURÉE(S).
+
+== BILAN : 14 campagne(s) examinée(s), durée 3345 s ==
+  neutralize-fc5.py                        code 0 · 11 garde(s) mordue(s) sur 11 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 11 sur 11, 0, 0)
+  neutralize-fc6.py                        code 0 · 12 garde(s) mordue(s) sur 12 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 12 sur 12, 0, 0)
+  neutralize-fp1.py                        code 0 · 18 garde(s) mordue(s) sur 18 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 18 sur 18, 0, 0)
+  neutralize-fp2.py                        code 0 · 6 garde(s) mordue(s) sur 6 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 6 sur 6, 0, 0)
+  neutralize-fp3.py                        code 0 · 10 garde(s) mordue(s) sur 10 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 hors exécution (attendu : 10 sur 10, 0, 0)
+  neutralize-journey.py                    code 0 · 7 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+  neutralize-r29.py                        code 0 · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+  neutralize-r30.py                        code 0 · 8 garde(s) mordue(s) sur 8 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 8 sur 8)
+  neutralize-r32.py                        code 0 · 65 garde(s) mordue(s) sur 65 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 65 sur 65)
+  neutralize-r37.py                        code 0 · 20 garde(s) mordue(s) sur 20 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 20 sur 20, 0, 0)
+  neutralize-r38.py                        code 0 · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+  neutralize-r47.py                        code 0 · 25 garde(s) mordue(s) sur 25 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 25 sur 25 · 0 · 0)
+  neutralize-r54.py                        code 0 · 11 garde(s) mordue(s) sur 11 cible(s) jouée(s) · toutes lues en AssertionError · 0 muette(s) · 0 non mesurée(s) (attendu : 11 sur 11, 0, 0)
+  neutralize-s9.py                         code 0 · 6 garde(s) mordue(s) sur 6 cible(s) RÉELLEMENT MESURÉE(S).
+codes : 0 = 14 · 1 (muette) = 0 · 2 (pré-vol / erreur de script) = 0 · 3 (incomplète, cibles hors exécution) = 0 · autre = 0

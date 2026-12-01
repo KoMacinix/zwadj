@@ -1,0 +1,70 @@
+# D360 — pièce « D362 — journal R-2-ecrans.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 70 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6586 octets, sha256 3f82765ce9dad4e395ef6b58f01024c205a4788f1a27caa9041e5868e47b3621.
+⛔ PIÈCE MASQUÉE — D362 — journal R-2-ecrans.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5801 octets, sha256 87ebb14a362d197b2e5d4b21a552746701abd3fa47f69794b48fe2a5277496e7. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-capabilities-screens.test.tsx (30 tests | 1 failed) 3401ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle » 162ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le panneau du tableau de bord : sans « Ma salle » 99ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le menu du compte : ni « Ajouter une salle » ni « Paramètres » ; ses trois sorties 125ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > sans aucune salle, le tableau de bord le dit SANS proposer d'en créer une 108ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE / : aucun refus d'écran 109ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /demandes : aucun refus d'écran 91ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /calendrier : aucun refus d'écran 124ms
+   ✓ ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > il OUVRE /reservations : aucun refus d'écran 89ms
+   × ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles 105ms
+     → expected null not to be null
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles/nouvelle 89ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles/v1 79ms
+   ✓ ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /compte 100ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > la navigation, le panneau et le menu complets 109ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > / s'ouvre sans refus 91ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles s'ouvre sans refus 99ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles/nouvelle s'ouvre sans refus 92ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /salles/v1 s'ouvre sans refus 103ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /compte s'ouvre sans refus 94ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /demandes s'ouvre sans refus 77ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /calendrier s'ouvre sans refus 94ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > /reservations s'ouvre sans refus 94ms
+   ✓ le MANAGER voit tout (comme aujourd'hui) — garde posée > sans aucune salle, « Créer ma salle » est offert 112ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > la navigation, le panneau et le menu d'hier (trois entrées) 111ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /salles s'ouvre sans refus 105ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /salles/v1 s'ouvre sans refus 96ms
+   ✓ la couche ÉTEINTE : l'application d'hier — garde posée > /compte s'ouvre sans refus 89ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > sous le voile, la navigation d'un employé reste sans « Ma salle » 141ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > la saisie d'un Manager survit à son propre déverrouillage (la page n'a pas changé sous le voile) 253ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > un AUTRE membre qui déverrouille donne SES entrées : l'employé puis le Manager voit « Ma salle » 260ms
+   ✓ la salle de test est celle du montage (calibration du détecteur de liens) > `liensDe` rend une liste VIDE pour une navigation qui n'existe pas 99ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  00:16:37
+   Duration  5.62s (transform 738ms, setup 109ms, collect 1.41s, tests 3.40s, environment 432ms, prepare 89ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-capabilities-screens.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-capabilities-screens.test.tsx > ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles
+AssertionError: expected null not to be null
+ ❯ src/staff/staff-capabilities-screens.test.tsx:75:26
+     73|   it.each(FERMES)("%s", async (route, temoin, attendu) => {
+     74|     const m = await ouvre({ route });
+     75|     expect(refuse()).not.toBeNull();
+       |                          ^
+     76|     expect(screen.queryByText(REFUS.body)).not.toBeNull();
+     77|     expect(screen.queryByRole("link", { name: REFUS.back })?.getAttrib…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

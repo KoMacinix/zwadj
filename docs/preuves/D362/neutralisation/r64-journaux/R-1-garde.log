@@ -1,0 +1,53 @@
+# D360 — pièce « D362 — journal R-1-garde.log de neutralize-r64.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 53 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3830 octets, sha256 8e2c1df3d904cf5f8089107c1a64bb40a70620ee815e487e039fe813642f3080.
+⛔ PIÈCE MASQUÉE — D362 — journal R-1-garde.log de neutralize-r64.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3046 octets, sha256 de228089ca89ab3738fc5acd7d66fc87fd3817c973b6bce44cc10b740e4f5bd3. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-access-source-guard.test.ts (8 tests | 1 failed) 13ms
+   ✓ la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru > au moins 25 contrôleurs, 90 routes et 55 méthodes de client 1ms
+   ✓ la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru > quatre cas connus : devis, exempte, la déclaration de CLASSE d'un contrôleur aux rôles mêlés, deux classes dans un fichier 0ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de sa route est CELLE de la ligne 2ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ENTRÉE nomme la route qui la justifie, et sa capacité est CELLE de la ligne 0ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > ⛔ TOUTE écriture d'un client de l'app Pro a SA ligne, ou une exemption que le serveur confirme — une ligne retirée rougit ici 1ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > les capacités de la table sont des capacités du serveur 1ms
+   × ⛔ aucune entrée sans capacité > chaque route PRO de `App.tsx` (sous `RequireProSession`) passe par `StaffScreen`, avec une entrée de la table 5ms
+     → 
+        path={ACCOUNT_PATH}
+        element={
+          <RequireProSession>
+         : expected undefined not to be undefined
+   ✓ ⛔ aucune entrée sans capacité > chaque entrée de la navigation et du panneau porte son `access` 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  00:16:29
+   Duration  1.48s (transform 166ms, setup 115ms, collect 605ms, tests 13ms, environment 466ms, prepare 85ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-access-source-guard.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-access-source-guard.test.ts > ⛔ aucune entrée sans capacité > chaque route PRO de `App.tsx` (sous `RequireProSession`) passe par `StaffScreen`, avec une entrée de la table
+AssertionError: 
+        path={ACCOUNT_PATH}
+        element={
+          <RequireProSession>
+         : expected undefined not to be undefined
+ ❯ src/staff/staff-access-source-guard.test.ts:221:45
+    219|     for (const bloc of blocs) {
+    220|       const entree = /<StaffScreen entry="([^"]+)">/.exec(bloc)?.[1];
+    221|       expect(entree, bloc.slice(0, 90)).not.toBeUndefined();
+       |                                             ^
+    222|       expect((entree as string) in PRO_ACCESS && estEntree(entree as s…
+    223|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
