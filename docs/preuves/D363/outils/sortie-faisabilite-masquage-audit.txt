@@ -1,0 +1,10 @@
+1. départ : docs/preuves/D362/audit-secrets-d362c.txt — 2438809 octets, 19052 ligne(s) parcourue(s)
+   sceau valide sur la sortie versée : True (attendu True)
+   occurrences du nom (comptées, jamais imprimées) : 68
+2. masqueur existant, tel quel : code 0 · essai : 68 occurrence(s) remplacée(s) · 19052 ligne(s) parcourue(s) · il en reste 0 (attendu 0)
+   octets 2440208 · sceau valide après masquage : False (attendu False) · porte encore un sceau : True
+   classer(masqué, sceau cassé) : audités 1 (attendu 1) · exclus 0 (attendu 0) · signalements 1 (attendu 1)
+   alertes que le prochain audit recompterait sur cette pièce : 7915
+3. re-scellement par `sceller()` de l'outil (importé, non modifié) : sceau valide True (attendu True) · reste du nom 0 (attendu 0)
+   classer(re-scellé) : audités 0 (attendu 0) · exclus 1 (attendu 1) · signalements 0 (attendu 0)
+4. bras négatif — un octet changé après le re-scellement : audités 1 (attendu 1) · exclus 0 (attendu 0)

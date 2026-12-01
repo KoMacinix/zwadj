@@ -1,0 +1,125 @@
+# D360 — pièce « D363 rouges avant-existants » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 125 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9718 octets, sha256 9d1e514a2881e64ec2df2b5e4c08a9cbcf6f86eb74880b56f326b7e3a377ce4f.
+⛔ PIÈCE MASQUÉE — D363 rouges avant-existants. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8958 octets, sha256 01ce6caa811dfda97be4489ffe10af016d84735402d633248593f141ac57a3fa. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D363 — avant — famille « existants »
+# commande : C:\Program Files\nodejs\pnpm.CMD --filter @zwadj/pro exec vitest run src/venues/blocks-section.test.tsx src/venues/a3-unexpected-responses.test.tsx src/venues/block-time.spec.ts src/venues/calendar-source.test.tsx src/venues/calendar-style.test.ts src/venues/calendar-link.test.tsx src/venues/edit-venue-save.test.tsx src/venues/venue-wizard.test.tsx src/venues/venue-client-narrowing.test.ts src/staff/staff-capabilities-actions.test.tsx src/staff/staff-capabilities-screens.test.tsx src/staff/staff-capability-refusal.test.tsx src/staff/staff-access-source-guard.test.ts
+# code de sortie : 0 ; durée : 12 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   cad81db24b7bae69664a3886b74b555b89b4dcd3126e33dcffc328d47af2ce59  apps/pro/src/staff/staff-access-source-guard.test.ts
+#   6c287442ce59b107f78285d9bbbadedf7671537a395cb72e988e4786683e2b83  apps/pro/src/staff/staff-capabilities-actions.test.tsx
+#   7ac1ab2267c0c7f283273113caa91629234d5d95af740b5b3c00911c25d58e0e  apps/pro/src/staff/staff-capabilities-screens.test.tsx
+#   6466b914249674adaebfd0b0ca431d570a8a4b1fce197c401f5daf9d4e2ba81a  apps/pro/src/staff/staff-capability-refusal.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   329dc757e5c51cef3452e8c50afa1acba02305d4a310912a4d0e05f7393b143e  apps/pro/src/test-support/staff-doubles.ts
+#   d7a8832c4ba9b8f4cd20d3687ada5756fa05ce9b0d683f93f336988b99e88b4e  apps/pro/src/venues/a3-unexpected-responses.test.tsx
+#   ebf8edb73eb2cac289ed54996f95c86468c56b9632487018f7f2b62d8cb72eec  apps/pro/src/venues/block-time.spec.ts
+#   e9d52bb92558afafbd750045c1400c4046c8b9129823576d7455c659ff023ab9  apps/pro/src/venues/blocks-section.test.tsx
+#   40737b302878abab89f9a6fa7663a41311b485f7943c5d8a8edb522a5570bdea  apps/pro/src/venues/calendar-link.test.tsx
+#   83c326e5d9d26f1f6e58d7fc27afa254070a0a7dad51ecbfad3f7c3da6ca329c  apps/pro/src/venues/calendar-source.test.tsx
+#   01fe507c06c429dfc0487d11b11b582f03468bb116c4c836441ffc1832d16e0f  apps/pro/src/venues/calendar-style.test.ts
+#   b87575d7191b019993d6ed747e18d04a64e0eb6714b9cedbecb236bfd4ccc00e  apps/pro/src/venues/edit-venue-save.test.tsx
+#   dc364ed3919053d9f6b283cc6abfc51a6f1c0557c51f32a9ee1a769af5a3f449  apps/pro/src/venues/venue-client-narrowing.test.ts
+#   6dd7e5c814c3996620c701be0a6d9b0cc66c3356c57858d001ebf259c95322fc  apps/pro/src/venues/venue-wizard.test.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/a3-unexpected-responses.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la vraie table > « Accepter », « Refuser » et « Annuler le rendez-vous »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/a3-unexpected-responses.test.tsx (12 tests) 189ms
+stdout | src/venues/venue-wizard.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/venues/venue-wizard.test.tsx
+PLAFOND ABAISSABLE  "src/venues/venue-wizard.test.tsx": 3 observé(s) sous un plafond de 4. Confirmer sur plusieurs passes avant d'abaisser.
+
+ ✓ src/venues/venue-wizard.test.tsx (19 tests) 836ms
+ ✓ src/staff/staff-capabilities-actions.test.tsx (20 tests) 2669ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la vraie table : « Bloquer la date » et « Enregistrer sans bloquer »  413ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste  356ms
+ ✓ src/staff/staff-capabilities-screens.test.tsx (30 tests) 3756ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > un AUTRE membre qui déverrouille donne SES entrées : l'employé puis le Manager voit « Ma salle »  302ms
+stdout | src/venues/edit-venue-save.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/venues/calendar-link.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/calendar-link.test.tsx (3 tests) 354ms
+ ✓ src/venues/edit-venue-save.test.tsx (6 tests) 577ms
+ ✓ src/staff/staff-capability-refusal.test.tsx (32 tests) 5167ms
+   ✓ « Ma salle » — refus > supprimer depuis la liste  303ms
+   ✓ le catalogue du parcours sur place — refus > les prestations refusées  391ms
+   ✓ le catalogue du parcours sur place — panne > les prestations refusées  366ms
+stdout | src/venues/blocks-section.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-access-source-guard.test.ts (8 tests) 11ms
+stdout | src/venues/calendar-source.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/calendar-style.test.ts (26 tests) 11ms
+ ✓ src/venues/blocks-section.test.tsx (10 tests) 1037ms
+ ✓ src/venues/calendar-source.test.tsx (3 tests) 174ms
+ ✓ src/venues/block-time.spec.ts (12 tests) 5ms
+ ✓ src/venues/venue-client-narrowing.test.ts (3 tests) 4ms
+
+ Test Files  13 passed (13)
+      Tests  184 passed (184)
+   Start at  15:00:22
+   Duration  10.80s (transform 1.09s, setup 1.78s, collect 10.12s, tests 14.79s, environment 9.75s, prepare 2.08s)
+
+
+--- stderr ---
+stderr | src/venues/venue-wizard.test.tsx > Assistant — l'étape 1 est CRÉATRICE (décision (a)) > ⚠ au succès, la salle EXISTE et l'assistant reprend à l'ÉTAPE 2 dans l'URL
+An update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/venues/venue-wizard.test.tsx > Assistant — l'étape 1 est CRÉATRICE (décision (a)) > un seul appel : jamais POST puis PATCH dans le même geste
+An update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/venues/venue-wizard.test.tsx > Assistant — « Suivant » et la raison de son inactivité > ⚠ un champ REMPLI mais invalide montre son message SANS attendre un clic
+An update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+

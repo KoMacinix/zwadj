@@ -1,0 +1,78 @@
+# D360 — pièce « D363 rouges lecture-rouges » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 78 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 13519 octets, sha256 b7dd55d5452383d095fb8daa2d8646b3667754edb2e68bd79969ce11498f35ac.
+⛔ PIÈCE MASQUÉE — D363 rouges lecture-rouges. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 12759 octets, sha256 76916068a0d77805d57fb111274c97b2ee83a39655a1bb3fefcbb8f6b2a8087f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+calibration du lecteur (cinq bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/5acfabb9f267091b/7bf1883f-2aa8-421c-9941-23b52f774a3d/scratchpad/d363/rouges-final/avant-pro.txt — 6728 lignes parcourues, 51 échec(s) lu(s)
+  résumé de l'outil : Test Files  2 failed (2)
+  résumé de l'outil : Tests  51 failed | 3 passed (54)
+  [autre : TypeError: (0 , dayEnvelopeEnd) is not a function] src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > sans créneau, ou avec des créneaux qui finis
+  [autre : TypeError: (0 , dayEnvelopeEnd) is not a function] src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > une soirée qui finit à 02:00 : le lendemain 
+  [autre : TypeError: (0 , dayEnvelopeEnd) is not a function] src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > le plafond d'un créneau (48 h) : le surlende
+  [autre : TypeError: (0 , blocksTouchingDay) is not a function] src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une journée entière de la date, une plage horaire de la
+  [autre : TypeError: (0 , blocksTouchingDay) is not a function] src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une période qui finit à minuit pile LA VEILLE, ou qui c
+  [autre : TypeError: (0 , blocksTouchingDay) is not a function] src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une soirée qui FINIT À 02:00 : le blocage de la journ
+  [autre : TypeError: (0 , blocksTouchingDay) is not a function] src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > le lendemain après la fin de la soirée (02:00 pile) : n
+  [autre : TypeError: (0 , blocksTouchingDay) is not a function] src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > garde l'ORDRE reçu et ne modifie pas la liste donnée
+  [autre : TypeError: (0 , coversWholeDay) is not a function] src/venues/block-day.spec.ts > coversWholeDay — la journée civile ENTIÈRE, bornes comprises > exactement la journée
+  [autre : TypeError: (0 , coversWholeDay) is not a function] src/venues/block-day.spec.ts > coversWholeDay — la journée civile ENTIÈRE, bornes comprises > une période plus large des deux côtés
+  [autre : TypeError: (0 , coversWholeDay) is not a function] src/venues/block-day.spec.ts > coversWholeDay — la journée civile ENTIÈRE, bornes comprises > commence en retard (08:00)
+  [autre : TypeError: (0 , coversWholeDay) is not a function] src/venues/block-day.spec.ts > coversWholeDay — la journée civile ENTIÈRE, bornes comprises > finit tôt (18:00)
+  [autre : TypeError: (0 , coversWholeDay) is not a function] src/venues/block-day.spec.ts > coversWholeDay — la journée civile ENTIÈRE, bornes comprises > la journée d'avant
+  [autre : TypeError: (0 , coversWholeDay) is not a function] src/venues/block-day.spec.ts > coversWholeDay — la journée civile ENTIÈRE, bornes comprises > la nuit d'avant à la nuit d'après, sans couvrir minuit à minuit
+  [autre : TypeError: (0 , exceedsDay) is not a function] src/venues/block-day.spec.ts > exceedsDay — la période dépasse-t-elle la journée choisie ? > exactement la journée
+  [autre : TypeError: (0 , exceedsDay) is not a function] src/venues/block-day.spec.ts > exceedsDay — la période dépasse-t-elle la journée choisie ? > une plage horaire de la journée
+  [autre : TypeError: (0 , exceedsDay) is not a function] src/venues/block-day.spec.ts > exceedsDay — la période dépasse-t-elle la journée choisie ? > une soirée qui finit le lendemain à 02:00
+  [autre : TypeError: (0 , exceedsDay) is not a function] src/venues/block-day.spec.ts > exceedsDay — la période dépasse-t-elle la journée choisie ? > du 3 au 24
+  [autre : TypeError: (0 , exceedsDay) is not a function] src/venues/block-day.spec.ts > exceedsDay — la période dépasse-t-elle la journée choisie ? > commence la veille
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « auc
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit «
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libèr
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « auc
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit «
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libèr
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le vo
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > sur un jour libre : « Bloquer cette date », sous « Pér
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans 
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne c
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > le panneau charge les blocages de LA date cho
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la con
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une plage HORAIRE du jour : « Bloquer cette date » ET « Débloqu
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé 
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas list
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau 
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponi
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSE
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de ca
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à 
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de ca
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE d
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste re
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le ges
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée 
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloqué
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « 
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la v
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la t
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > « Bloquer cette date » et « Débloquer » sont les
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > ⛔ la phrase de lecture ne dit plus que « les blo
+  ventilation : {'autre : TypeError: (0 , dayEnvelopeEnd) is not a function': 3, 'autre : TypeError: (0 , blocksTouchingDay) is not a function': 5, 'autre : TypeError: (0 , coversWholeDay) is not a function': 6, 'autre : TypeError: (0 , exceedsDay) is not a function': 5, 'AssertionError': 32}
+
+C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/5acfabb9f267091b/7bf1883f-2aa8-421c-9941-23b52f774a3d/scratchpad/d363/rouges-final/avant-e2e.txt — 793 lignes parcourues, 4 échec(s) lu(s)
+  résumé de l'outil : 4 failed
+  résumé de l'outil : 1 passed (4.5m)
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r65-blocage-calendrier.e2e.ts:164:5 › D-1 — l'EMPLOYÉ bloque puis débloque une date depuis le Calendrier ; aucune réponse 401 ni 403
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r65-blocage-calendrier.e2e.ts:196:5 › D-2 — le MANAGER voit la date bloquée par l'employé : dans le Calendrier ET dans « Ma salle » ; le geste lui est 
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r65-blocage-calendrier.e2e.ts:233:5 › D-3 — un jour RÉSERVÉ refuse (le message de « Ma salle ») et ne crée rien ; une demande EN ATTENTE ne s'y oppose 
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r65-blocage-calendrier.e2e.ts:286:5 › D-4 — la couche ÉTEINTE (le compte commun) a le même geste
+  ventilation : {'web-first expiré (attendu et reçu lus : morsure, D323)': 4}
