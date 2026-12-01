@@ -1,0 +1,743 @@
+# D360 — pièce « D363 découvertes du harnais » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 743 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 86925 octets, sha256 c0c65f966380532b0b0ba265ba63fc6acd5126e342bcff49de413ca2e71e90d4.
+⛔ PIÈCE MASQUÉE — D363 découvertes du harnais. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 86163 octets, sha256 47b835bfd3fa020346aef1ab5238af7d4f61087b196d9b49ef5b7a2be16d6f48. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3d5d0868b7f97139ae9344d934eacf4c9599b086e1b5bfe813c1e778ff1b59fb  (neutralize-r65.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, depuis `28dc35d`) :
+  contrôle R-1 ✓ 22 fichier(s) modifié(s) ou nouveau(x) depuis `28dc35d` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 57 déclarées · 53 jouées · 4 non jouée(s) (sans --int) · 4 mesure(s) distincte(s) · 8 fichier(s) muté(s)
+  pré-vol a3 : code 0 · passés 12 · en échec 0
+  pré-vol panneau : code 0 · passés 31 · en échec 0
+  pré-vol pur : code 0 · passés 19 · en échec 0
+  pré-vol section : code 0 · passés 10 · en échec 0
+■ P-1. ⛔ l'enveloppe d'une date descend sous la journée civile (plancher 1440 → 0)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > sans créneau, ou avec des créneaux qui finissent avant minuit : la f
+         ↳ AssertionError: expected '2026-08-15T00:00' to be '2026-08-16T00:00' // Object.is equality
+■ P-2. ⛔ l'enveloppe ignore la fin du dernier créneau (toujours la journée civile)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 15 · en échec 4
+      FAIL  src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > une soirée qui finit à 02:00 : le lendemain à 02:00
+         ↳ AssertionError: expected '2026-08-16T00:00' to be '2026-08-16T02:00' // Object.is equality
+      FAIL  src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > le plafond d'un créneau (48 h) : le surlendemain à minuit — et le pa
+         ↳ AssertionError: expected '2026-08-16T00:00' to be '2026-08-17T00:00' // Object.is equality
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une soirée qui FINIT À 02:00 : le blocage de la journée SUIVANTE touche la da
+         ↳ AssertionError: expected [] to deeply equal [ 'lendemain' ]
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > le lendemain après la fin de la soirée (02:00 pile) : ne touche plus
+         ↳ AssertionError: expected [] to deeply equal [ 'pendant' ]
+■ P-3. ⛔ l'enveloppe n'avance que d'un jour (un créneau de 48 h)
+   ancre 1→0 · marqueur 2→3 · genre substitution
+   [pur] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > le plafond d'un créneau (48 h) : le surlendemain à minuit — et le pa
+         ↳ AssertionError: expected '2026-08-16T00:00' to be '2026-08-17T00:00' // Object.is equality
+■ P-4. ⛔ l'heure de fin de l'enveloppe n'est plus celle du créneau
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 15 · en échec 4
+      FAIL  src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > une soirée qui finit à 02:00 : le lendemain à 02:00
+         ↳ AssertionError: expected '2026-08-16T00:00' to be '2026-08-16T02:00' // Object.is equality
+      FAIL  src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > le plafond d'un créneau (48 h) : le surlendemain à minuit — et le pa
+         ↳ AssertionError: expected '2026-09-01T00:00' to be '2026-09-01T02:00' // Object.is equality
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une soirée qui FINIT À 02:00 : le blocage de la journée SUIVANTE touche la da
+         ↳ AssertionError: expected [] to deeply equal [ 'lendemain' ]
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > le lendemain après la fin de la soirée (02:00 pile) : ne touche plus
+         ↳ AssertionError: expected [] to deeply equal [ 'pendant' ]
+■ P-5. ⛔ une période qui FINIT à minuit pile la veille touche la date (borne ouverte perdue)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 17 · en échec 2
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une période qui finit à minuit pile LA VEILLE, ou qui commence à minuit pile le
+         ↳ AssertionError: expected [ { id: 'veille', …(2) } ] to deeply equal []
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une soirée qui FINIT À 02:00 : le blocage de la journée SUIVANTE touche la da
+         ↳ AssertionError: expected [ 'veille', 'lendemain' ] to deeply equal [ 'lendemain' ]
+■ P-6. ⛔ une période qui COMMENCE à la fin de l'enveloppe touche la date (borne ouverte perdue)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 17 · en échec 2
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une période qui finit à minuit pile LA VEILLE, ou qui commence à minuit pile le
+         ↳ AssertionError: expected [ { id: 'lendemain', …(2) } ] to deeply equal []
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > le lendemain après la fin de la soirée (02:00 pile) : ne touche plus
+         ↳ AssertionError: expected [ 'apres', 'pendant' ] to deeply equal [ 'pendant' ]
+■ P-7. ⛔ toute période touche toute date (le filtre ne filtre plus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 16 · en échec 3
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une période qui finit à minuit pile LA VEILLE, ou qui commence à minuit pile le
+         ↳ AssertionError: expected [ { id: 'veille', …(2) }, …(1) ] to deeply equal []
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une soirée qui FINIT À 02:00 : le blocage de la journée SUIVANTE touche la da
+         ↳ AssertionError: expected [ 'veille', 'lendemain' ] to deeply equal [ 'lendemain' ]
+      FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > le lendemain après la fin de la soirée (02:00 pile) : ne touche plus
+         ↳ AssertionError: expected [ 'apres', 'pendant' ] to deeply equal [ 'pendant' ]
+■ P-8. ⛔ une journée exacte ne la couvre plus (borne de début stricte)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [pur] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/venues/block-day.spec.ts > coversWholeDay — la journée civile ENTIÈRE, bornes comprises > exactement la journée
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ P-9. ⛔ une journée exacte ne la couvre plus (borne de fin stricte)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [pur] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/venues/block-day.spec.ts > coversWholeDay — la journée civile ENTIÈRE, bornes comprises > exactement la journée
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ P-10. ⛔ une journée exacte DÉPASSE la journée (borne de début)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/venues/block-day.spec.ts > exceedsDay — la période dépasse-t-elle la journée choisie ? > exactement la journée
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ P-11. ⛔ une journée exacte DÉPASSE la journée (borne de fin)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/venues/block-day.spec.ts > exceedsDay — la période dépasse-t-elle la journée choisie ? > exactement la journée
+         ↳ AssertionError: expected true to be false // Object.is equality
+✗ A-1. ⛔ le motif vide part en chaîne vide au lieu de `null`
+   MUTATION NON POSÉE : ancre 1→0, marqueur 1→1 (attendu 1→0 et 1→2, genre substitution)
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 53 cible(s) jouée(s) sur 57, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+code 2
+empreinte du harnais (sha256) : 13759dab0abf95e85a0f0a37339b5b2a387238319ee67680f3eb8cd0f54489a7  (neutralize-r65.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, depuis `28dc35d`) :
+  contrôle R-1 ✓ 22 fichier(s) modifié(s) ou nouveau(x) depuis `28dc35d` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 57 déclarées · 42 jouées · 4 non jouée(s) (sans --int) · 3 mesure(s) distincte(s) · 7 fichier(s) muté(s)
+  pré-vol a3 : code 0 · passés 12 · en échec 0
+  pré-vol panneau : code 0 · passés 31 · en échec 0
+  pré-vol section : code 0 · passés 10 · en échec 0
+■ A-1. ⛔ le motif vide part en chaîne vide au lieu de `null`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 27 · en échec 4
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'v1', { …(3) } ]
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'v1', { …(3) } ]
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'v1', { …(3) } ]
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et «
+         ↳ AssertionError: expected { startsAt: '2026-08-15T00:00', …(2) } to deeply equal { startsAt: '2026-08-15T00:00', …(2) }
+■ A-2. ⛔ une création réussie ne rappelle plus l'appelant
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 27 · en échec 4
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et «
+         ↳ AssertionError: le formulaire de « Ma salle » ne se referme pas après un blocage réussi: expected null not to be null
+■ A-3. ⛔ la période créée n'entre pas dans la liste affichée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 26 · en échec 5
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et «
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affich
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected null not to be null
+■ A-4. ⛔ la période levée reste dans la liste affichée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 27 · en échec 4
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Ma salle », sur le crochet commun, lève toujours une période : la r
+         ↳ AssertionError: la période levée reste listée dans « Ma salle »: expected null not to be null
+■ A-5. ⛔ une levée réussie ne rappelle plus l'appelant
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 28 · en échec 3
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ A-6. ⛔ une levée refusée ne referme plus la boîte (le rappel de fin manque dans le refus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 30 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le r
+         ↳ AssertionError: expected <div class="dialog-panel" …(4)>…(3)</div> to be null
+■ A-7. ⛔ un refus de création n'affiche rien
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 28 · en échec 3
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSERVÉ : 409 « cette périod
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la création : l
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à la création : le texte d
+         ↳ AssertionError: expected null not to be null
+■ A-8. ⛔ une lecture en échec n'affiche rien
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 30 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE des blocages du jour en é
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ A-9. ⛔ la garde de forme d'une liste du réseau disparaît (D120)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [a3] code 1 · ROUGE — passés 10 · en échec 2
+      FAIL  src/venues/a3-unexpected-responses.test.tsx > A3 — BlocksSection face à une réponse inattendue (D120) > survit à : undefined
+         ↳ TypeError: Cannot read properties of undefined (reading 'length')
+      FAIL  src/venues/a3-unexpected-responses.test.tsx > A3 — BlocksSection face à une réponse inattendue (D120) > survit à : chaîne (HTML d'un proxy)
+         ↳ TestingLibraryElementError: Unable to find an accessible element with the role "heading"
+      FAIL  src/venues/a3-unexpected-responses.test.tsx > A3 — BlocksSection face à une réponse inattendue (D120) > survit à : chaîne (HTML d'un proxy)
+         ↳ Error: 1 avertissement(s) de console dans un fichier NON exempté.
+■ A-10. ⛔ le brouillon par défaut n'est plus « journées entières »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 27 · en échec 4
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'v1', { …(3) } ]
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'v1', { …(3) } ]
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected "spy" to be called with arguments: [ 'v1', { …(3) } ]
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et «
+         ↳ AssertionError: expected { startsAt: '2026-08-15T08:00', …(2) } to deeply equal { startsAt: '2026-08-15T00:00', …(2) }
+■ A-11. ⛔ une période de journées entières ne se relit plus « du 3 au 10 »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [section] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  src/venues/blocks-section.test.tsx > Volet blocages — relecture symétrique > un blocage de journées entières se relit « du 3 au 10 », pas « au 11 »
+         ↳ AssertionError: expected 'du 2027-08-03 00:00 au 2027-08-11 00:…' to contain '2027-08-10'
+   [panneau] code 1 · ROUGE — passés 26 · en échec 5
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloqu
+         ↳ AssertionError: expected 'du 2026-08-20 00:00 au 2026-08-25 00:…' to contain 'du 2026-08-20 au 2026-08-24'
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période no
+         ↳ AssertionError: expected null not to be null
+■ A-12. ⛔ une journée seule se relit « du X au X »
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [panneau] code 1 · ROUGE — passés 28 · en échec 3
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected null not to be null
+■ C-1. ⛔ « Bloquer cette date » est offert sur un jour déjà bloqué en entier
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 23 · en échec 8
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloqu
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloq
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ C-2. ⛔ le geste est offert AVANT la fin de la lecture
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 29 · en échec 2
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Cha
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloq
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ C-3. ⛔ « Bloquer cette date » ne suit plus la ligne de l'agenda (écrire)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 0 · VERT — passés 31 · en échec 0
+■ C-4. ⛔ « Débloquer » ne suit plus la ligne de l'agenda (écrire)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 30 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'a
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ C-5. ⛔ la confirmation d'une période plus large garde le texte d'une journée seule
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 30 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période no
+         ↳ AssertionError: expected null not to be null
+■ C-6. ⛔ la confirmation d'une journée seule dit « période plus large »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 27 · en échec 4
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période no
+         ↳ AssertionError: expected null not to be null
+✗ C-7. ⛔ le panneau liste TOUS les blocages reçus, pas ceux qui touchent la date
+   MUTATION NON POSÉE : ancre 1→0, marqueur 17→16 (attendu 1→0 et 17→18, genre substitution)
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 42 cible(s) jouée(s) sur 57, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+empreinte du harnais (sha256) : d56ac21afaad60e925cb80fa8c530f00c4932227c32f224de4615ace13827856  (neutralize-r65.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, depuis `28dc35d`) :
+  contrôle R-1 ✓ 22 fichier(s) modifié(s) ou nouveau(x) depuis `28dc35d` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 57 déclarées · 26 jouées · 4 non jouée(s) (sans --int) · 2 mesure(s) distincte(s) · 7 fichier(s) muté(s)
+  pré-vol panneau : code 0 · passés 35 · en échec 0
+  pré-vol section : code 0 · passés 10 · en échec 0
+■ A-9. ⛔ la garde de forme d'une liste du réseau disparaît (D120)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 31 · en échec 4
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ AssertionError: expected <p class="field-hint"></p> to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste r
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ Error: 2 avertissement(s) de console dans un fichier NON exempté.
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste r
+         ↳ Error: 2 avertissement(s) de console dans un fichier NON exempté.
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste
+         ↳ Error: 2 avertissement(s) de console dans un fichier NON exempté.
+■ C-3. ⛔ « Bloquer cette date » ne suit plus la ligne de l'agenda (écrire)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'a
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ C-7. ⛔ le panneau liste TOUS les blocages reçus, pas ceux qui touchent la date
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 33 · en échec 2
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bl
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Cha
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ C-8. ⛔ « Bloquer cette date » ne relit plus la disponibilité
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 32 · en échec 3
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected 1 to be greater than 1
+■ C-9. ⛔ « Débloquer » ne relit plus la disponibilité
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 32 · en échec 3
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ C-10. ⛔ la boîte de levée ne se referme plus après un refus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le r
+         ↳ AssertionError: expected <div class="dialog-panel" …(4)>…(3)</div> to be null
+■ C-11. ⛔ la phrase d'invite est la même quand la table refuse d'écrire l'agenda
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'a
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ C-12. ⛔ l'attente de la lecture ne se dit pas
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 33 · en échec 2
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Cha
+         ↳ AssertionError: le panneau du nouveau jour ne dit pas « Chargement… » : il garde l'état du jour d'avant: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloq
+         ↳ AssertionError: LE PANNEAU n'affiche pas « Chargement des périodes bloquées… » pendant la lecture: expected null not to be null
+■ C-13. ⛔ le panneau n'est plus une région nommée « Périodes bloquées »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 6 · en échec 29
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et «
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « a
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > le panneau charge les blocages de LA date choisie (une fenêtre d'un j
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloqu
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période no
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une plage HORAIRE du jour : « Bloquer cette date » ET « Débloquer » (le jour n'est pas 
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soir
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bl
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Cha
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affich
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSERVÉ : 409 « cette périod
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la création : l
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à la création : le texte d
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le r
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE des blocages du jour en é
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste r
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la vraie table : l'indice « 
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'a
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+■ C-14. ⛔ « aucune période bloquée ce jour » ne se dit pas
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 27 · en échec 8
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « a
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bl
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste r
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ V-1. ⛔ S-349 — le geste est actif par défaut (le parcours « Nouvelle réservation » l'aurait)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ S-349 — le parcours « Nouvelle réservation » n'offre PAS le geste > au choix de la date d'un devis : ni « Bloquer cette date », ni « Débloquer », ni l
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ V-2. ⛔ S-350 — un rechargement remet le jour choisi à zéro
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 32 · en échec 3
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected null not to be null
+■ V-3. ⛔ S-350 — le rechargement n'est plus une dépendance de la lecture
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 29 · en échec 6
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ V-4. ⛔ le panneau ne sait plus faire relire la disponibilité
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 29 · en échec 6
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ V-5. ⛔ le panneau ignore la fin du dernier créneau (minuit franchi)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soir
+         ↳ TestingLibraryElementError: Unable to find an accessible element with the role "list"
+■ V-6. ⛔ le panneau garde l'état d'un jour à l'autre (plus de clé par jour)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Cha
+         ↳ AssertionError: le panneau du nouveau jour ne dit pas « Chargement… » : il garde l'état du jour d'avant: expected null not to be null
+■ V-7. ⛔ la phrase d'invite ne se dit jamais
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la vraie table : l'indice « 
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ V-8. ⛔ S-349 — le panneau est monté sans le paramètre `blocking`
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ S-349 — le parcours « Nouvelle réservation » n'offre PAS le geste > au choix de la date d'un devis : ni « Bloquer cette date », ni « Débloquer », ni l
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ V-9. ⛔ la page « Calendrier » n'active plus le geste
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 5 · en échec 30
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveu
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloq
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et «
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « a
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée lib
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > le panneau charge les blocages de LA date choisie (une fenêtre d'un j
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloqu
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période no
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une plage HORAIRE du jour : « Bloquer cette date » ET « Débloquer » (le jour n'est pas 
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soir
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bl
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Cha
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affich
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSERVÉ : 409 « cette périod
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la création : l
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à la création : le texte d
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le r
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE des blocages du jour en é
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste r
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloq
+         ↳ AssertionError: LE PANNEAU n'affiche pas « Chargement des périodes bloquées… » pendant la lecture: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la vraie table : l'indice « 
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'a
+         ↳ AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+✗ S-1. ⛔ le formulaire de « Ma salle » ne se referme plus après un blocage
+   MUTATION NON POSÉE : ancre 1→0, marqueur 1→1 (attendu 1→0 et 1→2, genre substitution)
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 26 cible(s) jouée(s) sur 57, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+empreinte du harnais (sha256) : bddc23d63772f07115250d72f03ddd23d28fbdaa2ec68d9ba32a054dd0b24894  (neutralize-r65.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, depuis `28dc35d`) :
+  contrôle R-1 ✓ 24 fichier(s) modifié(s) ou nouveau(x) depuis `28dc35d` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 57 déclarées · 8 jouées · 4 non jouée(s) (sans --int) · 2 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol panneau : code 0 · passés 35 · en échec 0
+  pré-vol section : code 0 · passés 10 · en échec 0
+■ V-5. ⛔ le panneau ignore la fin du dernier créneau (minuit franchi)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soir
+         ↳ AssertionError: LA LISTE des périodes n'est pas dans le panneau: expected null not to be null
+■ S-1. ⛔ le formulaire de « Ma salle » ne se referme plus après un blocage
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [section] code 0 · VERT — passés 10 · en échec 0
+■ S-2. ⛔ la boîte de levée de « Ma salle » ne se referme plus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [section] code 0 · VERT — passés 10 · en échec 0
+■ K-1. ⛔ « Bloquer cette date » n'est plus le mot de Ko
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > « Bloquer cette date » et « Débloquer » sont les mots écrits par Ko (1 c
+         ↳ AssertionError: expected 'Bloquer' to be 'Bloquer cette date' // Object.is equality
+■ K-2. ⛔ la phrase de lecture redit « les blocages se posent depuis la fiche » (FR)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > ⛔ la phrase de lecture ne dit plus que « les blocages se posent depuis l
+         ↳ AssertionError: expected 'Vue de lecture. Les blocages se posen…' not to match /blocage/i
+■ K-3. ⛔ la phrase de lecture redit « فترات الحجب من صفحة القاعة » (AR)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > ⛔ la phrase de lecture ne dit plus que « les blocages se posent depuis l
+         ↳ AssertionError: expected 'عرض للقراءة فقط. تُضاف فترات الحجب من…' not to contain 'الحجب'
+■ K-4. ⛔ la clé arabe de l'invite disparaît (clé renommée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > « Bloquer cette date » et « Débloquer » sont les mots écrits par Ko (1 c
+         ↳ AssertionError: ar.venue.ui.calendar.blockHint: expected 'undefined' to be 'string' // Object.is equality
+■ K-5. ⛔ le gabarit de la confirmation d'une période plus large perd son `{range}`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période no
+         ↳ AssertionError: expected 'Lever ce blocage ?Ce blocage couvre {…' to contain 'du 2026-08-20 au 2026-08-24'
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 8 cible(s) jouée(s) sur 57, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+empreinte du harnais (sha256) : 14cf2603a94ffd99f394474d082b638bf72dee082180af0c93f58077bf08002e  (neutralize-r65.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, depuis `28dc35d`) :
+  contrôle R-1 ✓ 24 fichier(s) modifié(s) ou nouveau(x) depuis `28dc35d` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 57 déclarées · 2 jouées · 4 non jouée(s) (sans --int) · 1 mesure(s) distincte(s) · 1 fichier(s) muté(s)
+  pré-vol panneau : code 0 · passés 35 · en échec 0
+■ S-1. ⛔ le formulaire de « Ma salle » ne se referme plus après un blocage
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et «
+         ↳ AssertionError: le formulaire de « Ma salle » ne se referme pas après un blocage réussi: expected null not to be null
+■ S-2. ⛔ la boîte de levée de « Ma salle » ne se referme plus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [panneau] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Ma salle », sur le crochet commun, lève toujours une période : la r
+         ↳ AssertionError: expected <div class="dialog-panel" …(4)>…(3)</div> to be null
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 2 cible(s) jouée(s) sur 57, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+empreinte du harnais (sha256) : 14cf2603a94ffd99f394474d082b638bf72dee082180af0c93f58077bf08002e  (neutralize-r65.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, depuis `28dc35d`) :
+  contrôle R-1 ✓ 25 fichier(s) modifié(s) ou nouveau(x) depuis `28dc35d` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 57 déclarées · 4 jouées · 0 non jouée(s) (sans --int) · 1 mesure(s) distincte(s) · 3 fichier(s) muté(s)
+  pré-vol e2e-r65 : code 0 · ok 4 · x 0
+■ X-1. ⛔ (navigateur) la page « Calendrier » n'active plus le geste
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r65] code 1 · ROUGE — ok 0 · x 4
+■ X-2. ⛔ (navigateur) le blocage ne fait plus relire la disponibilité : le jour ne se lit plus « Bloqué »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r65] code 1 · ROUGE — ok 1 · x 3
+■ X-3. ⛔ (navigateur) la levée ne fait plus relire la disponibilité : le jour reste « Bloqué »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r65] code 1 · ROUGE — ok 2 · x 2
+■ X-4. ⛔ (navigateur) « Bloquer cette date » reste offert sur un jour déjà bloqué
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r65] code 1 · ROUGE — ok 1 · x 3
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 4 cible(s) jouée(s) sur 57, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
