@@ -1,0 +1,338 @@
+# D360 — pièce « D363 — journal S-1-panneau.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 338 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 16847 octets, sha256 1b2df4d82daa21a4e30665f1069855c10696920a1ad6fb49e0ad70cdeb3d6359.
+⛔ PIÈCE MASQUÉE — D363 — journal S-1-panneau.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 16060 octets, sha256 5b1ecb05f046a825ba69ae8b0518ab5be3d3ee780d13991a61c8dbc0543502e2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0328ddd2275be2705476dced256d9e32b78c510114db76561c9de70aea1f4a63  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/calendar-day-blocks.test.tsx (35 tests | 1 failed) 11378ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »  407ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  370ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  421ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » 266ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  396ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  404ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » 243ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  383ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  424ms
+   × ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et « Bloquer cette date » du Calendrier envoient la même chose 1656ms
+     → le formulaire de « Ma salle » ne se referme pas après un blocage réussi: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section
+        aria-labelledby="_r_11_-title"
+        class="panel"
+      >
+        <h2
+          class="panel-title"
+          id="_r_11_-title"
+        >
+          Périodes bloquées
+        </h2>
+        <p
+          class="field-hint"
+        >
+          Fermez votre salle pour des congés ou des travaux. Une période contenant une réservation confirmée ne peut pas être bloquée.
+        </p>
+        <p
+          class="field-hint"
+        >
+          Périodes affichées : du 2026-08-10 au 2026-11-09.
+        </p>
+        <ul
+          aria-label="Périodes bloquées"
+          class="block-list"
+        >
+          <li
+            class="block-row"
+          >
+            <span
+              class="block-range"
+            >
+              2026-08-15
+            </span>
+            <button
+              class="btn btn-danger"
+              type="button"
+            >
+              Lever le blocage
+            </button>
+          </li>
+        </ul>
+        <div
+          class="block-form"
+        >
+          <label
+            class="check"
+          >
+            <input
+              checked=""
+              type="checkbox"
+            />
+            Journées entières
+          </label>
+          <div
+            class="field"
+          >
+            <label
+              for="_r_11_-startDate"
+            >
+              Du
+            </label>
+            <input
+              id="_r_11_-startDate"
+              type="date"
+              value="2026-08-10"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <label
+              for="_r_11_-endDate"
+            >
+              Au
+            </label>
+            <input
+              id="_r_11_-endDate"
+              type="date"
+              value="2026-08-10"
+            />
+            <p
+              class="field-hint"
+            >
+              Le dernier jour saisi est inclus dans le blocage.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <label
+              for="_r_11_-reason"
+            >
+              Motif (facultatif)
+            </label>
+            <input
+              id="_r_11_-reason"
+              value=""
+            />
+          </div>
+          <div
+            class="slot-actions"
+          >
+            <button
+              class="btn btn-primary"
+              type="button"
+            >
+              Bloquer
+            </button>
+            <button
+              class="btn"
+              type="button"
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Ma salle », sur le crochet commun, lève toujours une période : la route est appelée, la boîte se ferme, la période disparaît 158ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > le panneau charge les blocages de LA date choisie (une fenêtre d'un jour) 231ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloquer », et PAS « Bloquer cette date » 269ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période nommée) ; une journée seule garde le texte de « Ma salle »  506ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une plage HORAIRE du jour : « Bloquer cette date » ET « Débloquer » (le jour n'est pas bloqué en entier) 244ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soirée finit à 02:00, avec « Débloquer » — et ce jour se lit « Bloqué » 280ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bloquée ce jour », « Bloquer cette date » offert 251ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Chargement… »), il ne garde ni la période ni le geste du jour d'avant  383ms
+   ✓ ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affiche « Disponible »  419ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSERVÉ : 409 « cette période contient une réservation confirmée » ; rien n'est ajouté ; le geste reste offert  314ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la création : le texte du REFUS, pas celui de la panne 286ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à la création : le texte de la PANNE, pas celui du refus 275ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le refus s'affiche, la boîte se ferme, la période reste là  303ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE des blocages du jour en échec : l'erreur se dit, et le geste reste offert (comme dans « Ma salle ») 241ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 265ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 273ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 253ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 269ms
+   ✓ ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloquer cette date » ni « Débloquer »  320ms
+   ✓ ⛔ S-349 — le parcours « Nouvelle réservation » n'offre PAS le geste > au choix de la date d'un devis : ni « Bloquer cette date », ni « Débloquer », ni la liste des périodes bloquées, aucune lecture des blocages 273ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la vraie table : l'indice « choisissez un jour… le bloquer ou le débloquer », et les deux gestes avec une plage horaire du jour 242ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'agenda : ni « Bloquer cette date » ni « Débloquer » ; la période reste LISIBLE ; l'indice devient la phrase de lecture 281ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse même de LIRE l'agenda : le Calendrier est un écran fermé (le refus d'écran de D362), le geste n'existe pas 67ms
+   ✓ les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > « Bloquer cette date » et « Débloquer » sont les mots écrits par Ko (1 c) ; l'arabe a les mêmes clés 0ms
+   ✓ les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > ⛔ la phrase de lecture ne dit plus que « les blocages se posent depuis la fiche de la salle » (faux dès que le Calendrier bloque) 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  15:16:43
+   Duration  13.80s (transform 730ms, setup 116ms, collect 1.37s, tests 11.38s, environment 543ms, prepare 149ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/calendar-day-blocks.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et « Bloquer cette date » du Calendrier envoient la même chose
+AssertionError: le formulaire de « Ma salle » ne se referme pas après un blocage réussi: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section
+        aria-labelledby="_r_11_-title"
+        class="panel"
+      >
+        <h2
+          class="panel-title"
+          id="_r_11_-title"
+        >
+          Périodes bloquées
+        </h2>
+        <p
+          class="field-hint"
+        >
+          Fermez votre salle pour des congés ou des travaux. Une période contenant une réservation confirmée ne peut pas être bloquée.
+        </p>
+        <p
+          class="field-hint"
+        >
+          Périodes affichées : du 2026-08-10 au 2026-11-09.
+        </p>
+        <ul
+          aria-label="Périodes bloquées"
+          class="block-list"
+        >
+          <li
+            class="block-row"
+          >
+            <span
+              class="block-range"
+            >
+              2026-08-15
+            </span>
+            <button
+              class="btn btn-danger"
+              type="button"
+            >
+              Lever le blocage
+            </button>
+          </li>
+        </ul>
+        <div
+          class="block-form"
+        >
+          <label
+            class="check"
+          >
+            <input
+              checked=""
+              type="checkbox"
+            />
+            Journées entières
+          </label>
+          <div
+            class="field"
+          >
+            <label
+              for="_r_11_-startDate"
+            >
+              Du
+            </label>
+            <input
+              id="_r_11_-startDate"
+              type="date"
+              value="2026-08-10"
+            />
+          </div>
+          <div
+            class="field"
+          >
+            <label
+              for="_r_11_-endDate"
+            >
+              Au
+            </label>
+            <input
+              id="_r_11_-endDate"
+              type="date"
+              value="2026-08-10"
+            />
+            <p
+              class="field-hint"
+            >
+              Le dernier jour saisi est inclus dans le blocage.
+            </p>
+          </div>
+          <div
+            class="field"
+          >
+            <label
+              for="_r_11_-reason"
+            >
+              Motif (facultatif)
+            </label>
+            <input
+              id="_r_11_-reason"
+              value=""
+            />
+          </div>
+          <div
+            class="slot-actions"
+          >
+            <button
+              class="btn btn-primary"
+              type="button"
+            >
+              Bloquer
+            </button>
+            <button
+              class="btn"
+              type="button"
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

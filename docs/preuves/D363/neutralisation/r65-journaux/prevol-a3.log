@@ -1,0 +1,21 @@
+# D360 — pièce « D363 — journal prevol-a3.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 21 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1456 octets, sha256 3489ddfae046023b91ffb41cb96ef1ea2ce442748566f99fe70858404c6627c8.
+⛔ PIÈCE MASQUÉE — D363 — journal prevol-a3.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 673 octets, sha256 51a1ceadf573139a46c3edaf1374540e4601af3a844585f9d310c0872371fe12. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 13759dab0abf95e85a0f0a37339b5b2a387238319ee67680f3eb8cd0f54489a7  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/a3-unexpected-responses.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/a3-unexpected-responses.test.tsx (12 tests) 315ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  14:29:05
+   Duration  5.82s (transform 1.68s, setup 301ms, collect 3.13s, tests 315ms, environment 1.24s, prepare 226ms)
+
+

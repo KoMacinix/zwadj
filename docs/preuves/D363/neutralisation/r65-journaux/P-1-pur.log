@@ -1,0 +1,60 @@
+# D360 — pièce « D363 — journal P-1-pur.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 60 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5308 octets, sha256 1e4ac02be4f6506e816507f20ec3ad509697c185909821fb696e9485b4b97d8b.
+⛔ PIÈCE MASQUÉE — D363 — journal P-1-pur.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4526 octets, sha256 61484954f1c07542128225fceb9efdd286e546cd0c79dcbb92d2718e5b159dae. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0328ddd2275be2705476dced256d9e32b78c510114db76561c9de70aea1f4a63  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/venues/block-day.spec.ts (19 tests | 1 failed) 9ms
+   × dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > sans créneau, ou avec des créneaux qui finissent avant minuit : la fin de la journée civile 6ms
+     → expected '2026-08-15T00:00' to be '2026-08-16T00:00' // Object.is equality
+   ✓ dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > une soirée qui finit à 02:00 : le lendemain à 02:00 0ms
+   ✓ dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > le plafond d'un créneau (48 h) : le surlendemain à minuit — et le passage de fin de mois 0ms
+   ✓ blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une journée entière de la date, une plage horaire de la date, une période qui l'enjambe : touchent 0ms
+   ✓ blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une période qui finit à minuit pile LA VEILLE, ou qui commence à minuit pile le LENDEMAIN (sans soirée de nuit) : ne touche pas 0ms
+   ✓ blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une soirée qui FINIT À 02:00 : le blocage de la journée SUIVANTE touche la date (sa fin est recouverte), pas celui de la veille 0ms
+   ✓ blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > le lendemain après la fin de la soirée (02:00 pile) : ne touche plus 0ms
+   ✓ blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > garde l'ORDRE reçu et ne modifie pas la liste donnée 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > exactement la journée 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > une période plus large des deux côtés 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > commence en retard (08:00) 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > finit tôt (18:00) 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > la journée d'avant 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > la nuit d'avant à la nuit d'après, sans couvrir minuit à minuit 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > exactement la journée 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > une plage horaire de la journée 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > une soirée qui finit le lendemain à 02:00 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > du 3 au 24 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > commence la veille 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  15:05:47
+   Duration  1.08s (transform 154ms, setup 111ms, collect 198ms, tests 9ms, environment 473ms, prepare 109ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/block-day.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/block-day.spec.ts > dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > sans créneau, ou avec des créneaux qui finissent avant minuit : la fin de la journée civile
+AssertionError: expected '2026-08-15T00:00' to be '2026-08-16T00:00' // Object.is equality
+
+Expected: "2026-08-16T00:00"
+Received: "2026-08-15T00:00"
+
+ ❯ src/venues/block-day.spec.ts:15:45
+     13| describe("dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qu…
+     14|   it("sans créneau, ou avec des créneaux qui finissent avant minuit : …
+     15|     expect(dayEnvelopeEnd("2026-08-15", 0)).toBe("2026-08-16T00:00");
+       |                                             ^
+     16|     expect(dayEnvelopeEnd("2026-08-15", JOURNEE_FIN)).toBe("2026-08-16…
+     17|     expect(dayEnvelopeEnd("2026-08-15", 1440)).toBe("2026-08-16T00:00"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

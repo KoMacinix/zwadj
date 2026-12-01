@@ -1,0 +1,262 @@
+# D360 — pièce « D363 — campagne r64-e2e » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 262 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 22747 octets, sha256 ea7d0d5eb2d9a93c71491195f46114a0316f6b7149da5aa33ad02976f0952134.
+⛔ PIÈCE MASQUÉE — D363 — campagne r64-e2e. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 21988 octets, sha256 d3c98a6523ed30fe8363d4f4c8d395c5e6895dd33932aadb0b7a8186107afb47. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `1f55363`) :
+  contrôle R-2 ✓ 261 fichier(s) modifié(s) ou nouveau(x) depuis `1f55363` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 72 déclarées · 72 jouées · 0 non jouée(s) (sans --int) · 8 mesure(s) distincte(s) · 22 fichier(s) muté(s)
+  pré-vol catalogue : code 0 · passés 8 · en échec 0
+  pré-vol e2e-r64 : code 0 · ok 2 · x 0
+  pré-vol ecrans : code 0 · passés 30 · en échec 0
+  pré-vol etat : code 0 · passés 54 · en échec 0
+  pré-vol garde : code 0 · passés 8 · en échec 0
+  pré-vol gestes : code 0 · passés 20 · en échec 0
+  pré-vol refus : code 0 · passés 32 · en échec 0
+  pré-vol table : code 0 · passés 7 · en échec 0
+✓ T-1. ⛔ Q2 (a) — « Ma salle » se lit au lieu de s'écrire (l'employé la voit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [table] code 1 · passés 6 · en échec 1 · AssertionError: expected [ Array(5) ] to deeply equal [ Array(4) ]
+   [ecrans] code 1 · passés 25 · en échec 5 · AssertionError: expected [ 'Tableau de bord', 'Ma salle', …(3) ] to deeply equal [ 'Tableau de bord', 'Demandes', …(2) ]
+✓ T-2. ⛔ R-2 — le tableau de bord change de capacité (devis → salle)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [table] code 1 · passés 6 · en échec 1 · AssertionError: expected [ Array(3) ] to deeply equal [ Array(4) ]
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError: nav.dashboard (quotes.create): expected 'devis' to be 'salle' // Object.is equality
+✓ T-3. ⛔ Q2 (a) — « Paramètres » passe à une capacité que l'employé a (compte → agenda)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [table] code 1 · passés 6 · en échec 1 · AssertionError: expected [ 'menu.settings', …(4) ] to deeply equal [ Array(4) ]
+   [ecrans] code 1 · passés 28 · en échec 2 · AssertionError: expected [ 'Configuration du compte', …(3) ] to deeply equal [ 'Changer mon mot de passe', …(2) ]
+✓ T-4. ⛔ Q2 (a) — « Ajouter une salle » se lit au lieu de s'écrire
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [table] code 1 · passés 6 · en échec 1 · AssertionError: expected [ 'menu.addVenue', …(4) ] to deeply equal [ Array(4) ]
+   [ecrans] code 1 · passés 27 · en échec 3 · AssertionError: expected [ 'Nouvelle salle', …(3) ] to deeply equal [ 'Changer mon mot de passe', …(2) ]
+✓ T-5. ⛔ R-2 — une action DIVERGE du serveur : « Accepter » se juge par l'agenda
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError: bookings.accept (POST /pro/bookings/*/accept): expected 'demandes' to be 'agenda' // Object.is equality
+✓ T-6. ⛔ R-2 — une ligne RETIRÉE : « annuler un devis » n'a plus de ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError: expected [ 'quotes.cancel' ] to deeply equal []
+✓ T-7. ⛔ R-2 — un tarif jugé par la capacité de la salle
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError: venue.deletePricingRule (DELETE /venues/*/slot-templates/*/pricing-rules/*): expected 'prix' to be 'salle' // Object.is equa
+✓ T-8. ⛔ R-2 — le changement d'e-mail du compte n'a plus de ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError: expected [ 'account.changeEmail' ] to deeply equal []
+✓ T-9. ⛔ R-2 — l'entrée « Calendrier » diverge de la route qu'elle ouvre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError: nav.calendar (venue.availability): expected 'agenda' to be 'devis' // Object.is equality
+✓ T-10. ⛔ R-3 — couche éteinte, le compte commun ne voit plus rien
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [table] code 1 · passés 6 · en échec 1 · AssertionError: expected [ Array(46) ] to deeply equal []
+   [ecrans] code 1 · passés 26 · en échec 4 · AssertionError: expected [] to deeply equal [ 'Tableau de bord', 'Ma salle', …(3) ]
+✓ T-11. ⛔ un identifiant inconnu est ACCEPTÉ (fermé par défaut perdu)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [table] code 1 · passés 6 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ T-12. ⛔ le MODE de la ligne est ignoré (tout se juge en lecture)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [table] code 1 · passés 5 · en échec 2 · AssertionError: expected [ 'menu.addVenue', …(5) ] to deeply equal [ Array(4) ]
+   [ecrans] code 1 · passés 22 · en échec 8 · AssertionError: expected [ 'Tableau de bord', 'Ma salle', …(3) ] to deeply equal [ 'Tableau de bord', 'Demandes', …(2) ]
+✓ L-1. ⛔ S-342 — l'adoption ne retient pas le rôle du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 51 · en échec 3 · AssertionError: expected null to be 'EMPLOYEE' // Object.is equality
+   [ecrans] code 1 · passés 21 · en échec 9 · AssertionError: expected [ 'Tableau de bord', 'Ma salle', …(3) ] to deeply equal [ 'Tableau de bord', 'Demandes', …(2) ]
+✓ L-2. ⛔ S-342 — la couche éteinte garde le rôle d'avant
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 53 · en échec 1 · AssertionError: expected 'EMPLOYEE' to be null
+✓ L-3. ⛔ S-342 — sous le verrou le rôle se lit dans le membre (qui n'y est plus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected [ 'Tableau de bord', 'Ma salle', …(3) ] to deeply equal [ 'Tableau de bord', 'Demandes', …(2) ]
+✓ V-1. ⛔ R-3 — un geste refusé est rendu quand même
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 12 · en échec 8 · AssertionError: expected true to be false // Object.is equality
+✓ V-2. ⛔ S-341 — l'écran fermé monte sa page (la garde ne regarde que le tableau de bord)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 26 · en échec 4 · AssertionError: expected null not to be null
+✓ V-3. ⛔ S-341 — le retour au tableau de bord est offert même quand il est fermé (une boucle)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected <a class="btn btn-accent" …(2)></a> to be null
+✓ V-4. ⛔ S-341 — la page fermée est montée avec le refus (à la place de l'en-tête, qu'elle porte elle-même)
+   ancre 1→0 · marqueur 2→3 · genre substitution
+   [ecrans] code 1 · passés 26 · en échec 4 · AssertionError: expected <h1 …(1)></h1> to deeply equal null
+✓ R-1. ⛔ la page Compte sort de la garde d'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected null not to be null
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError:
+✓ R-2. ⛔ « Ma salle » (la liste) s'ouvre avec l'entrée du tableau de bord
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected null not to be null
+✓ R-3. ⛔ « Nouvelle salle » s'ouvre avec l'entrée des demandes
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected null not to be null
+✓ R-4. ⛔ l'assistant d'une salle s'ouvre avec l'entrée du calendrier
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected null not to be null
+✓ R-5. ⛔ le tableau de bord exige le compte : l'employé n'a plus d'écran d'accueil
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 27 · en échec 3 · AssertionError: expected [] to deeply equal [ 'Demandes', 'Calendrier', …(1) ]
+✓ N-1. ⛔ Q2 (a) — la navigation ne filtre plus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 28 · en échec 2 · AssertionError: expected [ 'Tableau de bord', 'Ma salle', …(3) ] to deeply equal [ 'Tableau de bord', 'Demandes', …(2) ]
+✓ N-2. ⛔ Q2 (a) — le panneau ne filtre plus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected [ 'Ma salle', 'Demandes', …(2) ] to deeply equal [ 'Demandes', 'Calendrier', …(1) ]
+✓ N-3. ⛔ Q2 (a) — le menu offre « Ajouter une salle » à tous
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected [ 'Nouvelle salle', …(3) ] to deeply equal [ 'Changer mon mot de passe', …(2) ]
+✓ N-4. ⛔ Q2 (a) — le menu offre « Paramètres » à tous
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected [ 'Configuration du compte', …(3) ] to deeply equal [ 'Changer mon mot de passe', …(2) ]
+✓ N-5. ⛔ Q2 (a) — sans salle, « Créer ma salle » est offert à tous
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected <a class="btn btn-accent" …(2)></a> to be null
+✓ N-6. ⛔ l'entrée « Ma salle » de la navigation se juge comme les demandes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 28 · en échec 2 · AssertionError: expected [ 'Tableau de bord', 'Ma salle', …(3) ] to deeply equal [ 'Tableau de bord', 'Demandes', …(2) ]
+✓ N-7. ⛔ l'entrée « Ma salle » du panneau se juge comme les demandes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [ecrans] code 1 · passés 29 · en échec 1 · AssertionError: expected [ 'Ma salle', 'Demandes', …(2) ] to deeply equal [ 'Demandes', 'Calendrier', …(1) ]
+✓ G-1. ⛔ « Continuer » (la recherche de la fiche) ne suit plus la ligne des clients
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-2. ⛔ « Bloquer la date » ne suit plus la ligne des demandes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected <button type="button" …(1)></button> to be null
+✓ G-3. ⛔ « Accepter » ne suit plus la table
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-4. ⛔ « Refuser » ne suit plus la table
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-5. ⛔ « Annuler la réservation » ne suit plus la table
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-6. ⛔ « Annuler le rendez-vous » ne suit plus la table
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-7. ⛔ les blocages de dates ne suivent plus la ligne de l'agenda
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-8. ⛔ les prestations ne suivent plus leur ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-9. ⛔ les tarifs d'un créneau ne suivent plus la ligne des prix
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-10. ⛔ le lien « Calendrier » de l'assistant ne suit plus la ligne de l'agenda
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gestes] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ F-1. ⛔ R-4 — la règle unique rend toujours le message de panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 24 · en échec 8 · AssertionError: expected null not to be null
+✓ F-2. ⛔ R-4 — aucune erreur n'est reconnue comme un refus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 16 · en échec 16 · AssertionError: expected null not to be null
+✓ F-3. ⛔ R-4 — une PANNE se lit comme un refus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 24 · en échec 8 · AssertionError: expected null not to be null
+✓ F-4. ⛔ la disponibilité refusée dit « la mise à jour a échoué »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-5. ⛔ la suppression refusée depuis la liste se lit comme un échec
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-6. ⛔ la liste refusée se lit comme un chargement en échec
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-7. ⛔ le fournisseur des salles ne retient pas le refus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 30 · en échec 2 · AssertionError: expected null not to be null
+✓ F-8. ⛔ la portée de salle propose « Réessayer » sur un refus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-9. ⛔ la carte d'une salle lit un refus comme une lecture en panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-10. ⛔ l'étape « Publication » lit un refus comme une panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-11. ⛔ la lecture du refus de publication ne retient pas le refus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 30 · en échec 2 · AssertionError: expected null not to be null
+✓ F-12. ⛔ la suppression refusée depuis l'assistant se lit comme un échec
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-13. ⛔ la lecture refusée d'une salle se lit comme une panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-14. ⛔ l'ordre des photos refusé se lit comme une désynchronisation
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-15. ⛔ le rafraîchissement refusé de la galerie se lit comme une panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-16. ⛔ le compteur des visites refusé se lit « indisponible »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-17. ⛔ le compteur des demandes refusé se lit « indisponible »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-18. ⛔ le compteur refusé s'affiche avec la phrase de la panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-19. ⛔ la transformation refusée se lit « résumé indisponible »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-20. ⛔ le calendrier refusé se lit « n'a pas pu être chargé »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-21. ⛔ le catalogue refusé se lit comme un catalogue illisible
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-22. ⛔ la page Compte lit un refus comme un échec de lecture
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected null not to be null
+✓ F-23. ⛔ le refus d'« Accepter » s'efface quand la liste se relit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [refus] code 1 · passés 31 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ S-1. ⛔ une entrée de la navigation perd son `access`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError: shell/pro-nav.tsx : { to: REQUESTS_PATH,  label:: expected false to be true // Object.is equality
+✓ S-2. ⛔ une entrée du panneau perd son `access`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 1 · AssertionError: dashboard/dashboard-aside.tsx : { to: CALENDAR_PATH,  label:: expected false to be true // Object.is equality
+✓ C-1. ⛔ R-7 — une clé du refus manque en ARABE
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 5 · en échec 3 · AssertionError: expected [ 'staff.ui.denied.short' ] to deeply equal []
+✓ C-2. ⛔ R-7 — un texte du refus est recopié en français dans le catalogue arabe
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 6 · en échec 2 · AssertionError: expected 'Écran non disponible' not to be 'Écran non disponible' // Object.is equality
+✓ X-1. ⛔ Q2 (a) — dans le navigateur, la navigation ne filtre plus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r64] code 1 · ok 1 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toHaveCount(expected)
+✓ X-2. ⛔ S-341 — dans le navigateur, l'écran fermé monte sa page
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r64] code 1 · ok 1 · x 1 · Error: /salles
+✓ X-3. ⛔ Q2 (a) — dans le navigateur, le menu offre « Paramètres » à un employé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r64] code 1 · ok 1 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toHaveText(expected)
+✓ X-4. ⛔ R-3 — dans le navigateur, le Manager ne voit plus tout (le rôle retenu est celui d'un employé)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r64] code 1 · ok 1 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toHaveText(expected)
+  empreintes : 22 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+72 garde(s) mordue(s) sur 72 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 72 sur 72, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

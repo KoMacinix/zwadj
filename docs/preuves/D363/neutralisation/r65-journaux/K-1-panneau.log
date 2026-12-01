@@ -1,0 +1,79 @@
+# D360 — pièce « D363 — journal K-1-panneau.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 79 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10577 octets, sha256 98958402979723fc2935bf6f14d8e8cfc9ab869672159271acfdf6905e568af1.
+⛔ PIÈCE MASQUÉE — D363 — journal K-1-panneau.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 9791 octets, sha256 5544d4267704936a05511ca16cc46e53efadead23cb33c414dbf076b4938f7ee. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0328ddd2275be2705476dced256d9e32b78c510114db76561c9de70aea1f4a63  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/calendar-day-blocks.test.tsx (35 tests | 1 failed) 10341ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »  401ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  392ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  440ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » 258ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  386ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  426ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » 274ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  365ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  428ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et « Bloquer cette date » du Calendrier envoient la même chose  430ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Ma salle », sur le crochet commun, lève toujours une période : la route est appelée, la boîte se ferme, la période disparaît 182ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > le panneau charge les blocages de LA date choisie (une fenêtre d'un jour) 240ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloquer », et PAS « Bloquer cette date » 258ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période nommée) ; une journée seule garde le texte de « Ma salle »  514ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une plage HORAIRE du jour : « Bloquer cette date » ET « Débloquer » (le jour n'est pas bloqué en entier) 259ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soirée finit à 02:00, avec « Débloquer » — et ce jour se lit « Bloqué » 285ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bloquée ce jour », « Bloquer cette date » offert 293ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Chargement… »), il ne garde ni la période ni le geste du jour d'avant  355ms
+   ✓ ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affiche « Disponible »  395ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSERVÉ : 409 « cette période contient une réservation confirmée » ; rien n'est ajouté ; le geste reste offert  321ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la création : le texte du REFUS, pas celui de la panne 273ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à la création : le texte de la PANNE, pas celui du refus 289ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le refus s'affiche, la boîte se ferme, la période reste là  306ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE des blocages du jour en échec : l'erreur se dit, et le geste reste offert (comme dans « Ma salle ») 270ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 261ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 256ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 277ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 269ms
+   ✓ ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloquer cette date » ni « Débloquer »  315ms
+   ✓ ⛔ S-349 — le parcours « Nouvelle réservation » n'offre PAS le geste > au choix de la date d'un devis : ni « Bloquer cette date », ni « Débloquer », ni la liste des périodes bloquées, aucune lecture des blocages 299ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la vraie table : l'indice « choisissez un jour… le bloquer ou le débloquer », et les deux gestes avec une plage horaire du jour 267ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'agenda : ni « Bloquer cette date » ni « Débloquer » ; la période reste LISIBLE ; l'indice devient la phrase de lecture 266ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse même de LIRE l'agenda : le Calendrier est un écran fermé (le refus d'écran de D362), le geste n'existe pas 77ms
+   × les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > « Bloquer cette date » et « Débloquer » sont les mots écrits par Ko (1 c) ; l'arabe a les mêmes clés 10ms
+     → expected 'Bloquer' to be 'Bloquer cette date' // Object.is equality
+   ✓ les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > ⛔ la phrase de lecture ne dit plus que « les blocages se posent depuis la fiche de la salle » (faux dès que le Calendrier bloque) 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  15:17:13
+   Duration  12.57s (transform 730ms, setup 113ms, collect 1.38s, tests 10.34s, environment 468ms, prepare 84ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/calendar-day-blocks.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > « Bloquer cette date » et « Débloquer » sont les mots écrits par Ko (1 c) ; l'arabe a les mêmes clés
+AssertionError: expected 'Bloquer' to be 'Bloquer cette date' // Object.is equality
+
+Expected: "Bloquer cette date"
+Received: "Bloquer"
+
+ ❯ src/venues/calendar-day-blocks.test.tsx:503:27
+    501| describe("les textes (R-5) : les mots de Ko, et un texte de lecture qu…
+    502|   it("« Bloquer cette date » et « Débloquer » sont les mots écrits par…
+    503|     expect(NEUF.blockDay).toBe("Bloquer cette date");
+       |                           ^
+    504|     expect(NEUF.unblockDay).toBe("Débloquer");
+    505|     const ar = messages.ar.venue.ui.calendar as unknown as Record<stri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

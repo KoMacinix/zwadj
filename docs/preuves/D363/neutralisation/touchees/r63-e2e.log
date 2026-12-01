@@ -1,0 +1,135 @@
+# D360 — pièce « D363 — campagne r63-e2e » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 135 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 12702 octets, sha256 e4fff2b793c89afa541c1bda9b066d1b07112b01c2c595a300b24df89e2ed0ae.
+⛔ PIÈCE MASQUÉE — D363 — campagne r63-e2e. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 11943 octets, sha256 32356b3bcd0439e5111340c3585b1c5621b444fb6a06a1fb5341df52cc54991d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `588dfeb`) :
+  contrôle R-2 ✓ 379 fichier(s) modifié(s) ou nouveau(x) depuis `588dfeb` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 31 déclarées · 31 jouées · 0 non jouée(s) (sans --int) · 5 mesure(s) distincte(s) · 5 fichier(s) muté(s)
+  pré-vol catalogue : code 0 · passés 8 · en échec 0
+  pré-vol contexte : code 0 · passés 28 · en échec 0
+  pré-vol e2e-r63 : code 0 · ok 2 · x 0
+  pré-vol equipe : code 0 · passés 24 · en échec 0
+  pré-vol sources : code 0 · passés 41 · en échec 0
+✓ S-1. ⛔ S-337 — l'avertissement « cela ne se défait pas » n'est plus dans la carte AVANT tout geste (il n'apparaît qu'avec le formulaire)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ S-2. ⛔ S-337 — la boîte de confirmation ne redit plus l'avertissement
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ S-3. ⛔ P1 — envoyer le formulaire appelle K-14 DIRECTEMENT (aucune boîte de confirmation)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 9 · en échec 15 · AssertionError: expected null not to be null
+✓ S-4. ⛔ P1 — « Annuler » dans la boîte appelle K-14 quand même
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+✓ S-5. ⛔ S-334 — la porte s'ouvre à un e-mail qui n'est pas DIT vérifié (`!== false` au lieu de `=== true`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected null not to be null
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ S-6. ⛔ P1 — un e-mail NON vérifié reçoit le formulaire au lieu de la carte qui renvoie vers la section e-mail
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 22 · en échec 2 · AssertionError: expected null not to be null
+✓ S-7. ⛔ P1 — la carte « e-mail à vérifier » renvoie vers la MAUVAISE section
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected '#account-team' to be '#account-email' // Object.is equality
+✓ S-8. ⛔ ME-1, S-300 — le formulaire est ouvert d'office (des champs et des libellés de plus sur la page d'un pro qui ne s'en sert pas, S-333)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 6 · en échec 18 · AssertionError: expected <input id="_r_1_" …(4)></input> to be null
+✓ S-9. ⛔ la confirmation du mot de passe n'est plus vérifiée à l'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected null not to be null
+✓ S-10. ⛔ D147 — les règles du CONTRAT (`staffActivateSchema`) ne sont plus appliquées à l'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected null not to be null
+✓ S-11. ⛔ ME-10 — l'envoi n'est plus à vol unique (un second envoi pendant que K-14 est en vol en fait un second)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ S-12. ⛔ P-PIN — « Je l'ai noté » n'adopte plus le Manager (la couche reste « éteinte » à l'écran)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected 'off' to be 'active' // Object.is equality
+✓ S-13. ⛔ S-335 — quitter la section pendant que le PIN est affiché n'adopte plus le Manager
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected 'off' to be 'active' // Object.is equality
+✓ S-14. ⛔ ME-6 — un refus métier et une limite de débit se lisent comme une PANNE
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 19 · en échec 5 · AssertionError: expected null not to be null
+   [equipe#2] code 1 · passés 19 · en échec 5 · AssertionError: expected null not to be null
+✓ S-15. ⛔ P1 — un EMPLOYÉ voit la carte « équipe activée » (« ensuite, le Manager seulement »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected <h2 id="_r_39_"></h2> to be null
+✓ S-16. ⛔ P1 — la porte est offerte dans une autre phase qu'« éteinte » (un employé identifié la voit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected <h2 id="_r_3c_"></h2> to be null
+✓ S-17. ⛔ ME-1 — la section confie le PIN au fournisseur (`adopt` reçoit le secret avec le membre)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [equipe] code 1 · passés 21 · en échec 3 · AssertionError: expected null not to be null
+✓ P-1. ⛔ P1 — la section e-mail perd son ancre : la carte renvoie vers RIEN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected null not to be null
+✓ F-1. ⛔ ME-1 — le fournisseur ADOPTE le Manager dès la réponse de K-14 (avant que le PIN soit acquitté)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 26 · en échec 2 · AssertionError: expected 'active' to be 'off' // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ F-2. ⛔ ME-1 — le fournisseur LIT le PIN de la réponse de K-14
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · passés 39 · en échec 2 · AssertionError: staff/staff-layer-context.tsx lit .pin: expected true to be false // Object.is equality
+   [sources#2] code 1 · passés 39 · en échec 2 · AssertionError: expected false to be true // Object.is equality
+✓ F-3. ⛔ un 409 « déjà activée » ne relit plus K-17 (l'onglet ne voit pas que la couche est allumée ailleurs)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected 1 to be 2 // Object.is equality
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected 1 to be 2 // Object.is equality
+✓ F-4. ⛔ TOUT refus de K-14 relit K-17 (une relecture sans objet sur un 403, un 400, une panne)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ F-5. ⛔ LA-19 — pendant que le PIN de l'activation est à l'écran, une lecture de K-17 rouvre la garde (la retenue n'est plus posée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ C-1. ⛔ R-5 — une clé de l'activation manque en ARABE (la porte de parité)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 5 · en échec 3 · AssertionError: expected [ 'staff.ui.team.confirmCta' ] to deeply equal []
+✓ C-2. ⛔ R-5 — un texte de l'activation est recopié en français dans le catalogue arabe
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 6 · en échec 2 · AssertionError: expected 'Continuer' not to be 'Continuer' // Object.is equality
+✓ C-3. ⛔ R-5 — un paramètre de l'arabe ne correspond plus au français
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 7 · en échec 1 · AssertionError: expected [ '{nom}' ] to deeply equal [ '{name}' ]
+✓ C-4. ⛔ LC-16, ME-11 — le libellé du mot de passe du responsable devient celui du changement de mot de passe (deux champs du même nom sur la page)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [equipe] code 1 · passés 23 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ X-1. ⛔ P1 — dans le navigateur, la section « Équipe » n'est pas montée sur la page Compte
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r63] code 1 · ok 0 · x 2 · Error: Timed out 30000ms waiting for expect(locator).toHaveCount(expected)
+   [e2e-r63#2] code 1 · ok 0 · x 2 · Error: Timed out 30000ms waiting for expect(locator).toHaveCount(expected)
+✓ X-2. ⛔ P1 — dans le navigateur, envoyer le formulaire appelle K-14 sans confirmation
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r63] code 1 · ok 1 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+✓ X-3. ⛔ P-PIN — dans le navigateur, « Je l'ai noté » n'ouvre pas l'application comme le Manager
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r63] code 1 · ok 1 · x 1 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+✓ X-4. ⛔ P1 — dans le navigateur, un e-mail NON vérifié reçoit le formulaire
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r63] code 1 · ok 1 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+  empreintes : 5 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+31 garde(s) mordue(s) sur 31 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 31 sur 31, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

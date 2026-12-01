@@ -1,0 +1,44 @@
+# D360 — pièce « D363 — lancer-touchees.py (dix campagnes concernées, r38 par le lanceur) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 44 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3035 octets, sha256 7e3108922e8c36873811e2b27402b1900121a9d5bc0e282620ba8d512ce848e1.
+⛔ PIÈCE MASQUÉE — D363 — lancer-touchees.py (dix campagnes concernées, r38 par le lanceur). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2227 octets, sha256 f7f273623c03d2ac5d169ea5c2ca20fb29687a0322a8ebf799fead434b09164d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+39 fichier(s) modifié(s) depuis 28dc35d → 10 campagne(s) concernée(s) sur 79 ; campagnes sans fichier détecté : 0 []
+  · neutralize-adm2.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r33.py  (2 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r38.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-r39.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r58.py  (1 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+  · neutralize-r61.py  (2 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r62.py  (2 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r63.py  (2 fichier(s) en commun)  (à part, mode complet)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r64.py  (3 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/venues/venue-calendar.tsx
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r65.py  (8 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/venues/availability-blocks.ts
+      apps/pro/src/venues/block-time.ts
+      apps/pro/src/venues/blocks-section.tsx
+
+1 campagne(s) jouée(s) ici, en série (jamais en parallèle : chacune MUTE des fichiers sources) ; 9 jouée(s) à part.
+
+[1/1] neutralisation\neutralize-r38.py …
+    code 0 · 523 s · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+
+== BILAN : 1 campagne(s) examinée(s), durée 523 s ==
+  neutralize-r38.py                        code 0 · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+codes : 0 = 1 · 1 (muette) = 0 · 2 (pré-vol / erreur de script) = 0 · 3 (incomplète, cibles hors exécution) = 0 · autre = 0

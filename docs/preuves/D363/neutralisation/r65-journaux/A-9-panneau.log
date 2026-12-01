@@ -1,0 +1,1491 @@
+# D360 — pièce « D363 — journal A-9-panneau.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 62 occurrence(s) remplacée(s) sur 1491 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 61838 octets, sha256 d549080595e8f2234147fde5a7c5d157350399c0f951629cec2815240206014d.
+⛔ PIÈCE MASQUÉE — D363 — journal A-9-panneau.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 61051 octets, sha256 1059780d03b089d56ad5df4ddff96b72d7e917c1956d3189170a9fbf826b1e3a. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0328ddd2275be2705476dced256d9e32b78c510114db76561c9de70aea1f4a63  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/calendar-day-blocks.test.tsx (35 tests | 4 failed) 16266ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »  402ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  379ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  431ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » 261ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  399ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  427ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » 252ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  363ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  414ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et « Bloquer cette date » du Calendrier envoient la même chose  434ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Ma salle », sur le crochet commun, lève toujours une période : la route est appelée, la boîte se ferme, la période disparaît 188ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > le panneau charge les blocages de LA date choisie (une fenêtre d'un jour) 241ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloquer », et PAS « Bloquer cette date » 257ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période nommée) ; une journée seule garde le texte de « Ma salle »  537ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une plage HORAIRE du jour : « Bloquer cette date » ET « Débloquer » (le jour n'est pas bloqué en entier) 249ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soirée finit à 02:00, avec « Débloquer » — et ce jour se lit « Bloqué » 283ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bloquée ce jour », « Bloquer cette date » offert 268ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Chargement… »), il ne garde ni la période ni le geste du jour d'avant  354ms
+   ✓ ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affiche « Disponible »  434ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSERVÉ : 409 « cette période contient une réservation confirmée » ; rien n'est ajouté ; le geste reste offert  324ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la création : le texte du REFUS, pas celui de la panne 296ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à la création : le texte de la PANNE, pas celui du refus 286ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le refus s'affiche, la boîte se ferme, la période reste là 294ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE des blocages du jour en échec : l'erreur se dit, et le geste reste offert (comme dans « Ma salle ») 280ms
+   × ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 1745ms
+     → expected <p class="field-hint"></p> to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria...
+   × ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 1688ms
+     → LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/reservations"
+              >
+                Réservations
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <main
+          class="page"
+        >
+          <div
+            class="page-head"
+          >
+            <h1>
+              Calendrier de la salle
+            </h1>
+          </div>
+          <section
+            class="panel"
+            data-section-failed="true"
+          >
+            <h2>
+              Calendrier de la salle
+            </h2>
+            <p
+              class="field-error"
+              role="alert"
+            >
+              Cette section n'a pas pu s'afficher. Rechargez la page ; le reste de l'écran reste utilisable.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
+     → 2 avertissement(s) de console dans un fichier NON exempté.
+  · %o
+  · [section] Calendrier de la salle a échoué au rendu Cannot read properties of undefined (reading 'filter')
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   × ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 1708ms
+     → LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/reservations"
+              >
+                Réservations
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <main
+          class="page"
+        >
+          <div
+            class="page-head"
+          >
+            <h1>
+              Calendrier de la salle
+            </h1>
+          </div>
+          <section
+            class="panel"
+            data-section-failed="true"
+          >
+            <h2>
+              Calendrier de la salle
+            </h2>
+            <p
+              class="field-error"
+              role="alert"
+            >
+              Cette section n'a pas pu s'afficher. Rechargez la page ; le reste de l'écran reste utilisable.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
+     → 2 avertissement(s) de console dans un fichier NON exempté.
+  · %o
+  · [section] Calendrier de la salle a échoué au rendu blocks.filter is not a function
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   × ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 1696ms
+     → LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/reservations"
+              >
+                Réservations
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <main
+          class="page"
+        >
+          <div
+            class="page-head"
+          >
+            <h1>
+              Calendrier de la salle
+            </h1>
+          </div>
+          <section
+            class="panel"
+            data-section-failed="true"
+          >
+            <h2>
+              Calendrier de la salle
+            </h2>
+            <p
+              class="field-error"
+              role="alert"
+            >
+              Cette section n'a pas pu s'afficher. Rechargez la page ; le reste de l'écran reste utilisable.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
+     → 2 avertissement(s) de console dans un fichier NON exempté.
+  · %o
+  · [section] Calendrier de la salle a échoué au rendu blocks.filter is not a function
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloquer cette date » ni « Débloquer »  323ms
+   ✓ ⛔ S-349 — le parcours « Nouvelle réservation » n'offre PAS le geste > au choix de la date d'un devis : ni « Bloquer cette date », ni « Débloquer », ni la liste des périodes bloquées, aucune lecture des blocages  319ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la vraie table : l'indice « choisissez un jour… le bloquer ou le débloquer », et les deux gestes avec une plage horaire du jour  327ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'agenda : ni « Bloquer cette date » ni « Débloquer » ; la période reste LISIBLE ; l'indice devient la phrase de lecture  334ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse même de LIRE l'agenda : le Calendrier est un écran fermé (le refus d'écran de D362), le geste n'existe pas 68ms
+   ✓ les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > « Bloquer cette date » et « Débloquer » sont les mots écrits par Ko (1 c) ; l'arabe a les mêmes clés 1ms
+   ✓ les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > ⛔ la phrase de lecture ne dit plus que « les blocages se posent depuis la fiche de la salle » (faux dès que le Calendrier bloque) 0ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 31 passed (35)
+   Start at  15:08:30
+   Duration  18.52s (transform 730ms, setup 118ms, collect 1.39s, tests 16.27s, environment 459ms, prepare 81ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/calendar-day-blocks.test.tsx
+
+stderr | src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+TypeError: Cannot read properties of undefined (reading 'filter')
+    at blocksTouchingDay (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\block-time.ts:102:17)
+    at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:58
+    at updateMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:8795:19)
+    at Object.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:26484:18)
+    at process.env.NODE_ENV.exports.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react@19.2.7\node_modules\react\cjs\react.development.js:1251:34)
+    at CalendarDayBlocks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:20)
+    at Object.react_stack_bottom_frame (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:25904:20)
+    at renderWithHooks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:7662:22)
+    at updateFunctionComponent (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:10166:19)
+    at beginWork (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:11778:18) {
+  [stack]: [Getter/Setter],
+  [message]: "Cannot read properties of undefined (reading 'filter')"
+}
+
+The above error occurred in the <CalendarDayBlocks> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, SectionErrorBoundary.
+
+[section] Calendrier de la salle a échoué au rendu TypeError: Cannot read properties of undefined (reading 'filter')
+    at blocksTouchingDay (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\block-time.ts:102:17)
+    at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:58
+    at updateMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:8795:19)
+    at Object.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:26484:18)
+    at process.env.NODE_ENV.exports.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react@19.2.7\node_modules\react\cjs\react.development.js:1251:34)
+    at CalendarDayBlocks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:20)
+    at Object.react_stack_bottom_frame (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:25904:20)
+    at renderWithHooks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:7662:22)
+    at updateFunctionComponent (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:10166:19)
+    at beginWork (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:11778:18)
+
+stderr | src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+TypeError: blocks.filter is not a function
+    at blocksTouchingDay (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\block-time.ts:102:17)
+    at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:58
+    at updateMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:8795:19)
+    at Object.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:26484:18)
+    at process.env.NODE_ENV.exports.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react@19.2.7\node_modules\react\cjs\react.development.js:1251:34)
+    at CalendarDayBlocks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:20)
+    at Object.react_stack_bottom_frame (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:25904:20)
+    at renderWithHooks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:7662:22)
+    at updateFunctionComponent (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:10166:19)
+    at beginWork (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:11778:18) {
+  [stack]: [Getter/Setter],
+  [message]: 'blocks.filter is not a function'
+}
+
+The above error occurred in the <CalendarDayBlocks> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, SectionErrorBoundary.
+
+[section] Calendrier de la salle a échoué au rendu TypeError: blocks.filter is not a function
+    at blocksTouchingDay (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\block-time.ts:102:17)
+    at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:58
+    at updateMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:8795:19)
+    at Object.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:26484:18)
+    at process.env.NODE_ENV.exports.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react@19.2.7\node_modules\react\cjs\react.development.js:1251:34)
+    at CalendarDayBlocks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:20)
+    at Object.react_stack_bottom_frame (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:25904:20)
+    at renderWithHooks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:7662:22)
+    at updateFunctionComponent (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:10166:19)
+    at beginWork (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:11778:18)
+
+stderr | src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+TypeError: blocks.filter is not a function
+    at blocksTouchingDay (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\block-time.ts:102:17)
+    at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:58
+    at updateMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:8795:19)
+    at Object.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:26484:18)
+    at process.env.NODE_ENV.exports.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react@19.2.7\node_modules\react\cjs\react.development.js:1251:34)
+    at CalendarDayBlocks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:20)
+    at Object.react_stack_bottom_frame (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:25904:20)
+    at renderWithHooks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:7662:22)
+    at updateFunctionComponent (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:10166:19)
+    at beginWork (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:11778:18) {
+  [stack]: [Getter/Setter],
+  [message]: 'blocks.filter is not a function'
+}
+
+The above error occurred in the <CalendarDayBlocks> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, SectionErrorBoundary.
+
+[section] Calendrier de la salle a échoué au rendu TypeError: blocks.filter is not a function
+    at blocksTouchingDay (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\block-time.ts:102:17)
+    at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:58
+    at updateMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:8795:19)
+    at Object.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:26484:18)
+    at process.env.NODE_ENV.exports.useMemo (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react@19.2.7\node_modules\react\cjs\react.development.js:1251:34)
+    at CalendarDayBlocks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro\src\venues\calendar-day-blocks.tsx:45:20)
+    at Object.react_stack_bottom_frame (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:25904:20)
+    at renderWithHooks (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:7662:22)
+    at updateFunctionComponent (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:10166:19)
+    at beginWork (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\react-dom@19.2.7_react@19.2.7\node_modules\react-dom\cjs\react-dom-client.development.js:11778:18)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+AssertionError: expected <p class="field-hint"></p> to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria...
+
+- Expected: 
+null
+
++ Received: 
+<p
+  class="field-hint"
+>
+  Chargement des périodes bloquées…
+</p>
+
+ ❯ src/venues/calendar-day-blocks.test.tsx:145:61
+    143| async function panneauPret(): Promise<void> {
+    144|   await elementAttendu(() => screen.queryByRole("region", { name: B.se…
+    145|   await waitFor(() => expect(screen.queryByText(B.loading)).toBeNull()…
+       |                                                             ^
+    146|   await laisserPasser(30);
+    147| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+AssertionError: LE PANNEAU « Périodes bloquées » n'est pas affiché: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/reservations"
+              >
+                Réservations
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <main
+          class="page"
+        >
+          <div
+            class="page-head"
+          >
+            <h1>
+              Calendrier de la salle
+            </h1>
+          </div>
+          <section
+            class="panel"
+            data-section-failed="true"
+          >
+            <h2>
+              Calendrier de la salle
+            </h2>
+            <p
+              class="field-error"
+              role="alert"
+            >
+              Cette section n'a pas pu s'afficher. Rechargez la page ; le reste de l'écran reste utilisable.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+Error: 2 avertissement(s) de console dans un fichier NON exempté.
+  · %o
+  · [section] Calendrier de la salle a échoué au rendu Cannot read properties of undefined (reading 'filter')
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert
+Error: 2 avertissement(s) de console dans un fichier NON exempté.
+  · %o
+  · [section] Calendrier de la salle a échoué au rendu blocks.filter is not a function
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+

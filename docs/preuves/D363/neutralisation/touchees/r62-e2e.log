@@ -1,0 +1,264 @@
+# D360 — pièce « D363 — campagne r62-e2e » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 264 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 23736 octets, sha256 23bee8c0ed39c26b0e0fb080bf2efaecbd71f2e68ea42ea8cd5fcb3c422f33bf.
+⛔ PIÈCE MASQUÉE — D363 — campagne r62-e2e. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 22977 octets, sha256 12c3d9c3404fa5d1200417fb06c0905ee910ca8c0f499c55f9fd1c332ba5e2f4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `56f9f2e`) :
+  contrôle R-2 ✓ 566 fichier(s) modifié(s) ou nouveau(x) depuis `56f9f2e` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 69 déclarées · 69 jouées · 0 non jouée(s) (sans --int) · 9 mesure(s) distincte(s) · 8 fichier(s) muté(s)
+  pré-vol catalogue : code 0 · passés 8 · en échec 0
+  pré-vol contexte : code 0 · passés 28 · en échec 0
+  pré-vol e2e-r62 : code 0 · ok 5 · x 0
+  pré-vol entree : code 0 · passés 14 · en échec 0
+  pré-vol etat : code 0 · passés 54 · en échec 0
+  pré-vol pin : code 0 · passés 20 · en échec 0
+  pré-vol regle : code 0 · passés 9 · en échec 0
+  pré-vol sources : code 0 · passés 41 · en échec 0
+  pré-vol verrou : code 0 · passés 18 · en échec 0
+✓ I-1. ⛔ S-301 — les chiffres ARABO-INDIENS ne sont plus convertis (un PIN juste est refusé sans raison visible)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 6 · en échec 3 · AssertionError: expected '' to be '4827' // Object.is equality
+✓ I-2. ⛔ S-301 — les chiffres arabo-indiens ÉTENDUS ne sont plus convertis
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 7 · en échec 2 · AssertionError: expected '' to be '4827' // Object.is equality
+✓ I-3. ⛔ S-301 — ce qui n'est pas un chiffre est GARDÉ (espaces, lettres, signes)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 7 · en échec 2 · AssertionError: expected '4 8-' to be '4827' // Object.is equality
+✓ I-4. ⛔ S-301 — la saisie n'est plus coupée à la longueur du PIN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 8 · en échec 1 · AssertionError: expected 7 to be 4 // Object.is equality
+✓ I-5. ⛔ S-301 — la saisie est coupée UN chiffre trop tôt
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 2 · en échec 7 · AssertionError: expected '482' to be '4827' // Object.is equality
+✓ I-6. ⛔ S-301 — une saisie « complète » n'est plus jugée sur ses chiffres ASCII
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 8 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ I-7. ⛔ D325 — la longueur du PIN est écrite en dur (un 4), plus lue de `@zwadj/types`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ N-1. ⛔ ME-9 — le champ du PIN montre les chiffres (`type="text"` au lieu de `password`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected 'text' to be 'password' // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-2. ⛔ ME-9 — le champ du PIN n'est plus numérique
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected 'text' to be 'numeric' // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-3. ⛔ ME-9 — le champ du PIN autorise la saisie semi-automatique du navigateur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected 'on' to be 'off' // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-4. ⛔ ME-9 — le champ du PIN porte le nom du champ « mot de passe »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected 'password' to be 'staff-pin' // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-5. ⛔ ME-8 — le champ du PIN n'est plus de gauche à droite (les chiffres s'inversent en page arabe)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected 'rtl' to be 'ltr' // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-6. ⛔ D325 — le champ du PIN reçoit un `maxLength` (un collage long est rogné AVANT la règle de saisie)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ N-7. ⛔ ME-10 — l'envoi n'est plus à vol unique (deux déclenchements = deux essais consommés)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-8. ⛔ R-4, LB-19 — la saisie n'est plus vidée AVANT l'attente (le PIN tapé reste lisible dans le document)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 18 · en échec 2 · AssertionError: expected '2468' to be '' // Object.is equality
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-9. ⛔ S-301 — l'envoi part à CHAQUE frappe (jamais attendre la dernière)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+✓ N-10. ⛔ S-301 — la règle de saisie est ignorée (le champ envoie ce qu'on a tapé, chiffres arabo-indiens compris)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected null not to be null
+✓ N-11. ⛔ ME-6 — un PIN refusé, une limite de débit et une panne se lisent comme la même panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 18 · en échec 2 · AssertionError: expected 'Service momentanément indisponible. R…' to be 'Ce PIN n\'est pas accepté.' // Object.is equality
+✓ N-12. ⛔ S-302 — le PIN refusé prend le message GÉNÉRIQUE d'un refus (ni le sien, ni l'aide)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 18 · en échec 2 · AssertionError: expected 'Cette demande a été refusée.' to be 'Ce PIN n\'est pas accepté.' // Object.is equality
+✓ N-13. ⛔ S-302 — l'aide « trois essais » n'apparaît qu'APRÈS un refus (elle devient un oracle)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected +0 to be 1 // Object.is equality
+✓ N-14. ⛔ P5 — « Me connecter avec mon mot de passe » ne mène plus nulle part (le déblocage est impossible)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 18 · en échec 2 · AssertionError: expected null not to be null
+✓ N-15. ⛔ DR5 — plusieurs membres reconnus : le premier est choisi d'office (la liste n'est plus offerte)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 3 · en échec 17 · AssertionError: expected null not to be null
+✓ N-16. ⛔ ME-17 — l'écran de verrouillage n'est plus une boîte de dialogue
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 8 · en échec 10 · AssertionError: expected null not to be null
+✓ N-17. ⛔ ME-17 — l'écran de verrouillage n'est plus modal
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected 'false' to be 'true' // Object.is equality
+✓ N-18. ⛔ P6 — l'écran de verrouillage ne dit plus QUI était connecté
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 16 · en échec 2 · AssertionError: expected null not to be null
+✓ N-19. ⛔ S-326 — le membre qui était connecté n'est plus choisi d'office au verrou
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 14 · en échec 4 · AssertionError: expected null not to be null
+✓ N-20. ⛔ ME-17 — le focus n'entre plus dans le champ du PIN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 18 · en échec 2 · AssertionError: expected false to be true // Object.is equality
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-21. ⛔ ME-10 — l'écran ne dit plus qu'il vérifie pendant l'envoi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected null not to be null
+✓ N-22. ⛔ ME-10 — le champ reste saisissable pendant l'envoi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ N-23. ⛔ DR5 — « Choisir un autre membre » est offert à un membre seul
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected <button type="button" …(1)></button> to be null
+✓ N-24. ⛔ ME-6 — l'erreur de l'écran du PIN n'est plus affichée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 15 · en échec 5 · AssertionError: expected null not to be null
+✓ N-25. ⛔ K-23 — l'écran envoie un autre PIN que celui qui a été tapé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 15 · en échec 5 · AssertionError: expected null not to be null
+✓ N-26. ⛔ R-4 — le PIN tapé est écrit dans un stockage du navigateur
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: staff/staff-pin-screen.tsx : /\bsessionStorage\b/: expected true to be false // Object.is equality
+✓ N-27. ⛔ R-4 — l'écran lit un PIN dans la réponse de K-23 (qui n'en rend jamais)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · passés 40 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ W-1. ⛔ P4 — un poste reconnu voit TOUJOURS le formulaire du mot de passe (le choix du membre n'est jamais offert)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · passés 13 · en échec 1 · AssertionError: expected null not to be null
+   [pin] code 1 · passés 0 · en échec 20 · AssertionError: expected null not to be null
+✓ W-2. ⛔ P5 — le formulaire du mot de passe n'offre plus le retour au choix du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected null not to be null
+✓ F-1. ⛔ K-23 — la connexion par PIN n'adopte pas le membre (la garde reste fermée sur un PIN juste)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected 'entry' to be 'active' // Object.is equality
+   [pin] code 1 · passés 15 · en échec 5 · AssertionError: expected null not to be null
+✓ F-2. ⛔ D120 — une réponse de K-23 sans membre ouvre quand même
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · passés 19 · en échec 1 · AssertionError: expected null not to be null
+✓ F-3. ⛔ R-1, S-323 — K-17 est interrogé aussi COUCHE ÉTEINTE (une minuterie pour tout pro)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 16 · en échec 2 · AssertionError: expected 1 to be +0 // Object.is equality
+✓ F-4. ⛔ S-297 — la période de l'interrogation double
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 15 · en échec 3 · AssertionError: expected 1 to be 2 // Object.is equality
+✓ F-5. ⛔ S-297 — un onglet MASQUÉ est interrogé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ F-6. ⛔ ME-4 — le retour de focus de la fenêtre n'interroge plus K-17
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 8 · en échec 10 · AssertionError: expected null not to be null
+✓ F-7. ⛔ S-297 — le retour de visibilité de l'onglet n'interroge plus K-17
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected 1 to be 2 // Object.is equality
+✓ F-8. ⛔ S-322 — une lecture silencieuse qui lève met la personne dehors (« indisponible »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected null not to be null
+✓ F-9. ⛔ S-322 — une réponse mal formée à une lecture silencieuse met la personne dehors
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected null not to be null
+✓ F-10. ⛔ ME-12 — une lecture silencieuse plus ANCIENNE que la dernière opération est appliquée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected <h1></h1> to be null
+✓ F-11. ⛔ LB-15 — le retour de visibilité et le retour de focus font DEUX requêtes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected 3 to be 2 // Object.is equality
+✓ F-12. ⛔ P6 — le membre qui était connecté n'est plus nommé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected undefined to be '33333333-3333-4333-8333-000000000015' // Object.is equality
+   [verrou] code 1 · passés 12 · en échec 6 · AssertionError: expected null not to be null
+✓ F-13. ⛔ P6 — l'écran n'est jamais « verrouillé »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+   [verrou] code 1 · passés 8 · en échec 10 · AssertionError: expected null not to be null
+✓ F-14. ⛔ S-297 — la période est écrite en dur dans le fournisseur (plus lue de LA constante)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · passés 39 · en échec 2 · AssertionError: expected false to be true // Object.is equality
+✓ T-1. ⛔ ME-4 — une lecture qui rend un AUTRE membre n'efface plus le brouillon du premier (l'époque n'avance pas)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 52 · en échec 2 · AssertionError: expected +0 to be 1 // Object.is equality
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected 'Dupont-Secret' to be '' // Object.is equality
+✓ T-2. ⛔ LB-15 — une lecture qui n'apporte rien rend un état NEUF (la coquille se re-rend toutes les 30 s)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 53 · en échec 1 · AssertionError: expected { ownerId: 'compte-1', …(8) } to be { ownerId: 'compte-1', …(8) } // Object.is equality
+✓ T-3. ⛔ LB-15 — deux états qui diffèrent par le MEMBRE sont jugés identiques
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 53 · en échec 1 · AssertionError: expected { ownerId: 'compte-1', …(8) } not to be { ownerId: 'compte-1', …(8) } // Object.is equality
+✓ T-4. ⛔ LB-15 — deux états qui diffèrent par les membres RECONNUS sont jugés identiques
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 52 · en échec 2 · AssertionError: expected [] to deeply equal [ Array(1) ]
+✓ T-5. ⛔ S-323 — l'interrogation tourne aussi à l'entrée (un écran verrouillé interroge)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 53 · en échec 1 · AssertionError: entrée: expected true to be false // Object.is equality
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+✓ T-6. ⛔ S-323 — l'interrogation ne tourne pas pendant le changement obligatoire
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 53 · en échec 1 · AssertionError: changement obligatoire: expected false to be true // Object.is equality
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected 1 to be 2 // Object.is equality
+✓ T-7. ⛔ P6 — une entrée à froid est jugée « verrouillée »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 53 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+   [contexte] code 1 · passés 27 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ T-8. ⛔ S-297 — la période de l'interrogation n'est plus de 30 secondes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · passés 53 · en échec 1 · AssertionError: expected 60000 to be 30000 // Object.is equality
+   [verrou] code 1 · passés 15 · en échec 3 · AssertionError: expected 1 to be 2 // Object.is equality
+✓ Y-1. ⛔ ME-17 — le focus ne revient plus à l'élément d'où l'on venait quand l'application se rouvre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ Y-2. ⛔ ME-17 — la garde ne retient plus le dernier élément qui a pris le focus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 17 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ C-1. ⛔ R-5 — un texte arabe du PIN est la copie du français (non traduit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 6 · en échec 2 · AssertionError: expected 'Vérification…' not to be 'Vérification…' // Object.is equality
+✓ C-2. ⛔ R-5 — une clé du PIN est renommée dans le catalogue français (la source écrit une clé qui n'existe plus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 4 · en échec 4 · AssertionError: expected [ 'staff.ui.pin.usePassword' ] to deeply equal []
+✓ C-3. ⛔ S-302 — l'aide du PIN annonce un nombre d'essais restants
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · passés 7 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ X-1. ⛔ ME-9 — dans le navigateur, le champ du PIN montre les chiffres
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ok 4 · x 1 · Error: expect(received).toBe(expected) // Object.is equality
+✓ X-2. ⛔ S-297 — dans le navigateur, la période de l'interrogation passe à une heure : l'écran ne se couvre plus tout seul
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ok 3 · x 2 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+✓ X-3. ⛔ P4 — dans le navigateur, un poste reconnu voit TOUJOURS le formulaire du mot de passe
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ok 2 · x 3 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+✓ X-4. ⛔ K-23 — dans le navigateur, un PIN juste n'ouvre pas l'application
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ok 2 · x 3 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+✓ X-5. ⛔ ME-4 — dans le navigateur, le brouillon du premier onglet survit à un autre membre vu ailleurs
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ok 4 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toHaveText(expected)
+✓ X-6. ⛔ R-1 — dans le navigateur, K-17 est interrogé couche ÉTEINTE
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r62] code 1 · ok 4 · x 1 · Error: appels observés :
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+69 garde(s) mordue(s) sur 69 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 69 sur 69, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

@@ -1,0 +1,1193 @@
+# D360 — pièce « D363 — journal A-5-panneau.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 1193 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 41710 octets, sha256 db651366200fddbb4710397fa74189e9ed8b270e0605d745bc47ac019239fac8.
+⛔ PIÈCE MASQUÉE — D363 — journal A-5-panneau.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 40923 octets, sha256 c6d337a0a9bc6222a7ea50d6b73670b90f7806aa0635292e3cebdcb240b5fee1. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0328ddd2275be2705476dced256d9e32b78c510114db76561c9de70aea1f4a63  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/calendar-day-blocks.test.tsx (35 tests | 3 failed) 15113ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »  436ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  395ms
+   × ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date » 1953ms
+     → expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+       ...
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » 269ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  367ms
+   × ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date » 1882ms
+     → expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria...
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » 273ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  380ms
+   × ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date » 1931ms
+     → expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et « Bloquer cette date » du Calendrier envoient la même chose  432ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Ma salle », sur le crochet commun, lève toujours une période : la route est appelée, la boîte se ferme, la période disparaît 184ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > le panneau charge les blocages de LA date choisie (une fenêtre d'un jour) 272ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloquer », et PAS « Bloquer cette date » 274ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période nommée) ; une journée seule garde le texte de « Ma salle »  525ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une plage HORAIRE du jour : « Bloquer cette date » ET « Débloquer » (le jour n'est pas bloqué en entier) 266ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soirée finit à 02:00, avec « Débloquer » — et ce jour se lit « Bloqué » 290ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bloquée ce jour », « Bloquer cette date » offert 274ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Chargement… »), il ne garde ni la période ni le geste du jour d'avant  367ms
+   ✓ ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affiche « Disponible »  431ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSERVÉ : 409 « cette période contient une réservation confirmée » ; rien n'est ajouté ; le geste reste offert  355ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la création : le texte du REFUS, pas celui de la panne 284ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à la création : le texte de la PANNE, pas celui du refus 293ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le refus s'affiche, la boîte se ferme, la période reste là  335ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE des blocages du jour en échec : l'erreur se dit, et le geste reste offert (comme dans « Ma salle ») 264ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 258ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 268ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 267ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert 262ms
+   ✓ ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloquer cette date » ni « Débloquer »  312ms
+   ✓ ⛔ S-349 — le parcours « Nouvelle réservation » n'offre PAS le geste > au choix de la date d'un devis : ni « Bloquer cette date », ni « Débloquer », ni la liste des périodes bloquées, aucune lecture des blocages 272ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la vraie table : l'indice « choisissez un jour… le bloquer ou le débloquer », et les deux gestes avec une plage horaire du jour  347ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'agenda : ni « Bloquer cette date » ni « Débloquer » ; la période reste LISIBLE ; l'indice devient la phrase de lecture  314ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse même de LIRE l'agenda : le Calendrier est un écran fermé (le refus d'écran de D362), le geste n'existe pas 75ms
+   ✓ les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > « Bloquer cette date » et « Débloquer » sont les mots écrits par Ko (1 c) ; l'arabe a les mêmes clés 1ms
+   ✓ les textes (R-5) : les mots de Ko, et un texte de lecture qui n'est plus faux > ⛔ la phrase de lecture ne dit plus que « les blocages se posent depuis la fiche de la salle » (faux dès que le Calendrier bloque) 1ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 32 passed (35)
+   Start at  15:07:24
+   Duration  17.91s (transform 888ms, setup 152ms, collect 1.65s, tests 15.11s, environment 623ms, prepare 126ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/calendar-day-blocks.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »
+AssertionError: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria-current="page"
+                class="pro-nav-link is-active"
+                data-discover="true"
+                href="/calendrier"
+              >
+                Calendrier
+              </a>
+            </li>
+       ...
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/venues/calendar-day-blocks.test.tsx:198:73
+    196|     expect(faux.venues.deleteAvailabilityBlock).toHaveBeenCalledTimes(…
+    197|     expect(faux.venues.deleteAvailabilityBlock).toHaveBeenCalledWith(S…
+    198|     await waitFor(() => expect(statutDuJour("2026-08-15", "AVAILABLE")…
+       |                                                                         ^
+    199|     expect(faux.blocs()).toEqual([]);
+    200|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »
+AssertionError: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <header
+          class="site-header"
+        >
+          <span
+            class="brand-lockup"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="22"
+              viewBox="0 0 32 32"
+              width="22"
+            >
+              <circle
+                cx="12"
+                cy="16"
+                fill="none"
+                r="7"
+                stroke="var(--accent)"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-linecap="round"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span>
+              <span
+                class="brand-word"
+              >
+                ZWADJ
+                <span
+                  class="brand-suffix"
+                >
+                   · 
+                  PRO
+                </span>
+              </span>
+            </span>
+          </span>
+          <div
+            class="header-auth"
+          >
+            <button
+              aria-label="Changer de thème"
+              class="theme-toggle"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon-moon"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="icon-sun"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Langue"
+              class="btn btn-ghost"
+              type="button"
+            >
+              العربية
+            </button>
+            <div
+              class="account-menu"
+            >
+              <button
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Mon compte"
+                class="account-menu-trigger"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="account-menu-initials"
+                >
+                  SP
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav
+          aria-label="Navigation de l'espace professionnel"
+          class="pro-nav"
+        >
+          <ul
+            class="pro-nav-list"
+          >
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/"
+              >
+                Tableau de bord
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/salles"
+              >
+                Ma salle
+              </a>
+            </li>
+            <li>
+              <a
+                class="pro-nav-link"
+                data-discover="true"
+                href="/demandes"
+              >
+                Demandes
+              </a>
+            </li>
+            <li>
+              <a
+                aria...
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/venues/calendar-day-blocks.test.tsx:198:73
+    196|     expect(faux.venues.deleteAvailabilityBlock).toHaveBeenCalledTimes(…
+    197|     expect(faux.venues.deleteAvailabilityBlock).toHaveBeenCalledWith(S…
+    198|     await waitFor(() => expect(statutDuJour("2026-08-15", "AVAILABLE")…
+       |                                                                         ^
+    199|     expect(faux.blocs()).toEqual([]);
+    200|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »
+AssertionError: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <header
+        class="site-header"
+      >
+        <span
+          class="brand-lockup"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="22"
+            viewBox="0 0 32 32"
+            width="22"
+          >
+            <circle
+              cx="12"
+              cy="16"
+              fill="none"
+              r="7"
+              stroke="var(--accent)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-linecap="round"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>
+            <span
+              class="brand-word"
+            >
+              ZWADJ
+              <span
+                class="brand-suffix"
+              >
+                 · 
+                PRO
+              </span>
+            </span>
+          </span>
+        </span>
+        <div
+          class="header-auth"
+        >
+          <button
+            aria-label="Changer de thème"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon-moon"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="icon-sun"
+              fill="none"
+              height="15"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="15"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Langue"
+            class="btn btn-ghost"
+            type="button"
+          >
+            العربية
+          </button>
+          <div
+            class="account-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-label="Mon compte"
+              class="account-menu-trigger"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="account-menu-initials"
+              >
+                SP
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav
+        aria-label="Navigation de l'espace professionnel"
+        class="pro-nav"
+      >
+        <ul
+          class="pro-nav-list"
+        >
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/"
+            >
+              Tableau de bord
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/salles"
+            >
+              Ma salle
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover="true"
+              href="/demandes"
+            >
+              Demandes
+            </a>
+          </li>
+          <li>
+            <a
+              aria-current="page"
+              class="pro-nav-link is-active"
+              data-discover="true"
+              href="/calendrier"
+            >
+              Calendrier
+            </a>
+          </li>
+          <li>
+            <a
+              class="pro-nav-link"
+              data-discover=[3...
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/venues/calendar-day-blocks.test.tsx:198:73
+    196|     expect(faux.venues.deleteAvailabilityBlock).toHaveBeenCalledTimes(…
+    197|     expect(faux.venues.deleteAvailabilityBlock).toHaveBeenCalledWith(S…
+    198|     await waitFor(() => expect(statutDuJour("2026-08-15", "AVAILABLE")…
+       |                                                                         ^
+    199|     expect(faux.blocs()).toEqual([]);
+    200|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

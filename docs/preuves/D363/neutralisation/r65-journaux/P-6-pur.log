@@ -1,0 +1,91 @@
+# D360 — pièce « D363 — journal P-6-pur.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 91 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6335 octets, sha256 b099ae87d61910bd83806af4ba246a5e34b6724b062ce671b0770927fc5ba75f.
+⛔ PIÈCE MASQUÉE — D363 — journal P-6-pur.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5553 octets, sha256 99627d8ef7ca4ff9ea005ac085076250e747d83d3257ab943ae283712f54285e. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0328ddd2275be2705476dced256d9e32b78c510114db76561c9de70aea1f4a63  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/venues/block-day.spec.ts (19 tests | 2 failed) 11ms
+   ✓ dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > sans créneau, ou avec des créneaux qui finissent avant minuit : la fin de la journée civile 1ms
+   ✓ dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > une soirée qui finit à 02:00 : le lendemain à 02:00 0ms
+   ✓ dayEnvelopeEnd — jusqu'où va une date (le dernier créneau qui finit, minuit franchi compris) > le plafond d'un créneau (48 h) : le surlendemain à minuit — et le passage de fin de mois 0ms
+   ✓ blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une journée entière de la date, une plage horaire de la date, une période qui l'enjambe : touchent 1ms
+   × blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une période qui finit à minuit pile LA VEILLE, ou qui commence à minuit pile le LENDEMAIN (sans soirée de nuit) : ne touche pas 6ms
+     → expected [ { id: 'lendemain', …(2) } ] to deeply equal []
+   ✓ blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une soirée qui FINIT À 02:00 : le blocage de la journée SUIVANTE touche la date (sa fin est recouverte), pas celui de la veille 0ms
+   × blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > le lendemain après la fin de la soirée (02:00 pile) : ne touche plus 1ms
+     → expected [ 'apres', 'pendant' ] to deeply equal [ 'pendant' ]
+   ✓ blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > garde l'ORDRE reçu et ne modifie pas la liste donnée 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > exactement la journée 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > une période plus large des deux côtés 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > commence en retard (08:00) 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > finit tôt (18:00) 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > la journée d'avant 0ms
+   ✓ coversWholeDay — la journée civile ENTIÈRE, bornes comprises > la nuit d'avant à la nuit d'après, sans couvrir minuit à minuit 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > exactement la journée 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > une plage horaire de la journée 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > une soirée qui finit le lendemain à 02:00 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > du 3 au 24 0ms
+   ✓ exceedsDay — la période dépasse-t-elle la journée choisie ? > commence la veille 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  15:05:57
+   Duration  1.00s (transform 160ms, setup 109ms, collect 209ms, tests 11ms, environment 428ms, prepare 87ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/block-day.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > une période qui finit à minuit pile LA VEILLE, ou qui commence à minuit pile le LENDEMAIN (sans soirée de nuit) : ne touche pas
+AssertionError: expected [ { id: 'lendemain', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "endsAt": "2026-08-17T00:00",
++     "id": "lendemain",
++     "startsAt": "2026-08-16T00:00",
++   },
++ ]
+
+ ❯ src/venues/block-day.spec.ts:40:68
+     38|     const veille = bloc("2026-08-14T00:00", "2026-08-15T00:00", "veill…
+     39|     const lendemain = bloc("2026-08-16T00:00", "2026-08-17T00:00", "le…
+     40|     expect(blocksTouchingDay([veille, lendemain], D, JOURNEE_FIN)).toE…
+       |                                                                    ^
+     41|     expect(blocksTouchingDay([veille, lendemain], D, 0)).toEqual([]);
+     42|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > le lendemain après la fin de la soirée (02:00 pile) : ne touche plus
+AssertionError: expected [ 'apres', 'pendant' ] to deeply equal [ 'pendant' ]
+
+- Expected
++ Received
+
+  [
++   "apres",
+    "pendant",
+  ]
+
+ ❯ src/venues/block-day.spec.ts:51:81
+     49|     const apres = bloc("2026-08-16T02:00", "2026-08-16T18:00", "apres"…
+     50|     const pendant = bloc("2026-08-16T01:59", "2026-08-16T05:00", "pend…
+     51|     expect(blocksTouchingDay([apres, pendant], D, SOIREE_FIN).map((b) …
+       |                                                                                 ^
+     52|   });
+     53|   it("garde l'ORDRE reçu et ne modifie pas la liste donnée", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

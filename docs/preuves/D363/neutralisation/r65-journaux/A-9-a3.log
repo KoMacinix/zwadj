@@ -1,0 +1,149 @@
+# D360 — pièce « D363 — journal A-9-a3.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 149 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 11905 octets, sha256 ac76bbe4e541edff3e0011aec88cd60013d819c121c482145e37bebf4853515d.
+⛔ PIÈCE MASQUÉE — D363 — journal A-9-a3.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 11123 octets, sha256 7f6a4a8f416caec2c52a6a6a85ab6d54b609bb700532fda9234d53f6d596e30b. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 13759dab0abf95e85a0f0a37339b5b2a387238319ee67680f3eb8cd0f54489a7  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/a3-unexpected-responses.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/a3-unexpected-responses.test.tsx (12 tests | 2 failed) 377ms
+   ✓ A3 — VisitsSection face à une réponse inattendue (D120) > survit à : null 140ms
+   ✓ A3 — VisitsSection face à une réponse inattendue (D120) > survit à : undefined 9ms
+   ✓ A3 — VisitsSection face à une réponse inattendue (D120) > survit à : objet au lieu d'un tableau 7ms
+   ✓ A3 — VisitsSection face à une réponse inattendue (D120) > survit à : chaîne (HTML d'un proxy) 8ms
+   ✓ A3 — VisitsSection face à une réponse inattendue (D120) > survit à une panne réseau 13ms
+   ✓ A3 — BlocksSection face à une réponse inattendue (D120) > survit à : null 17ms
+   × A3 — BlocksSection face à une réponse inattendue (D120) > survit à : undefined 51ms
+     → Cannot read properties of undefined (reading 'length')
+   ✓ A3 — BlocksSection face à une réponse inattendue (D120) > survit à : objet au lieu d'un tableau 19ms
+   × A3 — BlocksSection face à une réponse inattendue (D120) > survit à : chaîne (HTML d'un proxy) 28ms
+     → Unable to find an accessible element with the role "heading"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+     → 1 avertissement(s) de console dans un fichier NON exempté.
+  · An error occurred in the <BlocksSection> component.
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ A3 — ISOLATION : une section qui tombe n'emporte pas ses voisines (D120) > VisitsSection reçoit une forme aberrante ; demandes et prestations restent affichées 32ms
+   ✓ A3 — ce que la garde de forme NE PEUT PAS couvrir, la frontière l'attrape (D120) > lignes amputées : la section bascule sur son repli, la page tient 18ms
+   ✓ A3 — ce que la garde de forme NE PEUT PAS couvrir, la frontière l'attrape (D120) > une section qui explose ne démonte pas ses voisines (frontière par section) 32ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+     Errors  1 error
+   Start at  14:33:08
+   Duration  5.68s (transform 1.76s, setup 279ms, collect 3.14s, tests 377ms, environment 1.03s, prepare 328ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/a3-unexpected-responses.test.tsx
+
+stderr | src/venues/a3-unexpected-responses.test.tsx > A3 — BlocksSection face à une réponse inattendue (D120) > survit à : chaîne (HTML d'un proxy)
+An error occurred in the <BlocksSection> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/a3-unexpected-responses.test.tsx > A3 — BlocksSection face à une réponse inattendue (D120) > survit à : undefined
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ BlocksSection src/venues/blocks-section.tsx:72:34
+     70| 
+     71|       {blocks === null && <p className="field-hint">{t("venue.ui.block…
+     72|       {blocks !== null && blocks.length === 0 && <p className="field-h…
+       |                                  ^
+     73| 
+     74|       {blocks !== null && blocks.length > 0 && (
+ ❯ Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/venues/a3-unexpected-responses.test.tsx > A3 — BlocksSection face à une réponse inattendue (D120) > survit à : chaîne (HTML d'un proxy)
+TestingLibraryElementError: Unable to find an accessible element with the role "heading"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/venues/a3-unexpected-responses.test.tsx:148:21
+    146|       renderAvec(venues, <BlocksSection venueId="v1" />);
+    147|       await apresChargement(venues.listAvailabilityBlocks as never);
+    148|       expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocum…
+       |                     ^
+    149|       expect(erreursDeRendu(), erreursDeRendu().join("\n")).toEqual([]…
+    150|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/venues/a3-unexpected-responses.test.tsx > A3 — BlocksSection face à une réponse inattendue (D120) > survit à : chaîne (HTML d'un proxy)
+Error: 1 avertissement(s) de console dans un fichier NON exempté.
+  · An error occurred in the <BlocksSection> component.
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: blocks.map is not a function
+ ❯ BlocksSection src/venues/blocks-section.tsx:76:19
+     74|       {blocks !== null && blocks.length > 0 && (
+     75|         <ul className="block-list" aria-label={t("venue.ui.blocks.sect…
+     76|           {blocks.map((block) => (
+       |                   ^
+     77|             <li key={block.id} className="block-row">
+     78|               <span className="block-range">{describeBlock(t, block)}<…
+ ❯ Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot ../../node_modules/.pnpm/react-dom@19.2.7_react@19.2.7/node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+This error originated in "src/venues/a3-unexpected-responses.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "survit à : chaîne (HTML d'un proxy)". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

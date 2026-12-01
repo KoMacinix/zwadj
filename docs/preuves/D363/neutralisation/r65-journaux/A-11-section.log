@@ -1,0 +1,54 @@
+# D360 — pièce « D363 — journal A-11-section.log de neutralize-r65.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 54 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3905 octets, sha256 59761b708c8e3f9ac08dbbd3c8d1df46b88cbc04417670dafb5c314b7fd93498.
+⛔ PIÈCE MASQUÉE — D363 — journal A-11-section.log de neutralize-r65.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3118 octets, sha256 de1357a6d211af73f5237cfd7c16e7e311cb57f3488f98c46bae2af9e6d75cf2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0328ddd2275be2705476dced256d9e32b78c510114db76561c9de70aea1f4a63  (neutralize-r65.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/blocks-section.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/blocks-section.test.tsx (10 tests | 1 failed) 626ms
+   ✓ Volet blocages — chargement > charge sa fenêtre au montage : les blocages ne sont pas dans le DTO 122ms
+   ✓ Volet blocages — chargement > sans blocage, l'écran le dit au lieu d'afficher une liste vide 45ms
+   ✓ Volet blocages — la borne de fin est INCLUSIVE à l'écran > « du 3 au 10 » part en endsAt 2027-08-11T00:00, sinon le 10 resterait libre 54ms
+   ✓ Volet blocages — la borne de fin est INCLUSIVE à l'écran > D51 — aucune conversion de fuseau : ni Z, ni offset, ni millisecondes 54ms
+   ✓ Volet blocages — la borne de fin est INCLUSIVE à l'écran > une plage HORAIRE part avec les heures saisies, sans décalage 103ms
+   × Volet blocages — relecture symétrique > un blocage de journées entières se relit « du 3 au 10 », pas « au 11 » 55ms
+     → expected 'du 2027-08-03 00:00 au 2027-08-11 00:…' to contain '2027-08-10'
+   ✓ Volet blocages — relecture symétrique > une plage horaire s'affiche avec ses heures, telle qu'elle a été saisie 30ms
+   ✓ Volet blocages — conflits et levée > un 409 AVAILABILITY_BLOCK_CONFLICT s'affiche et n'ajoute RIEN à la liste 57ms
+   ✓ Volet blocages — conflits et levée > lever un blocage le retire de la liste après confirmation 48ms
+   ✓ Volet blocages — isolation de la page > ne rappelle JAMAIS getMine : les saisies du formulaire principal survivent 55ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  15:09:16
+   Duration  2.79s (transform 692ms, setup 111ms, collect 1.34s, tests 626ms, environment 463ms, prepare 89ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/blocks-section.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/blocks-section.test.tsx > Volet blocages — relecture symétrique > un blocage de journées entières se relit « du 3 au 10 », pas « au 11 »
+AssertionError: expected 'du 2027-08-03 00:00 au 2027-08-11 00:…' to contain '2027-08-10'
+
+Expected: "2027-08-10"
+Received: "du 2027-08-03 00:00 au 2027-08-11 00:00TravauxLever le blocage"
+
+ ❯ src/venues/blocks-section.test.tsx:186:30
+    184|     const blocks = await ready();
+    185|     const list = blocks.getByRole("list", { name: "Périodes bloquées" …
+    186|     expect(list.textContent).toContain("2027-08-10");
+       |                              ^
+    187|     expect(list.textContent).not.toContain("2027-08-11");
+    188|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
