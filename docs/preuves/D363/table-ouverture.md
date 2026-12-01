@@ -88,4 +88,26 @@ AGENTS.md
 
 ## Extensions de la table
 
-*(aucune à l'ouverture)*
+**Extension 1** (01/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) La PIÈCE de faisabilité du masquage (R-6) : le script qui la mesure et sa sortie ; (b) la construction : le script qui liste les clés arabes neuves ou amendées, le script qui a APPLIQUÉ le code, et les sources du harnais (en-tête, cibles, assembleur) avec leurs sorties de découverte ; (c) les pièces des ROUGES (D334, item 5 : elles entrent, avec les tests joués, dans un commit antérieur au premier commit de code) ; (d) le deuxième audit de secrets et son tri.
+
+```
+docs/preuves/D363/outils/faisabilite-masquage-audit.py
+docs/preuves/D363/outils/sortie-faisabilite-masquage-audit.txt
+docs/preuves/D363/construction/generer-arabe.py
+docs/preuves/D363/construction/appliquer-code.py
+docs/preuves/D363/construction/availability-blocks.ts
+docs/preuves/D363/construction/calendar-day-blocks.tsx
+docs/preuves/D363/neutralisation/construction/assembler-r65.py
+docs/preuves/D363/neutralisation/construction/r65-entete.py
+docs/preuves/D363/neutralisation/construction/r65-cibles.py
+docs/preuves/D363/neutralisation/construction/decouverte-unit.txt
+docs/preuves/D363/rouges/jouer-rouges.py
+docs/preuves/D363/rouges/lire-rouges.py
+docs/preuves/D363/rouges/avant-existants.txt
+docs/preuves/D363/rouges/avant-pro.txt
+docs/preuves/D363/rouges/avant-e2e.txt
+docs/preuves/D363/rouges/lecture-rouges.txt
+docs/preuves/D363/rouges/lecture-des-rouges.md
+docs/preuves/D363/audit-secrets-d363b.txt
+docs/preuves/D363/tri-audit-d363b.txt
+```
