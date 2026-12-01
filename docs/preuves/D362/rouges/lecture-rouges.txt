@@ -1,0 +1,59 @@
+calibration du lecteur (cinq bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D362/rouges/rouge-pro.txt — 6899 lignes parcourues, 41 échec(s) lu(s)
+  résumé de l'outil : Test Files  6 failed (6)
+  résumé de l'outil : Tests  39 failed | 97 passed (136)
+  [collecte (fichier tombé)] src/staff/staff-access-source-guard.test.ts [ src/staff/staff-access-source-guard.test.ts ]
+  [collecte (fichier tombé)] src/staff/staff-access.test.ts [ src/staff/staff-access.test.ts ]
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la table refuse d'ÉCRIRE les demandes > « Accepter », « Refuser » et « Annuler le rende
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la table refuse d'ÉCRIRE les demandes > « Annuler » sur une date verrouillée
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > le contact du parcours — la table refuse d'ÉCRIRE les clients > « Continuer » (la recherche de la fiche)
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la table refuse d'écrire les demandes : « Bloquer la 
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > l'assistant d'une salle (Manager) — la table refuse d'écrire les prix > les tarifs d'un créneau (prix) et les blocages de 
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > l'assistant d'une salle (Manager) — la table refuse d'écrire l'agenda > les tarifs d'un créneau (prix) et les blocages de 
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > l'assistant d'une salle (Manager) — la table refuse d'écrire les prestations > les prestations, à l'étape 5
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > le lien « Calendrier » — la table refuse de LIRE l'agenda > ni dans la navigation ni au pied de l'assistant
+  [AssertionError] src/staff/staff-capabilities-actions.test.tsx > la table refuse d'écrire les devis : le tableau de bord est un écran fermé, sans boucle vers lui-même > un refus, et AUCUN
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma sall
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le panneau du tableau de bord : sans « Ma sall
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > le menu du compte : ni « Ajouter une salle » n
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > sans aucune salle, le tableau de bord le dit S
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles/nouvelle
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /salles/v1
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ S-341 — l'adresse d'un écran fermé : un refus, la page NON montée, un retour au tableau de bord > /compte
+  [AssertionError] src/staff/staff-capabilities-screens.test.tsx > ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > sous le voile, la navigation d'un employé
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > supprimer depuis la liste
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > la liste elle-même refusée à la lecture (la page)
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > la liste refusée à la lecture (un écran global) : pas de « Réessayer » pour un refus
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > le refus de publication illisible sur la carte
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > supprimer la salle
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > l'ordre des photos
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > le rafraîchissement de la galerie après une suppression
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > le refus de publication à l'étape « Publication »
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > l'assistant d'une salle — refus > la lecture de la salle
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > le tableau de bord — refus > les deux compteurs du panneau
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > le tableau de bord — refus > la transformation des devis
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > le calendrier — refus > la lecture des disponibilités
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > le catalogue du parcours sur place — refus > les prestations refusées
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > la page Compte — refus > la lecture de la demande de suppression
+  [AssertionError] src/staff/staff-capability-refusal.test.tsx > une demande refusée RESTE lisible après la relecture de la liste > le refus de capacité d'« Accepter » ne s'efface pas quand
+  [AssertionError] src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans
+  [AssertionError] src/staff/staff-layer-state.test.ts > ⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'
+  [AssertionError] src/staff/staff-layer-state.test.ts > ⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'
+  [AssertionError] src/staff/staff-layer-state.test.ts > ⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'
+  [AssertionError] src/staff/staff-layer-state.test.ts > ⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'
+  ventilation : {'collecte (fichier tombé)': 2, 'AssertionError': 39}
+
+docs/preuves/D362/rouges/rouge-e2e.txt — 671 lignes parcourues, 1 échec(s) lu(s)
+  résumé de l'outil : 1 failed
+  résumé de l'outil : 2 passed (1.3m)
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r64-employe-capacites.e2e.ts:131:5 › D-1 — l'EMPLOYÉ : ni « Ma salle », ni « Ajouter une salle », ni « Paramètres » ; chaque geste de ses écrans marche
+  ventilation : {'web-first expiré (attendu et reçu lus : morsure, D323)': 1}

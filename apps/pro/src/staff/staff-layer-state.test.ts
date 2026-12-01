@@ -134,7 +134,7 @@ describe("le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14)", () => {
   });
   it("ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans l'état", () => {
     const s = after({ type: "read", dto: stateDto({ member: A }) }, { type: "refused" });
-    expect(Object.keys(s).sort()).toEqual(["epoch", "knownMembers", "lastMemberId", "member", "ownerId", "phase", "shown", "sticky"]);
+    expect(Object.keys(s).sort()).toEqual(["epoch", "knownMembers", "lastMemberId", "lastRole", "member", "ownerId", "phase", "shown", "sticky"]);
   });
   it("la lecture qui suit rend le MÊME membre : on retrouve l'application (le 401 était passager), même époque", () => {
     const refuse = after({ type: "read", dto: stateDto({ member: A, knownMembers: [knownOf(A)] }) }, { type: "refused" });
@@ -368,5 +368,32 @@ describe("S-297, S-323 — qui interroge K-17, et à quelle période", () => {
     expect(isLockedState(after({ type: "read", dto: stateDto({ member: A }) }, { type: "lock" }))).toBe(true);
     expect(isLockedState(after({ type: "read", dto: stateDto() }))).toBe(false);
     expect(isLockedState(after({ type: "read", dto: stateDto({ member: A }) }))).toBe(false);
+  });
+});
+
+describe("⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'éteigne", () => {
+  it("aucun avant une identification ; celui du membre adopté ensuite", () => {
+    expect(initialStaffState("compte-1").lastRole).toBeNull();
+    expect(after({ type: "read", dto: stateDto() }).lastRole).toBeNull();
+    expect(after({ type: "read", dto: stateDto({ member: B }) }).lastRole).toBe("EMPLOYEE");
+    expect(after({ type: "read", dto: stateDto() }, { type: "adopt", member: A }).lastRole).toBe("MANAGER");
+  });
+  it("⛔ le refus, la panne, le verrou voulu et une lecture sans membre le GARDENT (sinon l'écran changerait sous le voile)", () => {
+    const actif = after({ type: "read", dto: stateDto({ member: B, knownMembers: [knownOf(B)] }) });
+    const refuse = staffLayerReducer(actif, { type: "refused" });
+    expect(refuse.lastRole).toBe("EMPLOYEE");
+    expect(staffLayerReducer(actif, { type: "lock" }).lastRole).toBe("EMPLOYEE");
+    expect(staffLayerReducer(refuse, { type: "read", dto: stateDto({ knownMembers: [knownOf(B)] }) }).lastRole).toBe("EMPLOYEE");
+    expect(staffLayerReducer(actif, { type: "read-failed" }).lastRole).toBe("EMPLOYEE");
+  });
+  it("un AUTRE membre identifié le remplace ; un autre membre seulement VU sur le poste ne le remplace pas (ME-4)", () => {
+    const refuse = after({ type: "read", dto: stateDto({ member: B }) }, { type: "refused" });
+    expect(staffLayerReducer(refuse, { type: "read", dto: stateDto({ member: A }) }).lastRole).toBe("EMPLOYEE");
+    expect(staffLayerReducer(refuse, { type: "adopt", member: A }).lastRole).toBe("MANAGER");
+  });
+  it("la couche éteinte et le changement de compte l'effacent", () => {
+    const actif = after({ type: "read", dto: stateDto({ member: B }) });
+    expect(staffLayerReducer(actif, { type: "read", dto: stateDto({ enabled: false }) }).lastRole).toBeNull();
+    expect(staffLayerReducer(actif, { type: "owner", ownerId: "compte-2" }).lastRole).toBeNull();
   });
 });
