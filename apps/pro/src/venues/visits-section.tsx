@@ -15,6 +15,7 @@ import { AVAILABILITY_MAX_WINDOW_DAYS } from "@zwadj/types";
 import { algiersCivilDate } from "../lib/algiers-date";
 import { useApiErrorMessage } from "../auth/auth-ui";
 import { useVenueVisits } from "./venue-client-context";
+import { StaffOnly } from "../staff/staff-access-view";
 
 /** ⚠ CORRECTION — la fenêtre était REFUSÉE par le serveur.
  *
@@ -134,6 +135,7 @@ export function VisitsSection({ venueId }: { venueId: string }) {
                 {cancelled ? (
                   <span className="field-hint">{t("venue.ui.visits.cancelled")}</span>
                 ) : (
+                  <StaffOnly access="venue.cancelVisitBooking">
                   <button
                     type="button"
                     className="btn btn-ghost"
@@ -143,6 +145,7 @@ export function VisitsSection({ venueId }: { venueId: string }) {
                   >
                     {t("venue.ui.visits.cancel")}
                   </button>
+                  </StaffOnly>
                 )}
               </li>
             );

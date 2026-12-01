@@ -726,6 +726,12 @@
         "lock": "Verrouiller",
         "leave": "Quitter ce poste"
       },
+      "denied": {
+        "title": "Écran non disponible",
+        "body": "Votre profil ne permet pas d'ouvrir cet écran.",
+        "back": "Retour au tableau de bord",
+        "short": "Non permis"
+      },
       "errors": {
         "sessionEnded": "Votre session du personnel est terminée : identifiez-vous de nouveau.",
         "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",

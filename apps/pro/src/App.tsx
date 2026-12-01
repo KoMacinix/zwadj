@@ -40,6 +40,7 @@ import { VenueProvider } from "./venues/venue-client-context";
 import { ProVenuesProvider } from "./shell/pro-venues-context";
 import { WalkinDraftProvider } from "./dashboard/walkin-draft-context";
 import { StaffLayerProvider } from "./staff/staff-layer-context";
+import { StaffScreen } from "./staff/staff-access-view";
 import { AccountSettingsPage } from "./account/account-settings-page";
 import { VenueListPage } from "./venues/venue-list-page";
 import { CreateVenuePage } from "./venues/create-venue-page";
@@ -154,7 +155,9 @@ export function AppRoutes() {
         path={DASHBOARD_PATH}
         element={
           <RequireProSession>
-            <DashboardPage />
+            <StaffScreen entry="nav.dashboard">
+              <DashboardPage />
+            </StaffScreen>
           </RequireProSession>
         }
       />
@@ -162,7 +165,9 @@ export function AppRoutes() {
         path={REQUESTS_PATH}
         element={
           <RequireProSession>
-            <RequestsPage />
+            <StaffScreen entry="nav.requests">
+              <RequestsPage />
+            </StaffScreen>
           </RequireProSession>
         }
       />
@@ -170,7 +175,9 @@ export function AppRoutes() {
         path={CALENDAR_PATH}
         element={
           <RequireProSession>
-            <CalendarPage />
+            <StaffScreen entry="nav.calendar">
+              <CalendarPage />
+            </StaffScreen>
           </RequireProSession>
         }
       />
@@ -178,7 +185,9 @@ export function AppRoutes() {
         path={BOOKINGS_PATH}
         element={
           <RequireProSession>
-            <BookingsPage />
+            <StaffScreen entry="nav.bookings">
+              <BookingsPage />
+            </StaffScreen>
           </RequireProSession>
         }
       />
@@ -186,7 +195,9 @@ export function AppRoutes() {
         path={ACCOUNT_PATH}
         element={
           <RequireProSession>
-            <AccountSettingsPage />
+            <StaffScreen entry="menu.settings">
+              <AccountSettingsPage />
+            </StaffScreen>
           </RequireProSession>
         }
       />
@@ -195,7 +206,9 @@ export function AppRoutes() {
         path={VENUES_PATH}
         element={
           <RequireProSession>
-            <VenueListPage />
+            <StaffScreen entry="nav.venues">
+              <VenueListPage />
+            </StaffScreen>
           </RequireProSession>
         }
       />
@@ -205,7 +218,9 @@ export function AppRoutes() {
         path={NEW_VENUE_PATH}
         element={
           <RequireProSession>
-            <CreateVenuePage />
+            <StaffScreen entry="menu.addVenue">
+              <CreateVenuePage />
+            </StaffScreen>
           </RequireProSession>
         }
       />
@@ -213,7 +228,9 @@ export function AppRoutes() {
         path={VENUE_PATH_PATTERN}
         element={
           <RequireProSession>
-            <EditVenuePage />
+            <StaffScreen entry="nav.venues">
+              <EditVenuePage />
+            </StaffScreen>
           </RequireProSession>
         }
       />

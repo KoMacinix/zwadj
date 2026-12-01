@@ -21,6 +21,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import type { VenueProDTO } from "@zwadj/types";
 import { useProVenues } from "./pro-venues-context";
+import { StaffOnly } from "../staff/staff-access-view";
 import { NEW_VENUE_PATH } from "../routes";
 
 export function VenueScope({ children }: { children: (venue: VenueProDTO) => React.ReactNode }) {
@@ -37,6 +38,14 @@ export function VenueScope({ children }: { children: (venue: VenueProDTO) => Rea
   }
 
   if (state.kind === "error") {
+    // Rang 64 (D362, R-4) — un REFUS de capacité n'est pas une panne : « Réessayer » ne servirait à rien.
+    if (state.refused) {
+      return (
+        <div className="state-panel">
+          <p role="alert">{t("staff.errors.capabilityDenied")}</p>
+        </div>
+      );
+    }
     return (
       <div className="state-panel">
         <p role="alert">{t("venue.ui.scope.error")}</p>
@@ -51,9 +60,11 @@ export function VenueScope({ children }: { children: (venue: VenueProDTO) => Rea
     return (
       <div className="state-panel">
         <p>{t("venue.ui.scope.none")}</p>
-        <Link className="btn btn-accent" to={NEW_VENUE_PATH}>
-          {t("venue.ui.scope.create")}
-        </Link>
+        <StaffOnly access="menu.addVenue">
+          <Link className="btn btn-accent" to={NEW_VENUE_PATH}>
+            {t("venue.ui.scope.create")}
+          </Link>
+        </StaffOnly>
       </div>
     );
   }

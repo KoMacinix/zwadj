@@ -35,6 +35,7 @@ import { useApiErrorMessage, useValidationMessage } from "../auth/auth-ui";
 import { mediaSrc } from "../lib/media-url";
 import { venueFieldErrors } from "./venue-errors";
 import { useVenueCrud, useVenueMedia } from "./venue-client-context";
+import { failureKey } from "../staff/staff-errors";
 
 /** Échec UNITAIRE d'un fichier : la file continue, les réussies restent. */
 interface FileFailure {
@@ -91,8 +92,8 @@ export function PhotosSection({ venueId, initialPhotos }: { venueId: string; ini
     try {
       const venue = await salles.getMine(venueId);
       setPhotos(venue.photos);
-    } catch {
-      setSectionError(t("venue.ui.photos.refreshError"));
+    } catch (error) {
+      setSectionError(t(failureKey(error, "venue.ui.photos.refreshError")));
     }
   }
 
@@ -174,11 +175,12 @@ export function PhotosSection({ venueId, initialPhotos }: { venueId: string; ini
       // retourné : aucun rollback à conserver, aucun état intermédiaire.
       const server = await medias.reorderPhotos(venueId, { photoIds: next.map((photo) => photo.id) });
       setPhotos(server);
-    } catch {
+    } catch (error) {
       // Tout échec se traite pareil — PHOTO_ORDER_MISMATCH comme un 500 ou une
       // coupure réseau : refetch + « rafraîchis et réessaie ». Jamais un
       // rollback depuis un instantané local, jamais un échec muet.
-      setSectionError(t("venue.ui.photos.orderError"));
+      // ⛔ Rang 64 (D362, R-4) : SAUF le refus de capacité, qui se dit comme un refus.
+      setSectionError(t(failureKey(error, "venue.ui.photos.orderError")));
       await refetch();
     } finally {
       setOrderPending(false);

@@ -55,6 +55,16 @@ export function classifyStaffError(error: unknown): StaffProblem {
   return { kind: "outage" };
 }
 
+/** Un 403 `STAFF_CAPABILITY_DENIED` : le profil ne permet pas ce geste (un refus, jamais une panne). */
+export function isCapabilityRefusal(error: unknown): boolean {
+  return classifyStaffError(error).kind === "rights";
+}
+
+/** Rang 64 (D362, R-4) — la clé à afficher pour l'échec d'un écran ordinaire : le REFUS de capacité l'emporte sur le message de panne propre à l'écran. UN seul endroit pour la règle. */
+export function failureKey(error: unknown, fallback: string): string {
+  return isCapabilityRefusal(error) ? STAFF_ERROR_MESSAGE_KEYS.STAFF_CAPABILITY_DENIED : fallback;
+}
+
 /** La clé de catalogue du texte d'un problème. Une validation du serveur se lit champ par champ par l'écran ; ici, son repli générique. */
 export function staffProblemMessageKey(problem: StaffProblem): string {
   switch (problem.kind) {

@@ -101,6 +101,8 @@ import { useApiErrorMessage } from "../auth/auth-ui";
 import { ApiError } from "../lib/auth-client";
 import { revealAndFocus } from "../lib/reveal";
 import { useBookingsPro, useProClients, useQuotes, useServices } from "../venues/venue-client-context";
+import { StaffOnly } from "../staff/staff-access-view";
+import { isCapabilityRefusal } from "../staff/staff-errors";
 import { VenueCalendar } from "../venues/venue-calendar";
 import {
   NO_IDENTIFIANT,
@@ -156,7 +158,7 @@ function longDate(civil: string, language: string): string {
     new Date(Date.UTC(y, m - 1, d))
   );
 }
-type Catalogue = { kind: "loading" } | { kind: "error" } | { kind: "ready"; rows: ServiceDTO[] };
+type Catalogue = { kind: "loading" } | { kind: "error"; refused?: boolean } | { kind: "ready"; rows: ServiceDTO[] };
 
 /** Rang 41 — un devis encore sans copie du nom : la conversion n'a rien à découper (`prefillConversion`). */
 const SANS_COPIE: CopieDuDevis = { clientNameAr: null, clientNameLatin: null };
@@ -441,8 +443,9 @@ function ParcoursDeLaSalle({ venue }: { venue: VenueProDTO }) {
         // vente », et le pro y lirait que son catalogue a été effacé.
         setCatalogue({ kind: "ready", rows: list.filter((row) => row.isActive) });
       })
-      .catch(() => {
-        if (!cancelled) setCatalogue({ kind: "error" });
+      .catch((cause: unknown) => {
+        // Rang 64 (D362, R-4) — un refus de capacité n'est pas un catalogue illisible.
+        if (!cancelled) setCatalogue(isCapabilityRefusal(cause) ? { kind: "error", refused: true } : { kind: "error" });
       });
     return () => {
       cancelled = true;
@@ -1169,6 +1172,8 @@ function ParcoursDeLaSalle({ venue }: { venue: VenueProDTO }) {
             <div className="wk-actions">
               {previousButton}
               {/* Même règle que l'étape Client (rang 32) : « Continuer » grisé DIT POURQUOI, et la liste est liée au bouton. */}
+              {/* Rang 64 (D362) — « Continuer » ici CHERCHE la fiche (K-1) : qui n'écrit pas les clients ne le voit pas. */}
+              <StaffOnly access="clients.lookup">
               <button
                 type="button"
                 className="wk-btn wk-btn-primary wk-btn-next"
@@ -1178,6 +1183,7 @@ function ParcoursDeLaSalle({ venue }: { venue: VenueProDTO }) {
               >
                 {t("venue.ui.walkin.continue")}
               </button>
+              </StaffOnly>
             </div>
             {/* ⛔ L36-2 (Q1) : le SECOND bouton, sous « Continuer ». Il n'est offert que tant qu'aucune chaîne OFFICIELLE n'est commencée : un devis officiel ne redevient pas un brouillon (R-1). */}
             {chainQuoteId === null || chaineBrouillon ? (
@@ -1334,7 +1340,7 @@ function ParcoursDeLaSalle({ venue }: { venue: VenueProDTO }) {
               </p>
             ) : catalogue.kind === "error" ? (
               <p className="wk-hint" role="status">
-                {t("venue.ui.walkin.servicesError")}
+                {t(catalogue.refused ? "staff.errors.capabilityDenied" : "venue.ui.walkin.servicesError")}
               </p>
             ) : catalogue.rows.length === 0 ? (
               <p className="wk-hint">{t("venue.ui.walkin.noServices")}</p>
@@ -1580,6 +1586,8 @@ function ParcoursDeLaSalle({ venue }: { venue: VenueProDTO }) {
                     ⚠ Ni l'un ni l'autre n'ENCAISSE : aucune ligne `Payment`
                     n'existe avant E3. */}
                 <div className="wk-outcome-actions">
+                  {/* Rang 64 (D362) — « Bloquer la date » convertit PUIS accepte la demande : il exige aussi d'écrire les demandes. */}
+                  <StaffOnly access="bookings.accept">
                   <button
                     type="button"
                     className="wk-btn"
@@ -1588,6 +1596,7 @@ function ParcoursDeLaSalle({ venue }: { venue: VenueProDTO }) {
                   >
                     {t("venue.ui.walkin.lockDate")}
                   </button>
+                  </StaffOnly>
                   <button
                     type="button"
                     className="wk-btn wk-btn-primary"

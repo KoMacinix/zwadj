@@ -31,10 +31,14 @@ import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
 import { useProVenues } from "./pro-venues-context";
 import { venuesLabelKey } from "./venues-label";
+import type { ProEntryId } from "../staff/staff-access";
+import { useStaffAccess } from "../staff/staff-access-view";
 import { BOOKINGS_PATH, CALENDAR_PATH, REQUESTS_PATH, VENUES_PATH } from "../routes";
 
 interface NavEntry {
   to: string;
+  /** Rang 64 (D362) — l'entrée de la table des accès : sans elle, une entrée ne compile pas. */
+  access: ProEntryId;
   label: string;
   /** `end` n'est vrai que pour « / » : sans lui, l'accueil resterait actif sur
    *  toutes les routes, puisqu'elles commencent toutes par « / ». */
@@ -44,19 +48,20 @@ interface NavEntry {
 export function ProNav() {
   const { t } = useTranslation();
   const { count } = useProVenues();
+  const can = useStaffAccess();
 
   const entries: NavEntry[] = [
-    { to: "/", label: t("venue.ui.nav.dashboard"), end: true },
-    { to: VENUES_PATH, label: t(venuesLabelKey(count)) },
-    { to: REQUESTS_PATH, label: t("venue.ui.nav.requests") },
-    { to: CALENDAR_PATH, label: t("venue.ui.nav.calendar") },
-    { to: BOOKINGS_PATH, label: t("venue.ui.nav.bookings") }
+    { to: "/", access: "nav.dashboard", label: t("venue.ui.nav.dashboard"), end: true },
+    { to: VENUES_PATH, access: "nav.venues", label: t(venuesLabelKey(count)) },
+    { to: REQUESTS_PATH, access: "nav.requests", label: t("venue.ui.nav.requests") },
+    { to: CALENDAR_PATH, access: "nav.calendar", label: t("venue.ui.nav.calendar") },
+    { to: BOOKINGS_PATH, access: "nav.bookings", label: t("venue.ui.nav.bookings") }
   ];
 
   return (
     <nav className="pro-nav" aria-label={t("venue.ui.nav.label")}>
       <ul className="pro-nav-list">
-        {entries.map((entry) => (
+        {entries.filter((entry) => can(entry.access)).map((entry) => (
           <li key={entry.to}>
             <NavLink
               to={entry.to}

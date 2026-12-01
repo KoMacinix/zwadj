@@ -33,6 +33,7 @@ import { Field } from "../auth/auth-ui";
 import { ApiError, NetworkError } from "../lib/auth-client";
 import { ProHeader } from "../shell/pro-header";
 import { ACCOUNT_EMAIL_SECTION_ID, StaffTeamSection } from "../staff/staff-team-section";
+import { failureKey } from "../staff/staff-errors";
 
 /** Traduit une clé i18n de champ, ou rien. */
 function useFieldError() {
@@ -420,7 +421,8 @@ function DeletionSection({ client }: { client: AccountClient }) {
   const [current, setCurrent] = useState<DeletionRequestDTO | null>(null);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
+  /** Rang 64 (D362, R-4) — la phrase de l'échec de lecture : la panne, ou le refus du serveur. */
+  const [loadFailure, setLoadFailure] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -433,12 +435,12 @@ function DeletionSection({ client }: { client: AccountClient }) {
         setCurrent(res);
         setLoading(false);
       })
-      .catch(() => {
+      .catch((cause: unknown) => {
         if (cancelled) return;
         // Échec de LECTURE : on n'affiche pas le formulaire de demande, sinon
         // on proposerait de re-soumettre à quelqu'un qui a peut-être déjà une
         // demande en cours — et la soumission taperait dans l'index unique.
-        setLoadFailed(true);
+        setLoadFailure(failureKey(cause, "account.ui.deletion.loadFailed"));
         setLoading(false);
       });
     return () => {
@@ -467,8 +469,8 @@ function DeletionSection({ client }: { client: AccountClient }) {
 
       {loading ? (
         <p className="account-hint">{t("common.loading")}</p>
-      ) : loadFailed ? (
-        <Banner kind="ko" text={t("account.ui.deletion.loadFailed")} />
+      ) : loadFailure !== null ? (
+        <Banner kind="ko" text={t(loadFailure)} />
       ) : pending ? (
         // ÉTAT 2 — demande EN COURS. « envoyée, validée par Zwadj », JAMAIS
         // « compte supprimé » : le compte fonctionne toujours.

@@ -24,6 +24,7 @@ import {
   type StaffPasswordChangeDTO,
   type StaffPasswordChangeInput,
   type StaffPinLoginInput,
+  type StaffRole,
   type StaffSessionStateDTO
 } from "@zwadj/types";
 import { useAuth } from "../auth/auth-context";
@@ -46,6 +47,8 @@ export interface StaffLayerValue {
   phase: StaffPhase;
   /** Le membre identifié, ou `null`. */
   member: StaffMemberDTO | null;
+  /** Rang 64 (D362, S-342) — le rôle que les écrans lisent pour dire ce qu'ils montrent : celui du dernier membre identifié (il survit au verrou) ; `null` couche éteinte. */
+  accessRole: StaffRole | null;
   knownMembers: StaffKnownMemberDTO[];
   /** L'application se montre (couche éteinte, ou un membre actif). */
   gateOpen: boolean;
@@ -273,6 +276,7 @@ export function StaffLayerProvider({ children, client }: { children: React.React
     () => ({
       phase: state.phase,
       member: state.member,
+      accessRole: state.lastRole,
       knownMembers: state.knownMembers,
       gateOpen: isGateOpen(state),
       keepMounted: keepsChildrenMounted(state),

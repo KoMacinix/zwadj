@@ -63,11 +63,13 @@ import type { VenueProDTO } from "@zwadj/types";
 import { useAuth } from "../auth/auth-context";
 import { useStaffLayer } from "../staff/staff-layer-context";
 import { isStaffSessionRefusal } from "../staff/staff-refusal";
+import { isCapabilityRefusal } from "../staff/staff-errors";
 import { useVenueCrud } from "../venues/venue-client-context";
 
 export type ProVenuesState =
   | { kind: "loading" }
-  | { kind: "error" }
+  /** `refused` (rang 64, D362, R-4) : le serveur a REFUSÉ la lecture au profil — ce n'est pas une panne. */
+  | { kind: "error"; refused?: boolean }
   | { kind: "ready"; venues: VenueProDTO[] };
 
 export interface ProVenuesValue {
@@ -144,7 +146,8 @@ export function ProVenuesProvider({ children }: { children: React.ReactNode }) {
         // Rang 61 (D359, LA-14) — un REFUS de session du personnel n'est pas une panne : la lecture sera retentée quand le portillon s'ouvrira (voir plus bas).
         if (isStaffSessionRefusal(error)) refusedRef.current = true;
         // Un échec de relecture silencieuse LAISSE la liste connue ; un échec de lecture voulue est un ÉTAT.
-        setSnap((prev) => (silent && prev.ownerId === ownerId && prev.state.kind === "ready" ? prev : { state: { kind: "error" }, knownCount: prev.ownerId === ownerId ? prev.knownCount : 0, ownerId }));
+        const echec: ProVenuesState = isCapabilityRefusal(error) ? { kind: "error", refused: true } : { kind: "error" };
+        setSnap((prev) => (silent && prev.ownerId === ownerId && prev.state.kind === "ready" ? prev : { state: echec, knownCount: prev.ownerId === ownerId ? prev.knownCount : 0, ownerId }));
         idleRef.current = silent;
       });
     return () => {

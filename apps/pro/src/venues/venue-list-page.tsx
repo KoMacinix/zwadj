@@ -23,6 +23,7 @@ import { useProVenues } from "../shell/pro-venues-context";
 import { venuesLabelKey } from "../shell/venues-label";
 import { useReferentialsData, useVenueCrud } from "./venue-client-context";
 import { PublicationListBadge } from "./publication-review";
+import { failureKey } from "../staff/staff-errors";
 import { StatusSelect } from "./venue-form";
 import { NEW_VENUE_PATH, venuePath } from "../routes";
 
@@ -63,11 +64,12 @@ export function VenueListPage() {
     try {
       await venuesApi.update(venue.id, { status: next });
       load();
-    } catch {
+    } catch (err) {
       // On remet l'ancienne valeur ET on le dit : sans le message, le pro croit
       // sa salle masquée alors qu'elle est toujours visible en ligne.
       setPendingStatus((current) => ({ ...current, [venue.id]: previous }));
-      setActionError(t("venue.ui.status.updateError"));
+      // Rang 64 (D362, R-4) — un refus de capacité se dit comme un refus.
+      setActionError(t(failureKey(err, "venue.ui.status.updateError")));
     }
   };
 
@@ -80,7 +82,7 @@ export function VenueListPage() {
       await venuesApi.softDelete(target.id);
       load(); // rechargement : la salle supprimée est désormais un 404
     } catch (err) {
-      setActionError(err instanceof Error ? t("venue.ui.delete.error") : apiErrorMessage(err));
+      setActionError(err instanceof Error ? t(failureKey(err, "venue.ui.delete.error")) : apiErrorMessage(err));
     }
   };
 
@@ -122,11 +124,13 @@ export function VenueListPage() {
         {state.kind === "error" ? (
           <div className="state-panel">
             <p className="alert alert-error" role="alert">
-              {t("venue.ui.list.loadError")}
+              {t(state.refused ? "staff.errors.capabilityDenied" : "venue.ui.list.loadError")}
             </p>
-            <button type="button" className="btn btn-accent" onClick={load}>
-              {t("venue.ui.list.retry")}
-            </button>
+            {state.refused ? null : (
+              <button type="button" className="btn btn-accent" onClick={load}>
+                {t("venue.ui.list.retry")}
+              </button>
+            )}
           </div>
         ) : null}
 

@@ -30,6 +30,7 @@ import type { FieldErrors } from "@zwadj/api-client";
 import type { SlotTemplateDTO } from "@zwadj/types";
 import { useApiErrorMessage, useValidationMessage } from "../auth/auth-ui";
 import { useVenueSlotTemplates } from "./venue-client-context";
+import { StaffOnly } from "../staff/staff-access-view";
 import { venueFieldErrors } from "./venue-errors";
 import { PriceInput, formatPriceForDisplay, parseIntegerPrice, stripGroupSeparators } from "./venue-form";
 import { clockToMinutes, crossesMidnight, deriveEndMinutes, minutesToClock } from "./slot-time";
@@ -241,6 +242,8 @@ export function SlotsSection({ venueId, initialSlots }: { venueId: string; initi
                 <button type="button" className="btn btn-danger" onClick={() => setConfirmingDelete(slot)} disabled={busy}>
                   {t("venue.ui.slots.delete")}
                 </button>
+                {/* Rang 64 (D362) — les tarifs sont de la capacité PRIX, pas de la salle. */}
+                <StaffOnly access="venue.createPricingRule">
                 <button
                   type="button"
                   className="btn"
@@ -250,6 +253,7 @@ export function SlotsSection({ venueId, initialSlots }: { venueId: string; initi
                 >
                   {t("venue.ui.rules.toggle")}
                 </button>
+                </StaffOnly>
               </div>
               {expanded === slot.id && (
                 <PricingRulesEditor

@@ -14,8 +14,10 @@ import { useTranslation } from "react-i18next";
 import { VenuePublicationStatus, intlLocale, type VenueProDTO, type VenuePublicationReviewDTO } from "@zwadj/types";
 import { usePublicationClient } from "./venue-client-context";
 import { PublicationBadge } from "./venue-form";
+import { isCapabilityRefusal } from "../staff/staff-errors";
 
-export type PublicationReviewState = { kind: "idle" } | { kind: "loading" } | { kind: "error" } | { kind: "ready"; review: VenuePublicationReviewDTO };
+/** `refused` (rang 64, D362, R-4) : la lecture REFUSÉE au profil — pas une panne. */
+export type PublicationReviewState = { kind: "idle" } | { kind: "loading" } | { kind: "error"; refused?: boolean } | { kind: "ready"; review: VenuePublicationReviewDTO };
 
 /** D120 : la forme que la route promet — un état de publication et un refus ou `null`. Autre chose est une panne. */
 function isReview(data: unknown): data is VenuePublicationReviewDTO {
@@ -52,8 +54,8 @@ export function usePublicationReview(venueId: string, status: VenuePublicationSt
       .then((review) => {
         if (!cancelled) setState(isReview(review) ? { kind: "ready", review } : { kind: "error" });
       })
-      .catch(() => {
-        if (!cancelled) setState({ kind: "error" });
+      .catch((cause: unknown) => {
+        if (!cancelled) setState(isCapabilityRefusal(cause) ? { kind: "error", refused: true } : { kind: "error" });
       });
     return () => {
       cancelled = true;
@@ -110,7 +112,7 @@ export function PublicationListBadge({ venue }: { venue: Pick<VenueProDTO, "id" 
       <>
         <PublicationBadge status={null} />
         <p className="field-hint" style={{ margin: 0 }}>
-          {t("publicationReview.loadError")}
+          {t(state.refused ? "staff.errors.capabilityDenied" : "publicationReview.loadError")}
         </p>
       </>
     );
@@ -124,10 +126,12 @@ export function PublicationRefusalNotice({ review, retry }: { review: Publicatio
   if (review.kind === "error") {
     return (
       <div>
-        <p className="field-hint">{t("publicationReview.loadError")}</p>
-        <button type="button" className="btn btn-ghost" onClick={retry}>
-          {t("publicationReview.retry")}
-        </button>
+        <p className="field-hint">{t(review.refused ? "staff.errors.capabilityDenied" : "publicationReview.loadError")}</p>
+        {review.refused ? null : (
+          <button type="button" className="btn btn-ghost" onClick={retry}>
+            {t("publicationReview.retry")}
+          </button>
+        )}
       </div>
     );
   }

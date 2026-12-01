@@ -21,6 +21,7 @@ import { AccountMenu, ThemeToggle, ZwadjLogo, type AccountMenuItem } from "@zwad
 import { useAuth } from "../auth/auth-context";
 import { LangToggle } from "../auth/auth-ui";
 import { useStaffLayer } from "../staff/staff-layer-context";
+import { useStaffAccess } from "../staff/staff-access-view";
 import { StaffPasswordDialog } from "../staff/staff-password-dialog";
 import { ProNav } from "./pro-nav";
 import { ACCOUNT_PATH, NEW_VENUE_PATH } from "../routes";
@@ -30,6 +31,7 @@ export function ProHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const staff = useStaffLayer();
+  const can = useStaffAccess();
   const [passwordOpen, setPasswordOpen] = useState(false);
 
   // Rang 61 (D359, L36-4a, P8, S-303, S-305) — COUCHE ÉTEINTE, le menu est CELUI D'AUJOURD'HUI. Couche active : « Se déconnecter » devient « Quitter ce poste » (K-16 d'abord, puis le compte commun, ME-15),
@@ -42,9 +44,10 @@ export function ProHeader() {
           { key: "staff-leave", label: t("staff.ui.menu.leave"), onSelect: () => void staff.leave(), destructive: true }
         ]
       : [{ key: "logout", label: t("auth.ui.header.logout"), onSelect: () => void logout(), destructive: true }];
+  // Rang 64 (D362, Q2 (a)) — une entrée que ce membre ne peut pas utiliser n'est PAS rendue.
   const items: AccountMenuItem[] = [
-    { key: "add-venue", label: t("venue.ui.list.new"), onSelect: () => navigate(NEW_VENUE_PATH) },
-    { key: "settings", label: t("account.ui.menu.settings"), onSelect: () => navigate(ACCOUNT_PATH) },
+    ...(can("menu.addVenue") ? [{ key: "add-venue", label: t("venue.ui.list.new"), onSelect: () => navigate(NEW_VENUE_PATH) }] : []),
+    ...(can("menu.settings") ? [{ key: "settings", label: t("account.ui.menu.settings"), onSelect: () => navigate(ACCOUNT_PATH) }] : []),
     ...sessionItems
   ];
 

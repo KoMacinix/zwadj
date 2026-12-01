@@ -41,13 +41,16 @@ import { ServicesSection } from "./services-section";
 import { VirtualTourSection } from "./virtual-tour-section";
 import { PublicationHeaderState, PublicationRefusalNotice, usePublicationReview } from "./publication-review";
 import { CALENDAR_PATH, VENUES_PATH } from "../routes";
+import { StaffOnly } from "../staff/staff-access-view";
+import { failureKey, isCapabilityRefusal } from "../staff/staff-errors";
 
 type LoadState =
   | { kind: "loading" }
   /** 404 INDISTINCT : inexistante, supprimée, id malformé, salle d'un autre
    *  pro — un seul et même état, aucune distinction (anti-énumération). */
   | { kind: "notFound" }
-  | { kind: "error" }
+  /** `refused` (rang 64, D362, R-4) : la lecture REFUSÉE au profil — pas une panne. */
+  | { kind: "error"; refused?: boolean }
   | { kind: "ready"; venue: VenueProDTO };
 
 export function EditVenuePage() {
@@ -83,7 +86,7 @@ export function EditVenuePage() {
         setState({ kind: "ready", venue });
         setValues(venueToForm(venue));
       })
-      .catch((err: unknown) => setState({ kind: isVenueNotFound(err) ? "notFound" : "error" }));
+      .catch((err: unknown) => setState(isVenueNotFound(err) ? { kind: "notFound" } : { kind: "error", refused: isCapabilityRefusal(err) }));
   }, [venuesApi, id]);
 
   useEffect(() => load(), [load]);
@@ -166,8 +169,8 @@ export function EditVenuePage() {
       // relevé 4 de D327, S6). La relecture est VOULUE (visible) : la carte périmée ne doit jamais être montrée comme présente. Une suppression refusée (`catch`) ne relit rien.
       reloadVenues();
       void navigate(VENUES_PATH);
-    } catch {
-      setFormError(t("venue.ui.delete.error"));
+    } catch (err) {
+      setFormError(t(failureKey(err, "venue.ui.delete.error")));
     }
   };
 
@@ -210,11 +213,13 @@ export function EditVenuePage() {
         <main style={{ padding: 20, maxInlineSize: 720, marginInline: "auto" }}>
           <div className="state-panel">
             <p className="alert alert-error" role="alert">
-              {t("venue.ui.form.loadError")}
+              {t(state.kind === "error" && state.refused ? "staff.errors.capabilityDenied" : "venue.ui.form.loadError")}
             </p>
-            <button type="button" className="btn btn-accent" onClick={load}>
-              {t("venue.ui.list.retry")}
-            </button>
+            {state.kind === "error" && state.refused ? null : (
+              <button type="button" className="btn btn-accent" onClick={load}>
+                {t("venue.ui.list.retry")}
+              </button>
+            )}
           </div>
         </main>
       </>
@@ -324,9 +329,12 @@ export function EditVenuePage() {
               setState((c) => (c.kind === "ready" ? { ...c, venue: { ...c.venue, ...deposit } } : c))
             }
           />
-          <GuardedSection title={t("venue.ui.blocks.section")}>
-            <BlocksSection venueId={venue.id} />
-          </GuardedSection>
+          {/* Rang 64 (D362) — les sections d'une AUTRE capacité que la salle suivent la leur. */}
+          <StaffOnly access="venue.createAvailabilityBlock">
+            <GuardedSection title={t("venue.ui.blocks.section")}>
+              <BlocksSection venueId={venue.id} />
+            </GuardedSection>
+          </StaffOnly>
         </>
       )
     },
@@ -336,9 +344,11 @@ export function EditVenuePage() {
       valid: true,
       reachable: ouverte,
       body: (
-        <GuardedSection title={t("venue.ui.services.title")}>
-          <ServicesSection venueId={venue.id} />
-        </GuardedSection>
+        <StaffOnly access="services.create">
+          <GuardedSection title={t("venue.ui.services.title")}>
+            <ServicesSection venueId={venue.id} />
+          </GuardedSection>
+        </StaffOnly>
       )
     },
     {
@@ -452,9 +462,11 @@ export function EditVenuePage() {
               COURANTE du sélecteur de portée : le lien y SÉLECTIONNE la salle éditée, sans quoi « Calendrier de la salle »
               montrerait, dès deux salles, celui d'une autre. Gardé par `calendar-link.test.tsx` (la cible est une route
               déclarée, sur la bonne salle) ; vérifié dans un navigateur par `docs/preuves/D322/navigateur/`. */}
-          <Link to={CALENDAR_PATH} className="btn" onClick={() => selectVenue(venue.id)}>
-            {t("venue.ui.calendar.title")}
-          </Link>
+          <StaffOnly access="nav.calendar">
+            <Link to={CALENDAR_PATH} className="btn" onClick={() => selectVenue(venue.id)}>
+              {t("venue.ui.calendar.title")}
+            </Link>
+          </StaffOnly>
           {/* ⚠ `/salles` et non `/` : depuis UIP-A, « / » est le tableau de bord.
               Un lien nommé « Retour à mes salles » qui ouvre autre chose est un
               mensonge de libellé. */}

@@ -40,9 +40,11 @@ import type { QuoteConversionDTO, VenueProDTO } from "@zwadj/types";
 import { BookingsIcon, CalendarIcon, RequestsIcon, VenueIcon } from "@zwadj/ui";
 import { algiersToday } from "../lib/algiers-date";
 import { useBookingsPro, useQuotes, useVenueVisits } from "../venues/venue-client-context";
+import { useStaffAccess } from "../staff/staff-access-view";
+import { failureKey, isCapabilityRefusal } from "../staff/staff-errors";
 import { BOOKINGS_PATH, CALENDAR_PATH, REQUESTS_PATH, VENUES_PATH } from "../routes";
 
-type CountState = { kind: "loading" } | { kind: "error" } | { kind: "ready"; value: number };
+type CountState = { kind: "loading" } | { kind: "error" } | { kind: "refused" } | { kind: "ready"; value: number };
 
 function Counter({ label, state }: { label: string; state: CountState }) {
   const { t } = useTranslation();
@@ -53,7 +55,7 @@ function Counter({ label, state }: { label: string; state: CountState }) {
         <strong className="pro-counter-value">{state.value}</strong>
       ) : (
         <span className="pro-counter-value pro-counter-muted">
-          {state.kind === "loading" ? "…" : t("venue.ui.aside.countError")}
+          {state.kind === "loading" ? "…" : state.kind === "refused" ? t("staff.ui.denied.short") : t("venue.ui.aside.countError")}
         </span>
       )}
     </div>
@@ -65,6 +67,7 @@ export function DashboardAside({ venue, nowMs }: { venue: VenueProDTO; nowMs?: n
   const venuesApi = useVenueVisits();
   const bookings = useBookingsPro();
   const quotes = useQuotes();
+  const can = useStaffAccess();
   const isAr = i18n.language === "ar";
 
   // L'horloge est capturée UNE FOIS par montage : sans cela, chaque rendu
@@ -73,6 +76,8 @@ export function DashboardAside({ venue, nowMs }: { venue: VenueProDTO; nowMs?: n
   const [visits, setVisits] = useState<CountState>({ kind: "loading" });
   const [pending, setPending] = useState<CountState>({ kind: "loading" });
   const [conversion, setConversion] = useState<QuoteConversionDTO | null>(null);
+  /** Rang 64 (D362, R-4) — la phrase de l'échec : la panne, ou le refus du serveur. */
+  const [conversionFailure, setConversionFailure] = useState("venue.ui.aside.quotesUnavailable");
   /** Replié par défaut : c'est un indicateur de pilotage, pas la tâche du jour. */
   const [openQuotes, setOpenQuotes] = useState(false);
 
@@ -81,8 +86,8 @@ export function DashboardAside({ venue, nowMs }: { venue: VenueProDTO; nowMs?: n
     try {
       const rows = await venuesApi.listVisitBookings(venue.id, { from: today, to: today });
       setVisits({ kind: "ready", value: rows.filter((row) => row.status !== "CANCELLED").length });
-    } catch {
-      setVisits({ kind: "error" });
+    } catch (cause) {
+      setVisits({ kind: isCapabilityRefusal(cause) ? "refused" : "error" });
     }
   }, [venuesApi, venue.id]);
 
@@ -90,8 +95,8 @@ export function DashboardAside({ venue, nowMs }: { venue: VenueProDTO; nowMs?: n
     try {
       const rows = await bookings.listForVenue(venue.id);
       setPending({ kind: "ready", value: rows.filter((row) => row.status === "PENDING").length });
-    } catch {
-      setPending({ kind: "error" });
+    } catch (cause) {
+      setPending({ kind: isCapabilityRefusal(cause) ? "refused" : "error" });
     }
   }, [bookings, venue.id]);
 
@@ -127,8 +132,9 @@ export function DashboardAside({ venue, nowMs }: { venue: VenueProDTO; nowMs?: n
           (k) => typeof (data as Record<string, unknown>)[k] === "number"
         );
       setConversion(complet ? (data as QuoteConversionDTO) : null);
-    } catch {
+    } catch (cause) {
       setConversion(null);
+      setConversionFailure(failureKey(cause, "venue.ui.aside.quotesUnavailable"));
     }
   }, [quotes, venue.id]);
 
@@ -163,11 +169,11 @@ export function DashboardAside({ venue, nowMs }: { venue: VenueProDTO; nowMs?: n
    *  (`aria-hidden` dans `@zwadj/ui`), sinon les quatre onglets deviendraient
    *  indiscernables à la voix. */
   const entries = [
-    { to: VENUES_PATH, label: t("venue.ui.nav.myVenue"), icon: <VenueIcon /> },
-    { to: REQUESTS_PATH, label: t("venue.ui.nav.requests"), icon: <RequestsIcon /> },
-    { to: CALENDAR_PATH, label: t("venue.ui.nav.calendar"), icon: <CalendarIcon /> },
-    { to: BOOKINGS_PATH, label: t("venue.ui.nav.bookings"), icon: <BookingsIcon /> }
-  ];
+    { to: VENUES_PATH, access: "nav.venues", label: t("venue.ui.nav.myVenue"), icon: <VenueIcon /> },
+    { to: REQUESTS_PATH, access: "nav.requests", label: t("venue.ui.nav.requests"), icon: <RequestsIcon /> },
+    { to: CALENDAR_PATH, access: "nav.calendar", label: t("venue.ui.nav.calendar"), icon: <CalendarIcon /> },
+    { to: BOOKINGS_PATH, access: "nav.bookings", label: t("venue.ui.nav.bookings"), icon: <BookingsIcon /> }
+  ] as const;
 
   return (
     <div className="pro-aside-inner">
@@ -176,7 +182,7 @@ export function DashboardAside({ venue, nowMs }: { venue: VenueProDTO; nowMs?: n
 
       <nav className="pro-aside-nav" aria-label={t("venue.ui.aside.navLabel")}>
         <ul>
-          {entries.map((entry) => (
+          {entries.filter((entry) => can(entry.access)).map((entry) => (
             <li key={entry.to}>
               <NavLink
                 to={entry.to}
@@ -215,7 +221,7 @@ export function DashboardAside({ venue, nowMs }: { venue: VenueProDTO; nowMs?: n
         </button>
         <div id="pro-fold-quotes" className="pro-fold-body" hidden={!openQuotes}>
           {conversion === null ? (
-            <p className="pro-fold-line">{t("venue.ui.aside.quotesUnavailable")}</p>
+            <p className="pro-fold-line">{t(conversionFailure)}</p>
           ) : (
             <p className="pro-fold-line">
               {t("venue.ui.quotes.stats", {

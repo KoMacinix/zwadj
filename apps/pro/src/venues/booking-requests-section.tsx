@@ -21,6 +21,8 @@ import { formatDZD } from "@zwadj/i18n";
 import { HARD_BOOKING_STATUSES, reachableContact, type ProBookingDTO } from "@zwadj/types";
 import { useApiErrorMessage } from "../auth/auth-ui";
 import { useBookingsPro } from "./venue-client-context";
+import { StaffOnly } from "../staff/staff-access-view";
+import { isCapabilityRefusal } from "../staff/staff-errors";
 
 /** Statuts qui verrouillent la date. Miroir du `WHERE` de l'EXCLUDE côté base :
  *  si l'un bouge, l'autre doit bouger — sinon l'écran ment sur la base.
@@ -94,6 +96,8 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
       // On recharge MÊME en cas d'échec : un 409 `BOOKING_SLOT_TAKEN` signifie
       // précisément que l'état affiché n'est plus le vrai.
       await load();
+      // Rang 64 (D362, R-4) — `load` efface le message quand la relecture réussit : le REFUS de capacité reste à l'écran (un refus qui s'efface se lit comme une action qui n'a rien fait).
+      if (isCapabilityRefusal(cause)) setError(toMessageRef.current(cause));
     } finally {
       setBusy(null);
     }
@@ -187,6 +191,7 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
 
                 {pending ? (
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <StaffOnly access="bookings.accept">
                     <button
                       type="button"
                       className="btn btn-accent"
@@ -195,6 +200,8 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
                     >
                       {t("venue.ui.requests.accept")}
                     </button>
+                    </StaffOnly>
+                    <StaffOnly access="bookings.decline">
                     <button
                       type="button"
                       className="btn btn-ghost"
@@ -203,6 +210,7 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
                     >
                       {t("venue.ui.requests.decline")}
                     </button>
+                    </StaffOnly>
                   </div>
                 ) : locked ? (
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -210,6 +218,7 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
                         Paiement n'existe pas (D80) : cette date restera prise
                         jusqu'à ce que le pro l'annule lui-même. */}
                     <span className="field-hint">{t("venue.ui.requests.lockedNotice")}</span>
+                    <StaffOnly access="bookings.cancel">
                     <button
                       type="button"
                       className="btn btn-ghost"
@@ -218,6 +227,7 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
                     >
                       {t("venue.ui.requests.cancel")}
                     </button>
+                    </StaffOnly>
                   </div>
                 ) : null}
               </li>

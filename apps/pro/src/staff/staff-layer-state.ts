@@ -15,7 +15,7 @@
 //
 // ── Ce qui n'est PAS ici ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 // Le secret rendu par la connexion (le PIN) : aucun état, aucun événement ne le porte (ME-1). `adopt` ne reçoit que le MEMBRE.
-import type { StaffKnownMemberDTO, StaffMemberDTO, StaffSessionStateDTO } from "@zwadj/types";
+import type { StaffKnownMemberDTO, StaffMemberDTO, StaffRole, StaffSessionStateDTO } from "@zwadj/types";
 
 /**
  * S-297 (cadrage D358) — la PÉRIODE de l'interrogation de K-17 : trente secondes, UN seul endroit (le fournisseur la lit ici ; la garde de source de `staff-source-guard.test.ts` interdit de l'écrire ailleurs). ⚠ Ce n'est PAS une durée
@@ -35,6 +35,8 @@ export interface StaffLayerState {
   knownMembers: StaffKnownMemberDTO[];
   /** Le dernier membre vu actif : la clé du brouillon (S-299, S-313). Il ne devient PAS « aucun » pendant un verrou, sans quoi une pause effacerait tout. */
   lastMemberId: string | null;
+  /** Rang 64 (D362, S-342) — le RÔLE du dernier membre identifié : ce que l'écran lit pour dire ce qu'il montre. Il ne devient PAS « aucun » pendant un verrou (l'application montée ne change pas sous le voile) ; `null` couche éteinte. */
+  lastRole: StaffRole | null;
   /** +1 quand un AUTRE membre prend la place, ou au geste « Verrouiller » : l'application est remontée (la saisie du précédent ne survit pas). */
   epoch: number;
   /** L'application a été montrée pour ce compte (ouverte ou active) : elle reste alors montée sous un verrou. */
@@ -57,7 +59,7 @@ export type StaffLayerEvent =
   | { type: "lock" };
 
 export function initialStaffState(ownerId: string | null = null): StaffLayerState {
-  return { ownerId, phase: ownerId === null ? "idle" : "loading", member: null, knownMembers: [], lastMemberId: null, epoch: 0, shown: false, sticky: false };
+  return { ownerId, phase: ownerId === null ? "idle" : "loading", member: null, knownMembers: [], lastMemberId: null, lastRole: null, epoch: 0, shown: false, sticky: false };
 }
 
 /** La garde est OUVERTE : l'application se montre (couche éteinte, ou un membre actif). Aucune autre phase ne l'ouvre — surtout pas « inconnu ». */
@@ -94,7 +96,7 @@ export function draftOwnerOf(state: StaffLayerState): string {
 function adoptMember(state: StaffLayerState, member: StaffMemberDTO): StaffLayerState {
   const changed = state.lastMemberId !== null && state.lastMemberId !== member.id;
   const phase: StaffPhase = member.mustChangePassword ? "must-change" : "active";
-  return { ...state, phase, member, lastMemberId: member.id, epoch: changed ? state.epoch + 1 : state.epoch, shown: state.shown || phase === "active", sticky: false };
+  return { ...state, phase, member, lastMemberId: member.id, lastRole: member.role, epoch: changed ? state.epoch + 1 : state.epoch, shown: state.shown || phase === "active", sticky: false };
 }
 
 function sameMember(a: StaffMemberDTO | null, b: StaffMemberDTO | null): boolean {
@@ -114,6 +116,7 @@ function sameState(a: StaffLayerState, b: StaffLayerState): boolean {
     sameMember(a.member, b.member) &&
     sameKnownMembers(a.knownMembers, b.knownMembers) &&
     a.lastMemberId === b.lastMemberId &&
+    a.lastRole === b.lastRole &&
     a.epoch === b.epoch &&
     a.shown === b.shown &&
     a.sticky === b.sticky
@@ -145,7 +148,7 @@ function reduceStaffLayer(state: StaffLayerState, event: StaffLayerEvent): Staff
     case "read": {
       if (state.phase === "idle") return state;
       const { dto } = event;
-      if (!dto.enabled) return { ...state, phase: "off", member: null, knownMembers: [], lastMemberId: null, shown: true, sticky: false };
+      if (!dto.enabled) return { ...state, phase: "off", member: null, knownMembers: [], lastMemberId: null, lastRole: null, shown: true, sticky: false };
       if (dto.member === null) return { ...state, phase: "entry", member: null, knownMembers: dto.knownMembers };
       // Un membre est rendu. Un secret à l'écran, ou un verrou voulu, interdit de s'en servir pour ouvrir quoi que ce soit.
       if (event.hold) return { ...state, knownMembers: dto.knownMembers };

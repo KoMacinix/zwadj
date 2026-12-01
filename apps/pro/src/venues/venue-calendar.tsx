@@ -37,6 +37,7 @@ import { MonthNextIcon, MonthPrevIcon } from "@zwadj/ui";
 import { formatSlotRange, type VenueAvailabilityDayDTO, type VenueAvailabilityResponse } from "@zwadj/types";
 import { useApiErrorMessage } from "../auth/auth-ui";
 import { useVenueAvailability } from "./venue-client-context";
+import { failureKey } from "../staff/staff-errors";
 import {
   compareMonths,
   currentMonth,
@@ -147,8 +148,8 @@ export function VenueCalendar({
         if (cancelled) return;
         setData(res);
         setError(null);
-      } catch {
-        if (!cancelled) setError(t("venue.ui.calendar.error"));
+      } catch (cause) {
+        if (!cancelled) setError(t(failureKey(cause, "venue.ui.calendar.error")));
       } finally {
         if (!cancelled) setLoading(false);
       }
