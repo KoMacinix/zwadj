@@ -1,0 +1,21 @@
+D362 — corrections de tests APRÈS leurs rouges (règle des portes, § 1 : « Après le code, un test modifié n'est jamais affaibli : toute correction après son rouge est déclarée (empreinte avant / après, motif) » ; extension 3 de la table, commitée seule avant le commit qui la porte).
+
+Les deux défauts ont été relevés par la PREMIÈRE passe de la suite complète de `@zwadj/pro` après l'entrée du code : 1 270 verts, 3 en échec. Deux des trois échecs sont les corrections ci-dessous ; le troisième est traité à part (voir « le troisième échec »).
+
+PREMIÈRE correction, UN fichier : apps/pro/src/staff/staff-access-source-guard.test.ts (fichier NEUF du lot, joué en rouge)
+  - avant : sha256 7df82d2a5941b03b2276b307a67876e75a9942a9eeaf6b260e9d0135f2a2c323 — l'empreinte que porte docs/preuves/D362/rouges/rouge-pro.txt (le fichier tel qu'il a été joué contre l'état d'avant, et commité ainsi avec les rouges)
+  - après : sha256 cad81db24b7bae69664a3886b74b555b89b4dcd3126e33dcffc328d47af2ce59
+  - motif, MESURÉ : le test « chaque entrée de la navigation et du panneau porte son `access` » découpait les entrées par `\{\s*to:\s*[^}]*?label:` ; cette expression prend aussi la DÉCLARATION DE TYPE d'une entrée (`interface NavEntry { to: string; access: ProEntryId; label: string }`, écrite par le code du lot), qui ne porte évidemment aucun `access: "nav.…"`. Le test rougissait sur un code juste.
+  - ce qui change : une ENTRÉE est désormais un objet dont `to:` porte un littéral (`"…`) ou une constante de route (`…_PATH`).
+  - ce qui NE change PAS : le plancher (au moins quatre entrées par fichier) et l'exigence (chaque entrée porte `access: "nav.…"` ou `"menu.…"`).
+  - LIMITE ÉCRITE : une entrée dont `to:` serait écrit d'une autre façon (une expression, un champ d'objet) ne serait pas vue par ce test ; le plancher de quatre ne rougirait que si moins de quatre entrées restaient lisibles.
+
+SECONDE correction, UN fichier : apps/pro/src/staff/staff-catalog.test.ts (test EXISTANT, absent de la table : ajouté par l'extension 3)
+  - avant : sha256 95b8ab36f475ac5d0345399b163bf4f3477772223ee8e50ef6fb1a9e3158eba1 — le contenu du commit de départ 1f55363, fins de ligne CRLF comme sur le poste
+  - après : sha256 a15a508a6fef874bcff3bd6eceb530ffc3cce298173b3aa7bca10f22a2725511
+  - motif, MESURÉ : le test « aucune clé du portillon n'est morte » cherche l'emploi de chaque clé `staff.ui.*` dans le dossier `staff/` et dans deux fichiers nommés ; la clé neuve `staff.ui.denied.short` (le compteur refusé du panneau du tableau de bord) est écrite dans `dashboard/dashboard-aside.tsx`, hors de cette liste : le test la déclarait morte.
+  - ce qui change : `dashboard/dashboard-aside.tsx` entre dans la liste des sources parcourues.
+  - ce qui NE change PAS : aucune assertion ; aucune clé n'est exemptée.
+
+LE TROISIÈME ÉCHEC : un test de apps/pro/src/staff/staff-lock.test.tsx (fichier existant, NON modifié par ce lot). Aucune correction n'y est faite ; ce qui a été mesuré est écrit dans la section D362.
+Aucun autre test n'est modifié après son rouge.

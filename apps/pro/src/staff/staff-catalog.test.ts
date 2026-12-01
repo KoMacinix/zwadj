@@ -17,7 +17,8 @@ function sourcesDeProduction(): { chemin: string; texte: string }[] {
   const fichiers = readdirSync(dossier)
     .filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.(ts|tsx)$/.test(f))
     .map((f) => resolve(dossier, f));
-  fichiers.push(resolve(SRC, "shell/pro-header.tsx"), resolve(SRC, "auth/require-pro.tsx"));
+  // rang 64 (D362) : le panneau du tableau de bord écrit aussi une clé du portillon (`staff.ui.denied.short`, un compteur refusé)
+  fichiers.push(resolve(SRC, "shell/pro-header.tsx"), resolve(SRC, "auth/require-pro.tsx"), resolve(SRC, "dashboard/dashboard-aside.tsx"));
   return fichiers.map((chemin) => ({ chemin, texte: sansCommentaires(readFileSync(chemin, "utf8")) }));
 }
 

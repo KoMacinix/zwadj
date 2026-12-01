@@ -225,7 +225,8 @@ describe("⛔ aucune entrée sans capacité", () => {
   it("chaque entrée de la navigation et du panneau porte son `access`", () => {
     for (const f of ["shell/pro-nav.tsx", "dashboard/dashboard-aside.tsx"]) {
       const source = lirePro(f);
-      const entrees = source.match(/\{\s*to:\s*[^}]*?label:/g) ?? [];
+      // une ENTRÉE est un objet dont `to:` porte une adresse (un littéral ou une constante de route) — jamais le TYPE d'une entrée (`to: string`)
+      const entrees = source.match(/\{\s*to:\s*(?:"|[A-Z_]+_PATH)[^}]*?label:/g) ?? [];
       expect(entrees.length, f).toBeGreaterThanOrEqual(4);
       for (const entree of entrees) expect(/access:\s*"(nav|menu)\./.test(entree), `${f} : ${entree}`).toBe(true);
     }
