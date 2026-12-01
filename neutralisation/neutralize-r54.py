@@ -90,8 +90,9 @@ cible("L-2. ⛔ R-1 — la carte ne rend plus la réponse de la lecture : « Ref
 cible("L-3. ⛔ R-1 / D133 — une PANNE de lecture rend le badge d'avant (« en attente ») : une panne se lit « pas refusée »", REVIEW,
       "        <PublicationBadge status={null} />\n", "        <PublicationBadge status={venue.publicationStatus} />\n",
       {"liste": "D133, D142 — une PANNE de lecture n'est PAS"})
+# (rang 64, D362, 30/11/2026) ancre réécrite : la phrase de la carte dit le refus de capacité ou la panne — la mutation et le titre attendu sont ceux d'avant.
 cible("L-4. ⛔ R-1 / D133 — une panne de lecture ne le DIT plus (la phrase de l'étape « Publication » disparaît de la carte)", REVIEW,
-      '        <p className="field-hint" style={{ margin: 0 }}>\n          {t("publicationReview.loadError")}\n        </p>', '        <p className="field-hint" style={{ margin: 0 }}>\n          {""}\n        </p>',
+      '        <p className="field-hint" style={{ margin: 0 }}>\n          {t(state.refused ? "staff.errors.capabilityDenied" : "publicationReview.loadError")}\n        </p>', '        <p className="field-hint" style={{ margin: 0 }}>\n          {""}\n        </p>',
       {"liste": "D133, D142 — une PANNE de lecture n'est PAS"})
 cible("L-5. ⛔ R-1 — la carte qui attend ne porte plus `aria-busy`", REVIEW,
       "  return <PublicationBadge status={null} busy />;\n}", "  return <PublicationBadge status={null} />;\n}",

@@ -386,8 +386,9 @@ cible("R-1. ⛔ D-5 — une salle PUBLIÉE appelle la route du refus (publier ef
 cible("R-2. ⛔ D120 — une réponse MALFORMÉE se lit « pas refusée » (aucune panne n'est dite)", REFUS,
       'setState(isReview(review) ? { kind: "ready", review } : { kind: "error" });', 'setState(isReview(review) ? { kind: "ready", review } : { kind: "idle" });',
       {"refus": "une réponse MALFORMÉE (ni objet ni état de publication) est une panne,"})
+# (rang 64, D362, 30/11/2026) ancre réécrite : la lecture du refus de publication distingue un refus de capacité (R-4) avant la panne — la mutation et le titre attendu sont ceux d'avant.
 cible("R-3. ⛔ D133 / D142 — une PANNE de lecture se lit « pas refusée »", REFUS,
-      'if (!cancelled) setState({ kind: "error" });', 'if (!cancelled) setState({ kind: "idle" });',
+      'if (!cancelled) setState(isCapabilityRefusal(cause) ? { kind: "error", refused: true } : { kind: "error" });', 'if (!cancelled) setState(isCapabilityRefusal(cause) ? { kind: "error", refused: true } : { kind: "idle" });',
       {"refus": "l'étape « Publication » le dit et propose de réessayer ; l'en-tête gar"})
 cible("R-4. ⛔ MD-ADM-5 — l'en-tête de l'assistant dit encore « en attente de publication » pour une salle refusée", REFUS,
       'if (review.kind === "ready" && review.review.rejection !== null) {\n    return (\n      <span', 'if (false) {\n    return (\n      <span',
