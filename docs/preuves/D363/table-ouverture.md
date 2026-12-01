@@ -111,3 +111,9 @@ docs/preuves/D363/rouges/lecture-des-rouges.md
 docs/preuves/D363/audit-secrets-d363b.txt
 docs/preuves/D363/tri-audit-d363b.txt
 ```
+
+**Extension 2** (01/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. Le script qui REMPLIT les titres attendus du harnais à partir de ses sorties de découverte (jamais de mémoire).
+
+```
+docs/preuves/D363/neutralisation/construction/remplir-titres.py
+```
