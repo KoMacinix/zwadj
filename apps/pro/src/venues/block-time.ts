@@ -16,6 +16,8 @@
 // de fin du lendemain) et B4c (la saison qui enjambe décembre) : une borne dont
 // la sémantique est décidée au mauvais endroit.
 
+import { formatWallClock } from "@zwadj/types";
+
 /** Ajoute des jours à une date civile `YYYY-MM-DD`, en arithmétique UTC pure —
  *  aucun fuseau local n'intervient. */
 export function addDaysCivil(date: string, days: number): string {
@@ -75,4 +77,37 @@ export function inclusiveEndDate(endsAt: string): string {
 export function defaultWindow(nowMs: number): { from: string; to: string } {
   const from = new Date(nowMs + 60 * 60_000).toISOString().slice(0, 10);
   return { from, to: addDaysCivil(from, 91) };
+}
+
+// ── Rang 65 (D363) — une DATE vue par ses blocages ───────────────────────────────────────────────────────────────────
+// Le Calendrier liste, pour le jour choisi, les périodes que le SERVEUR a rendues. Ce qui suit n'est PAS une règle de disponibilité (le statut « Bloqué » d'un jour vient du serveur, D78) : c'est le FILTRE d'affichage de cette liste,
+// sur les chaînes civiles à largeur fixe (`YYYY-MM-DDTHH:mm`, comparables telles quelles) et en intervalles SEMI-OUVERTS comme partout (se toucher ne recouvre pas).
+
+interface BlockRange {
+  startsAt: string;
+  endsAt: string;
+}
+
+/** Où finit la date : la fin de la journée civile, ou — si un créneau actif finit plus tard (une soirée de 20:00 à 02:00 finit à 1560 minutes) — la fin de ce créneau, jusqu'à 48 h. Le blocage de la journée SUIVANTE
+ *  recouvre alors la fin de cette soirée : il TOUCHE la date. `lastEndMinutes` : la plus tardive des fins de créneau, en minutes depuis minuit de la date (0 sans créneau). */
+export function dayEnvelopeEnd(date: string, lastEndMinutes: number): string {
+  const minutes = Math.max(1440, Math.trunc(lastEndMinutes));
+  return civilDateTime(addDaysCivil(date, Math.floor(minutes / 1440)), formatWallClock(minutes));
+}
+
+/** Les blocages qui recouvrent l'ENVELOPPE de la date (de minuit à `dayEnvelopeEnd`), dans l'ordre reçu. */
+export function blocksTouchingDay<T extends BlockRange>(blocks: readonly T[], date: string, lastEndMinutes: number): T[] {
+  const start = civilDateTime(date, "00:00");
+  const end = dayEnvelopeEnd(date, lastEndMinutes);
+  return blocks.filter((block) => block.startsAt < end && block.endsAt > start);
+}
+
+/** Ce blocage couvre-t-il la journée civile ENTIÈRE (de minuit à minuit, bornes comprises) ? */
+export function coversWholeDay(block: BlockRange, date: string): boolean {
+  return block.startsAt <= civilDateTime(date, "00:00") && block.endsAt >= civilDateTime(addDaysCivil(date, 1), "00:00");
+}
+
+/** Cette période DÉPASSE-t-elle la journée civile ? La lever libère alors plus que ce jour : la confirmation le dit. */
+export function exceedsDay(block: BlockRange, date: string): boolean {
+  return block.startsAt < civilDateTime(date, "00:00") || block.endsAt > civilDateTime(addDaysCivil(date, 1), "00:00");
 }

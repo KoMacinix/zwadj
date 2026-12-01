@@ -28,7 +28,8 @@ export function CalendarPage() {
         <VenueScope>
           {(venue) => (
             <GuardedSection title={t("venue.ui.calendar.title")}>
-              <VenueCalendar venueId={venue.id} />
+              {/* Rang 65 (D363) — le seul écran qui offre « Bloquer cette date » : le parcours « Nouvelle réservation » monte le même calendrier SANS ce paramètre. */}
+              <VenueCalendar venueId={venue.id} blocking />
             </GuardedSection>
           )}
         </VenueScope>

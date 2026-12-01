@@ -1101,7 +1101,12 @@
       },
       "calendar": {
         "title": "Calendrier de la salle",
-        "readOnly": "Vue de lecture. Les blocages se posent depuis la fiche de la salle, les prix depuis les créneaux.",
+        "readOnly": "Vue de lecture. Les prix se règlent depuis les créneaux.",
+        "blockHint": "Choisissez un jour pour voir ses créneaux, le bloquer ou le débloquer.",
+        "blockDay": "Bloquer cette date",
+        "unblockDay": "Débloquer",
+        "noBlock": "Aucune période bloquée ce jour.",
+        "confirmWider": "Ce blocage couvre {range}. Toute cette période redeviendra réservable immédiatement.",
         "previous": "Mois précédent",
         "next": "Mois suivant",
         "caption": "Calendrier de {month}",

@@ -6,11 +6,15 @@
 // demandes + visites dans « Demandes », devis au tableau de bord.
 //
 // ── Ce que cet écran est, et ce qu'il n'est pas ──────────────────────────────
-// C'est une vue de LECTURE : le pro voit d'un coup d'oeil ce qui est pris, ce
+// C'est d'abord une vue de LECTURE : le pro voit d'un coup d'oeil ce qui est pris, ce
 // qui est demandé, ce qu'il a bloqué, et à quel prix chaque créneau se vend ce
-// jour-là. Il n'écrit RIEN. Les blocages se posent dans le volet dédié de
-// l'écran d'édition (B4d), les prix dans le volet créneaux (B4b/B4c) — deux
-// endroits pour écrire la même chose finiraient par diverger.
+// jour-là. ⛔ Rang 65 (D363) : sur l'écran « Calendrier » SEULEMENT (`blocking`), un jour
+// choisi offre « Bloquer cette date » et la levée des périodes qui le touchent
+// (`calendar-day-blocks.tsx`) — par le MÊME crochet (`availability-blocks.ts`) que le volet
+// « Périodes bloquées » de « Ma salle » : les mêmes routes, la même charge utile, les mêmes
+// refus, pas une seconde règle. Il n'écrit toujours rien d'autre : les prix se posent dans
+// le volet créneaux (B4b/B4c), et le statut d'un jour vient toujours du SERVEUR (D78),
+// relu après chaque blocage.
 //
 // ── ⚠ CORRECTION : il consomme désormais la route PRO ───────────────────────
 // Il appelait `GET /venues/:slug/availability`, l'endpoint public. Le motif était
@@ -30,7 +34,7 @@
 // ── Semaine algérienne (D56) et 24 h (D57) ───────────────────────────────────
 // Grille du DIMANCHE au SAMEDI, week-end vendredi-samedi en fin de ligne.
 // Toutes les heures en 24 h, via le formateur partagé.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatDZD } from "@zwadj/i18n";
 import { MonthNextIcon, MonthPrevIcon } from "@zwadj/ui";
@@ -38,6 +42,7 @@ import { formatSlotRange, type VenueAvailabilityDayDTO, type VenueAvailabilityRe
 import { useApiErrorMessage } from "../auth/auth-ui";
 import { useVenueAvailability } from "./venue-client-context";
 import { failureKey } from "../staff/staff-errors";
+import { BlockingHint, CalendarDayBlocks } from "./calendar-day-blocks";
 import {
   compareMonths,
   currentMonth,
@@ -88,7 +93,8 @@ export function VenueCalendar({
   selectedSlotId,
   onSelectSlot,
   compact = false,
-  show = "all"
+  show = "all",
+  blocking = false
 }: {
   venueId: string;
   /** Pilotage externe. Absent ⇒ le composant garde sa sélection interne. */
@@ -111,6 +117,11 @@ export function VenueCalendar({
    * `month` = la grille seule · `slots` = les créneaux du jour seuls.
    */
   show?: "all" | "month" | "slots";
+  /**
+   * ⛔ Rang 65 (D363, S-349) — le geste « Bloquer cette date » / « Débloquer » n'existe QUE sur l'écran « Calendrier » : ce composant sert aussi de sélecteur de date au parcours « Nouvelle réservation »,
+   * où un blocage serait un accident. Absent par défaut ; `calendar-page.tsx` seul le passe.
+   */
+  blocking?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const venues = useVenueAvailability();
@@ -124,6 +135,11 @@ export function VenueCalendar({
   const [data, setData] = useState<VenueAvailabilityResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  /** ⛔ Rang 65 (D363, S-350) — un blocage posé ou levé fait RELIRE la disponibilité (le statut « Bloqué » vient du serveur, jamais d'un calcul ici) SANS perdre le jour choisi : l'effet ci-dessous remet la
+   *  sélection à zéro à chaque exécution, sauf quand l'exécution est ce rechargement voulu. */
+  const [reloadTick, setReloadTick] = useState(0);
+  const lastReloadRef = useRef(0);
+  const reload = useCallback(() => setReloadTick((n) => n + 1), []);
   const [ownSelected, setOwnSelected] = useState<string | null>(null);
   /** Contrôlé si le parent fournit la paire date + rappel, sinon interne. */
   const piloted = onSelectDate !== undefined;
@@ -140,7 +156,9 @@ export function VenueCalendar({
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    if (!piloted) setOwnSelected(null);
+    const isReload = lastReloadRef.current !== reloadTick;
+    lastReloadRef.current = reloadTick;
+    if (!piloted && !isReload) setOwnSelected(null);
     const { from, to } = monthWindow(cursor.year, cursor.month);
     void (async () => {
       try {
@@ -157,7 +175,7 @@ export function VenueCalendar({
     return () => {
       cancelled = true;
     };
-  }, [venueId, venues, cursor, t, piloted]);
+  }, [venueId, venues, cursor, t, piloted, reloadTick]);
 
   const byDate = useMemo(() => {
     const map = new Map<string, VenueAvailabilityDayDTO>();
@@ -171,13 +189,15 @@ export function VenueCalendar({
   const selectedDay = selected ? byDate.get(selected) : undefined;
   const montreMois = show !== "slots";
   const montreCreneaux = show !== "month";
+  /** La fin du dernier créneau actif (minutes, minuit franchi compris) : l'enveloppe d'une date pour les périodes qui la touchent. */
+  const lastEndMinutes = Math.max(0, ...(data?.slots ?? []).map((s) => s.endMinutes));
 
   return (
     <>
       {/* ⚠ « Vue en lecture » ne se dit QUE sur l'écran Calendrier. Dans le
           parcours, le calendrier sert à CHOISIR une date : la phrase y serait
           fausse, et une phrase fausse en petit gris est encore une phrase fausse. */}
-      {compact ? null : <p className="field-hint">{t("venue.ui.calendar.readOnly")}</p>}
+      {compact ? null : blocking ? <BlockingHint /> : <p className="field-hint">{t("venue.ui.calendar.readOnly")}</p>}
 
       {error && (
         <p className="alert alert-error" role="alert">
@@ -318,6 +338,16 @@ export function VenueCalendar({
             })}
           </ul>
         </section>
+      )}
+
+      {blocking && selectedDay && montreCreneaux && (
+        <CalendarDayBlocks
+          key={`${venueId}:${selectedDay.date}`}
+          venueId={venueId}
+          date={selectedDay.date}
+          lastEndMinutes={lastEndMinutes}
+          onChanged={reload}
+        />
       )}
     </>
   );

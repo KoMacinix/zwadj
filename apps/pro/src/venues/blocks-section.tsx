@@ -21,123 +21,37 @@
 // ── La borne de fin est INCLUSIVE à l'écran, exclusive dans l'API ────────────
 // « Du 3 au 10 août » doit bloquer le 10. La traduction se fait dans
 // `toBlockPayload`, une seule fois, et la relecture la défait symétriquement.
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "@zwadj/ui";
 import type { AvailabilityBlockDTO } from "@zwadj/types";
-import { useApiErrorMessage } from "../auth/auth-ui";
-import { useVenueAvailability } from "./venue-client-context";
-import { defaultWindow, inclusiveEndDate, isWholeDays, toBlockPayload } from "./block-time";
+import { defaultWindow } from "./block-time";
+import { describeBlock, emptyDraft, useAvailabilityBlocks, type BlockDraft } from "./availability-blocks";
 import { TimeSelect } from "./time-select";
 
-interface BlockDraft {
-  startDate: string;
-  startTime: string;
-  endDate: string;
-  endTime: string;
-  allDay: boolean;
-  reason: string;
-}
-
-const emptyDraft = (from: string): BlockDraft => ({
-  startDate: from,
-  startTime: "08:00",
-  endDate: from,
-  endTime: "18:00",
-  allDay: true,
-  reason: ""
-});
-
+// ⛔ Rang 65 (D363, R-2) : le chargement, la création, la levée, la lecture des erreurs et la relecture d'une période vivent dans `availability-blocks.ts`, que le panneau du jour du Calendrier emploie AUSSI — une seule
+// copie de la règle. Ce volet n'a gardé que son FORMULAIRE ; son comportement est inchangé (ses tests, rejoués avant et après, ne sont pas modifiés).
 export function BlocksSection({ venueId }: { venueId: string }) {
   const { t } = useTranslation();
-  const venues = useVenueAvailability();
-  const toMessage = useApiErrorMessage();
   const formId = useId();
 
   // Fenêtre figée au montage : la recalculer à chaque rendu ferait repartir le
   // chargement en boucle dès qu'une minute passe.
   const [window] = useState(() => defaultWindow(Date.now()));
-  const [blocks, setBlocks] = useState<AvailabilityBlockDTO[] | null>(null);
+  const { blocks, error, busy, create, lift } = useAvailabilityBlocks(venueId, window);
   const [draft, setDraft] = useState<BlockDraft>(() => emptyDraft(window.from));
   const [open, setOpen] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState<AvailabilityBlockDTO | null>(null);
 
-  // ⚠ `useApiErrorMessage` rend une NOUVELLE fonction à chaque rendu : la
-  // mettre en dépendance d'effet relancerait la requête indéfiniment. En test
-  // la boucle s'arrête à deux appels (le mock rend la même référence de
-  // tableau, React court-circuite le rendu) — contre une vraie API, elle ne
-  // s'arrêterait pas. On la lit donc par ref, hors du graphe de dépendances.
-  const toMessageRef = useRef(toMessage);
-  toMessageRef.current = toMessage;
-
-  useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      try {
-        const rows = await venues.listAvailabilityBlocks(venueId, window);
-        // D120 — GARDE DE FORME, voir `visits-section`. Ici le rendu lit aussi
-        // `.endsWith()` sur des champs de chaque ligne : un tableau d'éléments
-        // amputés casse tout autant qu'une non-liste.
-        if (!cancelled) setBlocks(Array.isArray(rows) ? rows : []);
-      } catch (cause) {
-        if (cancelled) return;
-        setError(toMessageRef.current(cause));
-        setBlocks([]);
-      }
-    })();
-    // Démontage pendant la requête : on n'écrit plus dans un état mort.
-    return () => {
-      cancelled = true;
-    };
-  }, [venues, venueId, window]);
-
-  async function submit() {
-    setBusy(true);
-    setError(null);
-    try {
-      const payload = toBlockPayload(draft);
-      const created = await venues.createAvailabilityBlock(venueId, {
-        ...payload,
-        reason: draft.reason.trim() === "" ? null : draft.reason.trim()
-      });
-      // L'état affiché vient de la RÉPONSE serveur, jamais du brouillon local.
-      setBlocks((current) => [...(current ?? []), created].sort((a, b) => a.startsAt.localeCompare(b.startsAt)));
+  function submit() {
+    void create(draft, () => {
       setOpen(false);
       setDraft(emptyDraft(window.from));
-    } catch (cause) {
-      setError(toMessage(cause));
-    } finally {
-      setBusy(false);
-    }
+    });
   }
 
-  async function remove(block: AvailabilityBlockDTO) {
-    setBusy(true);
-    setError(null);
-    try {
-      await venues.deleteAvailabilityBlock(venueId, block.id);
-      setBlocks((current) => (current ?? []).filter((b) => b.id !== block.id));
-      setConfirming(null);
-    } catch (cause) {
-      setError(toMessage(cause));
-      setConfirming(null);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  /** Relecture SYMÉTRIQUE de la saisie : un blocage de journées entières se
-   *  réaffiche « du 3 au 10 », pas « du 3 au 11 à 00:00 » — sans quoi le pro
-   *  croit à un décalage d'un jour et corrige une erreur qui n'existe pas. */
-  function describe(block: AvailabilityBlockDTO): string {
-    if (isWholeDays(block.startsAt, block.endsAt)) {
-      const first = block.startsAt.slice(0, 10);
-      const last = inclusiveEndDate(block.endsAt);
-      return first === last ? first : t("venue.ui.blocks.range", { from: first, to: last });
-    }
-    return t("venue.ui.blocks.range", { from: block.startsAt.replace("T", " "), to: block.endsAt.replace("T", " ") });
+  function remove(block: AvailabilityBlockDTO) {
+    void lift(block, undefined, () => setConfirming(null));
   }
 
   return (
@@ -161,7 +75,7 @@ export function BlocksSection({ venueId }: { venueId: string }) {
         <ul className="block-list" aria-label={t("venue.ui.blocks.section")}>
           {blocks.map((block) => (
             <li key={block.id} className="block-row">
-              <span className="block-range">{describe(block)}</span>
+              <span className="block-range">{describeBlock(t, block)}</span>
               {block.reason && <span className="block-reason">{block.reason}</span>}
               <button type="button" className="btn btn-danger" onClick={() => setConfirming(block)} disabled={busy}>
                 {t("venue.ui.blocks.lift")}
