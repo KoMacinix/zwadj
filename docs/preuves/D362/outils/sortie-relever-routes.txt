@@ -1,0 +1,75 @@
+calibration ✓ quotes.create → POST /venues/*/quotes → devis (attendu POST /venues/*/quotes → devis)
+calibration ✓ staff.activate → POST /pro/staff/activate → exempte (aucune session de personnel) (attendu POST /pro/staff/activate → exempte (aucune session de personnel))
+calibration ✓ venue.cancelVisitBooking → DELETE /pro/venues/*/visit-bookings/* → demandes (attendu DELETE /pro/venues/*/visit-bookings/* → demandes)
+calibration ✓ venue.availability → GET /pro/venues/*/availability → agenda (attendu GET /pro/venues/*/availability → agenda)
+calibration ✓ (négatif) une méthode inconnue ne rend aucune route
+
+parcouru : 29 classe(s) de contrôleur, 100 route(s) serveur, 62 méthode(s) de client dans 8 fabrique(s)
+
+== MÉTHODES D'ÉCRITURE (verbe ≠ GET) : client.méthode | verbe chemin | capacité serveur | rôles | contrôleur
+account.cancelDeletion             | POST   /me/deletion-request/cancel                                    | compte                                 |                    | apps/api/src/account/account.controller.ts:145
+account.changeEmail                | POST   /me/change-email                                               | compte                                 |                    | apps/api/src/account/account.controller.ts:82
+account.changePassword             | POST   /me/change-password                                            | compte                                 |                    | apps/api/src/account/account.controller.ts:97
+account.requestDeletion            | POST   /me/deletion-request                                           | compte                                 |                    | apps/api/src/account/account.controller.ts:134
+account.updateProfile              | PATCH  /me/profile                                                    | compte                                 |                    | apps/api/src/account/account.controller.ts:67
+bookings.accept                    | POST   /pro/bookings/*/accept                                         | demandes                               | UserRole.PRO       | apps/api/src/venues/bookings-pro.controller.ts:64
+bookings.cancel                    | POST   /pro/bookings/*/cancel                                         | demandes                               | UserRole.PRO       | apps/api/src/venues/bookings-pro.controller.ts:96
+bookings.decline                   | POST   /pro/bookings/*/decline                                        | demandes                               | UserRole.PRO       | apps/api/src/venues/bookings-pro.controller.ts:78
+clients.completeNames              | PATCH  /pro/clients/*/names                                           | clients                                | UserRole.PRO       | apps/api/src/clients/pro-clients.controller.ts:78
+clients.create                     | POST   /pro/clients                                                   | clients                                | UserRole.PRO       | apps/api/src/clients/pro-clients.controller.ts:65
+clients.lookup                     | POST   /pro/clients/lookup                                            | clients                                | UserRole.PRO       | apps/api/src/clients/pro-clients.controller.ts:47
+clients.update                     | PATCH  /pro/clients/*                                                 | clients                                | UserRole.PRO       | apps/api/src/clients/pro-clients.controller.ts:98
+quotes.cancel                      | POST   /quotes/*/cancel                                               | devis                                  | UserRole.PRO       | apps/api/src/venues/quotes.controller.ts:171
+quotes.completeClientName          | POST   /quotes/*/client-name                                          | devis                                  | UserRole.PRO       | apps/api/src/venues/quotes.controller.ts:207
+quotes.convert                     | POST   /quotes/*/convert                                              | devis                                  | UserRole.PRO       | apps/api/src/venues/quotes.controller.ts:149
+quotes.create                      | POST   /venues/*/quotes                                               | devis                                  | UserRole.PRO       | apps/api/src/venues/quotes.controller.ts:86
+quotes.deliver                     | POST   /quotes/*/deliver                                              | devis                                  | UserRole.PRO       | apps/api/src/venues/quotes.controller.ts:107
+quotes.promote                     | POST   /quotes/*/promote                                              | devis                                  | UserRole.PRO       | apps/api/src/venues/quotes.controller.ts:186
+quotes.revise                      | POST   /quotes/*/revise                                               | devis                                  | UserRole.PRO       | apps/api/src/venues/quotes.controller.ts:125
+services.create                    | POST   /venues/*/services                                             | prestations                            | UserRole.PRO       | apps/api/src/venues/services.controller.ts:63
+services.remove                    | DELETE /services/*                                                    | prestations                            | UserRole.PRO       | apps/api/src/venues/services.controller.ts:102
+services.update                    | PATCH  /services/*                                                    | prestations                            | UserRole.PRO       | apps/api/src/venues/services.controller.ts:81
+staff.activate                     | POST   /pro/staff/activate                                            | exempte (aucune session de personnel)  | UserRole.PRO       | apps/api/src/staff/staff-session.controller.ts:67
+staff.changePassword               | POST   /pro/staff/password                                            | route du membre (tout rôle)            | UserRole.PRO       | apps/api/src/staff/staff-session.controller.ts:145
+staff.createMember                 | POST   /pro/staff/members                                             | personnel                              | UserRole.PRO       | apps/api/src/staff/staff-members.controller.ts:60
+staff.disableMember                | POST   /pro/staff/members/*/disable                                   | personnel                              | UserRole.PRO       | apps/api/src/staff/staff-members.controller.ts:85
+staff.login                        | POST   /pro/staff/login                                               | exempte (aucune session de personnel)  | UserRole.PRO       | apps/api/src/staff/staff-session.controller.ts:84
+staff.logout                       | POST   /pro/staff/logout                                              | route du membre (tout rôle)            | UserRole.PRO       | apps/api/src/staff/staff-session.controller.ts:128
+staff.pinLogin                     | POST   /pro/staff/pin-login                                           | exempte (aucune session de personnel)  | UserRole.PRO       | apps/api/src/staff/staff-session.controller.ts:103
+staff.resetMemberPassword          | POST   /pro/staff/members/*/reset-password                            | personnel                              | UserRole.PRO       | apps/api/src/staff/staff-members.controller.ts:73
+venue.addPhoto                     | POST   /venues/*/photos                                               | salle                                  | UserRole.PRO       | apps/api/src/venues/venue-media.controller.ts:108
+venue.cancelVisitBooking           | DELETE /pro/venues/*/visit-bookings/*                                 | demandes                               | UserRole.PRO       | apps/api/src/venues/visit-bookings.controller.ts:131
+venue.create                       | POST   /venues                                                        | salle                                  | UserRole.PRO       | apps/api/src/venues/venues.controller.ts:41
+venue.createAvailabilityBlock      | POST   /venues/*/availability-blocks                                  | agenda                                 | UserRole.PRO       | apps/api/src/venues/availability-blocks.controller.ts:60
+venue.createPricingRule            | POST   /venues/*/slot-templates/*/pricing-rules                       | prix                                   | UserRole.PRO       | apps/api/src/venues/pricing-rules.controller.ts:31
+venue.createSlotTemplate           | POST   /venues/*/slot-templates                                       | salle                                  | UserRole.PRO       | apps/api/src/venues/slot-templates.controller.ts:34
+venue.deleteAvailabilityBlock      | DELETE /venues/*/availability-blocks/*                                | agenda                                 | UserRole.PRO       | apps/api/src/venues/availability-blocks.controller.ts:73
+venue.deletePhoto                  | DELETE /venues/*/photos/*                                             | salle                                  | UserRole.PRO       | apps/api/src/venues/venue-media.controller.ts:147
+venue.deletePricingRule            | DELETE /venues/*/slot-templates/*/pricing-rules/*                     | prix                                   | UserRole.PRO       | apps/api/src/venues/pricing-rules.controller.ts:57
+venue.deleteSlotTemplate           | DELETE /venues/*/slot-templates/*                                     | salle                                  | UserRole.PRO       | apps/api/src/venues/slot-templates.controller.ts:60
+venue.reorderPhotos                | PATCH  /venues/*/photos/order                                         | salle                                  | UserRole.PRO       | apps/api/src/venues/venue-media.controller.ts:121
+venue.softDelete                   | DELETE /venues/*                                                      | salle                                  | UserRole.PRO       | apps/api/src/venues/venues.controller.ts:87
+venue.update                       | PATCH  /venues/*                                                      | salle                                  | UserRole.PRO       | apps/api/src/venues/venues.controller.ts:74
+venue.updatePhotoAlt               | PATCH  /venues/*/photos/*                                             | salle                                  | UserRole.PRO       | apps/api/src/venues/venue-media.controller.ts:133
+venue.updatePricingRule            | PATCH  /venues/*/slot-templates/*/pricing-rules/*                     | prix                                   | UserRole.PRO       | apps/api/src/venues/pricing-rules.controller.ts:43
+venue.updateSlotTemplate           | PATCH  /venues/*/slot-templates/*                                     | salle                                  | UserRole.PRO       | apps/api/src/venues/slot-templates.controller.ts:46
+venue.updateVirtualTour            | PATCH  /venues/*/virtual-tour                                         | salle                                  | UserRole.PRO       | apps/api/src/venues/venue-media.controller.ts:165
+→ 47 méthode(s) d'écriture examinée(s) ; sans capacité serveur : 0 (attendu 0)
+
+== LECTURES (GET), pour R-4 : ce qu'un écran lit
+account.getDeletionRequest         | GET    /me/deletion-request                                           | compte
+account.reloadUser                 | GET    /auth/me                                                       | exempte (aucune session de personnel)
+bookings.listForVenue              | GET    /pro/venues/*/bookings                                         | demandes
+publication.getPublicationReview   | GET    /pro/venues/*/publication                                      | salle
+quotes.conversion                  | GET    /pro/venues/*/quotes/conversion                                | devis
+quotes.document                    | GET    /quotes/*/document                                             | devis
+quotes.listForVenue                | GET    /pro/venues/*/quotes                                           | devis
+services.listForVenue              | GET    /pro/venues/*/services                                         | prestations
+staff.listMembers                  | GET    /pro/staff/members                                             | personnel
+staff.session                      | GET    /pro/staff/session                                             | exempte (aucune session de personnel)
+venue.availability                 | GET    /pro/venues/*/availability                                     | agenda
+venue.getMine                      | GET    /pro/venues/*                                                  | salle
+venue.listAvailabilityBlocks       | GET    /pro/venues/*/availability-blocks                              | agenda
+venue.listMine                     | GET    /pro/venues                                                    | salle
+venue.listVisitBookings            | GET    /pro/venues/*/visit-bookings                                   | demandes
+→ 15 lecture(s)
