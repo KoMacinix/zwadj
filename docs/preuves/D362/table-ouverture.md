@@ -126,3 +126,10 @@ docs/preuves/D362/rouges/lecture-des-rouges.md
 docs/preuves/D362/audit-secrets-d362b.txt
 docs/preuves/D362/tri-audit-d362b.txt
 ```
+
+**Extension 3** (30/11/2026) — commitée SEULE, avant les fichiers qu'elle couvre. La première passe de la suite entière de `@zwadj/pro` après l'entrée du code a montré deux tests à corriger APRÈS leurs rouges : un test EXISTANT que le code rendait faux (§ C : la clé `staff.ui.denied.short` est écrite hors de ses sources), et un test neuf du lot (déjà au § B) dont le motif prenait la déclaration d'un type pour une entrée. La déclaration (empreinte avant / après, motif) est versée à côté.
+
+```
+apps/pro/src/staff/staff-catalog.test.ts
+docs/preuves/D362/corrections-tests-apres-rouges.txt
+```
