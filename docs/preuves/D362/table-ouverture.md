@@ -113,3 +113,16 @@ AGENTS.md
 docs/preuves/D362/outils/relever-routes.py
 docs/preuves/D362/outils/sortie-relever-routes.txt
 ```
+
+**Extension 2** (30/11/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des ROUGES (D334, item 5 : elles entrent, avec les tests joués, dans un commit antérieur au premier commit de code) et le deuxième audit de secrets avec son tri. Le versement des pièces masquées rejoue, tel quel, `docs/preuves/D361/outils/verser-pieces.py` (aucun fichier neuf pour cela).
+
+```
+docs/preuves/D362/rouges/jouer-rouges.py
+docs/preuves/D362/rouges/lire-rouges.py
+docs/preuves/D362/rouges/rouge-pro.txt
+docs/preuves/D362/rouges/rouge-e2e.txt
+docs/preuves/D362/rouges/lecture-rouges.txt
+docs/preuves/D362/rouges/lecture-des-rouges.md
+docs/preuves/D362/audit-secrets-d362b.txt
+docs/preuves/D362/tri-audit-d362b.txt
+```
