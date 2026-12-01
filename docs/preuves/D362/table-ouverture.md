@@ -107,4 +107,9 @@ AGENTS.md
 
 ## Extensions de la table
 
-*(aucune à l'ouverture)*
+**Extension 1** (30/11/2026) — commitée SEULE, avant les fichiers qu'elle couvre. L'instrument du relevé des écritures (R-1) : il lit les contrôleurs d'`apps/api` et les sources d'`packages/api-client` (aucune ligne n'y change) et rend, pour chaque méthode de client que l'app Pro peut appeler, la route et la capacité que le serveur exige ; sa sortie brute est versée à côté.
+
+```
+docs/preuves/D362/outils/relever-routes.py
+docs/preuves/D362/outils/sortie-relever-routes.txt
+```
