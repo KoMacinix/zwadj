@@ -2910,7 +2910,7 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ **RANG 64 : CLOS SUR LE CODE (D362, 01/12/2026) — L36-4d, les capacités à l'écran, dans `apps/pro` seulement : lot de CODE, compteur POUR MÉMOIRE QUARANTE-DEUX → QUARANTE-TROIS (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** UNE table « entrée ou action → capacité, mode » lue par `peut()` ; **un employé ne voit pas ce qu'il ne peut pas utiliser** (« Ma salle », « Ajouter une salle », « Paramètres », et les gestes que la table lui refuse) ; l'adresse tapée d'un écran fermé montre un refus sans monter la page ; le rôle lu sous le verrou est celui du dernier membre ; **un 403 de capacité se lit comme un refus**, aux lectures comme aux écritures ; le relevé des écritures (47 méthodes, 0 sans capacité serveur) versé avant le code ; 4 clés FR et AR ; aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf. ⛔ **Conséquence : un employé ne consulte plus la fiche de sa salle et ne bloque plus de date.** Détail : section D362.
 
-⇒ **RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 64, § 4) : **L36-4e, la gestion des membres** (la liste K-19, la création K-20, la réinitialisation K-21, la désactivation K-22, le secret rendu une fois, les confirmations) — sa condition d'ordre (« d avant e », S-307) est **remplie** — **pas arbitré** : le rang 65 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : la ratification de S-339 à S-345 ; **la question de ce rang** (l'employé et le blocage des dates, section D362) ; ses gestes des lots a, b et c (`docs/preuves/D361/scenarios-ko.md`, ME-15 en tête) ; la relecture humaine des 4 + 21 + 13 + 33 clés arabes du personnel et des 24 clés d'erreur ; ses gestes restants (`docs/preuves/D353/scenarios-ko.md`, puis ceux de D352, D351 et D350 s'ils ne sont pas faits) ; ⛔ le fournisseur des fonds de carte de production et la relecture juridique de la note « ce qui part vers le tiers » (BLOQUENT LE LANCEMENT) ; ⛔ la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT, D321).
+⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 01/12/2026) et CLOS SUR LE CODE ; le candidat proposé, L36-4e, devient le candidat du rang 66 ; la question de ce rang (l'employé et le blocage des dates) est RÉPONDUE par Ko : AVANT, et FAITE. Voir plus bas. Annoté, pas réécrit.)* *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 64, § 4) : **L36-4e, la gestion des membres** (la liste K-19, la création K-20, la réinitialisation K-21, la désactivation K-22, le secret rendu une fois, les confirmations) — sa condition d'ordre (« d avant e », S-307) est **remplie** — **pas arbitré** : le rang 65 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : la ratification de S-339 à S-345 ; **la question de ce rang** (l'employé et le blocage des dates, section D362) ; ses gestes des lots a, b et c (`docs/preuves/D361/scenarios-ko.md`, ME-15 en tête) ; la relecture humaine des 4 + 21 + 13 + 33 clés arabes du personnel et des 24 clés d'erreur ; ses gestes restants (`docs/preuves/D353/scenarios-ko.md`, puis ceux de D352, D351 et D350 s'ils ne sont pas faits) ; ⛔ le fournisseur des fonds de carte de production et la relecture juridique de la note « ce qui part vers le tiers » (BLOQUENT LE LANCEMENT) ; ⛔ la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT, D321).
 
 ⛔ **ARBITRÉ LE 01/12/2026 PAR KO — LE RANG 65 (D363)** : adoption, tel quel, de la consigne du relecteur du 01/12/2026 « RANG 65 — L'EMPLOYÉ RETROUVE LE BLOCAGE DES DATES : « BLOQUER CETTE DATE » DEPUIS LE CALENDRIER » — **texte versé en entier : `docs/preuves/D363/consigne.md`** (première écriture d'autorité du lot D363 ; la table d'ouverture `5f3b9a8`, la consigne avec la règle des portes, la lecture adverse et les scénarios `9e280cf`, les tests et les pièces des rouges `8ef79fe` la précèdent — `git` le prouve). ⚠ Le texte est celui du relecteur, **adopté par Ko par ce collage** ; aucune phrase de cette consigne n'est une dérivation de la session.
 
@@ -2919,6 +2919,244 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 - **[1 c] Le geste, du point de vue de Ko** : dans le Calendrier, un jour (ou un créneau, si le blocage est par créneau : « mesure-le ») offre « Bloquer cette date » et, s'il est bloqué, « Débloquer » ; même effet, même règle et mêmes refus que le blocage de « Ma salle » aujourd'hui ; pour le Manager ET l'employé ; « Ma salle » garde son blocage tel quel.
 - **[R-1 à R-6]** aucune ligne d'`apps/api` ni de `packages/types`, `packages/api-client`, `packages/ui`, aucune migration, aucun contrat neuf (les mêmes routes, le client d'API qui existe ; un besoin serveur ⇒ arrêt) ; **pas de deuxième copie de la règle** : le blocage du Calendrier et celui de « Ma salle » passent par le MÊME code d'appel et de lecture d'erreur (extrait si nécessaire, les tests existants de « Ma salle » inchangés) ; un jour qui porte une réservation ou une demande se comporte comme dans « Ma salle » (refus du serveur lu comme un refus, R-4 de D362) ; **la table côté Pro reçoit la ligne de ce geste** (capacité `agenda`, écrire ; sa garde de source reste verte ; un employé VOIT le geste, la couche éteinte aussi) ; rouges d'abord, unitaires et e2e (un employé créé par l'API bloque puis débloque, le jour apparaît bloqué dans le Calendrier ET dans « Ma salle » du Manager, un jour réservé refuse) ; textes FR ET AR sous la porte de parité, clés arabes neuves listées « à relire par un humain », un texte de « Ma salle » réemployé s'il convient ; **hors lot** : L36-4e, L36-3c (dont ME-15), le mode lecture de la fiche de salle, `staff-lock.test.tsx` instable sous charge, le nom d'utilisateur dans les rapports d'audit (« dis-le si c'est faisable sans toucher l'outil d'audit lui-même »).
 - **[3, 4] La forme et la fin** : comme D362 ; `neutralize-r65.py` ; `lancer-touchees.py` sur le même arbre que les portes ; journaux masqués ; audits de secrets (D298) ; six portes après la dernière modification ; deux passes e2e vertes de suite ; contrôle de fin de lot (D288, D328, `--first-parent`) ; push (si GitHub refuse, Ko pousse lui-même, puis fetch et vérification) ; ordre des rangs « RANG 65 : CLOS » puis « RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat proposé : L36-4e, la gestion des membres) ; les gestes de Ko (bloquer et débloquer une date depuis le Calendrier en Manager, jouable dès maintenant ; en employé, au lot e) écrits dans `docs/preuves/D363/scenarios-ko.md` ; **une session, un lot**.
+
+⇒ **RANG 65 : CLOS SUR LE CODE (D363, 01/12/2026) — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : lot de CODE, compteur POUR MÉMOIRE QUARANTE-TROIS → QUARANTE-QUATRE (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Le Calendrier, quand un jour est choisi, offre « Bloquer cette date » et, pour chaque période qui touche ce jour, « Débloquer » — par le MÊME crochet (`availability-blocks.ts`, extrait de « Ma salle » sans changer une ligne de son comportement) : les mêmes trois routes, la même charge utile, les mêmes refus lus comme des refus ; le geste suit la table des capacités (les deux lignes `venue.createAvailabilityBlock` et `venue.deleteAvailabilityBlock` existaient DÉJÀ : `staff-access.ts` n'est pas modifié) ; il n'existe QUE sur l'écran « Calendrier » (le parcours « Nouvelle réservation » monte le même calendrier sans lui) ; le statut « Bloqué » d'un jour vient toujours du SERVEUR, relu après chaque blocage, le jour choisi est gardé ; six textes FR et AR ; **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf**. ⛔ **Conséquence : un employé retrouve le blocage des dates** (la phrase de D362 « un employé ne bloque plus de date » est PÉRIMÉE) ; ⚠ **mesuré dans un navigateur, et rapporté à Ko : bloquer une date ferme AUSSI la soirée de la veille quand elle finit après minuit, et une soirée acceptée qui finit après minuit REFUSE le blocage de la journée suivante** (comportement de « Ma salle » aujourd'hui, de l'API ; non changé). Détail : section D363.
+
+⇒ **RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 65, § 4) : **L36-4e, la gestion des membres** (la liste K-19, la création K-20, la réinitialisation K-21, la désactivation K-22, le secret rendu une fois, les confirmations) — sa condition d'ordre (« d avant e », S-307) est **remplie** — **pas arbitré** : le rang 66 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : la ratification de S-346 à S-356 ; **la question de ce rang** (l'effet de minuit, ci-dessus) ; ses gestes des lots a, b et c (`docs/preuves/D361/scenarios-ko.md`, ME-15 en tête) et le geste du blocage depuis le Calendrier en Manager (`docs/preuves/D363/scenarios-ko.md`) ; la relecture humaine des 6 + 4 + 21 + 13 + 33 clés arabes du personnel et du Calendrier et des 24 clés d'erreur ; ses gestes restants (`docs/preuves/D353/scenarios-ko.md`, puis ceux de D352, D351 et D350 s'ils ne sont pas faits) ; ⛔ le fournisseur des fonds de carte de production et la relecture juridique de la note « ce qui part vers le tiers » (BLOQUENT LE LANCEMENT) ; ⛔ la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT, D321).
+
+⛔ **TABLE D'OUVERTURE DU RANG 65 (D363), recopiée à l'IDENTIQUE de `docs/preuves/D363/table-ouverture.md`** (premier commit du lot, `5f3b9a8`, SEUL ; extension 1 `10a0a9b`, extension 2 `dc036e5`, extension 3 `26969ef`, extension 4 `6cdb7d4`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les quatre extensions) :
+
+~~~~markdown
+# D363 — rang 65 — table d'ouverture
+
+Lot : **le blocage d'une date depuis le Calendrier — « Bloquer cette date » et « Débloquer », pour le Manager ET pour l'employé (la réponse de Ko à la question de D362 : AVANT L36-4e).** Dans `apps/pro` seulement (et les deux catalogues) : le Calendrier, quand un jour est choisi, offre le geste de blocage et, pour chaque période qui touche ce jour, le geste de levée — **les MÊMES routes, la MÊME règle, les MÊMES refus que le volet « Périodes bloquées » de « Ma salle »**, qui garde son blocage tel quel. **Aucune ligne d'`apps/api`, de `packages/types`, de `packages/api-client` ni de `packages/ui`, aucune migration, aucun contrat d'API neuf** (consigne, R-1). Lot de **CODE** : il compte (D283), compteur POUR MÉMOIRE **QUARANTE-TROIS → QUARANTE-QUATRE**. Méthode **NORMALE**, forme C (comme D362).
+
+## A. Le départ
+
+- **SHA de départ** : `28dc35dc0671e4de187dfdd981b52636907d3f03` (clôture de D362). `HEAD` = `origin/main` après `git fetch` (les deux sur ce SHA), arbre propre (`git status --porcelain` : 0 ligne), aucun stash (0), branche `main`.
+- **Numéro** : D363, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (lignes `^| D[0-9]* |` : 318, dernier : D362). Compte sur le texte APLATI des quatre fichiers d'autorité (`ZWADJ_CONTINUITE.md`, `ZWADJ_BACKLOG.md`, `AGENTS.md`, `CLAUDE.md`), calibré sur le cas connu : `D362` rend `[239, 13, 7, 0]` et `D361` rend `[221, 19, 16, 0]` (donc le motif voit) ; `D363` rend `[0, 0, 0, 0]` ; `S-345` rend `[7, 0, 1, 0]` (le dernier numéro de décision de la session de D362) ; `S-346` rend `[0, 0, 0, 0]` ; `r65` et `R65` rendent `[0, 0, 0, 0]` ; caractères aplatis examinés : 5 231 327. **S-346** est le premier numéro de décision de la session.
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 64 CLOS (D362) ; compteur POUR MÉMOIRE QUARANTE-TROIS ; « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : L36-4e) ; `origin/main` = `28dc35d` ; arbre propre, sans stash, sur `main` : **aucun écart**. Lus : `CLAUDE.md` et `AGENTS.md` (importés), la section D362 et son état de clôture, l'ordre des rangs, le registre, `docs/preuves/D362/releve-ecritures.md`, `docs/preuves/D362/regle-portes.md` et `docs/preuves/D362/table-ouverture.md` (le patron), `packages/types/src/staff-capabilities.ts` (la ligne `agenda` : `ligne(WRITE, WRITE)`), le contrôleur et le service des blocages d'`apps/api` (`@RequiresStaffCapability("agenda")` à la ligne 34 ; un blocage est une PLAGE de temps `blocked_from` / `blocked_until`, sans clé de créneau), le moteur de disponibilité (`computeDaySlotStatuses`, le recouvrement de chaque créneau), le Calendrier (`venue-calendar.tsx`, `calendar-page.tsx`), le volet « Périodes bloquées » (`blocks-section.tsx`, `block-time.ts`), la table des accès de l'app Pro (`staff-access.ts`), le montage commun des tests de D362 (`staff-capability-harness.tsx`), la spec `r64`, le harnais `neutralize-r64.py` et sa fabrication.
+- **Poste à l'ouverture** (01/12/2026, 13 h 52) : **sur secteur** (`BatteryStatus` = 2, charge 100), RAM libre 5 466 Mo, `chrome` 0, `headless_shell` 0, aucun processus `node`, Docker 29.9.3 lancé (`zwadj-db` « Up 2 days »), ports 3001, 3100, 3101, 5173, 5273 et 5274 libres, Node v22.23.5, pnpm 10.34.4, Python 3.15.2.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e (qui devient le candidat du rang 66) ; **1 b** — S-339 à S-345 ratifiées par adoption ; **1 c** — le geste, du point de vue de Ko ; **R-1** aucune ligne d'`apps/api` ni de `packages/types`, `packages/api-client`, `packages/ui`, aucune migration, aucun contrat neuf, un besoin serveur ⇒ ARRÊT ; **R-2** pas de deuxième copie de la règle (le MÊME code d'appel et de lecture d'erreur, extrait si nécessaire, les tests existants de « Ma salle » inchangés) ; **R-3** la table côté Pro reçoit la ligne de ce geste ; **R-4** les rouges d'abord, unitaires et e2e ; **R-5** FR et AR sous la parité, clés arabes listées ; **R-6** hors lot : L36-4e, L36-3c (dont ME-15), le mode lecture de la fiche de salle, `staff-lock.test.tsx`, le nom d'utilisateur dans les rapports d'audit (répondre à la faisabilité).
+- **Base de développement de Ko** : aucune lecture, aucune écriture. `test:int` travaille sur `zwadj_test` et l'e2e sur `zwadj_e2e`, jetables. **Aucun `.env` n'est lu ni modifié.**
+- **Ordre des commits de ce lot** (D328, D334 ; consigne, § 3) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (commitée AVANT toute passe), la sortie de la lecture adverse, les scénarios de Ko (forme C, avant le code), le premier audit de secrets et son tri — **avant tout `.md` d'autorité et avant tout code** ; (3) **les tests du lot et les pièces de leurs rouges** (empreinte sha256 de chaque fichier de test joué) — **AVANT le premier commit de code** ; (4) le code ; (5) le harnais `neutralize-r65.py` ; (6) les extensions, chacune en commit propre AVANT les fichiers qu'elle couvre ; (7) les pièces des campagnes et des portes ; (8) les trois fichiers d'autorité, **les arbitrages de Ko en première écriture**, la table recopiée à l'identique ; (9) la sortie du contrôle de fin de lot ; push puis fetch, local = `origin/main`.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt (aucun) ; **un besoin serveur (une ligne d'`apps/api`, une route, un contrat neuf, une migration) ⇒ arrêt, rapport** (R-1) ; **poste sur batterie ⇒ aucune porte, aucune campagne** (R-9 de D340).
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord, qu'un employé bloque et débloque sans rencontrer un 403, ni que « Ma salle » se comporte comme hier : chacun se **mesure** (rouge d'abord, neutralisation ensuite) et se rapporte avec ses chiffres.
+- **Deux faits de la reprise que la consigne ne dit pas, relevés avant d'écrire (voir la lecture adverse)** : (a) **la table de l'app Pro porte DÉJÀ les deux lignes du geste** (`venue.createAvailabilityBlock` et `venue.deleteAvailabilityBlock`, capacité agenda, écrire — `staff-access.ts`, écrites par D362 pour le volet de « Ma salle ») : R-3 ne demande donc aucune ligne neuve ; le Calendrier les réemploie. (b) **un blocage est une plage de temps, pas un créneau** : le geste du Calendrier est PAR DATE.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le code, fichiers neufs** (le crochet commun des blocages ; le panneau du jour dans le Calendrier) :
+
+```
+apps/pro/src/venues/availability-blocks.ts
+apps/pro/src/venues/calendar-day-blocks.tsx
+```
+
+**Les fichiers EXISTANTS que ce lot modifie** — les helpers purs des blocages (le recouvrement d'une date), le volet de « Ma salle » (il passe par le crochet commun, comportement inchangé), le Calendrier (le panneau du jour, le rechargement), la page du Calendrier (elle l'active), les deux catalogues :
+
+```
+apps/pro/src/venues/block-time.ts
+apps/pro/src/venues/blocks-section.tsx
+apps/pro/src/venues/venue-calendar.tsx
+apps/pro/src/venues/calendar-page.tsx
+packages/i18n/messages/fr.json
+packages/i18n/messages/ar.json
+```
+
+**Les tests du lot** (écrits AVANT le code ; leurs rouges versés avant le premier commit de code) — les helpers purs d'une date ; le geste dans le Calendrier pour un Manager, un employé et la couche éteinte, le blocage, la levée, le refus, la table qui refuse d'écrire l'agenda :
+
+```
+apps/pro/src/venues/block-day.spec.ts
+apps/pro/src/venues/calendar-day-blocks.test.tsx
+```
+
+**L'e2e** (R-4) et le harnais de neutralisation (D272), **neufs** :
+
+```
+e2e/specs/r65-blocage-calendrier.e2e.ts
+neutralisation/neutralize-r65.py
+```
+
+**Les pièces de preuve de ce lot** (`docs/preuves/D363/`, exemptées du compteur par D292) :
+
+```
+docs/preuves/D363/table-ouverture.md
+docs/preuves/D363/consigne.md
+docs/preuves/D363/regle-portes.md
+docs/preuves/D363/lecture-adverse/lecture-adverse.md
+docs/preuves/D363/scenarios-ko.md
+docs/preuves/D363/audit-secrets-d363a.txt
+docs/preuves/D363/tri-audit-d363a.txt
+docs/preuves/D363/arabe-a-relire.md
+docs/preuves/D363/faisabilite-masquage-audit.md
+docs/preuves/D363/passe-d277.txt
+docs/preuves/D363/controle-fin-de-lot.txt
+```
+
+**Les trois fichiers d'autorité** (écrits en dernier) :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+
+## C. Fichiers CONDITIONNELS — chacun avec sa condition (le rapport dit lesquels existent)
+
+- **Un harnais EXISTANT désigné par `lancer-touchees.py`** : **condition** — une de ses ancres est périmée par le code du lot ; il est alors déclaré par son **chemin complet** dans une extension, **dès sa désignation** (règle de Ko, rang 62, 1 b) et AVANT son commit, avec l'ancre avant / après, et rejoué EN ENTIER. Estimation écrite AVANT le code : la douzaine de campagnes qui lisent `venue-calendar.tsx`, `blocks-section.tsx` ou `calendar-page.tsx` ; la liste exacte se relèvera sur l'arbre du lot.
+- **Un test EXISTANT** que le code rendrait faux : **condition** — la correction est déclarée (empreinte avant / après, motif) et son chemin complet ajouté par une extension AVANT son commit. Attendu : aucun (R-2 : les tests existants de « Ma salle » restent inchangés).
+- **`docs/preuves/D363/rouges/`**, **`docs/preuves/D363/outils/`**, **`docs/preuves/D363/construction/`**, **`docs/preuves/D363/neutralisation/`**, **`docs/preuves/D363/portes/`**, les audits de secrets et leurs tris au-delà du premier, **`docs/preuves/D363/corrections-tests-apres-rouges.txt`** : **condition** — ils existent quand la mesure qui les produit a eu lieu ; les noms exacts se relèvent à l'écriture et la table est étendue AVANT leur commit. Journaux **masqués** : les jetons par `docs/preuves/D355/neutralisation/masquer-jetons.py`, le nom d'utilisateur par `docs/preuves/D360/masquage/masquer-utilisateur.py`, rejoués tels quels.
+- **`docs/preuves/D363/intermittence/`** : **condition** — l'intermittence d'amorçage des tests d'intégration (D355) revient ; la trace complète de la première occurrence est versée.
+
+## D. Ce que cette table NE déclare PAS
+
+- **`apps/api/`, `packages/types/`, `packages/api-client/`, `packages/ui/`, toute migration** : interdits (R-1). **`apps/pro/src/staff/staff-access.ts`** n'est PAS modifié (les deux lignes du geste existent déjà : voir A).
+- **La gestion des membres** (L36-4e, rang 66), **la fermeture des sessions** (L36-3c, dont ME-15), **un mode lecture de la fiche de salle**, **`staff-lock.test.tsx`** (instable sous charge, backlog de D362), **le masquage du nom d'utilisateur dans les sorties d'audit** (backlog ; la faisabilité est une pièce de ce lot, aucun outil n'est modifié), la montée de Node.
+- **La base de développement de Ko**, tout fichier `.env`.
+
+## Extensions de la table
+
+**Extension 1** (01/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) La PIÈCE de faisabilité du masquage (R-6) : le script qui la mesure et sa sortie ; (b) la construction : le script qui liste les clés arabes neuves ou amendées, le script qui a APPLIQUÉ le code, et les sources du harnais (en-tête, cibles, assembleur) avec leurs sorties de découverte ; (c) les pièces des ROUGES (D334, item 5 : elles entrent, avec les tests joués, dans un commit antérieur au premier commit de code) ; (d) le deuxième audit de secrets et son tri.
+
+```
+docs/preuves/D363/outils/faisabilite-masquage-audit.py
+docs/preuves/D363/outils/sortie-faisabilite-masquage-audit.txt
+docs/preuves/D363/construction/generer-arabe.py
+docs/preuves/D363/construction/appliquer-code.py
+docs/preuves/D363/construction/availability-blocks.ts
+docs/preuves/D363/construction/calendar-day-blocks.tsx
+docs/preuves/D363/neutralisation/construction/assembler-r65.py
+docs/preuves/D363/neutralisation/construction/r65-entete.py
+docs/preuves/D363/neutralisation/construction/r65-cibles.py
+docs/preuves/D363/neutralisation/construction/decouverte-unit.txt
+docs/preuves/D363/rouges/jouer-rouges.py
+docs/preuves/D363/rouges/lire-rouges.py
+docs/preuves/D363/rouges/avant-existants.txt
+docs/preuves/D363/rouges/avant-pro.txt
+docs/preuves/D363/rouges/avant-e2e.txt
+docs/preuves/D363/rouges/lecture-rouges.txt
+docs/preuves/D363/rouges/lecture-des-rouges.md
+docs/preuves/D363/audit-secrets-d363b.txt
+docs/preuves/D363/tri-audit-d363b.txt
+```
+
+**Extension 2** (01/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. Le script qui REMPLIT les titres attendus du harnais à partir de ses sorties de découverte (jamais de mémoire).
+
+```
+docs/preuves/D363/neutralisation/construction/remplir-titres.py
+```
+
+**Extension 3** (01/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des CAMPAGNES (celle du lot : 57 gardes sur 57, et les neuf campagnes touchées que `lancer-touchees.py` désigne sur `28dc35d` : 10 sur 79), des PORTES (les six, puis les passes e2e 2, 3 et 4) et la note de l'échec de la passe 2 (`r62`, hors lot), les deux scripts qui les ont produites. Journaux MASQUÉS par `docs/preuves/D361/outils/verser-pieces.py`, rejoué tel quel ; les noms ont été relevés sur l'arbre (`git status --porcelain --untracked-files=all`), pas écrits à la main. 99 fichiers.
+
+```
+docs/preuves/D363/neutralisation/campagne-r65.txt
+docs/preuves/D363/neutralisation/construction/jouer-campagnes.sh
+docs/preuves/D363/neutralisation/construction/verser-tout.sh
+docs/preuves/D363/neutralisation/empreintes-harnais-apres-campagnes.txt
+docs/preuves/D363/neutralisation/empreintes-harnais-avant-campagnes.txt
+docs/preuves/D363/neutralisation/r65-journaux/A-1-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-10-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-11-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-11-section.log
+docs/preuves/D363/neutralisation/r65-journaux/A-12-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-2-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-3-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-4-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-5-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-6-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-7-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-8-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/A-9-a3.log
+docs/preuves/D363/neutralisation/r65-journaux/A-9-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-1-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-10-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-11-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-12-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-13-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-14-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-2-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-3-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-4-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-5-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-6-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-7-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-8-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/C-9-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/K-1-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/K-2-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/K-3-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/K-4-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/K-5-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/P-1-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-10-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-11-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-2-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-3-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-4-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-5-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-6-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-7-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-8-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/P-9-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/S-1-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/S-1-section.log
+docs/preuves/D363/neutralisation/r65-journaux/S-2-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/S-2-section.log
+docs/preuves/D363/neutralisation/r65-journaux/V-1-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/V-2-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/V-3-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/V-4-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/V-5-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/V-6-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/V-7-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/V-8-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/V-9-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/X-1-e2e-r65.log
+docs/preuves/D363/neutralisation/r65-journaux/X-2-e2e-r65.log
+docs/preuves/D363/neutralisation/r65-journaux/X-3-e2e-r65.log
+docs/preuves/D363/neutralisation/r65-journaux/X-4-e2e-r65.log
+docs/preuves/D363/neutralisation/r65-journaux/prevol-a3.log
+docs/preuves/D363/neutralisation/r65-journaux/prevol-e2e-r65.log
+docs/preuves/D363/neutralisation/r65-journaux/prevol-panneau.log
+docs/preuves/D363/neutralisation/r65-journaux/prevol-pur.log
+docs/preuves/D363/neutralisation/r65-journaux/prevol-section.log
+docs/preuves/D363/neutralisation/touchees/_index.txt
+docs/preuves/D363/neutralisation/touchees/adm2-int-e2e.log
+docs/preuves/D363/neutralisation/touchees/lanceur.log
+docs/preuves/D363/neutralisation/touchees/lanceur/neutralize-r38.py.log
+docs/preuves/D363/neutralisation/touchees/r33-int.log
+docs/preuves/D363/neutralisation/touchees/r39-int.log
+docs/preuves/D363/neutralisation/touchees/r58-int.log
+docs/preuves/D363/neutralisation/touchees/r61-e2e.log
+docs/preuves/D363/neutralisation/touchees/r62-e2e.log
+docs/preuves/D363/neutralisation/touchees/r63-e2e.log
+docs/preuves/D363/neutralisation/touchees/r64-e2e.log
+docs/preuves/D363/portes/ARRET
+docs/preuves/D363/portes/FIN
+docs/preuves/D363/portes/_index.txt
+docs/preuves/D363/portes/build.txt
+docs/preuves/D363/portes/echec-r62-passe-2.md
+docs/preuves/D363/portes/etat-machine-pendant.txt
+docs/preuves/D363/portes/lint.txt
+docs/preuves/D363/portes/test-e2e-passe-2-etat.txt
+docs/preuves/D363/portes/test-e2e-passe-2.txt
+docs/preuves/D363/portes/test-e2e-passe-3-etat.txt
+docs/preuves/D363/portes/test-e2e-passe-3.txt
+docs/preuves/D363/portes/test-e2e-passe-4-etat.txt
+docs/preuves/D363/portes/test-e2e-passe-4.txt
+docs/preuves/D363/portes/test-e2e.txt
+docs/preuves/D363/portes/test-int.txt
+docs/preuves/D363/portes/test.txt
+docs/preuves/D363/portes/typecheck.txt
+```
+
+**Extension 4** (01/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. L'outil de la passe D277 (ce que le lot rend FAUX, ce qu'il rend PERMIS, sur le texte aplati des fichiers d'autorité), pour que la pièce `passe-d277.txt` se REJOUE.
+
+```
+docs/preuves/D363/neutralisation/construction/passe-d277.py
+```
+~~~~
 
 ⛔ **TABLE D'OUVERTURE DU RANG 64 (D362), recopiée à l'IDENTIQUE de `docs/preuves/D362/table-ouverture.md`** (premier commit du lot, `002a669`, SEUL ; extension 1 `08b2779`, extension 2 `97717bb`, extension 3 `514bbb8`, extension 4 `935d079`, extension 5 `8b8cad2`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les cinq extensions) :
 
@@ -6605,19 +6843,44 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 64 · `[CODE]` **L36-4d, les capacités à l'écran — ce qu'un employé voit (la table « entrée ou action → capacité » de l'app Pro, les entrées et les gestes cachés, l'écran fermé, le refus lu comme un refus)** ⛔ **CLOS SUR LE CODE LE 01/12/2026 (D362)** *(ouvert le 30/11/2026 : la table d'ouverture seule, le relevé des écritures et la lecture adverse, les tests et leurs rouges, puis le code ; l'arbitrage de Ko écrit en première écriture d'autorité)*
+## PROCHAIN LOT — rang 65 · `[CODE]` **Bloquer une date depuis le Calendrier — « Bloquer cette date » et « Débloquer », pour le Manager ET l'employé (le crochet commun des blocages extrait de « Ma salle », le panneau du jour, les helpers purs d'une date, le rechargement qui garde le jour choisi)** ⛔ **CLOS SUR LE CODE LE 01/12/2026 (D363)** *(ouvert le 01/12/2026 : la table d'ouverture seule, la lecture adverse avant l'autorité, les tests et leurs rouges, puis le code ; l'arbitrage de Ko écrit en première écriture d'autorité)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 65 (D363, 01/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : bloquer une date ferme AUSSI la soirée de la veille quand elle finit après minuit (20:00 → 02:00), et une soirée acceptée qui finit après minuit REFUSE le blocage de la journée suivante** — mesuré dans un navigateur (`[MESURE minuit]`, `docs/preuves/D363/neutralisation/campagne-r65.txt` et les journaux de la spec) ; c'est le comportement de « Ma salle » aujourd'hui, donc de l'API : **non changé** (R-1). Aucun écran ne crée encore un employé (lot e) : le geste de l'employé est joué par l'API dans un navigateur. Le lot n'a ni lu ni écrit la base de développement, ni un `.env`.
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **65 : CLOS SUR LE CODE** — bloquer une date depuis le Calendrier, `apps/pro` seulement ; arbitré par Ko par adoption de la consigne du relecteur du 01/12/2026 ; **aucune migration, aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types` ni de `packages/ui`, aucun contrat d'API neuf** ; `staff-access.ts` non modifié | ordre des rangs |
+| rang suivant | **« RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4e, la gestion des membres** — **pas arbitré** | ordre des rangs |
+| numéros | **D363 est au registre** ; dernier numéro attribué : **D363** ; décisions de la session : **S-346 à S-356**, à ratifier. Un numéro se prend en LISANT le registre | registre |
+| compteur | POUR MÉMOIRE **QUARANTE-QUATRE** (QUARANTE-TROIS + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| ce que le lot livre | le crochet commun `useAvailabilityBlocks` (chargement, création, levée, lecture des refus, relecture « du 3 au 10 ») extrait de « Ma salle » ; le panneau du jour du Calendrier (« Périodes bloquées », « Bloquer cette date », « Débloquer », la confirmation qui nomme la période quand elle dépasse le jour) ; quatre helpers purs (`dayEnvelopeEnd`, `blocksTouchingDay`, `coversWholeDay`, `exceedsDay`) ; le paramètre `blocking` (le parcours « Nouvelle réservation » sans geste) ; le rechargement de la disponibilité qui garde le jour choisi ; six textes FR et AR | section D363 |
+| ce que le lot NE livre PAS | la gestion des membres (L36-4e) ; un mode lecture de la fiche de salle ; le blocage d'une date PASSÉE, d'une plage horaire, d'un motif, d'une période de plusieurs jours depuis le Calendrier ; un changement de l'effet de minuit ; ME-15 et la fin de session à la rotation (L36-3c) ; le masquage du nom d'utilisateur dans les sorties d'audit | section D363, § 7 |
+| portes | typecheck 0 · lint 0 · test 0 (api-client 9 fichiers / 82 tests, api 96 / 1 772, client 47 / 583, **pro 83 / 1 327**) · build 0 · test:int 0 (65 / 1 017) · test:e2e 0 (**125 passés + 1 ignoré**) — une passe sur `72dcecb` (pilote de D340), sur secteur, 0 échantillon sur batterie sur 30, **toutes à 0 dès la première passe** ; **seconde passe e2e : ROUGE HORS LOT** (`r62` : le PIN neuf tiré au hasard valait « 5273 », le numéro de port contenu dans l'adresse ; `docs/preuves/D363/portes/echec-r62-passe-2.md`), puis **passes 3 et 4 : 125 + 1 ignoré, code 0, vertes de suite** | `docs/preuves/D363/portes/` |
+| campagnes | `neutralize-r65.py --e2e` **57 sur 57 mordues**, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 9 campagnes touchées (10 sur 79 désignées par `lancer-touchees.py`), toutes mordues : r38 46/46, adm2 84/84, r33 95/95, r39 51/51, r58 106/106, r61 99/99, r62 69/69, r63 31/31, r64 72/72 ; empreintes des 79 harnais identiques avant et après ; arbre propre avant et après chaque campagne | `docs/preuves/D363/neutralisation/` |
+| rouges | existants (13 fichiers / 184 tests, « Ma salle » et D362, NON modifiés) **verts** avant le code ; neufs : **51 rouges** (19 `TypeError` d'absence des helpers, 32 `AssertionError`), 3 verts, e2e 4 rouges web-first, **avant le premier commit de code** (`8ef79fe` avant `510d9a9`) | `docs/preuves/D363/rouges/` |
+| faisabilité du masquage (R-6) | **OUI sans toucher l'outil d'audit, À CONDITION de RE-SCELLER** après le masquage (le masqueur seul casse le sceau : l'audit suivant recompterait 7 915 alertes d'écho) ; mesuré sur une sortie versée | `docs/preuves/D363/faisabilite-masquage-audit.md` |
+| décisions prises seule | **S-346 à S-356**, à ratifier | section D363, § 4 |
+| écritures sur la machine de Ko | **aucune** ; le poste tenu éveillé par une requête limitée à un processus (autorisé, S-338), arrêtée et vérifiée arrêtée | section D363, § 5 |
+| gestes de Ko | bloquer et débloquer une date depuis le Calendrier en Manager (jouable dès maintenant, après la préparation de `docs/preuves/D361/scenarios-ko.md` § 0) ; en employé : au lot e ; la relecture de l'arabe | `docs/preuves/D363/scenarios-ko.md` |
+| ce qui RESTE | (1) le rang 66, à cadrer ; (2) la ratification de S-346 à S-356 et la question de l'effet de minuit ; (3) 6 + 4 + 21 + 13 + 33 clés arabes à relire ; (4) **L36-3c avant toute mise en production du personnel** (ME-15 est réelle) ; (5) la montée de Node 22 (lot dédié, avant le lancement) ; (6) ⛔ le fournisseur des fonds de carte et la relecture juridique : BLOQUENT LE LANCEMENT ; (7) ⛔ la MFA et la relecture du rôle en base : BLOQUENT TOUT DÉPLOIEMENT ; (8) les entrées de backlog neuves (« Reports du 01/12/2026 — rang 65 ») | backlog |
+
+## ~~PROCHAIN LOT — rang 64~~ ⛔ *(D363 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 65 » juste au-dessus ; le bloc du rang 64 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **L36-4d, les capacités à l'écran — ce qu'un employé voit (la table « entrée ou action → capacité » de l'app Pro, les entrées et les gestes cachés, l'écran fermé, le refus lu comme un refus)** ⛔ **CLOS SUR LE CODE LE 01/12/2026 (D362)** *(ouvert le 30/11/2026 : la table d'ouverture seule, le relevé des écritures et la lecture adverse, les tests et leurs rouges, puis le code ; l'arbitrage de Ko écrit en première écriture d'autorité)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 64 (D362, 01/12/2026) — À LIRE EN PREMIER
 
 ⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
 
-⛔ **CE QU'IL FAUT SAVOIR : un employé ne consulte plus la fiche de sa salle ET ne peut plus bloquer une date** (les blocages ne se posent que dans « Ma salle ») — c'est la question de ce rang à Ko. Aucun écran ne crée encore un employé (lot e). Le lot n'a ni lu ni écrit la base de développement, ni un `.env`.
+⛔ **CE QU'IL FAUT SAVOIR : un employé ne consulte plus la fiche de sa salle ET ne peut plus bloquer une date** ⛔ *(D363, 01/12/2026 : « ne peut plus bloquer une date » est **PÉRIMÉ** — le Calendrier offre « Bloquer cette date » à l'employé (rang 65) ; « ne consulte plus la fiche de sa salle » reste vrai. Annoté, pas réécrit.)* (les blocages ne se posent que dans « Ma salle ») — c'est la question de ce rang à Ko. Aucun écran ne crée encore un employé (lot e). Le lot n'a ni lu ni écrit la base de développement, ni un `.env`.
 
 | question | réponse | lue où |
 |---|---|---|
 | rang | **64 : CLOS SUR LE CODE** — L36-4d, `apps/pro` seulement ; arbitré par Ko par adoption de la consigne du relecteur du 30/11/2026 ; **aucune migration, aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types` ni de `packages/ui`, aucun contrat d'API neuf** | ordre des rangs |
-| rang suivant | **« RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4e, la gestion des membres** — **pas arbitré** | ordre des rangs |
-| numéros | **D362 est au registre** ; dernier numéro attribué : **D362** ; décisions de la session : **S-339 à S-345**, à ratifier. Un numéro se prend en LISANT le registre | registre |
+| rang suivant | ~~**« RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D363, 01/12/2026 : PÉRIMÉ — le rang 65 est arbitré et CLOS SUR LE CODE, « RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; barré, pas effacé)* — candidat proposé : **L36-4e, la gestion des membres** — **pas arbitré** | ordre des rangs |
+| numéros | **D362 est au registre** ; dernier numéro attribué : **D362** ; décisions de la session : **S-339 à S-345**, à ratifier. Un numéro se prend en LISANT le registre | registre ⛔ *(D363, 01/12/2026 : **S-339 à S-345 sont RATIFIÉES** par adoption, consigne du rang 65, 1 b. Annoté, pas réécrit.)* |
 | compteur | POUR MÉMOIRE **QUARANTE-TROIS** (QUARANTE-DEUX + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
 | ce que le lot livre | UNE table « entrée ou action → capacité » lue par `peut()` ; les entrées et les gestes qu'un membre ne peut pas utiliser ne sont pas rendus ; l'adresse d'un écran fermé montre un refus sans monter la page ; le rôle retenu sous le verrou ; un 403 de capacité lu comme un refus, aux lectures comme aux écritures ; 4 clés FR et AR | section D362 |
 | ce que le lot NE livre PAS | la gestion des membres (L36-4e) ; un mode lecture de l'assistant de salle ; le blocage des dates ailleurs que dans « Ma salle » ; ME-15 et la fin de session à la rotation (L36-3c) | section D362, § 7 |
@@ -10977,6 +11240,72 @@ vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
 
+## Session du 01/12/2026 — D363 · rang 65 CLOS SUR LE CODE, lot de CODE : bloquer une date depuis le Calendrier — le Manager et l'employé (un employé retrouve le blocage des dates)
+
+⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Tous les chiffres sont ceux des pièces versées : `docs/preuves/D363/`.
+
+### 1. Ce que le lot livre
+
+Dans `apps/pro` seulement (et les deux catalogues), **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** (contrôle de périmètre du harnais, « R-1 » : 0 fichier dans le périmètre interdit, `staff-access.ts` compris, calibration à deux bras ✓).
+
+- **Le crochet COMMUN** (`availability-blocks.ts`, neuf) : `useAvailabilityBlocks(venueId, fenêtre)` (le chargement avec la garde de forme D120, `create`, `lift`, la lecture des refus par `useApiErrorMessage`), `describeBlock` (la relecture symétrique « du 3 au 10 »), `emptyDraft`. **EXTRAIT de `blocks-section.tsx` sans changer une ligne de son comportement (S-353)** : les 13 fichiers de tests existants de « Ma salle » et de D362 (184 tests) sont verts avant le code ET après, **non modifiés**.
+- **Le panneau du jour** (`calendar-day-blocks.tsx`, neuf) : sous les créneaux du jour choisi, « Périodes bloquées » liste les périodes qui TOUCHENT la date (chacune relue comme dans « Ma salle », son motif, son « Débloquer » ), « Aucune période bloquée ce jour. », et « Bloquer cette date » — **offert seulement après la lecture, et pas sur un jour déjà bloqué en entier (S-352)**. « Bloquer cette date » envoie la charge utile EXACTE du volet de « Ma salle » pour « journées entières, du jour au jour », motif nul (mesuré : un test pilote le vrai volet et compare les deux appels). « Débloquer » ouvre la boîte de « Ma salle » ; quand la période dépasse le jour, la confirmation la NOMME (S-351). Les deux gestes suivent la table des capacités (les lignes `venue.createAvailabilityBlock` et `venue.deleteAvailabilityBlock`, capacité agenda, écrire — **qui existaient déjà : `staff-access.ts` n'est pas modifié**, S-346) ; la liste reste lisible quand la table refuse d'écrire.
+- **Le Calendrier** : le paramètre `blocking` (absent par défaut ; passé par `calendar-page.tsx` seul) — **le parcours « Nouvelle réservation » monte le même calendrier SANS le geste (S-349)** ; un compteur de rechargement fait relire la disponibilité (le statut « Bloqué » vient du SERVEUR, D78) **sans perdre le jour choisi (S-350)** ; la phrase au-dessus de la grille dit le geste à qui peut le faire (`blockHint`), la phrase de lecture (amputée de sa moitié fausse) aux autres (S-348).
+- **Quatre helpers purs** dans `block-time.ts` : `dayEnvelopeEnd` (la fin de la date : la journée civile, ou la fin du dernier créneau si elle la dépasse — une soirée de 20:00 à 02:00 finit à 1560 minutes), `blocksTouchingDay` (le filtre d'affichage des périodes qui recouvrent l'enveloppe, bornes semi-ouvertes), `coversWholeDay`, `exceedsDay`. **Ce n'est PAS une règle de disponibilité** : un filtre sur la liste que le serveur rend.
+- **Six textes FR et AR** (cinq clés neuves, une amendée : `venue.ui.calendar.readOnly`) ; **aucun arabophone ne les a relus** (`docs/preuves/D363/arabe-a-relire.md`). **Aucune règle CSS neuve** : le panneau emprunte celles des créneaux (S-355).
+
+### 2. La lecture adverse (avant tout `.md` d'autorité, commit `9e280cf`)
+
+`lecture-adverse/lecture-adverse.md`, **LA-1 à LA-22** : aucun écart sur la reprise, **aucun besoin serveur**. Ce qu'elle corrige ou précise : **LA-9** la table de l'app Pro porte DÉJÀ les deux lignes du geste (R-3 ne demande aucune ligne neuve) ; **LA-10** un blocage est une PLAGE de temps, jamais un créneau (le geste est PAR DATE) ; **LA-11** l'effet de minuit (ci-dessous, mesuré) ; **LA-12** le texte `readOnly` du Calendrier devient faux ; **LA-13** le Calendrier sert aussi le parcours « Nouvelle réservation » ; **LA-14** l'effet de chargement remet la sélection à zéro ; **LA-15** « Débloquer » lève une PÉRIODE ; **LA-16** pas de doublon sur un jour déjà bloqué ; **LA-17** la date n'est pas « la journée civile » ; **LA-18** les jours passés ne sont pas offerts ; **LA-19** une salle sans créneau actif ; **LA-20** le code commun ; **LA-21** ni motif ni confirmation pour bloquer ; **LA-22** les textes réemployés.
+
+### 3. Ce qui est MESURÉ
+
+- **Les rouges, AVANT le code** (`rouges/`, commit `8ef79fe`, antérieur au commit du code `510d9a9`) : existants **13 fichiers / 184 tests verts** ; neufs `Tests 51 failed | 3 passed (54)` — **19 `TypeError`** (les helpers absents : un plantage, pas une morsure) et **32 `AssertionError`** ; e2e **4 rouges sur 4**, chacun une assertion web-first expirée sur « Bloquer cette date ». ⚠ **Écart à la prédiction** (écrit dans `lecture-des-rouges.md`) : « la table refuse d'écrire l'agenda » est ROUGE et non verte (la liste lue est elle aussi neuve). **Les premiers rouges d'un fichier de test tombaient en PRÉPARATION** (le faux serveur écrasait la liste des salles du montage commun — « mesure confondue », D209 n° 1) : corrigé avant les rouges versés, les assertions de préparation portent un message, **0 rouge versé n'est une préparation**.
+- **La campagne du lot** : `neutralize-r65.py --e2e` **57 gardes mordues sur 57**, toutes lues en `AssertionError` (les 4 du navigateur par une assertion web-first expirée, D323), 0 muette, 0 non mesurée — les titres relevés par la découverte, jamais écrits de mémoire ; la découverte a trouvé des défauts de cibles et de tests, **tous corrigés avant le verdict** (§ 8). `verifier-mutations.py` : 57 posées, 0 non posée ; sur les 79 harnais : 1 762 posées, **0 non posée**.
+- **Les campagnes touchées** : désignées par `lancer-touchees.py` sur `28dc35d` : **10 sur 79** (la 10ᵉ est celle du lot) — r38 46/46 (par le lanceur), et à part en mode complet adm2 84/84 (`--int --e2e`), r33 95/95, r39 51/51, r58 106/106 (`--int`), r61 99/99, r62 69/69, r63 31/31, r64 72/72 (`--e2e`) ; les 79 empreintes de harnais identiques avant et après ; arbre propre avant et après chaque campagne.
+- **Les six portes** : typecheck 0 · lint 0 · test 0 (api-client 9 / 82, api 96 / 1 772, client 47 / 583, **pro 83 / 1 327** : +2 fichiers, +54 tests) · build 0 · test:int 0 (65 / 1 017) · test:e2e 0 (**125 passés + 1 ignoré**) — une passe sur `72dcecb`, sur secteur, **toutes à 0 dès la première passe** ; **seconde passe e2e : code 1, 124 passés + 1 ignoré + 1 échec HORS LOT** (`r62`, E-1 : `expect(page.url()).not.toContain(pinNeuf)` avec un PIN neuf tiré au hasard égal à **5273**, le port du serveur Pro dans l'adresse ; la spec `r62` n'est pas corrigée — R-6 : un défaut croisé se rapporte), puis **passes 3 et 4 : 125 + 1 ignoré, code 0, vertes de suite**. La passe rouge est versée.
+- **L'e2e du lot** (`r65-blocage-calendrier.e2e.ts`, 4 tests, dans la suite : 121 → 125) : D-1 l'employé bloque puis débloque, aucune réponse 401 ni 403 ; D-2 le Manager voit la date bloquée par l'employé dans le Calendrier ET dans « Ma salle », la lève depuis « Ma salle » ; D-3 un jour RÉSERVÉ refuse (409) et ne crée rien, une demande en attente ne s'y oppose pas (le blocage est posé, la demande reste) ; D-4 la couche éteinte a le même geste.
+- **⚠ L'EFFET DE MINUIT, MESURÉ (non asserté, `[MESURE minuit]` dans le journal de la spec)** : salle multi-créneaux, créneau 20:00 → 02:00 ; **bloquer le 10 → statuts rendus par le serveur : le 9 BLOQUÉ, le 10 BLOQUÉ, le 11 DISPONIBLE** (la soirée du 9 finit le 10 à 02:00, dans la journée bloquée) ; **soirée acceptée le 12 → « Bloquer cette date » le 13 REFUSÉ** (409 « Cette période contient une réservation confirmée » alors que le 13 est libre à l'écran). C'est le comportement de « Ma salle » aujourd'hui (même route, même charge utile) : le lot ne le change pas (R-1) ; c'est un défaut croisé de l'API et du produit, **au backlog, et la question due à Ko**.
+- **Audits de secrets** (D298) : « a » (avant le code, `9e280cf`) 5 alertes nouvelles, toutes des échos du tri précédent ; « b » 678 alertes nouvelles (676 adresses d'e-mail DÉJÀ masquées par les pièces, un titre de test, une ligne de pré-vol), 0 valeur réelle ; ⚠ la sortie d'un audit recopie le nom d'utilisateur du poste (hors lot, R-6) ; **la faisabilité de son masquage est mesurée** (§ 7).
+
+### 4. Décisions prises SEULE par la session (S-346 à S-356) — à ratifier ; aucune n'est une parole de Ko
+
+- **S-346 — la table de l'app Pro ne reçoit aucune ligne : ses deux lignes du geste existent déjà** (`venue.createAvailabilityBlock` et `venue.deleteAvailabilityBlock`, capacité agenda, écrire), le Calendrier les réemploie. *Pour Ko :* le geste suit la ligne « agenda » de la table des capacités, comme le volet de « Ma salle ».
+- **S-347 — le geste est PAR DATE, journée entière** (un blocage est une plage de temps, jamais un créneau : mesuré). *Pour Ko :* « Bloquer cette date » ferme la journée, pas un créneau.
+- **S-348 — une phrase par situation au-dessus de la grille** : « Choisissez un jour pour voir ses créneaux, le bloquer ou le débloquer. » à qui peut bloquer ; « Vue de lecture. Les prix se règlent depuis les créneaux. » aux autres (l'ancienne moitié « les blocages se posent depuis la fiche de la salle » est fausse). *Pour Ko :* le texte au-dessus du Calendrier change ; les versions arabes sont à relire.
+- **S-349 — le geste n'existe QUE sur l'écran « Calendrier »** (le parcours « Nouvelle réservation » monte le même calendrier sans lui). *Pour Ko :* en choisissant la date d'un devis, aucun risque de bloquer par erreur.
+- **S-350 — un blocage ou une levée fait RELIRE la disponibilité sans perdre le jour choisi.** *Pour Ko :* le jour devient « Bloqué » à l'écran sans que le panneau disparaisse.
+- **S-351 — « Débloquer » lève la PÉRIODE entière, et la confirmation la nomme quand elle dépasse le jour** (« Ce blocage couvre du 20 au 24. Toute cette période redeviendra réservable immédiatement. »). *Pour Ko :* on ne peut pas lever « un seul jour » d'une période de plusieurs jours depuis le Calendrier, comme dans « Ma salle ».
+- **S-352 — « Bloquer cette date » n'est pas offert sur un jour déjà bloqué en entier ; une plage horaire du jour laisse les DEUX gestes.** *Pour Ko :* un jour bloqué ne propose que « Débloquer ».
+- **S-353 — l'extraction du crochet commun ne change pas « Ma salle »** (prouvé par ses tests existants, non modifiés). *Pour Ko :* rien à voir dans « Ma salle ».
+- **S-354 — ni motif ni confirmation pour BLOQUER** (le motif part à `null`, comme un motif vide dans « Ma salle »). *Pour Ko :* on ne peut pas écrire de motif depuis le Calendrier.
+- **S-355 — aucune règle CSS neuve : le panneau emprunte celles des créneaux.** *Pour Ko :* l'aspect est celui de la liste des créneaux ; une retouche de présentation est une retouche de feuille de style.
+- **S-356 — la spec RELÈVE l'effet de minuit sans l'imposer** (deux lignes `[MESURE minuit]`). *Pour Ko :* si vous faites changer ce comportement, ce n'est pas cette spec qui doit rougir.
+
+### 5. Ce que le lot a écrit sur la machine de Ko (règle de D337)
+
+**La base de développement : aucune lecture, aucune écriture.** Aucun `.env` lu ni modifié. **Le poste a été tenu éveillé** pendant les mesures (autorisé par Ko, S-338) par la requête d'exécution LIMITÉE À UN PROCESSUS de `docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1`, rejouée telle quelle, de 14:01 à la fin de la session ; arrêtée et **vérifiée arrêtée** par la liste des processus ; aucun réglage d'alimentation modifié. `test:int` sur `zwadj_test`, l'e2e sur `zwadj_e2e`, jetables.
+
+### 6. Les gestes de Ko
+
+**Le geste du Manager est jouable dès maintenant** sur votre base (`docs/preuves/D363/scenarios-ko.md`, après la préparation de `docs/preuves/D361/scenarios-ko.md` § 0) ; **celui de l'employé n'est jouable qu'au lot e** (aucun écran ne crée un employé) : la session l'a joué par l'API, dans un navigateur.
+
+### 7. Ce qui n'est PAS tenu — écrit pour ne pas se lire comme tenu
+
+(1) **L'effet de minuit** (§ 3) : la soirée de la veille se ferme, une soirée acceptée qui finit après minuit refuse le blocage du lendemain — non changé ; (2) **on ne bloque ni ne débloque une date PASSÉE depuis le Calendrier** (l'API écrête la fenêtre à aujourd'hui) ; « Ma salle » le permet ; (3) **ni plage horaire, ni motif, ni période de plusieurs jours** depuis le Calendrier ; (4) **« Débloquer » lève la période entière** ; (5) **le coût d'une lecture de la liste des blocages à chaque jour choisi n'est pas mesuré** ; (6) **les 6 textes arabes ne sont relus par personne** ; (7) **la spec `r62` a une intermittence** (un PIN égal au port) : non corrigée, au backlog ; (8) **le masquage du nom d'utilisateur dans les sorties d'audit n'est pas fait** : il est FAISABLE sans toucher l'outil d'audit **à condition de re-sceller** (mesuré, `faisabilite-masquage-audit.md`) ; l'écrire en outil est un lot de code, à ordonner par Ko ; (9) l'application d'un employé n'existe encore que créée par l'API ; (10) ME-15 reste ouverte (L36-3c) ; (11) ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
+
+### 8. Écarts de cette session, écrits
+
+- **R-3 de la consigne** dit « la table côté Pro reçoit la ligne de ce geste » : elle l'avait DÉJÀ (S-346) ; rien n'a été ajouté.
+- **Des défauts trouvés par la mesure avant le verdict, tous corrigés** : le faux serveur des tests écrasait la liste des salles du montage commun (les rouges tombaient en préparation) ; la garde « la table refuse d'écrire l'agenda » mesurait une autre cause (un jour déjà couvert) — rendue discriminante par une plage horaire ; la garde de forme d'une liste du réseau (D120) n'était attrapée que par un test existant dont l'erreur n'est pas une assertion — redoublée dans le fichier du lot ; deux cibles du harnais étaient écrites avec un remplacement qui est une sous-chaîne de son ancre (D325) ou avec un `\n` perdu (une erreur de ma main dans le script de construction, repérée par l'analyse de syntaxe).
+- **Des tests ajoutés après une première série de rouges** (« une période d'un autre jour », « changer de jour », « la liste du réseau est null / undefined / objet / chaîne », deux assertions sur « Ma salle » ; sans en affaiblir aucun) ; les rouges versés sont ceux de la version FINALE du fichier (empreinte en tête de chaque sortie).
+- **La seconde passe e2e a rougi hors du lot** (`r62`, § 3) : rejouée deux fois, vertes ; la passe rouge reste versée.
+- **Les gardes de découverte** : la première découverte n'a pas pu juger la garde « la liste du réseau » par le test existant (`a3-unexpected-responses.test.tsx` : première ligne d'erreur `TypeError` / requête de Testing Library, jamais une assertion) : la cible a été rattachée à un test du lot ; **aucun test existant n'a été modifié**.
+
+### 9. Phrases périmées par ce lot (annotées, pas réécrites — la passe D277 dans les deux sens : `docs/preuves/D363/passe-d277.txt`, rejouée après l'écriture dans `controle-fin-de-lot.txt`)
+
+**Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus bloquer une date » / « ne bloque plus de date » (l'invariant et la section de D362, l'état de clôture du rang 64, le backlog) ; « les blocages ne se posent que dans « Ma salle » » ; la question de D362 (l'employé et le blocage des dates), répondue ; l'entrée du backlog « UN EMPLOYÉ NE PEUT PLUS BLOQUER UNE DATE ». **Sens 2, ce que le lot rend PERMIS** : L36-4e, la gestion des membres (candidat du rang 66, pas arbitré) ; le scénario d de l'employé, toujours au lot e. ⚠ **Laissées telles quelles, avec leur motif** : les instructions des consignes adoptées ; les blocs d'état des rangs déjà barrés par leur titre ; les annotations datées qui disent ce qu'un lot clos livrait ; les copies des tables d'ouverture (à l'identique) ; `docs/preuves/D362/releve-ecritures.md` (une pièce datée : « Calendrier : aucune écriture » y est vrai au 30/11/2026).
+
 ## Session du 30/11/2026 au 01/12/2026 — D362 · rang 64 CLOS SUR LE CODE, lot de CODE : L36-4d, les capacités à l'écran — ce qu'un employé voit (un employé ne voit pas ce qu'il ne peut pas utiliser ; aucun écran ne crée encore un employé)
 
 ⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Tous les chiffres sont ceux des pièces versées : `docs/preuves/D362/`.
@@ -10992,12 +11321,12 @@ Dans `apps/pro` seulement (et les deux catalogues), **aucune ligne d'`apps/api`,
 - **Un 403 de capacité se lit comme un REFUS** (R-4) : `failureKey(erreur, repli)` rend le message du serveur (`staff.errors.capabilityDenied`, S-340) à la place de la panne, aux lectures comme aux écritures (liste des salles, suppression, photos, calendrier, catalogue du parcours, panneau, publication, compte, assistant) ; un écran refusé n'offre pas « Réessayer » (S-343) ; le refus d'« Accepter » ne s'efface plus quand la liste se relit.
 - **4 clés FR et AR** (`staff.ui.denied.*`) sous la porte de parité ; **les 4 clés arabes n'ont été relues par personne** (`docs/preuves/D362/arabe-a-relire.md`).
 
-⛔ **CONSÉQUENCE DE Q2 (a), À SAVOIR : un employé ne peut plus consulter la fiche de sa salle, ET NE PEUT PLUS BLOQUER UNE DATE** (LD-9) : le serveur le lui permet (capacité agenda), mais les blocages ne se posent que dans « Ma salle », qui lui est cachée.
+⛔ **CONSÉQUENCE DE Q2 (a), À SAVOIR : un employé ne peut plus consulter la fiche de sa salle, ET NE PEUT PLUS BLOQUER UNE DATE** (LD-9) ⛔ *(D363, 01/12/2026 : « ne peut plus bloquer une date » est **PÉRIMÉ** — rang 65, le Calendrier ; Ko avait répondu AVANT. Annoté, pas réécrit.)* : le serveur le lui permet (capacité agenda), mais les blocages ne se posent que dans « Ma salle », qui lui est cachée.
 
 ### 2. Le relevé des écritures et la lecture adverse (avant tout code, commit `ea46091`)
 
 - **Le relevé** (`releve-ecritures.md`, instrument `outils/relever-routes.py`) : **47 méthodes d'écriture du client, 0 sans capacité côté serveur** ; seul `POST /auth/logout` est `@Public()`. La règle d'arrêt de R-1 n'a pas joué.
-- **La lecture adverse** (`lecture-adverse/lecture-adverse.md`, LD-1 à LD-16) : aucun écart sur la reprise, aucun besoin serveur. Ce qu'elle corrige : **LD-8** la table de `packages/types` seule ne peut pas faire rougir « une capacité qui diverge » : la garde lit aussi les contrôleurs (S-339) ; **LD-9** l'employé ne bloque plus de date ; **LD-10** le cadrage compte seize déclarations de capacité, il y en a quinze ; **LD-11** la ligne `reservations` de la table du serveur n'est déclarée par aucun contrôleur (l'écran « Réservations » se juge par `demandes`) ; **LD-12** à LD-16 : S-340 à S-342 et le relevé des endroits qui lisaient un 403 comme une panne.
+- **La lecture adverse** (`lecture-adverse/lecture-adverse.md`, LD-1 à LD-16) : aucun écart sur la reprise, aucun besoin serveur. Ce qu'elle corrige : **LD-8** la table de `packages/types` seule ne peut pas faire rougir « une capacité qui diverge » : la garde lit aussi les contrôleurs (S-339) ; **LD-9** l'employé ne bloque plus de date ⛔ *(D363 : PÉRIMÉ — rang 65 ; annoté, pas réécrit)* ; **LD-10** le cadrage compte seize déclarations de capacité, il y en a quinze ; **LD-11** la ligne `reservations` de la table du serveur n'est déclarée par aucun contrôleur (l'écran « Réservations » se juge par `demandes`) ; **LD-12** à LD-16 : S-340 à S-342 et le relevé des endroits qui lisaient un 403 comme une panne.
 
 ### 3. Ce qui est MESURÉ
 
@@ -11029,7 +11358,7 @@ Dans `apps/pro` seulement (et les deux catalogues), **aucune ligne d'`apps/api`,
 
 ### 7. Ce qui n'est PAS tenu — écrit pour ne pas se lire comme tenu
 
-(1) **Un employé ne peut plus bloquer une date ni consulter la fiche de sa salle** ; (2) **la spec navigateur ne clique pas tous les gestes** : « Modifier le devis », le devis brouillon et « Rendre officiel », la boîte du nom et « Enregistrer sans bloquer » ne sont pas joués (leur capacité, devis, est écrite par l'employé et confrontée au serveur par la garde de source) ; (3) l'application d'un employé n'existe encore que créée par l'API ; (4) une table du SERVEUR changée en vrai n'est pas jouée (les gestes sont mesurés en remplaçant `peut`) ; (5) la relecture d'une liste efface toujours les AUTRES messages d'erreur d'une demande (le 409 compris) : seul le refus de capacité est corrigé (backlog) ; (6) **les 4 clés arabes neuves ne sont relues par personne** ; (7) la ligne `reservations` de la table du serveur ne commande rien ; (8) ME-15 reste ouverte (L36-3c) ; (9) ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
+(1) **Un employé ne peut plus bloquer une date ni consulter la fiche de sa salle** ⛔ *(D363 : la première moitié est PÉRIMÉE — rang 65)* ; (2) **la spec navigateur ne clique pas tous les gestes** : « Modifier le devis », le devis brouillon et « Rendre officiel », la boîte du nom et « Enregistrer sans bloquer » ne sont pas joués (leur capacité, devis, est écrite par l'employé et confrontée au serveur par la garde de source) ; (3) l'application d'un employé n'existe encore que créée par l'API ; (4) une table du SERVEUR changée en vrai n'est pas jouée (les gestes sont mesurés en remplaçant `peut`) ; (5) la relecture d'une liste efface toujours les AUTRES messages d'erreur d'une demande (le 409 compris) : seul le refus de capacité est corrigé (backlog) ; (6) **les 4 clés arabes neuves ne sont relues par personne** ; (7) la ligne `reservations` de la table du serveur ne commande rien ; (8) ME-15 reste ouverte (L36-3c) ; (9) ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
 
 ### 8. Écarts de cette session, écrits
 
@@ -32442,4 +32771,5 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D359 | A | D359 — rang 61 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 61 — L36-4a : LE PORTILLON DU PERSONNEL, PAR MOT DE PASSE », verbatim : `docs/preuves/D359/consigne.md`) et **CLOS SUR LE CODE le 26/11/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE TRENTE-NEUF → QUARANTE ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **le portillon du personnel dans `apps/pro` seulement** — `StaffLayerProvider` et `StaffGate` (dans `RequireProSession`, pour un PRO), K-17 lu par un PRO seul, UN interrupteur du 401 `STAFF_SESSION_REQUIRED` autour de `authedRequest` (aucun rejeu), un classement unique des erreurs (refus ≠ limite de débit ≠ panne), l'identification par mot de passe (K-15), **le secret rendu une fois sans jamais entrer dans le fournisseur**, le changement de mot de passe (K-18, obligatoire et volontaire), « Verrouiller » et « Quitter ce poste », **le brouillon du parcours sur place porteur de son propriétaire (compte, dernier membre actif, époque)**, la liste des salles retentée à l'ouverture du portillon (LA-14), 33 clés FR et AR ; **aucun écran n'allume la couche** (R-1), **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** (contrôle R-2 du harnais) ; décisions de la session **S-310 à S-320**, à ratifier ⛔ *(D360 : RATIFIÉES par adoption)* ; S-294 à S-309 ratifiées par adoption ; réponses de Ko à Q1 à Q5 (Q1 (a)/(b), Q2 (a), Q3 (a), Q4 (a)/(b), Q5 (a)) et à LA-13 (UNE valeur de plus à `end_reason`, migration autorisée, **dans L36-3c**) ; les rouges ont précédé le premier commit de code (`a274a5b` avant `a8a7981`) ; `neutralize-r61.py` **99 sur 99** ; six portes à 0, deux passes e2e vertes de suite (112 passés + 1 ignoré) ; ~~**rang suivant : « RANG 62 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D360 : PÉRIMÉ — rang 62 clos, « RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »)* (candidat : L36-4b) ; ⚠ **les 33 clés arabes ne sont relues par personne** ; les scénarios de Ko du lot a sont **différés à la clôture du lot c** ⛔ *(D361 : réunis et dus)* ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D359/`, section D359. |
 | D360 | A | D360 — rang 62 ARBITRÉ PAR KO le 26/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 62 — L36-4b : LE PIN ET LE VERROUILLAGE, À L'ÉCRAN », verbatim : `docs/preuves/D360/consigne.md`), **interrompu sur batterie le 26/11/2026** (arrêt propre, R-9 : note d'arrêt commitée, rien poussé), **repris le 28/11/2026 par la consigne de reprise de Ko après la réinitialisation de Windows** (le code de production préparé hors dépôt perdu, RÉÉCRIT après le commit des rouges ; la base de développement de Ko perdue), et **CLOS SUR LE CODE le 30/11/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE → QUARANTE ET UN ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **le PIN et le verrouillage dans `apps/pro` seulement** — le choix du membre parmi ceux reconnus sur ce poste, la règle de saisie du PIN (module pur, chiffres arabo-indiens convertis), le champ masqué, l'envoi unique, **la saisie vidée avant l'attente de K-23**, l'aide « trois essais » permanente sans décompte, le déblocage par le mot de passe, **l'écran de verrouillage en boîte modale**, **l'interrogation de K-17 toutes les 30 s et au retour de focus, seulement tant qu'un membre est identifié**, **un autre membre vu ou qui déverrouille trouve une saisie et un brouillon vides** (l'époque avance), le focus rendu, 13 clés FR et AR, trois limites du personnel par le levier `THROTTLE_*` existant dans l'e2e ; **aucun écran n'allume la couche** (R-1), **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** (contrôle R-2 du harnais) ; **la limite 2 du cadrage est JOUÉE** (la sonde contraire a rougi ; E-3 de `r62` joue ses deux bras) ; les rouges ont précédé le premier commit de code (`77dd30a` et `925a530` avant `dce6f39`) et, rejoués sur le poste réinstallé, donnent les 59 mêmes échecs ; S-310 à S-320 ratifiées par adoption ; règle permanente : tout harnais désigné par `lancer-touchees.py` est déclaré par son chemin complet dès sa désignation ; le nom d'utilisateur masqué dans toute pièce neuve ; décisions de la session **S-321 à S-332**, à ratifier ⛔ *(D361 : RATIFIÉES par adoption)* ; `neutralize-r62.py` **69 sur 69** ; six portes à 0, deux passes e2e vertes de suite (117 passés + 1 ignoré) ; **rang suivant : « RANG 63 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4c) ⛔ *(D361 : PÉRIMÉ — rang 63 clos, « RANG 64 : EN ATTENTE DE CADRAGE DU RELECTEUR »)* ; ⚠ **les 13 clés arabes neuves ne sont relues par personne** ; la fenêtre d'ME-4 n'est pas fermée ; les scénarios de Ko des lots a et b sont **différés à la clôture du lot c** ⛔ *(D361 : réunis et dus)* ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D360/`, section D360. |
 | D361 | A | D361 — rang 63 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 63 — L36-4c : L'ACTIVATION PAR LE PROPRIÉTAIRE, LA SEULE PORTE DE LA COUCHE DU PERSONNEL », verbatim : `docs/preuves/D361/consigne.md`) et **CLOS SUR LE CODE le 30/11/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE ET UN → QUARANTE-DEUX ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **la seule porte de la couche du personnel dans `apps/pro`** — la section « Équipe » de la page Compte (l'avertissement « Cela ne se défait pas » avant tout geste et redit dans la boîte de confirmation, seul « Confirmer » appelle K-14, le PIN du Manager montré une fois, le Manager adopté à l'acquittement ou au départ de la page, la carte « e-mail à vérifier » vers la section e-mail, « l'équipe est en place » pour le Manager seul), K-14 rendu à l'appelant par le fournisseur, un 409 qui relit K-17, 21 clés FR et AR ; **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** (contrôle R-1 du harnais) ; **ME-15 MESURÉE dans un navigateur : la fenêtre est réelle**, non corrigée (L36-3c), écrite en tête des scénarios de Ko ; les rouges ont précédé le premier commit de code (`c8f7d80` avant `bfb612e`) ; deux corrections de tests après leurs rouges, déclarées ; S-321 à S-332 ratifiées par adoption ; décisions de la session **S-333 à S-338**, à ratifier ; `neutralize-r63.py` **31 sur 31** ; campagnes touchées toutes mordues (`r61` au rejeu, après une mise en veille du poste) ; six portes à 0, deux passes e2e vertes de suite (119 passés + 1 ignoré) ; **rang suivant : « RANG 64 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4d) ; ⚠ **les 21 clés arabes neuves ne sont relues par personne** ; les scénarios de Ko des lots a, b et c sont réunis et dus ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D361/`, section D361. ⛔ *(D362, 01/12/2026 : « RANG 64 : EN ATTENTE » est PÉRIMÉ (rang 64 clos) ; S-333 à S-338 ratifiées. Annoté, pas réécrit.)* |
-| D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN EMPLOYÉ VOIT À L'ÉCRAN (LES CAPACITÉS) », verbatim : `docs/preuves/D362/consigne.md`) et **CLOS SUR LE CODE le 01/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-DEUX → QUARANTE-TROIS ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans `apps/pro`, une seule table « entrée ou action → capacité, mode » lue par `peut()`, un employé ne voit pas ce qu'il ne peut pas utiliser (Q2 (a)), l'adresse d'un écran fermé montre un refus sans monter la page, le rôle retenu sous le verrou, un 403 de capacité se lit comme un refus**, 4 clés FR et AR ; **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** ; le relevé des écritures versé avant le code (47 méthodes, 0 sans capacité serveur) ; les rouges ont précédé le premier commit de code (`133fe5b` avant `2a1474e`) ; deux corrections de tests après leurs rouges, déclarées ; S-333 à S-338 ratifiées par adoption, et la réponse de Ko sur le poste éveillé ; décisions de la session **S-339 à S-345**, à ratifier ; 72 sur 72 mordues, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 27 campagnes touchées toutes mordues (`r62` au rejeu : `staff-lock.test.tsx` instable sous charge, avant comme après le lot, non corrigé) ; les six portes à 0 dès la première passe (pro 81 / 1 273, intégration 65 / 1 017, e2e 121 passés + 1 ignoré, deux passes vertes de suite) ; `neutralize-r64.py` 72 sur 72 ; **rang suivant : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4e) ; ⛔ **un employé ne consulte plus la fiche de sa salle ni ne bloque une date** ; ⚠ les 4 clés arabes neuves ne sont relues par personne ; le scénario d se jouera au lot e ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D362/`, section D362. |
+| D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN EMPLOYÉ VOIT À L'ÉCRAN (LES CAPACITÉS) », verbatim : `docs/preuves/D362/consigne.md`) et **CLOS SUR LE CODE le 01/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-DEUX → QUARANTE-TROIS ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans `apps/pro`, une seule table « entrée ou action → capacité, mode » lue par `peut()`, un employé ne voit pas ce qu'il ne peut pas utiliser (Q2 (a)), l'adresse d'un écran fermé montre un refus sans monter la page, le rôle retenu sous le verrou, un 403 de capacité se lit comme un refus**, 4 clés FR et AR ; **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** ; le relevé des écritures versé avant le code (47 méthodes, 0 sans capacité serveur) ; les rouges ont précédé le premier commit de code (`133fe5b` avant `2a1474e`) ; deux corrections de tests après leurs rouges, déclarées ; S-333 à S-338 ratifiées par adoption, et la réponse de Ko sur le poste éveillé ; décisions de la session **S-339 à S-345**, à ratifier ; 72 sur 72 mordues, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 27 campagnes touchées toutes mordues (`r62` au rejeu : `staff-lock.test.tsx` instable sous charge, avant comme après le lot, non corrigé) ; les six portes à 0 dès la première passe (pro 81 / 1 273, intégration 65 / 1 017, e2e 121 passés + 1 ignoré, deux passes vertes de suite) ; `neutralize-r64.py` 72 sur 72 ; **rang suivant : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4e) ; ⛔ **un employé ne consulte plus la fiche de sa salle ni ne bloque une date** ⛔ *(D363 : « ni ne bloque une date » est PÉRIMÉ — rang 65 ; annoté, pas réécrit)* ; ⚠ les 4 clés arabes neuves ne sont relues par personne ; le scénario d se jouera au lot e ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D362/`, section D362. |
+| D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE LE BLOCAGE DES DATES : « BLOQUER CETTE DATE » DEPUIS LE CALENDRIER », verbatim : `docs/preuves/D363/consigne.md`) et **CLOS SUR LE CODE le 01/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-TROIS → QUARANTE-QUATRE ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans `apps/pro`, le Calendrier offre « Bloquer cette date » et « Débloquer » au Manager ET à l'employé, par le MÊME crochet que « Ma salle » (extrait sans changer son comportement), les mêmes routes, la même charge utile, les mêmes refus lus comme des refus ; le geste suit les deux lignes de la table des capacités qui existaient déjà ; il n'existe que sur l'écran « Calendrier » ; le statut « Bloqué » vient du serveur, relu après chaque blocage, le jour choisi gardé**, six textes FR et AR ; **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** ; les rouges ont précédé le premier commit de code (`8ef79fe` avant `510d9a9`) ; S-339 à S-345 ratifiées par adoption ; décisions de la session **S-346 à S-356**, à ratifier ; **57 sur 57 mordues**, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 9 campagnes touchées toutes mordues ; les six portes à 0 dès la première passe (pro 83 / 1 327, intégration 65 / 1 017, e2e 125 passés + 1 ignoré), seconde passe e2e rouge HORS LOT (`r62` : un PIN tiré au hasard égal au port 5273), passes 3 et 4 vertes de suite ; **rang suivant : « RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4e) ; ⚠ **mesuré dans un navigateur : bloquer une date ferme aussi la soirée de la veille quand elle finit après minuit, et une soirée acceptée qui finit après minuit refuse le blocage du lendemain (comportement de l'API, non changé : la question à Ko)** ; ⚠ les 6 textes arabes ne sont relus par personne ; la faisabilité du masquage du nom d'utilisateur dans les sorties d'audit est mesurée (oui, à condition de re-sceller) ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D363/`, section D363. |
