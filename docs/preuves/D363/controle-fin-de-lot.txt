@@ -1,0 +1,268 @@
+D363 — sortie du contrôle de fin de lot, relevée AVANT son propre commit (HEAD ci-dessous = le dernier commit du lot hors cette pièce ; la pièce est écrite HORS de l'arbre puis mise en place), puis la couverture des portes, la passe D277 REJOUÉE après l'écriture des fichiers d'autorité (promise par docs/preuves/D363/passe-d277.txt), puis les SOURCES des deux scripts (ils ne sont pas versés à part : ils tiennent ici, rejouables tels quels depuis la racine).
+
+
+════════ 1. LE CONTRÔLE DE FIN DE LOT (controle-fin.py, source en § 4, lancé depuis la racine en C:/…)
+D363 — contrôle de fin de lot. SHA de départ 28dc35d ; HEAD examiné 360cc15.
+commits du lot (--first-parent, ordre chronologique) : 14 ; fusions parmi eux : 0
+[1] premier commit 5f3b9a8 : fichiers ['docs/preuves/D363/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 145 ; chemins complets déclarés par la table (extensions comprises) : 146 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « apps/pro/src/staff/invente.ts » déclaré ? False (attendu False) ; bras positif : « apps/pro/src/venues/venue-calendar.tsx » déclaré ? True (attendu True)
+[2 bis] déclarés et ABSENTS du diff : 1 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · docs/preuves/D363/controle-fin-de-lot.txt
+[3] lecture adverse versée au commit 9e280cf (rang 2) ; premiers commits des trois .md d'autorité : ['1c10ae5', '0edafb0', '0edafb0'] (rangs [10, 13, 13]) ; la PREMIÈRE écriture d'autorité (1c10ae5) ne porte que ZWADJ_CONTINUITE.md : True -> ✓
+[4] pièces des rouges aux commits 8ef79fe et 8ef79fe (rang 4) ; premier commit de code 510d9a9 (rang 5), 8 fichier(s) -> ✓
+[5] extension 1 : 19 fichier(s) dont 19 neuf(s), commit de l'extension 10a0a9b (rang 3, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 4 ; commités : 19 -> ✓
+[5] extension 2 : 1 fichier(s) dont 1 neuf(s), commit de l'extension dc036e5 (rang 6, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 7 ; commités : 1 -> ✓
+[5] extension 3 : 99 fichier(s) dont 99 neuf(s), commit de l'extension 26969ef (rang 8, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 9 ; commités : 99 -> ✓
+[5] extension 4 : 1 fichier(s) dont 1 neuf(s), commit de l'extension 6cdb7d4 (rang 12, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 14 ; commités : 1 -> ✓
+    extensions lues : 4 (attendu 4) -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] R-1 : 145 fichiers examinés, 0 dans le périmètre interdit (attendu 0) []
+[8] .gitattributes touché par le lot : False (attendu False)
+VERDICT : ✓ toutes les conditions tenues
+
+════════ 2. LES PORTES COUVRENT HEAD
+Les six portes ont été jouées sur 72dcecb (docs/preuves/D363/portes/_index.txt : « SHA: 72dcecb… », arbre propre avant et après). Depuis 72dcecb, `git diff --name-only 72dcecb..HEAD` : 104 fichier(s) sous docs/preuves/ ; hors docs/preuves/ : 3 fichier(s) : ['AGENTS.md', 'ZWADJ_BACKLOG.md', 'ZWADJ_CONTINUITE.md']. Aucun fichier de code, de test, d'e2e, de harnais ni de catalogue n'a changé depuis les portes : AGENTS.md, ZWADJ_BACKLOG.md et ZWADJ_CONTINUITE.md ne sont lus par aucune porte. Les campagnes ont été jouées sur le même arbre (72dcecb, porcelain [0 ligne] avant et après chaque campagne, docs/preuves/D363/neutralisation/touchees/_index.txt).
+
+════════ 3. LA PASSE D277 REJOUÉE APRÈS L'ÉCRITURE (neutralisation/construction/passe-d277.py, même outil que docs/preuves/D363/passe-d277.txt)
+
+■ invalide · rang 65 en attente — « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » : [2, 0, 6, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:760 : ⛔ *(D362, 01/12/2026 : **RANG 64 CLOS SUR LE CODE — L36-4d, les capacités à l'écran, dans `apps/pro` seulement : UNE table « entrée ou action → capaci
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     ZWADJ_CONTINUITE.md:2909 : - **[3, 4] La forme et la fin** : comme D361 ; `neutralize-r64.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2913 : ⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2938 : - **Reprise (consigne, § 0), relevée avant toute écriture** : rang 64 CLOS (D362) ; compteur POUR MÉMOIRE QUARANTE-TROIS ; « RANG 65 : EN ATTENTE DE C
+     ZWADJ_CONTINUITE.md:6882 : | rang suivant | ~~**« RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D363, 01/12/2026 : PÉRIMÉ — le rang 65 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:11307 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+     ZWADJ_CONTINUITE.md:32774 : | D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN E
+
+■ invalide · S-339 à S-345 à ratifier — « S-339 à S-345(?:\*\*)?,? (?:sont )?à ratifier » : [1, 0, 4, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:760 : ⛔ *(D362, 01/12/2026 : **RANG 64 CLOS SUR LE CODE — L36-4d, les capacités à l'écran, dans `apps/pro` seulement : UNE table « entrée ou action → capaci
+     ZWADJ_CONTINUITE.md:6883 : | numéros | **D362 est au registre** ; dernier numéro attribué : **D362** ; décisions de la session : **S-339 à S-345**, à ratifier. Un numéro se pren
+     ZWADJ_CONTINUITE.md:6890 : | décisions prises seule | **S-339 à S-345**, à ratifier | section D362, § 4 |
+     ZWADJ_CONTINUITE.md:11307 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+     ZWADJ_CONTINUITE.md:32774 : | D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN E
+
+■ invalide · l'employé ne bloque plus de date — « ne bloque (?:plus de|une) date|ne peut (?:donc )?pas bloquer une date|ne peut plus bloquer une date|ne bloque plus une date » : [4, 0, 11, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:217 : - ⛔ **CE QU'UN MEMBRE VOIT VIENT D'UNE SEULE TABLE DE L'APP PRO, LUE PAR `peut()` ; UN ÉCRAN FERMÉ NE SE MONTE PAS ; UN 403 DE CAPACITÉ EST UN REFUS, 
+     AGENTS.md:217 : - ⛔ **CE QU'UN MEMBRE VOIT VIENT D'UNE SEULE TABLE DE L'APP PRO, LUE PAR `peut()` ; UN ÉCRAN FERMÉ NE SE MONTE PAS ; UN 403 DE CAPACITÉ EST UN REFUS, 
+     AGENTS.md:760 : ⛔ *(D362, 01/12/2026 : **RANG 64 CLOS SUR LE CODE — L36-4d, les capacités à l'écran, dans `apps/pro` seulement : UNE table « entrée ou action → capaci
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     ZWADJ_CONTINUITE.md:2911 : ⇒ **RANG 64 : CLOS SUR LE CODE (D362, 01/12/2026) — L36-4d, les capacités à l'écran, dans `apps/pro` seulement : lot de CODE, compteur POUR MÉMOIRE QU
+     ZWADJ_CONTINUITE.md:2923 : ⇒ **RANG 65 : CLOS SUR LE CODE (D363, 01/12/2026) — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : lot de
+     ZWADJ_CONTINUITE.md:6877 : ⛔ **CE QU'IL FAUT SAVOIR : un employé ne consulte plus la fiche de sa salle ET ne peut plus bloquer une date** ⛔ *(D363, 01/12/2026 : « ne peut plus b
+     ZWADJ_CONTINUITE.md:6877 : ⛔ **CE QU'IL FAUT SAVOIR : un employé ne consulte plus la fiche de sa salle ET ne peut plus bloquer une date** ⛔ *(D363, 01/12/2026 : « ne peut plus b
+     ZWADJ_CONTINUITE.md:11307 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+     ZWADJ_CONTINUITE.md:11307 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+     ZWADJ_CONTINUITE.md:11324 : ⛔ **CONSÉQUENCE DE Q2 (a), À SAVOIR : un employé ne peut plus consulter la fiche de sa salle, ET NE PEUT PLUS BLOQUER UNE DATE** (LD-9) ⛔ *(D363, 01/1
+     ZWADJ_CONTINUITE.md:11329 : - **La lecture adverse** (`lecture-adverse/lecture-adverse.md`, LD-1 à LD-16) : aucun écart sur la reprise, aucun besoin serveur. Ce qu'elle corrige :
+     ZWADJ_CONTINUITE.md:11361 : (1) **Un employé ne peut plus bloquer une date ni consulter la fiche de sa salle** ⛔ *(D363 : la première moitié est PÉRIMÉE — rang 65)* ; (2) **la sp
+     ZWADJ_CONTINUITE.md:32774 : | D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN E
+     ZWADJ_CONTINUITE.md:32774 : | D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN E
+
+■ invalide · les blocages ne se posent que dans Ma salle — « blocages ne (?:se posent|vivent) (?:que|plus que) dans » : [1, 0, 3, 1] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:217 : - ⛔ **CE QU'UN MEMBRE VOIT VIENT D'UNE SEULE TABLE DE L'APP PRO, LUE PAR `peut()` ; UN ÉCRAN FERMÉ NE SE MONTE PAS ; UN 403 DE CAPACITÉ EST UN REFUS, 
+     ZWADJ_CONTINUITE.md:6877 : ⛔ **CE QU'IL FAUT SAVOIR : un employé ne consulte plus la fiche de sa salle ET ne peut plus bloquer une date** ⛔ *(D363, 01/12/2026 : « ne peut plus b
+     ZWADJ_CONTINUITE.md:11307 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+     ZWADJ_CONTINUITE.md:11324 : ⛔ **CONSÉQUENCE DE Q2 (a), À SAVOIR : un employé ne peut plus consulter la fiche de sa salle, ET NE PEUT PLUS BLOQUER UNE DATE** (LD-9) ⛔ *(D363, 01/1
+     ZWADJ_BACKLOG.md:2529 : - [x] ⛔ *(D363, 01/12/2026 : **FAIT — rang 65, clos sur le code** : le Calendrier offre « Bloquer cette date » et « Débloquer » à l'employé et au Mana
+
+■ invalide · la question de ce rang (D362) — « la question de ce rang » : [0, 0, 4, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2913 : ⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2913 : ⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2925 : ⇒ **RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:6877 : ⛔ **CE QU'IL FAUT SAVOIR : un employé ne consulte plus la fiche de sa salle ET ne peut plus bloquer une date** ⛔ *(D363, 01/12/2026 : « ne peut plus b
+
+■ invalide · quarante-trois (compteur courant) — « compteur POUR MÉMOIRE QUARANTE-TROIS » : [0, 0, 3, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2923 : ⇒ **RANG 65 : CLOS SUR LE CODE (D363, 01/12/2026) — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : lot de
+     ZWADJ_CONTINUITE.md:2938 : - **Reprise (consigne, § 0), relevée avant toute écriture** : rang 64 CLOS (D362) ; compteur POUR MÉMOIRE QUARANTE-TROIS ; « RANG 65 : EN ATTENTE DE C
+     ZWADJ_CONTINUITE.md:32775 : | D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE 
+
+■ invalide · le Calendrier n'écrit rien — « (?:Calendrier|calendrier)[^.]{0,80}(?:aucune écriture|n'écrit RIEN|vue de LECTURE|vue de lecture) » : [0, 0, 1, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:11307 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+
+■ invalide · le blocage de dates à ordonner (backlog) — « (?:déplacer|déplacement d)[^.]{0,40}blocages? de dates » : [0, 0, 1, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:3268 : - **La création et la gestion des membres** (lot e), **la fermeture des sessions** (L36-3c, dont ME-15), **un mode lecture de l'assistant de salle**, 
+
+■ permis · L36-4e — « L36-4e » : [3, 0, 27, 10] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:760 : ⛔ *(D362, 01/12/2026 : **RANG 64 CLOS SUR LE CODE — L36-4d, les capacités à l'écran, dans `apps/pro` seulement : UNE table « entrée ou action → capaci
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migr
+     ZWADJ_CONTINUITE.md:2909 : - **[3, 4] La forme et la fin** : comme D361 ; `neutralize-r64.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2913 : ⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2913 : ⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2917 : - **[1 a] Le rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e** (réponse de Ko à la question de D362 : AVANT). Motif (constat du rele
+     ZWADJ_CONTINUITE.md:2917 : - **[1 a] Le rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e** (réponse de Ko à la question de D362 : AVANT). Motif (constat du rele
+     ZWADJ_CONTINUITE.md:2920 : - **[R-1 à R-6]** aucune ligne d'`apps/api` ni de `packages/types`, `packages/api-client`, `packages/ui`, aucune migration, aucun contrat neuf (les mê
+     ZWADJ_CONTINUITE.md:2921 : - **[3, 4] La forme et la fin** : comme D362 ; `neutralize-r65.py` ; `lancer-touchees.py` sur le même arbre que les portes ; journaux masqués ; audits
+     ZWADJ_CONTINUITE.md:2925 : ⇒ **RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:2932 : Lot : **le blocage d'une date depuis le Calendrier — « Bloquer cette date » et « Débloquer », pour le Manager ET pour l'employé (la réponse de Ko à la
+     ZWADJ_CONTINUITE.md:2938 : - **Reprise (consigne, § 0), relevée avant toute écriture** : rang 64 CLOS (D362) ; compteur POUR MÉMOIRE QUARANTE-TROIS ; « RANG 65 : EN ATTENTE DE C
+     ZWADJ_CONTINUITE.md:2940 : - **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e (qui 
+     ZWADJ_CONTINUITE.md:2940 : - **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e (qui 
+     ZWADJ_CONTINUITE.md:3015 : - **La gestion des membres** (L36-4e, rang 66), **la fermeture des sessions** (L36-3c, dont ME-15), **un mode lecture de la fiche de salle**, **`staff
+     ZWADJ_CONTINUITE.md:6857 : | rang suivant | **« RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4e, la gestion des membres** — **pas arbitré** | ordr
+     ZWADJ_CONTINUITE.md:6861 : | ce que le lot NE livre PAS | la gestion des membres (L36-4e) ; un mode lecture de la fiche de salle ; le blocage d'une date PASSÉE, d'une plage hora
+     ZWADJ_CONTINUITE.md:6882 : | rang suivant | ~~**« RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D363, 01/12/2026 : PÉRIMÉ — le rang 65 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:6886 : | ce que le lot NE livre PAS | la gestion des membres (L36-4e) ; un mode lecture de l'assistant de salle ; le blocage des dates ailleurs que dans « Ma
+     ZWADJ_CONTINUITE.md:6910 : | ce que le lot NE livre PAS | les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fermeture de ME-15 et la fin de session à la ro
+     ZWADJ_CONTINUITE.md:6935 : | ce que le lot NE livre PAS | l'activation (L36-4c) ; les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fin de session à la déc
+     ZWADJ_CONTINUITE.md:6959 : | ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ⛔ *(D360 : FAIT, rang 62)* ; l'activation (L36-4
+     ZWADJ_CONTINUITE.md:11307 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+     ZWADJ_CONTINUITE.md:11373 : **Sens 1, ce que le lot rend FAUX** : « RANG 64 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-333 à S-338, à ratifier » ; l'entrée « L36-4d — LES CAPAC
+     ZWADJ_CONTINUITE.md:11567 : **L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9) · **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7) · **L36-4c** l'activation par le propriéta
+     ZWADJ_CONTINUITE.md:32770 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4
+     ZWADJ_CONTINUITE.md:32774 : | D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN E
+     ZWADJ_CONTINUITE.md:32775 : | D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE 
+     ZWADJ_BACKLOG.md:2522 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **candidat du rang 66**, pas arbitré ; sa condition « d avant e » reste remplie.
+     ZWADJ_BACKLOG.md:2541 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **sa condition « d avant e » est REMPLIE** ; candidat du rang 65, pas arbitré ⛔ *(D363, 01/12/2026 : le
+     ZWADJ_BACKLOG.md:2541 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **sa condition « d avant e » est REMPLIE** ; candidat du rang 65, pas arbitré ⛔ *(D363, 01/12/2026 : le
+     ZWADJ_BACKLOG.md:2541 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **sa condition « d avant e » est REMPLIE** ; candidat du rang 65, pas arbitré ⛔ *(D363, 01/12/2026 : le
+     ZWADJ_BACKLOG.md:2552 : - [ ] **[PRO][IDENTITÉ]** **LES DEUX GESTES DE KO DU LOT b À DEUX MEMBRES (B-8, B-9 de `docs/preuves/D361/scenarios-ko.md`) ATTENDENT LE LOT e** (S-33
+     ZWADJ_BACKLOG.md:2558 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **ses gestes de Ko recevront B-8 et B-9 du lot b** (S-336). ⛔ *(D362, 01/12/2026 : sa condition « d ava
+     ZWADJ_BACKLOG.md:2590 : - [ ] **[I18N][À ORDONNER PAR KO]** **LES 33 CLÉS ARABES `staff.ui.*` N'ONT ÉTÉ RELUES PAR PERSONNE** (`docs/preuves/D359/arabe-a-relire.md` les liste
+     ZWADJ_BACKLOG.md:2613 : - [x] ⛔ *(D362, 01/12/2026 : **FAIT — rang 64, clos sur le code** ; ce qui reste est dans « Reports du 01/12/2026 — rang 64 ». Annoté, pas réécrit.)* 
+     ZWADJ_BACKLOG.md:2614 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4e — LA GESTION DES MEMBRES** : la liste (K-19), la création (K-20), la réinitialisation (K-21), la
+     ZWADJ_BACKLOG.md:2903 : - [ ] **[PRO][IDENTITÉ]** **L36-4 — LE PERSONNEL ET LE PIN, LES ÉCRANS** — DR5 (D336) : activation par le propriétaire, écran de verrouillage, gestion
+
+■ permis · rang 66 — « RANG 66 » : [1, 0, 5, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     ZWADJ_CONTINUITE.md:2921 : - **[3, 4] La forme et la fin** : comme D362 ; `neutralize-r65.py` ; `lancer-touchees.py` sur le même arbre que les portes ; journaux masqués ; audits
+     ZWADJ_CONTINUITE.md:2925 : ⇒ **RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:6857 : | rang suivant | **« RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4e, la gestion des membres** — **pas arbitré** | ordr
+     ZWADJ_CONTINUITE.md:6882 : | rang suivant | ~~**« RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D363, 01/12/2026 : PÉRIMÉ — le rang 65 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:32775 : | D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE 
+
+■ permis · le scénario d, au lot e — « scénario d » : [0, 0, 0, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+
+— les occurrences de chaque phrase que le lot rend FAUX portent maintenant leur annotation (verif-annotations.py, source en § 4) :
+occurrences examinées : 43 ; sans annotation dans la fenêtre : 0
+⚠ Les compteurs de la passe REJOUÉE montent (par ex. « l'employé ne bloque plus de date » : 7 avant, 15 après) : ce sont les annotations ELLES-MÊMES, qui citent la phrase qu'elles périment. Ce qui se compte est « sans annotation » : 0.
+
+════════ 4. LES SOURCES
+
+── controle-fin.py
+"""D363 — CONTRÔLE DE FIN DE LOT (D288, D328, D334 item 5 ; `--first-parent`), en lecture seule, depuis la RACINE. Imprime ce qu'il a examiné à côté de chaque verdict (D290) et se calibre sur un bras négatif (un
+chemin inventé n'est pas « déclaré »). Conditions : [1] le premier commit du lot = la table seule ; [2] tout fichier modifié ou ajouté depuis le départ est déclaré par la table (chemins COMPLETS, extensions
+comprises) ; [3] la lecture adverse est commitée AVANT le premier commit de chaque fichier d'autorité, et l'arbitrage de Ko est la première écriture d'autorité ; [4] les pièces des rouges AVANT le premier commit
+de code ; [5] chaque extension est commitée SEULE et AVANT le premier commit de ses fichiers ; [6] arbre propre ; [7] R-1 : aucun chemin d'`apps/api`, de `packages/api-client`, de `packages/types`, de
+`packages/ui`, aucune migration, ni `apps/pro/src/staff/staff-access.ts` ; [8] `.gitattributes` non touché. Adapté de la source versée dans docs/preuves/D362/controle-fin-de-lot.txt : le SHA, le lot, le nombre d'extensions, le filtre du code (les fichiers `.spec.` sont des tests)."""
+import re
+import subprocess
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+DEPART = "28dc35dc0671e4de187dfdd981b52636907d3f03"
+TABLE = "docs/preuves/D363/table-ouverture.md"
+
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8").stdout
+
+
+commits = git("log", "--first-parent", "--reverse", "--format=%h", f"{DEPART}..HEAD").split()
+fichiers_de = {c: [f for f in git("show", "--name-only", "--format=", c).split("\n") if f] for c in commits}
+rang = {c: i + 1 for i, c in enumerate(commits)}
+print(f"D363 — contrôle de fin de lot. SHA de départ {DEPART[:7]} ; HEAD examiné {git('rev-parse', '--short', 'HEAD').strip()}.")
+print(f"commits du lot (--first-parent, ordre chronologique) : {len(commits)} ; fusions parmi eux : {len([c for c in commits if len(git('rev-list', '--parents', '-n', '1', c).split()) > 2])}")
+ok = True
+
+premier = commits[0]
+c1 = fichiers_de[premier] == [TABLE]
+ok &= c1
+print(f"[1] premier commit {premier} : fichiers {fichiers_de[premier]} -> {'✓' if c1 else '✗'} (attendu : table-ouverture.md seul)")
+
+table = open(TABLE, encoding="utf-8").read().replace("\r\n", "\n")
+
+
+def chemins(texte):
+    return {l.strip() for b in re.findall(r"```\n(.*?)```", texte, re.S) for l in b.split("\n") if l.strip() and not l.strip().endswith("/")}
+
+
+declares = chemins(table)
+diff = [f for f in git("diff", "--name-only", f"{DEPART}..HEAD").split("\n") if f]
+non_declares = [f for f in diff if f not in declares]
+c2 = not non_declares
+ok &= c2
+print(f"[2] fichiers modifiés ou ajoutés depuis le départ : {len(diff)} ; chemins complets déclarés par la table (extensions comprises) : {len(declares)} ; NON déclarés : {len(non_declares)} (attendu 0) {non_declares}")
+invente = "apps/pro/src/staff/invente.ts"
+print(f"    calibration, bras négatif : un chemin inventé « {invente} » déclaré ? {invente in declares} (attendu False) ; bras positif : « apps/pro/src/venues/venue-calendar.tsx » déclaré ? {'apps/pro/src/venues/venue-calendar.tsx' in declares} (attendu True)")
+absents = sorted(d for d in declares if d not in diff)
+print(f"[2 bis] déclarés et ABSENTS du diff : {len(absents)} (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)")
+for a in absents:
+    print(f"      · {a}")
+
+
+def premier_commit(fichier):
+    return next((c for c in commits if fichier in fichiers_de[c]), None)
+
+
+la = premier_commit("docs/preuves/D363/lecture-adverse/lecture-adverse.md")
+autorite = {f: premier_commit(f) for f in ("ZWADJ_CONTINUITE.md", "ZWADJ_BACKLOG.md", "AGENTS.md")}
+premiere_autorite = min((rang[c] for c in autorite.values() if c), default=0)
+arbitrage_seul = fichiers_de[autorite["ZWADJ_CONTINUITE.md"]] == ["ZWADJ_CONTINUITE.md"] and rang[autorite["ZWADJ_CONTINUITE.md"]] == premiere_autorite
+c3 = la is not None and all(c and rang[la] < rang[c] for c in autorite.values()) and arbitrage_seul
+ok &= c3
+print(f"[3] lecture adverse versée au commit {la} (rang {rang.get(la)}) ; premiers commits des trois .md d'autorité : {list(autorite.values())} (rangs {[rang.get(c) for c in autorite.values()]}) ; la PREMIÈRE écriture d'autorité ({autorite['ZWADJ_CONTINUITE.md']}) ne porte que ZWADJ_CONTINUITE.md : {arbitrage_seul} -> {'✓' if c3 else '✗'}")
+
+rouges = premier_commit("docs/preuves/D363/rouges/avant-pro.txt")
+rouges_e2e = premier_commit("docs/preuves/D363/rouges/avant-e2e.txt")
+code = [c for c in commits if any(f.startswith(("apps/", "packages/")) and ".test." not in f and ".spec." not in f and "test-support/" not in f for f in fichiers_de[c])]
+c4 = rouges is not None and rouges_e2e is not None and bool(code) and max(rang[rouges], rang[rouges_e2e]) < rang[code[0]]
+ok &= c4
+print(f"[4] pièces des rouges aux commits {rouges} et {rouges_e2e} (rang {rang.get(rouges)}) ; premier commit de code {code[0] if code else None} (rang {rang.get(code[0]) if code else None}), {len(fichiers_de[code[0]]) if code else 0} fichier(s) -> {'✓' if c4 else '✗'}")
+
+sections = re.split(r"\n\*\*Extension (\d+)\*\* ", table)
+nb_ext = 0
+for k in range(1, len(sections), 2):
+    num, corps = sections[k], sections[k + 1]
+    nb_ext += 1
+    ses = chemins(corps)
+    ext_commit = next((c for c in commits if TABLE in fichiers_de[c] and f"+**Extension {num}** " in git("show", c, "--", TABLE).replace("\r", "")), None)
+    # un fichier DÉJÀ déclaré au § B (ou par une extension antérieure) peut avoir été commité avant : seuls les chemins NEUFS de cette extension sont soumis à l'ordre
+    anterieur = chemins(table.split(f"**Extension {num}** ")[0])
+    neufs = ses - anterieur
+    premiers = [rang[premier_commit(f)] for f in neufs if premier_commit(f)]
+    seul = ext_commit is not None and fichiers_de[ext_commit] == [TABLE]
+    cx = seul and (not premiers or rang[ext_commit] < min(premiers))
+    ok &= cx
+    print(f"[5] extension {num} : {len(ses)} fichier(s) dont {len(neufs)} neuf(s), commit de l'extension {ext_commit} (rang {rang.get(ext_commit)}, SEUL : {seul}) ; premier commit d'un de ses fichiers neufs au rang {min(premiers) if premiers else '—'} ; commités : {len(premiers)} -> {'✓' if cx else '✗'}")
+c5n = nb_ext == 4
+ok &= c5n
+print(f"    extensions lues : {nb_ext} (attendu 4) -> {'✓' if c5n else '✗'}")
+
+statut = [l for l in git("status", "--short").split("\n") if l]
+ok &= not statut
+print(f"[6] git status --short : {len(statut)} ligne(s) (attendu 0) {statut}")
+interdits = [f for f in diff if f.startswith(("apps/api/", "packages/api-client/", "packages/types/", "packages/ui/")) or "/migrations/" in f or f == "apps/pro/src/staff/staff-access.ts"]
+ok &= not interdits
+print(f"[7] R-1 : {len(diff)} fichiers examinés, {len(interdits)} dans le périmètre interdit (attendu 0) {interdits}")
+ga = ".gitattributes" in diff
+ok &= not ga
+print(f"[8] .gitattributes touché par le lot : {ga} (attendu False)")
+print("VERDICT : " + ("✓ toutes les conditions tenues" if ok else "✗ au moins une condition manque"))
+
+── verif-annotations.py
+"""D363 — pour chaque occurrence d'une phrase que le lot rend FAUX, rejouée APRÈS l'écriture : une annotation (D363, PÉRIMÉ, barré, ratifié, fait, clos, répondu) existe-t-elle dans les 500 caractères avant et 700 après, sur le texte aplati ? Imprime les occurrences sans annotation. Lecture seule. PIÈCE (D291)."""
+import re,bisect,sys
+sys.stdout.reconfigure(encoding="utf-8")
+F=["AGENTS.md","ZWADJ_CONTINUITE.md","ZWADJ_BACKLOG.md"]
+M={"rang 65 en attente":r"RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR","S-339 à S-345 à ratifier":r"S-339 à S-345(?:\*\*)?,? (?:sont )?à ratifier","l'employé ne bloque plus":r"ne bloque (?:plus de|une) date|ne peut (?:donc )?pas bloquer une date|ne peut plus bloquer une date|ne bloque plus une date","les blocages ne se posent que dans Ma salle":r"blocages ne (?:se posent|vivent) (?:que|plus que) dans","la question de ce rang":r"la question de ce rang","compteur QUARANTE-TROIS":r"compteur POUR MÉMOIRE QUARANTE-TROIS","candidat du rang 65":r"candidat (?:proposé )?(?:du|pour le) rang 65|rang 65, pas arbitré"}
+OK=re.compile(r"D363|PÉRIMÉ|périmé|PÉRIMÉE|~~|FAIT|RATIFI|ratifi|CLOS|clos|RÉPONDU|répondue|RÉPONDUE")
+vus=0;sans=[]
+for f in F:
+    raw=open(f,encoding="utf-8").read(); lines=raw.split("\n"); parts=[];starts=[];p=0
+    for l in lines:
+        s=re.sub(r"\s+"," ",l).strip(); starts.append(p)
+        if s: parts.append(s); p+=len(s)+1
+    flat=" ".join(parts)
+    for nom,pat in M.items():
+        for m in re.finditer(pat,flat):
+            vus+=1
+            if not OK.search(flat[max(0,m.start()-500):m.end()+700]):
+                i=bisect.bisect_right(starts,m.start())-1
+                while i>0 and not lines[i].strip(): i-=1
+                sans.append(f"{nom} · {f}:{i+1} : {lines[i].strip()[:110]}")
+print(f"occurrences examinées : {vus} ; sans annotation dans la fenêtre : {len(sans)}")
+for s in sans: print("   ·",s)
