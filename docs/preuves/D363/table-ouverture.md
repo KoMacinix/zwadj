@@ -222,3 +222,9 @@ docs/preuves/D363/portes/test.txt
 docs/preuves/D363/portes/typecheck.txt
 ```
 
+**Extension 4** (01/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. L'outil de la passe D277 (ce que le lot rend FAUX, ce qu'il rend PERMIS, sur le texte aplati des fichiers d'autorité), pour que la pièce `passe-d277.txt` se REJOUE.
+
+```
+docs/preuves/D363/neutralisation/construction/passe-d277.py
+```
+
