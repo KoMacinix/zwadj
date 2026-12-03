@@ -84,4 +84,19 @@ AGENTS.md
 
 ## Extensions de la table
 
-(aucune à l'ouverture)
+**Extension 1** (03/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) Les pièces des ROUGES (D334, item 5 : elles entrent, avec les tests joués, dans un commit antérieur au premier commit de code) ; (b) la construction : le script qui modifie les deux fichiers de test EXISTANTS nommés en B, et celui qui APPLIQUE le code ; (c) la sortie masquée de la mesure d'avant le code (le stockage des bornes, M1 à M3 avec l'attente nouvelle, M7).
+
+```
+docs/preuves/D365/rouges/jouer-rouges.py
+docs/preuves/D365/rouges/lire-rouges.py
+docs/preuves/D365/rouges/avant-api.txt
+docs/preuves/D365/rouges/avant-int.txt
+docs/preuves/D365/rouges/avant-pro.txt
+docs/preuves/D365/rouges/avant-existants.txt
+docs/preuves/D365/rouges/avant-e2e.txt
+docs/preuves/D365/rouges/lecture-rouges.txt
+docs/preuves/D365/rouges/lecture-des-rouges.md
+docs/preuves/D365/construction/tests-pro.py
+docs/preuves/D365/construction/appliquer-code.py
+docs/preuves/D365/mesures/sortie-mesure-avant.txt
+```
