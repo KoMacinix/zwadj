@@ -1113,6 +1113,8 @@
         "loading": "جارٍ تحميل التقويم…",
         "error": "تعذّر تحميل التقويم. أعد المحاولة بعد قليل.",
         "dayDetail": "فترات يوم {date}",
+        "slotState": "{name}: {status}",
+        "slotSeparator": "، ",
         "status": {
           "AVAILABLE": "متاح",
           "REQUESTED": "طلب قيد الدراسة",

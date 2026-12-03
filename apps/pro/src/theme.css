@@ -103,6 +103,12 @@
 .cal-cell.is-weekend .cal-day.is-blocked {
   background-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--cal-hatch) 5px 6px);
 }
+/* Rang 66 (D364) — UNE MARQUE PAR CRÉNEAU dans la case. La marque porte la classe `.cal-chip` et sa classe d'état : ses couleurs sont celles de la légende, hachurage compris ; seule sa forme change.
+   Son CONTOUR est net (`--ink-2`) parce que les quatre remplissages sont très pâles. La rangée passe à la ligne : le nombre de créneaux n'a pas de borne. Une case dont les créneaux ne sont pas tous
+   dans le même état (`.is-mixed`) reste CLAIRE ; un vendredi ou un samedi mixte garde la teinte du week-end libre. */
+.cal-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; inline-size: 100%; padding-inline: 3px; box-sizing: border-box; }
+.cal-marks > .cal-chip { flex: 1 1 8px; inline-size: auto; max-inline-size: 18px; block-size: 8px; border-color: var(--ink-2); }
+.cal-cell.is-weekend .cal-day.is-mixed { background: var(--cal-weekend); }
 .cal-pad { padding: 2px; }
 .cal-slots ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .cal-slot { display: flex; align-items: center; justify-content: space-between; gap: 10px;

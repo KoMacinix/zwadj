@@ -16,6 +16,11 @@
 // le volet créneaux (B4b/B4c), et le statut d'un jour vient toujours du SERVEUR (D78),
 // relu après chaque blocage.
 //
+// ── Rang 66 (D364) — ce qu'une CASE montre ───────────────────────────────────
+// Une petite marque par créneau du jour, dans l'ordre reçu, à l'état de CE créneau (les couleurs de la légende) ; la case entière n'est colorée que si TOUS ses
+// créneaux sont dans le même état, sinon elle reste claire et ce sont les marques qui parlent. La couleur ne parle jamais seule : le texte pour lecteur d'écran
+// nomme chaque créneau et son état ; les marques sont décoratives. L'état d'un créneau vient du SERVEUR (D78), jamais d'un calcul ici.
+//
 // ── ⚠ CORRECTION : il consomme désormais la route PRO ───────────────────────
 // Il appelait `GET /venues/:slug/availability`, l'endpoint public. Le motif était
 // juste — ne pas dupliquer le moteur — mais la conséquence n'avait jamais été
@@ -63,17 +68,15 @@ const STATUS_CLASS: Record<string, string> = {
   BLOCKED: "is-blocked"
 };
 
-/** Statut du JOUR = le plus grave de ses créneaux. Même ordre de gravité que le
- *  moteur (B3) : BLOCKED > BOOKED > REQUESTED > AVAILABLE. Prendre le plus
- *  favorable ferait passer une journée déjà vendue pour libre. */
-const GRAVITY = ["AVAILABLE", "REQUESTED", "BOOKED", "BLOCKED"];
+/** L'ordre des états dans la LÉGENDE : libre, demandé, réservé, bloqué. */
+const LEGEND_ORDER = ["AVAILABLE", "REQUESTED", "BOOKED", "BLOCKED"];
 
-function dayStatus(day: VenueAvailabilityDayDTO | undefined): string | null {
-  if (!day || day.slots.length === 0) return null;
-  return day.slots.reduce(
-    (worst, s) => (GRAVITY.indexOf(s.status) > GRAVITY.indexOf(worst) ? s.status : worst),
-    "AVAILABLE"
-  );
+/** ⛔ Rang 66 (D364) — la classe de la CASE entière : la couleur de l'état commun quand TOUS les créneaux du jour sont dans le même état ; `is-mixed` sinon (la case reste claire, les marques parlent) ;
+ *  `is-empty` sans créneau. Il n'y a plus de « statut du jour le plus grave » : le prendre faisait paraître entièrement réservé un jour dont un seul créneau l'était. */
+function dayClass(day: VenueAvailabilityDayDTO | undefined): string {
+  const first = day?.slots[0];
+  if (!day || !first) return "is-empty";
+  return day.slots.every((s) => s.status === first.status) ? `${STATUS_CLASS[first.status]}` : "is-mixed";
 }
 
 /** ⚠ Le même calendrier sert DEUX écrans : la vue « Calendrier » en lecture, et
@@ -187,6 +190,18 @@ export function VenueCalendar({
   const headers = useMemo(() => weekdayHeaders(i18n.language), [i18n.language]);
   const slotsById = useMemo(() => new Map((data?.slots ?? []).map((s) => [s.id, s])), [data]);
   const selectedDay = selected ? byDate.get(selected) : undefined;
+  /** Le nom d'un créneau dans la langue de l'écran (le même que le détail du jour). */
+  const slotName = (slotTemplateId: string): string => {
+    const meta = slotsById.get(slotTemplateId);
+    return (i18n.language === "ar" ? meta?.nameAr : meta?.nameFr) ?? "";
+  };
+  /** Rang 66 (D364, R-3) — ce qu'un lecteur d'écran lit dans la case, après son numéro : chaque créneau et son état, dans l'ordre des marques. Le séparateur ouvre le texte pour que le numéro ne se colle pas au premier créneau. */
+  const daySummary = (day: VenueAvailabilityDayDTO): string => {
+    const separator = t("venue.ui.calendar.slotSeparator");
+    return `${separator}${day.slots
+      .map((s) => t("venue.ui.calendar.slotState", { name: slotName(s.slotTemplateId), status: t(`venue.ui.calendar.status.${s.status}`) }))
+      .join(separator)}`;
+  };
   const montreMois = show !== "slots";
   const montreCreneaux = show !== "month";
   /** La fin du dernier créneau actif (minutes, minuit franchi compris) : l'enveloppe d'une date pour les périodes qui la touchent. */
@@ -235,7 +250,7 @@ export function VenueCalendar({
           pastille est DOUBLÉE d'un mot — la couleur seule exclurait un pro
           daltonien, et ce sont ses réservations. */}
       <ul className="cal-legend">
-        {GRAVITY.map((status) => (
+        {LEGEND_ORDER.map((status) => (
           <li key={status}>
             <span className={`cal-chip ${STATUS_CLASS[status]}`} aria-hidden="true" />
             {t(`venue.ui.calendar.status.${status}`)}
@@ -262,14 +277,14 @@ export function VenueCalendar({
               {grid.slice(week * 7, week * 7 + 7).map((cell, i) => {
                 if (cell.date === null) return <td key={`pad-${i}`} className="cal-pad" />;
                 const day = byDate.get(cell.date);
-                const status = dayStatus(day);
+                const slotsOfDay = day?.slots ?? [];
                 return (
                   <td key={cell.date} className={cell.isWeekend ? "cal-cell is-weekend" : "cal-cell"}>
                     <button
                       type="button"
                       className={[
                         "cal-day",
-                        status ? STATUS_CLASS[status] : "is-empty",
+                        dayClass(day),
                         selected === cell.date ? "is-selected" : ""
                       ]
                         .filter(Boolean)
@@ -279,7 +294,17 @@ export function VenueCalendar({
                       aria-pressed={selected === cell.date}
                     >
                       <span className="cal-num">{Number(cell.date.slice(8, 10))}</span>
-                      {status && <span className="sr-only">{t(`venue.ui.calendar.status.${status}`)}</span>}
+                      {day && slotsOfDay.length > 0 && (
+                        <>
+                          <span className="sr-only">{daySummary(day)}</span>
+                          {/* Décoratives : la couleur ne parle jamais seule, le texte ci-dessus dit tout (R-3). */}
+                          <span className="cal-marks" aria-hidden="true">
+                            {slotsOfDay.map((s) => (
+                              <span key={s.slotTemplateId} className={`cal-chip ${STATUS_CLASS[s.status]}`} />
+                            ))}
+                          </span>
+                        </>
+                      )}
                     </button>
                   </td>
                 );

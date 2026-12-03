@@ -1113,6 +1113,8 @@
         "loading": "Chargement du calendrier…",
         "error": "Le calendrier n'a pas pu être chargé. Réessayez dans un instant.",
         "dayDetail": "Créneaux du {date}",
+        "slotState": "{name} : {status}",
+        "slotSeparator": ", ",
         "status": {
           "AVAILABLE": "Disponible",
           "REQUESTED": "Demande en cours",
