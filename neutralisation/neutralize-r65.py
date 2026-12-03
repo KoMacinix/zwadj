@@ -132,8 +132,9 @@ cible("P-5. ⛔ une période qui FINIT à minuit pile la veille touche la date (
       "block.startsAt < end && block.endsAt > start", "block.startsAt < end && block.endsAt >= start", {"pur": "une période qui finit à minuit pile LA VEILLE, ou qui commen"})
 cible("P-6. ⛔ une période qui COMMENCE à la fin de l'enveloppe touche la date (borne ouverte perdue)", PURS,
       "block.startsAt < end && block.endsAt > start", "block.startsAt <= end && block.endsAt > start", {"pur": "une période qui finit à minuit pile LA VEILLE, ou qui commen"})
+# ⚠ D365 (rang 67) : l'enchaînement est passé sur plusieurs lignes — l'ancre suit (l'ancienne commençait par `blocks.filter`).
 cible("P-7. ⛔ toute période touche toute date (le filtre ne filtre plus)", PURS,
-      "blocks.filter((block) => block.startsAt < end && block.endsAt > start)", "blocks.filter(() => end > start)", {"pur": "une période qui finit à minuit pile LA VEILLE, ou qui commen"})
+      ".filter((block) => block.startsAt < end && block.endsAt > start)", ".filter(() => end > start)", {"pur": "une période qui finit à minuit pile LA VEILLE, ou qui commen"})
 cible("P-8. ⛔ une journée exacte ne la couvre plus (borne de début stricte)", PURS,
       'block.startsAt <= civilDateTime(date, "00:00")', 'block.startsAt < civilDateTime(date, "00:00")', {"pur": "exactement la journée"})
 cible("P-9. ⛔ une journée exacte ne la couvre plus (borne de fin stricte)", PURS,
@@ -208,8 +209,9 @@ cible("V-3. ⛔ S-350 — le rechargement n'est plus une dépendance de la lectu
       "  }, [venueId, venues, cursor, t, piloted, reloadTick]);", "  }, [venueId, venues, cursor, t, piloted]);", {"panneau": "bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif"})
 cible("V-4. ⛔ le panneau ne sait plus faire relire la disponibilité", CALENDRIER,
       "onChanged={reload}", "onChanged={() => undefined}", {"panneau": "bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif"})
+# ⚠ D365 (rang 67) : la journée entière suivante n'est plus listée (la règle de Ko) ; ce que la fin du dernier créneau garde de visible, c'est le blocage À DES HEURES de la nuit — la mesure suit le test réécrit.
 cible("V-5. ⛔ le panneau ignore la fin du dernier créneau (minuit franchi)", CALENDRIER,
-      "lastEndMinutes={lastEndMinutes}", "lastEndMinutes={0}", {"panneau": "⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est lis"})
+      "lastEndMinutes={lastEndMinutes}", "lastEndMinutes={0}", {"panneau": "⛔ minuit franchi : un blocage À DES HEURES de la nuit"})
 cible("V-6. ⛔ le panneau garde l'état d'un jour à l'autre (plus de clé par jour)", CALENDRIER,
       "key={`${venueId}:${selectedDay.date}`}", 'key="jour"', {"panneau": "⛔ changer de jour : le panneau du nouveau jour lit SA liste"})
 cible("V-7. ⛔ la phrase d'invite ne se dit jamais", CALENDRIER,
