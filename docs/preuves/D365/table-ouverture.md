@@ -108,3 +108,14 @@ docs/preuves/D365/rouges/avant-int-passe-1.txt
 docs/preuves/D365/rouges/lecture-rouges-passe-1.txt
 docs/preuves/D365/corrections-tests-apres-rouges.txt
 ```
+
+**Extension 3** (03/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) La sortie de la mesure d'APRÈS le code ; (b) la construction du harnais du lot et sa découverte masquée ; (c) **un harnais EXISTANT, `neutralisation/neutralize-r65.py`**, désigné par `lancer-touchees.py` sur `1c8b190` : **deux lignes périmées par le code ou les tests du lot** — la cible **P-7**, une ancre de MUTATION absente (avant : `blocks.filter((block) => block.startsAt < end && block.endsAt > start)` → `blocks.filter(() => end > start)` ; après : `.filter((block) => block.startsAt < end && block.endsAt > start)` → `.filter(() => end > start)`, le code du lot ayant passé l'enchaînement sur plusieurs lignes) — **la règle des portes prédisait « aucune ancre de mutation périmée » : contredit** ; et la mesure de **V-5**, le TITRE d'un test réécrit (avant : `⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est lis` ; après : `⛔ minuit franchi : un blocage À DES HEURES de la nuit`). La campagne est rejouée EN ENTIER.
+
+```
+docs/preuves/D365/mesures/sortie-mesure-apres.txt
+docs/preuves/D365/neutralisation/construction/r67-entete.py
+docs/preuves/D365/neutralisation/construction/r67-cibles.py
+docs/preuves/D365/neutralisation/construction/assembler-r67.py
+docs/preuves/D365/neutralisation/construction/decouverte.txt
+neutralisation/neutralize-r65.py
+```
