@@ -1,0 +1,70 @@
+# D360 — pièce « D364 — journal K-2-marques.log de neutralize-r66.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 70 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 7829 octets, sha256 57ec4da5bd8ae67a1136ea759039ac131f5dfe9ae6ba56576c29a2d33b5c6e2e.
+⛔ PIÈCE MASQUÉE — D364 — journal K-2-marques.log de neutralize-r66.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7043 octets, sha256 9df325776cb863e9405490828bb3dfa41c9fd6cc487a658a8d8e53a01766721c. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a2dc0690a37d63ea18bd3de951d9971139bb01b69a06cfe1a927161e373feacb  (neutralize-r66.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/calendar-marks.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/calendar-marks.test.tsx (26 tests | 1 failed) 2259ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier 162ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi 67ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi 67ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi 56ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi 61ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien 54ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2) 74ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur 68ms
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier 77ms
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi 78ms
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi 62ms
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi 60ms
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi 61ms
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien 65ms
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2) 79ms
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur 69ms
+   ✓ ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : état, … » 66ms
+   ✓ ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau 60ms
+   × ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe 69ms
+     → expected ', صباح: محجوب, بعد الظهر: طلب قيد الد…' to be '(séparateur absent)صباح: محجوب(sépara…' // Object.is equality
+   ✓ ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte 60ms
+   ✓ ⚠ ce qui NE change pas > un jour sans créneau actif : ni couleur de statut, ni marque, ni texte d'état 91ms
+   ✓ ⚠ ce qui NE change pas > un jour sans données : désactivé, sans marque 70ms
+   ✓ ⚠ ce qui NE change pas > le DÉTAIL du jour (la liste des créneaux sous la grille) est inchangé : un élément par créneau, à son état, nommé 94ms
+   ✓ ⚠ ce qui NE change pas > la LÉGENDE est inchangée : quatre états, dans l'ordre libre, demandé, réservé, bloqué 62ms
+   ✓ ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair 217ms
+   ✓ ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la réponse relue rend les marques bloquées, la case bloquée  307ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+   Start at  01:46:50
+   Duration  4.44s (transform 700ms, setup 110ms, collect 1.35s, tests 2.26s, environment 451ms, prepare 84ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/calendar-marks.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+AssertionError: expected ', صباح: محجوب, بعد الظهر: طلب قيد الد…' to be '(séparateur absent)صباح: محجوب(sépara…' // Object.is equality
+
+Expected: "(séparateur absent)صباح: محجوب(séparateur absent)بعد الظهر: طلب قيد الدراسة(séparateur absent)سهرة: متاح"
+Received: ", صباح: محجوب, بعد الظهر: طلب قيد الدراسة, سهرة: متاح"
+
+ ❯ src/venues/calendar-marks.test.tsx:186:29
+    184|     monterGrille();
+    185|     const b = await jourAttendu("2026-08-19");
+    186|     expect(texteLecteur(b)).toBe(texteAttendu("2026-08-19", JOURNEES, …
+       |                             ^
+    187|     expect(texteLecteur(b)).toContain("صباح");
+    188|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

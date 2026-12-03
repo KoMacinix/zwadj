@@ -1,0 +1,360 @@
+# D360 — pièce « D364 — journal M-1-marques.log de neutralize-r66.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 360 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 19876 octets, sha256 fe3c41a4ec7704f61d90d68f89f89f745947ae83b129b85d418d2d95b1425d15.
+⛔ PIÈCE MASQUÉE — D364 — journal M-1-marques.log de neutralize-r66.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 19089 octets, sha256 443f472a11e1ba1ab61e52fdcb68463c41cda4df2184e68a59f642478c6346a9. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a2dc0690a37d63ea18bd3de951d9971139bb01b69a06cfe1a927161e373feacb  (neutralize-r66.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/calendar-marks.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/calendar-marks.test.tsx (26 tests | 17 failed) 1663ms
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier 170ms
+     → expected [ 'is-available' ] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi 66ms
+     → expected [ 'is-available' ] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi 67ms
+     → expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi 56ms
+     → expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi 60ms
+     → expected [ 'is-requested' ] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien 55ms
+     → expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2) 60ms
+     → expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur 52ms
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier 65ms
+     → expected [ 'is-available' ] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi 54ms
+     → expected [ 'is-available' ] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi 50ms
+     → expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi 49ms
+     → expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi 55ms
+     → expected [ 'is-requested' ] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien 55ms
+     → expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2) 49ms
+     → expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+   ✓ ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur 50ms
+   ✓ ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : état, … » 51ms
+   ✓ ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau 49ms
+   ✓ ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe 49ms
+   × ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte 48ms
+     → expected [ '' ] to deeply equal [ '', '', '' ]
+   ✓ ⚠ ce qui NE change pas > un jour sans créneau actif : ni couleur de statut, ni marque, ni texte d'état 56ms
+   ✓ ⚠ ce qui NE change pas > un jour sans données : désactivé, sans marque 56ms
+   ✓ ⚠ ce qui NE change pas > le DÉTAIL du jour (la liste des créneaux sous la grille) est inchangé : un élément par créneau, à son état, nommé 62ms
+   ✓ ⚠ ce qui NE change pas > la LÉGENDE est inchangée : quatre états, dans l'ordre libre, demandé, réservé, bloqué 50ms
+   × ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair 155ms
+     → expected [ 'is-available' ] to deeply equal [ Array(3) ]
+   × ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la réponse relue rend les marques bloquées, la case bloquée 70ms
+     → expected [ 'is-available' ] to deeply equal [ Array(3) ]
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 9 passed (26)
+   Start at  01:45:14
+   Duration  4.12s (transform 762ms, setup 140ms, collect 1.43s, tests 1.66s, environment 575ms, prepare 98ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/calendar-marks.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier
+AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+    "is-available",
+-   "is-available",
+-   "is-booked",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:129:24
+    127|     monterGrille(props);
+    128|     const b = await jourAttendu("2026-08-15");
+    129|     expect(marques(b)).toEqual(["is-available", "is-available", "is-bo…
+       |                        ^
+    130|     expect(classesDeCase(b)).toEqual(["is-mixed"]);
+    131|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+    "is-available",
+-   "is-available",
+-   "is-available",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "is-booked",
+-   "is-booked",
+-   "is-booked",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "is-blocked",
+-   "is-blocked",
+-   "is-blocked",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [ 'is-requested' ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+    "is-requested",
+-   "is-requested",
+-   "is-requested",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien
+AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "is-blocked",
+-   "is-requested",
+-   "is-available",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:149:24
+    147|     const b = await jourAttendu("2026-08-19");
+    148|     expect(classesDeCase(b)).toEqual(["is-mixed"]);
+    149|     expect(marques(b)).toEqual(["is-blocked", "is-requested", "is-avai…
+       |                        ^
+    150|   });
+    151| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2)
+AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "is-booked",
+-   "is-available",
+-   "is-requested",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:155:24
+    153|     monterGrille(props);
+    154|     const b = await jourAttendu("2026-08-22");
+    155|     expect(marques(b)).toEqual(["is-booked", "is-available", "is-reque…
+       |                        ^
+    156|   });
+    157| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "is-booked",
+-   "is-booked",
+-   "is-booked",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [ 'is-requested' ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+    "is-requested",
+-   "is-requested",
+-   "is-requested",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2)
+AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "is-booked",
+-   "is-available",
+-   "is-requested",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:155:24
+    153|     monterGrille(props);
+    154|     const b = await jourAttendu("2026-08-22");
+    155|     expect(marques(b)).toEqual(["is-booked", "is-available", "is-reque…
+       |                        ^
+    156|   });
+    157| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte
+AssertionError: expected [ '' ] to deeply equal [ '', '', '' ]
+
+- Expected
++ Received
+
+  [
+    "",
+-   "",
+-   "",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:195:67
+    193|     const rangee = elementPresent(() => b.querySelector(".cal-marks"),…
+    194|     expect(rangee.getAttribute("aria-hidden")).toBe("true");
+    195|     expect(Array.from(rangee.children).map((m) => m.textContent)).toEq…
+       |                                                                   ^
+    196|     expect(Array.from(rangee.children).every((m) => m.classList.contai…
+    197|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+    "is-available",
+-   "is-available",
+-   "is-booked",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:248:24
+    246|     fireEvent.click(elementPresent(() => screen.queryByRole("button", …
+    247|     const b = await jourAttendu("2026-08-15");
+    248|     expect(marques(b)).toEqual(["is-available", "is-available", "is-bo…
+       |                        ^
+    249|     expect(classesDeCase(b)).toEqual(["is-mixed"]);
+    250|     expect(texteLecteur(b)).toBe(texteAttendu("2026-08-15"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la réponse relue rend les marques bloquées, la case bloquée
+AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+    "is-available",
+-   "is-available",
+-   "is-available",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:269:28
+    267|     monterApplication({ role: "MANAGER", route: "/calendrier", venues …
+    268|     const avant = await jourAttendu("2026-08-16");
+    269|     expect(marques(avant)).toEqual(["is-available", "is-available", "i…
+       |                            ^
+    270|     fireEvent.click(avant);
+    271|     fireEvent.click(await elementAttendu(() => screen.queryByRole("but…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+

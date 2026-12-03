@@ -1,0 +1,18 @@
+# D360 — pièce « D364 — journal prevol-style.log de neutralize-r66.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1220 octets, sha256 13bcf56b8d59bbfa1eb427b7155ce0ef5bbee049b713c9781e69ac4b08764991.
+⛔ PIÈCE MASQUÉE — D364 — journal prevol-style.log de neutralize-r66.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 434 octets, sha256 9fb3134383a174d5fb4a15be58b1b7518a473369b7bef604b5597647e905556a. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a2dc0690a37d63ea18bd3de951d9971139bb01b69a06cfe1a927161e373feacb  (neutralize-r66.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ✓ src/venues/calendar-style.test.ts (31 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  01:45:12
+   Duration  1.03s (transform 68ms, setup 146ms, collect 28ms, tests 13ms, environment 519ms, prepare 97ms)
+
+

@@ -1,0 +1,25 @@
+# D360 — pièce « D364 — le script qui a joué les six portes puis la seconde passe e2e (masqué : il porte le chemin du poste) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 25 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2320 octets, sha256 6994fd7bd25e0ce567796a6cee59f2b0176d946332f4f718375b1229b3d42e60.
+⛔ PIÈCE MASQUÉE — D364 — le script qui a joué les six portes puis la seconde passe e2e (masqué : il porte le chemin du poste). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1476 octets, sha256 bfbe8ba1703bfc5f478a6cc47d7091b34730d46e6a6c615e2f0d9f4311bc61d2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+#!/usr/bin/env bash
+# D364 — la passe des six portes (pilote versé de D340, qui refuse sur batterie) puis la SECONDE passe e2e consécutive. Sortie HORS dépôt (premier argument).
+OUT="$1"
+cd "C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj" || exit 2
+mkdir -p "$OUT"
+etat() {
+  powershell.exe -NoProfile -Command '$b=(Get-CimInstance Win32_Battery).BatteryStatus; $o=Get-CimInstance Win32_OperatingSystem; "{0} | {1} | RAM libre {2:N0} Mo | chrome {3} | headless_shell {4} | node {5}" -f (Get-Date -Format "HH:mm:ss"), $(if($b -eq 2){"SECTEUR"}else{"BATTERIE"}), ($o.FreePhysicalMemory/1024), @(Get-Process chrome -EA 0).Count, @(Get-Process headless_shell -EA 0).Count, @(Get-Process node -EA 0).Count' | tr -d '\r'
+}
+bash docs/preuves/D340/portes/passe-secteur.sh "$OUT"
+[ -f "$OUT/FIN" ] && grep -q "^REFUS" "$OUT/FIN" && exit 3
+A="$(etat)"
+case "$A" in *BATTERIE*) echo "AVANT: $A — SUR BATTERIE, la seconde passe n'est pas lancée (R-9)" > "$OUT/test-e2e-passe-2-etat.txt"; exit 3;; esac
+echo "AVANT: $A · arbre [$(git status --porcelain | wc -l) ligne(s)] · HEAD $(git rev-parse --short HEAD)" > "$OUT/test-e2e-passe-2-etat.txt"
+t0=$(date +%s)
+pnpm test:e2e > "$OUT/test-e2e-passe-2.txt" 2>&1
+code=$?
+echo "test:e2e passe 2 : code $code · $(( $(date +%s) - t0 )) s" >> "$OUT/test-e2e-passe-2-etat.txt"
+echo "APRÈS: $(etat) · arbre [$(git status --porcelain | wc -l) ligne(s)]" >> "$OUT/test-e2e-passe-2-etat.txt"
+cat "$OUT/_index.txt" "$OUT/test-e2e-passe-2-etat.txt"

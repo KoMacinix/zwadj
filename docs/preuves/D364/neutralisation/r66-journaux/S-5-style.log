@@ -1,0 +1,75 @@
+# D360 — pièce « D364 — journal S-5-style.log de neutralize-r66.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 75 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8125 octets, sha256 1b3c1dd9d8dd3d0afe784746804df5d186f241419988704b95776227dfaaf78f.
+⛔ PIÈCE MASQUÉE — D364 — journal S-5-style.log de neutralize-r66.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7341 octets, sha256 c2945e23198b793fee6621aa337a92b3ba323f1752519cc23b37b61592320ba2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a2dc0690a37d63ea18bd3de951d9971139bb01b69a06cfe1a927161e373feacb  (neutralize-r66.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/venues/calendar-style.test.ts (31 tests | 1 failed) 16ms
+   ✓ CALIBRATION — l'instrument de mesure répond juste sur des cas connus > contraste : noir sur blanc = 21, un gris sur lui-même = 1 1ms
+   ✓ CALIBRATION — l'instrument de mesure répond juste sur des cas connus > le contraste RELEVÉ par ailleurs est retrouvé : `--ink-2` sur `--bg-2` = 7,03 au plus bas en clair (mesuré par D129 et écrit dans `styles.css`) 0ms
+   ✓ CALIBRATION — l'instrument de mesure répond juste sur des cas connus > la composition d'un voile : 50 % de noir sur blanc donne un gris moyen 0ms
+   ✓ CALIBRATION — l'instrument de mesure répond juste sur des cas connus > le lecteur de règles voit un sélecteur et son corps, et ignore un commentaire qui cite le même sélecteur 0ms
+   ✓ W-b — le week-end a un fond PLUS CLAIR que celui qu'il avait > clair : `--cal-weekend` est plus clair que `--accent-soft` (#f1efee), que la règle partagée lui posait 0ms
+   ✓ W-b — le week-end a un fond PLUS CLAIR que celui qu'il avait > sombre : `--dark-cal-weekend` est plus clair que `--dark-pro-accent-soft` 0ms
+   ✓ W-b — le week-end a un fond PLUS CLAIR que celui qu'il avait > le week-end reste DISTINGUABLE sans la couleur : sa bordure en tirets est conservée 1ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « available » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « requested » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « booked » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « blocked » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « weekend » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « available » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « requested » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « booked » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « blocked » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « weekend » 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > la règle partagée existe, et c'est ELLE que le Pro doit battre (sinon ce test ne mesure rien) 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > un jour « requested » un vendredi ou un samedi prend la couleur de son statut, par une règle PLUS spécifique que la règle partagée 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > un jour « booked » un vendredi ou un samedi prend la couleur de son statut, par une règle PLUS spécifique que la règle partagée 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > un jour « blocked » un vendredi ou un samedi prend la couleur de son statut, par une règle PLUS spécifique que la règle partagée 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > seuls un jour LIBRE ou sans donnée prennent la teinte du week-end 0ms
+   ✓ W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur > un hachurage en diagonale sur le jour bloqué, sur sa pastille de légende, et sur le jour bloqué d'un week-end 0ms
+   ✓ W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur > le hachurage est un TRAIT, pas un remplissage : le jeton est translucide 0ms
+   ✓ W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur > aucun autre état n'est hachuré : un hachurage partout ne distinguerait plus rien 0ms
+   ✓ W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur > le jeton `--cal-hatch` existe dans les DEUX thèmes (un jeton absent d'un thème retombe sur `inherit` et rend l'écran pire, D129) 0ms
+   ✓ Rang 66 — les marques des créneaux dans la case, et la case mixte > la rangée des marques passe à la ligne : le nombre de créneaux d'une salle n'a pas de borne 0ms
+   ✓ Rang 66 — les marques des créneaux dans la case, et la case mixte > une marque ne redéfinit AUCUNE couleur de remplissage : les couleurs sont celles de la légende, par construction 0ms
+   ✓ Rang 66 — les marques des créneaux dans la case, et la case mixte > chaque marque porte un CONTOUR qui se voit sur les quatre remplissages (au moins 3:1), en clair et en sombre 2ms
+   ✓ Rang 66 — les marques des créneaux dans la case, et la case mixte > une case MIXTE un vendredi ou un samedi garde la teinte CLAIRE du week-end libre, par une règle plus spécifique que la règle partagée 0ms
+   × Rang 66 — les marques des créneaux dans la case, et la case mixte > aucune propriété PHYSIQUE dans ces règles (la moitié du public lit de droite à gauche) 5ms
+     → expected 'display: flex; flex-wrap: wrap; justi…' not to match /(^|[;{\s-])(left|right|width|height|m…/
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  01:46:44
+   Duration  837ms (transform 54ms, setup 107ms, collect 24ms, tests 16ms, environment 429ms, prepare 76ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/calendar-style.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > aucune propriété PHYSIQUE dans ces règles (la moitié du public lit de droite à gauche)
+AssertionError: expected 'display: flex; flex-wrap: wrap; justi…' not to match /(^|[;{\s-])(left|right|width|height|m…/
+
+- Expected: 
+/(^|[;{\s-])(left|right|width|height|margin-left|margin-right|padding-left|padding-right)\s*:/
+
++ Received: 
+"display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: 100%; padding-inline: 3px; box-sizing: border-box;;flex: 1 1 8px; inline-size: auto; max-inline-size: 18px; block-size: 8px; border-color: var(--ink-2);;background: var(--cal-weekend);"
+
+ ❯ src/venues/calendar-style.test.ts:207:23
+    205|     const corps = [".cal-marks", ".cal-marks > .cal-chip", ".cal-cell.…
+    206|     expect(corps).not.toContain("(absente)");
+    207|     expect(corps).not.toMatch(/(^|[;{\s-])(left|right|width|height|mar…
+       |                       ^
+    208|   });
+    209| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

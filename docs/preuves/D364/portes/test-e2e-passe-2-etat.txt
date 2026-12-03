@@ -1,0 +1,9 @@
+# D360 — pièce « D364 — porte test-e2e-passe-2-etat.txt » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 9 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1040 octets, sha256 4819dc1e57a9e39981730c02283eaf5d7699f5c716d41e98cc18c834ea60e4e6.
+⛔ PIÈCE MASQUÉE — D364 — porte test-e2e-passe-2-etat.txt. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 268 octets, sha256 a59dac98137ff3c7e41f45566fbef103053c71feba606d6e4d6508aa2cfcdded. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+AVANT: 05:37:27 | SECTEUR | RAM libre 5,468 Mo | chrome 0 | headless_shell 0 | node 0 · arbre [0 ligne(s)] · HEAD 223d7b9
+test:e2e passe 2 : code 0 · 329 s
+APRÈS: 05:42:57 | SECTEUR | RAM libre 5,942 Mo | chrome 0 | headless_shell 0 | node 0 · arbre [0 ligne(s)]

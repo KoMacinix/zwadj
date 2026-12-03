@@ -1,0 +1,22 @@
+# D360 — pièce « D364 — journal prevol-marques.log de neutralize-r66.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 22 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1682 octets, sha256 73a9eca9a62eedd3184576f4a88cebf4a9c0fe9485606a65efb1dc1894245f63.
+⛔ PIÈCE MASQUÉE — D364 — journal prevol-marques.log de neutralize-r66.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 894 octets, sha256 ec674b473a902cc8d695d5f0b539f7b9e761aaabe9ca6e6c519bb7c3cffb8585. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a2dc0690a37d63ea18bd3de951d9971139bb01b69a06cfe1a927161e373feacb  (neutralize-r66.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/calendar-marks.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/calendar-marks.test.tsx (26 tests) 2319ms
+   ✓ ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la réponse relue rend les marques bloquées, la case bloquée  335ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  01:45:06
+   Duration  4.56s (transform 730ms, setup 111ms, collect 1.41s, tests 2.32s, environment 458ms, prepare 84ms)
+
+

@@ -1,0 +1,53 @@
+# D360 — pièce « D364 — index des campagnes » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 53 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8862 octets, sha256 def4623bea86eda75189bc540eb09c29c0fc951a39eaa9cf0b7cd798b5b8877a.
+⛔ PIÈCE MASQUÉE — D364 — index des campagnes. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8051 octets, sha256 94765ea0da7b4e966737e484f39a57b23b61474f0b4878b8cbc7df41553b6d89. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant.txt) : 80 fichier(s)
+=== r66-e2e — départ — 2026-12-03 01:44:22 | SECTEUR | RAM libre 6,131 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r66-e2e : code 0 · 339 s · fin — 2026-12-03 01:50:04 | SECTEUR | RAM libre 6,100 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      27 garde(s) mordue(s) sur 27 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 27 sur 27, 0, 0, 0)
+=== lanceur — départ — 2026-12-03 01:50:05 | SECTEUR | RAM libre 6,079 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    lanceur : code 0 · 1549 s · fin — 2026-12-03 02:15:56 | SECTEUR | RAM libre 6,218 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      39 fichier(s) modifié(s) depuis 7cb68e6 → 15 campagne(s) concernée(s) sur 80 ; campagnes sans fichier détecté : 0 []
+          code 0 · 178 s · 4 garde(s) mordue(s) sur 4 cible(s).
+          code 0 · 211 s · 2 garde(s) mordue(s) sur 2 cible(s).
+          code 0 · 639 s · 65 garde(s) mordue(s) sur 65 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 65 sur 65)
+          code 0 · 519 s · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+        neutralize-act-plafonds.py               code 0 · 4 garde(s) mordue(s) sur 4 cible(s).
+        neutralize-horloge.py                    code 0 · 2 garde(s) mordue(s) sur 2 cible(s).
+        neutralize-r32.py                        code 0 · 65 garde(s) mordue(s) sur 65 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 65 sur 65)
+        neutralize-r38.py                        code 0 · 46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+=== r49-e2e — départ — 2026-12-03 02:15:57 | SECTEUR | RAM libre 6,185 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r49-e2e : code 0 · 2693 s · fin — 2026-12-03 03:00:51 | SECTEUR | RAM libre 5,873 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      36 garde(s) mordue(s) sur 36 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 36 sur 36)
+=== r61-e2e — départ — 2026-12-03 03:00:54 | SECTEUR | RAM libre 5,862 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r61-e2e : code 0 · 992 s · fin — 2026-12-03 03:17:28 | SECTEUR | RAM libre 6,220 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      99 garde(s) mordue(s) sur 99 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 99 sur 99, 0, 0, 0)
+=== r62-e2e — départ — 2026-12-03 03:17:29 | SECTEUR | RAM libre 6,229 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r62-e2e : code 0 · 1032 s · fin — 2026-12-03 03:34:43 | SECTEUR | RAM libre 6,130 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      69 garde(s) mordue(s) sur 69 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 69 sur 69, 0, 0, 0)
+=== r63-e2e — départ — 2026-12-03 03:34:44 | SECTEUR | RAM libre 6,141 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r63-e2e : code 0 · 513 s · fin — 2026-12-03 03:43:20 | SECTEUR | RAM libre 6,239 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      31 garde(s) mordue(s) sur 31 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 31 sur 31, 0, 0, 0)
+=== r64-e2e — départ — 2026-12-03 03:43:22 | SECTEUR | RAM libre 6,188 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r64-e2e : code 0 · 821 s · fin — 2026-12-03 03:57:05 | SECTEUR | RAM libre 6,096 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      72 garde(s) mordue(s) sur 72 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 72 sur 72, 0, 0, 0)
+=== r65-e2e — départ — 2026-12-03 03:57:07 | SECTEUR | RAM libre 6,088 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r65-e2e : code 0 · 1250 s · fin — 2026-12-03 04:18:00 | SECTEUR | RAM libre 6,137 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      57 garde(s) mordue(s) sur 57 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 57 sur 57, 0, 0, 0)
+=== adm2-int-e2e — départ — 2026-12-03 04:18:02 | SECTEUR | RAM libre 6,134 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    adm2-int-e2e : code 0 · 1014 s · fin — 2026-12-03 04:34:58 | SECTEUR | RAM libre 6,029 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      84 garde(s) mordue(s) sur 84 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 84 sur 84, 0, 0, 0)
+=== r33-int — départ — 2026-12-03 04:35:00 | SECTEUR | RAM libre 6,025 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r33-int : code 0 · 1076 s · fin — 2026-12-03 04:53:00 | SECTEUR | RAM libre 6,058 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      95 garde(s) mordue(s) sur 95 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 95 sur 95, 0, 0, 0)
+=== r39-int — départ — 2026-12-03 04:53:04 | SECTEUR | RAM libre 6,043 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r39-int : code 0 · 538 s · fin — 2026-12-03 05:02:06 | SECTEUR | RAM libre 6,023 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      51 garde(s) mordue(s) sur 51 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 51 sur 51, 0, 0, 0)
+=== r58-int — départ — 2026-12-03 05:02:10 | SECTEUR | RAM libre 6,004 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+    r58-int : code 0 · 1071 s · fin — 2026-12-03 05:20:06 | SECTEUR | RAM libre 5,972 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
+      106 garde(s) mordue(s) sur 106 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 106 sur 106, 0, 0, 0)
+    empreintes des harnais (empreintes-harnais-apres.txt) : 80 fichier(s)
+FIN 2026-12-03 05:20:12 | SECTEUR | RAM libre 5,957 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 223d7b9 · porcelain [0 ligne(s)]
