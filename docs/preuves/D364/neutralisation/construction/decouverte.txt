@@ -1,0 +1,326 @@
+# D360 — pièce « D364 découverte du harnais r66 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 326 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 42070 octets, sha256 7e5115233b05566af6896c90d984b0e6cfcda7c604d11658ab5d48891da5fcee.
+⛔ PIÈCE MASQUÉE — D364 découverte du harnais r66. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 41305 octets, sha256 d8bb78cb4d6a2a71687ae4e812e87d28d1efa0a0a1a44619ecb669f4693291fa. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 22856daebb7f34c0ac14e37aba31fb2c2a4381b219f221369d1c1d03d3090b0d  (neutralize-r66.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `7cb68e6`) :
+  contrôle R-1 ✓ 38 fichier(s) modifié(s) ou nouveau(x) depuis `7cb68e6` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 27 déclarées · 27 jouées · 0 non jouée(s) (sans --int) · 3 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol e2e-r66 : code 0 · ok 2 · x 0
+  pré-vol marques : code 0 · passés 26 · en échec 0
+  pré-vol style : code 0 · passés 31 · en échec 0
+■ M-1. ⛔ une seule marque par jour (le premier créneau)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 9 · en échec 17
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons é
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois ma
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE co
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaq
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaqu
+         ↳ AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE c
+         ↳ AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaq
+         ↳ AssertionError: expected [ 'is-requested' ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la coule
+         ↳ AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne pr
+         ↳ AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction 
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE 
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE 
+         ↳ AssertionError: expected [ 'is-requested' ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans t
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte
+         ↳ AssertionError: expected [ '' ] to deeply equal [ '', '', '' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la rép
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+■ M-2. ⛔ toutes les marques prennent l'état du premier créneau
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 19 · en échec 7
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons é
+         ↳ AssertionError: expected [ Array(3) ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois ma
+         ↳ AssertionError: expected [ Array(3) ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la coule
+         ↳ AssertionError: expected [ 'is-blocked', 'is-blocked', …(1) ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne pr
+         ↳ AssertionError: expected [ 'is-blocked', 'is-blocked', …(1) ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction 
+         ↳ AssertionError: expected [ 'is-booked', 'is-booked', …(1) ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans t
+         ↳ AssertionError: expected [ 'is-booked', 'is-booked', …(1) ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected [ Array(3) ] to deeply equal [ Array(3) ]
+■ M-3. ⛔ les marques sont rendues dans l'ordre INVERSE de la réponse
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 19 · en échec 7
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons é
+         ↳ AssertionError: expected [ 'is-booked', 'is-available', …(1) ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois ma
+         ↳ AssertionError: expected [ 'is-booked', 'is-available', …(1) ] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la coule
+         ↳ AssertionError: expected [ Array(3) ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne pr
+         ↳ AssertionError: expected [ Array(3) ] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction 
+         ↳ AssertionError: expected [ Array(3) ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans t
+         ↳ AssertionError: expected [ Array(3) ] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected [ 'is-booked', 'is-available', …(1) ] to deeply equal [ Array(3) ]
+■ M-4. ⛔ la marque n'emploie plus les couleurs de la LÉGENDE (classe `.cal-chip` perdue)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 25 · en échec 1
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ M-5. ⛔ les marques ne sont plus décoratives (`aria-hidden` perdu)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 25 · en échec 1
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte
+         ↳ AssertionError: expected null to be 'true' // Object.is equality
+■ M-6. ⛔ la rangée des marques disparaît
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 4 · en échec 22
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons é
+         ↳ AssertionError: expected [] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois ma
+         ↳ AssertionError: expected [] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque
+         ↳ AssertionError: expected [] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE co
+         ↳ AssertionError: expected [] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaq
+         ↳ AssertionError: expected [] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE 
+         ↳ AssertionError: expected [] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaqu
+         ↳ AssertionError: expected [] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE c
+         ↳ AssertionError: expected [] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaq
+         ↳ AssertionError: expected [] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE 
+         ↳ AssertionError: expected [] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la coule
+         ↳ AssertionError: expected [] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne pr
+         ↳ AssertionError: expected [] to deeply equal [ 'is-blocked', 'is-requested', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction 
+         ↳ AssertionError: expected [] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans t
+         ↳ AssertionError: expected [] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur
+         ↳ AssertionError: expected [] to deeply equal [ 'is-requested' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à UN seul créneau : une marque, la case à s
+         ↳ AssertionError: expected [] to deeply equal [ 'is-requested' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : éta
+         ↳ AssertionError: expected '(aucun texte pour lecteur d\'écran)' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau
+         ↳ AssertionError: expected '(aucun texte pour lecteur d\'écran)' to be ', Matin : Bloqué, Après-midi : Bloqué…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+         ↳ AssertionError: expected '(aucun texte pour lecteur d\'écran)' to be '، صباح: محجوب، بعد الظهر: طلب قيد الد…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte
+         ↳ AssertionError: la rangée des marques est absente: expected null not to be null
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected [] to deeply equal [ Array(3) ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la rép
+         ↳ AssertionError: expected [] to deeply equal [ Array(3) ]
+■ C-1. ⛔ la case prend toujours la couleur de son premier créneau (l'uniformité n'est plus exigée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 21 · en échec 5
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons é
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ 'is-mixed' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois ma
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ 'is-mixed' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la coule
+         ↳ AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-mixed' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne pr
+         ↳ AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-mixed' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ 'is-mixed' ]
+■ C-2. ⛔ une case mixte repasse « Réservé » en entier (la règle d'avant)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 21 · en échec 5
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons é
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-mixed' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois ma
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-mixed' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la coule
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-mixed' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne pr
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-mixed' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-mixed' ]
+■ C-3. ⛔ la case n'est plus jamais colorée, même uniforme
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 15 · en échec 11
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-available' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE co
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-available' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaq
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-booked' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE 
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-booked' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaqu
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-blocked' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE c
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-blocked' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaq
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-requested' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE 
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-requested' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-requested' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à UN seul créneau : une marque, la case à s
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-requested' ]
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la rép
+         ↳ AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-blocked' ]
+■ C-4. ⛔ un jour sans créneau paraît libre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 25 · en échec 1
+      FAIL  src/venues/calendar-marks.test.tsx > ⚠ ce qui NE change pas > un jour sans créneau actif : ni couleur de statut, ni marque, ni texte d'état
+         ↳ AssertionError: expected [ 'is-available' ] to deeply equal [ 'is-empty' ]
+■ T-1. ⛔ le texte ne nomme que le premier créneau
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [marques] code 1 · ROUGE — passés 22 · en échec 4
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : éta
+         ↳ AssertionError: expected ', Matin : Disponible' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau
+         ↳ AssertionError: expected ', Matin : Bloqué' to be ', Matin : Bloqué, Après-midi : Bloqué…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+         ↳ AssertionError: expected '، صباح: محجوب' to be '، صباح: محجوب، بعد الظهر: طلب قيد الد…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected ', Matin : Disponible' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+■ T-2. ⛔ le numéro du jour se colle au premier créneau (plus de séparateur en tête)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 22 · en échec 4
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : éta
+         ↳ AssertionError: expected 'Matin : Disponible, Après-midi : Disp…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau
+         ↳ AssertionError: expected 'Matin : Bloqué, Après-midi : Bloqué, …' to be ', Matin : Bloqué, Après-midi : Bloqué…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+         ↳ AssertionError: expected 'صباح: محجوب، بعد الظهر: طلب قيد الدرا…' to be '، صباح: محجوب، بعد الظهر: طلب قيد الد…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected 'Matin : Disponible, Après-midi : Disp…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+■ T-3. ⛔ les créneaux s'enchaînent sans séparateur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 22 · en échec 4
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : éta
+         ↳ AssertionError: expected ', Matin : DisponibleAprès-midi : Disp…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau
+         ↳ AssertionError: expected ', Matin : BloquéAprès-midi : BloquéSo…' to be ', Matin : Bloqué, Après-midi : Bloqué…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+         ↳ AssertionError: expected '، صباح: محجوببعد الظهر: طلب قيد الدرا…' to be '، صباح: محجوب، بعد الظهر: طلب قيد الد…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected ', Matin : DisponibleAprès-midi : Disp…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+■ T-4. ⛔ l'état n'est plus dit dans la langue de l'écran (le code brut)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 22 · en échec 4
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : éta
+         ↳ AssertionError: expected ', Matin : AVAILABLE, Après-midi : AVA…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau
+         ↳ AssertionError: expected ', Matin : BLOCKED, Après-midi : BLOCK…' to be ', Matin : Bloqué, Après-midi : Bloqué…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+         ↳ AssertionError: expected '، صباح: BLOCKED، بعد الظهر: REQUESTED…' to be '، صباح: محجوب، بعد الظهر: طلب قيد الد…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected ', Matin : AVAILABLE, Après-midi : AVA…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+■ T-5. ⛔ en arabe, le nom du créneau reste en français
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 25 · en échec 1
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+         ↳ AssertionError: expected '، Matin: محجوب، Après-midi: طلب قيد ا…' to be '، صباح: محجوب، بعد الظهر: طلب قيد الد…' // Object.is equality
+■ T-6. ⛔ la case ne porte plus qu'un mot d'état, sans les créneaux
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 22 · en échec 4
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : éta
+         ↳ AssertionError: expected 'Disponible' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau
+         ↳ AssertionError: expected 'Disponible' to be ', Matin : Bloqué, Après-midi : Bloqué…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+         ↳ AssertionError: expected 'متاح' to be '، صباح: محجوب، بعد الظهر: طلب قيد الد…' // Object.is equality
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+         ↳ AssertionError: expected 'Disponible' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+■ S-1. ⛔ la rangée des marques ne passe plus à la ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · ROUGE — passés 30 · en échec 1
+      FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > la rangée des marques passe à la ligne : le nombre de créneaux d'une salle n'a pas de born
+         ↳ AssertionError: expected 'display: flex; flex-wrap: nowrap; jus…' to match /flex-wrap:\s*wrap/
+■ S-2. ⛔ la marque redéfinit son remplissage (les couleurs de la légende sont écrasées)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · ROUGE — passés 30 · en échec 1
+      FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > une marque ne redéfinit AUCUNE couleur de remplissage : les couleurs sont celles de la lég
+         ↳ AssertionError: expected 'flex: 1 1 8px; inline-size: auto; max…' not to match /background/
+■ S-3. ⛔ le contour des marques redevient pâle (`--line`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · ROUGE — passés 30 · en échec 1
+      FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > chaque marque porte un CONTOUR qui se voit sur les quatre remplissages (au moins 3:1), en 
+         ↳ AssertionError: clair · available: expected 1.2688774649087908 to be greater than or equal to 3
+■ S-4. ⛔ un week-end mixte reprend la teinte foncée de la règle partagée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · ROUGE — passés 29 · en échec 2
+      FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > une case MIXTE un vendredi ou un samedi garde la teinte CLAIRE du week-end libre, par une 
+         ↳ AssertionError: règle week-end mixte: expected undefined to be defined
+      FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > aucune propriété PHYSIQUE dans ces règles (la moitié du public lit de droite à gauche)
+         ↳ AssertionError: expected 'display: flex; flex-wrap: wrap; justi…' not to contain '(absente)'
+■ S-5. ⛔ une propriété PHYSIQUE dans la rangée des marques
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · ROUGE — passés 30 · en échec 1
+      FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > aucune propriété PHYSIQUE dans ces règles (la moitié du public lit de droite à gauche)
+         ↳ AssertionError: expected 'display: flex; flex-wrap: wrap; justi…' not to match /(^|[;{\s-])(left|right|width|height|m…/
+■ K-1. ⛔ le modèle français perd l'état du créneau
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 25 · en échec 1
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : éta
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ K-2. ⛔ la clé arabe du séparateur disparaît (clé renommée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · ROUGE — passés 25 · en échec 1
+      FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+         ↳ AssertionError: expected ', صباح: محجوب, بعد الظهر: طلب قيد الد…' to be '(séparateur absent)صباح: محجوب(sépara…' // Object.is equality
+■ X-1. ⛔ (navigateur) la marque ne porte plus la couleur de son état
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r66] code 1 · ROUGE — ok 1 · x 1
+■ X-2. ⛔ (navigateur) une case mixte repasse « Réservé » en entier
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r66] code 1 · ROUGE — ok 1 · x 1
+■ X-3. ⛔ (navigateur) à 360 px, les marques ne tiennent plus sur une ligne dans la case
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r66] code 1 · ROUGE — ok 1 · x 1
+■ X-4. ⛔ (navigateur) les marques s'aplatissent jusqu'à disparaître
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r66] code 1 · ROUGE — ok 1 · x 1
+  empreintes : 4 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 27 cible(s) jouée(s) sur 27, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
