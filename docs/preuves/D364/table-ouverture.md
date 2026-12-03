@@ -96,3 +96,15 @@ docs/preuves/D364/neutralisation/construction/assembler-r66.py
 docs/preuves/D364/mesures/pieces/playwright.mesure.config.ts
 docs/preuves/D364/mesures/pieces/regle-du-jour.mesure.ts
 ```
+
+**Extension 2** (03/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) La SORTIE masquée de la mesure R-6 ; (b) les CAPTURES des marques dans un vrai navigateur (une pièce, pas une porte) : l'instrument, sa configuration, sa sortie masquée et les trois images.
+
+```
+docs/preuves/D364/mesures/sortie-mesure.txt
+docs/preuves/D364/navigateur/playwright.capture.config.ts
+docs/preuves/D364/navigateur/marques.capture.ts
+docs/preuves/D364/navigateur/sortie-captures.txt
+docs/preuves/D364/navigateur/calendrier-fr-1280.png
+docs/preuves/D364/navigateur/calendrier-ar-360.png
+docs/preuves/D364/navigateur/calendrier-fr-1280-sombre.png
+```
