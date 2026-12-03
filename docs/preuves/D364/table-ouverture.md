@@ -78,3 +78,21 @@ AGENTS.md
 - **La base de développement de Ko**, tout fichier `.env`.
 
 ## Extensions de la table
+
+**Extension 1** (03/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) Les pièces des ROUGES (D334, item 5 : elles entrent, avec les tests joués, dans un commit antérieur au premier commit de code) ; (b) la construction : le script qui APPLIQUE le code, les sources du harnais (en-tête, cibles, assembleur) ; (c) l'instrument de la mesure R-6 (la spec et sa configuration, hors de la suite).
+
+```
+docs/preuves/D364/rouges/jouer-rouges.py
+docs/preuves/D364/rouges/lire-rouges.py
+docs/preuves/D364/rouges/avant-existants.txt
+docs/preuves/D364/rouges/avant-pro.txt
+docs/preuves/D364/rouges/avant-e2e.txt
+docs/preuves/D364/rouges/lecture-rouges.txt
+docs/preuves/D364/rouges/lecture-des-rouges.md
+docs/preuves/D364/construction/appliquer-code.py
+docs/preuves/D364/neutralisation/construction/r66-entete.py
+docs/preuves/D364/neutralisation/construction/r66-cibles.py
+docs/preuves/D364/neutralisation/construction/assembler-r66.py
+docs/preuves/D364/mesures/pieces/playwright.mesure.config.ts
+docs/preuves/D364/mesures/pieces/regle-du-jour.mesure.ts
+```
