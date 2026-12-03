@@ -108,3 +108,9 @@ docs/preuves/D364/navigateur/calendrier-fr-1280.png
 docs/preuves/D364/navigateur/calendrier-ar-360.png
 docs/preuves/D364/navigateur/calendrier-fr-1280-sombre.png
 ```
+
+**Extension 3** (03/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. La sortie MASQUÉE de la découverte du harnais (27 cibles, d'où les titres attendus sont relevés ; remplis par `docs/preuves/D363/neutralisation/construction/remplir-titres.py` rejoué tel quel, les quatre titres du navigateur lus dans les journaux).
+
+```
+docs/preuves/D364/neutralisation/construction/decouverte.txt
+```
