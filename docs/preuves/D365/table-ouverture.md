@@ -100,3 +100,11 @@ docs/preuves/D365/construction/tests-pro.py
 docs/preuves/D365/construction/appliquer-code.py
 docs/preuves/D365/mesures/sortie-mesure-avant.txt
 ```
+
+**Extension 2** (03/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. La première passe des rouges d'intégration (trois tests y échouaient au MONTAGE, sur deux règles existantes des créneaux, sans rien mesurer) et sa lecture, gardées comme pièces ; la déclaration des corrections faites après cette passe.
+
+```
+docs/preuves/D365/rouges/avant-int-passe-1.txt
+docs/preuves/D365/rouges/lecture-rouges-passe-1.txt
+docs/preuves/D365/corrections-tests-apres-rouges.txt
+```
