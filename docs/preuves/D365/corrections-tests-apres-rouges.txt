@@ -1,0 +1,15 @@
+D365 — corrections faites APRÈS la première passe des rouges (règle des portes, § 2 : un test modifié après son rouge est déclaré ; aucun n'est affaibli)
+
+1. apps/api/test/int/availability-day-rule.int-spec.ts (test NEUF du lot)
+   empreinte avant (passe 1, rouges/avant-int-passe-1.txt) : sha256 82a2062481c8acfe58e90970a893e8ce092f1e81586993680f97339df495bcb6
+   empreinte après (passe 2, rouges/avant-int.txt)         : sha256 38d02d0fc7c618f69c27902635a9b83a5c2224da8029f2711f4c827b24236ebd
+   motif : trois tests échouaient AU MONTAGE (« Error: expected 201 "Created", got 409 "Conflict" », creerCreneau), avant leur première assertion — ils ne mesuraient rien :
+     · deux tests « une réservation par jour » : le montage commun créait un second créneau, que la base refuse dans ce mode (un seul créneau actif) ;
+     · « un créneau ajouté APRÈS le blocage » : le créneau « Nuit » 21:00 → 03:00 chevauchait la « Soirée » du montage, que la base refuse aussi (deux créneaux actifs ne se chevauchent pas).
+   correction : le montage ne crée le « Matin » que pour une salle « plusieurs réservations par jour » ; le test du créneau ajouté après monte une salle sans « Soirée ». AUCUNE assertion modifiée, aucune retirée.
+   lecture après : passe 2, 11 échecs, tous des AssertionError à une ligne de comportement ; 9 réussis (des refus déjà vrais). Passe 1 : 12 échecs, dont 9 AssertionError et 3 au montage ; 8 réussis.
+
+2. docs/preuves/D365/rouges/lire-rouges.py (le lecteur, une pièce du lot)
+   la première lecture (rouges/lecture-rouges-passe-1.txt) classait « autre » le rouge e2e E-2, dont la sortie brute porte « Expected pattern: /is-requested/ » et « Received string: "cal-chip is-blocked" » (D275 : la sortie brute fait foi).
+   correction : le lecteur reconnaît ces deux formes d'attendu et de reçu ; deux bras de calibration ajoutés (la forme « motif » avec reçu : morsure ; la même sans reçu : pas une morsure). Sept bras sur sept, puis relecture complète (rouges/lecture-rouges.txt).
+   ⚠ Au premier essai, la correction écrite par un script passé à l'outil Bash a perdu des barres obliques inverses (la couche qui interpole peut être celle de l'outil, D295) et le lecteur ne compilait plus ; réparé par une édition directe du fichier, puis rejoué.

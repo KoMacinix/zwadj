@@ -37,13 +37,26 @@ describe("blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes s
   it("une période qui finit à minuit pile LA VEILLE, ou qui commence à minuit pile le LENDEMAIN (sans soirée de nuit) : ne touche pas", () => {
     const veille = bloc("2026-08-14T00:00", "2026-08-15T00:00", "veille");
     const lendemain = bloc("2026-08-16T00:00", "2026-08-17T00:00", "lendemain");
-    expect(blocksTouchingDay([veille, lendemain], D, JOURNEE_FIN)).toEqual([]);
-    expect(blocksTouchingDay([veille, lendemain], D, 0)).toEqual([]);
+    const apres = bloc("2026-08-16T00:00", "2026-08-16T05:00", "apres"); // à des heures, à partir de la fin de la date
+    expect(blocksTouchingDay([veille, lendemain, apres], D, JOURNEE_FIN)).toEqual([]);
+    expect(blocksTouchingDay([veille, lendemain, apres], D, 0)).toEqual([]);
   });
-  it("⛔ une soirée qui FINIT À 02:00 : le blocage de la journée SUIVANTE touche la date (sa fin est recouverte), pas celui de la veille", () => {
+  // ⛔ Rang 67 (D365) — la réponse de Ko : la soirée de D appartient à D. La JOURNÉE entière suivante ne la ferme plus, donc le panneau du jour ne la liste plus ; un blocage À DES HEURES de la nuit la ferme toujours.
+  it("⛔ une soirée qui FINIT À 02:00 : la JOURNÉE suivante ne touche PLUS la date ; un blocage À DES HEURES de la nuit, si ; la veille, non", () => {
     const veille = bloc("2026-08-14T00:00", "2026-08-15T00:00", "veille");
     const lendemain = bloc("2026-08-16T00:00", "2026-08-17T00:00", "lendemain");
-    expect(blocksTouchingDay([veille, lendemain], D, SOIREE_FIN).map((b) => b.id)).toEqual(["lendemain"]);
+    const nuit = bloc("2026-08-16T00:00", "2026-08-16T02:00", "nuit");
+    expect(blocksTouchingDay([veille, lendemain, nuit], D, SOIREE_FIN).map((b) => b.id)).toEqual(["nuit"]);
+  });
+  it("⛔ une période de PLUSIEURS journées qui commence le lendemain, même avec un créneau de 48 h : ne touche pas ; une qui contient la date : touche", () => {
+    const suivantes = bloc("2026-08-16T00:00", "2026-08-19T00:00", "suivantes");
+    const contient = bloc("2026-08-13T00:00", "2026-08-16T00:00", "contient");
+    expect(blocksTouchingDay([suivantes, contient], D, SOIREE_FIN).map((b) => b.id)).toEqual(["contient"]);
+    expect(blocksTouchingDay([suivantes, contient], D, 2880).map((b) => b.id)).toEqual(["contient"]);
+  });
+  it("un blocage qui commence à 00:00 le lendemain mais ne finit pas à minuit (00:00 → 23:59) est À DES HEURES : il touche la date de la soirée", () => {
+    const presque = bloc("2026-08-16T00:00", "2026-08-16T23:59", "presque");
+    expect(blocksTouchingDay([presque], D, SOIREE_FIN).map((b) => b.id)).toEqual(["presque"]);
   });
   it("le lendemain après la fin de la soirée (02:00 pile) : ne touche plus", () => {
     const apres = bloc("2026-08-16T02:00", "2026-08-16T18:00", "apres");

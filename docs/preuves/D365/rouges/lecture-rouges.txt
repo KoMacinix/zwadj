@@ -1,0 +1,65 @@
+calibration du lecteur (sept bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D365/rouges/avant-api.txt — 219 lignes parcourues, 11 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  11 failed | 4 passed (15)
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ la journée de D+1 ne ferme PAS la soirée de D (20:00 → 
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ plusieurs journées (13 → 16) : 13, 14 et 15 fermés ; la
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (iv) un blocage à des heures ET la journée du lendemain
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (iii) « une réservation par jour » : la journée D+1 lai
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (v) bords d'année, de mois et 29 février : la journée d
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur Pacific/Kiritimati : la journée D+1 lais
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur America/Anchorage : la journée D+1 laiss
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur UTC : la journée D+1 laisse la soirée de
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — LE helper, unique : une plage (créneau ou réservation) est jugée par son DÉBUT sous une journée entière > ⛔ (i) une rése
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — LE helper, unique : une plage (créneau ou réservation) est jugée par son DÉBUT sous une journée entière > ⛔ les deux bor
+  [AssertionError] src/venues/availability-day-rule.spec.ts > D365 — garde de SOURCE : une seule copie de la règle, appelée par les trois endroits > ⛔ le moteur, la pose et l'acceptation AP
+  ventilation : {'AssertionError': 11}
+
+docs/preuves/D365/rouges/avant-int.txt — 260 lignes parcourues, 11 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  11 failed | 9 passed (20)
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M1 — bloquer la journée D+1 laisse la soirée de D disp
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M2 — sous un blocage de la journée D+1, accepter une s
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M3 — la soirée de D acceptée, bloquer la journée D+1 p
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ un créneau ajouté APRÈS le blocage est fermé le jour b
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ plusieurs journées (D+1 → D+4) : ferme D+1, D+2, D+3 —
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > une ligne déjà en base (écrite hors de la route, minuit 
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — (i) la réservation appartient au jour où elle COMMENCE > ⛔ une réservation sur place SANS créneau, de D 19:00 à D+1 23
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — (i) la réservation appartient au jour où elle COMMENCE > ⛔ à l'ACCEPTATION : sous la journée D+1, elle est acceptée
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — (ii) à (v) > ⛔ (iii) « une réservation par jour » : la journée D+1 laisse la soirée de D libre à l'écran, et l'accepte
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — (ii) à (v) > ⛔ (iv) un blocage à des heures ET la journée D+1 : l'heure ferme la soirée de D (affichage, acceptation) 
+  [AssertionError] test/int/availability-day-rule.int-spec.ts > D365 — (ii) à (v) > ⛔ (v) bord d'ANNÉE et bord de MOIS : la journée du 1er ne ferme pas la soirée du dernier jour, et l'accep
+  ventilation : {'AssertionError': 11}
+
+docs/preuves/D365/rouges/avant-pro.txt — 161 lignes parcourues, 3 échec(s) lu(s)
+  résumé de l'outil : Test Files  2 failed (2)
+  résumé de l'outil : Tests  3 failed | 54 passed (57)
+  [AssertionError] src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une soirée qui FINIT À 02:00 : la JOURNÉE suivante ne
+  [AssertionError] src/venues/block-day.spec.ts > blocksTouchingDay — ce qui recouvre l'enveloppe de la date (bornes semi-ouvertes) > ⛔ une période de PLUSIEURS journées qui commence le len
+  [AssertionError] src/venues/calendar-day-blocks.test.tsx > ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : la JOURNÉE SUIVANTE n'est plus listée sur la
+  ventilation : {'AssertionError': 3}
+
+docs/preuves/D365/rouges/avant-existants.txt — 258 lignes parcourues, 0 échec(s) lu(s)
+  résumé de l'outil : Test Files  3 passed (3)
+  résumé de l'outil : Tests  87 passed (87)
+  résumé de l'outil : Test Files  6 passed (6)
+  résumé de l'outil : Tests  179 passed (179)
+  résumé de l'outil : Test Files  5 passed (5)
+  résumé de l'outil : Tests  69 passed (69)
+  ventilation : {}
+
+docs/preuves/D365/rouges/avant-e2e.txt — 567 lignes parcourues, 2 échec(s) lu(s)
+  résumé de l'outil : 2 failed
+  résumé de l'outil : 1 passed (2.7m)
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r67-regle-du-jour.e2e.ts:84:5 › ⛔ E-1 — la soirée du 12 acceptée, le 13 se bloque depuis le Calendrier ; la soirée du 12 reste réservée, le 13 est bloq
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r67-regle-du-jour.e2e.ts:137:5 › ⛔ E-2 — le 13 bloqué depuis le Calendrier, une soirée du 12 encore en attente reste « Demande en cours » et s'accepte
+  ventilation : {'web-first expiré (attendu et reçu lus : morsure, D323)': 2}

@@ -1,9 +1,10 @@
 // Rang 65 (D363) — BLOQUER UNE DATE DEPUIS LE CALENDRIER (le geste de Ko : « Bloquer cette date », et « Débloquer » s'il est bloqué ; même effet, même règle, mêmes refus que « Ma salle »). L'application ENTIÈRE sur `/calendrier`
 // (les vraies routes, la vraie garde, le vrai fournisseur du personnel — le montage de D362), un faux serveur des blocages HONNÊTE (D331) : une écriture n'existe qu'à la RÉPONSE de l'appel, une lecture rend l'état au moment
-// de l'appel, et la disponibilité (« Bloqué ») est RELUE chez lui — l'écran ne la calcule jamais (D78).
+// de l'appel, et la disponibilité (« Bloqué ») est RELUE chez lui — l'écran ne la calcule jamais (D78). Rang 67 (D365) : sa règle est celle du moteur d'aujourd'hui — une JOURNÉE entière (00:00 → 00:00) ferme
+// les créneaux qui COMMENCENT ces jours-là, un blocage à des heures ferme ce qu'il recouvre.
 //
 // ⛔ Les verdicts s'écrivent en assertion native (D352) ; les libellés viennent des CATALOGUES. Les textes NEUFS sont lus par un cast : avant le code ils sont absents, et la sentinelle fait rougir par assertion, jamais par
-// `TypeError` (patron de D362). ⚠ Le faux serveur répète la règle du moteur (« un créneau est bloqué quand sa fenêtre recouvre un blocage ») pour que le jour change de statut APRÈS un blocage : c'est le DOUBLE qui le sait,
+// `TypeError` (patron de D362). ⚠ Le faux serveur répète la règle du moteur pour que le jour change de statut APRÈS un blocage : c'est le DOUBLE qui le sait,
 // pas l'écran — un test (« le statut vient du serveur ») le prouve en lui faisant répondre le contraire.
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -78,7 +79,8 @@ function fauxServeur(initial: AvailabilityBlockDTO[] = [], options: { create?: (
     days: JOURS.map((date) => {
       const debut = `${date}T20:00`;
       const fin = `${lendemain(date)}T02:00`;
-      const bloque = !options.statutsMenteurs && blocs.some((b) => b.startsAt < fin && b.endsAt > debut);
+      const journees = (b: AvailabilityBlockDTO) => b.startsAt.endsWith("T00:00") && b.endsAt.endsWith("T00:00");
+      const bloque = !options.statutsMenteurs && blocs.some((b) => (journees(b) ? b.startsAt <= debut && debut < b.endsAt : b.startsAt < fin && b.endsAt > debut));
       return { date, isHoliday: false, slots: [{ slotTemplateId: SLOT_ID, status: bloque ? "BLOCKED" : "AVAILABLE", priceCents: 15_000_000 }] };
     })
   });
@@ -297,12 +299,22 @@ describe("⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE", (
     expect(liste.textContent).toContain(B.range.replace("{from}", "2026-08-18 08:00").replace("{to}", "2026-08-18 12:00"));
   });
 
-  it("⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soirée finit à 02:00, avec « Débloquer » — et ce jour se lit « Bloqué »", async () => {
+  // ⛔ Rang 67 (D365) — la réponse de Ko : la soirée de D appartient à D. Le blocage de la JOURNÉE SUIVANTE ne la ferme plus, et le panneau ne le liste plus sous D (« Débloquer » lèverait le LENDEMAIN).
+  it("⛔ minuit franchi : la JOURNÉE SUIVANTE n'est plus listée sur la date dont la soirée finit à 02:00 — « aucune période », pas de « Débloquer », « Bloquer cette date » offert, le jour se lit « Disponible »", async () => {
     await ouvrirLeJour("2026-08-15", "MANAGER", fauxServeur([bloc("s1", "2026-08-16T00:00", "2026-08-17T00:00")]));
+    await panneauPret();
+    expect(present(AUCUN)).toBe(true);
+    expect(bouton(DEBLOQUER)).toBeNull();
+    expect(bouton(BLOQUER)).not.toBeNull();
+    expect(statutDuJour("2026-08-15", "AVAILABLE")).toBe(true);
+  });
+
+  it("⛔ minuit franchi : un blocage À DES HEURES de la nuit (00:00 → 02:00 le lendemain) reste listé sur la date de la soirée, avec « Débloquer » — et ce jour se lit « Bloqué »", async () => {
+    await ouvrirLeJour("2026-08-15", "MANAGER", fauxServeur([bloc("s2", "2026-08-16T00:00", "2026-08-16T02:00")]));
     await panneauPret();
     expect(statutDuJour("2026-08-15", "BLOCKED")).toBe(true);
     const liste = listeDesPeriodes();
-    expect(liste.textContent).toContain("2026-08-16");
+    expect(liste.textContent).toContain("2026-08-16 00:00");
     expect(bouton(DEBLOQUER)).not.toBeNull();
     // et il reste possible de bloquer la date elle-même : aucun blocage ne couvre SA journée
     expect(bouton(BLOQUER)).not.toBeNull();

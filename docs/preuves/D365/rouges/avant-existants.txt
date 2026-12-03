@@ -1,0 +1,258 @@
+# D360 — pièce « D365 rouges d'avant le code, famille existants » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 4 occurrence(s) remplacée(s) sur 258 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 31761 octets, sha256 f72c08d49e2ca37f9e2d662bb073ebb5ac86c2a36646a8011bae790881a8f5bf.
+⛔ PIÈCE MASQUÉE — D365 rouges d'avant le code, famille existants. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 30981 octets, sha256 f40cd55d559f33af814d7131d9bafdaac11f93cd5e9012df81cfe08636f77c07. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D365 — avant — famille « existants » — 3 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/venues/availability-engine.spec.ts src/venues/venues-public.service.spec.ts src/staff/staff-source-guards.spec.ts
+# code de sortie : 0 ; durée : 6 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   357cacf3b9e6bad138094dc28844a8576511b1970d029da4eb41ba3f8516b21f  apps/api/src/staff/staff-source-guards.spec.ts
+#   f3a1f5146f4f307f323f8ad96ea07e3381775d34e31d3ff0e5fc83ffee8aa744  apps/api/src/venues/availability-engine.spec.ts
+#   bccf2699a09c9b48f3137142efec6d0e63511dd2ec3ab0a32f8d60505d3c56c2  apps/api/src/venues/venues-public.service.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/venues/availability-engine.spec.ts (18 tests) 31ms
+ ✓ src/staff/staff-source-guards.spec.ts (37 tests) 132ms
+ ✓ src/venues/venues-public.service.spec.ts (32 tests) 85ms
+
+ Test Files  3 passed (3)
+      Tests  87 passed (87)
+   Start at  16:58:30
+   Duration  3.43s (transform 1.08s, setup 0ms, collect 3.43s, tests 248ms, environment 2ms, prepare 1.13s)
+
+
+# commande : pnpm --filter @zwadj/api run test:int test/int/availability.int-spec.ts test/int/availability-blocks.int-spec.ts test/int/bookings.int-spec.ts test/int/quote-numbering.int-spec.ts test/int/payment-intent-race.int-spec.ts test/int/staff-capabilities.int-spec.ts
+# code de sortie : 0 ; durée : 157 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   7bf35c97264ac01701204d63e682308569baaa0bc82380bd56db5ae82a6a047c  apps/api/test/int/availability-blocks.int-spec.ts
+#   888e7cb0598645e2771b539595ff2e12ea49accd1cdb7f809664a974e781ae7f  apps/api/test/int/availability.int-spec.ts
+#   b75ba465a6fc12815b4bc734d8cf063a56d47761f0d52b55aaa73a2a8e9fd780  apps/api/test/int/bookings.int-spec.ts
+#   fc28563a0e75601748ea75787b96eaa6367c59482d1b64e8626d4f9c34780e91  apps/api/test/int/db-url.ts
+#   c8572aa33ebcc43448b516dc0c8b55f47430bc00a04623041ee24f8fc3780f10  apps/api/test/int/helpers.ts
+#   d852500df3378f1cef448b5bcf2248630a69d29dab206dc316bfc936b71e19f4  apps/api/test/int/payment-intent-race.int-spec.ts
+#   6e2d310a3ae4599fe4bf17efb6d47c837a2537fff65369bfc1a6311c2e8b82b0  apps/api/test/int/quote-numbering.int-spec.ts
+#   719b1eeedb2b3fff740ade81acb5a95e66a8de587cc86c8ed6344129647b268d  apps/api/test/int/setup-env.ts
+#   074e69eb25db7c5148f81a18186f276856fe6341d7e83e5fe087aa2b1f687ccb  apps/api/test/int/setup-global.ts
+#   3bba1154bf7362c93ebfe7f0aac6d79e0de247101516d8dc0d54b5eecd1a3176  apps/api/test/int/staff-capabilities.int-spec.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/availability.int-spec.ts" "test/int/availability-blocks.int-spec.ts" "test/int/bookings.int-spec.ts" "test/int/quote-numbering.int-spec.ts" "test/int/payment-intent-race.int-spec.ts" "test/int/staff-capabilities.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ test/int/bookings.int-spec.ts (60 tests) 74756ms
+   ✓ Reprise des salles existantes (migration D81) > une salle créée sans rien dire reçoit 30 % — les 30 % implicites d'avant  1645ms
+   ✓ Reprise des salles existantes (migration D81) > l'acompte est exposé sur la fiche PUBLIQUE, avant la demande  1306ms
+   ✓ POST /venues/:slug/bookings — création > crée une demande PENDING et NE VERROUILLE RIEN  1341ms
+   ✓ POST /venues/:slug/bookings — création > expiresAt vaut la fenêtre de réponse PRO, encadrée par deux instants mesurés ici  1220ms
+   ✓ POST /venues/:slug/bookings — création > le créneau 20h→02h produit une plage qui finit LE LENDEMAIN (D55/D77)  1218ms
+   ✓ POST /venues/:slug/bookings — création > DEUX demandes concurrentes sur la même date coexistent en PENDING  1286ms
+   ✓ POST /venues/:slug/bookings — création > le pro est notifié — sans notification, la demande expirerait toute seule  1237ms
+   ✓ POST /venues/:slug/bookings — création > ⚠ la ligne Notification est RÉSOLUE, pas laissée en QUEUED (S2-bis)  1160ms
+   ✓ POST /venues/:slug/bookings — création > un envoi qui TOMBE laisse la demande enregistrée (D63)  1235ms
+   ✓ POST /venues/:slug/bookings — création > des montants PÉRIMÉS rendent 409 avec les montants RÉELS (D75)  1107ms
+   ✓ POST /venues/:slug/bookings — création > un ACOMPTE périmé suffit à refuser, même si le total est bon  1129ms
+   ✓ POST /venues/:slug/bookings — création > plus d'invités que la capacité : refusé AVANT l'écriture  1219ms
+   ✓ POST /venues/:slug/bookings — création > une date au-delà de l'horizon de 18 mois se REFUSE, elle ne se déplace pas (D49)  1243ms
+   ✓ POST /venues/:slug/bookings — création > un créneau d'une AUTRE salle : « n'existe pas », pas « est pris »  1246ms
+   ✓ Acompte — le cas limite REEL (D81/D55) > un acompte fixe SUPÉRIEUR au total est écrêté, la demande passe  1271ms
+   ✓ Acompte — le cas limite REEL (D81/D55) > le PATCH refuse un pourcentage ET un montant à la fois  1213ms
+   ✓ Acompte — le cas limite REEL (D81/D55) > le PATCH refuse la paire incomplète  1152ms
+   ✓ Acompte — le cas limite REEL (D81/D55) > un taux de 4 % est sous le plancher  1118ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > la SECONDE acceptation reçoit 409 via le 23P01, et la première survit  1331ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > annuler la première LIBÈRE le créneau : la seconde passe alors  1364ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > ⚠ le pro NE PEUT PAS annuler une demande encore PENDING — il la REFUSE (S3)  1252ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > un BLOCAGE recouvrant refuse l'acceptation — contrôle applicatif sous verrou  1245ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > accepter deux fois : BOOKING_STATUS_CONFLICT, avec le statut réel  1259ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > l'acceptation pose paymentDueAt et prévient le client  1194ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > paymentDueAt − acceptedAt vaut EXACTEMENT la fenêtre d'acompte  1188ms
+   ✓ Acceptation CONCURRENTE (D117) > deux acceptations SIMULTANÉES de la MÊME demande : une seule aboutit, l'autre 409 — jamais 500  1218ms
+   ✓ Acceptation CONCURRENTE (D117) > deux demandes DIFFÉRENTES acceptées simultanément sur le même créneau : 201 + 409 BOOKING_SLOT_TAKEN  1315ms
+   ✓ Acceptation CONCURRENTE (D117) > D121 — deux refus SIMULTANÉS : un seul aboutit, un seul e-mail au client  1240ms
+   ✓ Acceptation CONCURRENTE (D117) > D121 — deux annulations PRO SIMULTANÉES d'une demande acceptée : une seule aboutit  1300ms
+   ✓ Acceptation CONCURRENTE (D117) > D121 — deux annulations CLIENT SIMULTANÉES : une seule aboutit, jamais 500  1222ms
+   ✓ Acceptation CONCURRENTE (D117) > trois acceptations SIMULTANÉES de la même demande : une seule passe, deux 409  1253ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > F1 contre un refus — un REFUS commite pendant l'acceptation : 409 avec le statut réel, la ligne refusée intacte  1231ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > F1 contre une annulation — une ANNULATION client commite pendant l'acceptation : 409 avec le statut réel, la ligne annulée intacte  1283ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > F5 — une ACCEPTATION commite pendant l'annulation client SANS motif : 400 cancelReasonRequired, la ligne acceptée intacte  1288ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > MD-F1-8 — l'ORDRE des refus d'accept : une demande déjà REFUSÉE sous un blocage rend son statut réel, pas le blocage  1305ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > MD-F1-5 — un BLOCAGE commite pendant l'acceptation : 409 BOOKING_BLOCKED_PERIOD, la demande reste en attente  1299ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > C1 — un client annule une demande déjà REFUSÉE : 409 avec le statut réel, la ligne refusée intacte  1272ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > C2 — un REFUS commite pendant l'annulation client SANS motif : 409 avec le statut réel, pas 400 motif manquant  1264ms
+   ✓ SINGLE_SLOT — la journée entière (D77) > la plage couvre les 24 heures locales, sans règle applicative en plus  1200ms
+   ✓ SINGLE_SLOT — la journée entière (D77) > le créneau reste la source du PRIX, même si ses heures sont ignorées  1192ms
+   ✓ Refus et annulations (D83) > le pro refuse SANS motif — c'est permis  1243ms
+   ✓ Refus et annulations (D83) > le client annule une demande PENDING sans motif  1100ms
+   ✓ Refus et annulations (D83) > le client DOIT un motif pour annuler une demande ACCEPTÉE  1232ms
+   ✓ Refus et annulations (D83) > 404 INDISTINCT sur la demande d'un autre client (D47)  1248ms
+   ✓ Lectures > GET /me/bookings ne rend QUE mes demandes, refusées comprises  1215ms
+   ✓ Lectures > le pro voit les CONFLITS, calculés à la lecture  1233ms
+   ✓ Lectures > ⚠ une réservation ACCEPTÉE dispute ENCORE — `locks()` n'était exercé QUE par des PENDING (S2-bis)  1295ms
+   ✓ Lectures > ⚠ une réservation CONFIRMED dispute ENCORE — le paiement ne la sort pas de la vue (S2-bis)  1225ms
+   ✓ Lectures > une demande REFUSÉE ne dispute plus rien : elle sort des conflits  1202ms
+   ✓ Lectures > le pro voit le CONTACT — il doit pouvoir rappeler  1216ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-2 — e-mail seul : 201, PENDING, `contact_phone` est NULL en base et l'e-mail est gardé  1146ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-2 — le pro la voit avec l'e-mail, sans numéro : `contactPhone` est null (jamais une chaîne vide)  1175ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-5 — le pro est prévenu et le message lui donne l'E-MAIL « pour rappeler » : ni « null », ni « undefined », ni un trou  1214ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-4 — avec un numéro ET un e-mail, les DEUX sont gardés : la réservation d'avant n'a pas bougé  1197ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-4 — avec un numéro seul (le parcours d'avant), `contact_email` reste NULL  1137ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-3 (S-55, SIGNALEMENT) — l'e-mail est gardé tel que saisi, rogné seulement : « Amina@Example.DZ »  1206ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-1 — NI numéro NI e-mail : 400 avec la clé du message neuf, et AUCUNE ligne n'est écrite  1249ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-8 — un numéro SAISI et invalide est refusé même avec un e-mail valide : 400, aucune ligne  1101ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-9 et ML-10 — un numéro VIDE ou `null` n'est pas un numéro absent : 400, aucune ligne  1262ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-11 — la BASE refuse ce que l'API ne verrait pas : retirer le dernier moyen de joindre le client est refusé par la contrainte  1254ms
+ ✓ test/int/availability.int-spec.ts (28 tests) 20272ms
+   ✓ Disponibilité — forme de la réponse > une salle publiée rend un jour par date, bornes incluses, créneaux dans l'ordre SLOT_ORDER_BY  1144ms
+   ✓ Disponibilité — forme de la réponse > les métadonnées de créneau sortent UNE fois — days[].slots ne porte ni nom ni minutes  668ms
+   ✓ Disponibilité — forme de la réponse > aucun ruleId ne sort de l'endpoint public  720ms
+   ✓ Disponibilité — forme de la réponse > une soirée 20h→02h expose endMinutes au-delà de 1440, sans être tronquée  659ms
+   ✓ Disponibilité — statuts > ⚠ une réservation CONFIRMED verrouille AUSSI — le statut d'une réservation payée (S2-bis)  702ms
+   ✓ Disponibilité — statuts > une réservation ACCEPTED rend BOOKED ; une PENDING rend REQUESTED sans verrouiller  669ms
+   ✓ Disponibilité — statuts > une réservation CANCELLED ne rend rien du tout — le créneau redevient AVAILABLE  719ms
+   ✓ Disponibilité — statuts > un walk-in sans slotTemplateId ferme le créneau qu'il recouvre à l'heure  661ms
+   ✓ Disponibilité — statuts > une soirée 20h→02h du dernier jour voit une réservation de 00h30 le LENDEMAIN  658ms
+   ✓ Disponibilité — statuts > un blocage qui enjambe toute la fenêtre est chargé, alors qu'il ne commence pas dedans  665ms
+   ✓ Disponibilité — statuts > SINGLE_SLOT : une réservation dure ferme la journée entière, un BLOCKED n'est pas écrasé  663ms
+   ✓ Disponibilité — prix > une règle de saison change le prix rendu, sans changer le statut  673ms
+   ✓ Disponibilité — prix > un férié du 1er novembre est marqué isHoliday et applique la règle HOLIDAY  673ms
+   ✓ Disponibilité — bornes D49 > from dans le passé : 200, et le from RENVOYÉ est aujourd'hui  671ms
+   ✓ Disponibilité — bornes D49 > to au-delà de 18 mois : 200, et le to RENVOYÉ est l'horizon  668ms
+   ✓ Disponibilité — bornes D49 > une fenêtre entièrement passée rend 200 et zéro jour, jamais une erreur  669ms
+   ✓ Disponibilité — bornes D49 > fenêtre de 93 jours : 400 · 2027-02-31 : 400 · to < from : 400  677ms
+   ✓ Disponibilité — bornes D49 > un jusqu'en 2099 reste un 400 : l'écrêtage ne rattrape pas une fenêtre trop large  626ms
+   ✓ Disponibilité — visibilité D33 > salle HIDDEN, brouillon, supprimée, slug inconnu : 404 VENUE_NOT_FOUND indistinct  713ms
+   ✓ Disponibilité — visibilité D33 > un slug hors motif est refusé AVANT la base — même court-circuit que l'uuid pro  701ms
+   ✓ Disponibilité — visibilité D33 > salle TEMPORARILY_UNAVAILABLE : 200 — même règle de visibilité que le détail  679ms
+   ✓ Disponibilité — visibilité D33 > salle sans créneau actif : 200, slots vide, jamais 404  656ms
+   ✓ Disponibilité — visibilité D33 > un créneau désactivé disparaît, les autres restent  687ms
+   ✓ ⚠ Porte PRO — le calendrier de SA salle, publiée ou non > une salle NON PUBLIÉE : 404 en public, 200 pour son pro  393ms
+   ✓ ⚠ Porte PRO — le calendrier de SA salle, publiée ou non > MÊME moteur : sur une salle publiée, les deux portes rendent la même chose  689ms
+   ✓ ⚠ Porte PRO — le calendrier de SA salle, publiée ou non > la salle d'un AUTRE pro : 404 indistinct, jamais 403  950ms
+   ✓ ⚠ Porte PRO — le calendrier de SA salle, publiée ou non > un CLIENT n'entre pas par la porte pro  962ms
+   ✓ ⚠ Porte PRO — le calendrier de SA salle, publiée ou non > ⚠ la fenêtre de 92 jours BORNES INCLUSES passe, 93 est refusée  686ms
+ ✓ test/int/quote-numbering.int-spec.ts (20 tests) 9816ms
+   ✓ K-6 — le devis porte sa référence, bâtie sur la ligne STOCKÉE > ⛔ `reference` = année d'Alger, numéro de la salle, numéro du devis, version — chacun relu en base par du SQL brut, jamais recopié  858ms
+   ✓ K-6 — le devis porte sa référence, bâtie sur la ligne STOCKÉE > ⛔ une révision garde le numéro de la tête, SEULE la version change ; et la liste du pro rend les mêmes références  459ms
+   ✓ K-6 — le devis porte sa référence, bâtie sur la ligne STOCKÉE > ⛔ la remise renvoie le DTO du MÊME devis, avec la même référence  410ms
+   ✓ F-1 — deux créations simultanées dans la même salle > ⛔ 20 créations lancées ENSEMBLE : 20 numéros distincts et consécutifs (1 à 20), tous v1, et le compteur de la salle dit 20  709ms
+   ✓ F-1 — deux créations simultanées dans la même salle > ⛔ deux SALLES ne partagent ni compteur ni suite : chacune repart de 1, et leurs numéros de salle diffèrent  413ms
+   ✓ F-1 — deux créations simultanées dans la même salle > ⛔ deux ANNÉES d'une même salle ont deux compteurs : la création de l'année suivante repart de 1  538ms
+   ✓ F-2 — création, révision et création de blocage simultanées : aucun interblocage > ⛔ 8 créations + 8 révisions d'une chaîne + 3 blocages (verrou de salle) lancés ENSEMBLE : tout se termine en 2xx, aucun `deadlock`, numéros et versions distincts  627ms
+   ✓ F-3 / F-4 — l'année d'Alger, et la révision de l'année suivante > ⛔ 31/12 à 22 h 59 UTC ⇒ 2026 ; à 23 h 00 UTC ⇒ 2027 (il est minuit à Alger) : l'année STOCKÉE et la date de création sont du MÊME instant  509ms
+   ✓ F-3 / F-4 — l'année d'Alger, et la révision de l'année suivante > ⛔ une révision écrite l'année SUIVANTE garde l'année et le numéro de sa tête, et ne crée AUCUNE ligne de compteur pour la nouvelle année  624ms
+   ✓ F-6 — la séquence des salles : un saut est admis, une répétition jamais > ⛔ un numéro consommé par une transaction ANNULÉE laisse un TROU ; les numéros restent strictement croissants dans l'ordre de création  370ms
+   ✓ F-6 — la séquence des salles : un saut est admis, une répétition jamais > ⛔ un numéro de salle déjà pris est REFUSÉ par la base (`UNIQUE`), même inséré en direct  372ms
+   ✓ F-6 — la séquence des salles : un saut est admis, une répétition jamais > ⛔ le prochain numéro de salle SUIT le plus grand existant (le `setval` de la migration n'est pas en retard)  362ms
+   ✓ F-7 — un échec au milieu de la transaction ne fait pas avancer le compteur > ⛔ une insertion refusée APRÈS l'incrément (créneau inexistant ⇒ clé étrangère) : le compteur et le numéro suivant n'ont pas bougé — pas de trou dans les devis  373ms
+   ✓ F-8 — le numéro d'une salle ne se modifie pas > ⛔ `UPDATE venues SET number` est REFUSÉ par la base ; une autre colonne reste modifiable  368ms
+   ✓ F-4 / F-9 — la clé composite, l'unicité de la première version et les bornes sont des gardes de BASE > ⛔ une version qui diffère de sa tête par le NUMÉRO, l'ANNÉE ou la SALLE est REFUSÉE (`quotes_chain_head_fkey`)  451ms
+   ✓ F-4 / F-9 — la clé composite, l'unicité de la première version et les bornes sont des gardes de BASE > ⛔ deux TÊTES de même (salle, année, numéro) : REFUSÉES (`quotes_reference_head_unique`) ; une VERSION 2 qui reprend le numéro de sa tête est ACCEPTÉE (le filtre `version = 1`)  367ms
+   ✓ F-4 / F-9 — la clé composite, l'unicité de la première version et les bornes sont des gardes de BASE > ⛔ les bornes de la base : un numéro de devis ≤ 0 et une année hors de 2000-9999 sont REFUSÉS (`CHECK`)  362ms
+   ✓ F-12 — un compteur désaccordé échoue BRUYAMMENT, il ne duplique pas en silence > ⛔ compteur remis en arrière à la main : la création suivante échoue (le numéro est pris), rien n'est écrit, aucun doublon n'existe  401ms
+   ✓ ⛔ L36-2 (D339, D-8) — un BROUILLON passe par le MÊME compteur, dans la MÊME transaction : un échec rend son numéro > ⛔ une création de brouillon refusée APRÈS l'incrément (créneau fantôme) : le compteur n'a pas bougé, le brouillon suivant prend le numéro suivant — aucun trou  411ms
+   ✓ ⛔ L36-2 (D339, D-8) — un BROUILLON passe par le MÊME compteur, dans la MÊME transaction : un échec rend son numéro > ⚠ la référence d'un brouillon porte le MÊME numéro de salle et la même année qu'un devis officiel de la même salle  379ms
+ ✓ test/int/availability-blocks.int-spec.ts (17 tests) 7957ms
+   ✓ Blocages pro — écriture et repère de temps > création : 201, et le DTO relu porte le MÊME repère civil local que l'écriture  795ms
+   ✓ Blocages pro — écriture et repère de temps > le blocage écrit en base est décalé de 60 minutes — UTC+1 appliqué une seule fois  369ms
+   ✓ Blocages pro — écriture et repère de temps > un blocage recouvrant une réservation ACCEPTED : 409 AVAILABILITY_BLOCK_CONFLICT  336ms
+   ✓ Blocages pro — écriture et repère de temps > un blocage recouvrant une réservation PENDING : 201 — une demande ne verrouille rien  358ms
+   ✓ Blocages pro — écriture et repère de temps > un blocage qui TOUCHE une réservation sans la recouvrir : 201 — bornes semi-ouvertes  357ms
+   ✓ Blocages pro — écriture et repère de temps > deux blocages qui se chevauchent : 201 tous les deux  365ms
+   ✓ Blocages pro — écriture et repère de temps > endsAt ≤ startsAt : 400  392ms
+   ✓ Blocages pro — écriture et repère de temps > une date-heure irréelle est refusée : 2027-02-31 passe la regex, pas le calendrier  361ms
+   ✓ Blocages pro — écriture et repère de temps > reason absente part en null, jamais en chaîne vide  339ms
+   ✓ Blocages pro — ownership et suppression > la salle d'un autre pro : 404 VENUE_NOT_FOUND indistinct  636ms
+   ✓ Blocages pro — ownership et suppression > un blockId malformé, ou d'une autre salle : 404 AVAILABILITY_BLOCK_NOT_FOUND  365ms
+   ✓ Blocages pro — ownership et suppression > DELETE : 204 sans corps, et le créneau redevient AVAILABLE à la relecture publique  798ms
+   ✓ Blocages pro — ownership et suppression > DELETE d'un blocage passé : 204 — un blocage n'est pas un historique de vente  339ms
+   ✓ Blocages pro — lecture > GET /pro : ne rend que les blocages recouvrant la fenêtre, triés blockedFrom asc  390ms
+   ✓ Blocages pro — lecture > GET /pro : un blocage qui ENJAMBE la fenêtre sans y commencer est rendu  367ms
+   ✓ Blocages pro — lecture > GET /pro : la fenêtre suit le MÊME schéma que le public — 93 jours rendus : 400  337ms
+   ✓ Blocages pro — RBAC > CLIENT authentifié : 403 ; anonyme : 401  618ms
+ ✓ test/int/staff-capabilities.int-spec.ts (47 tests) 6074ms
+   ✓ une session d'EMPLOYÉ sur TOUTES les routes atteignables par un PRO (MP-21, MP-32) > ⛔ pour chaque route : refusée par capacité SI ET SEULEMENT SI la table, la déclaration et la méthode le disent — une écriture non permise, un `GET` sur `personnel` ou `compte`  826ms
+   ✓ une session d'EMPLOYÉ sur TOUTES les routes atteignables par un PRO (MP-21, MP-32) > ⛔ AUCUN refus ne dit pourquoi : TOUS les refus de capacité de l'employé ont le MÊME corps (même code, même clé de message), quelle que soit la route  651ms
+   ✓ une session d'EMPLOYÉ sur TOUTES les routes atteignables par un PRO (MP-21, MP-32) > ⛔ le MANAGER n'est refusé par capacité sur AUCUNE route (la déconnexion, qui termine sa session, est jouée à part)  854ms
+   ✓ S-104 — l'état « mot de passe à changer » n'ouvre que le changement de mot de passe, sur TOUTES les routes (MP-14) > ⛔ une session « à changer » (le temporaire d'un membre neuf) : TOUTE route atteignable par un PRO est refusée 403 `STAFF_CAPABILITY_DENIED`, SAUF les routes exemptées et celles du membre (se déconnecter, changer son mot de passe) — dérivé du routeur  548ms
+   ✓ S-104 — l'état « mot de passe à changer » n'ouvre que le changement de mot de passe, sur TOUTES les routes (MP-14) > ⛔ le MÊME corps de refus que le refus de capacité d'un employé (aucun refus ne dit pourquoi) ; et changer son mot de passe suffit à rouvrir les routes permises  407ms
+ ✓ test/int/payment-intent-race.int-spec.ts (7 tests) 1204ms
+
+ Test Files  6 passed (6)
+      Tests  179 passed (179)
+   Start at  16:58:36
+   Duration  154.42s (transform 2.91s, setup 243ms, collect 29.70s, tests 120.08s, environment 2ms, prepare 1.69s)
+
+
+--- stderr ---
+(node:23704) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:6796) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:25892) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:22420) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+# commande : pnpm --filter @zwadj/pro exec vitest run src/venues/block-time.spec.ts src/venues/blocks-section.test.tsx src/venues/calendar-marks.test.tsx src/venues/slots-section.test.tsx src/venues/a3-unexpected-responses.test.tsx
+# code de sortie : 0 ; durée : 19 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   329dc757e5c51cef3452e8c50afa1acba02305d4a310912a4d0e05f7393b143e  apps/pro/src/test-support/staff-doubles.ts
+#   d7a8832c4ba9b8f4cd20d3687ada5756fa05ce9b0d683f93f336988b99e88b4e  apps/pro/src/venues/a3-unexpected-responses.test.tsx
+#   ebf8edb73eb2cac289ed54996f95c86468c56b9632487018f7f2b62d8cb72eec  apps/pro/src/venues/block-time.spec.ts
+#   e9d52bb92558afafbd750045c1400c4046c8b9129823576d7455c659ff023ab9  apps/pro/src/venues/blocks-section.test.tsx
+#   0b70590df477d2833a42141d4dbac84a8a059b3e11ea7419d8b3fbb57924702f  apps/pro/src/venues/calendar-marks.test.tsx
+#   76eaec501a23d7b16c566edbb9195e9ce5539b7a490c0c01df128c18a5522f43  apps/pro/src/venues/slots-section.test.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/blocks-section.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/venues/slots-section.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/venues/a3-unexpected-responses.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/venues/calendar-marks.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/a3-unexpected-responses.test.tsx (12 tests) 622ms
+ ✓ src/venues/blocks-section.test.tsx (10 tests) 2563ms
+   ✓ Volet blocages — chargement > charge sa fenêtre au montage : les blocages ne sont pas dans le DTO  525ms
+   ✓ Volet blocages — la borne de fin est INCLUSIVE à l'écran > une plage HORAIRE part avec les heures saisies, sans décalage  382ms
+ ✓ src/venues/slots-section.test.tsx (9 tests) 2809ms
+   ✓ Volet créneaux — affichage > une soirée 20h→02h s'affiche en heures MURALES et annonce le lendemain  555ms
+   ✓ Volet créneaux — D52, la fin est DÉDUITE > 20:00 → 02:00 part en endMinutes 1560, PAS 120 — le créneau que B1 avait interdit  459ms
+   ✓ Volet créneaux — D52, la fin est DÉDUITE > un créneau de journée n'est PAS décalé : 10:00 → 15:00 reste 900  402ms
+   ✓ Volet créneaux — D52, la fin est DÉDUITE > l'écran DIT ce qu'il a déduit, avant même l'envoi  334ms
+ ✓ src/venues/block-time.spec.ts (12 tests) 18ms
+ ✓ src/venues/calendar-marks.test.tsx (26 tests) 8087ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier  751ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi  340ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi  314ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi  312ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi  314ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien  306ms
+   ✓ ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2)  347ms
+   ✓ ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair  607ms
+   ✓ ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la réponse relue rend les marques bloquées, la case bloquée  845ms
+
+ Test Files  5 passed (5)
+      Tests  69 passed (69)
+   Start at  17:01:13
+   Duration  15.91s (transform 3.09s, setup 2.45s, collect 17.36s, tests 14.10s, environment 10.03s, prepare 1.84s)
+
