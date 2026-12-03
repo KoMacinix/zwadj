@@ -1,0 +1,116 @@
+D364 — passe D277 dans les DEUX sens (ce que le lot rend FAUX, ce qu'il rend PERMIS), sur le texte APLATI des quatre fichiers d'autorité, AVANT leur écriture (03/12/2026, arbre 6a328a2, l'arbitrage de Ko compris). Outil : docs/preuves/D364/neutralisation/construction/passe-d277.py (lecture seule, calibré sur « D363 » présent et « D365 » absent).
+Chaque occurrence ci-dessous est traitée à l'écriture des fichiers d'autorité (barrée ou annotée avec son motif, jamais effacée, D276), ou LAISSÉE avec son motif (section « traitement » en fin de pièce) ; la passe est REJOUÉE après l'écriture et sa sortie entre dans controle-fin-de-lot.txt.
+
+parcouru : 4 fichiers, 5299710 caractères aplatis
+  calibration · présent (attendu > 0) : [9, 0, 190, 15]
+  calibration · absent (attendu 0) : [0, 0, 0, 0]
+
+■ invalide · rang 66 en attente — « RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR » : [1, 0, 5, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     ZWADJ_CONTINUITE.md:2921 : - **[3, 4] La forme et la fin** : comme D362 ; `neutralize-r65.py` ; `lancer-touchees.py` sur le même arbre que les portes ; journaux masqués ; audits
+     ZWADJ_CONTINUITE.md:2925 : ⇒ **RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:6866 : | rang suivant | **« RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4e, la gestion des membres** — **pas arbitré** | ordr
+     ZWADJ_CONTINUITE.md:6891 : | rang suivant | ~~**« RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D363, 01/12/2026 : PÉRIMÉ — le rang 65 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:32784 : | D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE 
+
+■ invalide · S-346 à S-356 à ratifier — « S-346 à S-356(?:\*\*)?,? (?:sont )?à ratifier|ratification de S-346 à S-356 » : [1, 0, 5, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     ZWADJ_CONTINUITE.md:2925 : ⇒ **RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:6867 : | numéros | **D363 est au registre** ; dernier numéro attribué : **D363** ; décisions de la session : **S-346 à S-356**, à ratifier. Un numéro se pren
+     ZWADJ_CONTINUITE.md:6875 : | décisions prises seule | **S-346 à S-356**, à ratifier | section D363, § 4 |
+     ZWADJ_CONTINUITE.md:6878 : | ce qui RESTE | (1) le rang 66, à cadrer ; (2) la ratification de S-346 à S-356 et la question de l'effet de minuit ; (3) 6 + 4 + 21 + 13 + 33 clés a
+     ZWADJ_CONTINUITE.md:32784 : | D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE 
+
+■ invalide · L36-4e candidat du rang 66 — « candidat du rang 66 » : [0, 0, 4, 4] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2913 : ⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2917 : - **[1 a] Le rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e** (réponse de Ko à la question de D362 : AVANT). Motif (constat du rele
+     ZWADJ_CONTINUITE.md:2949 : - **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e (qui 
+     ZWADJ_CONTINUITE.md:11316 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+     ZWADJ_BACKLOG.md:2522 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **candidat du rang 66**, pas arbitré ; sa condition « d avant e » reste remplie.
+     ZWADJ_BACKLOG.md:2541 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **sa condition « d avant e » est REMPLIE** ; candidat du rang 65, pas arbitré ⛔ *(D363, 01/12/2026 : le
+     ZWADJ_BACKLOG.md:2558 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **ses gestes de Ko recevront B-8 et B-9 du lot b** (S-336). ⛔ *(D362, 01/12/2026 : sa condition « d ava
+     ZWADJ_BACKLOG.md:2614 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4e — LA GESTION DES MEMBRES** : la liste (K-19), la création (K-20), la réinitialisation (K-21), la
+
+■ invalide · la question de minuit à Ko — « (?:question|Question)[^.]{0,80}minuit|minuit[^.]{0,160}(?:question à Ko|question que la session pose|question due à Ko)|(?:question à Ko|question que la session pose)[^.]{0,80}minuit » : [2, 0, 4, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:218 : - ⛔ **BLOQUER UNE DATE DEPUIS LE CALENDRIER PASSE PAR LE MÊME CODE QUE « MA SALLE » ; UN BLOCAGE EST UNE PLAGE DE TEMPS, PAS UN CRÉNEAU ; LE STATUT D'
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     ZWADJ_CONTINUITE.md:2925 : ⇒ **RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:2932 : - **[1 d] La réponse de Ko à la question de D363 (l'effet de minuit) : OUI** — « bloquer le 13 » ne doit fermer que les créneaux qui COMMENCENT le 13 
+     ZWADJ_CONTINUITE.md:6878 : | ce qui RESTE | (1) le rang 66, à cadrer ; (2) la ratification de S-346 à S-356 et la question de l'effet de minuit ; (3) 6 + 4 + 21 + 13 + 33 clés a
+     ZWADJ_CONTINUITE.md:32784 : | D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE 
+
+■ invalide · quarante-quatre (compteur courant) — « compteur POUR MÉMOIRE QUARANTE-QUATRE » : [0, 0, 0, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+
+■ invalide · la case prend le créneau le plus grave — « créneau le plus grave|couleur du plus grave|du créneau LE PLUS GRAVE » : [0, 0, 0, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+
+■ à revoir · S-347 (la journée entière) — « S-347 » : [0, 0, 2, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2930 : - **[1 b] S-346 à S-356 (D363) sont RATIFIÉES par adoption.** ⚠ S-347 (« bloquer cette date ferme la journée entière ») reste vraie AUJOURD'HUI ; elle
+     ZWADJ_CONTINUITE.md:11283 : - **S-347 — le geste est PAR DATE, journée entière** (un blocage est une plage de temps, jamais un créneau : mesuré). *Pour Ko :* « Bloquer cette date
+
+■ permis · rang 67 — « RANG 67|rang 67 » : [0, 0, 2, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2930 : - **[1 b] S-346 à S-356 (D363) sont RATIFIÉES par adoption.** ⚠ S-347 (« bloquer cette date ferme la journée entière ») reste vraie AUJOURD'HUI ; elle
+     ZWADJ_CONTINUITE.md:2934 : - **[3, 4] La forme et la fin** : comme D363 ; `neutralisation/neutralize-r66.py` ; `lancer-touchees.py` sur le même arbre que les portes ; journaux m
+
+■ permis · L36-4e — « L36-4e » : [3, 0, 30, 10] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     AGENTS.md:760 : ⛔ *(D362, 01/12/2026 : **RANG 64 CLOS SUR LE CODE — L36-4d, les capacités à l'écran, dans `apps/pro` seulement : UNE table « entrée ou action → capaci
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     AGENTS.md:761 : ⛔ *(D363, 01/12/2026 : **RANG 65 CLOS SUR LE CODE — bloquer une date depuis le Calendrier, le Manager ET l'employé, dans `apps/pro` seulement : le cro
+     ZWADJ_CONTINUITE.md:2852 : ⇒ **RANG 60 : CLOS (cadrage, D358, 22/11/2026) — lot DOCUMENTAIRE (il ne compte pas, D283) : compteur POUR MÉMOIRE TRENTE-NEUF, inchangé ; aucune migr
+     ZWADJ_CONTINUITE.md:2909 : - **[3, 4] La forme et la fin** : comme D361 ; `neutralize-r64.py` (empreinte en tête, rejoué EN ENTIER s'il change, assertion native) ; `lancer-touch
+     ZWADJ_CONTINUITE.md:2913 : ⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2913 : ⇒ ~~**RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D363, 01/12/2026 : **PÉRIMÉ** — le rang 65 est arbitré par Ko (adoption de la consigne du 
+     ZWADJ_CONTINUITE.md:2917 : - **[1 a] Le rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e** (réponse de Ko à la question de D362 : AVANT). Motif (constat du rele
+     ZWADJ_CONTINUITE.md:2917 : - **[1 a] Le rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e** (réponse de Ko à la question de D362 : AVANT). Motif (constat du rele
+     ZWADJ_CONTINUITE.md:2920 : - **[R-1 à R-6]** aucune ligne d'`apps/api` ni de `packages/types`, `packages/api-client`, `packages/ui`, aucune migration, aucun contrat neuf (les mê
+     ZWADJ_CONTINUITE.md:2921 : - **[3, 4] La forme et la fin** : comme D362 ; `neutralize-r65.py` ; `lancer-touchees.py` sur le même arbre que les portes ; journaux masqués ; audits
+     ZWADJ_CONTINUITE.md:2925 : ⇒ **RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **p
+     ZWADJ_CONTINUITE.md:2929 : - **[1 a] Le rang 66 = ce lot, AVANT L36-4e** (qui devient le candidat du rang **68**). Motif (Ko, en lisant la question de D363), mot pour mot : « mê
+     ZWADJ_CONTINUITE.md:2933 : - **[R-1 à R-7] Décisions du relecteur (chat), déléguées par Ko** : aucune ligne d'`apps/api` ni de `packages/types`, `packages/api-client`, `packages
+     ZWADJ_CONTINUITE.md:2934 : - **[3, 4] La forme et la fin** : comme D363 ; `neutralisation/neutralize-r66.py` ; `lancer-touchees.py` sur le même arbre que les portes ; journaux m
+     ZWADJ_CONTINUITE.md:2941 : Lot : **le blocage d'une date depuis le Calendrier — « Bloquer cette date » et « Débloquer », pour le Manager ET pour l'employé (la réponse de Ko à la
+     ZWADJ_CONTINUITE.md:2947 : - **Reprise (consigne, § 0), relevée avant toute écriture** : rang 64 CLOS (D362) ; compteur POUR MÉMOIRE QUARANTE-TROIS ; « RANG 65 : EN ATTENTE DE C
+     ZWADJ_CONTINUITE.md:2949 : - **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e (qui 
+     ZWADJ_CONTINUITE.md:2949 : - **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 65 = « bloquer une date depuis le Calendrier », AVANT L36-4e (qui 
+     ZWADJ_CONTINUITE.md:3024 : - **La gestion des membres** (L36-4e, rang 66), **la fermeture des sessions** (L36-3c, dont ME-15), **un mode lecture de la fiche de salle**, **`staff
+     ZWADJ_CONTINUITE.md:6866 : | rang suivant | **« RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4e, la gestion des membres** — **pas arbitré** | ordr
+     ZWADJ_CONTINUITE.md:6870 : | ce que le lot NE livre PAS | la gestion des membres (L36-4e) ; un mode lecture de la fiche de salle ; le blocage d'une date PASSÉE, d'une plage hora
+     ZWADJ_CONTINUITE.md:6891 : | rang suivant | ~~**« RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »**~~ ⛔ *(D363, 01/12/2026 : PÉRIMÉ — le rang 65 est arbitré et CLOS SUR LE CODE, 
+     ZWADJ_CONTINUITE.md:6895 : | ce que le lot NE livre PAS | la gestion des membres (L36-4e) ; un mode lecture de l'assistant de salle ; le blocage des dates ailleurs que dans « Ma
+     ZWADJ_CONTINUITE.md:6919 : | ce que le lot NE livre PAS | les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fermeture de ME-15 et la fin de session à la ro
+     ZWADJ_CONTINUITE.md:6944 : | ce que le lot NE livre PAS | l'activation (L36-4c) ; les capacités à l'écran (L36-4d) ; la gestion des membres (L36-4e) ; la fin de session à la déc
+     ZWADJ_CONTINUITE.md:6968 : | ce que le lot NE livre PAS | l'écran du choix du membre et le clavier du PIN, l'inactivité (L36-4b) ⛔ *(D360 : FAIT, rang 62)* ; l'activation (L36-4
+     ZWADJ_CONTINUITE.md:11316 : **Sens 1, ce que le lot rend FAUX** : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-339 à S-345, à ratifier » ; « un employé ne peut plus blo
+     ZWADJ_CONTINUITE.md:11382 : **Sens 1, ce que le lot rend FAUX** : « RANG 64 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-333 à S-338, à ratifier » ; l'entrée « L36-4d — LES CAPAC
+     ZWADJ_CONTINUITE.md:11576 : **L36-4a** le portillon par mot de passe (≈ 0,6 à 0,9) · **L36-4b** le PIN et le verrouillage (≈ 0,5 à 0,7) · **L36-4c** l'activation par le propriéta
+     ZWADJ_CONTINUITE.md:32779 : | D358 | A | D358 — rang 60 ARBITRÉ PAR KO le 22/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 60 — LE CADRAGE DE L36-4
+     ZWADJ_CONTINUITE.md:32783 : | D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN E
+     ZWADJ_CONTINUITE.md:32784 : | D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE 
+     ZWADJ_BACKLOG.md:2522 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **candidat du rang 66**, pas arbitré ; sa condition « d avant e » reste remplie.
+     ZWADJ_BACKLOG.md:2541 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **sa condition « d avant e » est REMPLIE** ; candidat du rang 65, pas arbitré ⛔ *(D363, 01/12/2026 : le
+     ZWADJ_BACKLOG.md:2541 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **sa condition « d avant e » est REMPLIE** ; candidat du rang 65, pas arbitré ⛔ *(D363, 01/12/2026 : le
+     ZWADJ_BACKLOG.md:2541 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **sa condition « d avant e » est REMPLIE** ; candidat du rang 65, pas arbitré ⛔ *(D363, 01/12/2026 : le
+     ZWADJ_BACKLOG.md:2552 : - [ ] **[PRO][IDENTITÉ]** **LES DEUX GESTES DE KO DU LOT b À DEUX MEMBRES (B-8, B-9 de `docs/preuves/D361/scenarios-ko.md`) ATTENDENT LE LOT e** (S-33
+     ZWADJ_BACKLOG.md:2558 : - « L36-4e — LA GESTION DES MEMBRES » (D358) : **ses gestes de Ko recevront B-8 et B-9 du lot b** (S-336). ⛔ *(D362, 01/12/2026 : sa condition « d ava
+     ZWADJ_BACKLOG.md:2590 : - [ ] **[I18N][À ORDONNER PAR KO]** **LES 33 CLÉS ARABES `staff.ui.*` N'ONT ÉTÉ RELUES PAR PERSONNE** (`docs/preuves/D359/arabe-a-relire.md` les liste
+     ZWADJ_BACKLOG.md:2613 : - [x] ⛔ *(D362, 01/12/2026 : **FAIT — rang 64, clos sur le code** ; ce qui reste est dans « Reports du 01/12/2026 — rang 64 ». Annoté, pas réécrit.)* 
+     ZWADJ_BACKLOG.md:2614 : - [ ] **[PRO][IDENTITÉ][À ORDONNER PAR KO]** **L36-4e — LA GESTION DES MEMBRES** : la liste (K-19), la création (K-20), la réinitialisation (K-21), la
+     ZWADJ_BACKLOG.md:2903 : - [ ] **[PRO][IDENTITÉ]** **L36-4 — LE PERSONNEL ET LE PIN, LES ÉCRANS** — DR5 (D336) : activation par le propriétaire, écran de verrouillage, gestion
+
+■ permis · la règle du jour — « règle du jour|commencent ce jour|COMMENCENT le 13 » : [0, 0, 2, 0] (AGENTS, CLAUDE, CONTINUITE, BACKLOG)
+     ZWADJ_CONTINUITE.md:2932 : - **[1 d] La réponse de Ko à la question de D363 (l'effet de minuit) : OUI** — « bloquer le 13 » ne doit fermer que les créneaux qui COMMENCENT le 13 
+     ZWADJ_CONTINUITE.md:2934 : - **[3, 4] La forme et la fin** : comme D363 ; `neutralisation/neutralize-r66.py` ; `lancer-touchees.py` sur le même arbre que les portes ; journaux m
+
+════════ TRAITEMENT (écrit à l'écriture des fichiers d'autorité, commit des trois .md ; les numéros de ligne ci-dessus sont ceux d'AVANT l'écriture)
+
+SENS 1 — ce que le lot rend FAUX
+- « RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR » : le paragraphe de l'ordre des rangs est BARRÉ avec son motif ; « RANG 66 : CLOS » et « RANG 67 : EN ATTENTE » sont écrits ; la colonne « rang suivant » de l'état de clôture du rang 65 est barrée et annotée. LAISSÉES avec leur motif : la chaîne datée de D363 dans AGENTS.md (la chaîne D364 qui la suit la déclare périmée, patron de D363), la consigne adoptée du rang 65 et la copie de la table d'ouverture (à l'identique), la section D364 (elle la CITE comme périmée), le registre D363 (annoté en fin de ligne).
+- « S-346 à S-356, à ratifier » : « RATIFIÉES » écrit dans le paragraphe barré, dans la ligne « numéros » et la ligne « ce qui RESTE » de l'état du rang 65. LAISSÉE avec son motif : la ligne « décisions prises seule » de ce même état (état de clôture daté du rang 65, dont la ligne « numéros » voisine est annotée) et la chaîne datée de D363.
+- « L36-4e, candidat du rang 66 » : les quatre entrées du backlog sont annotées « candidat du rang 68 ». LAISSÉES : les consignes adoptées, la copie de table, les annotations datées de D363 dans l'ordre des rangs et la section D363 (« Sens 1 » daté).
+- la question à Ko sur l'effet de minuit : annotée « Ko a répondu — mesurée, pas codée » dans l'invariant de D363 (AGENTS.md), la section D363 (la mesure), l'entrée du backlog, la ligne « ce qui RESTE » et le registre D363. ⚠ Les phrases qui DÉCRIVENT le comportement de minuit restent VRAIES (la règle n'est pas codée) et ne sont pas barrées.
+- « compteur POUR MÉMOIRE QUARANTE-QUATRE » : 0 occurrence avant l'écriture ; les trois d'après sont celles des textes de D364 (« QUARANTE-QUATRE → QUARANTE-CINQ »).
+- « la case prend le créneau le plus grave » : 0 occurrence dans les fichiers d'autorité (la phrase vivait dans la consigne, versée en pièce, et dans l'en-tête du code, réécrit).
+- S-347 : annotée « ratifiée, vraie aujourd'hui, revue au rang 67 ».
+
+SENS 2 — ce que le lot rend PERMIS
+- la mise en œuvre de la règle du jour : candidat du rang 67, PAS arbitrée (aucune phrase ne l'autorise avant l'arbitrage) ; sa méthode (normale ou renforcée) se classe par le relecteur.
+- L36-4e : candidat du rang 68, pas arbitré.
