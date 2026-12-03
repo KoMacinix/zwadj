@@ -162,3 +162,48 @@ describe("W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur", 
     expect(sombre?.corps).toMatch(/--cal-weekend:\s*var\(--dark-cal-weekend\)/);
   });
 });
+
+// ── Rang 66 (D364) — les MARQUES d'une case : une par créneau, aux couleurs de la LÉGENDE (les classes `.cal-chip`), et la case MIXTE qui reste claire. Cas AJOUTÉS ; aucun cas ci-dessus n'est touché.
+describe("Rang 66 — les marques des créneaux dans la case, et la case mixte", () => {
+  const regle = (selecteur: string) => regles(THEME).find((r) => r.selecteur === selecteur);
+
+  it("la rangée des marques passe à la ligne : le nombre de créneaux d'une salle n'a pas de borne", () => {
+    const rangee = regle(".cal-marks");
+    expect(rangee, "règle .cal-marks").toBeDefined();
+    expect(rangee?.corps).toMatch(/display:\s*flex/);
+    expect(rangee?.corps).toMatch(/flex-wrap:\s*wrap/);
+  });
+
+  it("une marque ne redéfinit AUCUNE couleur de remplissage : les couleurs sont celles de la légende, par construction", () => {
+    const marque = regle(".cal-marks > .cal-chip");
+    expect(marque, "règle .cal-marks > .cal-chip").toBeDefined();
+    expect(marque?.corps).not.toMatch(/background/);
+  });
+
+  it("chaque marque porte un CONTOUR qui se voit sur les quatre remplissages (au moins 3:1), en clair et en sombre", () => {
+    const marque = regle(".cal-marks > .cal-chip");
+    const lu = /border-color:\s*var\((--[\w-]+)\)/.exec(marque?.corps ?? "");
+    expect(lu, "le contour d'une marque doit être un jeton").not.toBeNull();
+    const nom = (lu as RegExpExecArray)[1] as string;
+    for (const theme of THEMES) {
+      const contour = couleur(jeton(PARTAGE, theme.nom === "clair" ? nom : `--dark-${nom.slice(2)}`) as string);
+      for (const statut of STATUTS) {
+        expect(contraste(contour, couleur(theme.fond(statut))), `${theme.nom} · ${statut}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("une case MIXTE un vendredi ou un samedi garde la teinte CLAIRE du week-end libre, par une règle plus spécifique que la règle partagée", () => {
+    const mixte = regle(".cal-cell.is-weekend .cal-day.is-mixed");
+    expect(mixte, "règle week-end mixte").toBeDefined();
+    expect(mixte?.corps).toMatch(/background:\s*var\(--cal-weekend\)/);
+    const partagee = regles(PARTAGE).find((r) => r.selecteur === ".cal-cell.is-weekend .cal-day");
+    expect(specificite(mixte?.selecteur as string)).toBeGreaterThan(specificite(partagee?.selecteur as string));
+  });
+
+  it("aucune propriété PHYSIQUE dans ces règles (la moitié du public lit de droite à gauche)", () => {
+    const corps = [".cal-marks", ".cal-marks > .cal-chip", ".cal-cell.is-weekend .cal-day.is-mixed"].map((s) => regle(s)?.corps ?? "(absente)").join(";");
+    expect(corps).not.toContain("(absente)");
+    expect(corps).not.toMatch(/(^|[;{\s-])(left|right|width|height|margin-left|margin-right|padding-left|padding-right)\s*:/);
+  });
+});

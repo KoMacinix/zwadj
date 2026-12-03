@@ -1,0 +1,46 @@
+calibration du lecteur (cinq bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D364/rouges/avant-pro.txt — 547 lignes parcourues, 27 échec(s) lu(s)
+  résumé de l'outil : Test Files  2 failed (2)
+  résumé de l'outil : Tests  27 failed | 30 passed (57)
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : 
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend 
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la cas
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la c
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière pren
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la ca
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière pren
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la ca
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un crénea
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ord
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à UN seul créneau : une marque, la 
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux do
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la c
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à UN seul créneau :
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de t
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses
+  [AssertionError] src/venues/calendar-marks.test.tsx > ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depui
+  [AssertionError] src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > la rangée des marques passe à la ligne : le nombre de créneaux d'u
+  [AssertionError] src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > une marque ne redéfinit AUCUNE couleur de remplissage : les couleu
+  [AssertionError] src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > chaque marque porte un CONTOUR qui se voit sur les quatre rempliss
+  [AssertionError] src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > une case MIXTE un vendredi ou un samedi garde la teinte CLAIRE du 
+  [AssertionError] src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > aucune propriété PHYSIQUE dans ces règles (la moitié du public lit
+  ventilation : {'AssertionError': 27}
+
+docs/preuves/D364/rouges/avant-e2e.txt — 569 lignes parcourues, 2 échec(s) lu(s)
+  résumé de l'outil : 2 failed
+  résumé de l'outil : 1 passed (1.9m)
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r66-marques-calendrier.e2e.ts:104:5 › E-1, E-2 — une soirée acceptée parmi trois créneaux : la marque de ce créneau seul est « réservé », la case reste
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r66-marques-calendrier.e2e.ts:159:5 › E-3 — à 360 px, en ARABE (couche éteinte) : les marques restent dans leur case et se lisent de droite à gauche
+  ventilation : {'web-first expiré (attendu et reçu lus : morsure, D323)': 2}

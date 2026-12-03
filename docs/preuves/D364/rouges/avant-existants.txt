@@ -1,0 +1,130 @@
+# D360 — pièce « D364 rouges avant-existants » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 130 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 18499 octets, sha256 14af0e39d3bc00565b317ee40368da81d5e6dcf97df8495710e5645bcf21f504.
+⛔ PIÈCE MASQUÉE — D364 rouges avant-existants. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 17738 octets, sha256 7a41cf399b9e5fb5d995fde1a5a5f367210c70fb5b0bd6982b27022057f3d7d7. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D364 — avant — famille « existants »
+# commande : C:\Program Files\nodejs\pnpm.CMD --filter @zwadj/pro exec vitest run src/dashboard/walkin-journey.test.tsx src/dashboard/walkin-draft.test.tsx src/venues/calendar-day-blocks.test.tsx src/venues/calendar-source.test.tsx src/venues/calendar-link.test.tsx src/venues/blocks-section.test.tsx src/venues/block-day.spec.ts src/venues/a3-unexpected-responses.test.tsx src/staff/staff-capabilities-actions.test.tsx src/staff/staff-capabilities-screens.test.tsx src/staff/staff-capability-refusal.test.tsx
+# code de sortie : 0 ; durée : 39 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   763322c52fc9060aa454886bb538dd43617a326272f00667e577b07821366924  apps/pro/src/dashboard/walkin-draft.test.tsx
+#   c6f3b73099c78f0be1ac90e59ab3bdbaf65ab44c5bafdb5d0a2d8290e71a3cd4  apps/pro/src/dashboard/walkin-journey.test.tsx
+#   6c287442ce59b107f78285d9bbbadedf7671537a395cb72e988e4786683e2b83  apps/pro/src/staff/staff-capabilities-actions.test.tsx
+#   7ac1ab2267c0c7f283273113caa91629234d5d95af740b5b3c00911c25d58e0e  apps/pro/src/staff/staff-capabilities-screens.test.tsx
+#   6466b914249674adaebfd0b0ca431d570a8a4b1fce197c401f5daf9d4e2ba81a  apps/pro/src/staff/staff-capability-refusal.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   329dc757e5c51cef3452e8c50afa1acba02305d4a310912a4d0e05f7393b143e  apps/pro/src/test-support/staff-doubles.ts
+#   d7a8832c4ba9b8f4cd20d3687ada5756fa05ce9b0d683f93f336988b99e88b4e  apps/pro/src/venues/a3-unexpected-responses.test.tsx
+#   53a405c82f338ed01c9385b91704d3da94dd3fb32b0f525fa8ad8250cabf1f48  apps/pro/src/venues/block-day.spec.ts
+#   e9d52bb92558afafbd750045c1400c4046c8b9129823576d7455c659ff023ab9  apps/pro/src/venues/blocks-section.test.tsx
+#   42061ae39eab361a790205f18b545a05bb0f2d3462b79aa374316275fce7c810  apps/pro/src/venues/calendar-day-blocks.test.tsx
+#   40737b302878abab89f9a6fa7663a41311b485f7943c5d8a8edb522a5570bdea  apps/pro/src/venues/calendar-link.test.tsx
+#   83c326e5d9d26f1f6e58d7fc27afa254070a0a7dad51ecbfad3f7c3da6ca329c  apps/pro/src/venues/calendar-source.test.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/dashboard/walkin-journey.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/venues/calendar-day-blocks.test.tsx > ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-capabilities-screens.test.tsx (30 tests) 3712ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > un AUTRE membre qui déverrouille donne SES entrées : l'employé puis le Manager voit « Ma salle »  334ms
+ ✓ src/staff/staff-capability-refusal.test.tsx (32 tests) 4888ms
+   ✓ « Ma salle » — refus > supprimer depuis la liste  309ms
+   ✓ le catalogue du parcours sur place — refus > les prestations refusées  310ms
+   ✓ le catalogue du parcours sur place — panne > les prestations refusées  341ms
+stdout | src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la vraie table > « Accepter », « Refuser » et « Annuler le rendez-vous »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/dashboard/walkin-draft.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-capabilities-actions.test.tsx (20 tests) 2627ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la vraie table : « Bloquer la date » et « Enregistrer sans bloquer »  428ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste  422ms
+ ✓ src/dashboard/walkin-draft.test.tsx (16 tests) 2381ms
+   ✓ R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies > à l'étape DATE : on revient à la question de la date, et le récapitulatif des réponses est le même  309ms
+   ✓ R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies > R-3 : un devis déjà calculé n'est PAS restauré tel quel — « à recalculer » ; la chaîne est gardée, donc le clic RÉVISE au lieu de créer  321ms
+   ✓ R-4 — le brouillon s'efface > à la fin du parcours (réservation créée) : revenir ne rouvre PAS le devis conclu, mais un parcours vide  364ms
+   ✓ R-4 — le brouillon s'efface > à la fin du parcours (devis remis) : revenir ne rouvre PAS le parcours rempli, mais un parcours vide  353ms
+stdout | src/venues/blocks-section.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/blocks-section.test.tsx (10 tests) 862ms
+stdout | src/venues/calendar-link.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/calendar-link.test.tsx (3 tests) 329ms
+ ✓ src/venues/calendar-day-blocks.test.tsx (35 tests) 11536ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > sur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »  503ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  403ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  454ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  398ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à un MANAGER > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  481ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > bloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer »  358ms
+   ✓ ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun) > débloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date »  467ms
+   ✓ ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près > « Journées entières, du 15 au 15 » dans le volet de « Ma salle » et « Bloquer cette date » du Calendrier envoient la même chose  466ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloquer », et PAS « Bloquer cette date »  304ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période nommée) ; une journée seule garde le texte de « Ma salle »  613ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > une plage HORAIRE du jour : « Bloquer cette date » ET « Débloquer » (le jour n'est pas bloqué en entier)  311ms
+   ✓ ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE > ⛔ minuit franchi : le blocage de la JOURNÉE SUIVANTE est listé sur la date dont la soirée finit à 02:00, avec « Débloquer » — et ce jour se lit « Bloqué »  322ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > une période d'un AUTRE jour n'est pas listée : « aucune période bloquée ce jour », « Bloquer cette date » offert  308ms
+   ✓ ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant > ⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Chargement… »), il ne garde ni la période ni le geste du jour d'avant  467ms
+   ✓ ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur > un serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affiche « Disponible »  459ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un jour RÉSERVÉ : 409 « cette période contient une réservation confirmée » ; rien n'est ajouté ; le geste reste offert  353ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la création : le texte du REFUS, pas celui de la panne  310ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > une PANNE à la création : le texte de la PANNE, pas celui du refus  309ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > un 403 de capacité à la LEVÉE : le refus s'affiche, la boîte se ferme, la période reste là  324ms
+   ✓ ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite > la LECTURE des blocages du jour en échec : l'erreur se dit, et le geste reste offert (comme dans « Ma salle »)  363ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est null > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert  314ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est undefined > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert  302ms
+   ✓ ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy) > le panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert  311ms
+   ✓ ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier) > tant que la liste n'est pas revenue : « Chargement… », ni « Bloquer cette date » ni « Débloquer »  346ms
+   ✓ ⛔ S-349 — le parcours « Nouvelle réservation » n'offre PAS le geste > au choix de la date d'un devis : ni « Bloquer cette date », ni « Débloquer », ni la liste des périodes bloquées, aucune lecture des blocages  328ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la vraie table : l'indice « choisissez un jour… le bloquer ou le débloquer », et les deux gestes avec une plage horaire du jour  314ms
+   ✓ ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture > la table refuse d'écrire l'agenda : ni « Bloquer cette date » ni « Débloquer » ; la période reste LISIBLE ; l'indice devient la phrase de lecture  314ms
+stdout | src/venues/a3-unexpected-responses.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/a3-unexpected-responses.test.tsx (12 tests) 222ms
+stdout | src/venues/calendar-source.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/calendar-source.test.tsx (3 tests) 106ms
+ ✓ src/venues/block-day.spec.ts (19 tests) 5ms
+ ✓ src/dashboard/walkin-journey.test.tsx (175 tests) 34090ms
+   ✓ ⛔ Rang 39 (D333, DB-10, F-14) — la référence du devis, après « Calculer le devis » > ⛔ la révision remplace la référence par CELLE du serveur : même numéro, version 2 — l'écran n'incrémente rien, il affiche la réponse  303ms
+   ✓ Les deux issues (décision ⑥) > la date prise entre-temps remonte l'erreur de la BASE, et l'écran ne dit pas « bloquée »  325ms
+   ✓ Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur > ⚠ après « Enregistrer sans bloquer » : « Nouveau devis » REMPLACE « Recommencer », et il repart de l'étape 1, formulaire vidé  306ms
+   ✓ Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur > la fenêtre se ferme par son bouton, sans rien défaire : la demande reste inscrite à l'écran  304ms
+   ✓ Rang 33 — cinq canaux, le PDF et la fenêtre > ⛔ chaque bouton fait DEUX choses, APRÈS le choix de la langue : enregistre le canal sur le devis en cours ET demande le PDF de CE devis dans la langue CHOISIE, et rien d'autre  1288ms
+   ✓ Rang 33 — cinq canaux, le PDF et la fenêtre > ⛔ rang 39 (F-15) : le nom du fichier porte la langue CHOISIE dans la boîte, pas celle de l'interface — « العربية » sur une page française donne `_ar_`, « Français » sur une page arabe donne `_fr_`  421ms
+   ✓ Rang 33 — cinq canaux, le PDF et la fenêtre > ⛔ AUCUN TEXTE NE DIT QUE ZWADJ A ENVOYÉ QUOI QUE CE SOIT : pour le SMS et l'e-mail la fenêtre dit « n'envoie pas encore » ; pour les autres canaux, rien de tel  1179ms
+   ✓ Rang 33 — cinq canaux, le PDF et la fenêtre > ⛔ le point de branchement de l'envoi réel est appelé pour le SMS et l'e-mail, UNE fois, avec le devis rendu par le serveur — et pour AUCUN autre canal  1049ms
+   ✓ Rang 33 — cinq canaux, le PDF et la fenêtre > Rang 38 — la boîte de langue > ⛔ P-10/P-13 : chacun des CINQ boutons ouvre la boîte (français, arabe, annuler) — et RIEN n'est enregistré ni téléchargé tant que le pro n'a pas choisi  1043ms
+   ✓ Rang 33 — cinq canaux, le PDF et la fenêtre > Rang 38 — la boîte de langue > ⛔ P-10 : ANNULER — par le bouton, par Échap ou par le clic sur le fond — n'enregistre RIEN, ne télécharge RIEN, n'ouvre PAS la fenêtre de remise (décision 2 du relecteur)  632ms
+   ✓ ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom > MD-9 — interface en ARABE : la copie ARABE est découpée ; à défaut, l'autre écriture  400ms
+   ✓ ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion > ⛔ « Recommencer » (la remise à zéro) EFFACE le mode brouillon : le devis suivant, par le chemin ordinaire, est créé SANS `isOfficial` et AVEC sa fiche et ses noms  353ms
+   ✓ ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion > ⛔ D-23 (R-1) — APRÈS avoir ajouté des coordonnées, modifier le brouillon le RÉVISE encore SANS fiche ni nom : la fiche ne part que dans la promotion  311ms
+   ✓ FP-3 — la révision reprend la copie du nom complétée sur la version précédente > ⛔ la copie est reprise MÊME quand le devis affiché a été jeté par une modification (le total périmé n'est plus dans l'état)  312ms
+   ✓ FP-3 — la révision reprend la copie du nom complétée sur la version précédente > ⛔ un nom TAPÉ à la révision l'emporte sur celui de la version ; l'autre écriture est reprise  310ms
+   ✓ FP-3 — la révision reprend la copie du nom complétée sur la version précédente > ⛔ « Recommencer » puis un NOUVEAU devis pour la même fiche : la copie de l'ancien n'est pas reprise (la version gardée est celle de LA CHAÎNE en cours)  416ms
+
+ Test Files  11 passed (11)
+      Tests  355 passed (355)
+   Start at  01:29:11
+   Duration  37.64s (transform 1.33s, setup 1.79s, collect 10.84s, tests 60.76s, environment 8.47s, prepare 1.31s)
+

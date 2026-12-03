@@ -1,0 +1,547 @@
+# D360 — pièce « D364 rouges avant-pro » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 547 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 34117 octets, sha256 8771b8a307a961cf09844bbc76ca22c90eff2d52833e979a2a43fb616b1e731b.
+⛔ PIÈCE MASQUÉE — D364 rouges avant-pro. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 33362 octets, sha256 a373db47193199a697b8d40731e745fdf6fdedd4eabfe3f28087d943d2003af4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D364 — avant — famille « pro »
+# commande : C:\Program Files\nodejs\pnpm.CMD --filter @zwadj/pro exec vitest run src/venues/calendar-marks.test.tsx src/venues/calendar-style.test.ts
+# code de sortie : 1 ; durée : 5 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   329dc757e5c51cef3452e8c50afa1acba02305d4a310912a4d0e05f7393b143e  apps/pro/src/test-support/staff-doubles.ts
+#   0b70590df477d2833a42141d4dbac84a8a059b3e11ea7419d8b3fbb57924702f  apps/pro/src/venues/calendar-marks.test.tsx
+#   00e8bbd9d11ec92d7dafdaf24e8d1e312a44849ea026b7f17c258330c84692d3  apps/pro/src/venues/calendar-style.test.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/venues/calendar-style.test.ts (31 tests | 5 failed) 18ms
+   ✓ CALIBRATION — l'instrument de mesure répond juste sur des cas connus > contraste : noir sur blanc = 21, un gris sur lui-même = 1 1ms
+   ✓ CALIBRATION — l'instrument de mesure répond juste sur des cas connus > le contraste RELEVÉ par ailleurs est retrouvé : `--ink-2` sur `--bg-2` = 7,03 au plus bas en clair (mesuré par D129 et écrit dans `styles.css`) 0ms
+   ✓ CALIBRATION — l'instrument de mesure répond juste sur des cas connus > la composition d'un voile : 50 % de noir sur blanc donne un gris moyen 1ms
+   ✓ CALIBRATION — l'instrument de mesure répond juste sur des cas connus > le lecteur de règles voit un sélecteur et son corps, et ignore un commentaire qui cite le même sélecteur 0ms
+   ✓ W-b — le week-end a un fond PLUS CLAIR que celui qu'il avait > clair : `--cal-weekend` est plus clair que `--accent-soft` (#f1efee), que la règle partagée lui posait 0ms
+   ✓ W-b — le week-end a un fond PLUS CLAIR que celui qu'il avait > sombre : `--dark-cal-weekend` est plus clair que `--dark-pro-accent-soft` 0ms
+   ✓ W-b — le week-end a un fond PLUS CLAIR que celui qu'il avait > le week-end reste DISTINGUABLE sans la couleur : sa bordure en tirets est conservée 1ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « available » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « requested » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « booked » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « blocked » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > clair · fond « weekend » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « available » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « requested » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « booked » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « blocked » 0ms
+   ✓ Le contraste du chiffre du jour reste d'au moins 4,5:1 — sur chaque fond, hachurage compris, en clair et en sombre > sombre · fond « weekend » 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > la règle partagée existe, et c'est ELLE que le Pro doit battre (sinon ce test ne mesure rien) 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > un jour « requested » un vendredi ou un samedi prend la couleur de son statut, par une règle PLUS spécifique que la règle partagée 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > un jour « booked » un vendredi ou un samedi prend la couleur de son statut, par une règle PLUS spécifique que la règle partagée 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > un jour « blocked » un vendredi ou un samedi prend la couleur de son statut, par une règle PLUS spécifique que la règle partagée 0ms
+   ✓ W-a — le STATUT l'emporte sur le week-end > seuls un jour LIBRE ou sans donnée prennent la teinte du week-end 0ms
+   ✓ W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur > un hachurage en diagonale sur le jour bloqué, sur sa pastille de légende, et sur le jour bloqué d'un week-end 0ms
+   ✓ W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur > le hachurage est un TRAIT, pas un remplissage : le jeton est translucide 0ms
+   ✓ W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur > aucun autre état n'est hachuré : un hachurage partout ne distinguerait plus rien 0ms
+   ✓ W-c — un jour bloqué se distingue par AUTRE CHOSE que la couleur > le jeton `--cal-hatch` existe dans les DEUX thèmes (un jeton absent d'un thème retombe sur `inherit` et rend l'écran pire, D129) 0ms
+   × Rang 66 — les marques des créneaux dans la case, et la case mixte > la rangée des marques passe à la ligne : le nombre de créneaux d'une salle n'a pas de borne 5ms
+     → règle .cal-marks: expected undefined to be defined
+   × Rang 66 — les marques des créneaux dans la case, et la case mixte > une marque ne redéfinit AUCUNE couleur de remplissage : les couleurs sont celles de la légende, par construction 1ms
+     → règle .cal-marks > .cal-chip: expected undefined to be defined
+   × Rang 66 — les marques des créneaux dans la case, et la case mixte > chaque marque porte un CONTOUR qui se voit sur les quatre remplissages (au moins 3:1), en clair et en sombre 1ms
+     → le contour d'une marque doit être un jeton: expected null not to be null
+   × Rang 66 — les marques des créneaux dans la case, et la case mixte > une case MIXTE un vendredi ou un samedi garde la teinte CLAIRE du week-end libre, par une règle plus spécifique que la règle partagée 0ms
+     → règle week-end mixte: expected undefined to be defined
+   × Rang 66 — les marques des créneaux dans la case, et la case mixte > aucune propriété PHYSIQUE dans ces règles (la moitié du public lit de droite à gauche) 1ms
+     → expected '(absente);(absente);(absente)' not to contain '(absente)'
+stdout | src/venues/calendar-marks.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/calendar-marks.test.tsx (26 tests | 22 failed) 1670ms
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier 160ms
+     → expected [] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi 61ms
+     → expected [] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi 66ms
+     → expected [] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi 62ms
+     → expected [] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi 55ms
+     → expected [] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien 53ms
+     → expected [ 'is-blocked' ] to deeply equal [ 'is-mixed' ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2) 55ms
+     → expected [] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+   × ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur 53ms
+     → expected [] to deeply equal [ 'is-requested' ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier 62ms
+     → expected [] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi 54ms
+     → expected [] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi 50ms
+     → expected [] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi 48ms
+     → expected [] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi 49ms
+     → expected [] to deeply equal [ Array(3) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien 52ms
+     → expected [ 'is-blocked' ] to deeply equal [ 'is-mixed' ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2) 71ms
+     → expected [] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+   × ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur 49ms
+     → expected [] to deeply equal [ 'is-requested' ]
+   × ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : état, … » 48ms
+     → expected 'Réservé' to be '(séparateur absent)(modèle « créneau …' // Object.is equality
+   × ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau 53ms
+     → expected 'Bloqué' to be '(séparateur absent)(modèle « créneau …' // Object.is equality
+   × ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe 49ms
+     → expected 'محجوب' to be '(séparateur absent)(modèle « créneau …' // Object.is equality
+   × ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte 49ms
+     → la rangée des marques est absente: expected null not to be null
+   ✓ ⚠ ce qui NE change pas > un jour sans créneau actif : ni couleur de statut, ni marque, ni texte d'état 50ms
+   ✓ ⚠ ce qui NE change pas > un jour sans données : désactivé, sans marque 52ms
+   ✓ ⚠ ce qui NE change pas > le DÉTAIL du jour (la liste des créneaux sous la grille) est inchangé : un élément par créneau, à son état, nommé 61ms
+   ✓ ⚠ ce qui NE change pas > la LÉGENDE est inchangée : quatre états, dans l'ordre libre, demandé, réservé, bloqué 50ms
+   × ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair 178ms
+     → expected [] to deeply equal [ Array(3) ]
+   × ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la réponse relue rend les marques bloquées, la case bloquée 79ms
+     → expected [] to deeply equal [ Array(3) ]
+
+ Test Files  2 failed (2)
+      Tests  27 failed | 30 passed (57)
+   Start at  01:29:50
+   Duration  4.07s (transform 762ms, setup 259ms, collect 1.47s, tests 1.69s, environment 1.06s, prepare 222ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/calendar-marks.test.tsx src/venues/calendar-style.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier
+AssertionError: expected [] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+- [
+-   "is-available",
+-   "is-available",
+-   "is-booked",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:129:24
+    127|     monterGrille(props);
+    128|     const b = await jourAttendu("2026-08-15");
+    129|     expect(marques(b)).toEqual(["is-available", "is-available", "is-bo…
+       |                        ^
+    130|     expect(classesDeCase(b)).toEqual(["is-mixed"]);
+    131|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout LIBRE : la case entière prend CETTE couleur, et chaque marque aussi
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+- [
+-   "is-available",
+-   "is-available",
+-   "is-available",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "is-booked",
+-   "is-booked",
+-   "is-booked",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout BLOQUÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [] to deeply equal [ 'is-blocked', 'is-blocked', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "is-blocked",
+-   "is-blocked",
+-   "is-blocked",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour tout DEMANDÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+- [
+-   "is-requested",
+-   "is-requested",
+-   "is-requested",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ un mélange avec un créneau BLOQUÉ : la case ne prend PAS la couleur du plus grave ; chaque marque dit le sien
+AssertionError: expected [ 'is-blocked' ] to deeply equal [ 'is-mixed' ]
+
+- Expected
++ Received
+
+  [
+-   "is-mixed",
++   "is-blocked",
+  ]
+
+ ❯ src/venues/calendar-marks.test.tsx:148:30
+    146|     monterGrille(props);
+    147|     const b = await jourAttendu("2026-08-19");
+    148|     expect(classesDeCase(b)).toEqual(["is-mixed"]);
+       |                              ^
+    149|     expect(marques(b)).toEqual(["is-blocked", "is-requested", "is-avai…
+    150|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2)
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > ⛔ les marques suivent l'ordre de la RÉPONSE, sans tri ni déduction à l'écran (R-2)
+AssertionError: expected [] to deeply equal [ 'is-booked', 'is-available', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "is-booked",
+-   "is-available",
+-   "is-requested",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:155:24
+    153|     monterGrille(props);
+    154|     const b = await jourAttendu("2026-08-22");
+    155|     expect(marques(b)).toEqual(["is-booked", "is-available", "is-reque…
+       |                        ^
+    156|   });
+    157| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de l'écran « Calendrier » (grille et détail) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur
+AssertionError: expected [] to deeply equal [ 'is-requested' ]
+
+- Expected
++ Received
+
+- [
+-   "is-requested",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:161:24
+    159|     monterGrille(props);
+    160|     const b = await jourAttendu("2026-08-23");
+    161|     expect(marques(b)).toEqual(["is-requested"]);
+       |                        ^
+    162|     expect(classesDeCase(b)).toEqual(["is-requested"]);
+    163|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à trois créneaux dont UN réservé : trois marques aux bons états, dans l'ordre ; la case n'est PAS colorée en entier
+AssertionError: expected [] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+- [
+-   "is-available",
+-   "is-available",
+-   "is-booked",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:129:24
+    127|     monterGrille(props);
+    128|     const b = await jourAttendu("2026-08-15");
+    129|     expect(marques(b)).toEqual(["is-available", "is-available", "is-bo…
+       |                        ^
+    130|     expect(classesDeCase(b)).toEqual(["is-mixed"]);
+    131|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour tout RÉSERVÉ : la case entière prend CETTE couleur, et chaque marque aussi
+AssertionError: expected [] to deeply equal [ 'is-booked', 'is-booked', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "is-booked",
+-   "is-booked",
+-   "is-booked",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:142:24
+    140|     const b = await jourAttendu(date);
+    141|     expect(classesDeCase(b)).toEqual([CLASSE[etat]]);
+    142|     expect(marques(b)).toEqual([CLASSE[etat], CLASSE[etat], CLASSE[eta…
+       |                        ^
+    143|   });
+    144| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-4 — la grille de le choix de date (grille seule, `show="month"`, compacte) : une marque par créneau > un jour à UN seul créneau : une marque, la case à sa couleur
+AssertionError: expected [] to deeply equal [ 'is-requested' ]
+
+- Expected
++ Received
+
+- [
+-   "is-requested",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:161:24
+    159|     monterGrille(props);
+    160|     const b = await jourAttendu("2026-08-23");
+    161|     expect(marques(b)).toEqual(["is-requested"]);
+       |                        ^
+    162|     expect(classesDeCase(b)).toEqual(["is-requested"]);
+    163|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > le texte pour lecteur d'écran nomme CHAQUE créneau et son état, séparés ; le bouton se lit « numéro, créneau : état, … »
+AssertionError: expected 'Réservé' to be '(séparateur absent)(modèle « créneau …' // Object.is equality
+
+Expected: "(séparateur absent)(modèle « créneau : état » absent)(séparateur absent)(modèle « créneau : état » absent)(séparateur absent)(modèle « créneau : état » absent)"
+Received: "Réservé"
+
+ ❯ src/venues/calendar-marks.test.tsx:170:29
+    168|     monterGrille();
+    169|     const b = await jourAttendu("2026-08-15");
+    170|     expect(texteLecteur(b)).toBe(texteAttendu("2026-08-15"));
+       |                             ^
+    171|     expect(b.textContent).toBe(`15${texteAttendu("2026-08-15")}`);
+    172|     expect(texteAttendu("2026-08-15")).toContain("Soirée");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > un jour uniforme se lit lui aussi créneau par créneau
+AssertionError: expected 'Bloqué' to be '(séparateur absent)(modèle « créneau …' // Object.is equality
+
+Expected: "(séparateur absent)(modèle « créneau : état » absent)(séparateur absent)(modèle « créneau : état » absent)(séparateur absent)(modèle « créneau : état » absent)"
+Received: "Bloqué"
+
+ ❯ src/venues/calendar-marks.test.tsx:179:29
+    177|     monterGrille();
+    178|     const b = await jourAttendu("2026-08-18");
+    179|     expect(texteLecteur(b)).toBe(texteAttendu("2026-08-18"));
+       |                             ^
+    180|   });
+    181| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > en arabe : les noms arabes des créneaux, le modèle et le séparateur du catalogue arabe
+AssertionError: expected 'محجوب' to be '(séparateur absent)(modèle « créneau …' // Object.is equality
+
+Expected: "(séparateur absent)(modèle « créneau : état » absent)(séparateur absent)(modèle « créneau : état » absent)(séparateur absent)(modèle « créneau : état » absent)"
+Received: "محجوب"
+
+ ❯ src/venues/calendar-marks.test.tsx:186:29
+    184|     monterGrille();
+    185|     const b = await jourAttendu("2026-08-19");
+    186|     expect(texteLecteur(b)).toBe(texteAttendu("2026-08-19", JOURNEES, …
+       |                             ^
+    187|     expect(texteLecteur(b)).toContain("صباح");
+    188|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ R-3 — la couleur ne parle jamais seule > les marques sont DÉCORATIVES : la rangée est `aria-hidden`, et aucune marque ne porte de texte
+AssertionError: la rangée des marques est absente: expected null not to be null
+ ❯ elementPresent src/test-support/native-presence.ts:15:31
+     13| export function elementPresent<T extends Element>(requete: () => T | n…
+     14|   const trouve = requete();
+     15|   expect(trouve, message).not.toBeNull();
+       |                               ^
+     16|   return trouve as T;
+     17| }
+ ❯ src/venues/calendar-marks.test.tsx:193:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ le choix de date de « Nouvelle réservation » : la même grille, les mêmes marques > au parcours, un jour en partie réservé porte ses marques et reste clair
+AssertionError: expected [] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+- [
+-   "is-available",
+-   "is-available",
+-   "is-booked",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:248:24
+    246|     fireEvent.click(elementPresent(() => screen.queryByRole("button", …
+    247|     const b = await jourAttendu("2026-08-15");
+    248|     expect(marques(b)).toEqual(["is-available", "is-available", "is-bo…
+       |                        ^
+    249|     expect(classesDeCase(b)).toEqual(["is-mixed"]);
+    250|     expect(texteLecteur(b)).toBe(texteAttendu("2026-08-15"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/27]⎯
+
+ FAIL  src/venues/calendar-marks.test.tsx > ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78) > le jour en partie réservé… libre, bloqué depuis le Calendrier : la réponse relue rend les marques bloquées, la case bloquée
+AssertionError: expected [] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+- [
+-   "is-available",
+-   "is-available",
+-   "is-available",
+- ]
++ []
+
+ ❯ src/venues/calendar-marks.test.tsx:269:28
+    267|     monterApplication({ role: "MANAGER", route: "/calendrier", venues …
+    268|     const avant = await jourAttendu("2026-08-16");
+    269|     expect(marques(avant)).toEqual(["is-available", "is-available", "i…
+       |                            ^
+    270|     fireEvent.click(avant);
+    271|     fireEvent.click(await elementAttendu(() => screen.queryByRole("but…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/27]⎯
+
+ FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > la rangée des marques passe à la ligne : le nombre de créneaux d'une salle n'a pas de borne
+AssertionError: règle .cal-marks: expected undefined to be defined
+ ❯ src/venues/calendar-style.test.ts:172:40
+    170|   it("la rangée des marques passe à la ligne : le nombre de créneaux d…
+    171|     const rangee = regle(".cal-marks");
+    172|     expect(rangee, "règle .cal-marks").toBeDefined();
+       |                                        ^
+    173|     expect(rangee?.corps).toMatch(/display:\s*flex/);
+    174|     expect(rangee?.corps).toMatch(/flex-wrap:\s*wrap/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/27]⎯
+
+ FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > une marque ne redéfinit AUCUNE couleur de remplissage : les couleurs sont celles de la légende, par construction
+AssertionError: règle .cal-marks > .cal-chip: expected undefined to be defined
+ ❯ src/venues/calendar-style.test.ts:179:52
+    177|   it("une marque ne redéfinit AUCUNE couleur de remplissage : les coul…
+    178|     const marque = regle(".cal-marks > .cal-chip");
+    179|     expect(marque, "règle .cal-marks > .cal-chip").toBeDefined();
+       |                                                    ^
+    180|     expect(marque?.corps).not.toMatch(/background/);
+    181|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/27]⎯
+
+ FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > chaque marque porte un CONTOUR qui se voit sur les quatre remplissages (au moins 3:1), en clair et en sombre
+AssertionError: le contour d'une marque doit être un jeton: expected null not to be null
+ ❯ src/venues/calendar-style.test.ts:186:66
+    184|     const marque = regle(".cal-marks > .cal-chip");
+    185|     const lu = /border-color:\s*var\((--[\w-]+)\)/.exec(marque?.corps …
+    186|     expect(lu, "le contour d'une marque doit être un jeton").not.toBeN…
+       |                                                                  ^
+    187|     const nom = (lu as RegExpExecArray)[1] as string;
+    188|     for (const theme of THEMES) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/27]⎯
+
+ FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > une case MIXTE un vendredi ou un samedi garde la teinte CLAIRE du week-end libre, par une règle plus spécifique que la règle partagée
+AssertionError: règle week-end mixte: expected undefined to be defined
+ ❯ src/venues/calendar-style.test.ts:198:43
+    196|   it("une case MIXTE un vendredi ou un samedi garde la teinte CLAIRE d…
+    197|     const mixte = regle(".cal-cell.is-weekend .cal-day.is-mixed");
+    198|     expect(mixte, "règle week-end mixte").toBeDefined();
+       |                                           ^
+    199|     expect(mixte?.corps).toMatch(/background:\s*var\(--cal-weekend\)/);
+    200|     const partagee = regles(PARTAGE).find((r) => r.selecteur === ".cal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/27]⎯
+
+ FAIL  src/venues/calendar-style.test.ts > Rang 66 — les marques des créneaux dans la case, et la case mixte > aucune propriété PHYSIQUE dans ces règles (la moitié du public lit de droite à gauche)
+AssertionError: expected '(absente);(absente);(absente)' not to contain '(absente)'
+
+Expected: "(absente)"
+Received: "(absente);(absente);(absente)"
+
+ ❯ src/venues/calendar-style.test.ts:206:23
+    204|   it("aucune propriété PHYSIQUE dans ces règles (la moitié du public l…
+    205|     const corps = [".cal-marks", ".cal-marks > .cal-chip", ".cal-cell.…
+    206|     expect(corps).not.toContain("(absente)");
+       |                       ^
+    207|     expect(corps).not.toMatch(/(^|[;{\s-])(left|right|width|height|mar…
+    208|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/27]⎯
+

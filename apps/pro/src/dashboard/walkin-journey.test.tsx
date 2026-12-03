@@ -533,7 +533,9 @@ describe("Date et créneau sont DEUX écrans", () => {
     await setup();
     await repondreClient();
     await waitFor(() => expect(grilleDuMois()).not.toBeNull());
-    expect(screen.queryByRole("button", { name: /Soirée/ })).toBeNull();
+    // ⚠ Rang 66 (D364) — le motif porte sur un bouton de CRÉNEAU (son nom COMMENCE par celui du créneau) : depuis que chaque case de la grille nomme ses créneaux au lecteur d'écran, un bouton de JOUR
+    // (qui commence par son numéro) contient lui aussi « Soirée ». L'intention est inchangée : aucun bouton de créneau à l'étape date.
+    expect(screen.queryByRole("button", { name: /^Soirée/ })).toBeNull();
   });
 
   it("⚠ l'étape créneau montre les créneaux, PAS la grille du mois", async () => {
