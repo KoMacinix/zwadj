@@ -102,6 +102,13 @@ export function civilDayStartMs(date: CivilDate): number {
   return civilUtcMs(date) - OFFSET_MS;
 }
 
+/** Cet instant est-il un minuit PILE à Alger ? Arithmétique pure sur le décalage
+ *  fixe (D48) : le fuseau du serveur n'intervient jamais — `getHours()` le
+ *  laisserait décider en silence (D365, R-3). */
+export function isCivilMidnight(ms: number): boolean {
+  return (ms + OFFSET_MS) % DAY_MS === 0;
+}
+
 /** Clé de comparaison d'un férié, construite avec les getters UTC : la colonne
  *  est une `@db.Date`, donc un instant à minuit UTC. */
 export function holidayKey(date: Date): string {

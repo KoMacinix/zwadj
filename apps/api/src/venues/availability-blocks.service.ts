@@ -8,6 +8,8 @@
 // conflit bloc ↔ réservation, lui, ne PEUT pas l'être. On le vérifie donc dans
 // la transaction, sous verrou `SELECT … FOR UPDATE` de la ligne `venues` — le
 // même verrou que prendra l'acceptation d'une réservation (Flux B ultérieur).
+// Ce qu'un blocage ferme est jugé par `blockCloses` (moteur), comme à
+// l'affichage et à l'acceptation (D365).
 // Les deux écritures d'une même salle se sérialisent ainsi l'une l'autre, et la
 // fenêtre entre le test et l'insertion se referme.
 //
@@ -22,6 +24,7 @@ import {
   type AvailabilityWindowQueryInput
 } from "@zwadj/types";
 import { PrismaService } from "../prisma/prisma.service";
+import { blockCloses } from "./availability-engine";
 import {
   civilDateTimeToMs,
   civilDayStartMs,
@@ -115,16 +118,21 @@ export class AvailabilityBlocksService {
       // colonne. Le cast fonctionnerait aussi ; on écrit la forme simple.
       await tx.$queryRaw`SELECT id FROM venues WHERE id = ${venueId} FOR UPDATE`;
 
-      const clash = await tx.booking.findFirst({
+      // D365 — le RECOUVREMENT n'est qu'un pré-filtre (une réservation qui
+      // commence dans le blocage le recouvre forcément) ; la règle juge TOUS les
+      // candidats : sur une journée entière, la soirée de la veille recouvre sans
+      // compter, et n'en prendre qu'un pourrait cacher celui qui compte.
+      const candidates = await tx.booking.findMany({
         where: {
           venueId,
           status: { in: [...HARD_BOOKING_STATUSES] },
           startsAt: { lt: blockedUntil },
           endsAt: { gt: blockedFrom }
         },
-        select: { id: true }
+        select: { startsAt: true, endsAt: true }
       });
-      if (clash) {
+      const block = { startMs: blockedFrom.getTime(), endMs: blockedUntil.getTime() };
+      if (candidates.some((booking) => blockCloses(block, { startMs: booking.startsAt.getTime(), endMs: booking.endsAt.getTime() }))) {
         throw new ConflictException({
           code: VenueErrorCode.AVAILABILITY_BLOCK_CONFLICT,
           message: "venue.errors.blockConflict"

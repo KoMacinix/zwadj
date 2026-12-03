@@ -88,18 +88,21 @@ interface BlockRange {
   endsAt: string;
 }
 
-/** Où finit la date : la fin de la journée civile, ou — si un créneau actif finit plus tard (une soirée de 20:00 à 02:00 finit à 1560 minutes) — la fin de ce créneau, jusqu'à 48 h. Le blocage de la journée SUIVANTE
- *  recouvre alors la fin de cette soirée : il TOUCHE la date. `lastEndMinutes` : la plus tardive des fins de créneau, en minutes depuis minuit de la date (0 sans créneau). */
+/** Où finit la date : la fin de la journée civile, ou — si un créneau actif finit plus tard (une soirée de 20:00 à 02:00 finit à 1560 minutes) — la fin de ce créneau, jusqu'à 48 h. Un blocage À DES HEURES de cette nuit-là
+ *  TOUCHE alors la date ; la journée entière SUIVANTE, non (D365 : elle ne ferme que ce qui commence ce jour-là). `lastEndMinutes` : la plus tardive des fins de créneau, en minutes depuis minuit de la date (0 sans créneau). */
 export function dayEnvelopeEnd(date: string, lastEndMinutes: number): string {
   const minutes = Math.max(1440, Math.trunc(lastEndMinutes));
   return civilDateTime(addDaysCivil(date, Math.floor(minutes / 1440)), formatWallClock(minutes));
 }
 
-/** Les blocages qui recouvrent l'ENVELOPPE de la date (de minuit à `dayEnvelopeEnd`), dans l'ordre reçu. */
+/** Les blocages qui TOUCHENT la date, dans l'ordre reçu : ceux qui recouvrent son ENVELOPPE (de minuit à `dayEnvelopeEnd`) — et, pour une période de JOURNÉES ENTIÈRES, seulement si la date est l'une de ses journées
+ *  (D365 : la journée du lendemain ne ferme pas la soirée, la lister sous la date offrirait de lever le LENDEMAIN). La forme est celle que `isWholeDays` relit déjà. */
 export function blocksTouchingDay<T extends BlockRange>(blocks: readonly T[], date: string, lastEndMinutes: number): T[] {
   const start = civilDateTime(date, "00:00");
   const end = dayEnvelopeEnd(date, lastEndMinutes);
-  return blocks.filter((block) => block.startsAt < end && block.endsAt > start);
+  return blocks
+    .filter((block) => block.startsAt < end && block.endsAt > start)
+    .filter((block) => !isWholeDays(block.startsAt, block.endsAt) || block.startsAt <= start);
 }
 
 /** Ce blocage couvre-t-il la journée civile ENTIÈRE (de minuit à minuit, bornes comprises) ? */

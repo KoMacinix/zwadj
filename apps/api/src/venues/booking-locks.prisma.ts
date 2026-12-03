@@ -17,10 +17,15 @@
 // déplacé par S5b. Elle est conditionnée au statut source (audit SOLID 09/09 ·
 // F1) — un refus ou une annulation commité pendant l'acceptation n'est plus
 // écrasé. L'ordre des refus, lui, n'a pas bougé : statut, blocage, `EXCLUDE`.
+//
+// ⛔ ET DEPUIS LE RANG 67 (D365) : ce qu'un blocage ferme n'est plus « ce qu'il
+// recouvre » mais ce que dit `blockCloses` (moteur) — une journée entière ne
+// vise que ce qui COMMENCE ce jour-là. Même verrou, même ordre des refus.
 import { Injectable } from "@nestjs/common";
 import type { BookingStatus } from "@zwadj/types";
 import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
+import { blockCloses } from "./availability-engine";
 import {
   BOOKING_SELECT,
   type AcceptOutcome,
@@ -102,14 +107,20 @@ export class PrismaBookingLocks implements BookingLocks {
       // Conflit avec un BLOCAGE. Une EXCLUDE ne traverse pas deux tables : ce
       // contrôle-là DOIT être applicatif, et il est correct parce qu'il est
       // sous verrou.
-      const block = await tx.availabilityBlock.findFirst({
+      //
+      // D365 — le recouvrement pré-filtre, la règle juge TOUS les candidats : la
+      // journée du lendemain recouvre une soirée qui franchit minuit sans la
+      // fermer, et un blocage à des heures, à côté d'elle, la ferme.
+      const candidates = await tx.availabilityBlock.findMany({
         where: {
           venueId: input.venueId,
           blockedFrom: { lt: input.endsAt },
           blockedUntil: { gt: input.startsAt }
         },
-        select: { id: true }
+        select: { blockedFrom: true, blockedUntil: true }
       });
+      const window = { startMs: input.startsAt.getTime(), endMs: input.endsAt.getTime() };
+      const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));
       if (block) return { outcome: "BLOCKED_PERIOD" };
 
       try {

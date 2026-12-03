@@ -54,8 +54,9 @@ export class AvailabilityBlocksController {
   @ApiBadRequestResponse({ description: "Date-heure irréelle, ou endsAt ≤ startsAt." })
   @ApiConflictResponse({
     description:
-      "AVAILABILITY_BLOCK_CONFLICT : la plage recouvre une réservation ACCEPTED/CONFIRMED. Une demande PENDING, " +
-      "elle, ne s'y oppose pas — elle ne verrouille rien."
+      "AVAILABILITY_BLOCK_CONFLICT : le blocage ferme une réservation ACCEPTED/CONFIRMED — journées entières " +
+      "(00:00 → 00:00, heure d'Alger) : une réservation qui COMMENCE l'un de ces jours ; à des heures : une réservation " +
+      "recouverte. Une demande PENDING, elle, ne s'y oppose pas — elle ne verrouille rien."
   })
   create(
     @CurrentUser() user: AuthenticatedUser,

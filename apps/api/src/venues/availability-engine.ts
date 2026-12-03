@@ -10,7 +10,8 @@
 // une réservation de la nuit suivante.
 //
 // ── Ce qui rend une case indisponible, par ordre de gravité ─────────────────
-//   BLOCKED   : le pro a fermé la plage (congés, travaux) ;
+//   BLOCKED   : le pro a fermé la plage (congés, travaux) — voir `blockCloses` :
+//               une JOURNÉE entière ferme ce qui COMMENCE ce jour-là (D365) ;
 //   BOOKED    : réservation ACCEPTED ou CONFIRMED — verrou dur, doublé en base
 //               par `bookings_no_overlap_accepted_confirmed` (EXCLUDE gist) ;
 //   REQUESTED : une demande PENDING existe. Elle ne verrouille RIEN (deux
@@ -18,6 +19,7 @@
 //               le DIT : laisser croire à une case libre puis annoncer un
 //               concurrent au moment du devis est la pire des surprises ;
 //   AVAILABLE : rien de tout cela.
+import { isCivilMidnight } from "./availability-time";
 import type { PricingRuleLike, CalendarDay } from "./pricing-engine";
 import { resolveSlotPrice } from "./pricing-engine";
 
@@ -74,6 +76,27 @@ const MINUTE_MS = 60_000;
  *  une fête qui finit à 18h et une autre qui commence à 18h coexistent. */
 export function intervalsOverlap(a: Interval, b: Interval): boolean {
   return a.startMs < b.endMs && b.startMs < a.endMs;
+}
+
+/** Un blocage de JOURNÉES ENTIÈRES, reconnu PAR SA FORME (D365, R-3) : il
+ *  commence à 00:00 et finit à 00:00, heure d'Alger — d'un jour SUIVANT, ce que
+ *  le CHECK `availability_blocks_range_valid` garantit. C'est exactement ce
+ *  qu'envoient « Bloquer cette date » et « Journées entières ». */
+function isWholeDayBlock(block: Interval): boolean {
+  return isCivilMidnight(block.startMs) && isCivilMidnight(block.endMs);
+}
+
+/** LA règle d'un blocage, UNE seule copie pour ses trois juges (D365) : le
+ *  moteur, la pose d'un blocage et l'acceptation d'une demande.
+ *
+ *  · journées entières : il ferme ce qui COMMENCE l'un de ces jours — la soirée
+ *    du 12 (20:00 → 02:00) appartient au 12, comme une nuit d'hôtel au jour
+ *    d'arrivée ; bloquer le 13 ne la ferme pas ;
+ *  · à des heures : il ferme ce qu'il RECOUVRE (une fermeture à partir de
+ *    minuit, des travaux, se dit ainsi). */
+export function blockCloses(block: Interval, window: Interval): boolean {
+  if (isWholeDayBlock(block)) return window.startMs >= block.startMs && window.startMs < block.endMs;
+  return intervalsOverlap(window, block);
 }
 
 function worst(a: SlotAvailabilityStatus, b: SlotAvailabilityStatus): SlotAvailabilityStatus {
@@ -152,7 +175,7 @@ export function computeDaySlotStatuses<S extends SlotForStatus>(params: {
     };
 
     let status: SlotAvailabilityStatus = "AVAILABLE";
-    if (blocks.some((block) => intervalsOverlap(window, block))) {
+    if (blocks.some((block) => blockCloses(block, window))) {
       status = "BLOCKED";
     }
     for (const booking of bookings) {
