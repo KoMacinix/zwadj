@@ -1,0 +1,350 @@
+# D360 — pièce « D365 mesure d'apres le code (S0, M0 a M3, M7) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 350 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 55104 octets, sha256 40e9a4791586b1bfc58471c669b0e256319bb4d3f1b122c9038d506c236426fc.
+⛔ PIÈCE MASQUÉE — D365 mesure d'apres le code (S0, M0 a M3, M7). La sortie brute porte 2 occurrence(s) de 2 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 54355 octets, sha256 4baa6ba825eccaab87eb61832f467802c7a382246bc06f2b6d3c263489f11234. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# commande : pnpm --filter @zwadj/e2e exec playwright test --config ../docs/preuves/D365/mesures/pieces/playwright.mesure.config.ts
+# HEAD : cdaf846bc8c62c827097ac17fde972288c7fd9e0
+# début : 03/12/2026 17:15:12
+[WebServer] [17:15:42.563] INFO (20844): Starting Nest application... {"context":"NestFactory"}
+[WebServer] [17:15:42.564] INFO (20844): ConfigModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.564] INFO (20844): ConfigHostModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.564] INFO (20844): ThrottlerModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.564] INFO (20844): ConfigModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.564] INFO (20844): LoggerModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.564] INFO (20844): PrismaModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.564] INFO (20844): EmailModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.564] INFO (20844): WhatsAppModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): HealthModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): JwtModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): MediaModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): PaymentsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): AppModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): ReferentialsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): DocumentsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): ProClientsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): StaffModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): AuthModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): AccountModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] INFO (20844): VenuesModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [17:15:42.565] WARN (20844): Unsupported route path: "/api/v1/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requires the use of named parameters. For example, instead of using a route like /users/* to capture all routes starting with "/users", you should use /users/*path. For more details, refer to the migration guide. Attempting to auto-convert... {"context":"LegacyRouteConverter"}
+[WebServer] [17:15:42.565] WARN (20844): Unsupported route path: "/api/v1/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requires the use of named parameters. For example, instead of using a route like /users/* to capture all routes starting with "/users", you should use /users/*path. For more details, refer to the migration guide. Attempting to auto-convert... {"context":"LegacyRouteConverter"}
+[WebServer] [17:15:42.565] INFO (20844): AuthController {/api/v1/auth}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/register, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/verify-email/:token, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/resend-verification, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/login, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/google, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/me, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/forgot-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/reset-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/refresh, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/logout, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): AccountController {/api/v1/me}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/me/profile, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/me/change-email, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/me/change-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/me/deletion-request, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/me/deletion-request, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/me/deletion-request/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): AccountPublicController {/api/v1/auth}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/auth/confirm-email-change/:token, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): AccountAdminController {/api/v1/admin/deletion-requests}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/admin/deletion-requests, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.565] INFO (20844): Mapped {/api/v1/admin/deletion-requests/:id/approve, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/admin/deletion-requests/:id/reject, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): HealthController {/api/v1/health}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/health, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): MediaController {/api/v1/media}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/media/:key, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): ReferentialsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/wilayas, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/amenities, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venue-styles, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): VenuesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/pro/venues, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/pro/venues/:id, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/pro/venues/:id/publication, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): VenueMediaController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/photos, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/photos/order, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/photos/:photoId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/photos/:photoId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/virtual-tour, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): SlotTemplatesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/slot-templates, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/slot-templates/:slotId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/slot-templates/:slotId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): PricingRulesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules/:ruleId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules/:ruleId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): VenuesAdminController {/api/v1/admin/venues}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/admin/venues/pending-publication, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/admin/venues/:id, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/admin/venues/:id/publish, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/admin/venues/:id/reject, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/admin/venues/:id/commission-rate, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): VenuesPublicController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:slug, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): VenueMapController {/api/v1/venue-map}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venue-map, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): AvailabilityController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:slug/availability, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): AvailabilityProController {/api/v1/pro/venues}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/pro/venues/:id/availability, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): AvailabilityBlocksController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/pro/venues/:id/availability-blocks, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/availability-blocks, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/availability-blocks/:blockId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): VisitAvailabilitiesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/pro/venues/:id/visit-availabilities, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/visit-availabilities, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/visit-availabilities/:availabilityId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.566] INFO (20844): Mapped {/api/v1/venues/:id/visit-availabilities/:availabilityId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): VisitSlotsController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/venues/:slug/visit-slots, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): VisitBookingsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/venues/:slug/visit-bookings, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/me/visit-bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/visit-bookings/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/venues/:id/visit-bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/venues/:id/visit-bookings/:bookingId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): BookingsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/venues/:slug/bookings, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/me/bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/bookings/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): BookingsProController {/api/v1/pro}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/venues/:id/bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/bookings/:id/accept, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/bookings/:id/decline, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/bookings/:id/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): ServicesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/venues/:id/services, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/venues/:id/services, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/services/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/services/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): QuotesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/venues/:id/quotes, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/venues/:id/quotes/conversion, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/venues/:id/quotes, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/quotes/:id/deliver, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/quotes/:id/revise, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/quotes/:id/convert, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/quotes/:id/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/quotes/:id/promote, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/quotes/:id/client-name, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): QuoteDocumentController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/quotes/:id/document, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): ProClientsController {/api/v1/pro/clients}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/clients/lookup, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/clients, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/clients/:id/names, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/clients/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): StaffSessionController {/api/v1/pro/staff}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/activate, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/login, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/pin-login, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/session, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/logout, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/password, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): StaffMembersController {/api/v1/pro/staff/members}: {"context":"RoutesResolver"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/members, GET} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/members, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/members/:id/reset-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Mapped {/api/v1/pro/staff/members/:id/disable, POST} route {"context":"RouterExplorer"}
+[WebServer] [17:15:42.567] INFO (20844): Nest application successfully started {"context":"NestApplication"}
+[WebServer] [17:15:43.364] INFO (20844): request completed {"req":{"id":1,"method":"GET","url":"/api/v1/health","query":{},"params":{"path":["health"]},"headers":{"accept":"*/*","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":63440},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","content-type":"application/json; charset=utf-8","content-length":"64","etag":"W/\"40-8Wfzmr/OjgxUL8eStZnNzqnSpR4\""}},"responseTime":67}
+[WebServer] [17:15:59.642] INFO (20844): request completed {"req":{"id":2,"method":"GET","url":"/api/v1/venues?sort=recent&pageSize=6","query":{"sort":"recent","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63460},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2604","etag":"W/\"a2c-mFhFUYLt5Bl/JwibNfKLM6phdGY\""}},"responseTime":137}
+[WebServer] [17:15:59.643] INFO (20844): request completed {"req":{"id":3,"method":"GET","url":"/api/v1/venues?sort=price_asc&pageSize=6","query":{"sort":"price_asc","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":63461},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2604","etag":"W/\"a2c-dMB8qbhSPHnw1thXy6Og4ecJhVE\""}},"responseTime":41}
+
+> @zwadj/api@0.0.0 prisma:migrate C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> prisma migrate deploy
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "zwadj_e2e", schema "public" at "localhost:5432"
+
+33 migrations found in prisma/migrations
+
+Applying migration `20260707000000_init`
+Applying migration `20260707000001_booking_constraints`
+Applying migration `20260717120000_refresh_token_persistent`
+Applying migration `20260718150000_user_google_oauth`
+Applying migration `20260720120000_city_natural_key`
+Applying migration `20260720140000_venue_status_lifecycle`
+Applying migration `20260720160000_venue_cashback_public_read`
+Applying migration `20260722090000_venue_media_tour`
+Applying migration `20260723090000_venue_drop_capacity_min`
+Applying migration `20260723120000_account_profile_email_change`
+Applying migration `20260723120100_account_deletion_request`
+Applying migration `20260726100000_a6a_matterport_replace_360_tour`
+Applying migration `20260727120000_slot_template_base_price`
+Applying migration `20260727130000_pricing_rule_per_slot`
+Applying migration `20260729000000_visits_exclusive_and_pro_channels`
+Applying migration `20260730000000_visit_booking_contact_phone`
+Applying migration `20260730120000_venue_styles_and_ceremony_type`
+Applying migration `20260802120000_booking_request_and_deposit_policy`
+Applying migration `20260802140000_quote_lifecycle`
+Applying migration `20260804120000_refresh_token_rotation_grace`
+Applying migration `20260814120000_quote_sent_via`
+Applying migration `20260814140000_quote_delivery_switch`
+Applying migration `20260815120000_quote_drop_valid_until`
+Applying migration `20260821000000_quote_status_cancelled`
+Applying migration `20260821000100_quote_cancel_without_delivery`
+Applying migration `20260824120000_payment_one_pending_per_booking`
+Applying migration `20260909120000_booking_quote_total_coherent`
+Applying migration `20261015100000_venue_number`
+Applying migration `20261015100100_quote_reference`
+Applying migration `20261022120000_pro_client_records`
+Applying migration `20261024100000_booking_contact_phone_optional`
+Applying migration `20261028100000_quote_unofficial_draft`
+Applying migration `20261104170000_staff_layer`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260707000000_init/
+    └─ migration.sql
+  └─ 20260707000001_booking_constraints/
+    └─ migration.sql
+  └─ 20260717120000_refresh_token_persistent/
+    └─ migration.sql
+  └─ 20260718150000_user_google_oauth/
+    └─ migration.sql
+  └─ 20260720120000_city_natural_key/
+    └─ migration.sql
+  └─ 20260720140000_venue_status_lifecycle/
+    └─ migration.sql
+  └─ 20260720160000_venue_cashback_public_read/
+    └─ migration.sql
+  └─ 20260722090000_venue_media_tour/
+    └─ migration.sql
+  └─ 20260723090000_venue_drop_capacity_min/
+    └─ migration.sql
+  └─ 20260723120000_account_profile_email_change/
+    └─ migration.sql
+  └─ 20260723120100_account_deletion_request/
+    └─ migration.sql
+  └─ 20260726100000_a6a_matterport_replace_360_tour/
+    └─ migration.sql
+  └─ 20260727120000_slot_template_base_price/
+    └─ migration.sql
+  └─ 20260727130000_pricing_rule_per_slot/
+    └─ migration.sql
+  └─ 20260729000000_visits_exclusive_and_pro_channels/
+    └─ migration.sql
+  └─ 20260730000000_visit_booking_contact_phone/
+    └─ migration.sql
+  └─ 20260730120000_venue_styles_and_ceremony_type/
+    └─ migration.sql
+  └─ 20260802120000_booking_request_and_deposit_policy/
+    └─ migration.sql
+  └─ 20260802140000_quote_lifecycle/
+    └─ migration.sql
+  └─ 20260804120000_refresh_token_rotation_grace/
+    └─ migration.sql
+  └─ 20260814120000_quote_sent_via/
+    └─ migration.sql
+  └─ 20260814140000_quote_delivery_switch/
+    └─ migration.sql
+  └─ 20260815120000_quote_drop_valid_until/
+    └─ migration.sql
+  └─ 20260821000000_quote_status_cancelled/
+    └─ migration.sql
+  └─ 20260821000100_quote_cancel_without_delivery/
+    └─ migration.sql
+  └─ 20260824120000_payment_one_pending_per_booking/
+    └─ migration.sql
+  └─ 20260909120000_booking_quote_total_coherent/
+    └─ migration.sql
+  └─ 20261015100000_venue_number/
+    └─ migration.sql
+  └─ 20261015100100_quote_reference/
+    └─ migration.sql
+  └─ 20261022120000_pro_client_records/
+    └─ migration.sql
+  └─ 20261024100000_booking_contact_phone_optional/
+    └─ migration.sql
+  └─ 20261028100000_quote_unofficial_draft/
+    └─ migration.sql
+  └─ 20261104170000_staff_layer/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+Running 1 test using 1 worker
+
+(node:18252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20844) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+[WebServer] (Use `node --trace-deprecation ...` to show where the warning was created)
+[WebServer] [17:16:17.440] INFO (20844): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:5273/auth/verification-email?token=<jeton masqué #1 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":4,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":51178},"context":"EmailDev","to":"e2e-700cba88-7703-4d8f-96f1-b2e22787a1b6@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+[WebServer] [17:16:17.442] INFO (20844): request completed {"req":{"id":4,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":51178},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"143","etag":"W/\"8f-Nss8PKrTaLHnJHU8fXEyUMFP8D8\""}},"responseTime":180}
+[WebServer] [17:16:17.674] INFO (20844): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:3100/fr/auth/verification-email?token=<jeton masqué #2 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":5,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"142"},"remoteAddress":"::1","remotePort":51181},"context":"EmailDev","to":"e2e-9f1352c4-30ab-427d-8a4b-a572f827473e@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+[WebServer] [17:16:17.675] INFO (20844): request completed {"req":{"id":5,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"142"},"remoteAddress":"::1","remotePort":51181},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9998","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"146","etag":"W/\"92-GIKHIHnKmUKAmBVd16INe3y4BhU\""}},"responseTime":136}
+[WebServer] [17:16:17.964] INFO (20844): request completed {"req":{"id":6,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":51184},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-9UN7v1hq/QHPbtXOL94UlG3eR1M\""}},"responseTime":151}
+[WebServer] [17:16:18.103] INFO (20844): request completed {"req":{"id":7,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":51185},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9998","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"497","etag":"W/\"1f1-q2gxWlrcNPq1wcqSULpCI5uj4V0\""}},"responseTime":132}
+[WebServer] [17:16:18.159] INFO (20844): request completed {"req":{"id":8,"method":"POST","url":"/api/v1/venues","query":{},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"170"},"remoteAddress":"::1","remotePort":51186},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"669","etag":"W/\"29d-SboS9EsOXqV4x9BCSyV18lm41qY\""}},"responseTime":46}
+[WebServer] [17:16:18.208] INFO (20844): request completed {"req":{"id":9,"method":"POST","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/slot-templates","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","slot-templates"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"104"},"remoteAddress":"::1","remotePort":51187},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"221","etag":"W/\"dd-KswzB3mxVSBDm7PoPkA+YpBFqOg\""}},"responseTime":40}
+[WebServer] [17:16:18.258] INFO (20844): request completed {"req":{"id":10,"method":"POST","url":"/api/v1/admin/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/publish","query":{},"params":{"path":["admin","venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","publish"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"0"},"remoteAddress":"::1","remotePort":51188},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"938","etag":"W/\"3aa-UYM5oRiN9qpb7jCgD/xzVM51I0M\""}},"responseTime":44}
+[WebServer] [17:16:18.404] INFO (20844): request completed {"req":{"id":11,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":51189},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9997","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-gmE6zjx9PHdqGUgKSbLp44NaeSk\""}},"responseTime":141}
+[WebServer] [17:16:18.428] INFO (20844): request completed {"req":{"id":12,"method":"POST","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/slot-templates","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","slot-templates"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"99"},"remoteAddress":"::1","remotePort":51190},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"216","etag":"W/\"d8-eITWm1iHcdARSHl9SVFGcu+VBjQ\""}},"responseTime":17}
+[MESURE] D = 2026-12-15, D+1 = 2026-12-16, D+2 = 2026-12-17 ; salle MULTI_SLOT, Matin 10:00–15:00, Soirée 20:00–02:00
+[WebServer] [17:16:18.479] INFO (20844): request completed {"req":{"id":13,"method":"GET","url":"/api/v1/pro/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","query":{},"params":{"path":["pro","venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":51191},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"1110","etag":"W/\"456-xFLn+ehEjdSjIHwKVzUKQhxD6d0\""}},"responseTime":30}
+[WebServer] [17:16:18.544] INFO (20844): request completed {"req":{"id":14,"method":"POST","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/quotes","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","quotes"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"95"},"remoteAddress":"::1","remotePort":51195},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"632","etag":"W/\"278-1OWKd2ZdI+lSfJwES1EtWLe0+9k\""}},"responseTime":52}
+[WebServer] [17:16:18.624] INFO (20844): request completed {"req":{"id":15,"method":"POST","url":"/api/v1/quotes/01a23dfa-d565-77c8-932a-8a73f416ac5a/convert","query":{},"params":{"path":["quotes","01a23dfa-d565-77c8-932a-8a73f416ac5a","convert"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"112"},"remoteAddress":"::1","remotePort":51196},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"666","etag":"W/\"29a-D7vh2Bx0MBhNvw3kHVlY6W+0kP0\""}},"responseTime":70}
+[WebServer] [17:16:18.663] INFO (20844): request completed {"req":{"id":16,"method":"POST","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/quotes","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","quotes"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"95"},"remoteAddress":"::1","remotePort":51197},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"632","etag":"W/\"278-N7vbHMf0E+plgeyhYswsSBu+Qxk\""}},"responseTime":31}
+[WebServer] [17:16:18.694] INFO (20844): request completed {"req":{"id":17,"method":"POST","url":"/api/v1/quotes/01a23dfa-d5e9-707b-aa20-6ed267729ce6/convert","query":{},"params":{"path":["quotes","01a23dfa-d5e9-707b-aa20-6ed267729ce6","convert"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"111"},"remoteAddress":"::1","remotePort":51198},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"666","etag":"W/\"29a-EajqbfFVF5fMaU/GTlEv0LVfWaA\""}},"responseTime":23}
+[MESURE M0] mesuré : {"2026-12-15":"Matin=AVAILABLE, Soirée=REQUESTED","2026-12-16":"Matin=AVAILABLE, Soirée=AVAILABLE","2026-12-17":"Matin=AVAILABLE, Soirée=AVAILABLE"} · attendu : "tout disponible sauf la soirée de D « REQUESTED » (calibration)"
+[WebServer] [17:16:18.716] INFO (20844): request completed {"req":{"id":18,"method":"GET","url":"/api/v1/pro/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/availability?from=2026-12-15&to=2026-12-17","query":{"from":"2026-12-15","to":"2026-12-17"},"params":{"path":["pro","venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","availability"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":51199},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"1157","etag":"W/\"485-Df7rdaLsPmXALfdSIYaNgg2W/Lg\""}},"responseTime":16}
+[WebServer] [17:16:18.744] INFO (20844): request completed {"req":{"id":19,"method":"POST","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/availability-blocks","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","availability-blocks"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"59"},"remoteAddress":"::1","remotePort":51200},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"156","etag":"W/\"9c-PqXnf7VsPrW63cSMd7aySuO37Ho\""}},"responseTime":21}
+[MESURE S0] mesuré : {"blocUTC":"SET\n2026-12-15 23:00:00+00 | 2026-12-16 23:00:00+00","blocAlger":"2026-12-16 00:00:00 | 2026-12-17 00:00:00","soireeUTC":"SET\n2026-12-15 19:00:00+00 | 2026-12-16 01:00:00+00"} · attendu : "bloc : 2026-12-15 23:00 UTC → 2026-12-16 23:00 UTC, soit à Alger 2026-12-16 00:00 → 2026-12-17 00:00 ; soirée : 2026-12-15 19:00 UTC → 2026-12-16 01:00 UTC"
+[WebServer] [17:16:19.356] INFO (20844): request completed {"req":{"id":20,"method":"GET","url":"/api/v1/pro/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/availability?from=2026-12-15&to=2026-12-17","query":{"from":"2026-12-15","to":"2026-12-17"},"params":{"path":["pro","venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","availability"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":51201},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"1153","etag":"W/\"481-RAP5w2PBF7VxirkF454X9OjwKOU\""}},"responseTime":22}
+[MESURE M1] mesuré : {"creation":{"http":201,"corps":"(accepté)"},"pro":{"2026-12-15":"Matin=AVAILABLE, Soirée=REQUESTED","2026-12-16":"Matin=BLOCKED, Soirée=BLOCKED","2026-12-17":"Matin=AVAILABLE, Soirée=AVAILABLE"},"public":{"2026-12-15":"Matin=AVAILABLE, Soirée=REQUESTED","2026-12-16":"Matin=BLOCKED, Soirée=BLOCKED","2026-12-17":"Matin=AVAILABLE, Soirée=AVAILABLE"}} · attendu : "201 ; D : Soirée REQUESTED, Matin AVAILABLE ; D+1 : BLOCKED ; D+2 : AVAILABLE ; public = pro"
+[WebServer] [17:16:19.386] INFO (20844): request completed {"req":{"id":21,"method":"GET","url":"/api/v1/venues/salle-e2e-77e69ecc/availability?from=2026-12-15&to=2026-12-17","query":{"from":"2026-12-15","to":"2026-12-17"},"params":{"path":["venues","salle-e2e-77e69ecc","availability"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":51202},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"1153","etag":"W/\"481-RAP5w2PBF7VxirkF454X9OjwKOU\""}},"responseTime":17}
+[MESURE M2] mesuré : {"http":201,"corps":"(accepté)"} · attendu : "accepté (2xx)"
+[WebServer] [17:16:19.459] INFO (20844): request completed {"req":{"id":22,"method":"POST","url":"/api/v1/pro/bookings/01a23dfa-d5bd-7245-abf9-67457c95b1b6/accept","query":{},"params":{"path":["pro","bookings","01a23dfa-d5bd-7245-abf9-67457c95b1b6","accept"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"0"},"remoteAddress":"::1","remotePort":51203},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"663","etag":"W/\"297-yJp2RH7fMWEhAdpdK5OL5aXDc8I\""}},"responseTime":63}
+[WebServer] [17:16:19.496] INFO (20844): request completed {"req":{"id":23,"method":"DELETE","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/availability-blocks/01a23dfa-d63e-7104-90ab-dd722a2b4dfd","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","availability-blocks","01a23dfa-d63e-7104-90ab-dd722a2b4dfd"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":51204},"res":{"statusCode":204,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60"}},"responseTime":30}
+[WebServer] [17:16:19.524] INFO (20844): request completed {"req":{"id":24,"method":"POST","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/availability-blocks","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","availability-blocks"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"59"},"remoteAddress":"::1","remotePort":51205},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"156","etag":"W/\"9c-Ll7vC+F5twPvRxwHgLB35/ZpRvg\""}},"responseTime":19}
+[MESURE M3] mesuré : {"creation":{"http":201,"corps":"(accepté)"},"pro":{"2026-12-15":"Matin=AVAILABLE, Soirée=BOOKED","2026-12-16":"Matin=BLOCKED, Soirée=BLOCKED","2026-12-17":"Matin=AVAILABLE, Soirée=AVAILABLE"}} · attendu : "201 ; D : Soirée BOOKED, Matin AVAILABLE ; D+1 : BLOCKED"
+[WebServer] [17:16:19.544] INFO (20844): request completed {"req":{"id":25,"method":"GET","url":"/api/v1/pro/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/availability?from=2026-12-15&to=2026-12-17","query":{"from":"2026-12-15","to":"2026-12-17"},"params":{"path":["pro","venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","availability"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":51206},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"1150","etag":"W/\"47e-vwlI24g+MrID8+HgojqIDO6pEiw\""}},"responseTime":16}
+[WebServer] [17:16:19.567] INFO (20844): request completed {"req":{"id":26,"method":"DELETE","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/availability-blocks/01a23dfa-d94b-7e3f-8ae8-8aa9cc2f046a","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","availability-blocks","01a23dfa-d94b-7e3f-8ae8-8aa9cc2f046a"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":51207},"res":{"statusCode":204,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60"}},"responseTime":15}
+[MESURE M7] mesuré : {"http":409,"corps":"{\"statusCode\":409,\"message\":{\"code\":\"BOOKING_SLOT_TAKEN\",\"message\":\"booking.errors.slotTaken\"},\"path\":\"/api/v1/pro/bookings/01a23dfa-d609-758c-9177-0d57c4aa998e/accept\",\"timestamp\":\"2026-12-03T22:16:19.654Z\"}"} · attendu : "409 BOOKING_SLOT_TAKEN (l'EXCLUDE de la base)"
+[WebServer] [17:16:19.655] INFO (20844): request completed {"req":{"id":27,"method":"POST","url":"/api/v1/pro/bookings/01a23dfa-d609-758c-9177-0d57c4aa998e/accept","query":{},"params":{"path":["pro","bookings","01a23dfa-d609-758c-9177-0d57c4aa998e","accept"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"0"},"remoteAddress":"::1","remotePort":51208},"res":{"statusCode":409,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"208","etag":"W/\"d0-oZZ4jYhe9ehNxOqVoffbxqjtuTo\""}},"responseTime":78}
+[WebServer] [17:16:19.705] INFO (20844): request completed {"req":{"id":28,"method":"POST","url":"/api/v1/venues/01a23dfa-d3ef-7974-8ce5-f3509db5f1f3/availability-blocks","query":{},"params":{"path":["venues","01a23dfa-d3ef-7974-8ce5-f3509db5f1f3","availability-blocks"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"59"},"remoteAddress":"::1","remotePort":51209},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"156","etag":"W/\"9c-iloolpXs1x6BdkBkDuryLEO4qaU\""}},"responseTime":41}
+[MESURE M7 bis] mesuré : {"creation":{"http":201,"corps":"(accepté)"},"acceptation":{"http":409,"corps":"{\"statusCode\":409,\"message\":{\"code\":\"BOOKING_SLOT_TAKEN\",\"message\":\"booking.errors.slotTaken\"},\"path\":\"/api/v1/pro/bookings/01a23dfa-d609-758c-9177-0d57c4aa998e/accept\",\"timestamp\":\"2026-12-03T22:16:19.740Z\"}"}} · attendu : "après le code : blocage 201, acceptation 409 BOOKING_SLOT_TAKEN ; avant : blocage 409 (M3)"
+[WebServer] [17:16:19.741] INFO (20844): request completed {"req":{"id":29,"method":"POST","url":"/api/v1/pro/bookings/01a23dfa-d609-758c-9177-0d57c4aa998e/accept","query":{},"params":{"path":["pro","bookings","01a23dfa-d609-758c-9177-0d57c4aa998e","accept"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"0"},"remoteAddress":"::1","remotePort":51210},"res":{"statusCode":409,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"208","etag":"W/\"d0-OD7QM8tbGkhCrw9gomGhMFR5ZoE\""}},"responseTime":28}
+  ok 1 [chromium] › ..\docs\preuves\D365\mesures\pieces\regle-du-jour.mesure.ts:19:5 › D365 — le stockage des bornes, puis M1 à M3 et M7 avec l'attente nouvelle (2.6s)
+
+  1 passed (1.1m)
+# code de sortie : 0
+# fin : 03/12/2026 17:16:20
