@@ -130,3 +130,19 @@ docs/preuves/D366/rouges/avant-e2e.txt
 docs/preuves/D366/rouges/lecture-rouges.txt
 docs/preuves/D366/rouges/lecture-des-rouges.md
 ```
+
+**Extension 4** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) La spec `e2e/specs/r68-accepter-heure-ecran.e2e.ts` corrigée APRÈS ses rouges (la relecture de la liste efface le message d'un refus, LD-13) : la note de correction, les rouges de la spec corrigée contre le code d'avant et leur lecture, les passes avec le code avant et après la correction, la trace réseau, la copie d'écran (données de la base jetable) et les deux petits scripts. (b) Les deux fichiers CONDITIONNELS dont le commentaire devenait inexact existent : `apps/api/src/venues/availability-blocks.controller.ts` et `apps/api/src/venues/booking-locks.types.ts` (commentaire et description d'API seulement, aucun contrat).
+
+```
+apps/api/src/venues/availability-blocks.controller.ts
+apps/api/src/venues/booking-locks.types.ts
+docs/preuves/D366/corrections-tests-apres-rouges.txt
+docs/preuves/D366/rouges/avant-corrige-e2e.txt
+docs/preuves/D366/rouges/lecture-rouges-corrige.txt
+docs/preuves/D366/construction/apres-code-avant-correction-e2e.txt
+docs/preuves/D366/construction/apres-code-corrige-e2e.txt
+docs/preuves/D366/construction/e1-trace-reseau.txt
+docs/preuves/D366/construction/e1-ecran-apres-refus.png
+docs/preuves/D366/construction/lire-trace.py
+docs/preuves/D366/construction/corriger-r68.py
+```
