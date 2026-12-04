@@ -52,6 +52,20 @@ const contactADonner = (row: ProBookingDTO): string | null => reachableContact(r
  *  un de trop. */
 export type RequestScope = "all" | "open" | "locked";
 
+/** La partition ci-dessus, en UN endroit : l'affichage et l'oubli du message d'une demande la lisent tous les deux. */
+const inScope = (row: ProBookingDTO, show: RequestScope): boolean => show === "all" || LOCKING.has(row.status) === (show === "locked");
+
+/** Rang 69 (D367, LD-13) — l'échec d'un geste, PAR DEMANDE. On garde la CAUSE, traduite au rendu : la langue peut changer après le refus. */
+type Failures = ReadonlyMap<string, unknown>;
+
+const withoutFailure = (all: Failures, id: string): Failures => new Map([...all].filter(([key]) => key !== id));
+
+/** Ne garde que les messages des demandes à l'écran ; rend la MÊME carte quand rien ne part (pas de rendu de plus). */
+function onlyShown(all: Failures, shown: ReadonlySet<string>): Failures {
+  const kept = [...all].filter(([id]) => shown.has(id));
+  return kept.length === all.size ? all : new Map(kept);
+}
+
 export function BookingRequestsSection({ venueId, show = "all" }: { venueId: string; show?: RequestScope }) {
   const { t, i18n } = useTranslation();
   const bookings = useBookingsPro();
@@ -61,6 +75,7 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
 
   const [rows, setRows] = useState<ProBookingDTO[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [failures, setFailures] = useState<Failures>(() => new Map());
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -84,15 +99,23 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
    *
    *  Ce n'est pas de la prudence en trop : accepter une demande peut rendre les
    *  autres inacceptables, et refuser en libère. Recalculer localement ces
-   *  conséquences serait réimplémenter le serveur dans le navigateur. */
+   *  conséquences serait réimplémenter le serveur dans le navigateur.
+   *
+   *  ⛔ Rang 69 (D367, LD-13) — L'ÉCHEC TIENT À LA DEMANDE, PAS À LA SECTION : la
+   *  relecture réussie effaçait le message aussitôt. Il s'efface au geste suivant
+   *  sur ELLE (au clic), ou quand elle quitte la liste. */
   async function run(id: string, action: () => Promise<unknown>): Promise<void> {
     setBusy(id);
     setError(null);
+    setFailures((all) => withoutFailure(all, id));
     try {
       await action();
       await load();
     } catch (cause) {
-      setError(toMessageRef.current(cause));
+      // Le refus de CAPACITÉ garde le bandeau de la section (D362) ; tout autre échec se lit près de la demande.
+      const refusedByRole = isCapabilityRefusal(cause);
+      if (refusedByRole) setError(toMessageRef.current(cause));
+      else setFailures((all) => new Map(all).set(id, cause));
       // On recharge MÊME en cas d'échec : un 409 `BOOKING_SLOT_TAKEN` signifie
       // précisément que l'état affiché n'est plus le vrai.
       await load();
@@ -103,18 +126,20 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
     }
   }
 
+  // Une demande qui quitte la liste AFFICHÉE emporte son message ; revenue à une relecture suivante, elle revient sans.
+  useEffect(() => {
+    if (rows === null) return;
+    const shown = new Set(rows.filter((row) => inScope(row, show)).map((row) => row.id));
+    setFailures((all) => onlyShown(all, shown));
+  }, [rows, show]);
+
   const locale = i18n.language === "ar" ? "ar" : "fr";
 
   /** Le filtre s'applique à l'AFFICHAGE, jamais à la lecture : l'API rend la
    *  liste complète et `conflictIds` est calculé dessus. Filtrer côté requête
    *  demanderait un paramètre que le contrat n'a pas — et UIP-A ne bouge aucun
    *  contrat d'API. */
-  const visible =
-    rows === null
-      ? null
-      : show === "all"
-        ? rows
-        : rows.filter((row) => (show === "locked" ? LOCKING.has(row.status) : !LOCKING.has(row.status)));
+  const visible = rows === null ? null : rows.filter((row) => inScope(row, show));
 
   return (
     <section className="card">
@@ -146,7 +171,8 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
                   padding: 10,
                   border: "1px solid var(--line)",
                   borderRadius: "var(--radius)",
-                  opacity: dead ? 0.55 : 1
+                  // Une ligne qui porte le message d'un refus n'est pas estompée : il doit se lire.
+                  opacity: dead && !failures.has(row.id) ? 0.55 : 1
                 }}
               >
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
@@ -229,6 +255,13 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
                     </button>
                     </StaffOnly>
                   </div>
+                ) : null}
+
+                {/* Rang 69 (D367, LD-13) — le refus d'un geste, PRÈS de la demande qui l'a reçu, annoncé au lecteur d'écran (`role="alert"`, le mécanisme de la section). */}
+                {failures.has(row.id) ? (
+                  <p className="field-error" role="alert" style={{ margin: 0 }}>
+                    {toMessage(failures.get(row.id))}
+                  </p>
                 ) : null}
               </li>
             );
