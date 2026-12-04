@@ -1,0 +1,31 @@
+# D366 — les modes de défaillance de « Accepter » et de la pose, écrits APRÈS la mesure de R-1 et AVANT les rouges et le code (consigne, R-5)
+
+**La règle (R-2)** : un blocage juge une réservation sur la **fenêtre que l'écran montre** — dans une salle « une réservation par jour », les **heures réelles du créneau demandé**, au jour de l'événement, jamais la journée stockée ; une réservation **sans créneau** garde ses bornes ; dans une salle « à plusieurs réservations par jour », rien ne change (consigne, 1 c). L'**acceptation** d'une demande et la **pose** d'un blocage appellent la même fenêtre (`judgedWindow`), puis `blockCloses` (D365). Les bornes STOCKÉES et la contrainte `bookings_no_overlap_accepted_confirmed` ne changent pas (R-3).
+
+**Notation** : D = le jour demandé ; « Soirée » 20:00 → 02:00 ; « U » = `apps/api/src/venues/booking-judged-window.spec.ts` ; « I » = `apps/api/test/int/accept-judged-window.int-spec.ts` ; « E » = `e2e/specs/r68-accepter-heure-ecran.e2e.ts` ; « M » = la mesure de R-1 rejouée après le code.
+
+| n° | mode de défaillance | ce qui DOIT se passer | le test qui le prouve |
+|---|---|---|---|
+| MD-1 | l'acceptation juge encore la JOURNÉE stockée | la nuit qui suit (D+1 00:00 → 02:00) : « Accepter » REFUSÉ ; le matin de D (08:00 → 09:00) : « Accepter » admis | I (nuit ; matin) ; E (E-1, E-2) ; M (C1, C2) |
+| MD-2 | la fenêtre est juste mais le **chargement des blocages** suit encore la journée stockée : le blocage de la nuit n'est jamais lu | refusé | I (nuit) ; U (garde de source : l'acceptation appelle `judgedWindow`) |
+| MD-3 | la pose juge encore la journée stockée | soirée de D acceptée : pose de la nuit REFUSÉE ; pose du matin admise | I (pose, deux tests) ; M (C3, C4) |
+| MD-4 | la fenêtre est juste mais le **pré-filtre de la pose** ne charge que le recouvrement des bornes stockées : la soirée de D n'est jamais lue pour un blocage de D+1 | refusée | I (pose de la nuit) ; U (`judgedEventDates` : le jour D est dans l'intervalle) |
+| MD-5 | le pré-filtre de la pose, élargi, **perd** le recouvrement des bornes stockées : une réservation sur place de plusieurs jours, loin de son jour d'événement, disparaît | refusée | I (sur place de plusieurs jours) |
+| MD-6 | la pose ne juge qu'UNE candidate | une candidate qui ne ferme pas (le « Matin » de D+1) ne cache pas la soirée de D qui ferme | I (pose juge toutes les candidates) |
+| MD-7 | **un créneau qui franchit minuit** (20:00 → 02:00, et jusqu'à 48 h) est ramené dans le jour | la fenêtre finit le lendemain (jusqu'à D+2 00:00) | U (SOIR, ZERO, LONG ; pré-filtre) ; I |
+| MD-8 | le jour de l'événement est lu dans le fuseau du SERVEUR, ou depuis les bornes stockées (D 00:00 d'Alger = D-1 23:00 UTC) | le jour est `event_date`, lu en UTC | U (fuseau épinglé à l'ouest ; bords de mois, d'année, 29 février) |
+| MD-9 | l'écran et « Accepter » répondent différemment sur un cas non essayé | pour chaque créneau et chaque blocage d'une grille, « Bloqué » à l'écran ⇔ refusé | U (grille : moteur contre fenêtre jugée) ; I (écran lu avant chaque refus) |
+| MD-10 | **un créneau MODIFIÉ après la demande** (la réservation ne copie pas les heures) : on juge d'anciennes heures, ou la journée | les heures COURANTES, comme l'écran | I (créneau modifié) |
+| MD-11 | **un créneau DÉSACTIVÉ après la demande** (il n'est plus à l'écran) : on retombe sur la journée | ses heures, lues sur sa ligne | I (créneau désactivé) |
+| MD-12 | **un créneau SUPPRIMÉ après la demande** | impossible par l'API (`SLOT_TEMPLATE_IN_USE`) ; une ligne dont le créneau aurait disparu hors de l'API (`ON DELETE SET NULL`) se juge sur ses bornes stockées, comme une réservation sans créneau | U (sans créneau) ; I (sans créneau) ; la garde de suppression existante (`slot-templates`) |
+| MD-13 | **une réservation SANS créneau** (sur place) est jugée autrement que ses bornes, ou plante | ses bornes, à l'acceptation comme à la pose | U ; I (sans créneau) |
+| MD-14 | **une journée entière ET un blocage à des heures sur la même date** : l'un efface l'autre, ou la journée du lendemain ferme la soirée | chacun sa règle (D365), jugés sur la même fenêtre | I (journée et heures) ; U (grille, journées comprises) |
+| MD-15 | **une salle passée de « plusieurs » à « une » réservation par jour** après la demande (bornes stockées = anciennes heures) | jugée sur les heures COURANTES du créneau, comme l'écran | U ; I (passée à « une ») |
+| MD-16 | une salle passée de « une » à « plusieurs » : la règle neuve s'applique à une salle à plusieurs réservations | **rien ne change** dans une salle à plusieurs réservations (1 c) : la journée stockée juge | U ; I (passée à « plusieurs ») |
+| MD-17 | la salle « à plusieurs réservations » change de comportement | identique à D365 | I (à plusieurs) ; `availability-day-rule.int-spec.ts`, `bookings.int-spec.ts` (existants, non modifiés) |
+| MD-18 | **la garantie entre deux réservations tombe** (R-3) — y compris avec un blocage du matin, désormais permis, à côté d'une réservation acceptée | `BOOKING_SLOT_TAKEN` | I (deux réservations restent exclusives) ; M (M7) ; `bookings.int-spec.ts` |
+| MD-19 | l'ordre des refus d'une acceptation change | statut AVANT blocage ; blocage AVANT l'`EXCLUDE` | `bookings.int-spec.ts` (existant, MD-F1-8) |
+| MD-20 | la course acceptation ‖ pose rouvre | le verrou de salle est inchangé | `bookings.int-spec.ts` (existant, MD-F1-5) |
+| MD-21 | deux copies de la fenêtre qui divergent | une seule (`judgedWindow`), appelée par les deux | U (garde de source) |
+
+**Écrit pour ne pas se lire comme couvert** : (1) un créneau ou un mode de salle modifié **pendant** une acceptation (aucun des deux ne prend le verrou de salle) peut être jugé sur ses anciennes heures (LA-13) ; (2) l'écart écran / « Accepter » **entre deux réservations** (la soirée de la veille montrée prise à cause de la réservation du lendemain) n'est pas touché (LA-14, hors lot) ; (3) une salle « une réservation par jour » à deux créneaux actifs reste possible par le changement de mode (LA-5, hors lot) ; (4) après le lot, un blocage à des heures peut **coexister** avec une réservation acceptée dont la journée stockée le contient (le matin d'une soirée) : c'est voulu (R-2), la base ne garde que réservation contre réservation.
