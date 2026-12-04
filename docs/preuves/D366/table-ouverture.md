@@ -102,3 +102,18 @@ AGENTS.md
 ```
 docs/preuves/D366/outillage/sortie-borner.txt
 ```
+
+**Extension 2** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des six campagnes rejouées en entier après R-6 (`HEAD` `cfd8cfb`, arbre propre à chaque départ et arrivée, sur secteur) : le pilote, son index (état machine et arbre avant et après chaque campagne), les six journaux masqués et les empreintes de tous les harnais avant et après.
+
+```
+docs/preuves/D366/outillage/campagnes-r6/jouer-campagnes-r6.sh
+docs/preuves/D366/outillage/campagnes-r6/_index.txt
+docs/preuves/D366/outillage/campagnes-r6/r61-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r62-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r63-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r64-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r66-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r67-int-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/empreintes-harnais-avant.txt
+docs/preuves/D366/outillage/campagnes-r6/empreintes-harnais-apres.txt
+```
