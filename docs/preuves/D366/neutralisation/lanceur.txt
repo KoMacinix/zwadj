@@ -1,0 +1,37 @@
+# D360 — pièce « D366 — lancer-touchees.py (cinq campagnes concernées sur 82 ; rang23, s9, solid-s5b par le lanceur) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 37 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2811 octets, sha256 27a8284b8b71d3fed459215f7402ffdd583a59af235ff4515151b0019922ce60.
+⛔ PIÈCE MASQUÉE — D366 — lancer-touchees.py (cinq campagnes concernées sur 82 ; rang23, s9, solid-s5b par le lanceur). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1976 octets, sha256 5345a38d9dcafd6dac83a87c1009f3b831538e17b8e3b04bbcb00de6b4920faf. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+65 fichier(s) modifié(s) depuis 28dfc0e → 5 campagne(s) concernée(s) sur 82 ; campagnes sans fichier détecté : 0 []
+  · neutralize-r67.py  (2 fichier(s) en commun)  (à part, mode complet)
+      apps/api/src/venues/availability-blocks.service.ts
+      apps/api/src/venues/booking-locks.prisma.ts
+  · neutralize-r68.py  (3 fichier(s) en commun)  (à part, mode complet)
+      apps/api/src/venues/availability-blocks.service.ts
+      apps/api/src/venues/booking-locks.prisma.ts
+      apps/api/src/venues/booking-window.ts
+  · neutralize-rang23.py  (1 fichier(s) en commun)
+      apps/api/src/venues/booking-locks.prisma.ts
+  · neutralize-s9.py  (1 fichier(s) en commun)
+      packages/api-client/src/venue-client.ts
+  · neutralize-solid-s5b.py  (1 fichier(s) en commun)
+      apps/api/src/venues/booking-locks.prisma.ts
+
+3 campagne(s) jouée(s) ici, en série (jamais en parallèle : chacune MUTE des fichiers sources) ; 2 jouée(s) à part.
+
+[1/3] neutralisation\neutralize-rang23.py …
+    code 0 · 576 s · 12 garde(s) mordue(s) sur 12 cible(s) RÉELLEMENT MESURÉE(S) — au CODE de sortie (forme β).
+
+[2/3] neutralisation\neutralize-s9.py …
+    code 0 · 44 s · 6 garde(s) mordue(s) sur 6 cible(s) RÉELLEMENT MESURÉE(S).
+
+[3/3] neutralisation\neutralize-solid-s5b.py …
+    code 0 · 304 s · 5 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+
+== BILAN : 3 campagne(s) examinée(s), durée 924 s ==
+  neutralize-rang23.py                     code 0 · 12 garde(s) mordue(s) sur 12 cible(s) RÉELLEMENT MESURÉE(S) — au CODE de sortie (forme β).
+  neutralize-s9.py                         code 0 · 6 garde(s) mordue(s) sur 6 cible(s) RÉELLEMENT MESURÉE(S).
+  neutralize-solid-s5b.py                  code 0 · 5 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+codes : 0 = 3 · 1 (muette) = 0 · 2 (pré-vol / erreur de script) = 0 · 3 (incomplète, cibles hors exécution) = 0 · autre = 0

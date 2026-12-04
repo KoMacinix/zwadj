@@ -1,0 +1,88 @@
+# D360 — pièce « D366 — journal F-3-int-heure.log de neutralize-r68.py (campagne rejouée) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 88 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9227 octets, sha256 382dde14722039e100c41b6435986f5034a6a0479dd534d22be4c4107f9049cc.
+⛔ PIÈCE MASQUÉE — D366 — journal F-3-int-heure.log de neutralize-r68.py (campagne rejouée). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8419 octets, sha256 14d9943f6b8b2a741ca867a390cda89683860845d6667ad010d9aa0cc42d2c4f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 16661f8de72a4bcfb929ef0485098faef8018e723e4cde2d142bc3ece642fc9a  (neutralize-r68.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/accept-judged-window.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/accept-judged-window.int-spec.ts (16 tests | 2 failed) 11818ms
+   ✓ D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montre la soirée « Bloqué », « Accepter » la REFUSE ; levée, la soirée s'accepte — et ses bornes stockées restent la journée  896ms
+   ✓ D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) : l'écran montre la soirée libre de blocage, « Accepter » PASSE  680ms
+   ✓ D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 11:00 montre « Matin » bloqué et laisse accepter la « Soirée » ; la nuit qui suit refuse la soirée  832ms
+   ✓ D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même date : l'heure refuse, la journée du LENDEMAIN seule laisse passer ; la journée du jour refuse  770ms
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé  668ms
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le matin de D (08:00 → 09:00) PASSE ; l'écran montre la soirée « Réservé »  734ms
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > la soirée de D acceptée : la journée D refusée, les journées D+1 → D+3 admises ; un blocage qui commence le lendemain à 02:00 pile (la soirée finit là) admis  696ms
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses heures non) ; la soirée de D acceptée en plus la refuse : la pose juge TOUTES les candidates  745ms
+   ✓ D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Accepter » jugent les heures COURANTES  732ms
+   ✓ D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée  754ms
+   ✓ D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau avancé entre-temps : « Accepter » juge les heures courantes, comme l'écran  737ms
+   ✓ D366 — la salle ou le créneau change après la demande > la salle passée de « une » à « plusieurs » réservations par jour après la demande : rien ne change dans une salle à plusieurs réservations — la demande garde sa JOURNÉE stockée  663ms
+   × D366 — ce qui ne change pas > une réservation SANS créneau garde ses bornes : à l'acceptation comme à la pose 663ms
+     → {"id":"01a24078-04d0-7241-9074-2390fc34db6e","venueId":"01a24078-0339-7334-9003-19170cf32ad6","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-07-02","startsAt":"2027-07-02T18:00:00.000Z","endsAt":"2027-07-03T22:00:00.000Z","slotNameFr":null,"slotNameAr":null,"guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":null,"paymentDueAt":"2026-12-06T09:52:17.117Z","createdAt":"2026-12-04T09:52:17.091Z"}: expected 201 to be 409 // Object.is equality
+   × D366 — ce qui ne change pas > une réservation sur place de PLUSIEURS JOURS (sans créneau) : la pose lit encore les bornes stockées, même loin de son jour d'événement 601ms
+     → {"id":"01a24078-074b-713e-b079-94ea88bb2300","startsAt":"2027-06-26T08:00","endsAt":"2027-06-26T09:00","reason":null,"createdAt":"2026-12-04T09:52:17.726Z"}: expected 201 to be 409 // Object.is equality
+   ✓ D366 — ce qui ne change pas > à plusieurs réservations par jour : la nuit qui suit refuse la soirée et sa pose ; le matin du jour ne touche pas la soirée  712ms
+   ✓ D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, acceptée, est refusée par la base (BOOKING_SLOT_TAKEN) — même quand un blocage du matin existe  722ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  04:52:03
+   Duration  15.98s (transform 1.19s, setup 33ms, collect 3.43s, tests 11.82s, environment 0ms, prepare 142ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/accept-judged-window.int-spec.ts"`
+Exit status 1
+
+(node:6028) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > une réservation SANS créneau garde ses bornes : à l'acceptation comme à la pose
+AssertionError: {"id":"01a24078-04d0-7241-9074-2390fc34db6e","venueId":"01a24078-0339-7334-9003-19170cf32ad6","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-07-02","startsAt":"2027-07-02T18:00:00.000Z","endsAt":"2027-07-03T22:00:00.000Z","slotNameFr":null,"slotNameAr":null,"guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":null,"paymentDueAt":"2026-12-06T09:52:17.117Z","createdAt":"2026-12-04T09:52:17.091Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ accepteeRefusee test/int/accept-judged-window.int-spec.ts:136:48
+    134| async function accepteeRefusee(s: Salle, id: string): Promise<void> {
+    135|   const res = await accepter(s, id);
+    136|   expect(res.status, JSON.stringify(res.body)).toBe(409);
+       |                                                ^
+    137|   expect(res.body.message.code).toBe("BOOKING_BLOCKED_PERIOD");
+    138|   expect((await ligneEnBase(id)).status).toBe("PENDING");
+ ❯ test/int/accept-judged-window.int-spec.ts:316:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > une réservation sur place de PLUSIEURS JOURS (sans créneau) : la pose lit encore les bornes stockées, même loin de son jour d'événement
+AssertionError: {"id":"01a24078-074b-713e-b079-94ea88bb2300","startsAt":"2027-06-26T08:00","endsAt":"2027-06-26T09:00","reason":null,"createdAt":"2026-12-04T09:52:17.726Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ poseRefusee test/int/accept-judged-window.int-spec.ts:148:48
+    146|   const avant = await ctx.prisma.availabilityBlock.count();
+    147|   const res = await poser(s, corps);
+    148|   expect(res.status, JSON.stringify(res.body)).toBe(409);
+       |                                                ^
+    149|   expect(res.body.message.code).toBe("AVAILABILITY_BLOCK_CONFLICT");
+    150|   expect(await ctx.prisma.availabilityBlock.count()).toBe(avant);
+ ❯ test/int/accept-judged-window.int-spec.ts:327:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

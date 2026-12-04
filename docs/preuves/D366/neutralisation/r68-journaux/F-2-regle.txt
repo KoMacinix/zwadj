@@ -1,0 +1,58 @@
+# D360 — pièce « D366 — journal F-2-regle.log de neutralize-r68.py (campagne rejouée) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 58 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4734 octets, sha256 f3b8641673d8e1c0995346026c5457f4e4805552465d0d5ab1292a07e0429be3.
+⛔ PIÈCE MASQUÉE — D366 — journal F-2-regle.log de neutralize-r68.py (campagne rejouée). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3930 octets, sha256 76a3721f9d7528f005be9fdd4e9e40167e98ad6d5cc3d3d9b91bd23cddd37513. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 16661f8de72a4bcfb929ef0485098faef8018e723e4cde2d142bc3ece642fc9a  (neutralize-r68.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/venues/booking-judged-window.spec.ts (10 tests | 1 failed) 78ms
+   ✓ D366 — la fenêtre jugée d'une réservation > le fuseau du serveur est bien épinglé à l'ouest : minuit UTC du 14 s'y lit le 13 (la calibration de la garde) 2ms
+   ✓ D366 — la fenêtre jugée d'une réservation > ⛔ « une réservation par jour » et un créneau : ses HEURES au jour de l'événement, jamais la journée stockée (la soirée finit à 02:00 le lendemain) 3ms
+   ✓ D366 — la fenêtre jugée d'une réservation > ⛔ bord de mois et d'année : le jour est celui de l'événement, lu en UTC 1ms
+   ✓ D366 — la fenêtre jugée d'une réservation > ⛔ une salle passée de « plusieurs » à « une » réservation par jour : la demande porte les ANCIENNES heures en base, l'écran montre les heures COURANTES du créneau — la fenêtre suit l'écran 0ms
+   × D366 — la fenêtre jugée d'une réservation > à plusieurs réservations par jour : les bornes STOCKÉES, même si le créneau a changé ou si la demande porte la journée 15ms
+     → expected { startMs: 1818234000000, …(1) } to deeply equal { startMs: 1818270000000, …(1) }
+   ✓ D366 — la fenêtre jugée d'une réservation > une réservation SANS créneau garde ses bornes, dans les deux modes 1ms
+   ✓ D366 — la fenêtre jugée d'une réservation > ⛔ « Accepter » refuse EXACTEMENT ce que l'écran montre « Bloqué » : pour chaque créneau et chaque blocage d'une grille, le moteur et la fenêtre jugée répondent pareil 38ms
+   ✓ D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ la nuit qui suit D (00:00 → 02:00 le lendemain) atteint le jour D ; un créneau long de la veille de la veille aussi 0ms
+   ✓ D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recouvre un blocage, le jour de l'événement est dans l'intervalle rendu ; et l'intervalle reste étroit 12ms
+   ✓ D366 — garde de SOURCE : une seule fenêtre jugée, appelée par l'acceptation et la pose > ⛔ l'acceptation et la pose APPELLENT `judgedWindow` ; ni l'une ni l'autre ne relit le mode de la salle à sa façon 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  04:51:41
+   Duration  1.13s (transform 285ms, setup 0ms, collect 480ms, tests 78ms, environment 0ms, prepare 164ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/booking-judged-window.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > à plusieurs réservations par jour : les bornes STOCKÉES, même si le créneau a changé ou si la demande porte la journée
+AssertionError: expected { startMs: 1818234000000, …(1) } to deeply equal { startMs: 1818270000000, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "endMs": 1818291600000,
+-   "startMs": 1818270000000,
++   "endMs": 1818252000000,
++   "startMs": 1818234000000,
+  }
+
+ ❯ src/venues/booking-judged-window.spec.ts:76:49
+     74|   it("à plusieurs réservations par jour : les bornes STOCKÉES, même si…
+     75|     const deplacee: Reservation = { eventDate: jourStocke(D), startsAt…
+     76|     expect(laFenetre()(deplacee, "MULTI_SLOT")).toEqual({ startMs: aAl…
+       |                                                 ^
+     77|     expect(laFenetre()(journeeStockee(D, SOIR), "MULTI_SLOT")).toEqual…
+     78|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

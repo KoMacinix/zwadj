@@ -1,0 +1,210 @@
+# D360 — pièce « D366 — journal A-3-int-heure.log de neutralize-r68.py (campagne rejouée) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 210 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 20779 octets, sha256 a4ce426080a60df87bea5a1d7482d8dde2c3a5df2a5b356d52e5414d1edeba1e.
+⛔ PIÈCE MASQUÉE — D366 — journal A-3-int-heure.log de neutralize-r68.py (campagne rejouée). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 19970 octets, sha256 491d6b5847c73e5858d4fbef5f6bdd29168be84617af65a3d1c7696132063f60. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 16661f8de72a4bcfb929ef0485098faef8018e723e4cde2d142bc3ece642fc9a  (neutralize-r68.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/accept-judged-window.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/accept-judged-window.int-spec.ts (16 tests | 8 failed) 12002ms
+   × D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montre la soirée « Bloqué », « Accepter » la REFUSE ; levée, la soirée s'accepte — et ses bornes stockées restent la journée 1154ms
+     → {"id":"01a24079-9720-7bd6-8a8a-9a1dcdfd5ba9","venueId":"01a24079-94fb-7b55-b681-ca400a61a19d","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-22","startsAt":"2027-06-21T23:00:00.000Z","endsAt":"2027-06-22T23:00:00.000Z","slotNameFr":"Soirée","slotNameAr":"فترة","guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":"2026-12-11T09:54:00.067Z","paymentDueAt":"2026-12-06T09:54:00.195Z","createdAt":"2026-12-04T09:54:00.090Z"}: expected 201 to be 409 // Object.is equality
+   × D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) : l'écran montre la soirée libre de blocage, « Accepter » PASSE 684ms
+     → {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01a24079-9a08-7ce2-a67b-a043fbca2a8d/accept","timestamp":"2026-12-04T09:54:00.909Z"}: expected 409 to be 201 // Object.is equality
+   × D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 11:00 montre « Matin » bloqué et laisse accepter la « Soirée » ; la nuit qui suit refuse la soirée 723ms
+     → {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01a24079-9cd6-7b40-b174-8ed9310032dc/accept","timestamp":"2026-12-04T09:54:01.631Z"}: expected 409 to be 201 // Object.is equality
+   × D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même date : l'heure refuse, la journée du LENDEMAIN seule laisse passer ; la journée du jour refuse 658ms
+     → {"id":"01a24079-9f74-71ba-ae46-1b6279786129","venueId":"01a24079-9dfc-799a-8b2b-b6cf138e0322","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-22","startsAt":"2027-06-21T23:00:00.000Z","endsAt":"2027-06-22T23:00:00.000Z","slotNameFr":"Soirée","slotNameAr":"فترة","guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":"2026-12-11T09:54:02.220Z","paymentDueAt":"2026-12-06T09:54:02.268Z","createdAt":"2026-12-04T09:54:02.222Z"}: expected 201 to be 409 // Object.is equality
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé  642ms
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le matin de D (08:00 → 09:00) PASSE ; l'écran montre la soirée « Réservé »  671ms
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > la soirée de D acceptée : la journée D refusée, les journées D+1 → D+3 admises ; un blocage qui commence le lendemain à 02:00 pile (la soirée finit là) admis  676ms
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses heures non) ; la soirée de D acceptée en plus la refuse : la pose juge TOUTES les candidates  865ms
+   × D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Accepter » jugent les heures COURANTES 794ms
+     → {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01a24079-ad5c-75f2-84de-4dd2aff5a279/accept","timestamp":"2026-12-04T09:54:05.939Z"}: expected 409 to be 201 // Object.is equality
+   × D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée 754ms
+     → {"id":"01a24079-b086-706f-ac6d-df4d2bad9089","venueId":"01a24079-aed8-7992-a25f-e00a490c2f6f","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-22","startsAt":"2027-06-21T23:00:00.000Z","endsAt":"2027-06-22T23:00:00.000Z","slotNameFr":"Soirée","slotNameAr":"فترة","guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":"2026-12-11T09:54:06.588Z","paymentDueAt":"2026-12-06T09:54:06.674Z","createdAt":"2026-12-04T09:54:06.592Z"}: expected 201 to be 409 // Object.is equality
+   × D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau avancé entre-temps : « Accepter » juge les heures courantes, comme l'écran 746ms
+     → {"id":"01a24079-b36d-7ba1-b6a5-beba53911e01","venueId":"01a24079-b1e1-7860-8c06-f156890a88b5","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-22","startsAt":"2027-06-22T19:00:00.000Z","endsAt":"2027-06-23T01:00:00.000Z","slotNameFr":"Soirée","slotNameAr":"فترة","guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":"2026-12-11T09:54:07.332Z","paymentDueAt":"2026-12-06T09:54:07.424Z","createdAt":"2026-12-04T09:54:07.336Z"}: expected 201 to be 409 // Object.is equality
+   ✓ D366 — la salle ou le créneau change après la demande > la salle passée de « une » à « plusieurs » réservations par jour après la demande : rien ne change dans une salle à plusieurs réservations — la demande garde sa JOURNÉE stockée  649ms
+   ✓ D366 — ce qui ne change pas > une réservation SANS créneau garde ses bornes : à l'acceptation comme à la pose  685ms
+   ✓ D366 — ce qui ne change pas > une réservation sur place de PLUSIEURS JOURS (sans créneau) : la pose lit encore les bornes stockées, même loin de son jour d'événement  603ms
+   ✓ D366 — ce qui ne change pas > à plusieurs réservations par jour : la nuit qui suit refuse la soirée et sa pose ; le matin du jour ne touche pas la soirée  713ms
+   × D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, acceptée, est refusée par la base (BOOKING_SLOT_TAKEN) — même quand un blocage du matin existe 710ms
+     → expected 'BOOKING_BLOCKED_PERIOD' to be 'BOOKING_SLOT_TAKEN' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 8 passed (16)
+   Start at  04:53:54
+   Duration  16.33s (transform 1.29s, setup 41ms, collect 3.58s, tests 12.00s, environment 0ms, prepare 137ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/accept-judged-window.int-spec.ts"`
+Exit status 1
+
+(node:18616) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montre la soirée « Bloqué », « Accepter » la REFUSE ; levée, la soirée s'accepte — et ses bornes stockées restent la journée
+AssertionError: {"id":"01a24079-9720-7bd6-8a8a-9a1dcdfd5ba9","venueId":"01a24079-94fb-7b55-b681-ca400a61a19d","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-22","startsAt":"2027-06-21T23:00:00.000Z","endsAt":"2027-06-22T23:00:00.000Z","slotNameFr":"Soirée","slotNameAr":"فترة","guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":"2026-12-11T09:54:00.067Z","paymentDueAt":"2026-12-06T09:54:00.195Z","createdAt":"2026-12-04T09:54:00.090Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ accepteeRefusee test/int/accept-judged-window.int-spec.ts:136:48
+    134| async function accepteeRefusee(s: Salle, id: string): Promise<void> {
+    135|   const res = await accepter(s, id);
+    136|   expect(res.status, JSON.stringify(res.body)).toBe(409);
+       |                                                ^
+    137|   expect(res.body.message.code).toBe("BOOKING_BLOCKED_PERIOD");
+    138|   expect((await ligneEnBase(id)).status).toBe("PENDING");
+ ❯ test/int/accept-judged-window.int-spec.ts:170:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) : l'écran montre la soirée libre de blocage, « Accepter » PASSE
+AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01a24079-9a08-7ce2-a67b-a043fbca2a8d/accept","timestamp":"2026-12-04T09:54:00.909Z"}: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ accepteeAdmise test/int/accept-judged-window.int-spec.ts:142:48
+    140| async function accepteeAdmise(s: Salle, id: string): Promise<void> {
+    141|   const res = await accepter(s, id);
+    142|   expect(res.status, JSON.stringify(res.body)).toBe(201);
+       |                                                ^
+    143|   expect((await ligneEnBase(id)).status).toBe("ACCEPTED");
+    144| }
+ ❯ test/int/accept-judged-window.int-spec.ts:184:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 11:00 montre « Matin » bloqué et laisse accepter la « Soirée » ; la nuit qui suit refuse la soirée
+AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01a24079-9cd6-7b40-b174-8ed9310032dc/accept","timestamp":"2026-12-04T09:54:01.631Z"}: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ accepteeAdmise test/int/accept-judged-window.int-spec.ts:142:48
+    140| async function accepteeAdmise(s: Salle, id: string): Promise<void> {
+    141|   const res = await accepter(s, id);
+    142|   expect(res.status, JSON.stringify(res.body)).toBe(201);
+       |                                                ^
+    143|   expect((await ligneEnBase(id)).status).toBe("ACCEPTED");
+    144| }
+ ❯ test/int/accept-judged-window.int-spec.ts:194:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même date : l'heure refuse, la journée du LENDEMAIN seule laisse passer ; la journée du jour refuse
+AssertionError: {"id":"01a24079-9f74-71ba-ae46-1b6279786129","venueId":"01a24079-9dfc-799a-8b2b-b6cf138e0322","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-22","startsAt":"2027-06-21T23:00:00.000Z","endsAt":"2027-06-22T23:00:00.000Z","slotNameFr":"Soirée","slotNameAr":"فترة","guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":"2026-12-11T09:54:02.220Z","paymentDueAt":"2026-12-06T09:54:02.268Z","createdAt":"2026-12-04T09:54:02.222Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ accepteeRefusee test/int/accept-judged-window.int-spec.ts:136:48
+    134| async function accepteeRefusee(s: Salle, id: string): Promise<void> {
+    135|   const res = await accepter(s, id);
+    136|   expect(res.status, JSON.stringify(res.body)).toBe(409);
+       |                                                ^
+    137|   expect(res.body.message.code).toBe("BOOKING_BLOCKED_PERIOD");
+    138|   expect((await ligneEnBase(id)).status).toBe("PENDING");
+ ❯ test/int/accept-judged-window.int-spec.ts:208:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Accepter » jugent les heures COURANTES
+AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01a24079-ad5c-75f2-84de-4dd2aff5a279/accept","timestamp":"2026-12-04T09:54:05.939Z"}: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ accepteeAdmise test/int/accept-judged-window.int-spec.ts:142:48
+    140| async function accepteeAdmise(s: Salle, id: string): Promise<void> {
+    141|   const res = await accepter(s, id);
+    142|   expect(res.status, JSON.stringify(res.body)).toBe(201);
+       |                                                ^
+    143|   expect((await ligneEnBase(id)).status).toBe("ACCEPTED");
+    144| }
+ ❯ test/int/accept-judged-window.int-spec.ts:265:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée
+AssertionError: {"id":"01a24079-b086-706f-ac6d-df4d2bad9089","venueId":"01a24079-aed8-7992-a25f-e00a490c2f6f","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-22","startsAt":"2027-06-21T23:00:00.000Z","endsAt":"2027-06-22T23:00:00.000Z","slotNameFr":"Soirée","slotNameAr":"فترة","guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":"2026-12-11T09:54:06.588Z","paymentDueAt":"2026-12-06T09:54:06.674Z","createdAt":"2026-12-04T09:54:06.592Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ accepteeRefusee test/int/accept-judged-window.int-spec.ts:136:48
+    134| async function accepteeRefusee(s: Salle, id: string): Promise<void> {
+    135|   const res = await accepter(s, id);
+    136|   expect(res.status, JSON.stringify(res.body)).toBe(409);
+       |                                                ^
+    137|   expect(res.body.message.code).toBe("BOOKING_BLOCKED_PERIOD");
+    138|   expect((await ligneEnBase(id)).status).toBe("PENDING");
+ ❯ test/int/accept-judged-window.int-spec.ts:276:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau avancé entre-temps : « Accepter » juge les heures courantes, comme l'écran
+AssertionError: {"id":"01a24079-b36d-7ba1-b6a5-beba53911e01","venueId":"01a24079-b1e1-7860-8c06-f156890a88b5","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-22","startsAt":"2027-06-22T19:00:00.000Z","endsAt":"2027-06-23T01:00:00.000Z","slotNameFr":"Soirée","slotNameAr":"فترة","guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":"2026-12-11T09:54:07.332Z","paymentDueAt":"2026-12-06T09:54:07.424Z","createdAt":"2026-12-04T09:54:07.336Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ accepteeRefusee test/int/accept-judged-window.int-spec.ts:136:48
+    134| async function accepteeRefusee(s: Salle, id: string): Promise<void> {
+    135|   const res = await accepter(s, id);
+    136|   expect(res.status, JSON.stringify(res.body)).toBe(409);
+       |                                                ^
+    137|   expect(res.body.message.code).toBe("BOOKING_BLOCKED_PERIOD");
+    138|   expect((await ligneEnBase(id)).status).toBe("PENDING");
+ ❯ test/int/accept-judged-window.int-spec.ts:290:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, acceptée, est refusée par la base (BOOKING_SLOT_TAKEN) — même quand un blocage du matin existe
+AssertionError: expected 'BOOKING_BLOCKED_PERIOD' to be 'BOOKING_SLOT_TAKEN' // Object.is equality
+
+Expected: "BOOKING_SLOT_TAKEN"
+Received: "BOOKING_BLOCKED_PERIOD"
+
+ ❯ test/int/accept-judged-window.int-spec.ts:351:35
+    349|     const res = await accepter(s, seconde);
+    350|     expect(res.status, JSON.stringify(res.body)).toBe(409);
+    351|     expect(res.body.message.code).toBe("BOOKING_SLOT_TAKEN");
+       |                                   ^
+    352|     expect((await ligneEnBase(seconde)).status).toBe("PENDING");
+    353|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+

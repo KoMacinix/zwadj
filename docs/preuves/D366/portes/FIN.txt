@@ -1,0 +1,7 @@
+# D360 — pièce « D366 — porte, FIN.txt » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 7 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 828 octets, sha256 e4f56a35419a5d2342a0099c073b00e894783a04a9c6cd4a904fbebdb51850af.
+⛔ PIÈCE MASQUÉE — D366 — porte, FIN.txt. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 74 octets, sha256 64d8e6018b84306b7dda1f671595f94193b364256e0aaf18517111506c6c1c6d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+PASSE TERMINEE — échantillons sur BATTERIE pendant la passe : 0 sur 38

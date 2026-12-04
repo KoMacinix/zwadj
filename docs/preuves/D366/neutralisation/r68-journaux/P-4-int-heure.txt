@@ -1,0 +1,130 @@
+# D360 — pièce « D366 — journal P-4-int-heure.log de neutralize-r68.py (campagne rejouée) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 130 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 11220 octets, sha256 149e225e39638f6a4a1297967cb8078baeb88a82bca70ea2ce39f60134958d28.
+⛔ PIÈCE MASQUÉE — D366 — journal P-4-int-heure.log de neutralize-r68.py (campagne rejouée). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 10411 octets, sha256 0f94821f73fc415bb60de8eb5d5aa346ef8895aa58429b66e53c7cf849e1bb59. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 16661f8de72a4bcfb929ef0485098faef8018e723e4cde2d142bc3ece642fc9a  (neutralize-r68.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/accept-judged-window.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/accept-judged-window.int-spec.ts (16 tests | 4 failed) 11028ms
+   ✓ D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montre la soirée « Bloqué », « Accepter » la REFUSE ; levée, la soirée s'accepte — et ses bornes stockées restent la journée  1133ms
+   ✓ D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) : l'écran montre la soirée libre de blocage, « Accepter » PASSE  658ms
+   ✓ D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 11:00 montre « Matin » bloqué et laisse accepter la « Soirée » ; la nuit qui suit refuse la soirée  824ms
+   ✓ D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même date : l'heure refuse, la journée du LENDEMAIN seule laisse passer ; la journée du jour refuse  680ms
+   × D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé 612ms
+     → {"id":"01a2407a-f14b-7461-b249-9a849cd42cd7","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026-12-04T09:55:28.714Z"}: expected 201 to be 409 // Object.is equality
+   × D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le matin de D (08:00 → 09:00) PASSE ; l'écran montre la soirée « Réservé » 578ms
+     → {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a2407a-f217-730f-afe6-ee20ffdc1d59/availability-blocks","timestamp":"2026-12-04T09:55:29.299Z"}: expected 409 to be 201 // Object.is equality
+   ✓ D366 — la pose d'un blocage suit la même fenêtre > la soirée de D acceptée : la journée D refusée, les journées D+1 → D+3 admises ; un blocage qui commence le lendemain à 02:00 pile (la soirée finit là) admis  620ms
+   × D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses heures non) ; la soirée de D acceptée en plus la refuse : la pose juge TOUTES les candidates 619ms
+     → {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a2407a-f6bb-7610-b14d-d3c88b464bd1/availability-blocks","timestamp":"2026-12-04T09:55:30.538Z"}: expected 409 to be 201 // Object.is equality
+   ✓ D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Accepter » jugent les heures COURANTES  659ms
+   ✓ D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée  663ms
+   ✓ D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau avancé entre-temps : « Accepter » juge les heures courantes, comme l'écran  699ms
+   ✓ D366 — la salle ou le créneau change après la demande > la salle passée de « une » à « plusieurs » réservations par jour après la demande : rien ne change dans une salle à plusieurs réservations — la demande garde sa JOURNÉE stockée  590ms
+   ✓ D366 — ce qui ne change pas > une réservation SANS créneau garde ses bornes : à l'acceptation comme à la pose  623ms
+   ✓ D366 — ce qui ne change pas > une réservation sur place de PLUSIEURS JOURS (sans créneau) : la pose lit encore les bornes stockées, même loin de son jour d'événement  525ms
+   ✓ D366 — ce qui ne change pas > à plusieurs réservations par jour : la nuit qui suit refuse la soirée et sa pose ; le matin du jour ne touche pas la soirée  713ms
+   × D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, acceptée, est refusée par la base (BOOKING_SLOT_TAKEN) — même quand un blocage du matin existe 596ms
+     → {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a2407b-0aa3-7553-82ca-2dcb2eb1aeda/availability-blocks","timestamp":"2026-12-04T09:55:35.609Z"}: expected 409 to be 201 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 12 passed (16)
+   Start at  04:55:20
+   Duration  14.97s (transform 1.15s, setup 42ms, collect 3.24s, tests 11.03s, environment 0ms, prepare 108ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/accept-judged-window.int-spec.ts"`
+Exit status 1
+
+(node:24292) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé
+AssertionError: {"id":"01a2407a-f14b-7461-b249-9a849cd42cd7","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026-12-04T09:55:28.714Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ poseRefusee test/int/accept-judged-window.int-spec.ts:148:48
+    146|   const avant = await ctx.prisma.availabilityBlock.count();
+    147|   const res = await poser(s, corps);
+    148|   expect(res.status, JSON.stringify(res.body)).toBe(409);
+       |                                                ^
+    149|   expect(res.body.message.code).toBe("AVAILABILITY_BLOCK_CONFLICT");
+    150|   expect(await ctx.prisma.availabilityBlock.count()).toBe(avant);
+ ❯ test/int/accept-judged-window.int-spec.ts:222:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le matin de D (08:00 → 09:00) PASSE ; l'écran montre la soirée « Réservé »
+AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a2407a-f217-730f-afe6-ee20ffdc1d59/availability-blocks","timestamp":"2026-12-04T09:55:29.299Z"}: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ bloquer test/int/accept-judged-window.int-spec.ts:92:48
+     90| async function bloquer(s: Salle, corps: { startsAt: string; endsAt: st…
+     91|   const res = await poser(s, corps);
+     92|   expect(res.status, JSON.stringify(res.body)).toBe(201);
+       |                                                ^
+     93|   return (res.body as AvailabilityBlockDTO).id;
+     94| }
+ ❯ test/int/accept-judged-window.int-spec.ts:229:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses heures non) ; la soirée de D acceptée en plus la refuse : la pose juge TOUTES les candidates
+AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a2407a-f6bb-7610-b14d-d3c88b464bd1/availability-blocks","timestamp":"2026-12-04T09:55:30.538Z"}: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ bloquer test/int/accept-judged-window.int-spec.ts:92:48
+     90| async function bloquer(s: Salle, corps: { startsAt: string; endsAt: st…
+     91|   const res = await poser(s, corps);
+     92|   expect(res.status, JSON.stringify(res.body)).toBe(201);
+       |                                                ^
+     93|   return (res.body as AvailabilityBlockDTO).id;
+     94| }
+ ❯ test/int/accept-judged-window.int-spec.ts:246:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, acceptée, est refusée par la base (BOOKING_SLOT_TAKEN) — même quand un blocage du matin existe
+AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a2407b-0aa3-7553-82ca-2dcb2eb1aeda/availability-blocks","timestamp":"2026-12-04T09:55:35.609Z"}: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ bloquer test/int/accept-judged-window.int-spec.ts:92:48
+     90| async function bloquer(s: Salle, corps: { startsAt: string; endsAt: st…
+     91|   const res = await poser(s, corps);
+     92|   expect(res.status, JSON.stringify(res.body)).toBe(201);
+       |                                                ^
+     93|   return (res.body as AvailabilityBlockDTO).id;
+     94| }
+ ❯ test/int/accept-judged-window.int-spec.ts:348:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

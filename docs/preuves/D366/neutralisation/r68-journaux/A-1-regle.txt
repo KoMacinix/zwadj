@@ -1,0 +1,251 @@
+# D360 — pièce « D366 — journal A-1-regle.log de neutralize-r68.py (campagne rejouée) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 251 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9911 octets, sha256 b05c854ebe66298598130d49bb7204e4deb2b605da1d785ad0152dbede8be323.
+⛔ PIÈCE MASQUÉE — D366 — journal A-1-regle.log de neutralize-r68.py (campagne rejouée). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 9107 octets, sha256 a9bc7dda2bf5dfd42dc53de6b38cbfdfde7cb312d49f985630507c2f370147e9. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 16661f8de72a4bcfb929ef0485098faef8018e723e4cde2d142bc3ece642fc9a  (neutralize-r68.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/venues/booking-judged-window.spec.ts (10 tests | 1 failed) 75ms
+   ✓ D366 — la fenêtre jugée d'une réservation > le fuseau du serveur est bien épinglé à l'ouest : minuit UTC du 14 s'y lit le 13 (la calibration de la garde) 1ms
+   ✓ D366 — la fenêtre jugée d'une réservation > ⛔ « une réservation par jour » et un créneau : ses HEURES au jour de l'événement, jamais la journée stockée (la soirée finit à 02:00 le lendemain) 1ms
+   ✓ D366 — la fenêtre jugée d'une réservation > ⛔ bord de mois et d'année : le jour est celui de l'événement, lu en UTC 0ms
+   ✓ D366 — la fenêtre jugée d'une réservation > ⛔ une salle passée de « plusieurs » à « une » réservation par jour : la demande porte les ANCIENNES heures en base, l'écran montre les heures COURANTES du créneau — la fenêtre suit l'écran 0ms
+   ✓ D366 — la fenêtre jugée d'une réservation > à plusieurs réservations par jour : les bornes STOCKÉES, même si le créneau a changé ou si la demande porte la journée 0ms
+   ✓ D366 — la fenêtre jugée d'une réservation > une réservation SANS créneau garde ses bornes, dans les deux modes 0ms
+   ✓ D366 — la fenêtre jugée d'une réservation > ⛔ « Accepter » refuse EXACTEMENT ce que l'écran montre « Bloqué » : pour chaque créneau et chaque blocage d'une grille, le moteur et la fenêtre jugée répondent pareil 31ms
+   ✓ D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ la nuit qui suit D (00:00 → 02:00 le lendemain) atteint le jour D ; un créneau long de la veille de la veille aussi 0ms
+   ✓ D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recouvre un blocage, le jour de l'événement est dans l'intervalle rendu ; et l'intervalle reste étroit 18ms
+   × D366 — garde de SOURCE : une seule fenêtre jugée, appelée par l'acceptation et la pose > ⛔ l'acceptation et la pose APPELLENT `judgedWindow` ; ni l'une ni l'autre ne relit le mode de la salle à sa façon 20ms
+     → expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'judgedWindow('
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  04:53:19
+   Duration  1.04s (transform 278ms, setup 0ms, collect 440ms, tests 75ms, environment 0ms, prepare 158ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/booking-judged-window.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — garde de SOURCE : une seule fenêtre jugée, appelée par l'acceptation et la pose > ⛔ l'acceptation et la pose APPELLENT `judgedWindow` ; ni l'une ni l'autre ne relit le mode de la salle à sa façon
+AssertionError: expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'judgedWindow('
+
+- Expected
++ Received
+
+- judgedWindow(
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ import { Injectable } from "@nestjs/common";
++ import type { BookingStatus } from "@zwadj/types";
++ import { Prisma } from "../generated/prisma/client";
++ import { PrismaService } from "../prisma/prisma.service";
++ import { blockCloses } from "./availability-engine";
++ import { judgedWindow } from "./booking-window";
++ import {
++   BOOKING_SELECT,
++   type AcceptOutcome,
++   type BookingLocks,
++   type TransitionOutcome
++ } from "./booking-locks.types";
++ 
++ 
++ const PG_EXCLUSION_VIOLATION = "23P01";
++ 
++ 
++ const BOOKING_OVERLAP_CONSTRAINT = "bookings_no_overlap_accepted_confirmed";
++ 
++ 
++ function isExclusionViolation(error: unknown): boolean {
++   const cause = (error as { cause?: { code?: string; message?: string } }).cause;
++   if (cause?.code === PG_EXCLUSION_VIOLATION) {
++     return (cause.message ?? "").includes(BOOKING_OVERLAP_CONSTRAINT);
++   }
++   if (error instanceof Prisma.PrismaClientKnownRequestError) {
++     const meta = error.meta as { code?: string } | undefined;
++     if (meta?.code === PG_EXCLUSION_VIOLATION) return true;
++   }
++   return false;
++ }
++ 
++ @Injectable()
++ export class PrismaBookingLocks implements BookingLocks {
++   constructor(private readonly prisma: PrismaService) {}
++ 
++   async acceptUnderVenueLock(input: {
++     bookingId: string;
++     venueId: string;
++     startsAt: Date;
++     endsAt: Date;
++     allowedFrom: readonly BookingStatus[];
++     to: BookingStatus;
++     acceptedAt: Date;
++     paymentDueAt: Date | null;
++   }): Promise<AcceptOutcome> {
++     return this.prisma.$transaction(async (tx): Promise<AcceptOutcome> => {
++       
++       
++       
++       await tx.$queryRaw`SELECT id FROM venues WHERE id = ${input.venueId}::uuid FOR UPDATE`;
++ 
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       const fresh = await tx.booking.findUniqueOrThrow({
++         where: { id: input.bookingId },
++         select: {
++           status: true,
++           eventDate: true,
++           slotTemplate: { select: { startMinutes: true, endMinutes: true } },
++           venue: { select: { bookingMode: true } }
++         }
++       });
++       if (!input.allowedFrom.includes(fresh.status)) {
++         return { outcome: "STATUS_CONFLICT", status: fresh.status };
++       }
++ 
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       const window = { startMs: input.startsAt.getTime(), endMs: input.endsAt.getTime() };
++       const candidates = await tx.availabilityBlock.findMany({
++         where: {
++           venueId: input.venueId,
++           blockedFrom: { lt: new Date(window.endMs) },
++           blockedUntil: { gt: new Date(window.startMs) }
++         },
++         select: { blockedFrom: true, blockedUntil: true }
++       });
++       const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));
++       if (block) return { outcome: "BLOCKED_PERIOD" };
++ 
++       try {
++         
++         
++         
++         
++         
++         
++         
++         
++         
++         const ecrit = await tx.booking.updateMany({
++           where: { id: input.bookingId, status: { in: [...input.allowedFrom] } },
++           data: { status: input.to, acceptedAt: input.acceptedAt, paymentDueAt: input.paymentDueAt }
++         });
++         
++         
++         
++         if (ecrit.count !== 1) {
++           const relu = await tx.booking.findUniqueOrThrow({
++             where: { id: input.bookingId },
++             select: { status: true }
++           });
++           return { outcome: "STATUS_CONFLICT", status: relu.status };
++         }
++       } catch (error) {
++         
++         
++         
++         if (isExclusionViolation(error)) return { outcome: "SLOT_TAKEN" };
++         throw error;
++       }
++       const row = await tx.booking.findUniqueOrThrow({
++         where: { id: input.bookingId },
++         select: BOOKING_SELECT
++       });
++       return { outcome: "ACCEPTED", row };
++     });
++   }
++ 
++   async transition(input: {
++     bookingId: string;
++     from: readonly BookingStatus[];
++     data: Record<string, unknown>;
++   }): Promise<TransitionOutcome> {
++     return this.prisma.$transaction(async (tx): Promise<TransitionOutcome> => {
++       const consumed = await tx.booking.updateMany({
++         where: { id: input.bookingId, status: { in: [...input.from] } },
++         data: input.data as Prisma.BookingUpdateManyMutationInput
++       });
++       if (consumed.count === 0) {
++         
++         
++         const fresh = await tx.booking.findUniqueOrThrow({
++           where: { id: input.bookingId },
++           select: { status: true }
++         });
++         return { outcome: "STATUS_CONFLICT", status: fresh.status };
++       }
++       const row = await tx.booking.findUniqueOrThrow({
++         where: { id: input.bookingId },
++         select: BOOKING_SELECT
++       });
++       return { outcome: "DONE", row };
++     });
++   }
++ }
++
+
+ ❯ src/venues/booking-judged-window.spec.ts:149:25
+    147|     const acceptation = lire("booking-locks.prisma.ts");
+    148|     const pose = lire("availability-blocks.service.ts");
+    149|     expect(acceptation).toContain("judgedWindow(");
+       |                         ^
+    150|     expect(pose).toContain("judgedWindow(");
+    151|     expect(pose).toContain("judgedEventDates(");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

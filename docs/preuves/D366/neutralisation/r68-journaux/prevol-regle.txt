@@ -1,0 +1,18 @@
+# D360 — pièce « D366 — journal prevol-regle.log de neutralize-r68.py (campagne rejouée) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1246 octets, sha256 ffa3feade7e8d725066b831508934db3d17d249712f8bd01617a29c7c6d6d76a.
+⛔ PIÈCE MASQUÉE — D366 — journal prevol-regle.log de neutralize-r68.py (campagne rejouée). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 440 octets, sha256 a80914c3c3fa0797de33d3889ccfa0f866fe286c978035ba14e0445b2d195999. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 16661f8de72a4bcfb929ef0485098faef8018e723e4cde2d142bc3ece642fc9a  (neutralize-r68.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/venues/booking-judged-window.spec.ts (10 tests) 48ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  04:51:20
+   Duration  1.06s (transform 283ms, setup 0ms, collect 448ms, tests 48ms, environment 0ms, prepare 152ms)
+
+
