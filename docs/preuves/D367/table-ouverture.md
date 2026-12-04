@@ -73,3 +73,18 @@ AGENTS.md
 - **La spec `e2e/specs/r68-accepter-heure-ecran.e2e.ts`** : non modifiée (R-4, S-372 revue).
 - **L36-4e** (candidat du rang 70), **L36-3c** (dont ME-15), **la phrase de « Ma salle »** (geste 10 de D365), **les trois limites écrites par D366 au backlog**, **les couleurs de la légende**, **le mode lecture de la fiche de salle**, **`r62`** (PIN = port), **le nom d'utilisateur dans les sorties d'audit** (R-5).
 - **La base de développement de Ko**, tout fichier `.env`.
+
+## Extensions de la table
+
+**Extension 1** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des rouges contre le code d'avant : les deux scripts (jeu et lecture), les quatre sorties masquées, leur classement et la lecture.
+
+```
+docs/preuves/D367/rouges/jouer-rouges.py
+docs/preuves/D367/rouges/lire-rouges.py
+docs/preuves/D367/rouges/avant-pro.txt
+docs/preuves/D367/rouges/avant-existants.txt
+docs/preuves/D367/rouges/avant-e2e.txt
+docs/preuves/D367/rouges/avant-e2e-existant.txt
+docs/preuves/D367/rouges/lecture-rouges.txt
+docs/preuves/D367/rouges/lecture-des-rouges.md
+```
