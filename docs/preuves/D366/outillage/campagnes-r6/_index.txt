@@ -1,0 +1,39 @@
+# D360 — pièce « index des campagnes R-6 (D366) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 39 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6744 octets, sha256 8b6f2db428d20ea32121195236b6b8764b97e9b0f0f773e056b84f00e037c021.
+⛔ PIÈCE MASQUÉE — index des campagnes R-6 (D366). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5955 octets, sha256 853a0b9fe6451cdd0d78e38fdb563a2b30ab57ffd18404a81a0ba80cc412b1c9. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant.txt) : 81 fichier(s)
+=== r61-e2e — départ — 2026-12-04 02:31:12 | SECTEUR | RAM libre 6,230 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+    r61-e2e : code 0 · 1137 s · fin — 2026-12-04 02:50:11 | SECTEUR | RAM libre 6,060 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `2441c31..56f9f2e` du rang 61) :
+        contrôle R-2 ✓ 238 fichier(s) du rang 61 (`2441c31..56f9f2e`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      99 garde(s) mordue(s) sur 99 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 99 sur 99, 0, 0, 0)
+=== r62-e2e — départ — 2026-12-04 02:50:12 | SECTEUR | RAM libre 6,017 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+    r62-e2e : code 0 · 1186 s · fin — 2026-12-04 03:10:01 | SECTEUR | RAM libre 5,930 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `56f9f2e..588dfeb` du rang 62) :
+        contrôle R-2 ✓ 198 fichier(s) du rang 62 (`56f9f2e..588dfeb`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      69 garde(s) mordue(s) sur 69 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 69 sur 69, 0, 0, 0)
+=== r63-e2e — départ — 2026-12-04 03:10:03 | SECTEUR | RAM libre 5,923 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+    r63-e2e : code 0 · 584 s · fin — 2026-12-04 03:19:48 | SECTEUR | RAM libre 5,907 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `588dfeb..1f55363` du rang 63) :
+        contrôle R-2 ✓ 125 fichier(s) du rang 63 (`588dfeb..1f55363`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      31 garde(s) mordue(s) sur 31 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 31 sur 31, 0, 0, 0)
+=== r64-e2e — départ — 2026-12-04 03:19:50 | SECTEUR | RAM libre 5,865 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+    r64-e2e : code 0 · 961 s · fin — 2026-12-04 03:35:52 | SECTEUR | RAM libre 6,005 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `1f55363..28dc35d` du rang 64) :
+        contrôle R-2 ✓ 225 fichier(s) du rang 64 (`1f55363..28dc35d`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      72 garde(s) mordue(s) sur 72 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 72 sur 72, 0, 0, 0)
+=== r66-e2e — départ — 2026-12-04 03:35:54 | SECTEUR | RAM libre 5,971 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+    r66-e2e : code 0 · 419 s · fin — 2026-12-04 03:42:54 | SECTEUR | RAM libre 6,084 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+      contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `7cb68e6..1c8b190` du rang 66) :
+        contrôle R-1 ✓ 111 fichier(s) du rang 66 (`7cb68e6..1c8b190`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      27 garde(s) mordue(s) sur 27 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 27 sur 27, 0, 0, 0)
+=== r67-int-e2e — départ — 2026-12-04 03:42:56 | SECTEUR | RAM libre 6,088 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+    r67-int-e2e : code 0 · 750 s · fin — 2026-12-04 03:55:27 | SECTEUR | RAM libre 6,123 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
+      contrôle R-1 (aucune ligne de `packages/api-client`, de `packages/types`, de `packages/ui`, d'`apps/client`, d'`apps/api/prisma` — aucune migration — dans la plage `1c8b190..28dfc0e` du rang 67) :
+        contrôle R-1 ✓ 126 fichier(s) du rang 67 (`1c8b190..28dfc0e`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      28 garde(s) mordue(s) sur 28 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 28 sur 28, 0, 0, 0)
+    empreintes des harnais (empreintes-harnais-apres.txt) : 81 fichier(s)
+FIN 2026-12-04 03:55:29 | SECTEUR | RAM libre 6,130 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD cfd8cfb · porcelain [0 ligne(s)]
