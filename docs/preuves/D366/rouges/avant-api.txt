@@ -1,0 +1,388 @@
+# D360 — pièce « rouges avant-api (D366) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 388 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 18449 octets, sha256 0c7d8111176a1b16cf74f073176e312f29e5ee05f04d42d3ae4290fd963e9661.
+⛔ PIÈCE MASQUÉE — rouges avant-api (D366). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 17692 octets, sha256 0282a0266f256aae693329072405da41957af0705fbf3687ecdc6f51c9145288. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D366 — avant — famille « api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/venues/booking-judged-window.spec.ts
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   ade85bedbc90072574af223781019f594fca05d1ddf41aa1348e5ea95f5e66dd  apps/api/src/venues/booking-judged-window.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/venues/booking-judged-window.spec.ts (10 tests | 9 failed) 17ms
+   ✓ D366 — la fenêtre jugée d'une réservation > le fuseau du serveur est bien épinglé à l'ouest : minuit UTC du 14 s'y lit le 13 (la calibration de la garde) 1ms
+   × D366 — la fenêtre jugée d'une réservation > ⛔ « une réservation par jour » et un créneau : ses HEURES au jour de l'événement, jamais la journée stockée (la soirée finit à 02:00 le lendemain) 6ms
+     → `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+   × D366 — la fenêtre jugée d'une réservation > ⛔ bord de mois et d'année : le jour est celui de l'événement, lu en UTC 1ms
+     → `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+   × D366 — la fenêtre jugée d'une réservation > ⛔ une salle passée de « plusieurs » à « une » réservation par jour : la demande porte les ANCIENNES heures en base, l'écran montre les heures COURANTES du créneau — la fenêtre suit l'écran 1ms
+     → `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+   × D366 — la fenêtre jugée d'une réservation > à plusieurs réservations par jour : les bornes STOCKÉES, même si le créneau a changé ou si la demande porte la journée 0ms
+     → `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+   × D366 — la fenêtre jugée d'une réservation > une réservation SANS créneau garde ses bornes, dans les deux modes 1ms
+     → `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+   × D366 — la fenêtre jugée d'une réservation > ⛔ « Accepter » refuse EXACTEMENT ce que l'écran montre « Bloqué » : pour chaque créneau et chaque blocage d'une grille, le moteur et la fenêtre jugée répondent pareil 0ms
+     → `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+   × D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ la nuit qui suit D (00:00 → 02:00 le lendemain) atteint le jour D ; un créneau long de la veille de la veille aussi 0ms
+     → `booking-window` n'exporte pas encore `judgedEventDates`: expected 'undefined' to be 'function' // Object.is equality
+   × D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recouvre un blocage, le jour de l'événement est dans l'intervalle rendu ; et l'intervalle reste étroit 1ms
+     → `booking-window` n'exporte pas encore `judgedEventDates`: expected 'undefined' to be 'function' // Object.is equality
+   × D366 — garde de SOURCE : une seule fenêtre jugée, appelée par l'acceptation et la pose > ⛔ l'acceptation et la pose APPELLENT `judgedWindow` ; ni l'une ni l'autre ne relit le mode de la salle à sa façon 5ms
+     → expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'judgedWindow('
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 1 passed (10)
+   Start at  03:57:15
+   Duration  723ms (transform 181ms, setup 0ms, collect 307ms, tests 17ms, environment 0ms, prepare 118ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/booking-judged-window.spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « une réservation par jour » et un créneau : ses HEURES au jour de l'événement, jamais la journée stockée (la soirée finit à 02:00 le lendemain)
+AssertionError: `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ laFenetre src/venues/booking-judged-window.spec.ts:28:89
+     26| const m = fenetres as unknown as { judgedWindow?: Jugee; judgedEventDa…
+     27| function laFenetre(): Jugee {
+     28|   expect(typeof m.judgedWindow, "`booking-window` n'exporte pas encore…
+       |                                                                                         ^
+     29|   return m.judgedWindow as Jugee;
+     30| }
+ ❯ src/venues/booking-judged-window.spec.ts:59:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ bord de mois et d'année : le jour est celui de l'événement, lu en UTC
+AssertionError: `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ laFenetre src/venues/booking-judged-window.spec.ts:28:89
+     26| const m = fenetres as unknown as { judgedWindow?: Jugee; judgedEventDa…
+     27| function laFenetre(): Jugee {
+     28|   expect(typeof m.judgedWindow, "`booking-window` n'exporte pas encore…
+       |                                                                                         ^
+     29|   return m.judgedWindow as Jugee;
+     30| }
+ ❯ src/venues/booking-judged-window.spec.ts:65:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ une salle passée de « plusieurs » à « une » réservation par jour : la demande porte les ANCIENNES heures en base, l'écran montre les heures COURANTES du créneau — la fenêtre suit l'écran
+AssertionError: `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ laFenetre src/venues/booking-judged-window.spec.ts:28:89
+     26| const m = fenetres as unknown as { judgedWindow?: Jugee; judgedEventDa…
+     27| function laFenetre(): Jugee {
+     28|   expect(typeof m.judgedWindow, "`booking-window` n'exporte pas encore…
+       |                                                                                         ^
+     29|   return m.judgedWindow as Jugee;
+     30| }
+ ❯ src/venues/booking-judged-window.spec.ts:71:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > à plusieurs réservations par jour : les bornes STOCKÉES, même si le créneau a changé ou si la demande porte la journée
+AssertionError: `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ laFenetre src/venues/booking-judged-window.spec.ts:28:89
+     26| const m = fenetres as unknown as { judgedWindow?: Jugee; judgedEventDa…
+     27| function laFenetre(): Jugee {
+     28|   expect(typeof m.judgedWindow, "`booking-window` n'exporte pas encore…
+       |                                                                                         ^
+     29|   return m.judgedWindow as Jugee;
+     30| }
+ ❯ src/venues/booking-judged-window.spec.ts:76:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > une réservation SANS créneau garde ses bornes, dans les deux modes
+AssertionError: `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ laFenetre src/venues/booking-judged-window.spec.ts:28:89
+     26| const m = fenetres as unknown as { judgedWindow?: Jugee; judgedEventDa…
+     27| function laFenetre(): Jugee {
+     28|   expect(typeof m.judgedWindow, "`booking-window` n'exporte pas encore…
+       |                                                                                         ^
+     29|   return m.judgedWindow as Jugee;
+     30| }
+ ❯ src/venues/booking-judged-window.spec.ts:82:62
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « Accepter » refuse EXACTEMENT ce que l'écran montre « Bloqué » : pour chaque créneau et chaque blocage d'une grille, le moteur et la fenêtre jugée répondent pareil
+AssertionError: `booking-window` n'exporte pas encore `judgedWindow`: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ laFenetre src/venues/booking-judged-window.spec.ts:28:89
+     26| const m = fenetres as unknown as { judgedWindow?: Jugee; judgedEventDa…
+     27| function laFenetre(): Jugee {
+     28|   expect(typeof m.judgedWindow, "`booking-window` n'exporte pas encore…
+       |                                                                                         ^
+     29|   return m.judgedWindow as Jugee;
+     30| }
+ ❯ src/venues/booking-judged-window.spec.ts:87:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ la nuit qui suit D (00:00 → 02:00 le lendemain) atteint le jour D ; un créneau long de la veille de la veille aussi
+AssertionError: `booking-window` n'exporte pas encore `judgedEventDates`: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ lesJours src/venues/booking-judged-window.spec.ts:32:97
+     30| }
+     31| function lesJours(): Jours {
+     32|   expect(typeof m.judgedEventDates, "`booking-window` n'exporte pas en…
+       |                                                                                                 ^
+     33|   return m.judgedEventDates as Jours;
+     34| }
+ ❯ src/venues/booking-judged-window.spec.ts:114:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recouvre un blocage, le jour de l'événement est dans l'intervalle rendu ; et l'intervalle reste étroit
+AssertionError: `booking-window` n'exporte pas encore `judgedEventDates`: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ lesJours src/venues/booking-judged-window.spec.ts:32:97
+     30| }
+     31| function lesJours(): Jours {
+     32|   expect(typeof m.judgedEventDates, "`booking-window` n'exporte pas en…
+       |                                                                                                 ^
+     33|   return m.judgedEventDates as Jours;
+     34| }
+ ❯ src/venues/booking-judged-window.spec.ts:122:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/venues/booking-judged-window.spec.ts > D366 — garde de SOURCE : une seule fenêtre jugée, appelée par l'acceptation et la pose > ⛔ l'acceptation et la pose APPELLENT `judgedWindow` ; ni l'une ni l'autre ne relit le mode de la salle à sa façon
+AssertionError: expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'judgedWindow('
+
+- Expected
++ Received
+
+- judgedWindow(
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ import { Injectable } from "@nestjs/common";
++ import type { BookingStatus } from "@zwadj/types";
++ import { Prisma } from "../generated/prisma/client";
++ import { PrismaService } from "../prisma/prisma.service";
++ import { blockCloses } from "./availability-engine";
++ import {
++   BOOKING_SELECT,
++   type AcceptOutcome,
++   type BookingLocks,
++   type TransitionOutcome
++ } from "./booking-locks.types";
++ 
++ 
++ const PG_EXCLUSION_VIOLATION = "23P01";
++ 
++ 
++ const BOOKING_OVERLAP_CONSTRAINT = "bookings_no_overlap_accepted_confirmed";
++ 
++ 
++ function isExclusionViolation(error: unknown): boolean {
++   const cause = (error as { cause?: { code?: string; message?: string } }).cause;
++   if (cause?.code === PG_EXCLUSION_VIOLATION) {
++     return (cause.message ?? "").includes(BOOKING_OVERLAP_CONSTRAINT);
++   }
++   if (error instanceof Prisma.PrismaClientKnownRequestError) {
++     const meta = error.meta as { code?: string } | undefined;
++     if (meta?.code === PG_EXCLUSION_VIOLATION) return true;
++   }
++   return false;
++ }
++ 
++ @Injectable()
++ export class PrismaBookingLocks implements BookingLocks {
++   constructor(private readonly prisma: PrismaService) {}
++ 
++   async acceptUnderVenueLock(input: {
++     bookingId: string;
++     venueId: string;
++     startsAt: Date;
++     endsAt: Date;
++     allowedFrom: readonly BookingStatus[];
++     to: BookingStatus;
++     acceptedAt: Date;
++     paymentDueAt: Date | null;
++   }): Promise<AcceptOutcome> {
++     return this.prisma.$transaction(async (tx): Promise<AcceptOutcome> => {
++       
++       
++       
++       await tx.$queryRaw`SELECT id FROM venues WHERE id = ${input.venueId}::uuid FOR UPDATE`;
++ 
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       
++       const fresh = await tx.booking.findUniqueOrThrow({
++         where: { id: input.bookingId },
++         select: { status: true }
++       });
++       if (!input.allowedFrom.includes(fresh.status)) {
++         return { outcome: "STATUS_CONFLICT", status: fresh.status };
++       }
++ 
++       
++       
++       
++       
++       
++       
++       
++       const candidates = await tx.availabilityBlock.findMany({
++         where: {
++           venueId: input.venueId,
++           blockedFrom: { lt: input.endsAt },
++           blockedUntil: { gt: input.startsAt }
++         },
++         select: { blockedFrom: true, blockedUntil: true }
++       });
++       const window = { startMs: input.startsAt.getTime(), endMs: input.endsAt.getTime() };
++       const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));
++       if (block) return { outcome: "BLOCKED_PERIOD" };
++ 
++       try {
++         
++         
++         
++         
++         
++         
++         
++         
++         
++         const ecrit = await tx.booking.updateMany({
++           where: { id: input.bookingId, status: { in: [...input.allowedFrom] } },
++           data: { status: input.to, acceptedAt: input.acceptedAt, paymentDueAt: input.paymentDueAt }
++         });
++         
++         
++         
++         if (ecrit.count !== 1) {
++           const relu = await tx.booking.findUniqueOrThrow({
++             where: { id: input.bookingId },
++             select: { status: true }
++           });
++           return { outcome: "STATUS_CONFLICT", status: relu.status };
++         }
++       } catch (error) {
++         
++         
++         
++         if (isExclusionViolation(error)) return { outcome: "SLOT_TAKEN" };
++         throw error;
++       }
++       const row = await tx.booking.findUniqueOrThrow({
++         where: { id: input.bookingId },
++         select: BOOKING_SELECT
++       });
++       return { outcome: "ACCEPTED", row };
++     });
++   }
++ 
++   async transition(input: {
++     bookingId: string;
++     from: readonly BookingStatus[];
++     data: Record<string, unknown>;
++   }): Promise<TransitionOutcome> {
++     return this.prisma.$transaction(async (tx): Promise<TransitionOutcome> => {
++       const consumed = await tx.booking.updateMany({
++         where: { id: input.bookingId, status: { in: [...input.from] } },
++         data: input.data as Prisma.BookingUpdateManyMutationInput
++       });
++       if (consumed.count === 0) {
++         
++         
++         const fresh = await tx.booking.findUniqueOrThrow({
++           where: { id: input.bookingId },
++           select: { status: true }
++         });
++         return { outcome: "STATUS_CONFLICT", status: fresh.status };
++       }
++       const row = await tx.booking.findUniqueOrThrow({
++         where: { id: input.bookingId },
++         select: BOOKING_SELECT
++       });
++       return { outcome: "DONE", row };
++     });
++   }
++ }
++
+
+ ❯ src/venues/booking-judged-window.spec.ts:149:25
+    147|     const acceptation = lire("booking-locks.prisma.ts");
+    148|     const pose = lire("availability-blocks.service.ts");
+    149|     expect(acceptation).toContain("judgedWindow(");
+       |                         ^
+    150|     expect(pose).toContain("judgedWindow(");
+    151|     expect(pose).toContain("judgedEventDates(");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+

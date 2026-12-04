@@ -1,0 +1,59 @@
+# D360 — pièce « rouges lecture-rouges (D366) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 4 occurrence(s) remplacée(s) sur 59 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 7480 octets, sha256 0fd031458508b0e502c08c6d19025c4ae406e17b4a9ba969beed52be98695b23.
+⛔ PIÈCE MASQUÉE — rouges lecture-rouges (D366). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6719 octets, sha256 2bf899ec50d64307c355b3ca611c71540ff3e006e35ccca0c910a4ae9e1e957f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+calibration du lecteur (sept bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/5acfabb9f267091b/f9575b43-65f5-4493-9581-f255b1cb5891/scratchpad/rouges/avant-api.txt — 382 lignes parcourues, 9 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  9 failed | 1 passed (10)
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « une réservation par jour » et un créneau : ses HEURES au jour de l'événement, j
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ bord de mois et d'année : le jour est celui de l'événement, lu en UTC
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ une salle passée de « plusieurs » à « une » réservation par jour : la demande por
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > à plusieurs réservations par jour : les bornes STOCKÉES, même si le créneau a chang
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > une réservation SANS créneau garde ses bornes, dans les deux modes
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « Accepter » refuse EXACTEMENT ce que l'écran montre « Bloqué » : pour chaque cré
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ la nuit qui suit D (00:00 → 02:00 
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recou
+  [AssertionError] src/venues/booking-judged-window.spec.ts > D366 — garde de SOURCE : une seule fenêtre jugée, appelée par l'acceptation et la pose > ⛔ l'acceptation et la pose APPELLENT `
+  ventilation : {'AssertionError': 9}
+
+C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/5acfabb9f267091b/f9575b43-65f5-4493-9581-f255b1cb5891/scratchpad/rouges/avant-int.txt — 282 lignes parcourues, 11 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  11 failed | 5 passed (16)
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) :
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la co
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à 
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le matin de D (08:00 → 09:00) PASSE ; l'
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée st
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 1
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈ
+  [AssertionError] test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde 
+  ventilation : {'AssertionError': 11}
+
+C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/5acfabb9f267091b/f9575b43-65f5-4493-9581-f255b1cb5891/scratchpad/rouges/avant-existants.txt — 132 lignes parcourues, 0 échec(s) lu(s)
+  résumé de l'outil : Test Files  2 passed (2)
+  résumé de l'outil : Tests  22 passed (22)
+  résumé de l'outil : Test Files  2 passed (2)
+  résumé de l'outil : Tests  80 passed (80)
+  ventilation : {}
+
+C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/5acfabb9f267091b/f9575b43-65f5-4493-9581-f255b1cb5891/scratchpad/rouges/avant-e2e.txt — 565 lignes parcourues, 2 échec(s) lu(s)
+  résumé de l'outil : 2 failed
+  résumé de l'outil : 1 passed (2.0m)
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r68-accepter-heure-ecran.e2e.ts:76:5 › ⛔ E-1 — le lendemain fermé de 00:00 à 02:00 : la soirée s'affiche « Bloqué » et « Accepter » la refuse ; levé de
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r68-accepter-heure-ecran.e2e.ts:106:5 › ⛔ E-2 — le matin du jour fermé de 08:00 à 09:00 : la soirée n'est pas « Bloqué » et « Accepter » réussit
+  ventilation : {'web-first expiré (attendu et reçu lus : morsure, D323)': 2}

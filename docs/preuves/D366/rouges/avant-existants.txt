@@ -1,0 +1,138 @@
+# D360 — pièce « rouges avant-existants (D366) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 138 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 16413 octets, sha256 d82208cf1b6eda12b44018759c2a9988d723e14018a08c362c3ddd7c143703a7.
+⛔ PIÈCE MASQUÉE — rouges avant-existants (D366). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 15650 octets, sha256 e38811fa7ac13dd8984590b2910a1d384f5e262b8d98ea8480f2d76317be330e. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D366 — avant — famille « existants » — 2 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/venues/availability-day-rule.spec.ts src/venues/booking-window.spec.ts
+# code de sortie : 0 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   244f212d44f6952aa0d98dd691c235062a6780ace22d7814e63456b2bea6ba91  apps/api/src/venues/availability-day-rule.spec.ts
+#   af166a9bd97f0047ae417c4b5bd2a55a304ef9b877cb8a8d49e53f77f676b9a3  apps/api/src/venues/booking-window.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/venues/booking-window.spec.ts (7 tests) 5ms
+ ✓ src/venues/availability-day-rule.spec.ts (15 tests) 9ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  03:57:33
+   Duration  1.03s (transform 304ms, setup 0ms, collect 821ms, tests 14ms, environment 0ms, prepare 322ms)
+
+
+# commande : pnpm --filter @zwadj/api run test:int test/int/availability-day-rule.int-spec.ts test/int/bookings.int-spec.ts
+# code de sortie : 0 ; durée : 65 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   38d02d0fc7c618f69c27902635a9b83a5c2224da8029f2711f4c827b24236ebd  apps/api/test/int/availability-day-rule.int-spec.ts
+#   b75ba465a6fc12815b4bc734d8cf063a56d47761f0d52b55aaa73a2a8e9fd780  apps/api/test/int/bookings.int-spec.ts
+#   fc28563a0e75601748ea75787b96eaa6367c59482d1b64e8626d4f9c34780e91  apps/api/test/int/db-url.ts
+#   c8572aa33ebcc43448b516dc0c8b55f47430bc00a04623041ee24f8fc3780f10  apps/api/test/int/helpers.ts
+#   719b1eeedb2b3fff740ade81acb5a95e66a8de587cc86c8ed6344129647b268d  apps/api/test/int/setup-env.ts
+#   074e69eb25db7c5148f81a18186f276856fe6341d7e83e5fe087aa2b1f687ccb  apps/api/test/int/setup-global.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/availability-day-rule.int-spec.ts" "test/int/bookings.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ test/int/availability-day-rule.int-spec.ts (20 tests) 13169ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M1 — bloquer la journée D+1 laisse la soirée de D disponible, ferme D+1, laisse D+2 : le site public, le calendrier pro et la liste « libre ce jour-là » le disent pareil  1016ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M2 — sous un blocage de la journée D+1, accepter une soirée de D passe  663ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > M2 bis — sous un blocage de la journée D, accepter une soirée de D reste refusé (BOOKING_BLOCKED_PERIOD), la demande reste en attente  611ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M3 — la soirée de D acceptée, bloquer la journée D+1 passe  603ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > M3 bis — la soirée de D acceptée, bloquer la journée D reste refusé (AVAILABILITY_BLOCK_CONFLICT), rien n'est créé  644ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ un créneau ajouté APRÈS le blocage est fermé le jour bloqué ; la veille, le même créneau reste libre même s'il finit le lendemain  606ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ plusieurs journées (D+1 → D+4) : ferme D+1, D+2, D+3 — ni la soirée de D ni D+4 — et l'acceptation suit  685ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > une ligne déjà en base (écrite hors de la route, minuit → minuit d'Alger) est jugée par la même règle  596ms
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > ⛔ une réservation sur place SANS créneau, de D 19:00 à D+1 23:00, acceptée : la journée D+1 se bloque  559ms
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > la même : la journée D ne se bloque pas ; et une réservation qui commence à D+3 00:00 pile appartient à D+3, pas à D+2  580ms
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > ⛔ à l'ACCEPTATION : sous la journée D+1, elle est acceptée  573ms
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > à l'ACCEPTATION : sous la journée D, elle est refusée ; la réservation qui commence à D+3 00:00 pile aussi, sous la journée D+3  677ms
+   ✓ D365 — la pose et l'acceptation jugent TOUS les candidats > la pose d'une journée D+1 est refusée si UNE réservation y commence, même si la soirée de D (qui ne compte pas) la recouvre aussi — dans les deux ordres de saisie  564ms
+   ✓ D365 — la pose et l'acceptation jugent TOUS les candidats > l'acceptation d'une soirée de D est refusée si UN blocage la ferme, même si la journée D+1 (qui ne la ferme pas) la recouvre aussi — dans les deux ordres de saisie  657ms
+   ✓ D365 — (ii) à (v) > (ii) un créneau qui commence à 00:00 : fermé par sa journée, pas par celle de la veille — affichage et acceptation  751ms
+   ✓ D365 — (ii) à (v) > ⛔ (iii) « une réservation par jour » : la journée D+1 laisse la soirée de D libre à l'écran, et l'accepter passe  610ms
+   ✓ D365 — (ii) à (v) > (iii) « une réservation par jour » : la journée D refuse l'acceptation de D ; une soirée de D acceptée refuse la journée D et laisse bloquer D+1  626ms
+   ✓ D365 — (ii) à (v) > ⛔ (iv) un blocage à des heures ET la journée D+1 : l'heure ferme la soirée de D (affichage, acceptation) ; levée, la soirée se rouvre et s'accepte, D+1 reste fermé  670ms
+   ✓ D365 — (ii) à (v) > (iv) un blocage à des heures qui recouvre une soirée acceptée reste refusé à la pose  607ms
+   ✓ D365 — (ii) à (v) > ⛔ (v) bord d'ANNÉE et bord de MOIS : la journée du 1er ne ferme pas la soirée du dernier jour, et l'accepter passe  660ms
+ ✓ test/int/bookings.int-spec.ts (60 tests) 44002ms
+   ✓ Reprise des salles existantes (migration D81) > une salle créée sans rien dire reçoit 30 % — les 30 % implicites d'avant  1051ms
+   ✓ Reprise des salles existantes (migration D81) > l'acompte est exposé sur la fiche PUBLIQUE, avant la demande  712ms
+   ✓ POST /venues/:slug/bookings — création > crée une demande PENDING et NE VERROUILLE RIEN  755ms
+   ✓ POST /venues/:slug/bookings — création > expiresAt vaut la fenêtre de réponse PRO, encadrée par deux instants mesurés ici  737ms
+   ✓ POST /venues/:slug/bookings — création > le créneau 20h→02h produit une plage qui finit LE LENDEMAIN (D55/D77)  711ms
+   ✓ POST /venues/:slug/bookings — création > DEUX demandes concurrentes sur la même date coexistent en PENDING  756ms
+   ✓ POST /venues/:slug/bookings — création > le pro est notifié — sans notification, la demande expirerait toute seule  730ms
+   ✓ POST /venues/:slug/bookings — création > ⚠ la ligne Notification est RÉSOLUE, pas laissée en QUEUED (S2-bis)  706ms
+   ✓ POST /venues/:slug/bookings — création > un envoi qui TOMBE laisse la demande enregistrée (D63)  734ms
+   ✓ POST /venues/:slug/bookings — création > des montants PÉRIMÉS rendent 409 avec les montants RÉELS (D75)  681ms
+   ✓ POST /venues/:slug/bookings — création > un ACOMPTE périmé suffit à refuser, même si le total est bon  696ms
+   ✓ POST /venues/:slug/bookings — création > plus d'invités que la capacité : refusé AVANT l'écriture  678ms
+   ✓ POST /venues/:slug/bookings — création > une date au-delà de l'horizon de 18 mois se REFUSE, elle ne se déplace pas (D49)  684ms
+   ✓ POST /venues/:slug/bookings — création > un créneau d'une AUTRE salle : « n'existe pas », pas « est pris »  718ms
+   ✓ Acompte — le cas limite REEL (D81/D55) > un acompte fixe SUPÉRIEUR au total est écrêté, la demande passe  772ms
+   ✓ Acompte — le cas limite REEL (D81/D55) > le PATCH refuse un pourcentage ET un montant à la fois  698ms
+   ✓ Acompte — le cas limite REEL (D81/D55) > le PATCH refuse la paire incomplète  696ms
+   ✓ Acompte — le cas limite REEL (D81/D55) > un taux de 4 % est sous le plancher  698ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > la SECONDE acceptation reçoit 409 via le 23P01, et la première survit  788ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > annuler la première LIBÈRE le créneau : la seconde passe alors  814ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > ⚠ le pro NE PEUT PAS annuler une demande encore PENDING — il la REFUSE (S3)  717ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > un BLOCAGE recouvrant refuse l'acceptation — contrôle applicatif sous verrou  719ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > accepter deux fois : BOOKING_STATUS_CONFLICT, avec le statut réel  754ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > l'acceptation pose paymentDueAt et prévient le client  756ms
+   ✓ Acceptation — l'exclusivité appartient à la BASE (D78) > paymentDueAt − acceptedAt vaut EXACTEMENT la fenêtre d'acompte  698ms
+   ✓ Acceptation CONCURRENTE (D117) > deux acceptations SIMULTANÉES de la MÊME demande : une seule aboutit, l'autre 409 — jamais 500  700ms
+   ✓ Acceptation CONCURRENTE (D117) > deux demandes DIFFÉRENTES acceptées simultanément sur le même créneau : 201 + 409 BOOKING_SLOT_TAKEN  751ms
+   ✓ Acceptation CONCURRENTE (D117) > D121 — deux refus SIMULTANÉS : un seul aboutit, un seul e-mail au client  739ms
+   ✓ Acceptation CONCURRENTE (D117) > D121 — deux annulations PRO SIMULTANÉES d'une demande acceptée : une seule aboutit  740ms
+   ✓ Acceptation CONCURRENTE (D117) > D121 — deux annulations CLIENT SIMULTANÉES : une seule aboutit, jamais 500  754ms
+   ✓ Acceptation CONCURRENTE (D117) > trois acceptations SIMULTANÉES de la même demande : une seule passe, deux 409  739ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > F1 contre un refus — un REFUS commite pendant l'acceptation : 409 avec le statut réel, la ligne refusée intacte  784ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > F1 contre une annulation — une ANNULATION client commite pendant l'acceptation : 409 avec le statut réel, la ligne annulée intacte  779ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > F5 — une ACCEPTATION commite pendant l'annulation client SANS motif : 400 cancelReasonRequired, la ligne acceptée intacte  789ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > MD-F1-8 — l'ORDRE des refus d'accept : une demande déjà REFUSÉE sous un blocage rend son statut réel, pas le blocage  754ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > MD-F1-5 — un BLOCAGE commite pendant l'acceptation : 409 BOOKING_BLOCKED_PERIOD, la demande reste en attente  765ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > C1 — un client annule une demande déjà REFUSÉE : 409 avec le statut réel, la ligne refusée intacte  721ms
+   ✓ Rang 23 · 23a — deux commandes DIFFÉRENTES sur la même demande (F1, F5) > C2 — un REFUS commite pendant l'annulation client SANS motif : 409 avec le statut réel, pas 400 motif manquant  768ms
+   ✓ SINGLE_SLOT — la journée entière (D77) > la plage couvre les 24 heures locales, sans règle applicative en plus  679ms
+   ✓ SINGLE_SLOT — la journée entière (D77) > le créneau reste la source du PRIX, même si ses heures sont ignorées  719ms
+   ✓ Refus et annulations (D83) > le pro refuse SANS motif — c'est permis  714ms
+   ✓ Refus et annulations (D83) > le client annule une demande PENDING sans motif  697ms
+   ✓ Refus et annulations (D83) > le client DOIT un motif pour annuler une demande ACCEPTÉE  712ms
+   ✓ Refus et annulations (D83) > 404 INDISTINCT sur la demande d'un autre client (D47)  703ms
+   ✓ Lectures > GET /me/bookings ne rend QUE mes demandes, refusées comprises  723ms
+   ✓ Lectures > le pro voit les CONFLITS, calculés à la lecture  708ms
+   ✓ Lectures > ⚠ une réservation ACCEPTÉE dispute ENCORE — `locks()` n'était exercé QUE par des PENDING (S2-bis)  790ms
+   ✓ Lectures > ⚠ une réservation CONFIRMED dispute ENCORE — le paiement ne la sort pas de la vue (S2-bis)  713ms
+   ✓ Lectures > une demande REFUSÉE ne dispute plus rien : elle sort des conflits  722ms
+   ✓ Lectures > le pro voit le CONTACT — il doit pouvoir rappeler  746ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-2 — e-mail seul : 201, PENDING, `contact_phone` est NULL en base et l'e-mail est gardé  679ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-2 — le pro la voit avec l'e-mail, sans numéro : `contactPhone` est null (jamais une chaîne vide)  694ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-5 — le pro est prévenu et le message lui donne l'E-MAIL « pour rappeler » : ni « null », ni « undefined », ni un trou  689ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-4 — avec un numéro ET un e-mail, les DEUX sont gardés : la réservation d'avant n'a pas bougé  683ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-4 — avec un numéro seul (le parcours d'avant), `contact_email` reste NULL  754ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-3 (S-55, SIGNALEMENT) — l'e-mail est gardé tel que saisi, rogné seulement : « Amina@Example.DZ »  704ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-1 — NI numéro NI e-mail : 400 avec la clé du message neuf, et AUCUNE ligne n'est écrite  644ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-8 — un numéro SAISI et invalide est refusé même avec un e-mail valide : 400, aucune ligne  681ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-9 et ML-10 — un numéro VIDE ou `null` n'est pas un numéro absent : 400, aucune ligne  674ms
+   ✓ ⛔ L36-1 (D337) — une réservation par e-mail seul > ML-11 — la BASE refuse ce que l'API ne verrait pas : retirer le dernier moyen de joindre le client est refusé par la contrainte  731ms
+
+ Test Files  2 passed (2)
+      Tests  80 passed (80)
+   Start at  03:57:35
+   Duration  63.33s (transform 1.22s, setup 46ms, collect 5.20s, tests 57.17s, environment 0ms, prepare 199ms)
+
+
+--- stderr ---
+(node:6868) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:7540) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
