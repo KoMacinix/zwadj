@@ -1,0 +1,15 @@
+# D360 — pièce « e1-trace-reseau (D366) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 15 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1505 octets, sha256 06e9efd496911d1e2a1ccd06194c56763cb1e8b5d55f8d9c86b1b89784e341f8.
+⛔ PIÈCE MASQUÉE — e1-trace-reseau (D366). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 751 octets, sha256 3facd6e33f98258af2a3512bcaf9a14ba69d913c8e23b0654aee05b2fcda02d3. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+GET http://localhost:5273/src/venues/bookings-page.tsx → 200 09:07:59.048
+GET http://localhost:5273/@fs/C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-cli → 200 09:07:59.128
+GET http://localhost:5273/src/venues/bookings-page.tsx → 304 09:07:59.509
+GET http://localhost:5273/@fs/C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-cli → 304 09:07:59.559
+GET /pro/venues/01a2404f-73d9-7de6-ab02-1661fe08b888/bookings → 200 09:07:59.684
+GET /pro/venues/01a2404f-73d9-7de6-ab02-1661fe08b888/bookings → 200 09:07:59.684
+POST /pro/bookings/01a2404f-7536-771e-9382-0dfbc1396622/accept → 409 09:07:59.806
+GET /pro/venues/01a2404f-73d9-7de6-ab02-1661fe08b888/bookings → 200 09:07:59.841
+1 fichier(s) réseau, 8 requête(s) bookings

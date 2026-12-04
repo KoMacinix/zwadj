@@ -7,9 +7,11 @@ import { accessTokenOf, apiCall, createPublishedVenue, loginContext, seedReferen
  * RANG 68 (D366) — « ACCEPTER » JUGE LA MÊME HEURE QUE L'ÉCRAN, DANS UN VRAI NAVIGATEUR, SUR LA BASE JETABLE `zwadj_e2e` (les gestes de Ko, consigne § 4).
  *
  * Une salle « UNE RÉSERVATION PAR JOUR » à la seule « Soirée » 20:00 → 02:00, qui finit après minuit. D = un jour proche.
- *  · E-1 : le lendemain fermé de 00:00 à 02:00 (« Ma salle », à des heures) : la soirée de D s'affiche « Bloqué », et « Accepter » sa demande est REFUSÉ avec le message du blocage ; le blocage levé depuis le Calendrier, « Accepter » réussit ;
+ *  · E-1 : le lendemain fermé de 00:00 à 02:00 (« Ma salle », à des heures) : la soirée de D s'affiche « Bloqué », et « Accepter » sa demande est REFUSÉ (409 `BOOKING_BLOCKED_PERIOD`, la demande reste) ; le blocage levé depuis le Calendrier, « Accepter » réussit ;
  *  · E-2 : le matin de D fermé de 08:00 à 09:00 : la soirée de D s'affiche libre de tout blocage, et « Accepter » réussit.
- * ⚠ Avant le code : E-1 rougit sur le message de refus (« Accepter » passe), E-2 sur la demande qui reste (« Accepter » refuse). Deux assertions web-first expirées (D323), jamais un plantage.
+ * ⚠ Avant le code : E-1 rougit sur la réponse d'« Accepter » (201 au lieu d'un refus), E-2 sur la sienne (409 au lieu d'une acceptation). Des assertions, jamais un plantage.
+ * ⛔ LE REFUS SE LIT SUR LA RÉPONSE, PAS SUR UN MESSAGE (corrigé après les rouges, D366) : la relecture de la liste EFFACE aussitôt le message d'un refus d'« Accepter » (défaut au backlog depuis D362, LD-13, hors périmètre) ;
+ * attendre ce message mesurait ce défaut, pas la règle du lot.
  * ⚠ Les libellés viennent des CATALOGUES ; aucune date n'est écrite à la main. Le blocage À DES HEURES se pose par la route de « Ma salle » (le Calendrier ne bloque que des journées).
  */
 const V = fr.venue.ui;
@@ -67,10 +69,18 @@ async function ouvrirLeCalendrier(page: Page, date: string): Promise<void> {
 
 const ligneDe = (page: Page, prenom: string) => page.getByRole("listitem").filter({ hasText: `${prenom} Demandeur` });
 
-async function cliquerAccepter(page: Page, prenom: string): Promise<void> {
+/** Clique « Accepter » dans « Demandes » et rend la RÉPONSE du serveur (statut, code métier). */
+async function cliquerAccepter(page: Page, prenom: string): Promise<{ status: number; code: string | undefined }> {
   await page.goto(`${PRO}/demandes`);
-  await ligneDe(page, prenom).getByRole("button", { name: V.requests.accept, exact: true }).click();
+  const bouton = ligneDe(page, prenom).getByRole("button", { name: V.requests.accept, exact: true });
+  await expect(bouton).toBeVisible({ timeout: 30_000 });
+  const reponse = page.waitForResponse((r) => r.request().method() === "POST" && /\/pro\/bookings\/[^/]+\/accept$/.test(new URL(r.url()).pathname));
+  await bouton.click();
+  const r = await reponse;
+  const corps = (await r.json()) as { message?: { code?: string } };
+  return { status: r.status(), code: corps.message?.code };
 }
+const ADMISE = { status: 201, code: undefined };
 const acceptee = async (page: Page, prenom: string) => expect(ligneDe(page, prenom).getByRole("button", { name: V.requests.accept, exact: true })).toHaveCount(0, { timeout: 30_000 });
 
 test("⛔ E-1 — le lendemain fermé de 00:00 à 02:00 : la soirée s'affiche « Bloqué » et « Accepter » la refuse ; levé depuis le Calendrier, « Accepter » réussit", async ({ browser }) => {
@@ -84,17 +94,17 @@ test("⛔ E-1 — le lendemain fermé de 00:00 à 02:00 : la soirée s'affiche �
     const page = await contexte.newPage();
     await ouvrirLeCalendrier(page, D);
     await expect(marque(page, D)).toHaveClass(/is-blocked/);
-    // ⛔ « Accepter » refuse, et le dit
-    await cliquerAccepter(page, "Nocturne");
-    await expect(page.getByText(fr.booking.errors.blockedPeriod, { exact: true })).toBeVisible({ timeout: 30_000 });
-    await expect(ligneDe(page, "Nocturne").getByRole("button", { name: V.requests.accept, exact: true })).toHaveCount(1);
+    // ⛔ « Accepter » refuse, et la demande reste en attente
+    expect(await cliquerAccepter(page, "Nocturne")).toEqual({ status: 409, code: "BOOKING_BLOCKED_PERIOD" });
+    await page.reload();
+    await expect(ligneDe(page, "Nocturne").getByRole("button", { name: V.requests.accept, exact: true })).toHaveCount(1, { timeout: 30_000 });
     // levé depuis le Calendrier (la période est listée sous la date dont la soirée la touche)
     await ouvrirLeCalendrier(page, D);
     await caseDe(page, D).click();
     await bouton(page, C.unblockDay).click();
     await page.getByRole("dialog", { name: B.confirmTitle }).getByRole("button", { name: B.lift, exact: true }).click();
     await expect(marque(page, D)).toHaveClass(/is-requested/, { timeout: 30_000 });
-    await cliquerAccepter(page, "Nocturne");
+    expect(await cliquerAccepter(page, "Nocturne")).toEqual(ADMISE);
     await acceptee(page, "Nocturne");
     await ouvrirLeCalendrier(page, D);
     await expect(marque(page, D)).toHaveClass(/is-booked/, { timeout: 30_000 });
@@ -114,9 +124,8 @@ test("⛔ E-2 — le matin du jour fermé de 08:00 à 09:00 : la soirée n'est p
     const page = await contexte.newPage();
     await ouvrirLeCalendrier(page, D);
     await expect(marque(page, D)).toHaveClass(/is-requested/);
-    await cliquerAccepter(page, "Matinal");
+    expect(await cliquerAccepter(page, "Matinal")).toEqual(ADMISE);
     await acceptee(page, "Matinal");
-    await expect(page.getByText(fr.booking.errors.blockedPeriod, { exact: true })).toHaveCount(0);
     await ouvrirLeCalendrier(page, D);
     await expect(marque(page, D)).toHaveClass(/is-booked/, { timeout: 30_000 });
   } finally {

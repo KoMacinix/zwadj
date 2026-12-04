@@ -1,0 +1,20 @@
+D366 — correction d'UN test après ses rouges : e2e/specs/r68-accepter-heure-ecran.e2e.ts (spec NEUVE de ce lot ; aucun test existant d'avant le lot n'est modifié).
+
+AVANT : sha256 98fb1c16103ba38859f226e02b82d01dce1de0494fb564df5341195e0016cba1 (commit 4d48328, celui des rouges).
+APRÈS : sha256 fa5584e5c447e87cb250d7438819eae514a39a57b83af0bcf40deb07843f541d.
+
+MOTIF, MESURÉ (construction/apres-code-avant-correction-e2e.txt, construction/e1-trace-reseau.txt, construction/e1-ecran-apres-refus.png) : avec le code du lot, E-1 échouait encore sur le message « Cette période est bloquée… ».
+La trace montre pourtant le refus attendu : POST …/accept → 409, puis la liste relue 35 ms plus tard (29 ms à la passe précédente, non versée). La relecture réussie EFFACE le message (apps/pro/src/venues/booking-requests-section.tsx, `run` ; seul le refus de
+capacité est reposé, D362). C'est le défaut LD-13, au backlog depuis D362, dans apps/pro : HORS périmètre (consigne, R-4). Attendre ce message mesurait ce défaut, pas la règle du lot. Le rouge d'avant le code, sur cette ligne,
+était bien le défaut d'acceptation (201), mais l'assertion ne pouvait pas passer au vert, même avec la règle juste.
+
+CE QUI CHANGE : le refus et l'acceptation se lisent sur la RÉPONSE d'« Accepter » (statut et code métier), attendue au clic ; après un refus, la page est rechargée et la demande doit y être encore. Dans E-2, l'assertion
+« le message n'apparaît pas » (toujours vraie à cause de LD-13 : elle ne mesurait rien) est remplacée par la réponse 201.
+
+LES ROUGES DE LA SPEC CORRIGÉE, contre le code d'avant (les sept fichiers de code du lot mis de côté par `git stash`, puis remis : empreintes identiques, aucun stash restant) — rouges/avant-corrige-e2e.txt :
+  E-1 : expect(received).toEqual(expected) — attendu {409, BOOKING_BLOCKED_PERIOD}, reçu {201} ;
+  E-2 : expect(received).toEqual(expected) — attendu {201}, reçu {409, BOOKING_BLOCKED_PERIOD}.
+  Deux assertions `expect` lues avec leur attendu et leur reçu. Le lecteur versé (rouges/lire-rouges.py), écrit pour les assertions web-first expirées, les range « autre : Error: expect(received).toEqual(expected) » (rouges/lecture-rouges-corrige.txt) : ce sont des assertions sur une valeur, pas des plantages ni des délais.
+AVEC LE CODE : construction/apres-code-corrige-e2e.txt — code 0, 3 passés (la mise en chauffe, E-1, E-2).
+
+CE QUE LA SPEC NE MESURE PLUS : le message de refus à l'écran. Il ne reste pas à l'écran aujourd'hui (LD-13) ; les gestes de Ko (scenarios-ko.md) le disent.

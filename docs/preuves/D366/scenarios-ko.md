@@ -15,7 +15,8 @@ Remplacer « 12 » et « 13 » par deux jours qui se suivent, à venir.
 4. Créer une demande pour la soirée du **12** (« Nouvelle réservation » jusqu'à la demande, ou le site client).
 5. « Ma salle », étape 4 « Réservation » → « Périodes bloquées » → « Bloquer une période » : **décocher « Journées entières »** ; « Du » le **13**, « Heure de début » **00:00** ; « Au » le **13**, « Heure de fin » **02:00** ; « Bloquer ».
 6. « Calendrier » : la soirée du **12** doit s'afficher **« Bloqué »**.
-7. « Demandes » → **« Accepter »** la demande du 12 : l'application doit **refuser**, avec le message de la période bloquée. La demande reste en attente.
+7. « Demandes » → **« Accepter »** la demande du 12 : l'application doit **refuser** — la demande **reste « En attente »**.
+   ⚠ Le message « Cette période est bloquée… » **s'efface aussitôt** quand la liste se relit (défaut connu, au backlog depuis D362, LD-13, hors de ce lot) : le signe du refus est que la demande ne change pas.
 
 ## 2. Lever, puis accepter
 
