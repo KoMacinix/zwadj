@@ -1,0 +1,35 @@
+# D360 — pièce « rouges lecture-rouges-corrige (D367) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 35 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4930 octets, sha256 78f661721bf691e89471092e66acf5b314a54b22a98640096337221c4dbc1ff2.
+⛔ PIÈCE MASQUÉE — rouges lecture-rouges-corrige (D367). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4161 octets, sha256 422eaf81cf80fcf487eab320bdcc3ebb8ee59bd46e1e8228169a496b06d47c72. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+calibration du lecteur (sept bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/5acfabb9f267091b/b883ecea-5e23-4162-9425-41c5738f39c1/scratchpad/rouges/avant-corrige-pro.txt — 380 lignes parcourues, 15 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  15 failed | 3 passed (18)
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-1 « Accepter » refusé (période bloquée)
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-2 « Accepter » refusé (créneau déjà pri
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-3 « Refuser » refusé : le message reste
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-4 « Annuler » refusé sur une date verro
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-5 le message est ANNONCÉ (role=alert), 
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-6 un échec qui n'est pas un refus métie
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-7 le geste suivant sur la demande effac
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-8 un geste RÉUSSI ensuite : le message 
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-9 un geste sur une AUTRE demande laisse
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacu
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste empo
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande parti
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-12 le message suit la LANGUE de l'écran
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs
+  [AssertionError] src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-14 une relecture qui ÉCHOUE n'écrase pa
+  ventilation : {'AssertionError': 15}

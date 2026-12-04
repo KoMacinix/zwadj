@@ -4,6 +4,8 @@
 // La règle (consigne du rang 69, R-3) : le message tient à la DEMANDE (pas un bandeau global) ; il s'efface au geste suivant sur elle, ou quand elle quitte la liste ; le refus de capacité de D362 garde son comportement.
 //
 // ⛔ Aucune assertion avant que la RELECTURE soit appliquée (LA-16) : le message du défaut vit une fraction de seconde ; une attente sur le seul appel le verrait encore.
+// ⛔ Chaque lecture rend un tableau NEUF (`lectures`), comme le réseau : le MÊME objet rendu deux fois ne referait pas tourner les effets de la section — mesuré à la découverte du harnais (D367) : « la relecture efface les messages »
+// ne faisait alors rougir que trois tests.
 // ⛔ Verdicts NATIFS (`queryBy…` / `querySelector` + `expect`) : une erreur de requête de Testing Library n'est pas une morsure (D352). Les textes viennent des catalogues, jamais recopiés.
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import i18next from "i18next";
@@ -67,6 +69,12 @@ afterEach(async () => {
   if (i18next.language !== "fr") await act(async () => void (await i18next.changeLanguage("fr")));
 });
 
+/** La liste telle que le RÉSEAU la rend : un tableau NEUF à chaque lecture ; la dernière de la suite se répète. */
+function lectures(...suite: ProBookingDTO[][]) {
+  let lues = 0;
+  return vi.fn(async () => structuredClone(suite[Math.min(lues++, suite.length - 1)] as ProBookingDTO[]));
+}
+
 function monter(overrides: Partial<BookingsProClient>, show: RequestScope = "all") {
   const client = makeBookingsProDouble(overrides);
   render(
@@ -104,35 +112,35 @@ async function geste(client: BookingsProClient, prenom: string, nom: string): Pr
 
 describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande", () => {
   it("R-1 « Accepter » refusé (période bloquée) : le message reste près de la demande APRÈS la relecture", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept: vi.fn().mockRejectedValue(periodeBloquee()) });
+    const client = monter({ listForVenue: lectures([amina]), accept: vi.fn().mockRejectedValue(periodeBloquee()) });
     await arrivee();
     await geste(client, "Amina", V.accept);
     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
   });
 
   it("R-2 « Accepter » refusé (créneau déjà pris) : le message reste après la relecture", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept: vi.fn().mockRejectedValue(creneauPris()) });
+    const client = monter({ listForVenue: lectures([amina]), accept: vi.fn().mockRejectedValue(creneauPris()) });
     await arrivee();
     await geste(client, "Amina", V.accept);
     expect(messagesDe("Amina")).toEqual([ERREURS.slotTaken]);
   });
 
   it("R-3 « Refuser » refusé : le message reste après la relecture", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), decline: vi.fn().mockRejectedValue(statutChange()) });
+    const client = monter({ listForVenue: lectures([amina]), decline: vi.fn().mockRejectedValue(statutChange()) });
     await arrivee();
     await geste(client, "Amina", V.decline);
     expect(messagesDe("Amina")).toEqual([ERREURS.statusConflict]);
   });
 
   it("R-4 « Annuler » refusé sur une date verrouillée : le message reste après la relecture", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([{ ...amina, status: "ACCEPTED" }]), cancel: vi.fn().mockRejectedValue(statutChange()) });
+    const client = monter({ listForVenue: lectures([{ ...amina, status: "ACCEPTED" }]), cancel: vi.fn().mockRejectedValue(statutChange()) });
     await arrivee();
     await geste(client, "Amina", V.cancel);
     expect(messagesDe("Amina")).toEqual([ERREURS.statusConflict]);
   });
 
   it("R-5 le message est ANNONCÉ (role=alert), UNE fois, dans la ligne de la demande — pas dans un bandeau de la section", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina, karim]), accept: vi.fn().mockRejectedValue(periodeBloquee()) });
+    const client = monter({ listForVenue: lectures([amina, karim]), accept: vi.fn().mockRejectedValue(periodeBloquee()) });
     await arrivee();
     await geste(client, "Amina", V.accept);
     expect(toutesLesAlertes()).toEqual([ERREURS.blockedPeriod]);
@@ -141,7 +149,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
   });
 
   it("R-6 un échec qui n'est pas un refus métier (réseau coupé) reste lui aussi près de la demande après la relecture", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept: vi.fn().mockRejectedValue(new NetworkError()) });
+    const client = monter({ listForVenue: lectures([amina]), accept: vi.fn().mockRejectedValue(new NetworkError()) });
     await arrivee();
     await geste(client, "Amina", V.accept);
     expect(messagesDe("Amina")).toEqual([messages.fr.auth.ui.genericError]);
@@ -149,7 +157,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
 
   it("R-7 le geste suivant sur la demande efface son message AU CLIC, avant la réponse du serveur", async () => {
     const accept = vi.fn().mockRejectedValueOnce(periodeBloquee()).mockReturnValue(new Promise<never>(() => {}));
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept });
+    const client = monter({ listForVenue: lectures([amina]), accept });
     await arrivee();
     await geste(client, "Amina", V.accept);
     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
@@ -160,7 +168,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
 
   it("R-8 un geste RÉUSSI ensuite : le message part, et la relecture ne le ramène pas", async () => {
     const accept = vi.fn().mockRejectedValueOnce(periodeBloquee()).mockResolvedValue(amina);
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept });
+    const client = monter({ listForVenue: lectures([amina]), accept });
     await arrivee();
     await geste(client, "Amina", V.accept);
     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
@@ -169,7 +177,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
   });
 
   it("R-9 un geste sur une AUTRE demande laisse le message de la première", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina, karim]), accept: vi.fn().mockRejectedValue(periodeBloquee()), decline: vi.fn().mockResolvedValue(karim) });
+    const client = monter({ listForVenue: lectures([amina, karim]), accept: vi.fn().mockRejectedValue(periodeBloquee()), decline: vi.fn().mockResolvedValue(karim) });
     await arrivee();
     await geste(client, "Amina", V.accept);
     await geste(client, "Karim", V.decline);
@@ -178,7 +186,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
   });
 
   it("R-10 deux demandes refusées gardent chacune LEUR message", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina, karim]), accept: vi.fn().mockRejectedValueOnce(periodeBloquee()).mockRejectedValueOnce(creneauPris()) });
+    const client = monter({ listForVenue: lectures([amina, karim]), accept: vi.fn().mockRejectedValueOnce(periodeBloquee()).mockRejectedValueOnce(creneauPris()) });
     await arrivee();
     await geste(client, "Amina", V.accept);
     await geste(client, "Karim", V.accept);
@@ -187,7 +195,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
   });
 
   it("R-11 une demande qui QUITTE la liste emporte son message : revenue à une relecture suivante, elle revient sans", async () => {
-    const listForVenue = vi.fn().mockResolvedValueOnce([amina, karim]).mockResolvedValueOnce([amina, karim]).mockResolvedValueOnce([karim]).mockResolvedValue([amina, karim]);
+    const listForVenue = lectures([amina, karim], [amina, karim], [karim], [amina, karim]);
     const client = monter({ listForVenue, accept: vi.fn().mockRejectedValue(periodeBloquee()), decline: vi.fn().mockResolvedValue(karim) });
     await arrivee();
     await geste(client, "Amina", V.accept);
@@ -200,12 +208,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
   });
 
   it("R-15 sur « Demandes » : une demande partie vers « Réservations » (acceptée ailleurs), puis revenue (annulée), revient sans le message d'avant", async () => {
-    const listForVenue = vi
-      .fn()
-      .mockResolvedValueOnce([amina, karim])
-      .mockResolvedValueOnce([amina, karim])
-      .mockResolvedValueOnce([{ ...amina, status: "ACCEPTED" }, karim])
-      .mockResolvedValue([{ ...amina, status: "CANCELLED" }, karim]);
+    const listForVenue = lectures([amina, karim], [amina, karim], [{ ...amina, status: "ACCEPTED" }, karim], [{ ...amina, status: "CANCELLED" }, karim]);
     const client = monter({ listForVenue, accept: vi.fn().mockRejectedValue(statutChange()), decline: vi.fn().mockResolvedValue(karim) }, "open");
     await arrivee();
     await geste(client, "Amina", V.accept);
@@ -218,7 +221,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
   });
 
   it("R-12 le message suit la LANGUE de l'écran : passé en arabe après le refus, il se lit en arabe", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept: vi.fn().mockRejectedValue(periodeBloquee()) });
+    const client = monter({ listForVenue: lectures([amina]), accept: vi.fn().mockRejectedValue(periodeBloquee()) });
     await arrivee();
     await geste(client, "Amina", V.accept);
     await act(async () => void (await i18next.changeLanguage("ar")));
@@ -227,7 +230,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
   });
 
   it("R-13 une ligne estompée (refusée ailleurs) qui porte un message n'est PAS estompée : le message se lit en pleine encre", async () => {
-    const listForVenue = vi.fn().mockResolvedValueOnce([amina, { ...karim, status: "DECLINED" }]).mockResolvedValue([{ ...amina, status: "DECLINED" }, { ...karim, status: "DECLINED" }]);
+    const listForVenue = lectures([amina, { ...karim, status: "DECLINED" }], [{ ...amina, status: "DECLINED" }, { ...karim, status: "DECLINED" }]);
     const client = monter({ listForVenue, accept: vi.fn().mockRejectedValue(statutChange()) });
     await arrivee();
     expect(ligne("Karim").style.opacity).toBe("0.55");
@@ -238,7 +241,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
   });
 
   it("R-14 une relecture qui ÉCHOUE n'écrase pas le refus : la panne de lecture dans le bandeau, le refus près de la demande", async () => {
-    const listForVenue = vi.fn().mockResolvedValueOnce([amina]).mockRejectedValue(new NetworkError());
+    const listForVenue = vi.fn().mockResolvedValueOnce(structuredClone([amina])).mockRejectedValue(new NetworkError());
     const client = monter({ listForVenue, accept: vi.fn().mockRejectedValue(periodeBloquee()) });
     await arrivee();
     await geste(client, "Amina", V.accept);
@@ -249,7 +252,7 @@ describe("⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste prè
 
 describe("Rang 69 (D367) — ce qui ne change pas", () => {
   it("G-1 le refus de CAPACITÉ (D362) garde son comportement : le bandeau de la section, après la relecture, rien dans la ligne", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept: vi.fn().mockRejectedValue(refusDeCapacite()) });
+    const client = monter({ listForVenue: lectures([amina]), accept: vi.fn().mockRejectedValue(refusDeCapacite()) });
     await arrivee();
     await geste(client, "Amina", V.accept);
     expect(toutesLesAlertes()).toEqual([TEXTE_REFUS]);
@@ -258,7 +261,7 @@ describe("Rang 69 (D367) — ce qui ne change pas", () => {
 
   it("G-2 le refus de capacité s'efface au geste suivant, comme avant", async () => {
     const accept = vi.fn().mockRejectedValueOnce(refusDeCapacite()).mockResolvedValue(amina);
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept });
+    const client = monter({ listForVenue: lectures([amina]), accept });
     await arrivee();
     await geste(client, "Amina", V.accept);
     expect(toutesLesAlertes()).toEqual([TEXTE_REFUS]);
@@ -267,7 +270,7 @@ describe("Rang 69 (D367) — ce qui ne change pas", () => {
   });
 
   it("G-3 un geste réussi ne laisse aucun message", async () => {
-    const client = monter({ listForVenue: vi.fn().mockResolvedValue([amina]), accept: vi.fn().mockResolvedValue(amina) });
+    const client = monter({ listForVenue: lectures([amina]), accept: vi.fn().mockResolvedValue(amina) });
     await arrivee();
     expect(toutesLesAlertes()).toEqual([]);
     await geste(client, "Amina", V.accept);

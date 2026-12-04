@@ -1,0 +1,15 @@
+D367 — correction d'un test APRÈS ses rouges, déclarée (règle des portes, § 1) ; le test n'est pas affaibli, il est DURCI.
+
+FICHIER : apps/pro/src/venues/booking-requests-refusal.test.tsx
+AVANT : sha256 7d470fa22e2c058b4fd83602007a9388e27b9db6557f15409276b3f70b89b19f (le blob du commit adc012c, et l'empreinte portée par rouges/avant-pro.txt).
+APRÈS : sha256 c7b6953e3f5f7c44500fbf680665f449ff9258c2cd8cbd46fb32a5c45ed3ee5c en fins de ligne LF (ce que git stocke) ; bd8d7a5c3cf024c2c8d307ec4694c9adde359a898289d29c4731ed8a20f426ec dans l'arbre de travail (CRLF), l'empreinte portée par rouges/avant-corrige-pro.txt. 26 insertions, 23 suppressions.
+
+LE DÉFAUT DU TEST : le faux serveur (`vi.fn().mockResolvedValue([amina])`) rendait le MÊME objet liste à chaque lecture. Le réseau rend un tableau neuf. React ne refait pas tourner un effet quand la référence ne change pas : l'oubli des messages des demandes parties (le code du lot) ne s'exécutait donc pas à la relecture dans ces tests. VU à la découverte de neutralize-r69.py (04/12/2026) : la mutation « la relecture efface les messages » (M-2) ne faisait rougir que 3 tests sur 18 (R-11, R-13, R-15, les seuls à rendre des listes distinctes) ; R-1 et R-2 restaient verts alors qu'ils prétendent mesurer « le message reste après la relecture ».
+
+LA CORRECTION : une aide `lectures(...)` qui rend à chaque lecture une COPIE (structuredClone) de la liste suivante, la dernière se répétant ; employée partout où `listForVenue` répond. Aucune assertion modifiée, aucun test retiré, aucun titre changé.
+
+REJEU CONTRE LE CODE D'AVANT (le fichier `booking-requests-section.tsx` remis au texte de 8542546 le temps du rejeu, puis restauré : empreinte identique à celle d'avant la pose, `git status` sans ce fichier) : 15 échecs sur 18, tous `AssertionError` (R-1 à R-15), 3 verts (G-1 à G-3) — rouges/avant-corrige-pro.txt, rouges/lecture-rouges-corrige.txt.
+AVEC LE CODE DU LOT : 18 sur 18 verts.
+LA DÉCOUVERTE DU HARNAIS EST REJOUÉE EN ENTIER après cette correction.
+
+Écart écrit : cette correction vient APRÈS le commit du code (33683d0). Les rouges d'origine, antérieurs au code (D334, 5), restent valides : les 15 mêmes tests y sont rouges.
