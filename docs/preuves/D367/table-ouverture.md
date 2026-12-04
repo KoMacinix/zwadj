@@ -88,3 +88,11 @@ docs/preuves/D367/rouges/avant-e2e-existant.txt
 docs/preuves/D367/rouges/lecture-rouges.txt
 docs/preuves/D367/rouges/lecture-des-rouges.md
 ```
+
+**Extension 2** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les tests unitaires du lot CORRIGÉS après leurs rouges (le faux serveur rendait le même objet liste à chaque lecture : vu à la découverte du harnais) : la note de correction avec les empreintes avant et après, les rouges des tests corrigés rejoués contre le code d'avant et leur lecture.
+
+```
+docs/preuves/D367/corrections-tests-apres-rouges.txt
+docs/preuves/D367/rouges/avant-corrige-pro.txt
+docs/preuves/D367/rouges/lecture-rouges-corrige.txt
+```
