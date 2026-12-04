@@ -1,0 +1,21 @@
+# D360 — pièce « D367 — journal prevol-pro.log de neutralize-r69.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 21 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1459 octets, sha256 192e87f254a162825eaf3cc103a605e283c353095a7389adfedba9157c81d148.
+⛔ PIÈCE MASQUÉE — D367 — journal prevol-pro.log de neutralize-r69.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 675 octets, sha256 e42f8897847d0ac918bf96d25c43957bbd646b9dda2287ac7d0fcd77d70d3d52. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 629b9844417a66f3dd5e6761508d477a10fd4953f5cffcecc23dc6565f1db85c  (neutralize-r69.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/booking-requests-refusal.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/booking-requests-refusal.test.tsx (18 tests) 3111ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  16:23:14
+   Duration  5.29s (transform 714ms, setup 119ms, collect 1.36s, tests 3.11s, environment 431ms, prepare 79ms)
+
+

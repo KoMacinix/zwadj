@@ -1,0 +1,15 @@
+# D360 — pièce « D367 — campagne designation » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 15 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1308 octets, sha256 d9b03c416519dbeef10c4f11fd84acbf70297b12855a0ac066157a385e7ef9b3.
+⛔ PIÈCE MASQUÉE — D367 — campagne designation. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 547 octets, sha256 b53487c836eb0b3e1ab80ebcc1b9637b9c9eea705663fcece4e0d17b32e3e7bc. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+28 fichier(s) modifié(s) depuis 8542546 → 4 campagne(s) concernée(s) sur 83 ; campagnes sans fichier détecté : 0 []
+  · neutralize-r26.py  (1 fichier(s) en commun)
+      apps/pro/src/venues/booking-requests-section.tsx
+  · neutralize-r42.py  (1 fichier(s) en commun)
+      apps/pro/src/venues/booking-requests-section.tsx
+  · neutralize-r64.py  (1 fichier(s) en commun)
+      apps/pro/src/venues/booking-requests-section.tsx
+  · neutralize-r69.py  (1 fichier(s) en commun)
+      apps/pro/src/venues/booking-requests-section.tsx

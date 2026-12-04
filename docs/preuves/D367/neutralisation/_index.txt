@@ -1,0 +1,28 @@
+# D360 — pièce « D367 — index des campagnes d'après le code » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 28 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4456 octets, sha256 e390d4ffeac84e1a68411d808957e7d95c07c6853e69d104c226a6fe7f9ef69e.
+⛔ PIÈCE MASQUÉE — D367 — index des campagnes d'après le code. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3656 octets, sha256 56a824c31258fdd5431e0ea21bfedc9bc72bdb821b383ef3eadacc11722ec073. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant.txt) : 83 fichier(s)
+=== r69-e2e — départ — 2026-12-04 16:22:28 | SECTEUR | RAM libre 6,315 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+    r69-e2e : code 0 · 229 s · fin — 2026-12-04 16:26:20 | SECTEUR | RAM libre 6,310 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+      contrôle R-1 (aucune ligne d'`apps/api`, d'`apps/client`, de `packages/` ni de migration ; plage close du rang 69) :
+        contrôle R-1 ✓ 17 fichier(s) du rang 69 (`8542546..33683d0`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      13 garde(s) mordue(s) sur 13 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 13 sur 13, 0, 0, 0)
+=== r64-e2e — départ — 2026-12-04 16:26:22 | SECTEUR | RAM libre 6,292 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+    r64-e2e : code 0 · 822 s · fin — 2026-12-04 16:40:06 | SECTEUR | RAM libre 6,242 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `1f55363..28dc35d` du rang 64) :
+        contrôle R-2 ✓ 225 fichier(s) du rang 64 (`1f55363..28dc35d`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      72 garde(s) mordue(s) sur 72 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 72 sur 72, 0, 0, 0)
+=== r26-e2e — départ — 2026-12-04 16:40:08 | SECTEUR | RAM libre 6,224 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+    r26-e2e : code 0 · 323 s · fin — 2026-12-04 16:45:33 | SECTEUR | RAM libre 6,137 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+      4 garde(s) mordue(s) sur 4 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 4 sur 4)
+=== r42-int — départ — 2026-12-04 16:45:35 | SECTEUR | RAM libre 6,105 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+    r42-int : code 0 · 425 s · fin — 2026-12-04 16:52:42 | SECTEUR | RAM libre 6,054 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+      28 garde(s) mordue(s) sur 28 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 28 sur 28, 0, 0, 0)
+=== designation — départ — 2026-12-04 16:52:43 | SECTEUR | RAM libre 6,010 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+    designation : code 0 · 0 s · fin — 2026-12-04 16:52:44 | SECTEUR | RAM libre 6,116 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]
+      28 fichier(s) modifié(s) depuis 8542546 → 4 campagne(s) concernée(s) sur 83 ; campagnes sans fichier détecté : 0 []
+    empreintes des harnais (empreintes-harnais-apres.txt) : 83 fichier(s)
+FIN 2026-12-04 16:52:45 | SECTEUR | RAM libre 6,136 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b42f61c · porcelain [0 ligne(s)]

@@ -1,0 +1,67 @@
+# D360 — pièce « D367 — journal M-6-pro.log de neutralize-r69.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 67 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6080 octets, sha256 284441d8cb11249c4518494ac132abacad48bf9a7798c99ecab520762927d09d.
+⛔ PIÈCE MASQUÉE — D367 — journal M-6-pro.log de neutralize-r69.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5298 octets, sha256 428303c972e8121bb9f468ca038277943f9c63bef6116bc652836f4518d0e4e3. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 629b9844417a66f3dd5e6761508d477a10fd4953f5cffcecc23dc6565f1db85c  (neutralize-r69.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/booking-requests-refusal.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/booking-requests-refusal.test.tsx (18 tests | 1 failed) 3148ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-1 « Accepter » refusé (période bloquée) : le message reste près de la demande APRÈS la relecture 201ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-2 « Accepter » refusé (créneau déjà pris) : le message reste après la relecture 136ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-3 « Refuser » refusé : le message reste après la relecture 128ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-4 « Annuler » refusé sur une date verrouillée : le message reste après la relecture 123ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-5 le message est ANNONCÉ (role=alert), UNE fois, dans la ligne de la demande — pas dans un bandeau de la section 144ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-6 un échec qui n'est pas un refus métier (réseau coupé) reste lui aussi près de la demande après la relecture 135ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-7 le geste suivant sur la demande efface son message AU CLIC, avant la réponse du serveur 136ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-8 un geste RÉUSSI ensuite : le message part, et la relecture ne le ramène pas 222ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-9 un geste sur une AUTRE demande laisse le message de la première 215ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacune LEUR message 225ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste emporte son message : revenue à une relecture suivante, elle revient sans 289ms
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » (acceptée ailleurs), puis revenue (annulée), revient sans le message d'avant 288ms
+     → expected [ Array(1) ] to deeply equal []
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-12 le message suit la LANGUE de l'écran : passé en arabe après le refus, il se lit en arabe 184ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs) qui porte un message n'est PAS estompée : le message se lit en pleine encre 130ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-14 une relecture qui ÉCHOUE n'écrase pas le refus : la panne de lecture dans le bandeau, le refus près de la demande 126ms
+   ✓ Rang 69 (D367) — ce qui ne change pas > G-1 le refus de CAPACITÉ (D362) garde son comportement : le bandeau de la section, après la relecture, rien dans la ligne 131ms
+   ✓ Rang 69 (D367) — ce qui ne change pas > G-2 le refus de capacité s'efface au geste suivant, comme avant 205ms
+   ✓ Rang 69 (D367) — ce qui ne change pas > G-3 un geste réussi ne laisse aucun message 127ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  16:23:51
+   Duration  5.69s (transform 773ms, setup 158ms, collect 1.46s, tests 3.15s, environment 599ms, prepare 120ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/booking-requests-refusal.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » (acceptée ailleurs), puis revenue (annulée), revient sans le message d'avant
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Cette demande a changé d'état entre-temps.",
++ ]
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:219:33
+    217|     expect(ligneOuNull("Amina")).toBeNull();
+    218|     await geste(client, "Karim", V.decline);
+    219|     expect(messagesDe("Amina")).toEqual([]);
+       |                                 ^
+    220|     expect(toutesLesAlertes()).toEqual([]);
+    221|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

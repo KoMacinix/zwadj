@@ -1,0 +1,1813 @@
+# D360 — pièce « D367 — journal P-1-partition.log de neutralize-r69.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 1813 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 52904 octets, sha256 7d67fa90202409e6d8769dc8a2531af86f688ab2fa0169b719254473728be8f8.
+⛔ PIÈCE MASQUÉE — D367 — journal P-1-partition.log de neutralize-r69.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 52115 octets, sha256 8cde59a444011b047a2c9b9ff83002b3876048fc148e45394af57761dcb361a5. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 629b9844417a66f3dd5e6761508d477a10fd4953f5cffcecc23dc6565f1db85c  (neutralize-r69.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/request-scope.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/request-scope.test.tsx (5 tests | 4 failed) 3085ms
+   × Partition Demandes / Réservations (UIP-A) > « Demandes » montre tout SAUF les dates verrouillées 1035ms
+     → Unable to find an element with the text: /EnAttente/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Acceptée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Verrouillee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"
+          >
+            <span
+              class="field-hint"
+            >
+              Cette date est bloquée pour cette réservation jusqu'à ce que vous l'annuliez.
+            </span>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Confirmée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Payee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"
+          >
+            <span
+              class="field-hint"
+            >
+              Cette date est bloquée pour cette réservation jusqu'à ce que vous l'annuliez.
+            </span>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Acceptée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Verrouillee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"
+          >
+            <span
+              class="field-hint"
+            >
+              Cette date est bloquée pour cette réservation jusqu'à ce que vous l'annuliez.
+            </span>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Confirmée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Payee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"
+          >
+            <span
+              class="field-hint"
+            >
+              Cette date est bloquée pour cette réservation jusqu'à ce que vous l'annuliez.
+            </span>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+   × Partition Demandes / Réservations (UIP-A) > « Réservations » montre ACCEPTED **et** CONFIRMED — le même ensemble que l'EXCLUDE en base 1015ms
+     → Unable to find an element with the text: /Verrouillee/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : En attente
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              EnAttente
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap;"
+          >
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Accepter
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Refuser
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 0.55;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: line-through;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Refusée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Refusee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : En attente
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              EnAttente
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap;"
+          >
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Accepter
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Refuser
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 0.55;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: line-through;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Refusée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Refusee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+   × Partition Demandes / Réservations (UIP-A) > la partition est ÉTANCHE : aucune ligne n'apparaît des deux côtés, aucune ne disparaît 16ms
+     → expected [ Array(2) ] to deeply equal [ Array(2) ]
+   ✓ Partition Demandes / Réservations (UIP-A) > le défaut historique reste « tout » — les tests d'E1b mesurent ce rendu-là 9ms
+   × Partition Demandes / Réservations (UIP-A) > le filtre porte sur l'AFFICHAGE, jamais sur la requête — UIP-A ne bouge aucun contrat d'API 1008ms
+     → Unable to find an element with the text: /Verrouillee/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : En attente
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              EnAttente
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap;"
+          >
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Accepter
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Refuser
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 0.55;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: line-through;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Refusée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Refusee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : En attente
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              EnAttente
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap;"
+          >
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Accepter
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Refuser
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 0.55;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: line-through;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Refusée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Refusee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  16:24:24
+   Duration  5.28s (transform 715ms, setup 112ms, collect 1.36s, tests 3.08s, environment 459ms, prepare 83ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/request-scope.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/request-scope.test.tsx > Partition Demandes / Réservations (UIP-A) > « Demandes » montre tout SAUF les dates verrouillées
+TestingLibraryElementError: Unable to find an element with the text: /EnAttente/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Acceptée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Verrouillee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"
+          >
+            <span
+              class="field-hint"
+            >
+              Cette date est bloquée pour cette réservation jusqu'à ce que vous l'annuliez.
+            </span>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Confirmée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Payee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"
+          >
+            <span
+              class="field-hint"
+            >
+              Cette date est bloquée pour cette réservation jusqu'à ce que vous l'annuliez.
+            </span>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Acceptée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Verrouillee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"
+          >
+            <span
+              class="field-hint"
+            >
+              Cette date est bloquée pour cette réservation jusqu'à ce que vous l'annuliez.
+            </span>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Confirmée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Payee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"
+          >
+            <span
+              class="field-hint"
+            >
+              Cette date est bloquée pour cette réservation jusqu'à ce que vous l'annuliez.
+            </span>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/venues/request-scope.test.tsx:66:25
+     64|     renderScope("open");
+     65| 
+     66|     expect(await screen.findByText(/EnAttente/)).toBeInTheDocument();
+       |                         ^
+     67|     expect(screen.getByText(/Refusee/)).toBeInTheDocument();
+     68|     // L'écart : les deux statuts verrouillants sont ABSENTS de cet éc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/venues/request-scope.test.tsx > Partition Demandes / Réservations (UIP-A) > « Réservations » montre ACCEPTED **et** CONFIRMED — le même ensemble que l'EXCLUDE en base
+TestingLibraryElementError: Unable to find an element with the text: /Verrouillee/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : En attente
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              EnAttente
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap;"
+          >
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Accepter
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Refuser
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 0.55;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: line-through;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Refusée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Refusee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : En attente
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              EnAttente
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap;"
+          >
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Accepter
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Refuser
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 0.55;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: line-through;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Refusée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Refusee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/venues/request-scope.test.tsx:76:25
+     74|     renderScope("locked");
+     75| 
+     76|     expect(await screen.findByText(/Verrouillee/)).toBeInTheDocument();
+       |                         ^
+     77|     expect(screen.getByText(/Payee/)).toBeInTheDocument();
+     78|     // ⚠ Si cet écran ne gardait que CONFIRMED, il serait VIDE en perm…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/venues/request-scope.test.tsx > Partition Demandes / Réservations (UIP-A) > la partition est ÉTANCHE : aucune ligne n'apparaît des deux côtés, aucune ne disparaît
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+-   "Client EnAttente",
+-   "Client Refusee",
++   "Client Verrouillee",
++   "Client Payee",
+  ]
+
+ ❯ src/venues/request-scope.test.tsx:87:22
+     85|     renderScope("open");
+     86|     const ouvertes = (await screen.findAllByText(/^Client /)).map((n) …
+     87|     expect(ouvertes).toEqual(["Client EnAttente", "Client Refusee"]);
+       |                      ^
+     88|   });
+     89| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/venues/request-scope.test.tsx > Partition Demandes / Réservations (UIP-A) > le filtre porte sur l'AFFICHAGE, jamais sur la requête — UIP-A ne bouge aucun contrat d'API
+TestingLibraryElementError: Unable to find an element with the text: /Verrouillee/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : En attente
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              EnAttente
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap;"
+          >
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Accepter
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Refuser
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 0.55;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: line-through;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Refusée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Refusee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+    >
+      <h2>
+        Demandes de réservation
+      </h2>
+      <p
+        class="field-hint"
+      >
+        Rien n'est bloqué tant que vous n'avez pas accepté. Plusieurs demandes peuvent porter sur la même date — c'est vous qui tranchez.
+      </p>
+      <ul
+        style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 10px;"
+      >
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 1;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: none;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : En attente
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              EnAttente
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap;"
+          >
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Accepter
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+            >
+              Refuser
+            </button>
+          </div>
+        </li>
+        <li
+          style="display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); opacity: 0.55;"
+        >
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;"
+          >
+            <strong
+              style="text-decoration: line-through;"
+            >
+              2026-09-12
+            </strong>
+            <span
+              class="field-hint"
+            >
+              Statut : Refusée
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              Client
+               
+              Refusee
+            </span>
+            <span
+              class="field-hint"
+              dir="ltr"
+            >
+              +213550000003
+            </span>
+            <span
+              class="field-hint"
+            >
+              200 invités
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 12px; flex-wrap: wrap;"
+          >
+            <span>
+              100 000 DA
+            </span>
+            <span
+              class="field-hint"
+            >
+              acompte 30 000 DA
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/venues/request-scope.test.tsx:97:18
+     95|   it("le filtre porte sur l'AFFICHAGE, jamais sur la requête — UIP-A n…
+     96|     const listForVenue = renderScope("locked");
+     97|     await screen.findByText(/Verrouillee/);
+       |                  ^
+     98|     // Un seul argument : l'id de la salle. Aucun paramètre de statut …
+     99|     expect(listForVenue).toHaveBeenCalledWith("v1");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
