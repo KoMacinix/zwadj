@@ -96,3 +96,9 @@ AGENTS.md
 - **La base de développement de Ko**, tout fichier `.env`.
 
 ## Extensions de la table
+
+**Extension 1** (04/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. La sortie du script de correction des six contrôles (R-6), qui part dans le MÊME commit que la correction.
+
+```
+docs/preuves/D366/outillage/sortie-borner.txt
+```
