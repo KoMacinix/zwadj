@@ -1,0 +1,12 @@
+# D360 — pièce « D365 — index de la reprise de r65 (contrôle borné, 0ac478f) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 12 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1742 octets, sha256 65d765646f8d936535f0e3e6103f965660452c2ca55f5f4c1652dc0b5bda5629.
+⛔ PIÈCE MASQUÉE — D365 — index de la reprise de r65 (contrôle borné, 0ac478f). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 941 octets, sha256 2ed7f2744fa4a7cc8ca10b4b6a0362343eada133b47aab3b2b2232db428e6df8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant-reprise-214654.txt) : 81 fichier(s)
+=== r65-e2e — départ — 2026-12-03 21:46:57 | SECTEUR | RAM libre 6,270 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 0ac478f · porcelain [0 ligne(s)]
+    r65-e2e : code 0 · 2662 s · fin — 2026-12-03 22:31:26 | SECTEUR | RAM libre 6,245 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 0ac478f · porcelain [0 ligne(s)]
+      57 garde(s) mordue(s) sur 57 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 57 sur 57, 0, 0, 0)
+    empreintes des harnais (empreintes-harnais-apres-reprise-223127.txt) : 81 fichier(s)
+FIN 2026-12-03 22:31:30 | SECTEUR | RAM libre 6,260 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 0ac478f · porcelain [0 ligne(s)]

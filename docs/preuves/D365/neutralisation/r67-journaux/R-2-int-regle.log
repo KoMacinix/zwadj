@@ -1,0 +1,127 @@
+# D360 — pièce « D365 — journal R-2-int-regle.log de neutralize-r67.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 127 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 11243 octets, sha256 076fc7ce973ec5e0d99a1ee8c2293796a4ee00003ebd491e83a3ead0bb6c01cd.
+⛔ PIÈCE MASQUÉE — D365 — journal R-2-int-regle.log de neutralize-r67.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 10454 octets, sha256 9ea8bfa457bfa0c0093b415f7de29607bf270b86c2b9b0daec404ade3243b9a0. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 881ce58432c8b4da8a11445847f47b4e095b1610f992b4dc69fc3e1d8492d0cd  (neutralize-r67.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/availability-day-rule.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/availability-day-rule.int-spec.ts (20 tests | 4 failed) 21372ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M1 — bloquer la journée D+1 laisse la soirée de D disponible, ferme D+1, laisse D+2 : le site public, le calendrier pro et la liste « libre ce jour-là » le disent pareil  1576ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M2 — sous un blocage de la journée D+1, accepter une soirée de D passe  1050ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > M2 bis — sous un blocage de la journée D, accepter une soirée de D reste refusé (BOOKING_BLOCKED_PERIOD), la demande reste en attente  1015ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M3 — la soirée de D acceptée, bloquer la journée D+1 passe  1020ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > M3 bis — la soirée de D acceptée, bloquer la journée D reste refusé (AVAILABILITY_BLOCK_CONFLICT), rien n'est créé  1046ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ un créneau ajouté APRÈS le blocage est fermé le jour bloqué ; la veille, le même créneau reste libre même s'il finit le lendemain  974ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ plusieurs journées (D+1 → D+4) : ferme D+1, D+2, D+3 — ni la soirée de D ni D+4 — et l'acceptation suit  1027ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > une ligne déjà en base (écrite hors de la route, minuit → minuit d'Alger) est jugée par la même règle  956ms
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > ⛔ une réservation sur place SANS créneau, de D 19:00 à D+1 23:00, acceptée : la journée D+1 se bloque  935ms
+   × D365 — (i) la réservation appartient au jour où elle COMMENCE > la même : la journée D ne se bloque pas ; et une réservation qui commence à D+3 00:00 pile appartient à D+3, pas à D+2 962ms
+     → {"id":"01a23ec5-4894-7ad1-b308-be535c190565","startsAt":"2027-06-25T00:00","endsAt":"2027-06-26T00:00","reason":null,"createdAt":"2026-12-04T01:57:26.291Z"}: expected 201 to be 409 // Object.is equality
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > ⛔ à l'ACCEPTATION : sous la journée D+1, elle est acceptée  1009ms
+   × D365 — (i) la réservation appartient au jour où elle COMMENCE > à l'ACCEPTATION : sous la journée D, elle est refusée ; la réservation qui commence à D+3 00:00 pile aussi, sous la journée D+3 1007ms
+     → {"id":"01a23ec5-503b-7bed-aaac-8947c9885df7","venueId":"01a23ec5-4dcd-7357-b59b-0cd668e2bcb3","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-25","startsAt":"2027-06-24T23:00:00.000Z","endsAt":"2027-06-25T01:00:00.000Z","slotNameFr":null,"slotNameAr":null,"guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":null,"paymentDueAt":"2026-12-06T01:57:28.311Z","createdAt":"2026-12-04T01:57:28.250Z"}: expected 201 to be 409 // Object.is equality
+   ✓ D365 — la pose et l'acceptation jugent TOUS les candidats > la pose d'une journée D+1 est refusée si UNE réservation y commence, même si la soirée de D (qui ne compte pas) la recouvre aussi — dans les deux ordres de saisie  984ms
+   ✓ D365 — la pose et l'acceptation jugent TOUS les candidats > l'acceptation d'une soirée de D est refusée si UN blocage la ferme, même si la journée D+1 (qui ne la ferme pas) la recouvre aussi — dans les deux ordres de saisie  1053ms
+   × D365 — (ii) à (v) > (ii) un créneau qui commence à 00:00 : fermé par sa journée, pas par celle de la veille — affichage et acceptation 1048ms
+     → expected 'REQUESTED' to be 'BLOCKED' // Object.is equality
+   ✓ D365 — (ii) à (v) > ⛔ (iii) « une réservation par jour » : la journée D+1 laisse la soirée de D libre à l'écran, et l'accepter passe  1016ms
+   × D365 — (ii) à (v) > (iii) « une réservation par jour » : la journée D refuse l'acceptation de D ; une soirée de D acceptée refuse la journée D et laisse bloquer D+1 960ms
+     → expected 201 to be 409 // Object.is equality
+   ✓ D365 — (ii) à (v) > ⛔ (iv) un blocage à des heures ET la journée D+1 : l'heure ferme la soirée de D (affichage, acceptation) ; levée, la soirée se rouvre et s'accepte, D+1 reste fermé  1135ms
+   ✓ D365 — (ii) à (v) > (iv) un blocage à des heures qui recouvre une soirée acceptée reste refusé à la pose  960ms
+   ✓ D365 — (ii) à (v) > ⛔ (v) bord d'ANNÉE et bord de MOIS : la journée du 1er ne ferme pas la soirée du dernier jour, et l'accepter passe  1114ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed (20)
+   Start at  20:57:06
+   Duration  30.55s (transform 2.73s, setup 75ms, collect 7.94s, tests 21.37s, environment 0ms, prepare 276ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/availability-day-rule.int-spec.ts"`
+Exit status 1
+
+(node:19416) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — (i) la réservation appartient au jour où elle COMMENCE > la même : la journée D ne se bloque pas ; et une réservation qui commence à D+3 00:00 pile appartient à D+3, pas à D+2
+AssertionError: {"id":"01a23ec5-4894-7ad1-b308-be535c190565","startsAt":"2027-06-25T00:00","endsAt":"2027-06-26T00:00","reason":null,"createdAt":"2026-12-04T01:57:26.291Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ test/int/availability-day-rule.int-spec.ts:256:52
+    254|     await surPlace(s, aAlger(plus(D, 3), 0), aAlger(plus(D, 3), 2), "A…
+    255|     const pile = await poser(s, journees(plus(D, 3)));
+    256|     expect(pile.status, JSON.stringify(pile.body)).toBe(409);
+       |                                                    ^
+    257|     await bloquer(s, journees(plus(D, 2)));
+    258|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — (i) la réservation appartient au jour où elle COMMENCE > à l'ACCEPTATION : sous la journée D, elle est refusée ; la réservation qui commence à D+3 00:00 pile aussi, sous la journée D+3
+AssertionError: {"id":"01a23ec5-503b-7bed-aaac-8947c9885df7","venueId":"01a23ec5-4dcd-7357-b59b-0cd668e2bcb3","venueSlug":"salle-el-ferdous","venueNameFr":"Salle El Ferdous","venueNameAr":"قاعة الفردوس","status":"ACCEPTED","paymentMethod":"ONLINE","eventDate":"2027-06-25","startsAt":"2027-06-24T23:00:00.000Z","endsAt":"2027-06-25T01:00:00.000Z","slotNameFr":null,"slotNameAr":null,"guests":200,"basePriceCents":20000000,"servicesTotalCents":0,"totalCents":20000000,"depositCents":6000000,"services":[],"clientMessage":null,"declineReason":null,"cancellationReason":null,"expiresAt":null,"paymentDueAt":"2026-12-06T01:57:28.311Z","createdAt":"2026-12-04T01:57:28.250Z"}: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ test/int/availability-day-rule.int-spec.ts:278:52
+    276|     for (const demandee of [id, pile]) {
+    277|       const res = await accepter(s, demandee);
+    278|       expect(res.status, JSON.stringify(res.body)).toBe(409);
+       |                                                    ^
+    279|       expect(res.body.message.code).toBe("BOOKING_BLOCKED_PERIOD");
+    280|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — (ii) à (v) > (ii) un créneau qui commence à 00:00 : fermé par sa journée, pas par celle de la veille — affichage et acceptation
+AssertionError: expected 'REQUESTED' to be 'BLOCKED' // Object.is equality
+
+Expected: "BLOCKED"
+Received: "REQUESTED"
+
+ ❯ test/int/availability-day-rule.int-spec.ts:334:53
+    332|     await bloquer(s, journees(plus(D, -1)));
+    333|     const publics = await statutsPublics(s, plus(D, -1), plus(D, 5));
+    334|     expect(statut(publics, plus(D, 5), minuitSlot)).toBe("BLOCKED");
+       |                                                     ^
+    335|     expect(statut(publics, D, minuitSlot)).toBe("REQUESTED");
+    336|     expect((await accepter(s, sousSaJournee)).status).toBe(409);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — (ii) à (v) > (iii) « une réservation par jour » : la journée D refuse l'acceptation de D ; une soirée de D acceptée refuse la journée D et laisse bloquer D+1
+AssertionError: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ test/int/availability-day-rule.int-spec.ts:357:49
+    355|     const refusee = await demande(s, D, s.soir);
+    356|     const bloc = await bloquer(s, journees(D));
+    357|     expect((await accepter(s, refusee)).status).toBe(409);
+       |                                                 ^
+    358|     await api().delete(`/api/v1/venues/${s.venue.id}/availability-bloc…
+    359|     await accepter(s, refusee).expect(201);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

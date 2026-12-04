@@ -1,0 +1,169 @@
+# D360 — pièce « D365 — journal M-1-int-regle.log de neutralize-r67.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 169 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 12704 octets, sha256 b43864e919188dd74f8e9bda385da7d810039698043ef62f3b4042029a695ae2.
+⛔ PIÈCE MASQUÉE — D365 — journal M-1-int-regle.log de neutralize-r67.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 11915 octets, sha256 1ab0d9735d8b784e531fb849396184330b3fcba7aec04bb98c27218d7f41352b. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 881ce58432c8b4da8a11445847f47b4e095b1610f992b4dc69fc3e1d8492d0cd  (neutralize-r67.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/availability-day-rule.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/availability-day-rule.int-spec.ts (20 tests | 7 failed) 21017ms
+   × D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M1 — bloquer la journée D+1 laisse la soirée de D disponible, ferme D+1, laisse D+2 : le site public, le calendrier pro et la liste « libre ce jour-là » le disent pareil 1490ms
+     → expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M2 — sous un blocage de la journée D+1, accepter une soirée de D passe  1077ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > M2 bis — sous un blocage de la journée D, accepter une soirée de D reste refusé (BOOKING_BLOCKED_PERIOD), la demande reste en attente  1071ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M3 — la soirée de D acceptée, bloquer la journée D+1 passe  1072ms
+   ✓ D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > M3 bis — la soirée de D acceptée, bloquer la journée D reste refusé (AVAILABILITY_BLOCK_CONFLICT), rien n'est créé  1018ms
+   × D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ un créneau ajouté APRÈS le blocage est fermé le jour bloqué ; la veille, le même créneau reste libre même s'il finit le lendemain 1010ms
+     → expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+   × D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ plusieurs journées (D+1 → D+4) : ferme D+1, D+2, D+3 — ni la soirée de D ni D+4 — et l'acceptation suit 977ms
+     → expected 'BLOCKED' to be 'REQUESTED' // Object.is equality
+   × D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > une ligne déjà en base (écrite hors de la route, minuit → minuit d'Alger) est jugée par la même règle 928ms
+     → expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > ⛔ une réservation sur place SANS créneau, de D 19:00 à D+1 23:00, acceptée : la journée D+1 se bloque  944ms
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > la même : la journée D ne se bloque pas ; et une réservation qui commence à D+3 00:00 pile appartient à D+3, pas à D+2  967ms
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > ⛔ à l'ACCEPTATION : sous la journée D+1, elle est acceptée  981ms
+   ✓ D365 — (i) la réservation appartient au jour où elle COMMENCE > à l'ACCEPTATION : sous la journée D, elle est refusée ; la réservation qui commence à D+3 00:00 pile aussi, sous la journée D+3  958ms
+   ✓ D365 — la pose et l'acceptation jugent TOUS les candidats > la pose d'une journée D+1 est refusée si UNE réservation y commence, même si la soirée de D (qui ne compte pas) la recouvre aussi — dans les deux ordres de saisie  932ms
+   ✓ D365 — la pose et l'acceptation jugent TOUS les candidats > l'acceptation d'une soirée de D est refusée si UN blocage la ferme, même si la journée D+1 (qui ne la ferme pas) la recouvre aussi — dans les deux ordres de saisie  1071ms
+   ✓ D365 — (ii) à (v) > (ii) un créneau qui commence à 00:00 : fermé par sa journée, pas par celle de la veille — affichage et acceptation  1083ms
+   × D365 — (ii) à (v) > ⛔ (iii) « une réservation par jour » : la journée D+1 laisse la soirée de D libre à l'écran, et l'accepter passe 912ms
+     → expected 'BLOCKED' to be 'REQUESTED' // Object.is equality
+   ✓ D365 — (ii) à (v) > (iii) « une réservation par jour » : la journée D refuse l'acceptation de D ; une soirée de D acceptée refuse la journée D et laisse bloquer D+1  1059ms
+   × D365 — (ii) à (v) > ⛔ (iv) un blocage à des heures ET la journée D+1 : l'heure ferme la soirée de D (affichage, acceptation) ; levée, la soirée se rouvre et s'accepte, D+1 reste fermé 1029ms
+     → expected 'BLOCKED' to be 'REQUESTED' // Object.is equality
+   ✓ D365 — (ii) à (v) > (iv) un blocage à des heures qui recouvre une soirée acceptée reste refusé à la pose  961ms
+   × D365 — (ii) à (v) > ⛔ (v) bord d'ANNÉE et bord de MOIS : la journée du 1er ne ferme pas la soirée du dernier jour, et l'accepter passe 940ms
+     → 2027-12-31: expected 'BLOCKED' to be 'REQUESTED' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 13 passed (20)
+   Start at  20:58:37
+   Duration  30.04s (transform 2.65s, setup 69ms, collect 7.81s, tests 21.02s, environment 0ms, prepare 273ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/availability-day-rule.int-spec.ts"`
+Exit status 1
+
+(node:11332) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ M1 — bloquer la journée D+1 laisse la soirée de D disponible, ferme D+1, laisse D+2 : le site public, le calendrier pro et la liste « libre ce jour-là » le disent pareil
+AssertionError: expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+
+Expected: "AVAILABLE"
+Received: "BLOCKED"
+
+ ❯ test/int/availability-day-rule.int-spec.ts:144:40
+    142|     await bloquer(s, journees(plus(D, 1)));
+    143|     const publics = await statutsPublics(s, D, plus(D, 2));
+    144|     expect(statut(publics, D, s.soir)).toBe("AVAILABLE");
+       |                                        ^
+    145|     expect(statut(publics, D, s.matin)).toBe("AVAILABLE");
+    146|     expect(statut(publics, plus(D, 1), s.soir)).toBe("BLOCKED");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ un créneau ajouté APRÈS le blocage est fermé le jour bloqué ; la veille, le même créneau reste libre même s'il finit le lendemain
+AssertionError: expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+
+Expected: "AVAILABLE"
+Received: "BLOCKED"
+
+ ❯ test/int/availability-day-rule.int-spec.ts:209:38
+    207|     expect(statut(publics, plus(D, 1), nuit)).toBe("BLOCKED");
+    208|     expect(statut(publics, plus(D, 1), apres)).toBe("BLOCKED");
+    209|     expect(statut(publics, D, nuit)).toBe("AVAILABLE");
+       |                                      ^
+    210|     expect(statut(publics, D, apres)).toBe("AVAILABLE");
+    211|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > ⛔ plusieurs journées (D+1 → D+4) : ferme D+1, D+2, D+3 — ni la soirée de D ni D+4 — et l'acceptation suit
+AssertionError: expected 'BLOCKED' to be 'REQUESTED' // Object.is equality
+
+Expected: "REQUESTED"
+Received: "BLOCKED"
+
+ ❯ test/int/availability-day-rule.int-spec.ts:220:40
+    218|     await bloquer(s, journees(plus(D, 1), 3));
+    219|     const publics = await statutsPublics(s, D, plus(D, 4));
+    220|     expect(statut(publics, D, s.soir)).toBe("REQUESTED");
+       |                                        ^
+    221|     for (const n of [1, 2, 3]) expect(statut(publics, plus(D, n), s.ma…
+    222|     expect(statut(publics, plus(D, 4), s.matin)).toBe("AVAILABLE");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — la règle du jour (M1 à M3 de D364, avec l'attente NOUVELLE) > une ligne déjà en base (écrite hors de la route, minuit → minuit d'Alger) est jugée par la même règle
+AssertionError: expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+
+Expected: "AVAILABLE"
+Received: "BLOCKED"
+
+ ❯ test/int/availability-day-rule.int-spec.ts:234:40
+    232|     await ctx.prisma.availabilityBlock.create({ data: { venueId: s.ven…
+    233|     const publics = await statutsPublics(s, D, plus(D, 1));
+    234|     expect(statut(publics, D, s.soir)).toBe("AVAILABLE");
+       |                                        ^
+    235|     expect(statut(publics, plus(D, 1), s.soir)).toBe("BLOCKED");
+    236|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — (ii) à (v) > ⛔ (iii) « une réservation par jour » : la journée D+1 laisse la soirée de D libre à l'écran, et l'accepter passe
+AssertionError: expected 'BLOCKED' to be 'REQUESTED' // Object.is equality
+
+Expected: "REQUESTED"
+Received: "BLOCKED"
+
+ ❯ test/int/availability-day-rule.int-spec.ts:347:40
+    345|     await bloquer(s, journees(plus(D, 1)));
+    346|     const publics = await statutsPublics(s, D, plus(D, 1));
+    347|     expect(statut(publics, D, s.soir)).toBe("REQUESTED");
+       |                                        ^
+    348|     expect(statut(publics, plus(D, 1), s.soir)).toBe("BLOCKED");
+    349|     expect((await accepter(s, id)).status).toBe(201);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — (ii) à (v) > ⛔ (iv) un blocage à des heures ET la journée D+1 : l'heure ferme la soirée de D (affichage, acceptation) ; levée, la soirée se rouvre et s'accepte, D+1 reste fermé
+AssertionError: expected 'BLOCKED' to be 'REQUESTED' // Object.is equality
+
+Expected: "REQUESTED"
+Received: "BLOCKED"
+
+ ❯ test/int/availability-day-rule.int-spec.ts:374:40
+    372|     await api().delete(`/api/v1/venues/${s.venue.id}/availability-bloc…
+    373|     const publics = await statutsPublics(s, D, plus(D, 1));
+    374|     expect(statut(publics, D, s.soir)).toBe("REQUESTED");
+       |                                        ^
+    375|     expect(statut(publics, plus(D, 1), s.soir)).toBe("BLOCKED");
+    376|     const ok = await accepter(s, id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/int/availability-day-rule.int-spec.ts > D365 — (ii) à (v) > ⛔ (v) bord d'ANNÉE et bord de MOIS : la journée du 1er ne ferme pas la soirée du dernier jour, et l'accepter passe
+AssertionError: 2027-12-31: expected 'BLOCKED' to be 'REQUESTED' // Object.is equality
+
+Expected: "REQUESTED"
+Received: "BLOCKED"
+
+ ❯ test/int/availability-day-rule.int-spec.ts:400:91
+    398|       const id = await demande(s, dernier, s.soir);
+    399|       await bloquer(s, journees(plus(dernier, 1)));
+    400|       expect(statut(await statutsPublics(s, dernier, dernier), dernier…
+       |                                                                                           ^
+    401|       const ok = await accepter(s, id);
+    402|       expect(ok.status, `${dernier} : ${JSON.stringify(ok.body)}`).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+

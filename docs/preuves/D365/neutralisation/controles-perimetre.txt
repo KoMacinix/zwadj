@@ -1,0 +1,66 @@
+# D360 — pièce « D365 — les contrôles de périmètre de r61 à r64, r66 et r67 joués seuls sur 0ac478f » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 66 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4932 octets, sha256 a7cc667204a7bb11bc4e1f7cf2bd4a55eb62c4d8fdd1859a7b82aae2183d925e.
+⛔ PIÈCE MASQUÉE — D365 — les contrôles de périmètre de r61 à r64, r66 et r67 joués seuls sur 0ac478f. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4110 octets, sha256 7368950115b5da8ad6470d52d663aa6a3516c2a87a09107585b4eb8ba444fb53. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+HEAD 0ac478f · git status --porcelain : 0 ligne(s)
+empreinte du harnais (sha256) : cabbb03162aa608792b42712aeb4fdc8258b0a7fcbb4679facff986254cd92d5  (neutralize-r61.py)
+== r61 : fonction controle_r2
+  contrôle R-2 ✗ 1027 fichier(s) modifié(s) ou nouveau(x) depuis `2441c31` examiné(s) · 7 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      ✗ apps/api/src/venues/availability-blocks.controller.ts
+      ✗ apps/api/src/venues/availability-blocks.service.ts
+      ✗ apps/api/src/venues/availability-day-rule.spec.ts
+      ✗ apps/api/src/venues/availability-engine.ts
+      ✗ apps/api/src/venues/availability-time.ts
+      ✗ apps/api/src/venues/booking-locks.prisma.ts
+      ✗ apps/api/test/int/availability-day-rule.int-spec.ts
+   verdict : False
+empreinte du harnais (sha256) : f55d22164db0824fa3be1f33c9aba21955c2a8bb3ba67557aee1f9c6d4f2bdcc  (neutralize-r62.py)
+== r62 : fonction controle_r2
+  contrôle R-2 ✗ 815 fichier(s) modifié(s) ou nouveau(x) depuis `56f9f2e` examiné(s) · 7 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      ✗ apps/api/src/venues/availability-blocks.controller.ts
+      ✗ apps/api/src/venues/availability-blocks.service.ts
+      ✗ apps/api/src/venues/availability-day-rule.spec.ts
+      ✗ apps/api/src/venues/availability-engine.ts
+      ✗ apps/api/src/venues/availability-time.ts
+      ✗ apps/api/src/venues/booking-locks.prisma.ts
+      ✗ apps/api/test/int/availability-day-rule.int-spec.ts
+   verdict : False
+empreinte du harnais (sha256) : 3bed0283cbb7e38a13c9f19b0bfd8c73994e5c21ee80ea1de6a9bdcbc5a9a7b5  (neutralize-r63.py)
+== r63 : fonction controle_r2
+  contrôle R-2 ✗ 628 fichier(s) modifié(s) ou nouveau(x) depuis `588dfeb` examiné(s) · 7 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      ✗ apps/api/src/venues/availability-blocks.controller.ts
+      ✗ apps/api/src/venues/availability-blocks.service.ts
+      ✗ apps/api/src/venues/availability-day-rule.spec.ts
+      ✗ apps/api/src/venues/availability-engine.ts
+      ✗ apps/api/src/venues/availability-time.ts
+      ✗ apps/api/src/venues/booking-locks.prisma.ts
+      ✗ apps/api/test/int/availability-day-rule.int-spec.ts
+   verdict : False
+empreinte du harnais (sha256) : 39956510bc302f1a5fcb5244c74f70ea6a832e7fa98436da25f5d044b976f4a5  (neutralize-r64.py)
+== r64 : fonction controle_r2
+  contrôle R-2 ✗ 510 fichier(s) modifié(s) ou nouveau(x) depuis `1f55363` examiné(s) · 7 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      ✗ apps/api/src/venues/availability-blocks.controller.ts
+      ✗ apps/api/src/venues/availability-blocks.service.ts
+      ✗ apps/api/src/venues/availability-day-rule.spec.ts
+      ✗ apps/api/src/venues/availability-engine.ts
+      ✗ apps/api/src/venues/availability-time.ts
+      ✗ apps/api/src/venues/booking-locks.prisma.ts
+      ✗ apps/api/test/int/availability-day-rule.int-spec.ts
+   verdict : False
+empreinte du harnais (sha256) : a2dc0690a37d63ea18bd3de951d9971139bb01b69a06cfe1a927161e373feacb  (neutralize-r66.py)
+== r66 : fonction controle_r2
+  contrôle R-1 ✗ 155 fichier(s) modifié(s) ou nouveau(x) depuis `7cb68e6` examiné(s) · 7 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      ✗ apps/api/src/venues/availability-blocks.controller.ts
+      ✗ apps/api/src/venues/availability-blocks.service.ts
+      ✗ apps/api/src/venues/availability-day-rule.spec.ts
+      ✗ apps/api/src/venues/availability-engine.ts
+      ✗ apps/api/src/venues/availability-time.ts
+      ✗ apps/api/src/venues/booking-locks.prisma.ts
+      ✗ apps/api/test/int/availability-day-rule.int-spec.ts
+   verdict : False
+empreinte du harnais (sha256) : 881ce58432c8b4da8a11445847f47b4e095b1610f992b4dc69fc3e1d8492d0cd  (neutralize-r67.py)
+== r67 : fonction controle_r2
+  contrôle R-1 ✓ 44 fichier(s) modifié(s) ou nouveau(x) depuis `1c8b190` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+   verdict : True

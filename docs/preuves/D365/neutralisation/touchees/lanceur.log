@@ -1,0 +1,43 @@
+# D360 — pièce « D365 — lancer-touchees.py (six campagnes concernées sur 81 ; available-on-api, rang23, s11a, solid-s5b par le lanceur) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 43 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3365 octets, sha256 73b9e09fbb9d4187d719913fdb8b76c1fa8568182f866ae89a64876ff65db248.
+⛔ PIÈCE MASQUÉE — D365 — lancer-touchees.py (six campagnes concernées sur 81 ; available-on-api, rang23, s11a, solid-s5b par le lanceur). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2511 octets, sha256 682fb42a5e97130bf6d0da9e2b0f190e90ee7cfba355755c6d23129bde045c39. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+43 fichier(s) modifié(s) depuis 1c8b190 → 6 campagne(s) concernée(s) sur 81 ; campagnes sans fichier détecté : 0 []
+  · neutralize-available-on-api.py  (2 fichier(s) en commun)
+      apps/api/src/venues/availability-engine.ts
+      apps/api/src/venues/availability-time.ts
+  · neutralize-r65.py  (1 fichier(s) en commun)  (à part, mode complet)
+      apps/pro/src/venues/block-time.ts
+  · neutralize-r67.py  (5 fichier(s) en commun)  (à part, mode complet)
+      apps/api/src/venues/availability-blocks.service.ts
+      apps/api/src/venues/availability-engine.ts
+      apps/api/src/venues/availability-time.ts
+  · neutralize-rang23.py  (1 fichier(s) en commun)
+      apps/api/src/venues/booking-locks.prisma.ts
+  · neutralize-s11a.py  (1 fichier(s) en commun)
+      apps/api/src/venues/availability-time.ts
+  · neutralize-solid-s5b.py  (1 fichier(s) en commun)
+      apps/api/src/venues/booking-locks.prisma.ts
+
+4 campagne(s) jouée(s) ici, en série (jamais en parallèle : chacune MUTE des fichiers sources) ; 2 jouée(s) à part.
+
+[1/4] neutralisation\neutralize-available-on-api.py …
+    code 0 · 168 s · 13 garde(s) mordue(s) sur 13 cible(s) RÉELLEMENT MESURÉE(S) (déclarées dans la plage : 13) — morsure = au moins un test EN ÉCHEC, bloc LU.
+
+[2/4] neutralisation\neutralize-rang23.py …
+    code 0 · 974 s · 12 garde(s) mordue(s) sur 12 cible(s) RÉELLEMENT MESURÉE(S) — au CODE de sortie (forme β).
+
+[3/4] neutralisation\neutralize-s11a.py …
+    code 0 · 103 s · 18 garde(s) mordue(s) sur 18 cible(s) RÉELLEMENT MESURÉE(S).
+
+[4/4] neutralisation\neutralize-solid-s5b.py …
+    code 0 · 524 s · 5 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+
+== BILAN : 4 campagne(s) examinée(s), durée 1771 s ==
+  neutralize-available-on-api.py           code 0 · 13 garde(s) mordue(s) sur 13 cible(s) RÉELLEMENT MESURÉE(S) (déclarées dans la plage : 13) — morsure = au moins un test EN ÉCHEC, bloc LU.
+  neutralize-rang23.py                     code 0 · 12 garde(s) mordue(s) sur 12 cible(s) RÉELLEMENT MESURÉE(S) — au CODE de sortie (forme β).
+  neutralize-s11a.py                       code 0 · 18 garde(s) mordue(s) sur 18 cible(s) RÉELLEMENT MESURÉE(S).
+  neutralize-solid-s5b.py                  code 0 · 5 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+codes : 0 = 4 · 1 (muette) = 0 · 2 (pré-vol / erreur de script) = 0 · 3 (incomplète, cibles hors exécution) = 0 · autre = 0

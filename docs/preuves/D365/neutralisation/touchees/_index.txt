@@ -1,0 +1,26 @@
+# D360 — pièce « D365 — index des campagnes (r67, lanceur, r65 arrêtée) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 26 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3815 octets, sha256 fb647bb213e5434e55afd1e26f88d28d35a4edcaacf9e30a29c6d4508368c858.
+⛔ PIÈCE MASQUÉE — D365 — index des campagnes (r67, lanceur, r65 arrêtée). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3010 octets, sha256 f6c16b9f0d26e1143ea4767e83f89fca7959f6b96fa8fcb8205f8ded72098c07. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant.txt) : 81 fichier(s)
+=== r67-int-e2e — départ — 2026-12-03 20:51:54 | SECTEUR | RAM libre 5,374 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 789e3df · porcelain [0 ligne(s)]
+    r67-int-e2e : code 0 · 1403 s · fin — 2026-12-03 21:15:21 | SECTEUR | RAM libre 6,550 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 789e3df · porcelain [0 ligne(s)]
+      28 garde(s) mordue(s) sur 28 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 28 sur 28, 0, 0, 0)
+=== lanceur — départ — 2026-12-03 21:15:24 | SECTEUR | RAM libre 6,555 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 789e3df · porcelain [0 ligne(s)]
+    lanceur : code 0 · 1772 s · fin — 2026-12-03 21:45:02 | SECTEUR | RAM libre 6,306 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 789e3df · porcelain [0 ligne(s)]
+      43 fichier(s) modifié(s) depuis 1c8b190 → 6 campagne(s) concernée(s) sur 81 ; campagnes sans fichier détecté : 0 []
+          code 0 · 168 s · 13 garde(s) mordue(s) sur 13 cible(s) RÉELLEMENT MESURÉE(S) (déclarées dans la plage : 13) — morsure = au moins un test EN ÉCHEC, bloc LU.
+          code 0 · 974 s · 12 garde(s) mordue(s) sur 12 cible(s) RÉELLEMENT MESURÉE(S) — au CODE de sortie (forme β).
+          code 0 · 103 s · 18 garde(s) mordue(s) sur 18 cible(s) RÉELLEMENT MESURÉE(S).
+          code 0 · 524 s · 5 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+        neutralize-available-on-api.py           code 0 · 13 garde(s) mordue(s) sur 13 cible(s) RÉELLEMENT MESURÉE(S) (déclarées dans la plage : 13) — morsure = au moins un test EN ÉCHEC, bloc LU.
+        neutralize-rang23.py                     code 0 · 12 garde(s) mordue(s) sur 12 cible(s) RÉELLEMENT MESURÉE(S) — au CODE de sortie (forme β).
+        neutralize-s11a.py                       code 0 · 18 garde(s) mordue(s) sur 18 cible(s) RÉELLEMENT MESURÉE(S).
+        neutralize-solid-s5b.py                  code 0 · 5 garde(s) neutralisée(s) et ROUGE(s) sur la plage demandée.
+=== r65-e2e — départ — 2026-12-03 21:45:07 | SECTEUR | RAM libre 6,321 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 789e3df · porcelain [0 ligne(s)]
+    r65-e2e : code 2 · 1 s · fin — 2026-12-03 21:45:13 | SECTEUR | RAM libre 6,326 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 789e3df · porcelain [0 ligne(s)]
+      ✗ ABANDON : R-1 n'est pas tenu (le lot a touché un fichier interdit) — rien n'est mesuré.
+    empreintes des harnais (empreintes-harnais-apres.txt) : 81 fichier(s)
+FIN 2026-12-03 21:45:19 | SECTEUR | RAM libre 6,325 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 789e3df · porcelain [0 ligne(s)]

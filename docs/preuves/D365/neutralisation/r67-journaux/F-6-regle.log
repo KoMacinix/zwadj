@@ -1,0 +1,131 @@
+# D360 — pièce « D365 — journal F-6-regle.log de neutralize-r67.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 131 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10372 octets, sha256 babb338449faa220881e7182a7691ecaed90b1398c92878ddc0a64fe95bd2655.
+⛔ PIÈCE MASQUÉE — D365 — journal F-6-regle.log de neutralize-r67.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 9588 octets, sha256 6a72eb495d34de2c3804beb920109e5eaef429bd84bf8d48033ad2f5a77bbb45. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 881ce58432c8b4da8a11445847f47b4e095b1610f992b4dc69fc3e1d8492d0cd  (neutralize-r67.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/venues/availability-day-rule.spec.ts (15 tests | 7 failed) 61ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ la journée de D+1 ne ferme PAS la soirée de D (20:00 → 02:00) ; elle ferme tout D+1 9ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > la journée de D ferme TOUS les créneaux qui commencent D, dont la soirée qui finit le lendemain 1ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ plusieurs journées (13 → 16) : 13, 14 et 15 fermés ; la soirée du 12 et le 16 libres 2ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > un créneau qui commence à 00:00 ou à 00:30 : fermé par SA journée, jamais par celle de la veille 1ms
+   × D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > un blocage À DES HEURES garde le recouvrement : le lendemain 00:00 → 02:00 ferme la soirée de la veille, pas le matin du lendemain 22ms
+     → expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+   × D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > la forme exige DEUX minuits d'ALGER : minuit UTC, 00:00 → 23:59, un seul bout à minuit restent des blocages à des heures (la soirée de la veille est recouverte) 3ms
+     → minuit UTC: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+   × D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (iv) un blocage à des heures ET la journée du lendemain : la soirée de D n'est fermée que par l'heure ; la journée seule la laisse libre 1ms
+     → expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (iii) « une réservation par jour » : la journée D+1 laisse la soirée de D libre ; la journée D ferme D 1ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (v) bords d'année, de mois et 29 février : la journée du lendemain ne ferme pas la soirée de la veille ; la journée de la veille la ferme 1ms
+   × D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur Pacific/Kiritimati : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme 2ms
+     → expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+   × D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur America/Anchorage : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme 2ms
+     → expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+   × D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur UTC : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme 2ms
+     → expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+   × D365 — LE helper, unique : une plage (créneau ou réservation) est jugée par son DÉBUT sous une journée entière > ⛔ (i) une réservation sur place sans créneau, de D 19:00 à D+1 23:00 : elle appartient à D 4ms
+     → expected false to be true // Object.is equality
+   ✓ D365 — LE helper, unique : une plage (créneau ou réservation) est jugée par son DÉBUT sous une journée entière > ⛔ les deux bornes du début : une plage qui commence à D+1 00:00 pile appartient à D+1, pas à D ; elle commence avant la journée : pas fermée 1ms
+   ✓ D365 — garde de SOURCE : une seule copie de la règle, appelée par les trois endroits > ⛔ le moteur, la pose et l'acceptation APPELLENT `blockCloses` ; la forme « journée » n'est reconnue nulle part ailleurs 5ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 8 passed (15)
+   Start at  20:56:22
+   Duration  2.04s (transform 558ms, setup 0ms, collect 842ms, tests 61ms, environment 0ms, prepare 334ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/availability-day-rule.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/availability-day-rule.spec.ts > D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > un blocage À DES HEURES garde le recouvrement : le lendemain 00:00 → 02:00 ferme la soirée de la veille, pas le matin du lendemain
+AssertionError: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+
+Expected: "BLOCKED"
+Received: "AVAILABLE"
+
+ ❯ src/venues/availability-day-rule.spec.ts:66:37
+     64|   it("un blocage À DES HEURES garde le recouvrement : le lendemain 00:…
+     65|     const nuit = heures(aAlger(plus(D, 1), 0), aAlger(plus(D, 1), 2));
+     66|     expect(statuts(D, [nuit]).soir).toBe("BLOCKED");
+       |                                     ^
+     67|     expect(statuts(plus(D, 1), [nuit]).matin).toBe("AVAILABLE");
+     68|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/venues/availability-day-rule.spec.ts > D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > la forme exige DEUX minuits d'ALGER : minuit UTC, 00:00 → 23:59, un seul bout à minuit restent des blocages à des heures (la soirée de la veille est recouverte)
+AssertionError: minuit UTC: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+
+Expected: "BLOCKED"
+Received: "AVAILABLE"
+
+ ❯ src/venues/availability-day-rule.spec.ts:76:50
+     74|     const finTard = heures(minuit(lendemain), aAlger(plus(D, 2), 0, 30…
+     75|     const debutTot = heures(aAlger(D, 23), minuit(plus(D, 2)));
+     76|     expect(statuts(D, [utc]).soir, "minuit UTC").toBe("BLOCKED");
+       |                                                  ^
+     77|     expect(statuts(D, [finTot]).soir, "00:00 → 23:59").toBe("BLOCKED");
+     78|     expect(statuts(D, [finTard]).soir, "00:00 → 00:30 le surlendemain"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/venues/availability-day-rule.spec.ts > D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (iv) un blocage à des heures ET la journée du lendemain : la soirée de D n'est fermée que par l'heure ; la journée seule la laisse libre
+AssertionError: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+
+Expected: "BLOCKED"
+Received: "AVAILABLE"
+
+ ❯ src/venues/availability-day-rule.spec.ts:84:59
+     82|   it("⛔ (iv) un blocage à des heures ET la journée du lendemain : la s…
+     83|     const nuit = heures(aAlger(plus(D, 1), 0), aAlger(plus(D, 1), 2));
+     84|     expect(statuts(D, [journees(plus(D, 1)), nuit]).soir).toBe("BLOCKE…
+       |                                                           ^
+     85|     expect(statuts(plus(D, 1), [journees(plus(D, 1)), nuit])).toEqual(…
+     86|     expect(statuts(D, [journees(plus(D, 1))]).soir).toBe("AVAILABLE");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/venues/availability-day-rule.spec.ts > D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur Pacific/Kiritimati : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme
+ FAIL  src/venues/availability-day-rule.spec.ts > D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur America/Anchorage : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme
+ FAIL  src/venues/availability-day-rule.spec.ts > D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur UTC : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme
+AssertionError: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+
+Expected: "BLOCKED"
+Received: "AVAILABLE"
+
+ ❯ src/venues/availability-day-rule.spec.ts:117:117
+    115|     process.env.TZ = fuseau;
+    116|     expect(statuts(D, [journees(plus(D, 1))]).soir).toBe("AVAILABLE");
+    117|     expect(statuts(D, [heures(Date.parse(`${plus(D, 1)}T00:00:00Z`), D…
+       |                                                                                                                     ^
+    118|   });
+    119| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/venues/availability-day-rule.spec.ts > D365 — LE helper, unique : une plage (créneau ou réservation) est jugée par son DÉBUT sous une journée entière > ⛔ (i) une réservation sur place sans créneau, de D 19:00 à D+1 23:00 : elle appartient à D
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/venues/availability-day-rule.spec.ts:128:83
+    126|     expect(ferme(journees(D), surPlace)).toBe(true);
+    127|     // un blocage à des heures qui la recouvre la ferme, quel que soit…
+    128|     expect(ferme(heures(aAlger(plus(D, 1), 0), aAlger(plus(D, 1), 2)),…
+       |                                                                                   ^
+    129|   });
+    130| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+

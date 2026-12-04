@@ -1,0 +1,235 @@
+# D360 — pièce « D365 — journal P-1-regle.log de neutralize-r67.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 235 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10847 octets, sha256 93ea476cf712741f4a5050b1739ce93820c2a191ba643119d68e64ea387df812.
+⛔ PIÈCE MASQUÉE — D365 — journal P-1-regle.log de neutralize-r67.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 10062 octets, sha256 3a4245e4b237d834c43ec3330624ed16ac44a0ca218a66b691c9288c5dd4849d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 881ce58432c8b4da8a11445847f47b4e095b1610f992b4dc69fc3e1d8492d0cd  (neutralize-r67.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/venues/availability-day-rule.spec.ts (15 tests | 1 failed) 59ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ la journée de D+1 ne ferme PAS la soirée de D (20:00 → 02:00) ; elle ferme tout D+1 7ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > la journée de D ferme TOUS les créneaux qui commencent D, dont la soirée qui finit le lendemain 1ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ plusieurs journées (13 → 16) : 13, 14 et 15 fermés ; la soirée du 12 et le 16 libres 2ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > un créneau qui commence à 00:00 ou à 00:30 : fermé par SA journée, jamais par celle de la veille 1ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > un blocage À DES HEURES garde le recouvrement : le lendemain 00:00 → 02:00 ferme la soirée de la veille, pas le matin du lendemain 1ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > la forme exige DEUX minuits d'ALGER : minuit UTC, 00:00 → 23:59, un seul bout à minuit restent des blocages à des heures (la soirée de la veille est recouverte) 1ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (iv) un blocage à des heures ET la journée du lendemain : la soirée de D n'est fermée que par l'heure ; la journée seule la laisse libre 1ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (iii) « une réservation par jour » : la journée D+1 laisse la soirée de D libre ; la journée D ferme D 0ms
+   ✓ D365 — la journée entière ferme ce qui COMMENCE ce jour-là (moteur) > ⛔ (v) bords d'année, de mois et 29 février : la journée du lendemain ne ferme pas la soirée de la veille ; la journée de la veille la ferme 1ms
+   ✓ D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur Pacific/Kiritimati : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme 1ms
+   ✓ D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur America/Anchorage : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme 0ms
+   ✓ D365 — la forme se lit à Alger, jamais dans le fuseau du SERVEUR > ⛔ serveur réglé sur UTC : la journée D+1 laisse la soirée de D libre ; un blocage de minuit UTC la ferme 0ms
+   ✓ D365 — LE helper, unique : une plage (créneau ou réservation) est jugée par son DÉBUT sous une journée entière > ⛔ (i) une réservation sur place sans créneau, de D 19:00 à D+1 23:00 : elle appartient à D 1ms
+   ✓ D365 — LE helper, unique : une plage (créneau ou réservation) est jugée par son DÉBUT sous une journée entière > ⛔ les deux bornes du début : une plage qui commence à D+1 00:00 pile appartient à D+1, pas à D ; elle commence avant la journée : pas fermée 0ms
+   × D365 — garde de SOURCE : une seule copie de la règle, appelée par les trois endroits > ⛔ le moteur, la pose et l'acceptation APPELLENT `blockCloses` ; la forme « journée » n'est reconnue nulle part ailleurs 37ms
+     → expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'blockCloses('
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  20:59:48
+   Duration  2.06s (transform 525ms, setup 0ms, collect 815ms, tests 59ms, environment 0ms, prepare 372ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/availability-day-rule.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/availability-day-rule.spec.ts > D365 — garde de SOURCE : une seule copie de la règle, appelée par les trois endroits > ⛔ le moteur, la pose et l'acceptation APPELLENT `blockCloses` ; la forme « journée » n'est reconnue nulle part ailleurs
+AssertionError: expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'blockCloses('
+
+- Expected
++ Received
+
+- blockCloses(
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
++ import {
++   HARD_BOOKING_STATUSES,
++   VenueErrorCode,
++   type AvailabilityBlockCreateInput,
++   type AvailabilityBlockDTO,
++   type AvailabilityWindowQueryInput
++ } from "@zwadj/types";
++ import { PrismaService } from "../prisma/prisma.service";
++ import { blockCloses } from "./availability-engine";
++ import {
++   civilDateTimeToMs,
++   civilDayStartMs,
++   msToCivilDateTime,
++   parseCivilDate,
++   SLOT_END_MAX_MINUTES,
++   type CivilDate
++ } from "./availability-time";
++ 
++ const BLOCK_SELECT = {
++   id: true,
++   blockedFrom: true,
++   blockedUntil: true,
++   reason: true,
++   createdAt: true
++ } as const;
++ 
++ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
++ 
++ 
++ 
++ 
++ 
++ 
++ const MINUTE_MS = 60_000;
++ 
++ interface BlockRow {
++   id: string;
++   blockedFrom: Date;
++   blockedUntil: Date;
++   reason: string | null;
++   createdAt: Date;
++ }
++ 
++ 
++ export function toAvailabilityBlockDTO(row: BlockRow): AvailabilityBlockDTO {
++   return {
++     id: row.id,
++     startsAt: msToCivilDateTime(row.blockedFrom.getTime()),
++     endsAt: msToCivilDateTime(row.blockedUntil.getTime()),
++     reason: row.reason,
++     createdAt: row.createdAt.toISOString()
++   };
++ }
++ 
++ type BlockTx = Pick<PrismaService, "venue" | "booking" | "availabilityBlock">;
++ 
++ @Injectable()
++ export class AvailabilityBlocksService {
++   constructor(private readonly prisma: PrismaService) {}
++ 
++   async list(userId: string, venueId: string, query: AvailabilityWindowQueryInput): Promise<AvailabilityBlockDTO[]> {
++     await this.ownedVenue(this.prisma, userId, venueId);
++     const from = parseCivilDate(query.from) as CivilDate;
++     const to = parseCivilDate(query.to) as CivilDate;
++     const windowStartMs = civilDayStartMs(from);
++     const windowEndMs = civilDayStartMs(to) + SLOT_END_MAX_MINUTES * MINUTE_MS;
++ 
++     
++     
++     
++     const rows = await this.prisma.availabilityBlock.findMany({
++       where: {
++         venueId,
++         blockedFrom: { lt: new Date(windowEndMs) },
++         blockedUntil: { gt: new Date(windowStartMs) }
++       },
++       orderBy: [{ blockedFrom: "asc" }, { id: "asc" }],
++       select: BLOCK_SELECT
++     });
++     return rows.map(toAvailabilityBlockDTO);
++   }
++ 
++   async create(userId: string, venueId: string, input: AvailabilityBlockCreateInput): Promise<AvailabilityBlockDTO> {
++     
++     const blockedFrom = new Date(civilDateTimeToMs(input.startsAt));
++     const blockedUntil = new Date(civilDateTimeToMs(input.endsAt));
++ 
++     return this.prisma.$transaction(async (tx) => {
++       await this.ownedVenue(tx, userId, venueId);
++ 
++       
++       
++       
++       
++       
++       
++       
++       
++       await tx.$queryRaw`SELECT id FROM venues WHERE id = ${venueId} FOR UPDATE`;
++ 
++       
++       
++       
++       
++       const candidates = await tx.booking.findMany({
++         where: {
++           venueId,
++           status: { in: [...HARD_BOOKING_STATUSES] },
++           startsAt: { lt: blockedUntil },
++           endsAt: { gt: blockedFrom }
++         },
++         select: { startsAt: true, endsAt: true }
++       });
++       const block = { startMs: blockedFrom.getTime(), endMs: blockedUntil.getTime() };
++       if (candidates.length > 0) {
++         throw new ConflictException({
++           code: VenueErrorCode.AVAILABILITY_BLOCK_CONFLICT,
++           message: "venue.errors.blockConflict"
++         });
++       }
++ 
++       
++       
++       const row = await tx.availabilityBlock.create({
++         data: { venueId, blockedFrom, blockedUntil, reason: input.reason ?? null, createdById: userId },
++         select: BLOCK_SELECT
++       });
++       return toAvailabilityBlockDTO(row);
++     });
++   }
++ 
++   
++   async remove(userId: string, venueId: string, blockId: string): Promise<void> {
++     await this.prisma.$transaction(async (tx) => {
++       await this.ownedVenue(tx, userId, venueId);
++       const existing = UUID_PATTERN.test(blockId)
++         ? await tx.availabilityBlock.findFirst({ where: { id: blockId, venueId }, select: { id: true } })
++         : null;
++       if (!existing) {
++         throw new NotFoundException({
++           code: VenueErrorCode.AVAILABILITY_BLOCK_NOT_FOUND,
++           message: "venue.errors.blockNotFound"
++         });
++       }
++       await tx.availabilityBlock.delete({ where: { id: blockId } });
++     });
++   }
++ 
++   
++   private async ownedVenue(tx: BlockTx, userId: string, venueId: string): Promise<void> {
++     const venue = UUID_PATTERN.test(venueId)
++       ? await tx.venue.findFirst({ where: { id: venueId, deletedAt: null, owner: { userId } }, select: { id: true } })
++       : null;
++     if (!venue) {
++       throw new NotFoundException({ code: VenueErrorCode.VENUE_NOT_FOUND, message: "venue.errors.notFound" });
++     }
++   }
++ }
++
+
+ ❯ src/venues/availability-day-rule.spec.ts:149:18
+    147|     const acceptation = lire("booking-locks.prisma.ts");
+    148|     expect(moteurSource.match(/blockCloses\(/g)?.length ?? 0, "moteur …
+    149|     expect(pose).toContain("blockCloses(");
+       |                  ^
+    150|     expect(acceptation).toContain("blockCloses(");
+    151|     for (const [nom, source] of [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

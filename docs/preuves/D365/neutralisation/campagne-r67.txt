@@ -1,0 +1,129 @@
+# D360 — pièce « D365 — campagne neutralize-r67.py --int --e2e » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 129 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 12812 octets, sha256 dc0c54161b2ba7c61e8e9f0b5130e1772a69ffbaf0774c20eda667e5624ef88c.
+⛔ PIÈCE MASQUÉE — D365 — campagne neutralize-r67.py --int --e2e. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 12031 octets, sha256 d669733a734b5673b259f90cd93b250ebef4e67006ec1cc9e9212525787cb6fe. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 881ce58432c8b4da8a11445847f47b4e095b1610f992b4dc69fc3e1d8492d0cd  (neutralize-r67.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne de `packages/api-client`, de `packages/types`, de `packages/ui`, d'`apps/client`, d'`apps/api/prisma` — aucune migration — depuis `1c8b190`) :
+  contrôle R-1 ✓ 43 fichier(s) modifié(s) ou nouveau(x) depuis `1c8b190` examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 28 déclarées · 28 jouées · 0 non jouée(s) (sans --int) · 5 mesure(s) distincte(s) · 5 fichier(s) muté(s)
+  pré-vol e2e-r67 : code 0 · ok 2 · x 0
+  pré-vol int-regle : code 0 · passés 20 · en échec 0
+  pré-vol panneau : code 0 · passés 36 · en échec 0
+  pré-vol pur : code 0 · passés 21 · en échec 0
+  pré-vol regle : code 0 · passés 15 · en échec 0
+✓ F-1. ⛔ minuit lu en UTC, plus à Alger
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 4 · en échec 11 · AssertionError: expected { matin: 'AVAILABLE', soir: 'BLOCKED' } to deeply equal { matin: 'AVAILABLE', …(1) }
+   [int-regle] code 1 · passés 9 · en échec 11 · AssertionError: expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+✓ F-2. ⛔ le fuseau du SERVEUR décide de minuit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 5 · en échec 10 · AssertionError: expected { matin: 'AVAILABLE', soir: 'BLOCKED' } to deeply equal { matin: 'AVAILABLE', …(1) }
+✓ F-3. ⛔ seul le DÉBUT doit être à minuit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 11 · en échec 4 · AssertionError: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+✓ F-4. ⛔ seule la FIN doit être à minuit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 14 · en échec 1 · AssertionError: 23:00 → 00:00: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+✓ F-5. ⛔ un seul des deux bouts à minuit suffit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 11 · en échec 4 · AssertionError: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+✓ F-6. ⛔ toute heure pile passe pour minuit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 8 · en échec 7 · AssertionError: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+✓ R-1. ⛔ la journée entière reprend le recouvrement (la règle d'avant)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 5 · en échec 10 · AssertionError: expected { matin: 'AVAILABLE', soir: 'BLOCKED' } to deeply equal { matin: 'AVAILABLE', …(1) }
+   [int-regle] code 1 · passés 9 · en échec 11 · AssertionError: expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+✓ R-2. ⛔ ce qui commence à 00:00 pile le jour bloqué n'est plus fermé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 13 · en échec 2 · AssertionError: expected { zero: 'AVAILABLE', demi: 'BLOCKED' } to deeply equal { zero: 'BLOCKED', demi: 'BLOCKED' }
+   [int-regle] code 1 · passés 16 · en échec 4 · AssertionError: {"id":"01a23ec5-4894-7ad1-b308-be535c190565","startsAt":"2027-06-25T00:00","endsAt":"2027-06-26T00:00","reason":null,"create
+✓ R-3. ⛔ la fin du blocage est incluse : ce qui commence à minuit le lendemain est fermé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 13 · en échec 2 · AssertionError: expected { zero: 'BLOCKED', demi: 'AVAILABLE' } to deeply equal { Object (zero, demi) }
+✓ R-4. ⛔ la fin du blocage est ignorée : tout ce qui commence après est fermé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 11 · en échec 4 · AssertionError: expected { matin: 'BLOCKED', soir: 'BLOCKED' } to deeply equal { matin: 'AVAILABLE', …(1) }
+✓ R-5. ⛔ un blocage à des heures perd le recouvrement
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [regle] code 1 · passés 8 · en échec 7 · AssertionError: expected 'AVAILABLE' to be 'BLOCKED' // Object.is equality
+   [int-regle] code 1 · passés 17 · en échec 3 · AssertionError: ordre journée puis nuit : {"id":"01a23ec6-12cc-7394-98ac-a360b547957f","venueId":"01a23ec6-102f-7b58-8d54-97dfbd5f6037","ven
+✓ R-6. ⛔ la journée entière juge la FIN de la plage au lieu de son début
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 4 · en échec 11 · AssertionError: expected { matin: 'AVAILABLE', soir: 'BLOCKED' } to deeply equal { matin: 'AVAILABLE', …(1) }
+✓ M-1. ⛔ le moteur n'appelle plus le helper (recouvrement direct)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · passés 6 · en échec 9 · AssertionError: expected { matin: 'AVAILABLE', soir: 'BLOCKED' } to deeply equal { matin: 'AVAILABLE', …(1) }
+   [int-regle] code 1 · passés 13 · en échec 7 · AssertionError: expected 'BLOCKED' to be 'AVAILABLE' // Object.is equality
+✓ P-1. ⛔ la pose refuse sur n'importe quel candidat recouvert (la règle d'avant)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-regle] code 1 · passés 18 · en échec 2 · AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/ve
+   [regle] code 1 · passés 14 · en échec 1 · AssertionError: expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'blockCloses('
+✓ P-2. ⛔ la pose ne juge qu'UN candidat
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-regle] code 1 · passés 19 · en échec 1 · AssertionError: ordre soirée puis matin : {"id":"01a23ec7-dfb2-7eea-8a4c-846234a8502f","startsAt":"2027-06-23T00:00","endsAt":"2027-06-24T00
+✓ P-3. ⛔ la pose ne refuse plus jamais
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-regle] code 1 · passés 15 · en échec 5 · AssertionError: {"id":"01a23ec8-42e8-7256-aa4a-733688492fa9","startsAt":"2027-06-22T00:00","endsAt":"2027-06-23T00:00","reason":null,"create
+✓ P-4. ⛔ la pose juge la réservation comme si elle était le blocage (arguments inversés)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-regle] code 1 · passés 18 · en échec 2 · AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/ve
+✓ A-1. ⛔ l'acceptation refuse sur le premier blocage recouvrant (la règle d'avant)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-regle] code 1 · passés 15 · en échec 5 · AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/b
+   [regle] code 1 · passés 14 · en échec 1 · AssertionError: expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'blockCloses('
+✓ A-2. ⛔ l'acceptation ne juge qu'UN blocage
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-regle] code 1 · passés 18 · en échec 2 · AssertionError: ordre journée puis nuit : {"id":"01a23eca-01dc-7cf8-b890-befd9c71f49b","venueId":"01a23ec9-ff53-7697-9211-155d386c8e33","ven
+✓ A-3. ⛔ l'acceptation juge le blocage comme si c'était la réservation (arguments inversés)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-regle] code 1 · passés 15 · en échec 5 · AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/b
+✓ A-4. ⛔ l'acceptation ne refuse plus aucun blocage
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-regle] code 1 · passés 13 · en échec 7 · AssertionError: {"id":"01a23eca-dbba-7750-9313-62e948b57709","venueId":"01a23eca-d951-7eeb-9994-ff06ac7a4160","venueSlug":"salle-el-ferdous"
+✓ Q-1. ⛔ le panneau liste de nouveau la journée du lendemain
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · passés 19 · en échec 2 · AssertionError: expected [ 'lendemain', 'nuit' ] to deeply equal [ 'nuit' ]
+   [panneau] code 1 · passés 35 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ Q-2. ⛔ le panneau applique la règle des journées aux blocages à des heures
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · passés 16 · en échec 5 · AssertionError: expected [ 'entiere', 'longue', 'six-mois' ] to deeply equal [ 'entiere', 'plage', 'longue', …(1) ]
+   [panneau] code 1 · passés 32 · en échec 4 · AssertionError: expected null not to be null
+✓ Q-3. ⛔ le panneau n'admet que la journée qui COMMENCE le jour (une période qui le contient disparaît)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · passés 19 · en échec 2 · AssertionError: expected [ 'entiere', 'plage' ] to deeply equal [ 'entiere', 'plage', 'longue', …(1) ]
+✓ X-1. ⛔ (navigateur) le moteur reprend le recouvrement
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r67] code 1 · ok 0 · x 2 · Error: Timed out 7000ms waiting for expect(locator).toHaveClass(expected)
+   [e2e-r67#2] code 1 · ok 0 · x 2 · Error: Timed out 7000ms waiting for expect(locator).toHaveClass(expected)
+✓ X-2. ⛔ (navigateur) la pose refuse sur n'importe quel candidat recouvert
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r67] code 1 · ok 1 · x 1 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+✓ X-3. ⛔ (navigateur) l'acceptation refuse sur le premier blocage recouvrant
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r67] code 1 · ok 1 · x 1 · Error: Timed out 30000ms waiting for expect(locator).toHaveCount(expected)
+✓ X-4. ⛔ (navigateur) le panneau liste de nouveau la journée du lendemain
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r67] code 1 · ok 1 · x 1 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+  empreintes : 5 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+28 garde(s) mordue(s) sur 28 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 28 sur 28, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.
