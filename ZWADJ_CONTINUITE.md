@@ -2958,6 +2958,257 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 - **[R-1 à R-7] Décisions du relecteur (chat), déléguées par Ko** : la MESURE d'abord, arrêt si elle contredit le défaut lu ; « Accepter » juge un blocage avec `blockCloses` sur la MÊME fenêtre que l'écran, la réservation sans créneau garde ses bornes, la pose suit la même fenêtre dans le même helper ; la garantie entre deux réservations et les bornes STOCKÉES inchangées, M7 rejoué ; périmètre `apps/api`, tests, e2e, harnais, des COMMENTAIRES seulement dans `packages/api-client`, aucune migration ni contrat neuf ; méthode **RENFORCÉE sous la pause** (DR1) ; **R-6** les contrôles de périmètre de `r61` à `r64`, `r66` et `r67` bornés à la plage close de leur lot, rejoués en entier, commit à part avant le code ; **R-7** hors lot : L36-4e, L36-3c (dont ME-15), la phrase de « Ma salle », les couleurs de la légende, le mode lecture de la fiche de salle, `r62`, le masquage du nom d'utilisateur dans les sorties d'audit, la durée des audits.
 - **[3, 4] La forme et la fin** : comme D365 ; `neutralisation/neutralize-r68.py` ; `lancer-touchees.py` ; journaux masqués ; audits de secrets (D298) ; six portes après la dernière modification ; deux passes e2e vertes de suite ; contrôle de fin de lot (D288, D328, `--first-parent`) ; push ; ordre des rangs « RANG 68 : CLOS » puis « RANG 69 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat proposé : L36-4e) ; les gestes de Ko dans `docs/preuves/D366/scenarios-ko.md`.
 
+⇒ **RANG 68 : CLOS SUR LE CODE (D366, 04/12/2026) — « Accepter » juge la même heure que l'écran dans une salle « une réservation par jour » ; et les campagnes `r61` à `r64`, `r66` et `r67` redeviennent jouables : lot de CODE, compteur POUR MÉMOIRE QUARANTE-SIX → QUARANTE-SEPT (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** L'acceptation d'une demande et la pose d'un blocage jugent les HEURES COURANTES du créneau demandé (`judgedWindow`), jamais la journée stockée ; une réservation sans créneau garde ses bornes ; une salle à plusieurs réservations ne change pas ; deux réservations restent exclusives (M7 rejoué : 409 `BOOKING_SLOT_TAKEN`). Aucune migration, aucun contrat d'API neuf. Pièces : `docs/preuves/D366/` ; section D366.
+
+⇒ **RANG 69 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 68, § 4) : **L36-4e, la gestion des membres** (K-19 à K-22, le secret rendu une fois, les confirmations) — **pas arbitré** : le rang 69 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : la ratification de S-369 à S-374 ; **la question de ce rang** (le message d'un « Accepter » refusé s'efface aussitôt, LD-13 : ce petit correctif passe-t-il avant L36-4e ?) ; ses gestes (`docs/preuves/D366/scenarios-ko.md`), dont le geste 10 des scénarios de D365 ; **L36-3c avant toute mise en production du personnel** (ME-15 est réelle) ; le fournisseur des fonds de carte de production et la relecture juridique (BLOQUENT LE LANCEMENT) ; **la MFA et la relecture du rôle en base (BLOQUENT TOUT DÉPLOIEMENT)** ; la pause du paiement en ligne (E3 et R1) reste **inchangée**.
+
+⛔ **TABLE D'OUVERTURE DU RANG 68 (D366), recopiée à l'IDENTIQUE de `docs/preuves/D366/table-ouverture.md`** (premier commit du lot, `47fed63`, SEUL ; extension 1 `d5a6fc1`, extension 2 `be2738e`, extension 3 `b83eb44`, extension 4 `705cfa5`, extension 5 `0c6bfa3`, extension 6 `7de0636`, extension 7 `fda99ea`, extension 8 `4701de5`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les huit extensions) :
+
+~~~~markdown
+# D366 — rang 68 — table d'ouverture
+
+Lot : **« Accepter » juge la même heure que l'écran dans une salle « une réservation par jour »** ; et **les campagnes `r61` à `r64`, `r66` et `r67` redeviennent jouables** (leurs contrôles de périmètre bornés à la plage CLOSE de leur lot, forme de S-368). L'acceptation d'une demande juge un blocage avec `blockCloses` (rang 67) sur les heures réelles du créneau demandé, jamais sur la journée stockée ; la pose d'un blocage suit la même fenêtre, par le même helper (consigne, R-2). **Aucune migration, aucun contrat d'API neuf, aucun changement des bornes stockées** (R-4) ; dans `packages/api-client`, des COMMENTAIRES seulement. Lot de **CODE** : il compte (D283), compteur POUR MÉMOIRE **QUARANTE-SIX → QUARANTE-SEPT**. Méthode **RENFORCÉE sous la pause** (DR1 ; consigne, R-5) : les modes de défaillance écrits avant les rouges, les rouges avant le code ; ni session B, ni certification.
+
+## A. Le départ
+
+- **SHA de départ** : `28dfc0eb39496be0a4d06c71b22f5a92b5e6786f` (clôture de D365). `HEAD` = `origin/main` après `git fetch` (les deux sur ce SHA), arbre propre (`git status --porcelain` : 0 ligne), aucun stash (0), branche `main`.
+- **Numéro** : D366, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (lignes `^| D[0-9]+ |` : 320, dernier : D365). Compte sur le texte APLATI des quatre fichiers d'autorité (`ZWADJ_CONTINUITE.md`, `ZWADJ_BACKLOG.md`, `AGENTS.md`, `CLAUDE.md`), calibré sur le cas connu : `D365` rend `[170, 13, 11, 0]` et `D364` rend `[176, 19, 12, 0]` (le motif voit) ; `D366` rend `[0, 0, 0, 0]` ; `S-368` rend `[7, 0, 1, 0]` ; `S-369` rend `[0, 0, 0, 0]` ; `r68` et `R68` rendent `[0, 0, 0, 0]` ; caractères aplatis examinés : 5 403 620. **S-369** est le premier numéro de décision de la session.
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 67 CLOS SUR LE CODE (D365) ; compteur POUR MÉMOIRE QUARANTE-SIX ; « RANG 68 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; `origin/main` = `28dfc0e` ; périmètre de D365 relu dans `git` (`1c8b190..28dfc0e`, hors `docs/preuves/` : 7 fichiers d'`apps/api`, 3 d'`apps/pro`, `e2e/specs/r67-regle-du-jour.e2e.ts` ajoutée, `neutralisation/neutralize-r65.py` et `neutralize-r67.py`, les trois `.md` d'autorité ; aucune ligne de `packages/` ni de `apps/api/prisma` ; aucune e2e existante modifiée) ; portes relues dans les journaux de D365 (api 97 fichiers / 1 787 tests, Pro 84 / 1 361, intégration 66 / 1 037, e2e 129 passés + 1 ignoré, deux passes) ; M7 relu dans `mesures/sortie-mesure-apres.txt` (409 `BOOKING_SLOT_TAKEN`) : **aucun écart**. Lus : `CLAUDE.md` et `AGENTS.md` (importés), la section D365 et son état de clôture, l'ordre des rangs (blocs des rangs 67 et 68), le registre, les deux entrées de backlog « À ORDONNER PAR KO » de D365 (les contrôles de périmètre, la salle « une réservation par jour »), `docs/preuves/D365/modes-de-defaillance.md` (MD-15) et sa lecture adverse (LA-13), et le code qui juge un blocage ou fabrique les bornes d'une demande (`availability-engine.ts`, `availability-time.ts`, `availability.service.ts`, `availability-blocks.service.ts`, `booking-locks.prisma.ts`, `booking-locks.types.ts`, `booking-window.ts`, `booking-admission.ts`, `bookings.service.ts`, `quotes.service.ts`, `quote-store.prisma.ts`, `slot-templates.service.ts`, `venues.service.ts`, le schéma Prisma).
+- **Poste à l'ouverture** (04/12/2026, 01:22, heure du poste) : sur secteur (100 %), RAM libre 5 693 Mo, `chrome` 0, `headless_shell` 0, aucun processus `node`, Docker 29.9.3, `zwadj-db` « Up 5 days », Node v22.23.5, pnpm 10.34.4, Python 3.15.2. **Sur batterie : AUCUNE commande du lot, découverte du harnais comprise** (consigne, § 0).
+- **Veille** : `docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1` rejoué tel quel (requête limitée à UN processus, aucun réglage d'alimentation modifié), autorisé par S-338 ; à arrêter et vérifier arrêté à la fin.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 68 = ce lot, avant L36-4e (candidat du rang 69) ; **1 b** — S-362 à S-368 ratifiées par adoption ; **1 c** — ce que Ko verra ; **R-1** mesure d'abord, arrêt si elle contredit le défaut lu ; **R-2** la fenêtre de l'écran, la réservation sans créneau garde ses bornes, la pose suit la même fenêtre dans le même helper ; **R-3** la garantie entre deux réservations et les bornes stockées inchangées, M7 rejoué ; **R-4** périmètre ; **R-5** méthode renforcée, modes de défaillance, rouges contre `28dfc0e` ; **R-6** l'outillage des six campagnes, un commit à part avant le code ; **R-7** hors lot.
+- **Base de développement de Ko** : aucune lecture, aucune écriture. `test:int` travaille sur `zwadj_test`, l'e2e et les mesures sur `zwadj_e2e`, jetables. **Aucun `.env` n'est lu ni modifié.**
+- **Ordre des commits de ce lot** (D328, D334 ; consigne, § 3) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (commitée AVANT toute passe), la lecture adverse, l'instrument de la mesure de R-1, l'audit de secrets « a » et son tri — **avant tout `.md` d'autorité** ; (3) la sortie de la mesure de R-1 (**arrêt ici si elle contredit le défaut lu**) ; (4) **l'outillage de R-6 dans un commit À PART**, avant le code, puis les pièces de ses six campagnes rejouées ; (5) les modes de défaillance et les scénarios de Ko, AVANT les rouges ; (6) **les tests du lot et les pièces de leurs rouges** (empreinte sha256 de chaque fichier de test joué) — AVANT le premier commit de code (D334, 5) ; (7) le code ; (8) la mesure d'après (M7 rejoué) et le harnais `neutralize-r68.py` ; (9) les extensions, chacune en commit propre AVANT les fichiers qu'elle couvre ; (10) les pièces des campagnes et des portes ; (11) les trois fichiers d'autorité, **les arbitrages de Ko en première écriture**, la table recopiée à l'identique ; (12) la sortie du contrôle de fin de lot ; push puis fetch, local = `origin/main`.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt (aucun) ; **la mesure de R-1 contredit le défaut lu ⇒ arrêt après l'avoir versée, aucun code** ; un besoin d'une migration, d'un contrat neuf ou d'un changement des bornes stockées ⇒ arrêt, rapport (R-4) ; **poste sur batterie ⇒ aucune commande du lot**.
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord, que la règle est juste, ni qu'une mesure a eu lieu : chacun se **mesure** et se rapporte avec ses chiffres.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le code** (la fenêtre jugée, UNE fois ; l'acceptation et la pose qui l'appellent) :
+
+```
+apps/api/src/venues/booking-window.ts
+apps/api/src/venues/booking-locks.prisma.ts
+apps/api/src/venues/availability-blocks.service.ts
+```
+
+**Les commentaires de `packages/api-client`** (R-4 : en commentaire seulement, aucune ligne de code) :
+
+```
+packages/api-client/src/bookings-client.ts
+packages/api-client/src/venue-client.ts
+```
+
+**Les tests du lot** (neufs, écrits AVANT le code ; leurs rouges versés avant le premier commit de code) et l'e2e :
+
+```
+apps/api/src/venues/booking-judged-window.spec.ts
+apps/api/test/int/accept-judged-window.int-spec.ts
+e2e/specs/r68-accepter-heure-ecran.e2e.ts
+```
+
+**Les harnais** — le lot en neuf (D272) et les six dont le contrôle de périmètre se corrige (R-6) :
+
+```
+neutralisation/neutralize-r68.py
+neutralisation/neutralize-r61.py
+neutralisation/neutralize-r62.py
+neutralisation/neutralize-r63.py
+neutralisation/neutralize-r64.py
+neutralisation/neutralize-r66.py
+neutralisation/neutralize-r67.py
+```
+
+**Les pièces de preuve de ce lot** (`docs/preuves/D366/`, exemptées du compteur par D292) :
+
+```
+docs/preuves/D366/table-ouverture.md
+docs/preuves/D366/consigne.md
+docs/preuves/D366/regle-portes.md
+docs/preuves/D366/lecture-adverse/lecture-adverse.md
+docs/preuves/D366/audit-secrets-d366a.txt
+docs/preuves/D366/tri-audit-d366a.txt
+docs/preuves/D366/mesures/pieces/playwright.mesure.config.ts
+docs/preuves/D366/mesures/pieces/accepter-heures.mesure.ts
+docs/preuves/D366/mesures/sortie-mesure-avant.txt
+docs/preuves/D366/mesures/sortie-mesure-apres.txt
+docs/preuves/D366/outillage/borner-controles.py
+docs/preuves/D366/modes-de-defaillance.md
+docs/preuves/D366/scenarios-ko.md
+docs/preuves/D366/passe-d277.txt
+docs/preuves/D366/controle-fin-de-lot.txt
+```
+
+**Les trois fichiers d'autorité** (écrits en dernier) :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+
+## C. Fichiers CONDITIONNELS — chacun avec sa condition (le rapport dit lesquels existent)
+
+- **`apps/api/src/venues/booking-locks.types.ts`** et **`apps/api/src/venues/availability-blocks.controller.ts`** : **condition** — un commentaire ou une description d'API y devient inexact avec la règle du lot (aucun contrat ne change).
+- **`apps/api/src/venues/availability-engine.ts`** et **`apps/api/src/venues/availability.service.ts`** : **condition** — le helper doit y vivre ou l'écran doit l'appeler pour que la règle soit UNE. Attendu : aucun changement de comportement du moteur.
+- **Un harnais EXISTANT autre que les sept nommés en B** désigné par `lancer-touchees.py`, ou **un harnais nommé en B dont une ANCRE ou un TITRE est périmé** (révélé par son rejeu de R-6) : **condition** — il est déclaré par son **chemin complet** dans une extension, **dès sa désignation ou sa découverte** (règle de Ko, rang 62, 1 b) et AVANT son commit, avec l'avant et l'après, et rejoué EN ENTIER.
+- **Un test EXISTANT** que le code rendrait faux : **condition** — la correction est déclarée (empreinte avant / après, motif) et son chemin complet ajouté par une extension AVANT son commit. Attendu : aucun.
+- **`docs/preuves/D366/outillage/`**, **`docs/preuves/D366/rouges/`**, **`docs/preuves/D366/construction/`**, **`docs/preuves/D366/neutralisation/`**, **`docs/preuves/D366/portes/`**, **`docs/preuves/D366/outils/`**, les audits de secrets et leurs tris au-delà du premier, **`docs/preuves/D366/corrections-tests-apres-rouges.txt`** : **condition** — ils existent quand la mesure qui les produit a eu lieu ; les noms exacts se relèvent à l'écriture et la table est étendue AVANT leur commit. Journaux **masqués** : les jetons par `docs/preuves/D355/neutralisation/masquer-jetons.py`, le nom d'utilisateur par `docs/preuves/D360/masquage/masquer-utilisateur.py`, rejoués tels quels (via `docs/preuves/D361/outils/verser-pieces.py`).
+- **`docs/preuves/D366/intermittence/`** : **condition** — l'intermittence d'amorçage des tests d'intégration (D355) revient ; la trace complète de la première occurrence est versée.
+
+## D. Ce que cette table NE déclare PAS
+
+- **`packages/types/`, `packages/ui/`, `apps/client/`, `apps/pro/`, toute migration, `apps/api/prisma/`** : interdits (R-4 : aucune migration, aucun contrat neuf) ou non prévus. Une ligne de CODE de `packages/api-client` : interdite.
+- **L36-4e** (candidat du rang 69), **L36-3c** (dont ME-15), **la phrase de « Ma salle » sur les réservations confirmées** (elle attend le geste 10 de Ko, D365), **les couleurs de la légende**, **le mode lecture de la fiche de salle**, **`r62`** (PIN = port, comme défaut de spec), **le masquage du nom d'utilisateur dans les sorties d'audit**, **la durée des audits** (R-7).
+- **La base de développement de Ko**, tout fichier `.env`.
+
+## Extensions de la table
+
+**Extension 1** (04/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. La sortie du script de correction des six contrôles (R-6), qui part dans le MÊME commit que la correction.
+
+```
+docs/preuves/D366/outillage/sortie-borner.txt
+```
+
+**Extension 2** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des six campagnes rejouées en entier après R-6 (`HEAD` `cfd8cfb`, arbre propre à chaque départ et arrivée, sur secteur) : le pilote, son index (état machine et arbre avant et après chaque campagne), les six journaux masqués et les empreintes de tous les harnais avant et après.
+
+```
+docs/preuves/D366/outillage/campagnes-r6/jouer-campagnes-r6.sh
+docs/preuves/D366/outillage/campagnes-r6/_index.txt
+docs/preuves/D366/outillage/campagnes-r6/r61-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r62-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r63-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r64-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r66-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/r67-int-e2e.txt
+docs/preuves/D366/outillage/campagnes-r6/empreintes-harnais-avant.txt
+docs/preuves/D366/outillage/campagnes-r6/empreintes-harnais-apres.txt
+```
+
+**Extension 3** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des rouges contre le code d'avant : les deux scripts (jeu et lecture), les quatre sorties masquées, leur classement et la lecture.
+
+```
+docs/preuves/D366/rouges/jouer-rouges.py
+docs/preuves/D366/rouges/lire-rouges.py
+docs/preuves/D366/rouges/avant-api.txt
+docs/preuves/D366/rouges/avant-int.txt
+docs/preuves/D366/rouges/avant-existants.txt
+docs/preuves/D366/rouges/avant-e2e.txt
+docs/preuves/D366/rouges/lecture-rouges.txt
+docs/preuves/D366/rouges/lecture-des-rouges.md
+```
+
+**Extension 4** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) La spec `e2e/specs/r68-accepter-heure-ecran.e2e.ts` corrigée APRÈS ses rouges (la relecture de la liste efface le message d'un refus, LD-13) : la note de correction, les rouges de la spec corrigée contre le code d'avant et leur lecture, les passes avec le code avant et après la correction, la trace réseau, la copie d'écran (données de la base jetable) et les deux petits scripts. (b) Les deux fichiers CONDITIONNELS dont le commentaire devenait inexact existent : `apps/api/src/venues/availability-blocks.controller.ts` et `apps/api/src/venues/booking-locks.types.ts` (commentaire et description d'API seulement, aucun contrat).
+
+```
+apps/api/src/venues/availability-blocks.controller.ts
+apps/api/src/venues/booking-locks.types.ts
+docs/preuves/D366/corrections-tests-apres-rouges.txt
+docs/preuves/D366/rouges/avant-corrige-e2e.txt
+docs/preuves/D366/rouges/lecture-rouges-corrige.txt
+docs/preuves/D366/construction/apres-code-avant-correction-e2e.txt
+docs/preuves/D366/construction/apres-code-corrige-e2e.txt
+docs/preuves/D366/construction/e1-trace-reseau.txt
+docs/preuves/D366/construction/e1-ecran-apres-refus.png
+docs/preuves/D366/construction/lire-trace.py
+docs/preuves/D366/construction/corriger-r68.py
+```
+
+**Extension 5** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. La construction de `neutralisation/neutralize-r68.py` : l'assembleur (copie du lecteur et de la boucle de `r67`, contrôle R-4 borné à la plage close `28dfc0e..c133bcd`), son en-tête, ses cibles, le script qui y pose les titres relevés et la sortie de la découverte (masquée).
+
+```
+docs/preuves/D366/neutralisation/construction/assembler-r68.py
+docs/preuves/D366/neutralisation/construction/r68-entete.py
+docs/preuves/D366/neutralisation/construction/r68-cibles.py
+docs/preuves/D366/neutralisation/construction/titres-r68.py
+docs/preuves/D366/neutralisation/construction/decouverte.txt
+```
+
+**Extension 6** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) Les campagnes DÉSIGNÉES par `lancer-touchees.py 28dfc0e` sur `3b9de5b` (5 sur 82 : `r67`, `r68`, `rang23`, `s9`, `solid-s5b`), déclarées dès leur désignation. (b) `neutralisation/neutralize-r67.py` : TROIS cibles de la pose ont perdu leur ancre (`verifier-mutations` : 25 posées, 3 NON posées — `P-1`, `P-4`, `X-2`), attendu par la lecture adverse (LA-16, qui n'en annonçait qu'une). AVANT : `APPEL_POSE = "blockCloses(block, { startMs: booking.startsAt.getTime(), endMs: booking.endsAt.getTime() })"`, et `P-4` remplace par `blockCloses({ startMs: …, endMs: … }, block)`. APRÈS : `APPEL_POSE = "blockCloses(block, judgedWindow(booking, bookingMode))"`, et `P-4` remplace par `blockCloses(judgedWindow(booking, bookingMode), block)` — les mêmes mutations (la règle d'avant ; la réservation jugée comme si elle était le blocage), titres et mesures inchangés. `r67` est rejouée EN ENTIER (`--int --e2e`). (c) Les pièces des campagnes après le code.
+
+```
+neutralisation/neutralize-rang23.py
+neutralisation/neutralize-s9.py
+neutralisation/neutralize-solid-s5b.py
+neutralisation/neutralize-r67.py
+docs/preuves/D366/neutralisation/construction/corriger-r67.py
+docs/preuves/D366/neutralisation/construction/verifier-r67.txt
+```
+
+**Extension 7** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. DÉFAUT D'INSTRUMENT : le premier lancement de `neutralize-r68.py --int --e2e` (04:21:58, `b00ca66`) s'est arrêté après 1 s, AVANT toute mutation (`NameError: A_DECOUVRIR`) — `titres-r68.py` avait retiré la constante que le cadre relit en mode verdict ; la découverte ne passe pas par cette ligne. Corrigé : la constante rendue dans les cibles, le harnais réassemblé (plage inchangée `28dfc0e..c133bcd`), un contrôle statique des noms jamais définis (calibré : la constante retirée est vue). La campagne se rejoue EN ENTIER. Le harnais et sa pièce `r68-cibles.py` se corrigent ensemble (D295).
+
+```
+docs/preuves/D366/neutralisation/r68-premier-lancement.txt
+docs/preuves/D366/neutralisation/construction/rendre-a-decouvrir.py
+docs/preuves/D366/neutralisation/construction/noms-libres.py
+docs/preuves/D366/neutralisation/construction/jouer-campagnes-r68.sh
+```
+
+**Extension 8** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des campagnes d'après le code (la reprise de `r68` comprise) et des six portes avec la seconde passe e2e, leurs deux scripts, l'audit de secrets « b » et son tri, et les scripts de la passe D277 et du contrôle de fin de lot.
+
+```
+docs/preuves/D366/neutralisation/_index.txt
+docs/preuves/D366/neutralisation/r67-int-e2e.txt
+docs/preuves/D366/neutralisation/lanceur.txt
+docs/preuves/D366/neutralisation/lanceur/neutralize-rang23.txt
+docs/preuves/D366/neutralisation/lanceur/neutralize-s9.txt
+docs/preuves/D366/neutralisation/lanceur/neutralize-solid-s5b.txt
+docs/preuves/D366/neutralisation/empreintes-harnais-avant.txt
+docs/preuves/D366/neutralisation/empreintes-harnais-apres.txt
+docs/preuves/D366/neutralisation/_index-reprise-r68.txt
+docs/preuves/D366/neutralisation/r68-int-e2e.txt
+docs/preuves/D366/neutralisation/empreintes-harnais-avant-reprise.txt
+docs/preuves/D366/neutralisation/empreintes-harnais-apres-reprise.txt
+docs/preuves/D366/neutralisation/r68-journaux/A-1-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/A-1-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/A-2-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/A-3-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/A-4-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/E-1-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/E-1-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/E-2-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/E-2-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-1-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-1-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-2-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-2-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-3-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-3-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-4-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-5-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/F-5-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/P-1-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/P-1-regle.txt
+docs/preuves/D366/neutralisation/r68-journaux/P-2-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/P-3-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/P-4-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/P-5-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/X-1-e2e-r68.txt
+docs/preuves/D366/neutralisation/r68-journaux/X-2-e2e-r68.txt
+docs/preuves/D366/neutralisation/r68-journaux/prevol-e2e-r68.txt
+docs/preuves/D366/neutralisation/r68-journaux/prevol-int-heure.txt
+docs/preuves/D366/neutralisation/r68-journaux/prevol-regle.txt
+docs/preuves/D366/portes/_index.txt
+docs/preuves/D366/portes/typecheck.txt
+docs/preuves/D366/portes/lint.txt
+docs/preuves/D366/portes/test.txt
+docs/preuves/D366/portes/build.txt
+docs/preuves/D366/portes/test-int.txt
+docs/preuves/D366/portes/test-e2e.txt
+docs/preuves/D366/portes/etat-machine-pendant.txt
+docs/preuves/D366/portes/FIN.txt
+docs/preuves/D366/portes/_index-seconde.txt
+docs/preuves/D366/portes/test-e2e-seconde.txt
+docs/preuves/D366/portes/etat-machine-seconde.txt
+docs/preuves/D366/neutralisation/construction/jouer-portes-r68.sh
+docs/preuves/D366/neutralisation/construction/verser-tout-r68.sh
+docs/preuves/D366/audit-secrets-d366b.txt
+docs/preuves/D366/tri-audit-d366b.txt
+docs/preuves/D366/outils/passe-d277.py
+docs/preuves/D366/outils/controle-fin-de-lot.py
+```
+~~~~
+
 ⛔ **TABLE D'OUVERTURE DU RANG 67 (D365), recopiée à l'IDENTIQUE de `docs/preuves/D365/table-ouverture.md`** (premier commit du lot, `2441a80`, SEUL ; extension 1 `9cf6e9d`, extension 2 `044a8de`, extension 3 `74443bb`, extension 4 `9fd0f4a`, extension 5 `44d49e1`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les cinq extensions) :
 
 ~~~~markdown
@@ -7285,7 +7536,32 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 67 · `[CODE]` **La règle du jour — « bloquer le 13 » ne ferme que les créneaux qui commencent le 13 (dans le serveur, sans migration : un helper pour le calendrier, la pose d'un blocage et l'acceptation ; le panneau du jour du Pro)** ⛔ **CLOS SUR LE CODE LE 04/12/2026 (D365)** *(ouvert le 03/12/2026 : la table d'ouverture seule, la lecture adverse et les modes de défaillance avant l'autorité, les tests et leurs rouges, puis le code ; l'arbitrage de Ko écrit en première écriture d'autorité)*
+## PROCHAIN LOT — rang 68 · `[CODE]` **« Accepter » juge la même heure que l'écran dans une salle « une réservation par jour » (l'acceptation et la pose d'un blocage, une seule fenêtre, sans migration) ; et les campagnes `r61` à `r64`, `r66` et `r67` redeviennent jouables** ⛔ **CLOS SUR LE CODE LE 04/12/2026 (D366)** *(ouvert le 04/12/2026 : la table d'ouverture seule, la lecture adverse avant l'autorité, la mesure, l'outillage, les modes de défaillance, les tests et leurs rouges, puis le code)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 68 (D366, 04/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : « Accepter » refuse maintenant ce que le calendrier montre « Bloqué » pour le créneau demandé — mais le MESSAGE de ce refus s'efface aussitôt** (la liste se relit ; défaut préexistant, au backlog depuis D362, LD-13, mesuré à la trace dans ce lot) : le signe du refus est que la demande reste « En attente ». Le lot n'a ni lu ni écrit la base de développement, ni un `.env`.
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **68 : CLOS SUR LE CODE** — la fenêtre jugée à l'acceptation et à la pose ; R-6 (six harnais) ; `apps/api`, des commentaires dans `packages/api-client` ; **aucune migration, aucune ligne de `packages/types`, de `packages/ui`, d'`apps/client`, d'`apps/pro`, aucun contrat d'API neuf** | ordre des rangs |
+| rang suivant | **« RANG 69 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **L36-4e, la gestion des membres** — **pas arbitré** | ordre des rangs |
+| numéros | **D366 est au registre** ; dernier numéro attribué : **D366** ; décisions de la session : **S-369 à S-374**, à ratifier. Un numéro se prend en LISANT le registre | registre |
+| compteur | POUR MÉMOIRE **QUARANTE-SEPT** (QUARANTE-SIX + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| ce que le lot livre | `judgedWindow` (heures courantes du créneau dans une salle « une réservation par jour ») et `judgedEventDates` ; l'acceptation et la pose qui l'appellent ; les contrôles de périmètre de six harnais bornés à la plage close de leur lot | section D366 |
+| ce que le lot NE livre PAS | le message d'un refus d'« Accepter » (LD-13) ; la gestion des membres (L36-4e, rang 69) ; l'écart écran / « Accepter » entre deux réservations ; la garde au changement de mode d'une salle ; la phrase de « Ma salle » ; ME-15 (L36-3c) | section D366, § 7 |
+| portes | typecheck 0 · lint 0 · test 0 (api 98 / 1 797, pro 84 / 1 361, client 47 / 583, api-client 9 / 82) · build 0 · test:int 0 (67 / 1 053) · test:e2e 0 (131 passés + 1 ignoré), **deux passes vertes de suite** ; sur `ac6e1db`, sur secteur | `docs/preuves/D366/portes/` |
+| campagnes | `neutralize-r68.py --int --e2e` **18 sur 18 mordues**, 0 muette, 0 non mesurée, dont 2 dans le vrai navigateur ; les campagnes touchées toutes mordues : `r67` **28 sur 28** (rejouée en entier, trois ancres de la pose corrigées), `rang23` 12/12, `s9` 6/6, `solid-s5b` 5/5 ; **R-6** `r61` 99/99, `r62` 69/69, `r63` 31/31, `r64` 72/72, `r66` 27/27, `r67` 28/28 | `docs/preuves/D366/neutralisation/`, `outillage/` |
+| rouges | unitaires 9 sur 10, intégration 11 sur 16, e2e 2 sur 2 (spec corrigée après coup, rejouée rouge contre le code d'avant), existants non modifiés verts (22 et 80), **avant le code** | `docs/preuves/D366/rouges/` |
+| la garantie | deux réservations au même moment : toujours refusées par la base (M7 après le code : 409 `BOOKING_SLOT_TAKEN`, trois montages) | `docs/preuves/D366/mesures/` |
+| décisions prises seule | **S-369 à S-374**, à ratifier | section D366, § 4 |
+| écritures sur la machine de Ko | **aucune** ; le poste tenu éveillé par une requête limitée à un processus (S-338), arrêtée et vérifiée arrêtée | section D366, § 5 |
+| gestes de Ko | la soirée du 12 et la nuit du 13 : voir « Bloqué », « Accepter » refusé ; lever, accepter ; le matin ne bloque plus | `docs/preuves/D366/scenarios-ko.md` |
+| ce qui RESTE | (1) le rang 69, à cadrer ; (2) la ratification de S-369 à S-374 et la question de ce rang ; (3) 2 + 6 + 4 + 21 + 13 + 33 clés arabes à relire ; (4) **L36-3c avant toute mise en production du personnel** ; (5) la montée de Node 22 ; (6) ⛔ le fournisseur des fonds de carte et la relecture juridique : BLOQUENT LE LANCEMENT ; (7) ⛔ la MFA et la relecture du rôle en base : BLOQUENT TOUT DÉPLOIEMENT ; (8) les entrées de backlog neuves (« Reports du 04/12/2026 — rang 68 ») | backlog |
+
+## ~~PROCHAIN LOT — rang 67~~ ⛔ *(D366 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 68 » juste au-dessus ; le bloc du rang 67 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **La règle du jour — « bloquer le 13 » ne ferme que les créneaux qui commencent le 13 (dans le serveur, sans migration : un helper pour le calendrier, la pose d'un blocage et l'acceptation ; le panneau du jour du Pro)** ⛔ **CLOS SUR LE CODE LE 04/12/2026 (D365)** *(ouvert le 03/12/2026 : la table d'ouverture seule, la lecture adverse et les modes de défaillance avant l'autorité, les tests et leurs rouges, puis le code ; l'arbitrage de Ko écrit en première écriture d'autorité)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 67 (D365, 04/12/2026) — À LIRE EN PREMIER
 
@@ -11732,6 +12008,68 @@ vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
 
+## Session du 04/12/2026 — D366 · rang 68 CLOS SUR LE CODE, lot de CODE : « Accepter » juge la même heure que l'écran dans une salle « une réservation par jour » ; et les campagnes r61 à r64, r66 et r67 redeviennent jouables
+
+⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Tous les chiffres sont ceux des pièces versées : `docs/preuves/D366/`.
+
+### 1. Ce que le lot livre
+
+Dans `apps/api` (trois fichiers de code, deux fichiers de commentaires), des commentaires dans `packages/api-client`, leurs tests, une spec e2e, des harnais ; **aucune migration, aucune ligne de `packages/types`, de `packages/ui`, d'`apps/client`, d'`apps/pro`, aucun contrat d'API neuf, aucune borne stockée changée** (contrôle de périmètre du harnais, « R-4 »).
+
+- **La fenêtre jugée** (`booking-window.ts`, module pur, `judgedWindow`) : dans une salle « une réservation par jour » et une réservation qui porte un créneau, les **heures courantes** de ce créneau au jour de l'événement (`event_date`, lu en UTC) ; sinon (salle à plusieurs réservations, ou réservation sans créneau) les bornes stockées. Le mode **actuel** de la salle décide, comme à l'écran.
+- **L'acceptation** (`booking-locks.prisma.ts`, sous le verrou de salle) lit le créneau et le mode avec le statut, juge la fenêtre, et **charge les blocages sur cette fenêtre** : une soirée qui finit après minuit atteint le lendemain, que la journée stockée n'atteignait pas. Même ordre des refus, même `EXCLUDE`.
+- **La pose d'un blocage** (`availability-blocks.service.ts`) juge chaque réservation sur la même fenêtre ; son pré-filtre charge les réservations dont les bornes stockées recouvrent le blocage **ou** dont le jour d'événement peut l'atteindre (`judgedEventDates`, jusqu'à 48 h avant : le plafond d'un créneau), et les juge **toutes**.
+- **R-6** : les contrôles de périmètre de `neutralize-r61.py`, `r62`, `r63`, `r64`, `r66` et `r67` comparent la **plage close** de leur lot (`git diff <départ> <clôture>`), refusent une plage vide, et ne comparent plus l'arbre d'aujourd'hui. Rejouées **en entier** après la correction : **99/99, 69/69, 31/31, 72/72, 27/27, 28/28**, toutes mordues, 0 muette, 0 non mesurée.
+
+### 2. La lecture adverse et les modes de défaillance
+
+`lecture-adverse/lecture-adverse.md`, **LA-1 à LA-21** (avant tout `.md` d'autorité, commit `3619525`) : aucun écart à la reprise, aucun besoin d'une migration ni d'un contrat ; **LA-5** une salle « une réservation par jour » à deux créneaux actifs n'est possible que par un changement de mode, sans garde ; **LA-6/LA-7** les pré-filtres de l'acceptation et de la pose ne chargeaient jamais le blocage de la nuit ni la soirée qui franchit minuit ; **LA-11** aucune route ne crée une réservation sans créneau ; **LA-13** un créneau ou un mode modifié pendant une acceptation n'est pas sérialisé ; **LA-14** entre deux réservations, l'écran et « Accepter » divergent (hors lot) ; **LA-16** une ancre de `r67` périmerait. `modes-de-defaillance.md` : **MD-1 à MD-21**, écrits après la mesure et avant les rouges.
+
+### 3. Ce qui est MESURÉ
+
+- **R-1, AVANT le code** (`mesures/sortie-mesure-avant.txt`, routes existantes et lectures SQL de la base jetable, trois montages) : une demande d'une telle salle porte son créneau « Soirée » (heures 1200 → 1560) mais ses bornes stockées sont la journée `D 00:00 → D+1 00:00` d'Alger (conversion d'un devis et demande du client) ; **le défaut lu est confirmé dans les deux montages** — blocage `[D+1 00:00, 02:00)` : soirée « Bloqué », « Accepter » **201** ; blocage `[D 08:00, 09:00)` : aucun créneau « Bloqué », « Accepter » **409 `BOOKING_BLOCKED_PERIOD`** ; la **pose** a le même défaut dans les deux sens (nuit admise sur une soirée acceptée, matin refusé) ; M7 tient. Les sept prédictions écrites avant tiennent.
+- **Les rouges, AVANT le code** (`rouges/`, commit `4d48328`) : unitaires **9 `AssertionError` sur 10**, intégration **11 sur 16** (les 5 passés sont les comportements inchangés), e2e **2 sur 2** (assertions web-first) ; existants non modifiés verts (22 et 80). **La spec e2e a été corrigée après coup** (§ 8) et rejouée contre le code d'avant : deux assertions rouges, attendu et reçu lus (commit `c16bfcf`, avant le commit du code `c133bcd`).
+- **Après le code** (`mesures/sortie-mesure-apres.txt`) : la nuit refuse (**409 `BOOKING_BLOCKED_PERIOD`**), le matin passe (**201**) ; la pose de la nuit sur une soirée acceptée est refusée (**409 `AVAILABILITY_BLOCK_CONFLICT`**, la soirée reste « Réservé »), celle du matin admise ; M7 : **409 `BOOKING_SLOT_TAKEN`** dans les trois montages.
+- **La campagne du lot** : `neutralize-r68.py --int --e2e` **18 gardes mordues sur 18**, toutes lues en `AssertionError` (les 2 du navigateur en échec d'assertion Playwright), 0 muette, 0 non mesurée ; titres relevés par la découverte ; `verifier-mutations.py` : 18 posées ; rejouée en entier sur `ac6e1db`.
+- **Les campagnes touchées** : désignées par `lancer-touchees.py` sur `3b9de5b` : **5 sur 82**, toutes mordues : `r67` **28 sur 28** (`--int --e2e`, après correction de ses trois ancres de la pose, extension 6), `rang23` 12/12 (au code de sortie, forme β), `s9` 6/6, `solid-s5b` 5/5, et `r68` ; sur `b00ca66` ; les 82 empreintes de harnais identiques avant et après ; arbre propre à chaque départ et chaque fin.
+- **Les six portes** (pilote de D340, sur `ac6e1db`, sur secteur) : typecheck 0 (17 s) · lint 0 (11 s) · test 0 (113 s : api-client 9 / 82, api 98 / 1 797, client 47 / 583, pro 84 / 1 361) · build 0 (29 s) · test:int 0 (594 s, 67 / 1 053) · test:e2e 0 (392 s, 131 passés + 1 ignoré), tout à la première passe ; **seconde passe e2e verte** (388 s, 131 passés + 1 ignoré, arbre propre) ; 0 échantillon sur batterie sur 38 puis 12.
+- **Audits de secrets** (D298) : « a » (avant le code) 4 alertes nouvelles, des échos de texte, 0 valeur réelle ; « b » (les pièces des campagnes et des portes) 388 alertes nouvelles, toutes expliquées (382 liens de vérification déjà masqués, 2 adresses de module Vite, 3 titres de tests, 1 nom de mesure), et 382 valeurs réelles de la session cherchées dans 109 fichiers : 0 porteur.
+
+### 4. Décisions prises SEULE par la session (S-369 à S-374) — à ratifier ; aucune n'est une parole de Ko
+
+- **S-369 — la fenêtre jugée suit le mode ACTUEL de la salle**, comme l'écran : une salle repassée à « plusieurs réservations » juge ses demandes d'avant sur leur journée stockée. *Pour Ko :* dans ce cas rare, un blocage du matin refuse encore d'accepter une ancienne demande du jour.
+- **S-370 — un créneau déplacé ou désactivé après la demande est jugé sur ses heures d'aujourd'hui** (la demande ne les copie pas). *Pour Ko :* changer les heures d'un créneau change ce qu'« Accepter » refuse pour les demandes déjà reçues.
+- **S-371 — la pose cherche les réservations à juger par leurs bornes stockées ou par leur jour d'événement** (jusqu'à 48 h avant le blocage). *Pour Ko :* rien à l'écran.
+- **S-372 — la spec navigateur lit le refus sur la réponse d'« Accepter »**, pas sur un message que l'écran efface ; ce défaut (LD-13) n'est pas corrigé ici, il est hors périmètre. *Pour Ko :* au geste 7, la demande reste « En attente » sans message durable.
+- **S-373 — le contrôle de périmètre de `neutralize-r68.py` naît borné** à la plage départ → commit du code (`28dfc0e..c133bcd`). *Pour Ko :* rien ; sa campagne restera jouable après les lots suivants.
+- **S-374 — la description d'API de la pose et un commentaire de type sont mis à jour** en plus des deux commentaires du client d'API : ils décrivaient l'ancienne règle. *Pour Ko :* rien à l'écran.
+
+### 5. Ce que le lot a écrit sur la machine de Ko (règle de D337)
+
+**La base de développement : aucune lecture, aucune écriture.** Aucun `.env` lu ni modifié. Aucune migration. `test:int` sur `zwadj_test`, l'e2e et les mesures sur `zwadj_e2e`, jetables. Le rejeu rouge de la spec corrigée a mis les sept fichiers de code de côté par `git stash` puis les a remis (empreintes identiques, aucun stash restant). **Le poste a été tenu éveillé** (S-338) par la requête LIMITÉE À UN PROCESSUS de `docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1`, rejouée telle quelle, arrêtée et vérifiée arrêtée à la fin (`controle-fin-de-lot.txt`) ; aucun réglage d'alimentation modifié.
+
+### 6. Les gestes de Ko
+
+`docs/preuves/D366/scenarios-ko.md` : une salle « une réservation par jour » avec une soirée qui finit après minuit ; fermer le 13 de 00:00 à 02:00 ; voir la soirée du 12 « Bloqué » et « Accepter » refuser une demande du 12 (elle reste « En attente ») ; lever ce blocage, accepter ; le matin ne bloque plus.
+
+### 7. Ce qui n'est PAS tenu — écrit pour ne pas se lire comme tenu
+
+(1) **le message d'un « Accepter » refusé s'efface aussitôt** (LD-13, `apps/pro`, préexistant, mesuré à la trace) ; (2) une salle « une réservation par jour » à deux créneaux actifs reste possible par le changement de mode, sans garde (LA-5) ; (3) entre deux réservations, l'écran montre la soirée de la veille « Réservé » à cause de la réservation du lendemain alors qu'« Accepter » la veille est admis (LA-14, mesuré, O1) ; (4) un créneau ou le mode modifié PENDANT une acceptation n'est pas sérialisé (LA-13) ; (5) un blocage à des heures peut désormais coexister avec une réservation acceptée dont la journée stockée le contient (le matin d'une soirée) : voulu (R-2) ; (6) la phrase de « Ma salle » sur les réservations confirmées attend le geste 10 de D365 ; (7) aucun regard humain sur les écrans ; (8) ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
+
+### 8. Écarts de cette session, écrits
+
+- **La spec e2e du lot, corrigée APRÈS ses rouges** (`corrections-tests-apres-rouges.txt`) : elle attendait le message du refus, que la relecture de la liste efface (409 puis relecture 35 ms après, à la trace) ; elle lit maintenant la réponse du serveur ; rejouée rouge contre le code d'avant (E-1 : 201 reçu ; E-2 : 409 reçu), verte avec le code. Les gestes de Ko le disent.
+- **Le premier lancement de `neutralize-r68.py` s'est arrêté après 1 s, AVANT toute mutation** (`NameError` : mon script de titrage avait retiré une constante que la boucle relit en mode verdict ; la découverte ne passe pas par là). Corrigé, contrôle statique des noms ajouté à la construction, campagne rejouée **en entier** sur `ac6e1db` ; les autres campagnes avaient été jouées sur `b00ca66`, entre les deux seuls le harnais et des pièces diffèrent.
+- **La lecture adverse annonçait une ancre périmée dans `r67` ; il y en avait trois** (`P-1`, `P-4`, `X-2`, la même chaîne).
+- **Un test d'intégration rougissait avant le code pour une autre raison que son titre** (« deux réservations restent exclusives » : la pose d'un blocage du matin était refusée) ; écrit à la lecture des rouges.
+- **Une ligne `ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL … nest start`** à l'extinction de la mesure d'avant, après toutes ses assertions ; non reproduite à la mesure d'après ; cause non établie.
+- **La sortie de l'audit « a » recopie le nom d'utilisateur du poste** sur 68 lignes tirées de pièces anciennes (même écart qu'à D360 → D365 ; hors lot, R-7).
+- **La première passe D277 de clôture avait une calibration manquée** (le motif absent « D999 » trouvé deux fois dans le journal) et un motif à zéro (une phrase en minuscules) : corrigés et rejouée avant toute écriture.
+
+### 9. Phrases périmées par ce lot (annotées, pas réécrites — la passe D277 dans les deux sens : `docs/preuves/D366/passe-d277.txt`)
+
+**Sens 1, ce que le lot rend FAUX** : « RANG 68 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-362 à S-368, à ratifier » ; « un blocage à des heures juge différemment à l'écran et à « Accepter » dans une salle « une réservation par jour » » ; « les commentaires de `packages/api-client` décrivent encore l'ancienne règle » ; « les contrôles de périmètre de `r61` à `r64`, `r66` et `r67` portent encore la forme ancienne » ; les entrées de backlog correspondantes ; « L36-4e, candidat du rang 68 ». **Sens 2, ce que le lot rend PERMIS** : les six campagnes se rejouent après un lot qui touche `apps/api` ; L36-4e, candidat du rang 69, pas arbitré. ⚠ **Laissées telles quelles, avec leur motif** : les consignes adoptées ; les copies des tables d'ouverture ; les blocs d'état des rangs déjà barrés par leur titre ; les sections datées et les pièces d'avant.
+
 ## Session des 03 et 04/12/2026 — D365 · rang 67 CLOS SUR LE CODE, lot de CODE : « bloquer le 13 » ne ferme que les créneaux qui commencent le 13 (la règle du jour, dans le serveur, sans migration)
 
 ⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Tous les chiffres sont ceux des pièces versées : `docs/preuves/D365/`.
@@ -11742,7 +12080,7 @@ Dans `apps/api` et `apps/pro` (leurs tests, une spec e2e, des harnais) ; **aucun
 
 - **La forme d'une journée entière** (`availability-time.ts`, `isCivilMidnight`) : début ET fin à minuit **d'Alger** (R-3, D51). Le stockage a été MESURÉ avant d'écrire : « D+1 00:00 » d'Alger se stocke « D 23:00 UTC ».
 - **UNE règle, UN helper** (`availability-engine.ts`, `blockCloses(blocage, plage)`) : une journée entière ferme ce qui **COMMENCE** dans `[début, fin[` ; un blocage à des heures garde le recouvrement, comme avant.
-- **Les trois endroits l'appellent** : le moteur (calendrier public, calendrier pro, « libre ce jour-là » de la liste publique), la pose d'un blocage (`availability-blocks.service.ts`) et l'acceptation d'une demande (`booking-locks.prisma.ts`). La requête par recouvrement reste un pré-filtre ; **la pose et l'acceptation jugent TOUS les candidats**. La description OpenAPI du 409 dit la nouvelle règle.
+- **Les trois endroits l'appellent** : le moteur (calendrier public, calendrier pro, « libre ce jour-là » de la liste publique), la pose d'un blocage (`availability-blocks.service.ts`) et l'acceptation d'une demande (`booking-locks.prisma.ts`). La requête par recouvrement reste un pré-filtre ; **la pose et l'acceptation jugent TOUS les candidats**. ⛔ *(D366 : l'acceptation charge désormais les blocages sur la fenêtre jugée, et la pose charge aussi les réservations par jour d'événement ; « jugent TOUS les candidats » reste vrai.)* La description OpenAPI du 409 dit la nouvelle règle.
 - **Le panneau du jour du Pro** (`block-time.ts`) : la journée entière du lendemain n'est plus listée sous la veille ; un blocage à des heures qui ferme la soirée reste listé, avec son « Débloquer ».
 - **Les journées déjà bloquées sont réinterprétées aussitôt** (la règle se juge à la lecture ; aucune écriture, aucune reprise).
 
@@ -11780,7 +12118,7 @@ Dans `apps/api` et `apps/pro` (leurs tests, une spec e2e, des harnais) ; **aucun
 
 ### 7. Ce qui n'est PAS tenu — écrit pour ne pas se lire comme tenu
 
-(1) dans une salle « une réservation par jour », **un blocage à des heures juge différemment à l'écran et à l'acceptation** (préexistant, LU au code, non mesuré, non corrigé : backlog) ; (2) un blocage « à des heures » de 00:00 à 00:00 est lu comme des journées (S-365) ; (3) un blocage écrit hors de l'API avec des secondes serait jugé « à des heures » (LA-9 ; aucun écran ne peut le faire) ; (4) les commentaires de `packages/api-client` décrivent encore l'ancienne règle (hors périmètre) ; (5) la phrase de « Ma salle » (S-367) ; (6) les contrôles de périmètre de `neutralize-r61.py`, `r62`, `r63`, `r64` et `r66` **arrêtent ces campagnes avant toute mesure** depuis ce lot (mesuré : le contrôle joué seul sur `0ac478f` rend 7 fichiers interdits pour chacun, `docs/preuves/D365/neutralisation/controles-perimetre.txt`) ; celui de `r67` aura le même défaut dès qu'un lot touchera son périmètre (backlog) ; (7) aucun regard humain sur les écrans ni sur le site client ; (8) ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
+(1) dans une salle « une réservation par jour », **un blocage à des heures juge différemment à l'écran et à l'acceptation** (préexistant, LU au code, non mesuré, non corrigé : backlog) ⛔ *(D366 : **PÉRIMÉ** — mesuré puis corrigé au rang 68 : « Accepter » juge les heures du créneau, comme l'écran.)* ; (2) un blocage « à des heures » de 00:00 à 00:00 est lu comme des journées (S-365) ; (3) un blocage écrit hors de l'API avec des secondes serait jugé « à des heures » (LA-9 ; aucun écran ne peut le faire) ; (4) les commentaires de `packages/api-client` décrivent encore l'ancienne règle (hors périmètre) ⛔ *(D366 : **PÉRIMÉ** — mis à jour au rang 68.)* ; (5) la phrase de « Ma salle » (S-367) ; (6) les contrôles de périmètre de `neutralize-r61.py`, `r62`, `r63`, `r64` et `r66` **arrêtent ces campagnes avant toute mesure** depuis ce lot (mesuré : le contrôle joué seul sur `0ac478f` rend 7 fichiers interdits pour chacun, `docs/preuves/D365/neutralisation/controles-perimetre.txt`) ; celui de `r67` aura le même défaut dès qu'un lot touchera son périmètre (backlog) ⛔ *(D366 : **PÉRIMÉ** — les six, `r67` compris, sont bornés à la plage close de leur lot et rejoués en entier.)* ; (7) aucun regard humain sur les écrans ni sur le site client ; (8) ⛔ la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement (D321).
 
 ### 8. Écarts de cette session, écrits
 
@@ -33390,4 +33728,5 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D362 | A | D362 — rang 64 ARBITRÉ PAR KO le 30/11/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 64 — L36-4d : CE QU'UN EMPLOYÉ VOIT À L'ÉCRAN (LES CAPACITÉS) », verbatim : `docs/preuves/D362/consigne.md`) et **CLOS SUR LE CODE le 01/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-DEUX → QUARANTE-TROIS ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans `apps/pro`, une seule table « entrée ou action → capacité, mode » lue par `peut()`, un employé ne voit pas ce qu'il ne peut pas utiliser (Q2 (a)), l'adresse d'un écran fermé montre un refus sans monter la page, le rôle retenu sous le verrou, un 403 de capacité se lit comme un refus**, 4 clés FR et AR ; **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** ; le relevé des écritures versé avant le code (47 méthodes, 0 sans capacité serveur) ; les rouges ont précédé le premier commit de code (`133fe5b` avant `2a1474e`) ; deux corrections de tests après leurs rouges, déclarées ; S-333 à S-338 ratifiées par adoption, et la réponse de Ko sur le poste éveillé ; décisions de la session **S-339 à S-345**, à ratifier ; 72 sur 72 mordues, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 27 campagnes touchées toutes mordues (`r62` au rejeu : `staff-lock.test.tsx` instable sous charge, avant comme après le lot, non corrigé) ; les six portes à 0 dès la première passe (pro 81 / 1 273, intégration 65 / 1 017, e2e 121 passés + 1 ignoré, deux passes vertes de suite) ; `neutralize-r64.py` 72 sur 72 ; **rang suivant : « RANG 65 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4e) ; ⛔ **un employé ne consulte plus la fiche de sa salle ni ne bloque une date** ⛔ *(D363 : « ni ne bloque une date » est PÉRIMÉ — rang 65 ; annoté, pas réécrit)* ; ⚠ les 4 clés arabes neuves ne sont relues par personne ; le scénario d se jouera au lot e ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D362/`, section D362. |
 | D363 | A | D363 — rang 65 ARBITRÉ PAR KO le 01/12/2026 (adoption, en collant le message, de la consigne du relecteur « RANG 65 — L'EMPLOYÉ RETROUVE LE BLOCAGE DES DATES : « BLOQUER CETTE DATE » DEPUIS LE CALENDRIER », verbatim : `docs/preuves/D363/consigne.md`) et **CLOS SUR LE CODE le 01/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-TROIS → QUARANTE-QUATRE ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans `apps/pro`, le Calendrier offre « Bloquer cette date » et « Débloquer » au Manager ET à l'employé, par le MÊME crochet que « Ma salle » (extrait sans changer son comportement), les mêmes routes, la même charge utile, les mêmes refus lus comme des refus ; le geste suit les deux lignes de la table des capacités qui existaient déjà ; il n'existe que sur l'écran « Calendrier » ; le statut « Bloqué » vient du serveur, relu après chaque blocage, le jour choisi gardé**, six textes FR et AR ; **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** ; les rouges ont précédé le premier commit de code (`8ef79fe` avant `510d9a9`) ; S-339 à S-345 ratifiées par adoption ; décisions de la session **S-346 à S-356**, à ratifier ; **57 sur 57 mordues**, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 9 campagnes touchées toutes mordues ; les six portes à 0 dès la première passe (pro 83 / 1 327, intégration 65 / 1 017, e2e 125 passés + 1 ignoré), seconde passe e2e rouge HORS LOT (`r62` : un PIN tiré au hasard égal au port 5273), passes 3 et 4 vertes de suite ; **rang suivant : « RANG 66 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : L36-4e) ; ⚠ **mesuré dans un navigateur : bloquer une date ferme aussi la soirée de la veille quand elle finit après minuit, et une soirée acceptée qui finit après minuit refuse le blocage du lendemain (comportement de l'API, non changé : la question à Ko)** ; ⚠ les 6 textes arabes ne sont relus par personne ; la faisabilité du masquage du nom d'utilisateur dans les sorties d'audit est mesurée (oui, à condition de re-sceller) ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D363/`, section D363. ⛔ *(D364 : la question à Ko sur l'effet de minuit est RÉPONDUE — la règle du jour, mesurée, pas codée ; le rang suivant est arbitré et clos. Annoté, pas réécrit.)* ⛔ *(D365 : l'effet de minuit est corrigé au rang 67. Annoté.)* |
 | D364 | A | D364 — rang 66 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 66 — CE QU'UNE CASE DU CALENDRIER MONTRE : CHAQUE CRÉNEAU, PAS SEULEMENT « LE PIRE » », verbatim : `docs/preuves/D364/consigne.md`) et **CLOS SUR LE CODE le 03/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-QUATRE → QUARANTE-CINQ ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans `apps/pro`, chaque case de la grille du mois porte une marque par créneau, à l'état du serveur et aux couleurs de la légende, la case colorée seulement quand tous ses créneaux ont le même état, et un texte pour lecteur d'écran nomme chaque créneau et son état**, deux clés FR et AR ; **aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, aucun contrat d'API neuf** ; **la mesure, sans code, de la règle « une journée = ses créneaux qui commencent ce jour-là »** (réponse de Ko à la question de D363 : OUI) : sept prédictions tenues, recommandation dans le serveur sans migration (`docs/preuves/D364/regle-du-jour.md`) ; les rouges ont précédé le premier commit de code (`b6255ad` avant `21d521a`) ; S-346 à S-356 ratifiées par adoption ; décisions de la session **S-357 à S-361**, à ratifier ; **27 sur 27 mordues**, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 15 campagnes sur 80 touchées, toutes mordues ; les six portes à 0 dès la première passe (pro 84 / 1 358, intégration 65 / 1 017, e2e 127 passés + 1 ignoré), seconde passe e2e verte ; **rang suivant : « RANG 67 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat : la règle du jour ; L36-4e au rang 68) ; ⚠ la règle n'est PAS codée ; les couleurs de la légende sont très pâles ; les 2 textes arabes ne sont relus par personne ; ⛔ la MFA et la relecture du rôle en base bloquent toujours tout déploiement (D321) ; `docs/preuves/D364/`, section D364. ⛔ *(D365 : « la règle n'est PAS codée » est PÉRIMÉ — codée au rang 67 ; S-357 à S-361 ratifiées par adoption. Annoté, pas réécrit.)* |
-| D365 | A | D365 — rang 67 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 67 — « BLOQUER LE 13 » NE FERME QUE LES CRÉNEAUX QUI COMMENCENT LE 13 (la règle du jour, dans le serveur, sans migration) », verbatim : `docs/preuves/D365/consigne.md`) et **CLOS SUR LE CODE le 04/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-CINQ → QUARANTE-SIX ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **un blocage de journées entières (00:00 → 00:00, heure d'Alger) ferme ce qui COMMENCE ces jours-là, un blocage à des heures garde le recouvrement ; UN helper (`blockCloses`) pour le calendrier, la pose d'un blocage et l'acceptation, qui jugent tous les candidats ; le panneau du jour du Pro ne liste plus la journée du lendemain ; les blocages déjà en base réinterprétés ; la garantie entre deux réservations inchangée** ; **aucune migration, aucune ligne de `packages/api-client`, de `packages/types`, de `packages/ui`, d'`apps/client`, aucun contrat d'API neuf** ; méthode renforcée sous la pause : modes de défaillance puis rouges avant le code (`a78f135` avant `cdaf846`) ; S-357 à S-361 ratifiées par adoption ; décisions de la session **S-362 à S-368**, à ratifier ; `neutralize-r67.py` **28 sur 28 mordues**, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 6 campagnes sur 81 touchées, toutes mordues (`neutralize-r65.py` : son contrôle de périmètre borné à la plage du rang 65) ; six portes à 0 dès la première passe (api 97 / 1 787, pro 84 / 1 361, client 47 / 583, intégration 66 / 1 037, e2e 129 passés + 1 ignoré, deux passes vertes de suite) ; écart : la découverte du harnais a tourné sur batterie (elle ne rend aucun verdict) | `ZWADJ_CONTINUITE.md`, section D365 |
+| D365 | A | D365 — rang 67 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 67 — « BLOQUER LE 13 » NE FERME QUE LES CRÉNEAUX QUI COMMENCENT LE 13 (la règle du jour, dans le serveur, sans migration) », verbatim : `docs/preuves/D365/consigne.md`) et **CLOS SUR LE CODE le 04/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-CINQ → QUARANTE-SIX ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **un blocage de journées entières (00:00 → 00:00, heure d'Alger) ferme ce qui COMMENCE ces jours-là, un blocage à des heures garde le recouvrement ; UN helper (`blockCloses`) pour le calendrier, la pose d'un blocage et l'acceptation, qui jugent tous les candidats ; le panneau du jour du Pro ne liste plus la journée du lendemain ; les blocages déjà en base réinterprétés ; la garantie entre deux réservations inchangée** ; **aucune migration, aucune ligne de `packages/api-client`, de `packages/types`, de `packages/ui`, d'`apps/client`, aucun contrat d'API neuf** ; méthode renforcée sous la pause : modes de défaillance puis rouges avant le code (`a78f135` avant `cdaf846`) ; S-357 à S-361 ratifiées par adoption ; décisions de la session **S-362 à S-368**, à ratifier ; `neutralize-r67.py` **28 sur 28 mordues**, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 6 campagnes sur 81 touchées, toutes mordues (`neutralize-r65.py` : son contrôle de périmètre borné à la plage du rang 65) ; six portes à 0 dès la première passe (api 97 / 1 787, pro 84 / 1 361, client 47 / 583, intégration 66 / 1 037, e2e 129 passés + 1 ignoré, deux passes vertes de suite) ; écart : la découverte du harnais a tourné sur batterie (elle ne rend aucun verdict) | `ZWADJ_CONTINUITE.md`, section D365 ⛔ *(D366 : S-362 à S-368 sont RATIFIÉES ; la question de ce rang est RÉPONDUE et le rang 68 est clos. Annoté, pas réécrit.)* |
+| D366 | A | D366 — rang 68 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 68 — « ACCEPTER » JUGE LA MÊME HEURE QUE L'ÉCRAN DANS UNE SALLE « UNE RÉSERVATION PAR JOUR » ; ET LES CAMPAGNES r61 À r64, r66, r67 REDEVIENNENT JOUABLES », verbatim : `docs/preuves/D366/consigne.md`) et **CLOS SUR LE CODE le 04/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-SIX → QUARANTE-SEPT ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans une salle « une réservation par jour », « Accepter » et la pose d'un blocage jugent les heures courantes du créneau demandé, jamais la journée stockée** (`judgedWindow`) ; les contrôles de périmètre de six harnais bornés à la plage close de leur lot ; aucune migration, aucun contrat neuf, bornes stockées et `EXCLUDE` inchangés (M7 : 409 `BOOKING_SLOT_TAKEN`) ; S-369 à S-374 à ratifier ; portes à 0 dès la première passe (api 98 / 1 797, pro 84 / 1 361, client 47 / 583, intégration 67 / 1 053, e2e 131 passés + 1 ignoré, deux passes vertes de suite) ; `neutralize-r68.py` 18 sur 18 ; les six campagnes de R-6 toutes mordues ; écarts : spec e2e corrigée après ses rouges (le message du refus s'efface, LD-13), premier lancement du harnais arrêté avant toute mesure (corrigé, rejoué en entier) | `ZWADJ_CONTINUITE.md`, section D366 |
