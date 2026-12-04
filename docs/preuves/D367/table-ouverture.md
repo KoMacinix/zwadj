@@ -108,3 +108,12 @@ docs/preuves/D367/neutralisation/construction/titres-r69.py
 docs/preuves/D367/neutralisation/construction/decouverte-1.txt
 docs/preuves/D367/neutralisation/construction/decouverte.txt
 ```
+
+**Extension 4** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les campagnes DÉSIGNÉES par `lancer-touchees.py 85425465558e203c89907ae3b302a48b7dd81383 --liste` sur le commit du harnais (4 sur 83 : `r26`, `r42`, `r64`, `r69` ; exactement la prédiction de la règle), déclarées dès leur désignation, avec le pilote qui les joue.
+
+```
+neutralisation/neutralize-r26.py
+neutralisation/neutralize-r42.py
+neutralisation/neutralize-r64.py
+docs/preuves/D367/neutralisation/construction/jouer-campagnes-r69.sh
+```
