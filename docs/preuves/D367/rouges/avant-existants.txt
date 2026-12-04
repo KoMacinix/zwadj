@@ -1,0 +1,54 @@
+# D360 — pièce « rouges avant-existants (D367) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 54 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4907 octets, sha256 10623e85b6da0a66cf6831a27a145bfe2764088840fe0c90860c34c76f7d52f6.
+⛔ PIÈCE MASQUÉE — rouges avant-existants (D367). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4145 octets, sha256 e81c7671e7bebb3d591fd5ef9fe8dea78e1274741e324aa141d9e0bb67f06cd9. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D367 — avant — famille « existants » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/venues/booking-requests-section.test.tsx src/venues/request-scope.test.tsx src/venues/a3-unexpected-responses.test.tsx src/staff/staff-capability-refusal.test.tsx src/staff/staff-capabilities-actions.test.tsx
+# code de sortie : 0 ; durée : 8 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   6c287442ce59b107f78285d9bbbadedf7671537a395cb72e988e4786683e2b83  apps/pro/src/staff/staff-capabilities-actions.test.tsx
+#   6466b914249674adaebfd0b0ca431d570a8a4b1fce197c401f5daf9d4e2ba81a  apps/pro/src/staff/staff-capability-refusal.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   329dc757e5c51cef3452e8c50afa1acba02305d4a310912a4d0e05f7393b143e  apps/pro/src/test-support/staff-doubles.ts
+#   d7a8832c4ba9b8f4cd20d3687ada5756fa05ce9b0d683f93f336988b99e88b4e  apps/pro/src/venues/a3-unexpected-responses.test.tsx
+#   0f2215087655e731d91ffc4c46567ca13abee1f59b6f379f5bdd3c66b8222f60  apps/pro/src/venues/booking-requests-section.test.tsx
+#   70c610de67038d257f36f2dac0a701857f2ad3a9ed7a16a0bfeeafa03f26f55c  apps/pro/src/venues/request-scope.test.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/booking-requests-section.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/venues/a3-unexpected-responses.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-capabilities-actions.test.tsx > « Demandes » et « Réservations » — la vraie table > « Accepter », « Refuser » et « Annuler le rendez-vous »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-capability-refusal.test.tsx > « Ma salle » — refus > changer la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/a3-unexpected-responses.test.tsx (12 tests) 215ms
+ ✓ src/venues/booking-requests-section.test.tsx (11 tests) 236ms
+stdout | src/venues/request-scope.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/request-scope.test.tsx (5 tests) 120ms
+ ✓ src/staff/staff-capabilities-actions.test.tsx (20 tests) 2370ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la vraie table : « Bloquer la date » et « Enregistrer sans bloquer »  358ms
+   ✓ les issues du devis — « Bloquer la date » écrit AUSSI les demandes > la table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste  373ms
+ ✓ src/staff/staff-capability-refusal.test.tsx (32 tests) 4744ms
+   ✓ le catalogue du parcours sur place — refus > les prestations refusées  324ms
+   ✓ le catalogue du parcours sur place — panne > les prestations refusées  331ms
+
+ Test Files  5 passed (5)
+      Tests  80 passed (80)
+   Start at  16:06:19
+   Duration  7.51s (transform 1.01s, setup 678ms, collect 6.77s, tests 7.69s, environment 3.23s, prepare 687ms)
+

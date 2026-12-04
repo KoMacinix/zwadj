@@ -1,0 +1,386 @@
+# D360 — pièce « rouges avant-pro (D367) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 386 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 19250 octets, sha256 0e63bd2f65c5a903f2549e235b467882bc1051c25355c4a9f95e32af19eed9f8.
+⛔ PIÈCE MASQUÉE — rouges avant-pro (D367). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 18493 octets, sha256 0e5b4a9e516806e8031392a83562e089c4fb50545a9da1209eeba8250902e50a. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D367 — avant — famille « pro » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/venues/booking-requests-refusal.test.tsx
+# code de sortie : 1 ; durée : 8 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   329dc757e5c51cef3452e8c50afa1acba02305d4a310912a4d0e05f7393b143e  apps/pro/src/test-support/staff-doubles.ts
+#   7d470fa22e2c058b4fd83602007a9388e27b9db6557f15409276b3f70b89b19f  apps/pro/src/venues/booking-requests-refusal.test.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/booking-requests-refusal.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/venues/booking-requests-refusal.test.tsx (18 tests | 15 failed) 2747ms
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-1 « Accepter » refusé (période bloquée) : le message reste près de la demande APRÈS la relecture 217ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-2 « Accepter » refusé (créneau déjà pris) : le message reste après la relecture 128ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-3 « Refuser » refusé : le message reste après la relecture 140ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-4 « Annuler » refusé sur une date verrouillée : le message reste après la relecture 136ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-5 le message est ANNONCÉ (role=alert), UNE fois, dans la ligne de la demande — pas dans un bandeau de la section 122ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-6 un échec qui n'est pas un refus métier (réseau coupé) reste lui aussi près de la demande après la relecture 125ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-7 le geste suivant sur la demande efface son message AU CLIC, avant la réponse du serveur 124ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-8 un geste RÉUSSI ensuite : le message part, et la relecture ne le ramène pas 126ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-9 un geste sur une AUTRE demande laisse le message de la première 202ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacune LEUR message 205ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste emporte son message : revenue à une relecture suivante, elle revient sans 168ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » (acceptée ailleurs), puis revenue (annulée), revient sans le message d'avant 144ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-12 le message suit la LANGUE de l'écran : passé en arabe après le refus, il se lit en arabe 169ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs) qui porte un message n'est PAS estompée : le message se lit en pleine encre 154ms
+     → expected [] to deeply equal [ Array(1) ]
+   × ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-14 une relecture qui ÉCHOUE n'écrase pas le refus : la panne de lecture dans le bandeau, le refus près de la demande 136ms
+     → expected [] to deeply equal [ Array(1) ]
+   ✓ Rang 69 (D367) — ce qui ne change pas > G-1 le refus de CAPACITÉ (D362) garde son comportement : le bandeau de la section, après la relecture, rien dans la ligne 128ms
+   ✓ Rang 69 (D367) — ce qui ne change pas > G-2 le refus de capacité s'efface au geste suivant, comme avant 199ms
+   ✓ Rang 69 (D367) — ce qui ne change pas > G-3 un geste réussi ne laisse aucun message 122ms
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 3 passed (18)
+   Start at  16:06:12
+   Duration  6.11s (transform 911ms, setup 237ms, collect 1.81s, tests 2.75s, environment 933ms, prepare 145ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/venues/booking-requests-refusal.test.tsx
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-1 « Accepter » refusé (période bloquée) : le message reste près de la demande APRÈS la relecture
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette période est bloquée dans votre calendrier. Levez le blocage pour accepter.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:110:33
+    108|     await arrivee();
+    109|     await geste(client, "Amina", V.accept);
+    110|     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
+       |                                 ^
+    111|   });
+    112| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-2 « Accepter » refusé (créneau déjà pris) : le message reste après la relecture
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette date vient d'être prise pour une autre réservation.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:117:33
+    115|     await arrivee();
+    116|     await geste(client, "Amina", V.accept);
+    117|     expect(messagesDe("Amina")).toEqual([ERREURS.slotTaken]);
+       |                                 ^
+    118|   });
+    119| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-3 « Refuser » refusé : le message reste après la relecture
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette demande a changé d'état entre-temps.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:124:33
+    122|     await arrivee();
+    123|     await geste(client, "Amina", V.decline);
+    124|     expect(messagesDe("Amina")).toEqual([ERREURS.statusConflict]);
+       |                                 ^
+    125|   });
+    126| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-4 « Annuler » refusé sur une date verrouillée : le message reste après la relecture
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette demande a changé d'état entre-temps.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:131:33
+    129|     await arrivee();
+    130|     await geste(client, "Amina", V.cancel);
+    131|     expect(messagesDe("Amina")).toEqual([ERREURS.statusConflict]);
+       |                                 ^
+    132|   });
+    133| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-5 le message est ANNONCÉ (role=alert), UNE fois, dans la ligne de la demande — pas dans un bandeau de la section
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette période est bloquée dans votre calendrier. Levez le blocage pour accepter.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:138:32
+    136|     await arrivee();
+    137|     await geste(client, "Amina", V.accept);
+    138|     expect(toutesLesAlertes()).toEqual([ERREURS.blockedPeriod]);
+       |                                ^
+    139|     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
+    140|     expect(messagesDe("Karim")).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-6 un échec qui n'est pas un refus métier (réseau coupé) reste lui aussi près de la demande après la relecture
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Une erreur est survenue. Réessayez dans un instant.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:147:33
+    145|     await arrivee();
+    146|     await geste(client, "Amina", V.accept);
+    147|     expect(messagesDe("Amina")).toEqual([messages.fr.auth.ui.genericEr…
+       |                                 ^
+    148|   });
+    149| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-7 le geste suivant sur la demande efface son message AU CLIC, avant la réponse du serveur
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette période est bloquée dans votre calendrier. Levez le blocage pour accepter.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:155:33
+    153|     await arrivee();
+    154|     await geste(client, "Amina", V.accept);
+    155|     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
+       |                                 ^
+    156|     cliquer("Amina", V.accept);
+    157|     expect(accept).toHaveBeenCalledTimes(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-8 un geste RÉUSSI ensuite : le message part, et la relecture ne le ramène pas
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette période est bloquée dans votre calendrier. Levez le blocage pour accepter.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:166:33
+    164|     await arrivee();
+    165|     await geste(client, "Amina", V.accept);
+    166|     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
+       |                                 ^
+    167|     await geste(client, "Amina", V.accept);
+    168|     expect(toutesLesAlertes()).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-9 un geste sur une AUTRE demande laisse le message de la première
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette période est bloquée dans votre calendrier. Levez le blocage pour accepter.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:176:33
+    174|     await geste(client, "Amina", V.accept);
+    175|     await geste(client, "Karim", V.decline);
+    176|     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
+       |                                 ^
+    177|     expect(messagesDe("Karim")).toEqual([]);
+    178|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacune LEUR message
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette période est bloquée dans votre calendrier. Levez le blocage pour accepter.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:185:33
+    183|     await geste(client, "Amina", V.accept);
+    184|     await geste(client, "Karim", V.accept);
+    185|     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
+       |                                 ^
+    186|     expect(messagesDe("Karim")).toEqual([ERREURS.slotTaken]);
+    187|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste emporte son message : revenue à une relecture suivante, elle revient sans
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette période est bloquée dans votre calendrier. Levez le blocage pour accepter.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:194:33
+    192|     await arrivee();
+    193|     await geste(client, "Amina", V.accept);
+    194|     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
+       |                                 ^
+    195|     await geste(client, "Karim", V.decline);
+    196|     expect(ligneOuNull("Amina")).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » (acceptée ailleurs), puis revenue (annulée), revient sans le message d'avant
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette demande a changé d'état entre-temps.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:212:33
+    210|     await arrivee();
+    211|     await geste(client, "Amina", V.accept);
+    212|     expect(messagesDe("Amina")).toEqual([ERREURS.statusConflict]);
+       |                                 ^
+    213|     await geste(client, "Karim", V.decline);
+    214|     expect(ligneOuNull("Amina")).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-12 le message suit la LANGUE de l'écran : passé en arabe après le refus, il se lit en arabe
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "هذه الفترة محجوبة في رزنامتك. ارفع الحجب لتتمكن من القبول.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:226:33
+    224|     await act(async () => void (await i18next.changeLanguage("ar")));
+    225|     await laisserPasser();
+    226|     expect(messagesDe("Amina")).toEqual([messages.ar.booking.errors.bl…
+       |                                 ^
+    227|   });
+    228| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs) qui porte un message n'est PAS estompée : le message se lit en pleine encre
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette demande a changé d'état entre-temps.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:235:33
+    233|     expect(ligne("Karim").style.opacity).toBe("0.55");
+    234|     await geste(client, "Amina", V.accept);
+    235|     expect(messagesDe("Amina")).toEqual([ERREURS.statusConflict]);
+       |                                 ^
+    236|     expect(ligne("Amina").style.opacity).toBe("1");
+    237|     expect(ligne("Karim").style.opacity).toBe("0.55");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-14 une relecture qui ÉCHOUE n'écrase pas le refus : la panne de lecture dans le bandeau, le refus près de la demande
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Cette période est bloquée dans votre calendrier. Levez le blocage pour accepter.",
+- ]
++ []
+
+ ❯ src/venues/booking-requests-refusal.test.tsx:245:33
+    243|     await arrivee();
+    244|     await geste(client, "Amina", V.accept);
+    245|     expect(messagesDe("Amina")).toEqual([ERREURS.blockedPeriod]);
+       |                                 ^
+    246|     expect([...toutesLesAlertes()].sort()).toEqual([ERREURS.blockedPer…
+    247|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
