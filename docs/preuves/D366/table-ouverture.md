@@ -156,3 +156,14 @@ docs/preuves/D366/neutralisation/construction/r68-cibles.py
 docs/preuves/D366/neutralisation/construction/titres-r68.py
 docs/preuves/D366/neutralisation/construction/decouverte.txt
 ```
+
+**Extension 6** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) Les campagnes DÉSIGNÉES par `lancer-touchees.py 28dfc0e` sur `3b9de5b` (5 sur 82 : `r67`, `r68`, `rang23`, `s9`, `solid-s5b`), déclarées dès leur désignation. (b) `neutralisation/neutralize-r67.py` : TROIS cibles de la pose ont perdu leur ancre (`verifier-mutations` : 25 posées, 3 NON posées — `P-1`, `P-4`, `X-2`), attendu par la lecture adverse (LA-16, qui n'en annonçait qu'une). AVANT : `APPEL_POSE = "blockCloses(block, { startMs: booking.startsAt.getTime(), endMs: booking.endsAt.getTime() })"`, et `P-4` remplace par `blockCloses({ startMs: …, endMs: … }, block)`. APRÈS : `APPEL_POSE = "blockCloses(block, judgedWindow(booking, bookingMode))"`, et `P-4` remplace par `blockCloses(judgedWindow(booking, bookingMode), block)` — les mêmes mutations (la règle d'avant ; la réservation jugée comme si elle était le blocage), titres et mesures inchangés. `r67` est rejouée EN ENTIER (`--int --e2e`). (c) Les pièces des campagnes après le code.
+
+```
+neutralisation/neutralize-rang23.py
+neutralisation/neutralize-s9.py
+neutralisation/neutralize-solid-s5b.py
+neutralisation/neutralize-r67.py
+docs/preuves/D366/neutralisation/construction/corriger-r67.py
+docs/preuves/D366/neutralisation/construction/verifier-r67.txt
+```
