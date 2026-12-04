@@ -415,6 +415,8 @@ def calibrer() -> bool:
 
 # ── LE CONTRÔLE D'INVARIANCE DE R-2 (« AUCUNE ligne d'apps/api, aucune migration, aucun contrat d'API neuf ») — pas une mutation : une COMPARAISON à l'état de départ du lot.
 SHA_DEPART = "28dc35dc0671e4de187dfdd981b52636907d3f03"
+# ⛔ D365 (rang 67) : le contrôle porte sur la plage CLOSE du rang 65, jamais sur l'arbre d'aujourd'hui — un lot ultérieur a le droit de modifier `apps/api`. Les mutations, elles, se jouent contre le code courant.
+SHA_FIN = "7cb68e6b1ee1a6801b7ef345de7cf6cbd9c62d70"
 PERIMETRE_INTERDIT = ("apps/api/", "packages/api-client/", "packages/types/", "packages/ui/", "apps/pro/src/staff/staff-access.ts")
 
 
@@ -424,7 +426,7 @@ def _interdit(chemin: str) -> bool:
 
 
 def controle_r2() -> bool:
-    """Compare l'arbre d'AUJOURD'HUI à `28dc35d` (`git diff --name-only`, plus les fichiers non suivis) : aucun chemin du périmètre interdit. Calibration à deux bras, en mémoire : un chemin d'`apps/api`
+    """Compare la plage CLOSE du rang 65, `28dc35d..7cb68e6` (`git diff --name-only`) : aucun chemin du périmètre interdit. Calibration à deux bras, en mémoire : un chemin d'`apps/api`
     ou une migration est reconnu interdit, un fichier de `apps/pro` ne l'est pas. Le contrôle imprime ce qu'il a COMPARÉ (le nombre de fichiers examinés) à côté du verdict (D290)."""
     positifs = ["apps/api/src/a.ts", "packages/api-client/src/a.ts", "packages/types/src/a.ts", "packages/ui/src/a.tsx", "apps/api/prisma/migrations/x/migration.sql", "apps/pro/src/staff/staff-access.ts"]
     negatifs = ["apps/pro/src/staff/a.ts", "apps/pro/src/staff/staff-access-view.tsx", "apps/client/src/a.ts", "e2e/specs/a.ts", "packages/i18n/messages/fr.json"]
@@ -432,14 +434,16 @@ def controle_r2() -> bool:
     if not (cal_pos and cal_neg):
         print(f"  contrôle R-1 ✗ calibration manquée (positifs {cal_pos}, négatifs {cal_neg})")
         return False
-    r = subprocess.run(["git", "diff", "--name-only", SHA_DEPART], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    n = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode != 0 or n.returncode != 0:
-        print(f"  contrôle R-1 ✗ `git` a échoué : {(r.stderr or n.stderr).strip()[:200]}")
+    r = subprocess.run(["git", "diff", "--name-only", SHA_DEPART, SHA_FIN], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        print(f"  contrôle R-1 ✗ `git` a échoué : {r.stderr.strip()[:200]}")
         return False
-    fichiers = sorted({l.strip() for l in (r.stdout + "\n" + n.stdout).splitlines() if l.strip()})
+    fichiers = sorted({l.strip() for l in r.stdout.splitlines() if l.strip()})
+    if not fichiers:
+        print("  contrôle R-1 ✗ plage vide : 0 fichier examiné — un contrôle qui ne parcourt rien ne dit rien")
+        return False
     interdits = [f for f in fichiers if _interdit(f)]
-    print(f"  contrôle R-1 {'✓' if not interdits else '✗'} {len(fichiers)} fichier(s) modifié(s) ou nouveau(x) depuis `{SHA_DEPART[:7]}` examiné(s) · {len(interdits)} dans le périmètre interdit (attendu 0) · calibration 2 bras ✓")
+    print(f"  contrôle R-1 {'✓' if not interdits else '✗'} {len(fichiers)} fichier(s) du rang 65 (`{SHA_DEPART[:7]}..{SHA_FIN[:7]}`) examiné(s) · {len(interdits)} dans le périmètre interdit (attendu 0) · calibration 2 bras ✓")
     for f in interdits[:10]:
         print(f"      ✗ {f}")
     return not interdits
@@ -502,7 +506,7 @@ def main() -> int:
         return 2
     if not verifier_arbre("AU DÉPART"):
         return 2
-    print("contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, depuis `28dc35d`) :")
+    print("contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, dans la plage `28dc35d..7cb68e6` du rang 65) :")
     if not controle_r2():
         print("✗ ABANDON : R-1 n'est pas tenu (le lot a touché un fichier interdit) — rien n'est mesuré.")
         return 2
