@@ -96,3 +96,15 @@ docs/preuves/D367/corrections-tests-apres-rouges.txt
 docs/preuves/D367/rouges/avant-corrige-pro.txt
 docs/preuves/D367/rouges/lecture-rouges-corrige.txt
 ```
+
+**Extension 3** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. La construction de `neutralisation/neutralize-r69.py` : l'assembleur (copie du lecteur et de la boucle de `r68`, contrôle R-1 borné à la plage close `8542546..33683d0`), son en-tête, ses cibles avant et après titrage, le script qui y pose les titres relevés et les sorties des deux découvertes (masquées : la première a montré la faiblesse des tests corrigée par l'extension 2).
+
+```
+docs/preuves/D367/neutralisation/construction/assembler-r69.py
+docs/preuves/D367/neutralisation/construction/r69-entete.py
+docs/preuves/D367/neutralisation/construction/r69-cibles.avant-titres.py
+docs/preuves/D367/neutralisation/construction/r69-cibles.py
+docs/preuves/D367/neutralisation/construction/titres-r69.py
+docs/preuves/D367/neutralisation/construction/decouverte-1.txt
+docs/preuves/D367/neutralisation/construction/decouverte.txt
+```
