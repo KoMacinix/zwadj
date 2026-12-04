@@ -1,0 +1,204 @@
+# D360 — pièce « seconde decouverte de neutralize-r69.py, tests durcis (D367) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 204 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 24708 octets, sha256 aabfa7f23f26f3a964730b7b8db7d635dc119aa55521c6e8a2949b3cd6c42a3e.
+⛔ PIÈCE MASQUÉE — seconde decouverte de neutralize-r69.py, tests durcis (D367). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 23914 octets, sha256 2a9b8d7a978ae7c2e33991ccef340c6aacd9d762cd47fac4dfba63f12f48066f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 6b8a71c5047e227675ecfeca1d4122138cb73639709a1ba6a83b2ce50f77c6be  (neutralize-r69.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, d'`apps/client`, de `packages/` ni de migration ; plage close du rang 69) :
+  contrôle R-1 ✓ 17 fichier(s) du rang 69 (`8542546..33683d0`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 13 déclarées · 13 jouées · 0 non jouée(s) (sans --e2e) · 3 mesure(s) distincte(s) · 1 fichier(s) muté(s)
+  pré-vol e2e-r69 : code 0 · ok 2 · x 0
+  pré-vol partition : code 0 · passés 5 · en échec 0
+  pré-vol pro : code 0 · passés 18 · en échec 0
+■ M-1. ⛔ l'échec n'est plus gardé sur la demande : le bandeau, que la relecture efface (le défaut LD-13)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 3 · en échec 15
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-1 « Accepter » refusé (période bloquée) : le message reste près
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-2 « Accepter » refusé (créneau déjà pris) : le message reste ap
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-3 « Refuser » refusé : le message reste après la relecture
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-4 « Annuler » refusé sur une date verrouillée : le message rest
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-5 le message est ANNONCÉ (role=alert), UNE fois, dans la ligne 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-6 un échec qui n'est pas un refus métier (réseau coupé) reste l
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-7 le geste suivant sur la demande efface son message AU CLIC, a
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-8 un geste RÉUSSI ensuite : le message part, et la relecture ne
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-9 un geste sur une AUTRE demande laisse le message de la premiè
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacune LEUR message
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste emporte son message : revenu
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-12 le message suit la LANGUE de l'écran : passé en arabe après 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs) qui porte un message n
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-14 une relecture qui ÉCHOUE n'écrase pas le refus : la panne de
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+■ M-2. ⛔ une relecture de la liste efface de nouveau les messages
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 4 · en échec 14
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-1 « Accepter » refusé (période bloquée) : le message reste près
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-2 « Accepter » refusé (créneau déjà pris) : le message reste ap
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-3 « Refuser » refusé : le message reste après la relecture
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-4 « Annuler » refusé sur une date verrouillée : le message rest
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-5 le message est ANNONCÉ (role=alert), UNE fois, dans la ligne 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-6 un échec qui n'est pas un refus métier (réseau coupé) reste l
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-7 le geste suivant sur la demande efface son message AU CLIC, a
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-8 un geste RÉUSSI ensuite : le message part, et la relecture ne
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-9 un geste sur une AUTRE demande laisse le message de la premiè
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacune LEUR message
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste emporte son message : revenu
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-12 le message suit la LANGUE de l'écran : passé en arabe après 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs) qui porte un message n
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+■ M-3. ⛔ le geste suivant sur la demande n'efface plus son message
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 16 · en échec 2
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-7 le geste suivant sur la demande efface son message AU CLIC, a
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal []
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-8 un geste RÉUSSI ensuite : le message part, et la relecture ne
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal []
+■ M-4. ⛔ un geste efface les messages de TOUTES les demandes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 16 · en échec 2
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-9 un geste sur une AUTRE demande laisse le message de la premiè
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacune LEUR message
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+■ M-5. ⛔ une demande qui quitte la liste n'est plus oubliée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 16 · en échec 2
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste emporte son message : revenu
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal []
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » 
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal []
+■ M-6. ⛔ l'oubli ignore la partition de l'écran (une demande passée à « Réservations » garde son message)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » 
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal []
+■ M-7. ⛔ le message n'est plus annoncé (plus de role=alert)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 3 · en échec 15
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-1 « Accepter » refusé (période bloquée) : le message reste près
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-2 « Accepter » refusé (créneau déjà pris) : le message reste ap
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-3 « Refuser » refusé : le message reste après la relecture
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-4 « Annuler » refusé sur une date verrouillée : le message rest
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-5 le message est ANNONCÉ (role=alert), UNE fois, dans la ligne 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-6 un échec qui n'est pas un refus métier (réseau coupé) reste l
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-7 le geste suivant sur la demande efface son message AU CLIC, a
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-8 un geste RÉUSSI ensuite : le message part, et la relecture ne
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-9 un geste sur une AUTRE demande laisse le message de la premiè
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacune LEUR message
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste emporte son message : revenu
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-12 le message suit la LANGUE de l'écran : passé en arabe après 
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs) qui porte un message n
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-14 une relecture qui ÉCHOUE n'écrase pas le refus : la panne de
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+■ M-8. ⛔ le message ne suit plus la langue de l'écran
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 10 · en échec 8
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-2 « Accepter » refusé (créneau déjà pris) : le message reste ap
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-3 « Refuser » refusé : le message reste après la relecture
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-4 « Annuler » refusé sur une date verrouillée : le message rest
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-6 un échec qui n'est pas un refus métier (réseau coupé) reste l
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-10 deux demandes refusées gardent chacune LEUR message
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » 
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-12 le message suit la LANGUE de l'écran : passé en arabe après 
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs) qui porte un message n
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+■ M-9. ⛔ une ligne estompée garde son message estompé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/venues/booking-requests-refusal.test.tsx > ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-13 une ligne estompée (refusée ailleurs) qui porte un message n
+         ↳ AssertionError: expected '0.55' to be '1' // Object.is equality
+■ M-10. ⛔ le refus de capacité n'est plus reconnu : il part aussi sur la demande
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · ROUGE — passés 16 · en échec 2
+      FAIL  src/venues/booking-requests-refusal.test.tsx > Rang 69 (D367) — ce qui ne change pas > G-1 le refus de CAPACITÉ (D362) garde son comportement : le bandeau de la section, après la relecture, rien
+         ↳ AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+      FAIL  src/venues/booking-requests-refusal.test.tsx > Rang 69 (D367) — ce qui ne change pas > G-2 le refus de capacité s'efface au geste suivant, comme avant
+         ↳ AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+■ P-1. ⛔ la partition « Demandes » / « Réservations » est inversée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [partition] code 1 · ROUGE — passés 1 · en échec 4
+      FAIL  src/venues/request-scope.test.tsx > Partition Demandes / Réservations (UIP-A) > « Demandes » montre tout SAUF les dates verrouillées
+         ↳ TestingLibraryElementError: Unable to find an element with the text: /EnAttente/. This could be because the text is broken up by multiple elements. In
+      FAIL  src/venues/request-scope.test.tsx > Partition Demandes / Réservations (UIP-A) > « Réservations » montre ACCEPTED **et** CONFIRMED — le même ensemble que l'EXCLUDE en base
+         ↳ TestingLibraryElementError: Unable to find an element with the text: /Verrouillee/. This could be because the text is broken up by multiple elements. 
+      FAIL  src/venues/request-scope.test.tsx > Partition Demandes / Réservations (UIP-A) > la partition est ÉTANCHE : aucune ligne n'apparaît des deux côtés, aucune ne disparaît
+         ↳ AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+      FAIL  src/venues/request-scope.test.tsx > Partition Demandes / Réservations (UIP-A) > le filtre porte sur l'AFFICHAGE, jamais sur la requête — UIP-A ne bouge aucun contrat d'API
+         ↳ TestingLibraryElementError: Unable to find an element with the text: /Verrouillee/. This could be because the text is broken up by multiple elements. 
+■ X-1. ⛔ (navigateur) une relecture de la liste efface de nouveau le message
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r69] code 1 · ROUGE — ok 0 · x 2
+■ X-2. ⛔ (navigateur) le geste suivant n'efface plus le message
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r69] code 1 · ROUGE — ok 1 · x 1
+  empreintes : 1 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 13 cible(s) jouée(s) sur 13, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
