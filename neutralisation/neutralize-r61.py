@@ -29,7 +29,7 @@ jamais une morsure. Une garde ne rougit que par une assertion NATIVE (`toBe`, `t
 SOUS-CHAÎNE de son ancre (D325). ⛔ UNE MUTATION ÉQUIVALENTE SE RETIRE PAR ÉCRIT, avec sa mesure, à la place de la cible retirée.
 ⛔ SURVIVRE À UN SIGNAL : sauvegarde sur DISQUE avant toute mutation, restaurée au démarrage suivant.
 ⛔ LES TITRES ATTENDUS SE RELÈVENT, ILS NE S'ÉCRIVENT PAS DE MÉMOIRE : `R61_DECOUVERTE=1` liste, par cible, ce qui rougit.
-⛔ LE CONTRÔLE R-2 (consigne du rang 61) n'est pas une mutation : une COMPARAISON — aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `2441c31`. Il imprime ce
+⛔ LE CONTRÔLE R-2 (consigne du rang 61) n'est pas une mutation : une COMPARAISON — aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage CLOSE `2441c31..56f9f2e` du rang 61 (D366, R-6). Il imprime ce
 qu'il a COMPARÉ à côté de son verdict (D290) et se calibre sur deux bras, en mémoire.
 ⛔ CE QUE CETTE CAMPAGNE NE MESURE PAS (écrit, pas tu) : (1) un VRAI NAVIGATEUR pour les écrans, hors des cibles `--e2e` : les tests d'écran tournent sous jsdom, qui ne calcule ni la mise en page ni les animations ;
 (2) l'ARABE : sa parité est mesurée, sa justesse de traduction ne l'est pas (`docs/preuves/D359/arabe-a-relire.md`) ; (3) le gestionnaire de mots de passe du navigateur et le rendu réel à 360 px (gestes de Ko, `scenarios-ko.md`) ;
@@ -642,6 +642,8 @@ def calibrer() -> bool:
 
 # ── LE CONTRÔLE D'INVARIANCE DE R-2 (« AUCUNE ligne d'apps/api, aucune migration, aucun contrat d'API neuf ») — pas une mutation : une COMPARAISON à l'état de départ du lot.
 SHA_DEPART = "2441c316d446256f27331c85e445e8e22a8385ca"
+# ⛔ D366 (rang 68, R-6) : le contrôle porte sur la plage CLOSE du rang 61, jamais sur l'arbre d'aujourd'hui — un lot ultérieur a le droit de modifier ce que le rang 61 s'interdisait. Les mutations, elles, se jouent contre le code courant.
+SHA_FIN = "56f9f2ef8438e06c24e808aeb10e36a147626f70"
 PERIMETRE_INTERDIT = ("apps/api/", "packages/api-client/", "packages/types/", "packages/ui/")
 
 
@@ -651,7 +653,7 @@ def _interdit(chemin: str) -> bool:
 
 
 def controle_r2() -> bool:
-    """Compare l'arbre d'AUJOURD'HUI à `2441c31` (`git diff --name-only`, plus les fichiers non suivis) : aucun chemin du périmètre interdit. Calibration à deux bras, en mémoire : un chemin d'`apps/api`
+    """Compare la plage CLOSE du rang 61, `2441c31..56f9f2e` (`git diff --name-only`) : aucun chemin du périmètre interdit. Calibration à deux bras, en mémoire : un chemin d'`apps/api`
     ou une migration est reconnu interdit, un fichier de `apps/pro` ne l'est pas. Le contrôle imprime ce qu'il a COMPARÉ (le nombre de fichiers examinés) à côté du verdict (D290)."""
     positifs = ["apps/api/src/a.ts", "packages/api-client/src/a.ts", "packages/types/src/a.ts", "packages/ui/src/a.tsx", "apps/api/prisma/migrations/x/migration.sql"]
     negatifs = ["apps/pro/src/staff/a.ts", "apps/client/src/a.ts", "e2e/specs/a.ts", "packages/i18n/messages/fr.json"]
@@ -659,14 +661,16 @@ def controle_r2() -> bool:
     if not (cal_pos and cal_neg):
         print(f"  contrôle R-2 ✗ calibration manquée (positifs {cal_pos}, négatifs {cal_neg})")
         return False
-    r = subprocess.run(["git", "diff", "--name-only", SHA_DEPART], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    n = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode != 0 or n.returncode != 0:
-        print(f"  contrôle R-2 ✗ `git` a échoué : {(r.stderr or n.stderr).strip()[:200]}")
+    r = subprocess.run(["git", "diff", "--name-only", SHA_DEPART, SHA_FIN], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        print(f"  contrôle R-2 ✗ `git` a échoué : {r.stderr.strip()[:200]}")
         return False
-    fichiers = sorted({l.strip() for l in (r.stdout + "\n" + n.stdout).splitlines() if l.strip()})
+    fichiers = sorted({l.strip() for l in r.stdout.splitlines() if l.strip()})
+    if not fichiers:
+        print("  contrôle R-2 ✗ plage vide : 0 fichier examiné — un contrôle qui ne parcourt rien ne dit rien")
+        return False
     interdits = [f for f in fichiers if _interdit(f)]
-    print(f"  contrôle R-2 {'✓' if not interdits else '✗'} {len(fichiers)} fichier(s) modifié(s) ou nouveau(x) depuis `{SHA_DEPART[:7]}` examiné(s) · {len(interdits)} dans le périmètre interdit (attendu 0) · calibration 2 bras ✓")
+    print(f"  contrôle R-2 {'✓' if not interdits else '✗'} {len(fichiers)} fichier(s) du rang 61 (`{SHA_DEPART[:7]}..{SHA_FIN[:7]}`) examiné(s) · {len(interdits)} dans le périmètre interdit (attendu 0) · calibration 2 bras ✓")
     for f in interdits[:10]:
         print(f"      ✗ {f}")
     return not interdits
@@ -729,7 +733,7 @@ def main() -> int:
         return 2
     if not verifier_arbre("AU DÉPART"):
         return 2
-    print("contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, depuis `2441c31`) :")
+    print("contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `2441c31..56f9f2e` du rang 61) :")
     if not controle_r2():
         print("✗ ABANDON : R-2 n'est pas tenu (le lot a touché un fichier interdit) — rien n'est mesuré.")
         return 2
