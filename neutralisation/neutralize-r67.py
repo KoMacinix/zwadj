@@ -118,7 +118,7 @@ A_DECOUVRIR = "?"
 
 FORME = "return isCivilMidnight(block.startMs) && isCivilMidnight(block.endMs);"
 BORNES = "window.startMs >= block.startMs && window.startMs < block.endMs"
-APPEL_POSE = "blockCloses(block, { startMs: booking.startsAt.getTime(), endMs: booking.endsAt.getTime() })"
+APPEL_POSE = "blockCloses(block, judgedWindow(booking, bookingMode))"
 APPEL_ACCEPT = "const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));"
 MOTEUR_APPEL = "blocks.some((block) => blockCloses(block, window))"
 FILTRE_PRO = ".filter((block) => !isWholeDays(block.startsAt, block.endsAt) || block.startsAt <= start);"
@@ -163,7 +163,7 @@ cible("P-2. ⛔ la pose ne juge qu'UN candidat", POSE,
 cible("P-3. ⛔ la pose ne refuse plus jamais", POSE,
       "if (candidates.some(", "if (false && candidates.some(", {"int-regle": "M3 bis — la soirée de D acceptée, bloquer la journée D reste"})
 cible("P-4. ⛔ la pose juge la réservation comme si elle était le blocage (arguments inversés)", POSE,
-      APPEL_POSE, "blockCloses({ startMs: booking.startsAt.getTime(), endMs: booking.endsAt.getTime() }, block)", {"int-regle": "⛔ M3 — la soirée de D acceptée, bloquer la journée D+1 passe"})
+      APPEL_POSE, "blockCloses(judgedWindow(booking, bookingMode), block)", {"int-regle": "⛔ M3 — la soirée de D acceptée, bloquer la journée D+1 passe"})
 
 # ── A — l'acceptation d'une demande.
 cible("A-1. ⛔ l'acceptation refuse sur le premier blocage recouvrant (la règle d'avant)", ACCEPT,

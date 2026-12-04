@@ -1,0 +1,333 @@
+# D360 — pièce « verifier-mutations r67 après correction (D366) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 333 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 19534 octets, sha256 2c0523ea2cad07202ddae6a623ec4ec17f262f620d77ebd39c8232442ad133d4.
+⛔ PIÈCE MASQUÉE — verifier-mutations r67 après correction (D366). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 18753 octets, sha256 c7758871d582ffd77a2e67fa6ee48fe5744d359f44bc95f96cf48c44ee851ea0. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+CALIBRATION — des cas dont la reponse est connue d'avance
+   ✓ 1. positif                       → POSEE
+   ✓ 2. fantome CRLF (sans normal.)   → NON POSEE
+   ✓ 2b. meme motif, harnais normal.  → POSEE
+   ✓ 3. interversion                  → POSEE
+   ✓ 4. taille egale                  → POSEE
+   ✓ 5. marqueur inclus               → POSEE
+   ✓ 6. suppression (apres vide)      → POSEE
+   ✓ 7. insertion (ancre survit)      → POSEE
+   ⇒ les 8 cas rendent leur verdict connu.
+empreinte du harnais (sha256) : 5e67b46b33d209f00fe6f56a0bcb83884015e9a2bc340060b32c24772be733ed  (neutralize-r67.py)
+
+==============================================================================
+neutralize-r67.py
+   normalisation CRLF des motifs par le harnais : OUI
+
+── cible 1 : F-1. ⛔ minuit lu en UTC, plus à Alger
+   fichier          : apps/api/src/venues/availability-time.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9546 → 9532 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 109 :
+     -  return (ms + OFFSET_MS) % DAY_MS === 0;
+     +  return ms % DAY_MS === 0;
+
+── cible 2 : F-2. ⛔ le fuseau du SERVEUR décide de minuit
+   fichier          : apps/api/src/venues/availability-time.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9546 → 9579 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 109 :
+     -  return (ms + OFFSET_MS) % DAY_MS === 0;
+     +  return new Date(ms).getHours() === 0 && new Date(ms).getMinutes() === 0;
+
+── cible 3 : F-3. ⛔ seul le DÉBUT doit être à minuit
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 8976 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 86 :
+     -  return isCivilMidnight(block.startMs) && isCivilMidnight(block.endMs);
+     +  return isCivilMidnight(block.startMs);
+
+── cible 4 : F-4. ⛔ seule la FIN doit être à minuit
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 8974 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 86 :
+     -  return isCivilMidnight(block.startMs) && isCivilMidnight(block.endMs);
+     +  return isCivilMidnight(block.endMs);
+
+── cible 5 : F-5. ⛔ un seul des deux bouts à minuit suffit
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 9008 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 86 :
+     -  return isCivilMidnight(block.startMs) && isCivilMidnight(block.endMs);
+     +  return isCivilMidnight(block.startMs) || isCivilMidnight(block.endMs);
+
+── cible 6 : F-6. ⛔ toute heure pile passe pour minuit
+   fichier          : apps/api/src/venues/availability-time.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9546 → 9549 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 109 :
+     -  return (ms + OFFSET_MS) % DAY_MS === 0;
+     +  return (ms + OFFSET_MS) % 3_600_000 === 0;
+
+── cible 7 : R-1. ⛔ la journée entière reprend le recouvrement (la règle d'avant)
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 8976 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 98 :
+     -  if (isWholeDayBlock(block)) return window.startMs >= block.startMs && window.startMs < block.endMs;
+     +  if (isWholeDayBlock(block)) return intervalsOverlap(window, block);
+
+── cible 8 : R-2. ⛔ ce qui commence à 00:00 pile le jour bloqué n'est plus fermé
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 9007 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 98 :
+     -  if (isWholeDayBlock(block)) return window.startMs >= block.startMs && window.startMs < block.endMs;
+     +  if (isWholeDayBlock(block)) return window.startMs > block.startMs && window.startMs < block.endMs;
+
+── cible 9 : R-3. ⛔ la fin du blocage est incluse : ce qui commence à minuit le len
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 9009 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 98 :
+     -  if (isWholeDayBlock(block)) return window.startMs >= block.startMs && window.startMs < block.endMs;
+     +  if (isWholeDayBlock(block)) return window.startMs >= block.startMs && window.startMs <= block.endMs;
+
+── cible 10 : R-4. ⛔ la fin du blocage est ignorée : tout ce qui commence après est 
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 8984 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 98 :
+     -  if (isWholeDayBlock(block)) return window.startMs >= block.startMs && window.startMs < block.endMs;
+     +  if (isWholeDayBlock(block)) return window.startMs >= block.startMs && true;
+
+── cible 11 : R-5. ⛔ un blocage à des heures perd le recouvrement
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 1 → 2   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 9008 → 9040 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 99 :
+     -  return intervalsOverlap(window, block);
+     +  return window.startMs >= block.startMs && window.startMs < block.endMs;
+
+── cible 12 : R-6. ⛔ la journée entière juge la FIN de la plage au lieu de son début
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 9004 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 98 :
+     -  if (isWholeDayBlock(block)) return window.startMs >= block.startMs && window.startMs < block.endMs;
+     +  if (isWholeDayBlock(block)) return window.endMs > block.startMs && window.endMs <= block.endMs;
+
+── cible 13 : M-1. ⛔ le moteur n'appelle plus le helper (recouvrement direct)
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 9013 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 178 :
+     -  if (blocks.some((block) => blockCloses(block, window))) {
+     +  if (blocks.some((block) => intervalsOverlap(window, block))) {
+
+── cible 14 : P-1. ⛔ la pose refuse sur n'importe quel candidat recouvert (la règle 
+   fichier          : apps/api/src/venues/availability-blocks.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 8847 → 8784 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 142 :
+     -  if (candidates.some((booking) => blockCloses(block, judgedWindow(booking, bookingMode)))) {
+     +  if (candidates.length > 0) {
+
+── cible 15 : P-2. ⛔ la pose ne juge qu'UN candidat
+   fichier          : apps/api/src/venues/availability-blocks.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 8847 → 8859 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 142 :
+     -  if (candidates.some((booking) => blockCloses(block, judgedWindow(booking, bookingMode)))) {
+     +  if (candidates.slice(0, 1).some((booking) => blockCloses(block, judgedWindow(booking, bookingMode)))) {
+
+── cible 16 : P-3. ⛔ la pose ne refuse plus jamais
+   fichier          : apps/api/src/venues/availability-blocks.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 8847 → 8856 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 142 :
+     -  if (candidates.some((booking) => blockCloses(block, judgedWindow(booking, bookingMode)))) {
+     +  if (false && candidates.some((booking) => blockCloses(block, judgedWindow(booking, bookingMode)))) {
+
+── cible 17 : P-4. ⛔ la pose juge la réservation comme si elle était le blocage (arg
+   fichier          : apps/api/src/venues/availability-blocks.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 8847 → 8847 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 142 :
+     -  if (candidates.some((booking) => blockCloses(block, judgedWindow(booking, bookingMode)))) {
+     +  if (candidates.some((booking) => blockCloses(judgedWindow(booking, bookingMode), block))) {
+
+── cible 18 : A-1. ⛔ l'acceptation refuse sur le premier blocage recouvrant (la règl
+   fichier          : apps/api/src/venues/booking-locks.prisma.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 10207 → 10100 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 137 :
+     -  const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));
+     +  const block = candidates[0];
+
+── cible 19 : A-2. ⛔ l'acceptation ne juge qu'UN blocage
+   fichier          : apps/api/src/venues/booking-locks.prisma.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 10207 → 10219 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 137 :
+     -  const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));
+     +  const block = candidates.slice(0, 1).find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, wi
+
+── cible 20 : A-3. ⛔ l'acceptation juge le blocage comme si c'était la réservation (
+   fichier          : apps/api/src/venues/booking-locks.prisma.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 10207 → 10207 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 137 :
+     -  const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));
+     +  const block = candidates.find((row) => blockCloses(window, { startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }));
+
+── cible 21 : A-4. ⛔ l'acceptation ne refuse plus aucun blocage
+   fichier          : apps/api/src/venues/booking-locks.prisma.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 10207 → 10216 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 138 :
+     -  if (block) return { outcome: "BLOCKED_PERIOD" };
+     +  if (block && false) return { outcome: "BLOCKED_PERIOD" };
+
+── cible 22 : Q-1. ⛔ le panneau liste de nouveau la journée du lendemain
+   fichier          : apps/pro/src/venues/block-time.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6475 → 6425 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 105 :
+     -  .filter((block) => !isWholeDays(block.startsAt, block.endsAt) || block.startsAt <= start);
+     +  .filter((block) => block !== undefined);
+
+── cible 23 : Q-2. ⛔ le panneau applique la règle des journées aux blocages à des he
+   fichier          : apps/pro/src/venues/block-time.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6475 → 6431 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 105 :
+     -  .filter((block) => !isWholeDays(block.startsAt, block.endsAt) || block.startsAt <= start);
+     +  .filter((block) => (block.startsAt <= start));
+
+── cible 24 : Q-3. ⛔ le panneau n'admet que la journée qui COMMENCE le jour (une pér
+   fichier          : apps/pro/src/venues/block-time.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6475 → 6476 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 105 :
+     -  .filter((block) => !isWholeDays(block.startsAt, block.endsAt) || block.startsAt <= start);
+     +  .filter((block) => !isWholeDays(block.startsAt, block.endsAt) || block.startsAt === start);
+
+── cible 25 : X-1. ⛔ (navigateur) le moteur reprend le recouvrement
+   fichier          : apps/api/src/venues/availability-engine.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 9008 → 9013 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 178 :
+     -  if (blocks.some((block) => blockCloses(block, window))) {
+     +  if (blocks.some((block) => intervalsOverlap(window, block))) {
+
+── cible 26 : X-2. ⛔ (navigateur) la pose refuse sur n'importe quel candidat recouve
+   fichier          : apps/api/src/venues/availability-blocks.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 8847 → 8784 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 142 :
+     -  if (candidates.some((booking) => blockCloses(block, judgedWindow(booking, bookingMode)))) {
+     +  if (candidates.length > 0) {
+
+── cible 27 : X-3. ⛔ (navigateur) l'acceptation refuse sur le premier blocage recouv
+   fichier          : apps/api/src/venues/booking-locks.prisma.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 10207 → 10100 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 137 :
+     -  const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));
+     +  const block = candidates[0];
+
+── cible 28 : X-4. ⛔ (navigateur) le panneau liste de nouveau la journée du lendemai
+   fichier          : apps/pro/src/venues/block-time.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6475 → 6425 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 105 :
+     -  .filter((block) => !isWholeDays(block.startsAt, block.endsAt) || block.startsAt <= start);
+     +  .filter((block) => block !== undefined);
+
+==============================================================================
+POSEES 28   ·   NON POSEES 0   ·   NON COUVERTES 0
+✓ TOUTES LES MUTATIONS SONT POSEES, ET TOUTES LES CIBLES ONT ETE REGARDEES
