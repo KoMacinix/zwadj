@@ -1,0 +1,36 @@
+D367 — sortie du contrôle de fin de lot, relevée AVANT son propre commit (HEAD ci-dessous = a52f492, le dernier commit du lot hors cette pièce et son script ; le script est lancé HORS de l'arbre, la pièce écrite puis mise en place).
+
+════════ 1. LE CONTRÔLE DE FIN DE LOT (docs/preuves/D367/outils/controle-fin-de-lot.py, lancé depuis la racine en C:/…)
+D367 — contrôle de fin de lot. SHA de départ 8542546 ; HEAD examiné a52f492.
+commits du lot (--first-parent, ordre chronologique) : 15 ; fusions parmi eux : 0
+[1] premier commit a632a02 : fichiers ['docs/preuves/D367/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 75 ; chemins complets déclarés par la table (extensions comprises) : 80 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « apps/pro/src/venues/invente.tsx » déclaré ? False (attendu False) ; bras positif : « apps/pro/src/venues/booking-requests-section.tsx » déclaré ? True (attendu True)
+[2 bis] déclarés et ABSENTS du diff : 5 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · docs/preuves/D367/controle-fin-de-lot.txt
+      · docs/preuves/D367/outils/controle-fin-de-lot.py
+      · neutralisation/neutralize-r26.py
+      · neutralisation/neutralize-r42.py
+      · neutralisation/neutralize-r64.py
+[3] lecture adverse versée au commit 0408d1d (rang 2) ; premiers commits des trois .md d'autorité : ['038ed4b', '94dead7', '94dead7'] (rangs [13, 14, 14]) ; la PREMIÈRE écriture d'autorité (038ed4b) ne porte que ZWADJ_CONTINUITE.md : True -> ✓
+[4] pièces des rouges (pro, existants, e2e, e2e-existant) aux commits ['adc012c'] (rang max 4) ; premier commit de code 33683d0 (rang 5), 1 fichier(s) de code ; commits de code ['33683d0'] -> ✓
+[4 bis] empreintes lues dans les pièces de rouge : 28 ; conformes au fichier du commit qui les verse (octets ou forme CRLF) : 28 ; écarts : [] (attendu []) -> ✓
+[4 ter] correction des tests après rouges : commit 159f8ff (rang 7), après l'extension 2 dd5bc0d (rang 6), porte le test du lot : True -> ✓
+[5] extension 1 : 8 fichier(s) dont 8 neuf(s), commit de l'extension 441a552 (rang 3, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 4 ; commités : 8 -> ✓
+[5] extension 2 : 3 fichier(s) dont 3 neuf(s), commit de l'extension dd5bc0d (rang 6, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 7 ; commités : 3 -> ✓
+[5] extension 3 : 7 fichier(s) dont 7 neuf(s), commit de l'extension ea85f4b (rang 8, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 9 ; commités : 7 -> ✓
+[5] extension 4 : 4 fichier(s) dont 4 neuf(s), commit de l'extension b42f61c (rang 10, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 12 ; commités : 1 -> ✓
+[5] extension 5 : 43 fichier(s) dont 42 neuf(s), commit de l'extension ef1eed7 (rang 11, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 12 ; commités : 41 -> ✓
+    extensions lues : 5 (attendu 5) -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] R-1 : 75 fichiers examinés, 0 dans le périmètre interdit (attendu 0) []
+[8] .gitattributes touché par le lot : False (attendu False)
+[9] tests et specs e2e EXISTANTS modifiés ou supprimés : 0 (attendu 0) [] ; neufs : ['e2e/specs/r69-refus-visible.e2e.ts']
+VERDICT : ✓ toutes les conditions tenues
+
+════════ 2. LES PORTES ET LES CAMPAGNES COUVRENT HEAD
+Les quatre campagnes désignées, les six portes et la seconde passe e2e ont été jouées sur b42f61c (docs/preuves/D367/portes/_index.txt : « SHA: b42f61cc… », arbre propre avant et après ; neutralisation/_index.txt : « HEAD b42f61c · porcelain [0] » à chaque départ et arrivée). Depuis b42f61c : 48 fichiers, dont hors docs/preuves/ : AGENTS.md, ZWADJ_BACKLOG.md, ZWADJ_CONTINUITE.md (les trois fichiers d'autorité) ; aucune ligne d'apps/, de packages/, d'e2e/ ni de neutralisation/.
+La passe D277 rejouée après les écritures : docs/preuves/D367/passe-d277.txt, § 2.
+
+════════ 3. LE POSTE À LA FIN
+18:12:46 le 04/12/2026 (heure du poste) : la requête d'éveil (docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1, PID 19016, posée à 15:10:19) ARRÊTÉE et VÉRIFIÉE arrêtée (0 processus « tenir-eveille » restant) ; aucun réglage d'alimentation modifié. Sur secteur, RAM libre 5 863 Mo, chrome 0, headless_shell 0, aucun processus node, aucun port de l'application ni de l'e2e en écoute, zwadj-db « Up 5 days » (inchangé). La base de développement : ni lue ni écrite ; aucun .env lu ni modifié.
