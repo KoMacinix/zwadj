@@ -146,3 +146,13 @@ docs/preuves/D366/construction/e1-ecran-apres-refus.png
 docs/preuves/D366/construction/lire-trace.py
 docs/preuves/D366/construction/corriger-r68.py
 ```
+
+**Extension 5** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. La construction de `neutralisation/neutralize-r68.py` : l'assembleur (copie du lecteur et de la boucle de `r67`, contrôle R-4 borné à la plage close `28dfc0e..c133bcd`), son en-tête, ses cibles, le script qui y pose les titres relevés et la sortie de la découverte (masquée).
+
+```
+docs/preuves/D366/neutralisation/construction/assembler-r68.py
+docs/preuves/D366/neutralisation/construction/r68-entete.py
+docs/preuves/D366/neutralisation/construction/r68-cibles.py
+docs/preuves/D366/neutralisation/construction/titres-r68.py
+docs/preuves/D366/neutralisation/construction/decouverte.txt
+```
