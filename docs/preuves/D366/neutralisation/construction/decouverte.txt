@@ -1,0 +1,271 @@
+# D360 — pièce « découverte de neutralize-r68 (D366) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 271 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 39905 octets, sha256 4295360fcd8083d45fd6d6d9f76d9517bb2c9e8ae918c025363227634440a3cc.
+⛔ PIÈCE MASQUÉE — découverte de neutralize-r68 (D366). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 39135 octets, sha256 12ba0bc63dcc26dae6083870c49db3f950d692fa1317be8f7d14b15a1117b557. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 13bef064dcb9821a77de6896812a7c1a1207555ad287345df5dd78073d3bfc7b  (neutralize-r68.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-4 (aucune ligne de `packages/types`, de `packages/ui`, d'`apps/client`, d'`apps/pro`, d'`apps/api/prisma` — aucune migration — ; commentaires seuls dans `packages/api-client` ; plage close du rang 68) :
+  contrôle R-4 ✓ 56 fichier(s) du rang 68 (`28dfc0e..c133bcd`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · 9 ligne(s) changée(s) dans `packages/api-client/`, dont 0 de code (attendu 0) · calibration 2 bras ✓
+cibles : 18 déclarées · 18 jouées · 0 non jouée(s) (sans --int) · 3 mesure(s) distincte(s) · 3 fichier(s) muté(s)
+  pré-vol e2e-r68 : code 0 · ok 2 · x 0
+  pré-vol int-heure : code 0 · passés 16 · en échec 0
+  pré-vol regle : code 0 · passés 10 · en échec 0
+■ F-1. ⛔ la fenêtre jugée est toujours la journée stockée (le défaut d'avant)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 6 · en échec 4
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « une réservation par jour » et un créneau : ses HEURES au jour de l'événement, jamais la journée stockée
+         ↳ AssertionError: expected { startMs: 1818198000000, …(1) } to deeply equal { startMs: 1818270000000, …(1) }
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ bord de mois et d'année : le jour est celui de l'événement, lu en UTC
+         ↳ AssertionError: expected { startMs: 1830207600000, …(1) } to deeply equal { startMs: 1830279600000, …(1) }
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ une salle passée de « plusieurs » à « une » réservation par jour : la demande porte les ANCIENNES heures 
+         ↳ AssertionError: expected { startMs: 1818270000000, …(1) } to deeply equal { startMs: 1818262800000, …(1) }
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « Accepter » refuse EXACTEMENT ce que l'écran montre « Bloqué » : pour chaque créneau et chaque blocage d
+         ↳ AssertionError: matin 2027-08-12T18:00:00.000Z → 2027-08-14T00:00:00.000Z: expected true to be false // Object.is equality
+   [int-heure] code 1 · ROUGE — passés 5 · en échec 11
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montr
+         ↳ AssertionError: {"id":"01a24055-3cb5-7b46-b398-0a176735082a","venueId":"01a24055-3aad-70d8-ab93-0c20904daaa4","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) : l'écran montre la soiré
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 1
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même d
+         ↳ AssertionError: {"id":"01a24055-4487-792f-a35e-7d6c15e2bf74","venueId":"01a24055-4318-79f1-a67e-552ce7b2da79","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé
+         ↳ AssertionError: {"id":"01a24055-4721-711c-88c4-b7af82d0ef6d","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le matin de D (08:00 → 09:00) PASSE ; l'écran montre la soirée «
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses h
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Acc
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée
+         ↳ AssertionError: {"id":"01a24055-532a-787b-a8f3-29112288f7b8","venueId":"01a24055-51b6-7035-a856-307ccac1f95f","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau
+         ↳ AssertionError: {"id":"01a24055-55b1-7aff-adc0-5708a233acc9","venueId":"01a24055-5447-75a7-a83c-65730b39fec6","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, accepté
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+■ F-2. ⛔ le mode de la salle est ignoré : les heures du créneau jugent aussi une salle à plusieurs réservations
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > à plusieurs réservations par jour : les bornes STOCKÉES, même si le créneau a changé ou si la demande porte
+         ↳ AssertionError: expected { startMs: 1818234000000, …(1) } to deeply equal { startMs: 1818270000000, …(1) }
+   [int-heure] code 1 · ROUGE — passés 15 · en échec 1
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > la salle passée de « une » à « plusieurs » réservations par jour après la demande : rien ne ch
+         ↳ AssertionError: {"id":"01a24055-a21f-72d7-a785-1dbb7e5655c7","venueId":"01a24055-a0c1-7931-8342-757fc1845541","venueSlug":"salle-el-ferdous","venueNam
+■ F-3. ⛔ une réservation sans créneau n'est plus reconnue : elle devient la journée de son jour
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > une réservation SANS créneau garde ses bornes, dans les deux modes
+         ↳ AssertionError: SINGLE_SLOT: expected { startMs: 1818198000000, …(1) } to deeply equal { startMs: 1818266400000, …(1) }
+   [int-heure] code 1 · ROUGE — passés 14 · en échec 2
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > une réservation SANS créneau garde ses bornes : à l'acceptation comme à la pose
+         ↳ AssertionError: {"id":"01a24055-f04a-786b-aad7-881a60059e8c","venueId":"01a24055-eec4-7c6d-8f37-cc0a52ed8266","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > une réservation sur place de PLUSIEURS JOURS (sans créneau) : la pose lit encore les bornes stockées, même loin de son j
+         ↳ AssertionError: {"id":"01a24055-f291-7015-9398-23c397de5681","startsAt":"2027-06-26T08:00","endsAt":"2027-06-26T09:00","reason":null,"createdAt":"2026
+■ F-4. ⛔ le jour de l'événement est lu dans le fuseau du SERVEUR
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 5 · en échec 5
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « une réservation par jour » et un créneau : ses HEURES au jour de l'événement, jamais la journée stockée
+         ↳ AssertionError: expected { startMs: 1818183600000, …(1) } to deeply equal { startMs: 1818270000000, …(1) }
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ bord de mois et d'année : le jour est celui de l'événement, lu en UTC
+         ↳ AssertionError: expected { startMs: 1830193200000, …(1) } to deeply equal { startMs: 1830279600000, …(1) }
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ une salle passée de « plusieurs » à « une » réservation par jour : la demande porte les ANCIENNES heures 
+         ↳ AssertionError: expected { startMs: 1818176400000, …(1) } to deeply equal { startMs: 1818262800000, …(1) }
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « Accepter » refuse EXACTEMENT ce que l'écran montre « Bloqué » : pour chaque créneau et chaque blocage d
+         ↳ AssertionError: matin 2027-08-12T17:00:00.000Z → 2027-08-13T17:00:00.000Z: expected true to be false // Object.is equality
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recouvre un blocage, le jour 
+         ↳ AssertionError: 1200 -27 24: expected 1818115200000 to be greater than or equal to 1818201600000
+■ F-5. ⛔ le jour est lu sur les bornes stockées (D 00:00 d'Alger = D-1 en UTC)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 6 · en échec 4
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « une réservation par jour » et un créneau : ses HEURES au jour de l'événement, jamais la journée stockée
+         ↳ AssertionError: expected { startMs: 1818183600000, …(1) } to deeply equal { startMs: 1818270000000, …(1) }
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ bord de mois et d'année : le jour est celui de l'événement, lu en UTC
+         ↳ AssertionError: expected { startMs: 1830193200000, …(1) } to deeply equal { startMs: 1830279600000, …(1) }
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — la fenêtre jugée d'une réservation > ⛔ « Accepter » refuse EXACTEMENT ce que l'écran montre « Bloqué » : pour chaque créneau et chaque blocage d
+         ↳ AssertionError: matin 2027-08-12T17:00:00.000Z → 2027-08-13T17:00:00.000Z: expected true to be false // Object.is equality
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recouvre un blocage, le jour 
+         ↳ AssertionError: 1200 -27 24: expected 1818115200000 to be greater than or equal to 1818201600000
+   [int-heure] code 1 · ROUGE — passés 8 · en échec 8
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montr
+         ↳ AssertionError: {"id":"01a24056-24dd-7939-b4f6-98a4e1abbe81","venueId":"01a24056-2310-7053-9295-b37b25e1d269","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 1
+         ↳ AssertionError: {"id":"01a24056-2acf-73ab-9f4a-d95e4a0d9913","venueId":"01a24056-28e3-7178-8177-eea14bbc5bff","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même d
+         ↳ AssertionError: {"id":"01a24056-2d44-740f-9ff8-26c2c110da25","venueId":"01a24056-2bd4-735b-a6e2-47d84dbbf52d","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé
+         ↳ AssertionError: {"id":"01a24056-2fea-77dc-ac9e-23f405748975","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > la soirée de D acceptée : la journée D refusée, les journées D+1 → D+3 admises ; un blocage qui com
+         ↳ AssertionError: {"id":"01a24056-34a2-744f-aae3-e6a3a3fb55ac","startsAt":"2027-06-22T00:00","endsAt":"2027-06-23T00:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses h
+         ↳ AssertionError: {"id":"01a24056-3758-7503-ab06-93900ff76bff","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Acc
+         ↳ AssertionError: {"id":"01a24056-396a-723e-a417-2be77c6c3e04","venueId":"01a24056-3816-7a62-8e88-2b364797debb","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée
+         ↳ AssertionError: {"id":"01a24056-3c2f-7c3f-9c6f-e901c79b913c","venueId":"01a24056-3a97-75ad-9c8b-ffad95f693f5","venueSlug":"salle-el-ferdous","venueNam
+■ E-1. ⛔ le pré-filtre ne remonte plus les 48 h d'un créneau
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 8 · en échec 2
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ la nuit qui suit D (00:00 → 02:00 le lendemain) atteint le
+         ↳ AssertionError: expected 1818288000000 to be less than or equal to 1818201600000
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recouvre un blocage, le jour 
+         ↳ AssertionError: 1200 24 0.016666666666666666: expected 1818288000000 to be less than or equal to 1818201600000
+   [int-heure] code 1 · ROUGE — passés 14 · en échec 2
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé
+         ↳ AssertionError: {"id":"01a24056-797f-70ca-be9b-0e09bb83cb1f","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses h
+         ↳ AssertionError: {"id":"01a24056-8106-7560-961c-2b5f6253d300","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+■ E-2. ⛔ le pré-filtre s'arrête avant le blocage
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 8 · en échec 2
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ la nuit qui suit D (00:00 → 02:00 le lendemain) atteint le
+         ↳ AssertionError: expected 1817424000000 to be greater than or equal to 1818201600000
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — le pré-filtre de la pose : les jours d'événement qui peuvent atteindre un blocage > ⛔ pour toute fenêtre jugée qui recouvre un blocage, le jour 
+         ↳ AssertionError: 1200 -3 24: expected 1817251200000 to be greater than or equal to 1818201600000
+   [int-heure] code 1 · ROUGE — passés 14 · en échec 2
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé
+         ↳ AssertionError: {"id":"01a24056-c0f3-799c-bdbf-5f5b66041866","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses h
+         ↳ AssertionError: {"id":"01a24056-c872-70bf-9fa0-319b01acf4d0","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+■ A-1. ⛔ « Accepter » juge de nouveau la journée stockée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — garde de SOURCE : une seule fenêtre jugée, appelée par l'acceptation et la pose > ⛔ l'acceptation et la pose APPELLENT `judgedWindow` ; ni l'une
+         ↳ AssertionError: expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'judgedWindow('
+   [int-heure] code 1 · ROUGE — passés 8 · en échec 8
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montr
+         ↳ AssertionError: {"id":"01a24056-fe75-7908-95bb-05bd6f9d284d","venueId":"01a24056-fca1-7dfd-a33f-892e39fd590f","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) : l'écran montre la soiré
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 1
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même d
+         ↳ AssertionError: {"id":"01a24057-0616-71c0-b9e1-0d3f6b24fc18","venueId":"01a24057-04c5-7127-9d7e-81c199740dd3","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Acc
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée
+         ↳ AssertionError: {"id":"01a24057-1596-737b-a77b-9cd870455361","venueId":"01a24057-1416-70c4-b96e-9e67fc5822b8","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau
+         ↳ AssertionError: {"id":"01a24057-1814-7094-8794-8a07a8b197bf","venueId":"01a24057-16b5-7512-bca0-311226befea2","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, accepté
+         ↳ AssertionError: expected 'BOOKING_BLOCKED_PERIOD' to be 'BOOKING_SLOT_TAKEN' // Object.is equality
+■ A-2. ⛔ le chargement des blocages suit encore la journée stockée : le blocage de la nuit n'est jamais lu
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-heure] code 1 · ROUGE — passés 11 · en échec 5
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montr
+         ↳ AssertionError: {"id":"01a24057-3de7-74e3-a0cd-5568844a2e68","venueId":"01a24057-3c6d-7d39-ac20-29c970177eb9","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 1
+         ↳ AssertionError: {"id":"01a24057-4367-7404-b885-2dc63ed2ec03","venueId":"01a24057-416e-7753-ad73-d5562f0793c8","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même d
+         ↳ AssertionError: {"id":"01a24057-45d0-77ad-a1c2-61fda9137812","venueId":"01a24057-446c-7c2a-8357-9ef25b733c8e","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée
+         ↳ AssertionError: {"id":"01a24057-5584-789b-9795-7fd00da2995f","venueId":"01a24057-5400-7aa2-b0c6-71cb713b17f1","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau
+         ↳ AssertionError: {"id":"01a24057-57fb-7e45-a791-b30d4c1f9ea4","venueId":"01a24057-568d-742c-b1a9-6373118a73ad","venueSlug":"salle-el-ferdous","venueNam
+■ A-3. ⛔ le mode de la salle n'est plus lu : toute salle est « à plusieurs réservations »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-heure] code 1 · ROUGE — passés 8 · en échec 8
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montr
+         ↳ AssertionError: {"id":"01a24057-7d1e-76fb-8384-83d537d97741","venueId":"01a24057-7b52-732d-b73d-75ff792b439a","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) : l'écran montre la soiré
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 1
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même d
+         ↳ AssertionError: {"id":"01a24057-84bd-7cff-a308-99d16bc481a2","venueId":"01a24057-8355-7029-a0e2-cfa4a6a3d0ab","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Acc
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée
+         ↳ AssertionError: {"id":"01a24057-94a2-7cde-9e56-5320dd2e4861","venueId":"01a24057-9325-7247-9d85-8d112a17fed4","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau
+         ↳ AssertionError: {"id":"01a24057-971e-7cca-89bc-607d2ae840cc","venueId":"01a24057-95b0-72fe-bd6d-59ed99bac400","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, accepté
+         ↳ AssertionError: expected 'BOOKING_BLOCKED_PERIOD' to be 'BOOKING_SLOT_TAKEN' // Object.is equality
+■ A-4. ⛔ le créneau demandé n'est plus passé : la journée stockée revient
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-heure] code 1 · ROUGE — passés 8 · en échec 8
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ la nuit qui suit (lendemain 00:00 → 02:00) : l'écran montr
+         ↳ AssertionError: {"id":"01a24057-bbfe-7b79-9fe1-8e5da06cf285","venueId":"01a24057-ba54-7363-9695-3669e0478736","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ le matin du jour (08:00 → 09:00) : l'écran montre la soiré
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > ⛔ deux créneaux (le montage de la consigne) : un blocage à 1
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — « Accepter » juge la même heure que l'écran (salle « une réservation par jour ») > une journée entière ET un blocage à des heures sur la même d
+         ↳ AssertionError: {"id":"01a24057-c3ac-7ee2-ba0d-28059125f586","venueId":"01a24057-c24c-7bcc-ac0a-0d38951cff06","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau MODIFIÉ après la demande (20:00 → 02:00 devient 14:00 → 18:00) : l'écran et « Acc
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"BOOKING_BLOCKED_PERIOD","message":"booking.errors.blockedPeriod"},"path":"/api/v1/pro/bookings/01
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ le créneau DÉSACTIVÉ après la demande : « Accepter » juge ses heures, plus jamais la journée
+         ↳ AssertionError: {"id":"01a24057-d284-79fb-889d-3385a05d78b5","venueId":"01a24057-d115-78dd-a9f7-9c2333e8afc7","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la salle ou le créneau change après la demande > ⛔ la salle passée de « plusieurs » à « une » réservation par jour APRÈS la demande, le créneau
+         ↳ AssertionError: {"id":"01a24057-d4f4-74bc-be06-4acd72e8d12a","venueId":"01a24057-d38c-7cb2-a0a5-ea9e0c556495","venueSlug":"salle-el-ferdous","venueNam
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, accepté
+         ↳ AssertionError: expected 'BOOKING_BLOCKED_PERIOD' to be 'BOOKING_SLOT_TAKEN' // Object.is equality
+■ P-1. ⛔ la pose juge de nouveau les bornes stockées
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 9 · en échec 1
+      FAIL  src/venues/booking-judged-window.spec.ts > D366 — garde de SOURCE : une seule fenêtre jugée, appelée par l'acceptation et la pose > ⛔ l'acceptation et la pose APPELLENT `judgedWindow` ; ni l'une
+         ↳ AssertionError: expected '\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\…' to contain 'judgedWindow('
+   [int-heure] code 1 · ROUGE — passés 12 · en échec 4
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé
+         ↳ AssertionError: {"id":"01a24058-0f43-7935-b56f-e8668947f73e","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le matin de D (08:00 → 09:00) PASSE ; l'écran montre la soirée «
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses h
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, accepté
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+■ P-2. ⛔ le pré-filtre de la pose ne charge que le recouvrement des bornes stockées
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-heure] code 1 · ROUGE — passés 14 · en échec 2
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé
+         ↳ AssertionError: {"id":"01a24058-4e64-71f3-812b-e47293734b8e","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses h
+         ↳ AssertionError: {"id":"01a24058-5683-78a9-9d00-95a77f5f33d9","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+■ P-3. ⛔ le pré-filtre de la pose perd le recouvrement des bornes stockées
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-heure] code 1 · ROUGE — passés 15 · en échec 1
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > une réservation sur place de PLUSIEURS JOURS (sans créneau) : la pose lit encore les bornes stockées, même loin de son j
+         ↳ AssertionError: {"id":"01a24058-a6fd-7b65-ac51-6a0a70ddbbe0","startsAt":"2027-06-26T08:00","endsAt":"2027-06-26T09:00","reason":null,"createdAt":"2026
+■ P-4. ⛔ la pose juge toute salle comme « à plusieurs réservations »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-heure] code 1 · ROUGE — passés 12 · en échec 4
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le lendemain de 00:00 à 02:00 est REFUSÉ, rien n'est créé
+         ↳ AssertionError: {"id":"01a24058-d21b-7bc5-b4df-9ccc2ab49aa7","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ la soirée de D acceptée : fermer le matin de D (08:00 → 09:00) PASSE ; l'écran montre la soirée «
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses h
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — ce qui ne change pas > ⛔ deux réservations restent exclusives dans une salle « une réservation par jour » : la seconde demande du jour, accepté
+         ↳ AssertionError: {"statusCode":409,"message":{"code":"AVAILABILITY_BLOCK_CONFLICT","message":"venue.errors.blockConflict"},"path":"/api/v1/venues/01a24
+■ P-5. ⛔ la pose ne juge qu'UNE candidate
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-heure] code 1 · ROUGE — passés 15 · en échec 1
+      FAIL  test/int/accept-judged-window.int-spec.ts > D366 — la pose d'un blocage suit la même fenêtre > ⛔ le « Matin » de D+1 accepté ne gêne pas la nuit qui suit D (sa journée stockée la recouvre, ses h
+         ↳ AssertionError: {"id":"01a24059-205c-72b9-b79d-0f8707152a33","startsAt":"2027-06-23T00:00","endsAt":"2027-06-23T02:00","reason":null,"createdAt":"2026
+■ X-1. ⛔ (navigateur) « Accepter » juge de nouveau la journée stockée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r68] code 1 · ROUGE — ok 0 · x 2
+■ X-2. ⛔ (navigateur) la fenêtre jugée est toujours la journée stockée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r68] code 1 · ROUGE — ok 0 · x 2
+  empreintes : 3 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 18 cible(s) jouée(s) sur 18, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
