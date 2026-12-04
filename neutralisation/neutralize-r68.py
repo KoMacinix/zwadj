@@ -104,6 +104,8 @@ def cible(libelle: str, fichier: str, avant: str, apres: str, mesures: dict[str,
     CIBLES.append({"libelle": libelle, "fichier": fichier, "avant": avant, "apres": apres, "mesures": mesures, "genre": genre})
 
 
+A_DECOUVRIR = "?"
+
 # ═══ LES CIBLES (rang 68, D366) — chaque garde neuve est neutralisée ; les titres se RELÈVENT par `R68_DECOUVERTE=1`, ils ne s'écrivent pas de mémoire ═══════════════════════════════════════════════════════════
 
 GARDE_MODE = "if (bookingMode !== BookingMode.SINGLE_SLOT || booking.slotTemplate === null) return stored;"
