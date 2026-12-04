@@ -119,3 +119,10 @@ docs/preuves/D365/neutralisation/construction/assembler-r67.py
 docs/preuves/D365/neutralisation/construction/decouverte.txt
 neutralisation/neutralize-r65.py
 ```
+
+**Extension 4** (03/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. **`neutralisation/neutralize-r65.py`, une seconde correction, découverte en jouant la campagne** (03/12/2026, 21:45) : elle s'est arrêtée **avant toute mesure** (code 2) sur son **contrôle R-1**, qui n'est pas une mutation mais une comparaison — « le rang 65 n'a touché aucune ligne d'`apps/api`, etc. » — faite entre `28dc35d` et **l'arbre d'aujourd'hui** : le lot D365 modifie légitimement 7 fichiers d'`apps/api`, et le contrôle les a comptés contre le rang 65. **Avant** : `git diff --name-only 28dc35d` plus les fichiers non suivis. **Après** : `git diff --name-only 28dc35d 7cb68e6` (la plage close du rang 65, du départ à sa clôture D363) — la promesse du rang 65 reste vérifiée telle qu'elle a été faite (146 fichiers, 0 dans le périmètre interdit, relevé avant la correction) ; les mutations, elles, se jouent contre le code d'aujourd'hui. Calibration inchangée. La campagne est rejouée EN ENTIER (`--e2e`). ⚠ Le même contrôle, de la même forme, existe dans `neutralize-r61.py`, `r62`, `r63`, `r64` et `r66` : **non désignés** par ce lot, non touchés, **rapportés au backlog**.
+
+```
+docs/preuves/D365/neutralisation/construction/borner-controle-r65.py
+neutralisation/neutralize-r65.py
+```
