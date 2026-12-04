@@ -117,3 +117,16 @@ docs/preuves/D366/outillage/campagnes-r6/r67-int-e2e.txt
 docs/preuves/D366/outillage/campagnes-r6/empreintes-harnais-avant.txt
 docs/preuves/D366/outillage/campagnes-r6/empreintes-harnais-apres.txt
 ```
+
+**Extension 3** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des rouges contre le code d'avant : les deux scripts (jeu et lecture), les quatre sorties masquées, leur classement et la lecture.
+
+```
+docs/preuves/D366/rouges/jouer-rouges.py
+docs/preuves/D366/rouges/lire-rouges.py
+docs/preuves/D366/rouges/avant-api.txt
+docs/preuves/D366/rouges/avant-int.txt
+docs/preuves/D366/rouges/avant-existants.txt
+docs/preuves/D366/rouges/avant-e2e.txt
+docs/preuves/D366/rouges/lecture-rouges.txt
+docs/preuves/D366/rouges/lecture-des-rouges.md
+```
