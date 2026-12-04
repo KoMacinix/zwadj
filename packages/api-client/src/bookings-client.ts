@@ -47,7 +47,8 @@ export interface BookingsProClient {
    *  lecture, jamais persistés. */
   listForVenue(venueId: string): Promise<ProBookingDTO[]>;
   /** VERROUILLE la date. 409 `BOOKING_SLOT_TAKEN` (la base a refusé) ou
-   *  `BOOKING_BLOCKED_PERIOD` (un blocage recouvre la plage). */
+   *  `BOOKING_BLOCKED_PERIOD` (un blocage ferme l'heure demandée, telle que le
+   *  calendrier la montre — D365, D366). */
   accept(bookingId: string): Promise<BookingDTO>;
   /** Motif facultatif (D83). */
   decline(bookingId: string, input: BookingDeclineInput): Promise<BookingDTO>;

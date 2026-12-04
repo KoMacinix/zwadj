@@ -9,7 +9,9 @@
 // la transaction, sous verrou `SELECT … FOR UPDATE` de la ligne `venues` — le
 // même verrou que prendra l'acceptation d'une réservation (Flux B ultérieur).
 // Ce qu'un blocage ferme est jugé par `blockCloses` (moteur), comme à
-// l'affichage et à l'acceptation (D365).
+// l'affichage et à l'acceptation (D365), sur la fenêtre que l'écran montre
+// (`judgedWindow`, D366) : les heures du créneau dans une salle « une
+// réservation par jour », jamais la journée stockée.
 // Les deux écritures d'une même salle se sérialisent ainsi l'une l'autre, et la
 // fenêtre entre le test et l'insertion se referme.
 //
@@ -25,6 +27,7 @@ import {
 } from "@zwadj/types";
 import { PrismaService } from "../prisma/prisma.service";
 import { blockCloses } from "./availability-engine";
+import { judgedEventDates, judgedWindow } from "./booking-window";
 import {
   civilDateTimeToMs,
   civilDayStartMs,
@@ -118,21 +121,25 @@ export class AvailabilityBlocksService {
       // colonne. Le cast fonctionnerait aussi ; on écrit la forme simple.
       await tx.$queryRaw`SELECT id FROM venues WHERE id = ${venueId} FOR UPDATE`;
 
-      // D365 — le RECOUVREMENT n'est qu'un pré-filtre (une réservation qui
-      // commence dans le blocage le recouvre forcément) ; la règle juge TOUS les
-      // candidats : sur une journée entière, la soirée de la veille recouvre sans
-      // compter, et n'en prendre qu'un pourrait cacher celui qui compte.
+      // D366 — chaque réservation est jugée sur la fenêtre que l'écran montre
+      // (`judgedWindow`) : dans une salle « une réservation par jour », ses
+      // heures de créneau, qui peuvent atteindre un blocage que sa journée
+      // stockée n'atteint pas. D'où les deux moitiés du pré-filtre : les bornes
+      // stockées, et les jours d'événement qui peuvent atteindre le blocage.
+      // D365 — le pré-filtre ne décide rien ; la règle juge TOUS les candidats :
+      // sur une journée entière, la soirée de la veille recouvre sans compter, et
+      // n'en prendre qu'un pourrait cacher celui qui compte.
+      const { bookingMode } = await tx.venue.findUniqueOrThrow({ where: { id: venueId }, select: { bookingMode: true } });
+      const block = { startMs: blockedFrom.getTime(), endMs: blockedUntil.getTime() };
       const candidates = await tx.booking.findMany({
         where: {
           venueId,
           status: { in: [...HARD_BOOKING_STATUSES] },
-          startsAt: { lt: blockedUntil },
-          endsAt: { gt: blockedFrom }
+          OR: [{ startsAt: { lt: blockedUntil }, endsAt: { gt: blockedFrom } }, { eventDate: judgedEventDates(block) }]
         },
-        select: { startsAt: true, endsAt: true }
+        select: { eventDate: true, startsAt: true, endsAt: true, slotTemplate: { select: { startMinutes: true, endMinutes: true } } }
       });
-      const block = { startMs: blockedFrom.getTime(), endMs: blockedUntil.getTime() };
-      if (candidates.some((booking) => blockCloses(block, { startMs: booking.startsAt.getTime(), endMs: booking.endsAt.getTime() }))) {
+      if (candidates.some((booking) => blockCloses(block, judgedWindow(booking, bookingMode)))) {
         throw new ConflictException({
           code: VenueErrorCode.AVAILABILITY_BLOCK_CONFLICT,
           message: "venue.errors.blockConflict"

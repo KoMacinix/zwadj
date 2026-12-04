@@ -25,7 +25,9 @@
 //    instant. Jamais `Intl`, jamais une bibliothèque de fuseaux : une journée
 //    de 23 h ou de 25 h n'existe pas ici, et un décalage qui « s'adapterait »
 //    déplacerait des mariages.
-import { civilDayStartMs, type CivilDate } from "./availability-time";
+import { BookingMode } from "@zwadj/types";
+import type { Interval } from "./availability-engine";
+import { civilDayStartMs, civilOfUtcDate, civilTodayAt, civilUtcMs, SLOT_END_MAX_MINUTES, type CivilDate } from "./availability-time";
 
 const MINUTE_MS = 60_000;
 const DAY_MS = 86_400_000;
@@ -67,5 +69,52 @@ export function computeBookingWindow(date: CivilDate, slot: SlotBounds | null): 
   return {
     startsAt: new Date(dayStartMs + slot.startMinutes * MINUTE_MS),
     endsAt: new Date(dayStartMs + slot.endMinutes * MINUTE_MS)
+  };
+}
+
+// ── RANG 68 (D366) — LA FENÊTRE SUR LAQUELLE UN BLOCAGE JUGE UNE RÉSERVATION ───
+//
+// ⚠ CE N'EST PAS LA PLAGE D'EXCLUSIVITÉ. La plage STOCKÉE (ci-dessus) reste
+// celle que l'`EXCLUDE` compare entre deux réservations. Face à un BLOCAGE, en
+// revanche, l'écran du calendrier juge les HEURES du créneau, au jour de
+// l'événement : juger la journée stockée refusait ce que l'écran montrait libre
+// et laissait passer ce qu'il montrait « Bloqué » (mesuré, D366). L'acceptation
+// d'une demande et la pose d'un blocage appellent la MÊME fonction.
+
+export interface JudgedBooking {
+  /** Colonne `@db.Date` : minuit UTC du jour civil de l'événement. */
+  eventDate: Date;
+  startsAt: Date;
+  endsAt: Date;
+  /** Le créneau demandé, tel qu'il est AUJOURD'HUI (ses heures ne sont pas
+   *  copiées sur la réservation) ; `null` quand elle n'en porte pas. */
+  slotTemplate: SlotBounds | null;
+}
+
+/**
+ * La fenêtre que l'écran montre pour cette réservation.
+ *
+ * Salle « une réservation par jour » et un créneau : ses heures courantes, au
+ * jour de l'événement. Sinon (salle à plusieurs réservations, ou réservation
+ * sans créneau) : les bornes stockées. C'est le mode ACTUEL de la salle qui
+ * décide, comme à l'affichage.
+ */
+export function judgedWindow(booking: JudgedBooking, bookingMode: string): Interval {
+  const stored = { startMs: booking.startsAt.getTime(), endMs: booking.endsAt.getTime() };
+  if (bookingMode !== BookingMode.SINGLE_SLOT || booking.slotTemplate === null) return stored;
+  const hours = computeBookingWindow(civilOfUtcDate(booking.eventDate), booking.slotTemplate);
+  return { startMs: hours.startsAt.getTime(), endMs: hours.endsAt.getTime() };
+}
+
+/**
+ * Les jours d'événement dont la fenêtre jugée PEUT atteindre ce blocage : un
+ * créneau commence au plus tôt à minuit de son jour et finit au plus
+ * `SLOT_END_MAX_MINUTES` après. Un PRÉ-FILTRE de chargement, plus large que
+ * nécessaire — la règle (`blockCloses`) juge ensuite chaque candidate.
+ */
+export function judgedEventDates(block: Interval): { gte: Date; lte: Date } {
+  return {
+    gte: new Date(civilUtcMs(civilTodayAt(block.startMs - SLOT_END_MAX_MINUTES * MINUTE_MS))),
+    lte: new Date(civilUtcMs(civilTodayAt(block.endMs)))
   };
 }

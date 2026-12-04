@@ -56,7 +56,8 @@ export class AvailabilityBlocksController {
     description:
       "AVAILABILITY_BLOCK_CONFLICT : le blocage ferme une réservation ACCEPTED/CONFIRMED — journées entières " +
       "(00:00 → 00:00, heure d'Alger) : une réservation qui COMMENCE l'un de ces jours ; à des heures : une réservation " +
-      "recouverte. Une demande PENDING, elle, ne s'y oppose pas — elle ne verrouille rien."
+      "recouverte. Dans une salle « une réservation par jour », la réservation est jugée sur les heures de son créneau, " +
+      "comme à l'écran. Une demande PENDING, elle, ne s'y oppose pas — elle ne verrouille rien."
   })
   create(
     @CurrentUser() user: AuthenticatedUser,

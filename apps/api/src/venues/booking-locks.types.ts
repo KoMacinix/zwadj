@@ -84,7 +84,8 @@ export type AcceptOutcome =
   | { outcome: "ACCEPTED"; row: BookingRow }
   /** Le statut a changé entre la lecture et le verrou (D117). */
   | { outcome: "STATUS_CONFLICT"; status: string }
-  /** Un blocage recouvre la période — contrôle applicatif, sous verrou. */
+  /** Un blocage ferme l'heure jugée (`judgedWindow`, D366) — contrôle
+   *  applicatif, sous verrou. */
   | { outcome: "BLOCKED_PERIOD" }
   /** L'`EXCLUDE` a refusé : le créneau est pris. */
   | { outcome: "SLOT_TAKEN" };

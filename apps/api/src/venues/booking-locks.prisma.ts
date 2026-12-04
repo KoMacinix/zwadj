@@ -21,11 +21,17 @@
 // ⛔ ET DEPUIS LE RANG 67 (D365) : ce qu'un blocage ferme n'est plus « ce qu'il
 // recouvre » mais ce que dit `blockCloses` (moteur) — une journée entière ne
 // vise que ce qui COMMENCE ce jour-là. Même verrou, même ordre des refus.
+//
+// ⛔ ET DEPUIS LE RANG 68 (D366) : le blocage juge la fenêtre que l'ÉCRAN montre
+// (`judgedWindow`) — dans une salle « une réservation par jour », les heures du
+// créneau demandé, jamais la journée stockée. L'`EXCLUDE` garde les bornes
+// stockées : entre deux réservations, rien n'a changé.
 import { Injectable } from "@nestjs/common";
 import type { BookingStatus } from "@zwadj/types";
 import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { blockCloses } from "./availability-engine";
+import { judgedWindow } from "./booking-window";
 import {
   BOOKING_SELECT,
   type AcceptOutcome,
@@ -98,7 +104,12 @@ export class PrismaBookingLocks implements BookingLocks {
       // le statut réel AVANT le blocage (MD-F1-8, mesuré en intégration).
       const fresh = await tx.booking.findUniqueOrThrow({
         where: { id: input.bookingId },
-        select: { status: true }
+        select: {
+          status: true,
+          eventDate: true,
+          slotTemplate: { select: { startMinutes: true, endMinutes: true } },
+          venue: { select: { bookingMode: true } }
+        }
       });
       if (!input.allowedFrom.includes(fresh.status)) {
         return { outcome: "STATUS_CONFLICT", status: fresh.status };
@@ -108,18 +119,21 @@ export class PrismaBookingLocks implements BookingLocks {
       // contrôle-là DOIT être applicatif, et il est correct parce qu'il est
       // sous verrou.
       //
+      // D366 — la fenêtre jugée est celle que l'écran montre, et le CHARGEMENT
+      // des blocages la suit : une soirée qui franchit minuit atteint le
+      // lendemain, que la journée stockée n'atteint pas.
       // D365 — le recouvrement pré-filtre, la règle juge TOUS les candidats : la
       // journée du lendemain recouvre une soirée qui franchit minuit sans la
       // fermer, et un blocage à des heures, à côté d'elle, la ferme.
+      const window = judgedWindow({ eventDate: fresh.eventDate, startsAt: input.startsAt, endsAt: input.endsAt, slotTemplate: fresh.slotTemplate }, fresh.venue.bookingMode);
       const candidates = await tx.availabilityBlock.findMany({
         where: {
           venueId: input.venueId,
-          blockedFrom: { lt: input.endsAt },
-          blockedUntil: { gt: input.startsAt }
+          blockedFrom: { lt: new Date(window.endMs) },
+          blockedUntil: { gt: new Date(window.startMs) }
         },
         select: { blockedFrom: true, blockedUntil: true }
       });
-      const window = { startMs: input.startsAt.getTime(), endMs: input.endsAt.getTime() };
       const block = candidates.find((row) => blockCloses({ startMs: row.blockedFrom.getTime(), endMs: row.blockedUntil.getTime() }, window));
       if (block) return { outcome: "BLOCKED_PERIOD" };
 

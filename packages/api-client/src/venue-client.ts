@@ -181,8 +181,10 @@ export interface VenueAvailabilityClient {
    *  SANS décalage : l'API applique UTC+1 elle-même. Envoyer un ISO offsetté
    *  créerait un blocage aux mauvaises heures d'Alger. Le DTO rendu porte le
    *  MÊME repère civil — rien à reconvertir ici.
-   *  409 `AVAILABILITY_BLOCK_CONFLICT` si la plage recouvre une réservation
-   *  ACCEPTED/CONFIRMED ; une demande PENDING, elle, ne s'y oppose pas. */
+   *  409 `AVAILABILITY_BLOCK_CONFLICT` si le blocage ferme une réservation
+   *  ACCEPTED/CONFIRMED (journées entières : ce qui commence ces jours-là ;
+   *  salle « une réservation par jour » : les heures du créneau, comme à
+   *  l'écran — D365, D366) ; une demande PENDING, elle, ne s'y oppose pas. */
   createAvailabilityBlock(id: string, input: AvailabilityBlockCreateInput): Promise<AvailabilityBlockDTO>;
   /** 204 sans corps. Autorisé même sur une plage passée. */
   deleteAvailabilityBlock(id: string, blockId: string): Promise<void>;
