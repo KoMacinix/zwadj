@@ -167,3 +167,12 @@ neutralisation/neutralize-r67.py
 docs/preuves/D366/neutralisation/construction/corriger-r67.py
 docs/preuves/D366/neutralisation/construction/verifier-r67.txt
 ```
+
+**Extension 7** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. DÉFAUT D'INSTRUMENT : le premier lancement de `neutralize-r68.py --int --e2e` (04:21:58, `b00ca66`) s'est arrêté après 1 s, AVANT toute mutation (`NameError: A_DECOUVRIR`) — `titres-r68.py` avait retiré la constante que le cadre relit en mode verdict ; la découverte ne passe pas par cette ligne. Corrigé : la constante rendue dans les cibles, le harnais réassemblé (plage inchangée `28dfc0e..c133bcd`), un contrôle statique des noms jamais définis (calibré : la constante retirée est vue). La campagne se rejoue EN ENTIER. Le harnais et sa pièce `r68-cibles.py` se corrigent ensemble (D295).
+
+```
+docs/preuves/D366/neutralisation/r68-premier-lancement.txt
+docs/preuves/D366/neutralisation/construction/rendre-a-decouvrir.py
+docs/preuves/D366/neutralisation/construction/noms-libres.py
+docs/preuves/D366/neutralisation/construction/jouer-campagnes-r68.sh
+```
