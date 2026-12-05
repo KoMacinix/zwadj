@@ -90,3 +90,16 @@ AGENTS.md
 ## Extensions de la table
 
 (Aucune à l'ouverture. Chaque extension s'ajoute ici, en commit propre, AVANT les fichiers qu'elle couvre.)
+
+**Extension 1** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Les pièces des rouges contre le code d'avant : les deux scripts (jeu et lecture), les quatre sorties masquées, le classement et la lecture.
+
+```
+docs/preuves/D368/rouges/jouer-rouges.py
+docs/preuves/D368/rouges/lire-rouges.py
+docs/preuves/D368/rouges/avant-pro.txt
+docs/preuves/D368/rouges/avant-existants.txt
+docs/preuves/D368/rouges/avant-e2e.txt
+docs/preuves/D368/rouges/avant-e2e-existant.txt
+docs/preuves/D368/rouges/lecture-rouges.txt
+docs/preuves/D368/rouges/lecture-des-rouges.md
+```
