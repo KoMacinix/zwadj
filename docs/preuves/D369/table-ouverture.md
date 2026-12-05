@@ -1,0 +1,129 @@
+# D369 — rang 71 — table d'ouverture
+
+Lot : **L36-3c, la fin de session côté serveur (ME-15, la rotation du secret), et deux trous du verrou dans le Pro (la boîte du menu, le mot de passe temporaire)**. (A) `POST /auth/logout` du compte de la salle ferme AUSSI la session du membre que ce navigateur présente et efface son cookie (ME-15, mesurée réelle en D361 ; `end_reason = LOGOUT` existe) ; (B) la rotation du secret (`staff:rotate-pins`) ferme toutes les sessions du personnel avec une valeur NEUVE de `end_reason` (Ko, D358 1 c et 1 d ; UNE migration, une valeur ajoutée, rien d'autre) ; (C) la boîte « Changer mon mot de passe » du MENU se ferme au verrou ; (D) le mot de passe temporaire d'un membre ne survit pas au verrou (effacé du DOM, et une phrase dit au même responsable revenu qu'il n'a pas été noté et qu'il faut réinitialiser). Lot de **CODE** : il compte (D283), compteur POUR MÉMOIRE **QUARANTE-NEUF → CINQUANTE**. Méthode **RENFORCÉE** pour (A) et (B) (chemin d'identité côté serveur, consigne R-1) : les modes de défaillance écrits AVANT les rouges ; ni session B, ni certification (pause, DR1).
+
+## A. Le départ
+
+- **SHA de départ** : `84bc3bc8579cac119c4b4b6374eeefd85d3d5e9c` (clôture de D368). `HEAD` = `origin/main` après `git fetch` (les deux sur ce SHA), arbre propre (`git status --porcelain` : 0 ligne), aucun stash (0), branche `main`.
+- **Numéro** : D369, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (lignes `^| D[0-9]+ |` : 323, dernier : D368). Compte sur le texte APLATI des quatre fichiers d'autorité (`ZWADJ_CONTINUITE.md`, `ZWADJ_BACKLOG.md`, `AGENTS.md`, `CLAUDE.md`), calibré sur les cas connus : `D368` rend `[179, 11, 11, 0]` et `D367` rend `[140, 8, 10, 0]` (le motif voit) ; `D369` rend `[0, 0, 0, 0]` ; `S-392` rend `[7, 0, 1, 0]` ; `S-393` rend `[0, 0, 0, 0]` ; `r71` et `R71` rendent `[0, 0, 0, 0]` ; caractères aplatis examinés : 5 547 051. **S-393** est le premier numéro de décision de la session.
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 70 CLOS SUR LE CODE (D368) ; compteur POUR MÉMOIRE QUARANTE-NEUF ; « RANG 71 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; `origin/main` = `84bc3bc` ; périmètre de D368 relu dans `git` (`a95519c..84bc3bc`, hors `docs/preuves/` : 22 fichiers — `apps/pro`, les deux catalogues, `e2e/specs/r70-gestion-membres.e2e.ts` AJOUTÉE, les harnais `r63`, `r69`, `r70`, les trois `.md` d'autorité ; aucune ligne d'`apps/api` ni de `packages/types`, `ui`, `api-client`, aucune migration ; aucune e2e existante modifiée) ; portes relues dans la section D368 (API 1 797, Pro 1 442, client 583, api-client 82, intégration 1 053, e2e 136 passés + 1 ignoré, deux passes) : **aucun écart**. Lus : `CLAUDE.md` et `AGENTS.md` (importés), la section D368, son état de clôture, l'ordre des rangs et le registre ; les arbitrages de D357 (1 c) et de D358 (1 c), la réponse de Ko à LA-13 (D359, 1 d) ; `docs/preuves/D358/cadrage.md` (§ 1.1, ME-15, § 5, § 6) ; `docs/preuves/D361/me15/` (lecture, `jouer-me15.py`, `me15-deconnexion.e2e.ts`) ; les entrées de backlog ME-15, L36-3c et LA-6 ; `apps/api/src/staff/staff-pin-rotation.ts`, `apps/api/prisma/rotate-staff-pins.ts`, le contrôleur, le service, le garde, les cookies, le port et l'adaptateur du personnel, `apps/api/src/auth/auth.controller.ts`, `auth.service.ts` (`logout`), `auth.module.ts`, `staff.module.ts` ; dans `apps/pro/src/staff/` : la section des membres, la boîte du mot de passe, l'écran du secret, la section « Équipe », le fournisseur, la logique pure, la garde ; `apps/pro/src/shell/pro-header.tsx` ; la sonde LA-6 de D368.
+- **Poste à l'ouverture** (05/12/2026, 09:10, heure du poste) : sur secteur (100 %), RAM libre 5 657 Mo, `chrome` 0, `headless_shell` 0, aucun processus `node`, Docker 29.9.3, `zwadj-db` « Up 6 days », Node v22.23.5, pnpm 10.34.4, Python 3.15.2, git 2.56.1. **Sur batterie : AUCUNE commande du lot** (consigne, § 0).
+- **Veille** : `docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1` rejoué tel quel (requête limitée à UN processus, aucun réglage d'alimentation modifié), permis aux conditions de S-338 ; à arrêter et vérifier arrêté à la fin.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 71 = L36-3c, (A), (B), (C), (D) ; **1 b** — S-382 à S-385 et S-387 à S-392 ratifiées par adoption, **S-386 remplacée par (D)** ; **1 c** — le motif de (D) pour Ko ; **1 d** — ce que Ko verra ; **R-1** méthode RENFORCÉE pour (A) et (B), les modes de défaillance avant les rouges ; **R-2** les rouges (le bras (a) de D361 LU contre `84bc3bc`, l'intégration) ; **R-3** la migration : UNE valeur, son nom proposé avec son motif, rien d'autre ; **R-4** (C) et (D) dans `apps/pro`, et la MESURE de P-PIN au verrou, sans rien changer ; **R-5** le serveur reste l'autorité, « K-16 puis `/auth/logout` » reste ; **R-6** les e2e existantes vertes sans modification, textes FR et AR ; **R-7** hors lot.
+- **Base de développement de Ko** : **aucune lecture, aucune écriture**. La migration s'y applique par **Ko lui-même** (geste en tête de ses scénarios, précédent NB-5 de D335). L'e2e travaille sur `zwadj_e2e`, `test:int` sur `zwadj_test` (et `zwadj_migration_test` pour la base non vide), jetables. **Aucun `.env` n'est lu ni modifié** (la génération du client Prisma reçoit une adresse jetable explicite).
+- **Ordre des commits de ce lot** (D328, D334 ; consigne, § 3) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (commitée AVANT toute passe), la lecture adverse, les modes de défaillance (R-1 : avant les rouges), l'audit de secrets « a » et son tri — **avant tout `.md` d'autorité** ; (3) **les tests du lot et les pièces de leurs rouges** (empreinte sha256 de chaque fichier de test joué), dont le bras (a) de D361 rejoué contre `84bc3bc` — AVANT le premier commit de code (D334, 5) ; (4) le code ; (5) le harnais `neutralize-r71.py` et les ancres reportées des harnais existants ; (6) les extensions, chacune en commit propre AVANT les fichiers qu'elle couvre ; (7) les pièces des campagnes et des portes ; (8) les gestes de Ko et les trois fichiers d'autorité, **les arbitrages de Ko en première écriture**, la table recopiée à l'identique ; (9) la sortie du contrôle de fin de lot ; push puis fetch, local = `origin/main`.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt (aucun) ; **toute autre migration, ou un contrat d'API neuf** ⇒ arrêt, rapport (R-3) ; **poste sur batterie ⇒ aucune commande du lot**.
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu : chacun se **mesure** et se rapporte avec ses chiffres.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le code du serveur — (A) la déconnexion du compte, (B) la rotation et la migration** :
+
+```
+apps/api/prisma/migrations/20261205100000_staff_session_pin_secret_rotated/migration.sql
+apps/api/prisma/schema.prisma
+packages/types/src/staff.ts
+apps/api/src/staff/staff-store.types.ts
+apps/api/src/staff/staff-store.prisma.ts
+apps/api/src/staff/staff-pin-rotation.ts
+apps/api/prisma/rotate-staff-pins.ts
+apps/api/src/config/env.ts
+apps/api/src/auth/account-logout.ts
+apps/api/src/auth/auth.controller.ts
+apps/api/src/auth/auth.module.ts
+```
+
+**Le code du Pro — (C) la boîte du menu, (D) le mot de passe temporaire** :
+
+```
+apps/pro/src/shell/pro-header.tsx
+apps/pro/src/staff/staff-members-section.tsx
+apps/pro/src/staff/staff-layer-state.ts
+apps/pro/src/staff/staff-layer-context.tsx
+packages/i18n/messages/fr.json
+packages/i18n/messages/ar.json
+```
+
+**Les tests du lot** (écrits AVANT le code ; leurs rouges versés avant le premier commit de code) — NEUFS :
+
+```
+apps/api/src/auth/account-logout.spec.ts
+apps/api/src/staff/staff-account-logout.spec.ts
+apps/api/test/int/staff-account-logout.int-spec.ts
+apps/pro/src/staff/staff-lock-secrets.test.tsx
+apps/pro/src/staff/staff-layer-unnoted.test.ts
+e2e/specs/r71-fin-de-session.e2e.ts
+```
+
+**Les tests EXISTANTS que le lot modifie**, chacun avec son motif (déclarés dès l'ouverture : ils affirment l'ancien comportement que la consigne change) :
+
+```
+apps/api/src/staff/staff-pin-rotation.spec.ts
+apps/api/src/staff/staff-source-guards.spec.ts
+apps/api/test/int/staff-pin-rotation.int-spec.ts
+apps/api/test/int/staff-schema.int-spec.ts
+apps/api/test/int/migration-non-empty.int-spec.ts
+apps/pro/src/staff/staff-members-section.test.tsx
+```
+
+- `staff-pin-rotation.spec.ts` et `staff-pin-rotation.int-spec.ts` : ils affirment que la rotation ne touche **aucune session** (D357, C-3) ; (B) le change.
+- `staff-source-guards.spec.ts` : sa garde « le module de rotation ne NOMME ni session ni appareil » (rang 59, R-2) devient « il ne nomme pas les appareils, et il ne termine les sessions que par la valeur neuve ».
+- `staff-schema.int-spec.ts` : il confronte l'énumération `StaffSessionEndReason` de la base à ses CINQ valeurs ; (B) en ajoute une.
+- `migration-non-empty.int-spec.ts` : son bloc `staff_layer` exige d'être la DERNIÈRE migration, son bloc L35-3 liste les migrations qui suivent D282 ; la migration du lot s'ajoute, et elle reçoit son propre bloc sur une base NON VIDE (D123).
+- `staff-members-section.test.tsx` : son test V-1 affirme S-386 (« le MÊME responsable retrouve le temporaire qu'il n'a pas noté ») ; la consigne remplace S-386 par (D).
+
+**Le harnais du lot** (D272) et les harnais EXISTANTS dont des ancres ou des titres sont périmés par ce lot (prédits à la lecture ; d'autres se déclareront par extension dès leur découverte) :
+
+```
+neutralisation/neutralize-r71.py
+neutralisation/neutralize-r59.py
+neutralisation/neutralize-r70.py
+```
+
+- `neutralize-r59.py` : ses cibles T-6, T-7 et T-10 ont pour ancres des lignes de `staff-pin-rotation.ts` que (B) réécrit (même défaut, même titre, ancre reportée) ; sa cible G-1 (« le module de rotation se met à NOMMER les sessions ») devient sans objet et se **réoriente par écrit** ; les titres des tests de la rotation qui changent sont reportés.
+- `neutralize-r70.py` : le titre de V-1 change avec (D).
+
+**Les pièces de preuve de ce lot** (`docs/preuves/D369/`, exemptées du compteur par D292) :
+
+```
+docs/preuves/D369/table-ouverture.md
+docs/preuves/D369/consigne.md
+docs/preuves/D369/regle-portes.md
+docs/preuves/D369/lecture-adverse/lecture-adverse.md
+docs/preuves/D369/modes-de-defaillance.md
+docs/preuves/D369/audit-secrets-d369a.txt
+docs/preuves/D369/tri-audit-d369a.txt
+docs/preuves/D369/rotation-secret-pin-ko.md
+docs/preuves/D369/scenarios-ko.md
+docs/preuves/D369/arabe-a-relire.md
+docs/preuves/D369/passe-d277.txt
+docs/preuves/D369/controle-fin-de-lot.txt
+```
+
+- `rotation-secret-pin-ko.md` : la procédure de rotation pour Ko, mise à jour pour (B) — la procédure de D357 (`docs/preuves/D357/rotation-secret-pin-ko.md`) est une pièce d'avant et n'est PAS retouchée ; le commentaire d'`env.ts` et l'en-tête du script renvoient à la nouvelle.
+
+**Les trois fichiers d'autorité** (écrits en dernier) :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+
+## C. Fichiers CONDITIONNELS — chacun avec sa condition (le rapport dit lesquels existent)
+
+- **Tout autre test ou spec EXISTANT** que le code rendrait faux (par exemple `apps/api/test/int/logout.int-spec.ts`, `apps/api/test/int/staff-login.int-spec.ts`, `apps/pro/src/staff/staff-layer-state.test.ts`, `apps/pro/src/staff/staff-session-menu.test.tsx`, `apps/pro/src/test-support/staff-doubles.ts`, les e2e `r61` à `r64` et `r70`) : **condition** — la correction est déclarée (empreinte avant / après, motif) et le chemin complet ajouté par une extension AVANT son commit. Attendu : aucun au-delà de la liste B ; **les e2e existantes restent vertes sans modification** (R-6), sinon c'est dit avec la raison.
+- **Un harnais EXISTANT désigné par `lancer-touchees.py`**, ou dont une ancre ou un titre est périmé par ce lot : **condition** — il est déclaré par son **chemin complet** dans une extension, **dès sa désignation ou sa découverte** (règle de Ko, rang 62, 1 b) et AVANT son commit, et rejoué EN ENTIER. **Prédiction** (la fonction de tri du lanceur appliquée à la liste des fichiers prévus, avant le code) : 18 campagnes sur 84 — `adm2`, `r33`, `r38`, `r39`, `r44`, `r56`, `r57`, `r58`, `r59`, `r61`, `r62`, `r63`, `r64`, `r65`, `r66`, `r67`, `r69`, `r70` — plus `r71`.
+- **`docs/preuves/D369/rouges/`**, **`docs/preuves/D369/mesures/`** (dont le bras (a) de D361 rejoué, la mesure de P-PIN au verrou, la dérive du schéma), **`docs/preuves/D369/construction/`**, **`docs/preuves/D369/neutralisation/`**, **`docs/preuves/D369/portes/`**, **`docs/preuves/D369/outils/`**, les audits de secrets et leurs tris au-delà du premier, **`docs/preuves/D369/corrections-tests-apres-rouges.txt`** : **condition** — ils existent quand la mesure qui les produit a eu lieu ; les noms exacts se relèvent à l'écriture et la table est étendue AVANT leur commit. Journaux **masqués** : les jetons par `docs/preuves/D355/neutralisation/masquer-jetons.py`, le nom d'utilisateur par `docs/preuves/D360/masquage/masquer-utilisateur.py`, rejoués tels quels (via `docs/preuves/D361/outils/verser-pieces.py`). ⛔ **Aucun mot de passe temporaire ni aucun PIN n'entre dans une pièce** : le tri des audits le dit explicitement.
+- **`docs/preuves/D369/intermittence/`** : **condition** — l'intermittence d'amorçage des tests d'intégration (D355) revient ; la trace complète de la première occurrence est versée.
+
+## D. Ce que cette table NE déclare PAS
+
+- **`apps/client/`, `packages/ui/`, `packages/api-client/`** ; **toute autre migration** ; **tout contrat d'API neuf** (R-3 : arrêt).
+- **La base de développement de Ko** (aucune lecture, aucune écriture : Ko applique la migration lui-même), tout fichier `.env`.
+- **R-7, hors lot** : la réactivation et le changement de rôle ; l'écran admin du recours ; la MFA et la relecture du rôle ADMIN ; le message « demande changée ailleurs » ; la liste des visites ; la phrase de « Ma salle » ; les couleurs de la légende ; `r62` (PIN = port) ; le nom d'utilisateur dans les sorties d'audit ; l'erreur du contrôle des mots de passe temporaires sur sa propre valeur d'essai (une ligne de backlog).
+- **L'écran du PIN d'un membre (P-PIN) au verrou** : MESURÉ et rapporté, **non modifié** (R-4).
+
+## Extensions de la table
+
+(Aucune à l'ouverture. Chaque extension s'ajoute ici, en commit propre, AVANT les fichiers qu'elle couvre.)
