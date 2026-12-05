@@ -1,0 +1,49 @@
+D368 — sortie du contrôle de fin de lot, relevée AVANT son propre commit (HEAD ci-dessous = 12431f5, le dernier commit du lot hors cette pièce et son script ; le script est lancé HORS de l'arbre, la pièce écrite puis mise en place).
+
+════════ 1. LE CONTRÔLE DE FIN DE LOT (docs/preuves/D368/outils/controle-fin-de-lot.py, lancé depuis la racine en C:/…, argument 5 = nombre d'extensions)
+D368 — contrôle de fin de lot. SHA de départ a95519c ; HEAD examiné 12431f5.
+commits du lot (--first-parent, ordre chronologique) : 17 ; fusions parmi eux : 0
+[1] premier commit c484b8e : fichiers ['docs/preuves/D368/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 153 ; chemins complets déclarés par la table (extensions comprises) : 168 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « apps/pro/src/venues/invente.tsx » déclaré ? False (attendu False) ; bras positif : « apps/pro/src/staff/staff-members.ts » déclaré ? True (attendu True)
+[2 bis] déclarés et ABSENTS du diff : 15 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · docs/preuves/D368/controle-fin-de-lot.txt
+      · docs/preuves/D368/outils/controle-fin-de-lot.py
+      · neutralisation/neutralize-adm2.py
+      · neutralisation/neutralize-r26.py
+      · neutralisation/neutralize-r33.py
+      · neutralisation/neutralize-r38.py
+      · neutralisation/neutralize-r39.py
+      · neutralisation/neutralize-r42.py
+      · neutralisation/neutralize-r58.py
+      · neutralisation/neutralize-r61.py
+      · neutralisation/neutralize-r62.py
+      · neutralisation/neutralize-r64.py
+      · neutralisation/neutralize-r65.py
+      · neutralisation/neutralize-r66.py
+      · neutralisation/neutralize-r67.py
+[3] lecture adverse versée au commit edfded0 (rang 2) ; premiers commits des trois .md d'autorité : ['f8a41cb', '8c412d1', '8c412d1'] (rangs [15, 16, 16]) ; la PREMIÈRE écriture d'autorité (f8a41cb) ne porte que ZWADJ_CONTINUITE.md : True -> ✓
+[4] pièces des rouges (pro, existants, e2e, e2e-existant) aux commits ['5db8165'] (rang max 4) ; premier commit de code 608c08f (rang 7), 10 fichier(s) de code ; commits de code ['608c08f'] -> ✓
+[4 bis] 8 pièces de rouge ; empreintes lues : 59 ; conformes au fichier du commit qui les verse (octets ou forme CRLF) : 59 ; écarts : [] (attendu []) -> ✓
+[4 ter] correction des tests après rouges (corrige-pro.txt) : commit 5e75671 (rang 6), après l'extension 2 4df30df (rang 5) ; tests du lot portés par ce commit : 2 sur 2 ; la note y est : True -> ✓
+[4 ter] correction des tests après rouges (corrige2-pro.txt) : commit 256658e (rang 9), après l'extension 3 fd8bf51 (rang 8) ; tests du lot portés par ce commit : 2 sur 2 ; la note y est : True -> ✓
+[5] extension 1 : 8 fichier(s) dont 8 neuf(s), commit de l'extension 1f8cb24 (rang 3, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 4 ; commités : 8 -> ✓
+[5] extension 2 : 4 fichier(s) dont 4 neuf(s), commit de l'extension 4df30df (rang 5, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 6 ; commités : 4 -> ✓
+[5] extension 3 : 3 fichier(s) dont 3 neuf(s), commit de l'extension fd8bf51 (rang 8, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 9 ; commités : 3 -> ✓
+[5] extension 4 : 24 fichier(s) dont 24 neuf(s), commit de l'extension a52bf47 (rang 11, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 12 ; commités : 11 -> ✓
+[5] extension 5 : 98 fichier(s) dont 98 neuf(s), commit de l'extension 45c2cf6 (rang 13, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 14 ; commités : 97 -> ✓
+    extensions lues : 5 (attendu 5) -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] R-1 (packages/i18n permis) : 153 fichiers examinés, 0 dans le périmètre interdit (attendu 0) []
+[8] .gitattributes touché par le lot : False (attendu False)
+[9] tests et specs e2e EXISTANTS modifiés ou supprimés : 1 ['apps/pro/src/staff/staff-access-source-guard.test.ts'] (attendu exactement ['apps/pro/src/staff/staff-access-source-guard.test.ts']) ; neufs : ['e2e/specs/r70-gestion-membres.e2e.ts']
+VERDICT : ✓ toutes les conditions tenues
+
+[2 bis] se lit : cette pièce et son script (commités avec elle) ; les harnais désignés à l'extension 4 dont aucune ancre n'était périmée (rejoués tels quels, non modifiés).
+
+════════ 2. LES PORTES ET LES CAMPAGNES COUVRENT HEAD
+Les seize campagnes désignées, les six portes et la seconde passe e2e ont été jouées sur 8d0d200 (docs/preuves/D368/portes/_index.txt : « SHA: 8d0d200… », arbre propre avant et après ; neutralisation/_index.txt : « HEAD 8d0d200 · porcelain [0 ligne(s)] » à chaque départ et arrivée). Depuis 8d0d200 : 104 fichiers à 12431f5, dont hors docs/preuves/ : AGENTS.md, ZWADJ_BACKLOG.md, ZWADJ_CONTINUITE.md (les trois fichiers d'autorité) ; aucune ligne d'apps/, de packages/, d'e2e/ ni de neutralisation/.
+La passe D277 avant et après les écritures : docs/preuves/D368/passe-d277.txt.
+
+════════ 3. LE POSTE À LA FIN
+05/12/2026, 03:13 (heure du poste) : la requête d'éveil (docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1, rejoué tel quel ; la seconde de la session, posée à 22:32:23 le 04/12) ARRÊTÉE et VÉRIFIÉE arrêtée (0 processus PowerShell exécutant le script ; un premier relevé en comptait 3 parce que ses propres lignes de commande contenaient le nom — remesuré en excluant la requête) ; aucun réglage d'alimentation modifié. Sur secteur (100 %), RAM libre 5 387 Mo, chrome 0, headless_shell 0, aucun processus node, aucun port de l'application ni de l'e2e en écoute, zwadj-db « Up 6 days » (inchangé). La base de développement : ni lue ni écrite ; aucun .env lu ni modifié.
