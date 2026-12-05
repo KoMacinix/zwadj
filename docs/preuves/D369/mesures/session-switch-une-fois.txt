@@ -1,0 +1,73 @@
+# D360 — pièce « D369 — session-switch, un échec unique dans pnpm test » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 73 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3276 octets, sha256 a5ee4360dfbf781be4bd5ce93e9d2a7bd429751754ec9bda420146fbb519001f.
+⛔ PIÈCE MASQUÉE — D369 — session-switch, un échec unique dans pnpm test. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2487 octets, sha256 f9e6da49357682726d983a671bf0abec400a0ad9c2bb63939390c281390897f4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D369 — l'échec UNIQUE de `apps/pro/src/admin/session-switch.test.tsx` dans `pnpm test` (racine), sur l'arbre du code du lot avant son commit, le 05/12/2026 vers 15:54, sur secteur — extrait de la sortie brute (le bloc d'échec entier, puis les lignes de résumé des paquets).
+# lignes de la sortie brute parcourues : 894 ; bloc d'échec : lignes 819 à 873
+# ---- bloc d'échec ----
+ FAIL  src/admin/session-switch.test.tsx > MD-ADM-10 — PRO → ADMIN → PRO dans un même navigateur : rien ne reste de l'autre compte > PRO A → ADMIN → PRO B : à l'INSTANT où B arrive (sa lecture n'est pas revenue), la liste de A n'est pas rendue ; B lit ensuite les siennes ; le brouillon de A n'est pas le sien
+AssertionError: expected 'loading' to be 'Salle de B' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <output
+        data-testid="qui"
+      >
+        pro-b
+      </output>
+      <output
+        data-testid="salles"
+      >
+        loading
+      </output>
+      <button
+        type="button"
+      >
+        connexion
+      </button>
+      <button
+        type="button"
+      >
+        déconnexion
+      </button>
+      <button
+        type="button"
+      >
+        écrire
+      </button>
+    </div>
+  </body>
+</html>
+
+Expected: "Salle de B"
+Received: "loading"
+
+ ❯ src/admin/session-switch.test.tsx:156:46
+    154| 
+    155|     await act(async () => m.liberer([salle("Salle de B")]));
+    156|     await waitFor(() => expect(lu("salles")).toBe("Salle de B"));
+       |                                              ^
+    157|   });
+    158| });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+# ---- résumés (dans l'ordre des paquets) ----
+ Test Files  9 passed (9)
+      Tests  82 passed (82)
+ Test Files  1 failed | 99 passed (100)
+      Tests  1 failed | 1811 passed (1812)
+ Test Files  47 passed (47)
+      Tests  583 passed (583)
+ Test Files  1 failed | 89 passed (90)
+      Tests  1 failed | 1463 passed (1464)

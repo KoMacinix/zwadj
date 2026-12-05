@@ -89,10 +89,11 @@ describe("STAFF_LIMITS — UN levier pour toutes les durées (MP-43, DR5)", () =
 });
 
 describe("les énumérations du personnel suivent le schéma ratifié (tranche [L36-3], D186)", () => {
-  it("StaffRole = MANAGER, EMPLOYEE ; StaffStatus = ACTIVE, DISABLED ; fins de session = IDLE, LOGOUT, DISABLED, PASSWORD_CHANGED, PIN_LOCKED", () => {
+  it("StaffRole = MANAGER, EMPLOYEE ; StaffStatus = ACTIVE, DISABLED ; fins de session = IDLE, LOGOUT, DISABLED, PASSWORD_CHANGED, PIN_LOCKED, PIN_SECRET_ROTATED", () => {
     expect(Object.values(StaffRole).sort()).toEqual(["EMPLOYEE", "MANAGER"]);
     expect(Object.values(StaffStatus).sort()).toEqual(["ACTIVE", "DISABLED"]);
-    expect(Object.values(StaffSessionEndReason).sort()).toEqual(["DISABLED", "IDLE", "LOGOUT", "PASSWORD_CHANGED", "PIN_LOCKED"]);
+    // ⛔ Rang 71 (D369, L36-3c, (B)) — `PIN_SECRET_ROTATED` : la fin écrite par la rotation du secret du PIN (fichier MODIFIÉ, déclaré : extension de la table d'ouverture de D369).
+    expect(Object.values(StaffSessionEndReason).sort()).toEqual(["DISABLED", "IDLE", "LOGOUT", "PASSWORD_CHANGED", "PIN_LOCKED", "PIN_SECRET_ROTATED"]);
   });
 });
 
