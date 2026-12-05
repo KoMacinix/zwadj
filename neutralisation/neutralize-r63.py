@@ -6,6 +6,7 @@ Ce que le lot ajoute, et que chaque cible neutralise (une garde neuve dont on n'
   · la SECTION (`staff-team-section.tsx`) : l'avertissement avant tout geste et redit dans la boîte, la boîte avant K-14, « Annuler » qui n'appelle rien, la précondition `emailVerified === true`, la carte qui renvoie vers la
     section e-mail, le formulaire fermé d'office, la confirmation du mot de passe, le contrat importé, le vol unique, l'adoption à l'acquittement et au démontage, les refus distingués, le Manager seul (S-*) ;
   · la PAGE Compte (`account-settings-page.tsx`) : l'ancre de la section e-mail (P-*) ;
+  ⚠ ANCRE DE S-15 REPORTÉE AU RANG 70 (D368) : la carte du Manager se tient à `accessRole` (elle reste montée sous un verrou) ; même défaut visé, même titre ;
   · le FOURNISSEUR (`staff-layer-context.tsx`) : K-14 rendu À L'APPELANT sans état changé ni secret lu, la retenue des lectures pendant le PIN, le 409 qui relit K-17 et lui seul (F-*) ;
   · les CATALOGUES (C-*) ;
   · le navigateur réel (`--e2e`) : la spec `e2e/specs/r63-activation-equipe.e2e.ts` (X-*).
@@ -162,7 +163,7 @@ cible("S-14. ⛔ ME-6 — un refus métier et une limite de débit se lisent com
       "setFormError(t(staffProblemMessageKey(classifyStaffError(error))));", 'setFormError(t("staff.ui.errors.outage"));',
       {"equipe": "409 déjà activée : son message", "equipe#2": "429 limite de débit : son message"})
 cible("S-15. ⛔ P1 — un EMPLOYÉ voit la carte « équipe activée » (« ensuite, le Manager seulement »)", SECTION,
-      'if (layer.phase === "active" && layer.member?.role === "MANAGER") return', 'if (layer.phase === "active" && layer.member !== null) return',
+      'if (layer.accessRole === "MANAGER") return', 'if (layer.accessRole !== null) return',
       {"equipe": "⛔ un EMPLOYÉ ne voit RIEN de la section"})
 cible("S-16. ⛔ P1 — la porte est offerte dans une autre phase qu'« éteinte » (un employé identifié la voit)", SECTION,
       'if (layer.phase !== "off") return null;', 'if (layer.phase === "loading") return null;',

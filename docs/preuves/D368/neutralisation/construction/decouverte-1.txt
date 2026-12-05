@@ -1,0 +1,419 @@
+# D360 — pièce « D368 — découverte 1 de neutralize-r70.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 419 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 47151 octets, sha256 3e6f60ab36d64b0ddd4909d2f154522bc79401019a84d188a49df1f86ed73820.
+⛔ PIÈCE MASQUÉE — D368 — découverte 1 de neutralize-r70.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 46374 octets, sha256 ca9574efd3ea96bb3b0e7a659b75ca532a58b40fa205ece5e8a154c5b7323936. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 593a187d23fa873cd48b60d9d0c7b7a1a5cde3c120d39021983ff82f4660e2f2  (neutralize-r70.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, d'`apps/client`, de `packages/types`, `ui`, `api-client` ni de migration ; plage close du rang 70) :
+  contrôle R-1 ✓ 34 fichier(s) du rang 70 (`a95519c..608c08f`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 45 déclarées · 45 jouées · 0 non jouée(s) (sans --e2e) · 6 mesure(s) distincte(s) · 6 fichier(s) muté(s)
+  pré-vol acces : code 0 · passés 8 · en échec 0
+  pré-vol e2e-r70 : code 0 · ok 3 · x 0
+  pré-vol gardes : code 0 · passés 43 · en échec 0
+  pré-vol membres : code 0 · passés 35 · en échec 0
+  pré-vol pur : code 0 · passés 20 · en échec 0
+  pré-vol source : code 0 · passés 6 · en échec 0
+■ S-1. ⛔ le fournisseur LIT le temporaire au passage (il entre dans le portillon)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · ROUGE — passés 4 · en échec 2
+      FAIL  src/staff/staff-members-source-guard.test.ts > ⛔ R-2 — la règle du secret > UN SEUL fichier de production lit `.temporaryPassword` : le module pur qui sépare ; la section appelle la séparation
+         ↳ AssertionError: expected [ …(2) ] to deeply equal [ 'staff/staff-members.ts' ]
+      FAIL  src/staff/staff-members-source-guard.test.ts > ⛔ R-2 — la règle du secret > ⛔ ni le fournisseur, ni la logique pure du portillon, ni la garde ne nomment le secret des membres : il passe par l'AP
+         ↳ AssertionError: staff/staff-layer-context.tsx: expected true to be false // Object.is equality
+■ S-2. ⛔ le temporaire est écrit dans l'historique
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 30 · en échec 5
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe 
+         ↳ AssertionError: expected [ 'historique' ] to deeply equal []
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-4 ⛔ la page quittée PENDANT que le temporaire est affiché : il n'est NULLE PART, et rien ne le fait revenir
+         ↳ AssertionError: expected [ 'historique' ] to deeply equal []
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fournisseur expose, ni l'a
+         ↳ AssertionError: expected [ 'texte', 'historique' ] to deeply equal [ 'texte' ]
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne rel
+         ↳ AssertionError: expected [ 'historique' ] to deeply equal []
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART
+         ↳ AssertionError: expected [ 'historique' ] to deeply equal []
+■ S-3. ⛔ le temporaire est écrit dans le stockage du navigateur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [gardes] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-members-section.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le press
+         ↳ AssertionError: staff/staff-members-section.tsx : /\blocalStorage\b/: expected true to be false // Object.is equality
+   [membres] code 1 · ROUGE — passés 30 · en échec 5
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe 
+         ↳ AssertionError: expected [ 'localStorage' ] to deeply equal []
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-4 ⛔ la page quittée PENDANT que le temporaire est affiché : il n'est NULLE PART, et rien ne le fait revenir
+         ↳ AssertionError: expected [ 'localStorage' ] to deeply equal []
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fournisseur expose, ni l'a
+         ↳ AssertionError: expected [ 'texte', 'localStorage' ] to deeply equal [ 'texte' ]
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne rel
+         ↳ AssertionError: expected [ 'localStorage' ] to deeply equal []
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART
+         ↳ AssertionError: expected [ 'localStorage' ] to deeply equal []
+■ S-4. ⛔ le temporaire est posé en attribut
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · ROUGE — passés 5 · en échec 1
+      FAIL  src/staff/staff-members-source-guard.test.ts > ⛔ R-2 — la règle du secret > ⛔ la section ne journalise rien, n'écrit aucune adresse et ne pose aucun attribut avec le secret
+         ↳ AssertionError: expected true to be false // Object.is equality
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fournisseur expose, ni l'a
+         ↳ AssertionError: expected [ 'texte', 'attribut data-secret' ] to deeply equal [ 'texte' ]
+■ S-5. ⛔ « Je l'ai noté » ne fait plus disparaître le temporaire
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 33 · en échec 2
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe 
+         ↳ AssertionError: la ligne de Yacine accueil: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne rel
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+■ S-6. ⛔ le temporaire survit au démontage et revient (gardé hors du composant)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 10 · en échec 25
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe 
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-4 ⛔ la page quittée PENDANT que le temporaire est affiché : il n'est NULLE PART, et rien ne le fait revenir
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fournisseur expose, ni l'a
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-6 ⛔ nom déjà pris (409, un membre désactivé compris) : le message dans le formulaire, aucun secret, la liste relue
+         ↳ AssertionError: la ligne de Yacine accueil: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-7 ⛔ un second envoi PENDANT que K-20 est en vol n'en fait pas un second
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-8 ⛔ une réponse SANS mot de passe temporaire est une panne : aucun écran du secret vide
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-9 ⛔ un 403 de capacité à la création se lit comme un refus, dans le bandeau de la section
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-1 ⛔ « Réinitialiser » ouvre une boîte qui nomme le membre et dit ce que cela fait ; « Annuler » n'appelle rien
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne rel
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-1 ⛔ la boîte dit que c'est DÉFINITIF et que le nom reste pris ; son bouton est celui d'une destruction ; « Annuler » n'appe
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message
+         ↳ AssertionError: la ligne de Second responsable: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse
+         ↳ AssertionError: la ligne de Nadia neuve: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la li
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-4 ⛔ un 403 de CAPACITÉ reste dans le bandeau de la section (
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-5 ⛔ la liste est relue après un geste RÉUSSI aussi
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-6 ⛔ pendant qu'un geste est en vol, les gestes de SA ligne s
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-1 ⛔ le MÊME responsable retrouve le temporaire qu'il n'a pas noté ; pendant le verrou, masqué et inerte, absen
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-3 ⛔ la boîte de confirmation ouverte se ferme au verrou et ne revient pas
+         ↳ AssertionError: la ligne de Karima caisse: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-4 « Changer mon mot de passe » de ma ligne ouvre le changement ; au verrou la boîte se ferme
+         ↳ AssertionError: la ligne de Amine responsable: expected null not to be null
+■ S-7. ⛔ la séparation rend le membre BRUT : le secret glissé dedans en sort
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-members.test.ts > ⛔ R-2 — LA fonction qui sépare le membre du secret (K-20, K-21) > ⛔ même si le serveur glissait le secret DANS le membre, il n'en sort pas : seuls les six champ
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ S-8. ⛔ un temporaire VIDE est accepté (un écran du secret vide)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-members.test.ts > ⛔ R-2 — LA fonction qui sépare le membre du secret (K-20, K-21) > ⛔ un mot de passe vide : refusée (null), jamais un écran du secret vide
+         ↳ AssertionError: expected { member: { …(6) }, secret: { …(2) } } to be null
+■ S-9. ⛔ la réinitialisation ne montre plus son temporaire
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne rel
+         ↳ AssertionError: expected null not to be null
+■ V-1. ⛔ la carte du responsable se démonte sous le verrou (le temporaire et la saisie perdus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-1 ⛔ le MÊME responsable retrouve le temporaire qu'il n'a pas noté ; pendant le verrou, masqué et inerte, absen
+         ↳ AssertionError: expected null not to be null
+■ V-2. ⛔ la liste est lue SOUS le verrou
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 0 · VERT — passés 35 · en échec 0
+■ V-3. ⛔ la boîte de confirmation reste ouverte sous le verrou
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-3 ⛔ la boîte de confirmation ouverte se ferme au verrou et ne revient pas
+         ↳ AssertionError: expected <div class="dialog-panel" …(4)>…(3)</div> to be null
+■ V-4. ⛔ « Changer mon mot de passe » reste ouvert sous le verrou
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-4 « Changer mon mot de passe » de ma ligne ouvre le changement ; au verrou la boîte se ferme
+         ↳ AssertionError: expected <div …(4)><h2 …(1)></h2>
+■ L-1. ⛔ un état se lit comme un autre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désacti
+         ↳ AssertionError: Rachid expiré : état: expected false to be true // Object.is equality
+■ L-2. ⛔ la dernière connexion est lue à Londres
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-2 ⛔ la dernière connexion est une date au FUSEAU D'ALGER ; un membre jamais connecté le dit
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ L-3. ⛔ l'échéance du temporaire est lue à Londres
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-2 ⛔ créer : K-20 reçoit EXACTEMENT le nom et le rôle ; le temporaire est montré UNE fois, un seul bouton, avec « Zwa
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ L-4. ⛔ MA ligne offre « Réinitialiser » et « Désactiver »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-members.test.ts > S-305 — ce qu'une ligne offre > MA ligne : le changement de mot de passe, quel que soit son état
+         ↳ AssertionError: expected 'manage' to be 'own' // Object.is equality
+   [membres] code 1 · ROUGE — passés 33 · en échec 2
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-3 ⛔ sur MA ligne : « Changer mon mot de passe », ni « Réinitialiser » ni « Désactiver » (S-305) ; les autres ont 
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-4 « Changer mon mot de passe » de ma ligne ouvre le changement ; au verrou la boîte se ferme
+         ↳ AssertionError: le bouton « Changer mon mot de passe »: expected null not to be null
+■ L-5. ⛔ une ligne désactivée offre encore des gestes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-members.test.ts > S-305 — ce qu'une ligne offre > un autre membre : les gestes, tant qu'il n'est pas désactivé ; désactivé : rien
+         ↳ AssertionError: expected 'manage' to be 'none' // Object.is equality
+   [membres] code 1 · ROUGE — passés 33 · en échec 2
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-3 ⛔ sur MA ligne : « Changer mon mot de passe », ni « Réinitialiser » ni « Désactiver » (S-305) ; les autres ont 
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ L-6. ⛔ sans identifiant de soi, les gestes sont offerts
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-members.test.ts > S-305 — ce qu'une ligne offre > ⛔ sans identifiant de soi (rien n'a identifié le responsable), AUCUNE ligne n'offre les gestes
+         ↳ AssertionError: expected 'manage' to be 'none' // Object.is equality
+■ L-7. ⛔ une ligne mal formée est acceptée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pur] code 1 · ROUGE — passés 14 · en échec 6
+      FAIL  src/staff/staff-members.test.ts > K-19 — lire la liste (D120 : un mauvais type s'affiche, il ne fait pas tomber — on le refuse) > ⛔ un nom qui n'est pas un texte : refusée (null)
+         ↳ AssertionError: expected [ null ] to be null
+      FAIL  src/staff/staff-members.test.ts > K-19 — lire la liste (D120 : un mauvais type s'affiche, il ne fait pas tomber — on le refuse) > ⛔ un rôle inconnu : refusée (null)
+         ↳ AssertionError: expected [ null ] to be null
+      FAIL  src/staff/staff-members.test.ts > K-19 — lire la liste (D120 : un mauvais type s'affiche, il ne fait pas tomber — on le refuse) > ⛔ un état inconnu : refusée (null)
+         ↳ AssertionError: expected [ null ] to be null
+      FAIL  src/staff/staff-members.test.ts > K-19 — lire la liste (D120 : un mauvais type s'affiche, il ne fait pas tomber — on le refuse) > ⛔ une dernière connexion qui n'est ni nulle ni un texte : refusé
+         ↳ AssertionError: expected [ null ] to be null
+      FAIL  src/staff/staff-members.test.ts > K-19 — lire la liste (D120 : un mauvais type s'affiche, il ne fait pas tomber — on le refuse) > ⛔ sans identifiant : refusée (null)
+         ↳ AssertionError: expected [ null ] to be null
+      FAIL  src/staff/staff-members.test.ts > K-19 — lire la liste (D120 : un mauvais type s'affiche, il ne fait pas tomber — on le refuse) > ⛔ une ligne nulle parmi des bonnes : refusée (null)
+         ↳ AssertionError: expected [ { …(6) }, null ] to be null
+■ L-8. ⛔ une réponse mal formée devient une liste vide, présentée comme un fait
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-8 ⛔ une liste MAL FORMÉE est une panne (D120) : jamais « undefined » à l'écran
+         ↳ AssertionError: expected null not to be null
+■ L-9. ⛔ « Réessayer » ne s'offre qu'au refus de droits
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 33 · en échec 2
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-6 ⛔ une PANNE de lecture : son message et « Réessayer », qui relit
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-7 ⛔ un 403 de CAPACITÉ à la lecture se lit comme un refus, sans « Réessayer »
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ L-10. ⛔ un EMPLOYÉ voit la section du responsable
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-4 un EMPLOYÉ ne voit rien de la section et n'appelle aucune route des membres
+         ↳ AssertionError: expected <h2 id="_r_c_"></h2> to be null
+■ C-1. ⛔ un rôle est présélectionné
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-1 le formulaire n'apparaît qu'au clic ; AUCUN rôle n'est présélectionné ; `required` natif ; sans rôle ou avec un no
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ C-2. ⛔ le rôle n'est plus requis au navigateur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-1 le formulaire n'apparaît qu'au clic ; AUCUN rôle n'est présélectionné ; `required` natif ; sans rôle ou avec un no
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ C-3. ⛔ le rôle saisi n'est pas celui envoyé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-2 ⛔ créer : K-20 reçoit EXACTEMENT le nom et le rôle ; le temporaire est montré UNE fois, un seul bouton, avec « Zwa
+         ↳ AssertionError: expected { accountName: 'Yacine accueil', …(1) } to deeply equal { accountName: 'Yacine accueil', …(1) }
+■ C-4. ⛔ la création n'est plus à vol unique
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-7 ⛔ un second envoi PENDANT que K-20 est en vol n'en fait pas un second
+         ↳ AssertionError: expected 2 to be 1 // Object.is equality
+■ C-5. ⛔ la liste n'est pas relue après une création
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 33 · en échec 2
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe 
+         ↳ AssertionError: la ligne de Yacine accueil: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-6 ⛔ nom déjà pris (409, un membre désactivé compris) : le message dans le formulaire, aucun secret, la liste relue
+         ↳ AssertionError: expected 1 to be greater than 1
+■ C-6. ⛔ un refus de capacité à la création s'écrit dans le formulaire
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-9 ⛔ un 403 de capacité à la création se lit comme un refus, dans le bandeau de la section
+         ↳ AssertionError: expected <form novalidate …(1)>…(4)</form> to be null
+■ G-1. ⛔ « Réinitialiser » part sans confirmation
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 30 · en échec 5
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-1 ⛔ « Réinitialiser » ouvre une boîte qui nomme le membre et dit ce que cela fait ; « Annuler » n'appelle rien
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne rel
+         ↳ AssertionError: la boîte « Réinitialiser le mot de passe de « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé
+         ↳ AssertionError: la boîte « Réinitialiser le mot de passe de « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER
+         ↳ AssertionError: la boîte « Réinitialiser le mot de passe de « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse
+         ↳ AssertionError: la boîte « Réinitialiser le mot de passe de « Karima caisse » ? »: expected null not to be null
+■ G-2. ⛔ « Désactiver » part sans confirmation
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 23 · en échec 12
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-1 ⛔ la boîte dit que c'est DÉFINITIF et que le nom reste pris ; son bouton est celui d'une destruction ; « Annuler » n'appe
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste
+         ↳ AssertionError: la boîte « Désactiver « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message
+         ↳ AssertionError: la boîte « Désactiver « Second responsable » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse
+         ↳ AssertionError: la boîte « Désactiver « Nadia neuve » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue
+         ↳ AssertionError: la boîte « Désactiver « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste
+         ↳ AssertionError: la boîte « Désactiver « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la li
+         ↳ AssertionError: la boîte « Désactiver « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-4 ⛔ un 403 de CAPACITÉ reste dans le bandeau de la section (
+         ↳ AssertionError: la boîte « Désactiver « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-5 ⛔ la liste est relue après un geste RÉUSSI aussi
+         ↳ AssertionError: la boîte « Désactiver « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-6 ⛔ pendant qu'un geste est en vol, les gestes de SA ligne s
+         ↳ AssertionError: la boîte « Désactiver « Karima caisse » ? »: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-3 ⛔ la boîte de confirmation ouverte se ferme au verrou et ne revient pas
+         ↳ AssertionError: expected null not to be null
+■ G-3. ⛔ la désactivation ne se présente plus comme une destruction
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-1 ⛔ la boîte dit que c'est DÉFINITIF et que le nom reste pris ; son bouton est celui d'une destruction ; « Annuler » n'appe
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ G-4. ⛔ les gestes d'une ligne restent allumés pendant le vol
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-6 ⛔ pendant qu'un geste est en vol, les gestes de SA ligne s
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ G-5. ⛔ la liste n'est plus relue après un geste
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 26 · en échec 9
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne rel
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la li
+         ↳ AssertionError: expected 1 to be greater than 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-5 ⛔ la liste est relue après un geste RÉUSSI aussi
+         ↳ AssertionError: expected 1 to be greater than 1
+■ F-1. ⛔ le geste suivant n'efface plus le message de la ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER
+         ↳ AssertionError: expected <p class="field-error" …(2)></p> to be null
+■ F-2. ⛔ le message n'est plus écrit près de la ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 28 · en échec 7
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé
+         ↳ AssertionError: expected undefined to be 'Ce membre est désactivé.' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message
+         ↳ AssertionError: expected undefined to be 'Votre salle doit garder au moins un M…' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER
+         ↳ AssertionError: expected undefined to be 'Ce membre est désactivé.' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue
+         ↳ AssertionError: expected undefined to be 'Trop de tentatives. Réessayez dans qu…' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste
+         ↳ AssertionError: expected undefined to be 'Service momentanément indisponible. R…' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la li
+         ↳ AssertionError: expected undefined to be 'Ce membre n\'existe pas dans votre sa…' // Object.is equality
+■ F-3. ⛔ le message n'est plus annoncé (plus de role=alert)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 28 · en échec 7
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé
+         ↳ AssertionError: expected undefined to be 'Ce membre est désactivé.' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message
+         ↳ AssertionError: expected undefined to be 'Votre salle doit garder au moins un M…' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER
+         ↳ AssertionError: expected undefined to be 'Ce membre est désactivé.' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue
+         ↳ AssertionError: expected undefined to be 'Trop de tentatives. Réessayez dans qu…' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste
+         ↳ AssertionError: expected undefined to be 'Service momentanément indisponible. R…' // Object.is equality
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la li
+         ↳ AssertionError: expected undefined to be 'Ce membre n\'existe pas dans votre sa…' // Object.is equality
+■ F-4. ⛔ un refus de capacité part sous la ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [membres] code 1 · ROUGE — passés 34 · en échec 1
+      FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-4 ⛔ un 403 de CAPACITÉ reste dans le bandeau de la section (
+         ↳ AssertionError: expected <p class="field-error" …(2)></p> to be null
+■ A-1. ⛔ une écriture des membres n'a plus de ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [acces] code 1 · ROUGE — passés 6 · en échec 2
+      FAIL  src/staff/staff-access-source-guard.test.ts > ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de s
+         ↳ AssertionError: staff.disableMembre : aucune méthode de client: expected undefined not to be undefined
+      FAIL  src/staff/staff-access-source-guard.test.ts > ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > ⛔ TOUTE écriture d'un client de l'app Pro a SA ligne, ou une exemption que le serveur co
+         ↳ AssertionError: expected [ 'staff.disableMember' ] to deeply equal []
+■ A-2. ⛔ une ligne diverge du serveur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [acces] code 1 · ROUGE — passés 7 · en échec 1
+      FAIL  src/staff/staff-access-source-guard.test.ts > ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de s
+         ↳ AssertionError: staff.createMember (POST /pro/staff/members): expected 'personnel' to be 'salle' // Object.is equality
+■ X-1. ⛔ (navigateur) MA ligne offre les deux gestes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r70] code 1 · ROUGE — ok 2 · x 1
+■ X-2. ⛔ (navigateur) « Je l'ai noté » ne fait plus disparaître le temporaire
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r70] code 1 · ROUGE — ok 2 · x 1
+■ X-3. ⛔ (navigateur) la liste n'est plus relue après un geste
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r70] code 1 · ROUGE — ok 2 · x 1
+■ X-4. ⛔ (navigateur) le rôle saisi n'est pas celui envoyé : l'employé devient responsable
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r70] code 1 · ROUGE — ok 1 · x 2
+■ X-5. ⛔ (navigateur) un échec de geste n'est plus écrit près de la ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r70] code 1 · ROUGE — ok 2 · x 1
+  empreintes : 6 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 45 cible(s) jouée(s) sur 45, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
