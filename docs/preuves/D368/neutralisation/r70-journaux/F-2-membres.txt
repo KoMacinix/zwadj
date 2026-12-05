@@ -1,0 +1,2382 @@
+# D360 — pièce « D368 — journal F-2-membres.log de neutralize-r70.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 2382 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 73042 octets, sha256 71d3e610330edbe26b1746c89b23b0d4b5b0c5299ef61fed5c3e509fd7928e8f.
+⛔ PIÈCE MASQUÉE — D368 — journal F-2-membres.log de neutralize-r70.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 72255 octets, sha256 4ca3a6be6760a2c2e0925929fe2d36da25c7e6833c1b6485208d8da15e5cfe6d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 02b924f4e25e6cb0652314d1a1cb49b76a95dc5f4feb0091cc20b076da2bc6f6  (neutralize-r70.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-members-section.test.tsx (35 tests | 7 failed) 10588ms
+   ✓ R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé 112ms
+   ✓ R-5 — la liste des membres (K-19) > L-2 ⛔ la dernière connexion est une date au FUSEAU D'ALGER ; un membre jamais connecté le dit 38ms
+   ✓ R-5 — la liste des membres (K-19) > L-3 ⛔ sur MA ligne : « Changer mon mot de passe », ni « Réinitialiser » ni « Désactiver » (S-305) ; les autres ont les deux ; une ligne désactivée n'en a aucun 48ms
+   ✓ R-5 — la liste des membres (K-19) > L-4 un EMPLOYÉ ne voit rien de la section et n'appelle aucune route des membres 75ms
+   ✓ R-5 — la liste des membres (K-19) > L-5 couche éteinte : aucune route des membres n'est appelée 55ms
+   ✓ R-5 — la liste des membres (K-19) > L-6 ⛔ une PANNE de lecture : son message et « Réessayer », qui relit 63ms
+   ✓ R-5 — la liste des membres (K-19) > L-7 ⛔ un 403 de CAPACITÉ à la lecture se lit comme un refus, sans « Réessayer » 51ms
+   ✓ R-5 — la liste des membres (K-19) > L-8 ⛔ une liste MAL FORMÉE est une panne (D120) : jamais « undefined » à l'écran 29ms
+   ✓ R-5 — ajouter un membre (K-20) > C-1 le formulaire n'apparaît qu'au clic ; AUCUN rôle n'est présélectionné ; `required` natif ; sans rôle ou avec un nom trop court : refusé à l'écran, aucun appel 146ms
+   ✓ R-5 — ajouter un membre (K-20) > C-2 ⛔ créer : K-20 reçoit EXACTEMENT le nom et le rôle ; le temporaire est montré UNE fois, un seul bouton, avec « Zwadj ne l'envoie à personne » et son échéance au fuseau d'Alger 83ms
+   ✓ R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe à changer » 101ms
+   ✓ R-5 — ajouter un membre (K-20) > C-4 ⛔ la page quittée PENDANT que le temporaire est affiché : il n'est NULLE PART, et rien ne le fait revenir 157ms
+   ✓ R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fournisseur expose, ni l'adresse, l'historique, un stockage, un cookie, un attribut ou un champ (détecteurs CALIBRÉS) 141ms
+   ✓ R-5 — ajouter un membre (K-20) > C-6 ⛔ nom déjà pris (409, un membre désactivé compris) : le message dans le formulaire, aucun secret, la liste relue 107ms
+   ✓ R-5 — ajouter un membre (K-20) > C-7 ⛔ un second envoi PENDANT que K-20 est en vol n'en fait pas un second 192ms
+   ✓ R-5 — ajouter un membre (K-20) > C-8 ⛔ une réponse SANS mot de passe temporaire est une panne : aucun écran du secret vide 102ms
+   ✓ R-5 — ajouter un membre (K-20) > C-9 ⛔ un 403 de capacité à la création se lit comme un refus, dans le bandeau de la section 75ms
+   ✓ R-5 — réinitialiser (K-21) > I-1 ⛔ « Réinitialiser » ouvre une boîte qui nomme le membre et dit ce que cela fait ; « Annuler » n'appelle rien 93ms
+   ✓ R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne relue « mot de passe à changer » 79ms
+   × R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé 1058ms
+     → expected undefined to be 'Ce membre est désactivé.' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_2n_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_2n_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Désactivé
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ R-5 — désactiver (K-22) > D-1 ⛔ la boîte dit que c'est DÉFINITIF et que le nom reste pris ; son bouton est celui d'une destruction ; « Annuler » n'appelle rien 90ms
+   ✓ R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste 77ms
+   × R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message 1066ms
+     → expected undefined to be 'Votre salle doit garder au moins un M…' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_33_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_33_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Second responsable
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER le laisse ; le geste suivant CONFIRMÉ sur la ligne l'efface 1086ms
+     → expected undefined to be 'Ce membre est désactivé.' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_37_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_37_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse 1084ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3b_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3b_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Nadia neuve
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue 1081ms
+     → expected undefined to be 'Trop de tentatives. Réessayez dans qu…' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3f_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3f_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste relue 1072ms
+     → expected undefined to be 'Service momentanément indisponible. R…' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3j_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3j_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la liste relue 1097ms
+     → expected undefined to be 'Ce membre n\'existe pas dans votre sa…' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3n_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3n_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-4 ⛔ un 403 de CAPACITÉ reste dans le bandeau de la section (D362, S-375), pas sous la ligne 87ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-5 ⛔ la liste est relue après un geste RÉUSSI aussi 94ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-6 ⛔ pendant qu'un geste est en vol, les gestes de SA ligne sont éteints : un seul appel 121ms
+   ✓ ⛔ sous le verrou (S-298, LA-5, LA-6) > V-1 ⛔ le MÊME responsable retrouve le temporaire qu'il n'a pas noté ; pendant le verrou, masqué et inerte, absent de l'écran de verrouillage, aucune lecture des membres 294ms
+   ✓ ⛔ sous le verrou (S-298, LA-5, LA-6) > V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART 225ms
+   ✓ ⛔ sous le verrou (S-298, LA-5, LA-6) > V-3 ⛔ la boîte de confirmation ouverte se ferme au verrou et ne revient pas 181ms
+   ✓ ⛔ sous le verrou (S-298, LA-5, LA-6) > V-4 « Changer mon mot de passe » de ma ligne ouvre le changement ; au verrou la boîte se ferme 128ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 28 passed (35)
+   Start at  22:37:58
+   Duration  12.84s (transform 724ms, setup 112ms, collect 1.41s, tests 10.59s, environment 472ms, prepare 90ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-members-section.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé
+AssertionError: expected undefined to be 'Ce membre est désactivé.' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_2n_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_2n_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Désactivé
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+- Expected: 
+"Ce membre est désactivé."
+
++ Received: 
+undefined
+
+ ❯ src/staff/staff-members-section.test.tsx:436:63
+    434|     });
+    435|     await reinitialise();
+    436|     await waitFor(() => expect(alerteDe(CAISSE)?.textContent).toBe(E.m…
+       |                                                               ^
+    437|     await waitFor(() => expect(texteDe(ligne(CAISSE)).includes(M.state…
+    438|     expect(alerteDe(CAISSE)?.textContent).toBe(E.memberDisabled);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message
+AssertionError: expected undefined to be 'Votre salle doit garder au moins un M…' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_33_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_33_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Second responsable
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+- Expected: 
+"Votre salle doit garder au moins un Manager actif : désignez-en un autre avant de désactiver celui-ci."
+
++ Received: 
+undefined
+
+ ❯ src/staff/staff-members-section.test.tsx:472:77
+    470|     staff.failNext("disableMember", new ApiError(409, StaffErrorCode.S…
+    471|     await desactive("Second responsable");
+    472|     await waitFor(() => expect(alerteDe("Second responsable")?.textCon…
+       |                                                                             ^
+    473|   });
+    474| });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER le laisse ; le geste suivant CONFIRMÉ sur la ligne l'efface
+AssertionError: expected undefined to be 'Ce membre est désactivé.' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_37_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_37_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+- Expected: 
+"Ce membre est désactivé."
+
++ Received: 
+undefined
+
+ ❯ src/staff/staff-members-section.test.tsx:485:63
+    483|     const avant = compte(staff);
+    484|     await reinitialise();
+    485|     await waitFor(() => expect(alerteDe(CAISSE)?.textContent).toBe(E.m…
+       |                                                               ^
+    486|     await waitFor(() => expect(compte(staff)).toBeGreaterThan(avant));
+    487|     await laisseRepondre();
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3b_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3b_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Nadia neuve
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/staff/staff-members-section.test.tsx:507:54
+    505|     staff.failNext("resetMemberPassword", refus());
+    506|     await reinitialise();
+    507|     await waitFor(() => expect(alerteDe(CAISSE)).not.toBeNull());
+       |                                                      ^
+    508|     await desactive("Nadia neuve");
+    509|     await waitFor(() => expect(texteDe(ligne("Nadia neuve")).includes(…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue
+AssertionError: expected undefined to be 'Trop de tentatives. Réessayez dans qu…' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3f_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3f_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+- Expected: 
+"Trop de tentatives. Réessayez dans quelques minutes."
+
++ Received: 
+undefined
+
+ ❯ src/staff/staff-members-section.test.tsx:524:63
+    522|     const avant = compte(staff);
+    523|     await desactive();
+    524|     await waitFor(() => expect(alerteDe(CAISSE)?.textContent).toBe(att…
+       |                                                               ^
+    525|     await waitFor(() => expect(compte(staff)).toBeGreaterThan(avant));
+    526|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste relue
+AssertionError: expected undefined to be 'Service momentanément indisponible. R…' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3j_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3j_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+- Expected: 
+"Service momentanément indisponible. Réessayez."
+
++ Received: 
+undefined
+
+ ❯ src/staff/staff-members-section.test.tsx:524:63
+    522|     const avant = compte(staff);
+    523|     await desactive();
+    524|     await waitFor(() => expect(alerteDe(CAISSE)?.textContent).toBe(att…
+       |                                                               ^
+    525|     await waitFor(() => expect(compte(staff)).toBeGreaterThan(avant));
+    526|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la liste relue
+AssertionError: expected undefined to be 'Ce membre n\'existe pas dans votre sa…' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3n_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3n_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Dernière connexion : 04/12/2026
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+- Expected: 
+"Ce membre n'existe pas dans votre salle."
+
++ Received: 
+undefined
+
+ ❯ src/staff/staff-members-section.test.tsx:524:63
+    522|     const avant = compte(staff);
+    523|     await desactive();
+    524|     await waitFor(() => expect(alerteDe(CAISSE)?.textContent).toBe(att…
+       |                                                               ^
+    525|     await waitFor(() => expect(compte(staff)).toBeGreaterThan(avant));
+    526|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+

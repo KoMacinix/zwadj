@@ -1,0 +1,21 @@
+# D360 — pièce « D368 — journal prevol-membres.log de neutralize-r70.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 21 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1621 octets, sha256 0637b2cd57276394d7b5b6d141ce83c3a4edebd21ac7ecf86f49048ea4d41d78.
+⛔ PIÈCE MASQUÉE — D368 — journal prevol-membres.log de neutralize-r70.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 833 octets, sha256 94619f9cdea7d361874a26ce6f4f0fca17dd893d0fab962da518734555afeb19. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 02b924f4e25e6cb0652314d1a1cb49b76a95dc5f4feb0091cc20b076da2bc6f6  (neutralize-r70.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-members-section.test.tsx (35 tests) 4020ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  22:33:21
+   Duration  6.60s (transform 897ms, setup 121ms, collect 1.71s, tests 4.02s, environment 438ms, prepare 80ms)
+
+

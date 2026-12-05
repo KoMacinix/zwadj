@@ -1,0 +1,17 @@
+D368 — contrôle « aucun mot de passe temporaire dans une pièce » (docs/preuves/D368/outils/chercher-temporaires.py), 05/12/2026, lancé depuis la racine sur 8d0d200 + pièces non commitées.
+
+════ 1. les pièces versées seules
+calibration : positif 1 (attendu 1) ; négatif 0 (attendu 0)
+parcouru : 125 fichiers, 11704454 caractères (les sorties d'audit scellées exclues, elles ne recopient que des lignes déjà lues)
+constantes de TEST du dépôt vues : ['KQ7WM3HPZT4C', 'NB5RD8JYQF2M', 'VX3GH6SMAE9U']
+autres valeurs de la forme : 1 (attendu 0)
+  <HJ…T> dans ['docs/preuves/D368\\outils\\chercher-temporaires.py']
+
+════ 2. les pièces versées ET les journaux BRUTS hors dépôt (six portes, seconde passe e2e, campagnes, journaux de neutralize-r70.py)
+calibration : positif 1 (attendu 1) ; négatif 0 (attendu 0)
+parcouru : 206 fichiers, 21921436 caractères (les sorties d'audit scellées exclues, elles ne recopient que des lignes déjà lues)
+constantes de TEST du dépôt vues : ['KQ7WM3HPZT4C', 'NB5RD8JYQF2M', 'VX3GH6SMAE9U']
+autres valeurs de la forme : 1 (attendu 0)
+  <HJ…T> dans ['docs/preuves/D368\\outils\\chercher-temporaires.py']
+
+Lecture : la SEULE autre valeur de la forme est la constante SYNTHÉTIQUE de calibration écrite dans l'outil lui-même (sa ligne « positif ») : elle n'a été tirée par aucun serveur. Les trois constantes de TEST sont celles du double (staff-doubles.ts), publiques. 0 mot de passe temporaire tiré par un serveur. Code de sortie 1 à cause de cette auto-citation : écrit tel quel, l'outil n'est pas retouché.

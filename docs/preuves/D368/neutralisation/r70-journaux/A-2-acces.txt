@@ -1,0 +1,49 @@
+# D360 — pièce « D368 — journal A-2-acces.log de neutralize-r70.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 49 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3910 octets, sha256 c57ed10ecd03b7c9ebbc91d6ec50f98a92716b13e5f3926b4489621062837c20.
+⛔ PIÈCE MASQUÉE — D368 — journal A-2-acces.log de neutralize-r70.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3126 octets, sha256 eef740f0f434ffea2899d89ee95811c63194d586aae391204ffe20f1d1889bcb. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 02b924f4e25e6cb0652314d1a1cb49b76a95dc5f4feb0091cc20b076da2bc6f6  (neutralize-r70.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-access-source-guard.test.ts (8 tests | 1 failed) 12ms
+   ✓ la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru > au moins 25 contrôleurs, 90 routes et 55 méthodes de client 1ms
+   ✓ la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru > quatre cas connus : devis, exempte, la déclaration de CLASSE d'un contrôleur aux rôles mêlés, deux classes dans un fichier 0ms
+   × ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de sa route est CELLE de la ligne 7ms
+     → staff.createMember (POST /pro/staff/members): expected 'personnel' to be 'salle' // Object.is equality
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ENTRÉE nomme la route qui la justifie, et sa capacité est CELLE de la ligne 0ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > ⛔ TOUTE écriture d'un client de l'app Pro a SA ligne, ou une exemption que le serveur confirme — une ligne retirée rougit ici 1ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > les capacités de la table sont des capacités du serveur 1ms
+   ✓ ⛔ aucune entrée sans capacité > chaque route PRO de `App.tsx` (sous `RequireProSession`) passe par `StaffScreen`, avec une entrée de la table 1ms
+   ✓ ⛔ aucune entrée sans capacité > chaque entrée de la navigation et du panneau porte son `access` 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  22:38:35
+   Duration  1.40s (transform 159ms, setup 113ms, collect 583ms, tests 12ms, environment 423ms, prepare 75ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-access-source-guard.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-access-source-guard.test.ts > ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de sa route est CELLE de la ligne
+AssertionError: staff.createMember (POST /pro/staff/members): expected 'personnel' to be 'salle' // Object.is equality
+
+Expected: "salle"
+Received: "personnel"
+
+ ❯ src/staff/staff-access-source-guard.test.ts:178:57
+    176|       expect(appel, `${id} : aucune méthode de client`).not.toBeUndefi…
+    177|       expect(appel?.startsWith("GET "), `${id} n'écrit pas`).toBe(fals…
+    178|       expect(route(id)?.capability, `${id} (${appel})`).toBe(PRO_ACCES…
+       |                                                         ^
+    179|       expect(PRO_ACCESS[id].mode, id).toBe("write");
+    180|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

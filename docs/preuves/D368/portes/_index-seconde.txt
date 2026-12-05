@@ -1,0 +1,10 @@
+# D360 — pièce « D368 — seconde passe e2e, index » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 10 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1262 octets, sha256 821a7ca25f3e4f1c0530f801e94fa58fdb16ce2f22e5412f00854585c75211dc.
+⛔ PIÈCE MASQUÉE — D368 — seconde passe e2e, index. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 497 octets, sha256 80a14d7e280e6398c4788047bb0e1732ebc0c25292167bd96337075807bb0dc7. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+pilote code 0
+seconde passe e2e — départ — 2026-12-05 02:03:42 | SECTEUR | RAM libre 4,879 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occupes 0 — HEAD 8d0d20048e26ac0cb820afe0fbf90557c51e48a1 — porcelain [0]
+    seconde passe e2e : code de sortie 0 · durée 349 s · fin — 2026-12-05 02:09:35 | SECTEUR | RAM libre 5,207 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occupes 0 — porcelain [0]
+échantillons sur BATTERIE pendant la seconde passe : 0 sur 11

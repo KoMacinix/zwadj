@@ -1,0 +1,82 @@
+# D360 — pièce « D368 — journal L-1-membres.log de neutralize-r70.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 82 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8845 octets, sha256 5dd99bcb1df7767b44b232f741c04dec38651a3c07bab2a88068fb1d8a219f2f.
+⛔ PIÈCE MASQUÉE — D368 — journal L-1-membres.log de neutralize-r70.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8059 octets, sha256 09d3c8431baefb631cc5d4736cb51905c7062fb60d99bb781083d97a46514118. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 02b924f4e25e6cb0652314d1a1cb49b76a95dc5f4feb0091cc20b076da2bc6f6  (neutralize-r70.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-members-section.test.tsx (35 tests | 1 failed) 3768ms
+   × R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé 112ms
+     → Rachid expiré : état: expected false to be true // Object.is equality
+   ✓ R-5 — la liste des membres (K-19) > L-2 ⛔ la dernière connexion est une date au FUSEAU D'ALGER ; un membre jamais connecté le dit 35ms
+   ✓ R-5 — la liste des membres (K-19) > L-3 ⛔ sur MA ligne : « Changer mon mot de passe », ni « Réinitialiser » ni « Désactiver » (S-305) ; les autres ont les deux ; une ligne désactivée n'en a aucun 48ms
+   ✓ R-5 — la liste des membres (K-19) > L-4 un EMPLOYÉ ne voit rien de la section et n'appelle aucune route des membres 60ms
+   ✓ R-5 — la liste des membres (K-19) > L-5 couche éteinte : aucune route des membres n'est appelée 53ms
+   ✓ R-5 — la liste des membres (K-19) > L-6 ⛔ une PANNE de lecture : son message et « Réessayer », qui relit 62ms
+   ✓ R-5 — la liste des membres (K-19) > L-7 ⛔ un 403 de CAPACITÉ à la lecture se lit comme un refus, sans « Réessayer » 52ms
+   ✓ R-5 — la liste des membres (K-19) > L-8 ⛔ une liste MAL FORMÉE est une panne (D120) : jamais « undefined » à l'écran 28ms
+   ✓ R-5 — ajouter un membre (K-20) > C-1 le formulaire n'apparaît qu'au clic ; AUCUN rôle n'est présélectionné ; `required` natif ; sans rôle ou avec un nom trop court : refusé à l'écran, aucun appel 179ms
+   ✓ R-5 — ajouter un membre (K-20) > C-2 ⛔ créer : K-20 reçoit EXACTEMENT le nom et le rôle ; le temporaire est montré UNE fois, un seul bouton, avec « Zwadj ne l'envoie à personne » et son échéance au fuseau d'Alger 88ms
+   ✓ R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe à changer » 129ms
+   ✓ R-5 — ajouter un membre (K-20) > C-4 ⛔ la page quittée PENDANT que le temporaire est affiché : il n'est NULLE PART, et rien ne le fait revenir 172ms
+   ✓ R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fournisseur expose, ni l'adresse, l'historique, un stockage, un cookie, un attribut ou un champ (détecteurs CALIBRÉS) 112ms
+   ✓ R-5 — ajouter un membre (K-20) > C-6 ⛔ nom déjà pris (409, un membre désactivé compris) : le message dans le formulaire, aucun secret, la liste relue 93ms
+   ✓ R-5 — ajouter un membre (K-20) > C-7 ⛔ un second envoi PENDANT que K-20 est en vol n'en fait pas un second 169ms
+   ✓ R-5 — ajouter un membre (K-20) > C-8 ⛔ une réponse SANS mot de passe temporaire est une panne : aucun écran du secret vide 89ms
+   ✓ R-5 — ajouter un membre (K-20) > C-9 ⛔ un 403 de capacité à la création se lit comme un refus, dans le bandeau de la section 101ms
+   ✓ R-5 — réinitialiser (K-21) > I-1 ⛔ « Réinitialiser » ouvre une boîte qui nomme le membre et dit ce que cela fait ; « Annuler » n'appelle rien 77ms
+   ✓ R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne relue « mot de passe à changer » 78ms
+   ✓ R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé 93ms
+   ✓ R-5 — désactiver (K-22) > D-1 ⛔ la boîte dit que c'est DÉFINITIF et que le nom reste pris ; son bouton est celui d'une destruction ; « Annuler » n'appelle rien 88ms
+   ✓ R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste 49ms
+   ✓ R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message 66ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER le laisse ; le geste suivant CONFIRMÉ sur la ligne l'efface 226ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse 125ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue 85ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste relue 96ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la liste relue 97ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-4 ⛔ un 403 de CAPACITÉ reste dans le bandeau de la section (D362, S-375), pas sous la ligne 71ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-5 ⛔ la liste est relue après un geste RÉUSSI aussi 76ms
+   ✓ R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-6 ⛔ pendant qu'un geste est en vol, les gestes de SA ligne sont éteints : un seul appel 112ms
+   ✓ ⛔ sous le verrou (S-298, LA-5, LA-6) > V-1 ⛔ le MÊME responsable retrouve le temporaire qu'il n'a pas noté ; pendant le verrou, masqué et inerte, absent de l'écran de verrouillage, aucune lecture des membres 228ms
+   ✓ ⛔ sous le verrou (S-298, LA-5, LA-6) > V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART 262ms
+   ✓ ⛔ sous le verrou (S-298, LA-5, LA-6) > V-3 ⛔ la boîte de confirmation ouverte se ferme au verrou et ne revient pas 176ms
+   ✓ ⛔ sous le verrou (S-298, LA-5, LA-6) > V-4 « Changer mon mot de passe » de ma ligne ouvre le changement ; au verrou la boîte se ferme 177ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  22:34:59
+   Duration  6.04s (transform 734ms, setup 119ms, collect 1.41s, tests 3.77s, environment 474ms, prepare 80ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-members-section.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé
+AssertionError: Rachid expiré : état: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-members-section.test.tsx:179:67
+    177|     for (const [nom, role, etat] of attendus) {
+    178|       expect(texteDe(ligne(nom)).includes(role), `${nom} : rôle`).toBe…
+    179|       expect(texteDe(ligne(nom)).includes(etat), `${nom} : état`).toBe…
+       |                                                                   ^
+    180|     }
+    181|     expect(new Set([M.stateActive, M.stateMustChange, M.stateTemporary…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

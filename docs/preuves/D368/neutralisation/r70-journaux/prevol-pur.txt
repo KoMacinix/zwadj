@@ -1,0 +1,18 @@
+# D360 — pièce « D368 — journal prevol-pur.log de neutralize-r70.py » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1217 octets, sha256 47944ebc91b31ea4fe4c668b9009a13bc8d8f1aa1b84a9ecd2196523964ae68d.
+⛔ PIÈCE MASQUÉE — D368 — journal prevol-pur.log de neutralize-r70.py. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 433 octets, sha256 a53d3123af929a6208b4a69db83e9043d3ab1f8a84e54f798d51d1a564102970. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 02b924f4e25e6cb0652314d1a1cb49b76a95dc5f4feb0091cc20b076da2bc6f6  (neutralize-r70.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ✓ src/staff/staff-members.test.ts (20 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  22:33:28
+   Duration  1.13s (transform 165ms, setup 117ms, collect 210ms, tests 5ms, environment 434ms, prepare 125ms)
+
+

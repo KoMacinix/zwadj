@@ -1,0 +1,81 @@
+# D360 — pièce « D368 — index des campagnes d'après le code » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 81 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 14118 octets, sha256 d78325c7df30ede189ceece5c62406b6621405ba69b88d5cb0942068b66faee5.
+⛔ PIÈCE MASQUÉE — D368 — index des campagnes d'après le code. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 13269 octets, sha256 2c05f5fcf8b2cfb173a4b24353d0b95ffed4c1f676bcb478c1fba034dfe06fc7. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant.txt) : 84 fichier(s)
+=== r70-e2e — départ — 2026-12-04 22:32:25 | SECTEUR | RAM libre 5,420 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r70-e2e : code 0 · 719 s · fin — 2026-12-04 22:44:26 | SECTEUR | RAM libre 5,806 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-1 (aucune ligne d'`apps/api`, d'`apps/client`, de `packages/types`, `ui`, `api-client` ni de migration ; plage close du rang 70) :
+        contrôle R-1 ✓ 34 fichier(s) du rang 70 (`a95519c..608c08f`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      45 garde(s) mordue(s) sur 45 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 45 sur 45, 0, 0, 0)
+=== r69-e2e — départ — 2026-12-04 22:44:27 | SECTEUR | RAM libre 5,839 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r69-e2e : code 0 · 227 s · fin — 2026-12-04 22:48:17 | SECTEUR | RAM libre 5,804 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-1 (aucune ligne d'`apps/api`, d'`apps/client`, de `packages/` ni de migration ; plage close du rang 69) :
+        contrôle R-1 ✓ 17 fichier(s) du rang 69 (`8542546..33683d0`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      13 garde(s) mordue(s) sur 13 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 13 sur 13, 0, 0, 0)
+=== r63-e2e — départ — 2026-12-04 22:48:18 | SECTEUR | RAM libre 5,753 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r63-e2e : code 0 · 525 s · fin — 2026-12-04 22:57:06 | SECTEUR | RAM libre 5,756 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `588dfeb..1f55363` du rang 63) :
+        contrôle R-2 ✓ 125 fichier(s) du rang 63 (`588dfeb..1f55363`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      31 garde(s) mordue(s) sur 31 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 31 sur 31, 0, 0, 0)
+=== r64-e2e — départ — 2026-12-04 22:57:08 | SECTEUR | RAM libre 5,726 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r64-e2e : code 0 · 817 s · fin — 2026-12-04 23:10:46 | SECTEUR | RAM libre 5,782 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `1f55363..28dc35d` du rang 64) :
+        contrôle R-2 ✓ 225 fichier(s) du rang 64 (`1f55363..28dc35d`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      72 garde(s) mordue(s) sur 72 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 72 sur 72, 0, 0, 0)
+=== r61-e2e — départ — 2026-12-04 23:10:48 | SECTEUR | RAM libre 5,759 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r61-e2e : code 0 · 988 s · fin — 2026-12-04 23:27:19 | SECTEUR | RAM libre 5,770 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `2441c31..56f9f2e` du rang 61) :
+        contrôle R-2 ✓ 238 fichier(s) du rang 61 (`2441c31..56f9f2e`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      99 garde(s) mordue(s) sur 99 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 99 sur 99, 0, 0, 0)
+=== r62-e2e — départ — 2026-12-04 23:27:20 | SECTEUR | RAM libre 5,755 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r62-e2e : code 0 · 1026 s · fin — 2026-12-04 23:44:28 | SECTEUR | RAM libre 5,712 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `56f9f2e..588dfeb` du rang 62) :
+        contrôle R-2 ✓ 198 fichier(s) du rang 62 (`56f9f2e..588dfeb`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      69 garde(s) mordue(s) sur 69 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 69 sur 69, 0, 0, 0)
+=== r65-e2e — départ — 2026-12-04 23:44:30 | SECTEUR | RAM libre 5,708 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r65-e2e : code 0 · 1306 s · fin — 2026-12-05 00:06:18 | SECTEUR | RAM libre 5,778 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, ni la table des accès, dans la plage `28dc35d..7cb68e6` du rang 65) :
+        contrôle R-1 ✓ 146 fichier(s) du rang 65 (`28dc35d..7cb68e6`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      57 garde(s) mordue(s) sur 57 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 57 sur 57, 0, 0, 0)
+=== r66-e2e — départ — 2026-12-05 00:06:20 | SECTEUR | RAM libre 5,709 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r66-e2e : code 0 · 339 s · fin — 2026-12-05 00:12:01 | SECTEUR | RAM libre 5,740 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `7cb68e6..1c8b190` du rang 66) :
+        contrôle R-1 ✓ 111 fichier(s) du rang 66 (`7cb68e6..1c8b190`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      27 garde(s) mordue(s) sur 27 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 27 sur 27, 0, 0, 0)
+=== r67-e2e — départ — 2026-12-05 00:12:03 | SECTEUR | RAM libre 5,717 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r67-e2e : code 0 · 645 s · fin — 2026-12-05 00:22:50 | SECTEUR | RAM libre 5,531 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-1 (aucune ligne de `packages/api-client`, de `packages/types`, de `packages/ui`, d'`apps/client`, d'`apps/api/prisma` — aucune migration — dans la plage `1c8b190..28dfc0e` du rang 67) :
+        contrôle R-1 ✓ 126 fichier(s) du rang 67 (`1c8b190..28dfc0e`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      28 garde(s) mordue(s) sur 28 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 28 sur 28, 0, 0, 0)
+=== r26-e2e — départ — 2026-12-05 00:22:52 | SECTEUR | RAM libre 5,529 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r26-e2e : code 0 · 329 s · fin — 2026-12-05 00:28:23 | SECTEUR | RAM libre 5,522 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      4 garde(s) mordue(s) sur 4 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 4 sur 4)
+=== adm2-e2e — départ — 2026-12-05 00:28:24 | SECTEUR | RAM libre 5,493 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    adm2-e2e : code 0 · 1018 s · fin — 2026-12-05 00:45:25 | SECTEUR | RAM libre 5,425 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      contrôle R-1 (`setRates` et `VENUE_ADMIN_SELECT` identiques à `b8e5511`) :
+        contrôle R-1 ✓ le bloc `VENUE_ADMIN_SELECT` : 5 ligne(s) comparée(s) à `b8e5511` · identique (attendu identique)
+        contrôle R-1 ✓ la méthode `setRates` : 19 ligne(s) comparée(s) à `b8e5511` · identique (attendu identique)
+      84 garde(s) mordue(s) sur 84 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 84 sur 84, 0, 0, 0)
+=== r33-int — départ — 2026-12-05 00:45:27 | SECTEUR | RAM libre 5,404 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r33-int : code 0 · 1112 s · fin — 2026-12-05 01:04:03 | SECTEUR | RAM libre 5,494 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      95 garde(s) mordue(s) sur 95 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 95 sur 95, 0, 0, 0)
+=== r38 — départ — 2026-12-05 01:04:07 | SECTEUR | RAM libre 5,479 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r38 : code 0 · 519 s · fin — 2026-12-05 01:12:47 | SECTEUR | RAM libre 5,634 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      46 garde(s) mordue(s) sur 46 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) (attendu : 46 sur 46, 0, 0)
+=== r39-int — départ — 2026-12-05 01:12:48 | SECTEUR | RAM libre 5,618 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r39-int : code 0 · 550 s · fin — 2026-12-05 01:22:02 | SECTEUR | RAM libre 5,394 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      51 garde(s) mordue(s) sur 51 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 51 sur 51, 0, 0, 0)
+=== r42-int — départ — 2026-12-05 01:22:06 | SECTEUR | RAM libre 5,380 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r42-int : code 0 · 404 s · fin — 2026-12-05 01:28:51 | SECTEUR | RAM libre 5,469 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      28 garde(s) mordue(s) sur 28 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 28 sur 28, 0, 0, 0)
+=== r58-int — départ — 2026-12-05 01:28:53 | SECTEUR | RAM libre 5,414 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    r58-int : code 0 · 1039 s · fin — 2026-12-05 01:46:17 | SECTEUR | RAM libre 5,429 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      106 garde(s) mordue(s) sur 106 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 106 sur 106, 0, 0, 0)
+=== designation — départ — 2026-12-05 01:46:23 | SECTEUR | RAM libre 5,464 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+    designation : code 0 · 0 s · fin — 2026-12-05 01:46:28 | SECTEUR | RAM libre 5,499 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]
+      50 fichier(s) modifié(s) depuis a95519c → 16 campagne(s) concernée(s) sur 84 ; campagnes sans fichier détecté : 0 []
+    empreintes des harnais (empreintes-harnais-apres.txt) : 84 fichier(s)
+FIN 2026-12-05 01:46:34 | SECTEUR | RAM libre 5,488 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD 8d0d200 · porcelain [0 ligne(s)]

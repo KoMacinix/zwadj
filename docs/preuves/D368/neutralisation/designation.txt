@@ -1,0 +1,55 @@
+# D360 — pièce « D368 — campagne designation » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 55 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3064 octets, sha256 ade791b665939826a9b8bd01c9101f275b70a2ae8114708e656d163def8b3d27.
+⛔ PIÈCE MASQUÉE — D368 — campagne designation. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2302 octets, sha256 0445453d65519fc779030c9158a82a123f3fb36e41fdceeed0f9baa343c9510f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+50 fichier(s) modifié(s) depuis a95519c → 16 campagne(s) concernée(s) sur 84 ; campagnes sans fichier détecté : 0 []
+  · neutralize-adm2.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-r26.py  (1 fichier(s) en commun)
+      apps/pro/src/venues/booking-requests-section.tsx
+  · neutralize-r33.py  (2 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r38.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-r39.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-r42.py  (1 fichier(s) en commun)
+      apps/pro/src/venues/booking-requests-section.tsx
+  · neutralize-r58.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-r61.py  (3 fichier(s) en commun)
+      apps/pro/src/staff/staff-layer-context.tsx
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r62.py  (3 fichier(s) en commun)
+      apps/pro/src/staff/staff-layer-context.tsx
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r63.py  (4 fichier(s) en commun)
+      apps/pro/src/staff/staff-layer-context.tsx
+      apps/pro/src/staff/staff-team-section.tsx
+      packages/i18n/messages/ar.json
+  · neutralize-r64.py  (5 fichier(s) en commun)
+      apps/pro/src/staff/staff-access.ts
+      apps/pro/src/staff/staff-layer-context.tsx
+      apps/pro/src/venues/booking-requests-section.tsx
+  · neutralize-r65.py  (3 fichier(s) en commun)
+      apps/pro/src/staff/staff-access.ts
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r66.py  (2 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r67.py  (1 fichier(s) en commun)
+      packages/i18n/messages/fr.json
+  · neutralize-r69.py  (3 fichier(s) en commun)
+      apps/pro/src/lib/row-failures.tsx
+      apps/pro/src/venues/booking-requests-section.tsx
+      packages/i18n/messages/fr.json
+  · neutralize-r70.py  (7 fichier(s) en commun)
+      apps/pro/src/lib/row-failures.tsx
+      apps/pro/src/staff/staff-access.ts
+      apps/pro/src/staff/staff-layer-context.tsx

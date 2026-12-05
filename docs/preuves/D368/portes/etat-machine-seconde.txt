@@ -1,0 +1,17 @@
+# D360 — pièce « D368 — seconde passe e2e, état machine » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 17 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2060 octets, sha256 739614ea73ff014a504c3719e080da0cdcbd175578721fc046367cfcfd8dc498.
+⛔ PIÈCE MASQUÉE — D368 — seconde passe e2e, état machine. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1286 octets, sha256 5f4db70e260fe545bd262ad1f80dba32740c14644921c0f543f7daf478e2e4e4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+2026-12-05 02:03:45 | SECTEUR | RAM libre 4,833 Mo | chrome 0 | headless_shell 0 | node 5 | ports de le2e occupes 0
+2026-12-05 02:04:17 | SECTEUR | RAM libre 3,149 Mo | chrome 0 | headless_shell 6 | node 13 | ports de le2e occupes 3
+2026-12-05 02:04:50 | SECTEUR | RAM libre 2,531 Mo | chrome 0 | headless_shell 9 | node 15 | ports de le2e occupes 3
+2026-12-05 02:05:23 | SECTEUR | RAM libre 2,606 Mo | chrome 0 | headless_shell 8 | node 14 | ports de le2e occupes 3
+2026-12-05 02:05:56 | SECTEUR | RAM libre 2,667 Mo | chrome 0 | headless_shell 8 | node 14 | ports de le2e occupes 3
+2026-12-05 02:06:29 | SECTEUR | RAM libre 2,962 Mo | chrome 0 | headless_shell 8 | node 15 | ports de le2e occupes 3
+2026-12-05 02:07:03 | SECTEUR | RAM libre 2,533 Mo | chrome 0 | headless_shell 9 | node 14 | ports de le2e occupes 3
+2026-12-05 02:07:36 | SECTEUR | RAM libre 2,068 Mo | chrome 0 | headless_shell 8 | node 17 | ports de le2e occupes 3
+2026-12-05 02:08:10 | SECTEUR | RAM libre 2,389 Mo | chrome 0 | headless_shell 9 | node 15 | ports de le2e occupes 3
+2026-12-05 02:08:43 | SECTEUR | RAM libre 2,035 Mo | chrome 0 | headless_shell 7 | node 20 | ports de le2e occupes 3
+2026-12-05 02:09:17 | SECTEUR | RAM libre 2,665 Mo | chrome 0 | headless_shell 7 | node 17 | ports de le2e occupes 3
