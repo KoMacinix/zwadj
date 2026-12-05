@@ -127,3 +127,21 @@ AGENTS.md
 ## Extensions de la table
 
 (Aucune à l'ouverture. Chaque extension s'ajoute ici, en commit propre, AVANT les fichiers qu'elle couvre.)
+
+**Extension 1** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Un test EXISTANT modifié** (§ C, première ligne : sa condition est tenue ici) : `apps/pro/src/staff/staff-layer-state.test.ts` — le test « ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans l'état » énumère les clés de l'état du portillon ; (D) en ajoute deux (`temporaryOnScreen`, `unnotedTemporary`, S-402), qui portent le NOM d'un membre, jamais un texte d'erreur ni un secret ; empreinte sha256 avant `c8d6077f7d1dec9303a61af30f625ae084144803a8fbf590dca83ec5648eae04`, après `2ab4cbfca9d84e833c414beb43083624b9c4efa1b8308599a289c9d105f71e79` (la modification appliquée à une copie, mesurée). (b) **Les pièces des rouges contre le code d'avant** (`84bc3bc`) : les deux scripts (jeu et lecture), les sept sorties MASQUÉES (une par famille), la sortie du lecteur, la lecture ; et **le bras (a) de D361 rejoué tel quel** (R-2), sa sortie masquée dans `mesures/`.
+
+```
+apps/pro/src/staff/staff-layer-state.test.ts
+docs/preuves/D369/rouges/jouer-rouges.py
+docs/preuves/D369/rouges/lire-rouges.py
+docs/preuves/D369/rouges/avant-api.txt
+docs/preuves/D369/rouges/avant-int.txt
+docs/preuves/D369/rouges/avant-pro.txt
+docs/preuves/D369/rouges/avant-existants-api.txt
+docs/preuves/D369/rouges/avant-existants-pro.txt
+docs/preuves/D369/rouges/avant-e2e.txt
+docs/preuves/D369/rouges/avant-e2e-existant.txt
+docs/preuves/D369/rouges/lecture-rouges.txt
+docs/preuves/D369/rouges/lecture-des-rouges.md
+docs/preuves/D369/mesures/me15-avant.txt
+```
