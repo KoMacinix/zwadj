@@ -112,3 +112,11 @@ docs/preuves/D368/rouges/corrige-pro.txt
 docs/preuves/D368/rouges/corrige-e2e.txt
 docs/preuves/D368/rouges/lecture-rouges-corrige.txt
 ```
+
+**Extension 3** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Deux tests du lot corrigés une SECONDE fois, à la découverte du harnais (V-1 ne voyait pas une lecture partie au moment du verrou ; E-2 cherchait des champs que l'application masquée porte aussi) : les rouges des tests corrigés rejoués contre le code d'avant et leur lecture. La note de correction est celle de l'extension 2, complétée.
+
+```
+docs/preuves/D368/rouges/corrige2-pro.txt
+docs/preuves/D368/rouges/corrige2-e2e.txt
+docs/preuves/D368/rouges/lecture-rouges-corrige2.txt
+```
