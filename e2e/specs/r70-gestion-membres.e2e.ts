@@ -19,7 +19,11 @@ import { accessTokenOf, createPublishedVenue, loginContext, seedReferentials, ty
  * ⚠ La PREMIÈRE assertion de chaque test attend le bouton « Ajouter un membre » : avant le code, son rouge est une assertion web-first expirée (D323), pas un plantage sur un texte absent du catalogue.
  * ⚠ Les libellés viennent des CATALOGUES ; les noms et mots de passe sont des constantes de TEST jetables ; les temporaires sont tirés par l'API sur la base jetable et ne sont écrits dans aucun journal par ce test.
  */
-type Textes = Record<string, string>;
+type Textes = Record<
+  | "add" | "accountName" | "create" | "you" | "neverLoggedIn" | "stateMustChange" | "stateDisabled" | "reset" | "disable" | "resetTitle" | "resetBody" | "resetCta"
+  | "disableTitle" | "disableBody" | "disableCta" | "secretSend" | "secretExpiry",
+  string
+>;
 const lireTextes = (catalogue: typeof fr): Textes =>
   (catalogue.staff.ui as unknown as { members?: Textes }).members ?? (new Proxy({}, { get: (_c, cle) => `(texte absent : ${String(cle)})` }) as Textes);
 const S = fr.staff.ui;

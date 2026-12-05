@@ -79,7 +79,7 @@ function monte(options: Options = {}) {
     );
   }
   const rendu = renderStaffApp({ staff, app: <Page /> });
-  return { moi, caisse, staff, ...rendu };
+  return { moi, caisse, ...rendu };
 }
 
 const lignes = () => screen.queryAllByRole("listitem");

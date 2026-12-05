@@ -1,0 +1,15 @@
+D368 — deux tests du lot corrigés APRÈS leurs rouges (déclarés ; aucun n'est affaibli)
+
+Vus au `pnpm typecheck` joué avec le code (vitest et Playwright ne typent pas : les rouges d'origine n'y pouvaient rien voir).
+
+1. apps/pro/src/staff/staff-members-section.test.tsx
+   avant : c53137a99e6c14dd95c3bdad4fbc507d116345662735358742720bfb23ffc9f5 (l'empreinte de la pièce `rouges/avant-pro.txt`)
+   après : 07852ca33112653bf7957a03c1fd236cb6fa10fc257bda76f62058170455a50c
+   changement (1 ligne) : `return { moi, caisse, staff, ...rendu };` -> `return { moi, caisse, ...rendu };` — `rendu.staff` est le même objet (TS2783 : la propriété était écrite deux fois). Aucune assertion touchée.
+
+2. e2e/specs/r70-gestion-membres.e2e.ts
+   avant : 0fc88e2e8670447769da80b836105b3f4adadf35103d032ab5e7e7c58de62498 (l'empreinte de la pièce `rouges/avant-e2e.txt`)
+   après : fd1c6bfb3823bbeb67fad8d38be69e7abe72c0701a127f30eeaf54c99d46a003
+   changement : le type des textes lus du catalogue passe de `Record<string, string>` aux clés nommées (TS2345 sous `noUncheckedIndexedAccess`). Aucune assertion, aucune valeur touchée.
+
+Rejoués contre le code d'avant (`a95519c` pour le code ; le code du lot mis de côté par `git stash push -u` sur ses dix fichiers, puis restauré, les dix empreintes identiques avant et après) : `rouges/corrige-pro.txt` 39 `AssertionError` + 1 fichier à la collecte sur 49, `rouges/corrige-e2e.txt` 3 assertions web-first expirées sur 3 — le même classement qu'à l'origine (`rouges/lecture-rouges-corrige.txt`).
