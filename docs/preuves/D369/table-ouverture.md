@@ -160,3 +160,13 @@ docs/preuves/D369/rouges/corrige-int.txt
 docs/preuves/D369/rouges/lecture-rouges-corrige.txt
 docs/preuves/D369/mesures/me15-apres.txt
 ```
+
+**Extension 4** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Un test EXISTANT que le code rend faux** (§ C, première ligne : sa condition est tenue ici), vu par la suite unitaire ENTIÈRE sur l'arbre du code avant son commit : `apps/api/src/common/staff-contract.spec.ts` — il énumère les raisons de fin du TYPE PARTAGÉ (cinq) ; la valeur neuve y entre (liste et titre) ; empreinte sha256 avant `8cad17b5f5d8cc84fe68178716ff7ac08a6e483279434a800785238bd9e1a500`, après `d5085a2555e25a14de5f1a7fdaf5c35fad6c2621e4f5c25c47c1baa1e066fb87` ; la table ne le nommait pas (relevé incomplet, dit dans la note). (b) Sa note, son rejeu contre le code d'avant et sa lecture. (c) **Une intermittence observée une fois** dans la même passe (`apps/pro/src/admin/session-switch.test.tsx`, fichier non touché) : son bloc d'échec, versé.
+
+```
+apps/api/src/common/staff-contract.spec.ts
+docs/preuves/D369/corrections-tests-apres-rouges-2.txt
+docs/preuves/D369/rouges/corrige2-api.txt
+docs/preuves/D369/rouges/lecture-rouges-corrige2.txt
+docs/preuves/D369/mesures/session-switch-une-fois.txt
+```
