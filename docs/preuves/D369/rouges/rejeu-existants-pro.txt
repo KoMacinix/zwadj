@@ -1,0 +1,55 @@
+# D360 — pièce « D369 — rouges contre 84bc3bc — rejeu-existants-pro » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 55 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5590 octets, sha256 fa415b70ce5d1e8d3c27844489e91de04bea51208d8b369ef37e93b5b52cf973.
+⛔ PIÈCE MASQUÉE — D369 — rouges contre 84bc3bc — rejeu-existants-pro. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4803 octets, sha256 0aa5b9fd2de1778813f138d32a5f60ab9b6679fd3ab21ee5a1f628707bc1a0e2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D369 — rejeu — famille « existants-pro » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/staff/staff-session-menu.test.tsx src/staff/staff-team-section.test.tsx src/staff/staff-members-source-guard.test.ts src/staff/staff-source-guard.test.ts src/staff/staff-lock.test.tsx src/staff/staff-gate.test.tsx src/staff/staff-layer-context.test.tsx
+# code de sortie : 0 ; durée : 8 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   d28288fd6e48d5a4fb26cf0b45a9380ba2eeb16977dd9212919a84febd5d4dec  apps/pro/src/staff/staff-gate.test.tsx
+#   5a064a274ef7ff25e5353609487d8bcd7a40127664379174ee9f0d8ea6dc34aa  apps/pro/src/staff/staff-layer-context.test.tsx
+#   7bd8fc9247a80f08a7f06b978be3493e8a2e03e9d48c3a3634bce00658e2d440  apps/pro/src/staff/staff-lock.test.tsx
+#   468b563cced507057d0c810ecb9a8431719b86a588740a2c2c5b5138124d5eac  apps/pro/src/staff/staff-members-source-guard.test.ts
+#   0504b9a6ea6e6dac8d48bd9a453f8e23056e2ba4e2d917de2b3047015b62a2cf  apps/pro/src/staff/staff-session-menu.test.tsx
+#   e96d867eca15b72e8b86b374d03a191db4f47dfd6410e70348cdbf386fdd0606  apps/pro/src/staff/staff-source-guard.test.ts
+#   85ca672ae35960267d6889140a3b13ca02034224f6011a30bf45cd50cc7c727f  apps/pro/src/staff/staff-team-section.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   5f42cf8e4bebe4d19830ee2b9fcfb4b3d7541e318f0213571584ef33e4e40a96  apps/pro/src/test-support/staff-doubles.ts
+#   c675c0461d2eb7db05c2f4da460f02c48e140fc1ad5d940cecc1696218a34774  apps/pro/src/test-support/staff-harness.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-gate.test.tsx (12 tests) 632ms
+ ✓ src/staff/staff-lock.test.tsx (18 tests) 1336ms
+ ✓ src/staff/staff-layer-context.test.tsx (28 tests) 1788ms
+ ✓ src/staff/staff-team-section.test.tsx (24 tests) 2261ms
+stdout | src/staff/staff-session-menu.test.tsx > couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-source-guard.test.ts (43 tests) 513ms
+ ✓ src/staff/staff-session-menu.test.tsx (6 tests) 454ms
+ ✓ src/staff/staff-members-source-guard.test.ts (6 tests) 266ms
+
+ Test Files  7 passed (7)
+      Tests  137 passed (137)
+   Start at  15:33:14
+   Duration  7.26s (transform 1.51s, setup 1.41s, collect 9.34s, tests 7.25s, environment 6.68s, prepare 1.11s)
+

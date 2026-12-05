@@ -723,7 +723,8 @@ describe("L35-3 — la numérotation des salles et des devis sur une base NON VI
     // ⛔ Rang 42 (D337) : la migration de L36-1 (`booking_contact_phone_optional`) SUIT celle de L35-4 ; elle est mesurée par son propre bloc, en bas de ce fichier — et ce bloc-ci n'en applique aucune.
     // ⛔ Rang 41 (D336) : la migration de L35-4 (`pro_client_records`) SUIT celles de L35-3 — elle est mesurée par son propre bloc, en bas de ce fichier ; ce bloc-ci n'applique que `suite[0]` et `suite[1]`.
     // ⚠ `expect.soft` : le test ROUGIT si un lot de plus arrive, mais la préparation CONTINUE — sinon M-A et M-B, dont le comportement ne change pas, tomberaient en cascade.
-    expect.soft(suite.map((n) => n.replace(/^\d+_/u, "")), "les migrations qui SUIVENT D282 sont celles de L35-3, de L35-4, de L36-1, de L36-2 puis de L36-3a-1 : un lot de plus doit re-pointer ce bloc").toEqual(["venue_number", "quote_reference", "pro_client_records", "booking_contact_phone_optional", "quote_unofficial_draft", "staff_layer"]);
+    // ⛔ Rang 71 (D369) : la migration de L36-3c (`staff_session_pin_secret_rotated`) SUIT celle de L36-3a-1 ; elle est mesurée par son propre bloc, en bas de ce fichier — et ce bloc-ci n'en applique aucune.
+    expect.soft(suite.map((n) => n.replace(/^\d+_/u, "")), "les migrations qui SUIVENT D282 sont celles de L35-3, de L35-4, de L36-1, de L36-2, de L36-3a-1 puis de L36-3c : un lot de plus doit re-pointer ce bloc").toEqual(["venue_number", "quote_reference", "pro_client_records", "booking_contact_phone_optional", "quote_unofficial_draft", "staff_layer", "staff_session_pin_secret_rotated"]);
 
     // D282 refusait l'agrégat faux (test précédent) : on rend les deux lignes cohérentes, puis on l'applique — le chemin FAVORABLE, que ce fichier n'avait jamais joué.
     await sql(`UPDATE bookings SET total_cents = base_price_cents + services_total_cents WHERE total_cents <> base_price_cents + services_total_cents`);
@@ -1266,7 +1267,8 @@ describe("⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, t
     const rang = toutes.findIndex((m) => m.replace(/^\d+_/u, "") === NOM_L36_3);
     expect(rang, "la migration du lot L36-3a-1 existe").toBeGreaterThanOrEqual(0);
     derniere = toutes[rang]!;
-    expect(rang, "c'est la DERNIÈRE migration au moment du lot : un lot de plus doit re-pointer ce bloc").toBe(toutes.length - 1);
+    // ⛔ Rang 71 (D369) — RE-POINTÉ : la migration de L36-3c la SUIT (son propre bloc, en bas de ce fichier) ; `expect.soft` : la préparation continue si un lot de plus arrive.
+    expect.soft(toutes.slice(rang + 1).map((n) => n.replace(/^\d+_/u, "")), "la migration de L36-3a-1 est suivie de celle de L36-3c, et d'aucune autre : un lot de plus doit re-pointer ce bloc").toEqual(["staff_session_pin_secret_rotated"]);
     await appliquerMigrations(toutes.slice(0, rang));
 
     for (const [n, profil, courriel] of [[1, PROFIL_A, "a@example.dz"], [2, PROFIL_B, "b@example.dz"]] as const) {
@@ -1349,5 +1351,72 @@ describe("⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, t
     );
     expect(await sql<{ n: string }>(`SELECT count(*)::text AS n FROM pro_staff_members`)).toEqual([{ n: "1" }]);
     await expect(sql(`DELETE FROM pro_profiles WHERE id = $1::uuid`, [PROFIL_A])).rejects.toThrow(/pro_staff_members_pro_profile_id_fkey/);
+  });
+});
+
+// ⛔ Rang 71 (D369, L36-3c, (B), MD-B13, MD-B14) — UNE valeur de plus à `StaffSessionEndReason` : la migration se mesure sur une base qui porte DÉJÀ des sessions, dans chacune des cinq raisons et ouvertes. Une valeur
+// ajoutée ne réécrit aucune ligne (consigne, R-3 : aucune donnée réécrite) — c'est ce que ce bloc prouve ligne à ligne ; et la valeur arrive EN QUEUE, comme dans `schema.prisma`.
+describe("⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE", () => {
+  const NOM_L36_3C = "staff_session_pin_secret_rotated";
+  let derniere = "";
+  const UTILISATEUR = "018f0000-0000-7000-8000-000000007101";
+  const PROFIL = "018f0000-0000-7000-8000-000000007102";
+  const MEMBRE = "018f0000-0000-7000-8000-000000007103";
+  const APPAREIL = "018f0000-0000-7000-8000-000000007104";
+  const SESSION_OUVERTE = "018f0000-0000-7000-8000-000000007110";
+  const RAISONS = ["IDLE", "LOGOUT", "DISABLED", "PASSWORD_CHANGED", "PIN_LOCKED"] as const;
+  /** Les sessions, ligne ENTIÈRE : la migration ne doit pas en bouger un octet. */
+  const sessions = `SELECT to_jsonb(s) AS ligne FROM pro_staff_sessions s ORDER BY id`;
+  const valeurs = `SELECT string_agg(e.enumlabel, ',' ORDER BY e.enumsortorder) AS v FROM pg_type t JOIN pg_enum e ON e.enumtypid = t.oid WHERE t.typname = 'StaffSessionEndReason'`;
+
+  it("prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée d'un profil, d'un membre, d'un appareil et de SIX sessions — une par raison de fin existante, et une OUVERTE", async () => {
+    await recreerBase();
+    const toutes = migrationsOrdonnees();
+    const rang = toutes.findIndex((m) => m.replace(/^\d+_/u, "") === NOM_L36_3C);
+    expect(rang, "la migration du lot L36-3c existe").toBeGreaterThanOrEqual(0);
+    derniere = toutes[rang]!;
+    expect(rang, "c'est la DERNIÈRE migration au moment du lot : un lot de plus doit re-pointer ce bloc").toBe(toutes.length - 1);
+    await appliquerMigrations(toutes.slice(0, rang));
+
+    await sql(
+      `INSERT INTO users (id, email, password_hash, role, status, email_verified_at, locale, created_at, updated_at)
+       VALUES ($1::uuid, 'l36-3c@example.dz', '$argon2id$fake', 'PRO', 'ACTIVE', now(), 'fr', now(), now())`,
+      [UTILISATEUR]
+    );
+    await sql(`INSERT INTO pro_profiles (id, user_id, business_name, phone, created_at, updated_at) VALUES ($1::uuid, $2::uuid, 'Salle L36-3c', '+213550000071', now(), now())`, [PROFIL, UTILISATEUR]);
+    await sql(`UPDATE pro_profiles SET staff_layer_enabled_at = now() WHERE id = $1::uuid`, [PROFIL]);
+    await sql(
+      `INSERT INTO pro_staff_members (id, pro_profile_id, account_name, account_name_key, role, password_hash, password_changed_at, password_expires_at)
+       VALUES ($1::uuid, $2::uuid, 'Amine', 'amine', 'MANAGER', 'h', now(), now() + interval '90 days')`,
+      [MEMBRE, PROFIL]
+    );
+    await sql(`INSERT INTO pro_staff_devices (id, member_id, token_hash, label, expires_at) VALUES ($1::uuid, $2::uuid, 'appareil-l36-3c', 'Poste', now() + interval '90 days')`, [APPAREIL, MEMBRE]);
+    for (const [i, raison] of RAISONS.entries()) {
+      await sql(
+        `INSERT INTO pro_staff_sessions (id, member_id, device_id, token_hash, expires_at, ended_at, end_reason)
+         VALUES ($1::uuid, $2::uuid, $3::uuid, $4, now() + interval '1 hour', now(), $5::"StaffSessionEndReason")`,
+        [`018f0000-0000-7000-8000-00000000711${i}`, MEMBRE, APPAREIL, `session-terminee-${raison}`, raison]
+      );
+    }
+    await sql(`INSERT INTO pro_staff_sessions (id, member_id, device_id, token_hash, expires_at) VALUES ($1::uuid, $2::uuid, $3::uuid, 'session-ouverte', now() + interval '1 hour')`, [SESSION_OUVERTE, MEMBRE, APPAREIL]);
+    expect(await sql<{ n: string }>(`SELECT count(*)::text AS n FROM pro_staff_sessions`), "sans sessions semées, la migration s'appliquerait sur du vide").toEqual([{ n: "6" }]);
+    // Garde-fou : la migration du lot N'EST PAS encore appliquée.
+    expect(await sql(valeurs), "la valeur existe déjà").toEqual([{ v: RAISONS.join(",") }]);
+  });
+
+  it("⛔ MD-B14 — la migration passe sur la base NON VIDE : les six sessions la traversent INTACTES, ligne à ligne ; la valeur neuve est EN QUEUE", async () => {
+    expect(derniere, "la préparation a trouvé la migration du lot").not.toBe("");
+    const avant = await sql(sessions);
+    expect(avant, "le semis du test précédent a disparu").toHaveLength(6);
+    await appliquerMigrations([derniere]);
+    expect(await sql(sessions), "des sessions ont bougé").toEqual(avant);
+    expect(await sql(valeurs)).toEqual([{ v: [...RAISONS, "PIN_SECRET_ROTATED"].join(",") }]);
+  });
+
+  it("⛔ MD-B13 — après la migration : une session OUVERTE d'avant se termine par la valeur neuve ; une valeur inconnue reste refusée par le type", async () => {
+    expect(derniere, "la préparation a trouvé la migration du lot").not.toBe("");
+    await sql(`UPDATE pro_staff_sessions SET ended_at = now(), end_reason = 'PIN_SECRET_ROTATED' WHERE id = $1::uuid`, [SESSION_OUVERTE]);
+    expect(await sql(`SELECT end_reason::text AS r FROM pro_staff_sessions WHERE id = $1::uuid`, [SESSION_OUVERTE])).toEqual([{ r: "PIN_SECRET_ROTATED" }]);
+    await expect(sql(`UPDATE pro_staff_sessions SET end_reason = 'SECRET_ROTATED' WHERE id = $1::uuid`, [SESSION_OUVERTE])).rejects.toThrow(/invalid input value for enum/);
   });
 });

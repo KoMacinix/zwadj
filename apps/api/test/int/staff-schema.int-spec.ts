@@ -9,6 +9,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { StaffSessionEndReason } from "@zwadj/types";
 import { createTestApp, truncateAll, type TestContext } from "./helpers";
 import { creerPro, type ProFixture } from "./staff-helpers";
 
@@ -58,9 +59,12 @@ describe("la tranche : les objets existent, avec les noms que les tests et la so
       SELECT t.typname AS t, string_agg(e.enumlabel, ',' ORDER BY e.enumsortorder) AS v FROM pg_type t JOIN pg_enum e ON e.enumtypid = t.oid WHERE t.typname IN ('StaffRole', 'StaffStatus', 'StaffSessionEndReason') GROUP BY 1 ORDER BY 1`;
     expect(enums).toEqual([
       { t: "StaffRole", v: "MANAGER,EMPLOYEE" },
-      { t: "StaffSessionEndReason", v: "IDLE,LOGOUT,DISABLED,PASSWORD_CHANGED,PIN_LOCKED" },
+      // ⛔ Rang 71 (D369, L36-3c, (B), S-398) — la valeur NEUVE, EN QUEUE (migration `20261205100000_staff_session_pin_secret_rotated`) : l'oracle est écrit ICI (fichier MODIFIÉ, déclaré).
+      { t: "StaffSessionEndReason", v: "IDLE,LOGOUT,DISABLED,PASSWORD_CHANGED,PIN_LOCKED,PIN_SECRET_ROTATED" },
       { t: "StaffStatus", v: "ACTIVE,DISABLED" }
     ]);
+    // ⛔ Rang 71 (MD-B15) — le type PARTAGÉ et la base sont ALIGNÉS, dans l'ordre : la valeur que le serveur écrit est celle que la base accepte.
+    expect(Object.values(StaffSessionEndReason).join(","), "le type partagé `StaffSessionEndReason` = l'énumération de la base").toBe(enums.find((e) => e.t === "StaffSessionEndReason")?.v);
     const colonnes = await ctx.prisma.$queryRaw<Array<{ t: string; c: string; n: string }>>`
       SELECT table_name AS t, column_name AS c, is_nullable AS n FROM information_schema.columns
        WHERE (table_name = 'pro_profiles' AND column_name = 'staff_layer_enabled_at') OR (table_name = 'audit_logs' AND column_name = 'actor_member_id') ORDER BY 1`;

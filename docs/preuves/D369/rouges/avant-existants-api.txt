@@ -1,0 +1,63 @@
+# D360 — pièce « D369 — rouges contre 84bc3bc — avant-existants-api » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 63 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8176 octets, sha256 ea9b4e59e06b5fc24c0ac117645a0234231f16b959ffc47dd6b627e4678aec2c.
+⛔ PIÈCE MASQUÉE — D369 — rouges contre 84bc3bc — avant-existants-api. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7389 octets, sha256 f767037d7c9f09f9dd73e473f669fa13a9ac5c48b7e7197fb6f2c0ba2bbafb95. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D369 — avant — famille « existants-api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api run test:int test/int/logout.int-spec.ts test/int/staff-login.int-spec.ts test/int/staff-session-guard.int-spec.ts
+# code de sortie : 0 ; durée : 29 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   fc28563a0e75601748ea75787b96eaa6367c59482d1b64e8626d4f9c34780e91  apps/api/test/int/db-url.ts
+#   c8572aa33ebcc43448b516dc0c8b55f47430bc00a04623041ee24f8fc3780f10  apps/api/test/int/helpers.ts
+#   e5c6e7f0dd0dc73fb068456674387a38a61eb003387021d5b79f4dfe5b8fc718  apps/api/test/int/logout.int-spec.ts
+#   60564351f2774a4b2af62299f80fc176e2ec54f66f9abbbeb4d425157610494e  apps/api/test/int/row-lock.ts
+#   719b1eeedb2b3fff740ade81acb5a95e66a8de587cc86c8ed6344129647b268d  apps/api/test/int/setup-env.ts
+#   074e69eb25db7c5148f81a18186f276856fe6341d7e83e5fe087aa2b1f687ccb  apps/api/test/int/setup-global.ts
+#   529d3aa439e2e73ff526b6248b2f008780500ebb2314aaccfad610ce3b19be05  apps/api/test/int/staff-helpers.ts
+#   1b9eb686dcbf8c93766c9cffa4e97747d0f2ec588ee429ae0c630d4ed2d1329a  apps/api/test/int/staff-login.int-spec.ts
+#   00030a82176b02f67594893cfd1f3157afcc3496f2c0c4f1587bc329718a9033  apps/api/test/int/staff-session-guard.int-spec.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/logout.int-spec.ts" "test/int/staff-login.int-spec.ts" "test/int/staff-session-guard.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ test/int/staff-login.int-spec.ts (34 tests) 13371ms
+   ✓ K-15 — la connexion nominale > 200 : le membre est rendu, une SESSION neuve est ouverte et son cookie posé, `last_login_at` est écrit, les compteurs sont à zéro, UNE ligne d'audit `staff.login`  522ms
+   ✓ K-15 — la connexion nominale > la recherche du membre se fait sur la CLÉ normalisée : « AMINE », « amine » et « Âmine » ouvrent le même compte  490ms
+   ✓ K-15 — la connexion nominale > ⛔ MP-3 — le cookie d'appareil d'une AUTRE SALLE n'est pas réutilisé, même pour le même nom de compte  451ms
+   ✓ K-15 — la connexion nominale > un appareil RÉVOQUÉ ou EXPIRÉ n'est pas réutilisé  354ms
+   ✓ R-3 (D341) / MP-8 — tous les refus sont IDENTIQUES à l'octet > ⛔ compte inconnu, mauvais mot de passe, membre désactivé, salle sans couche : même statut 401, même code `STAFF_INVALID_CREDENTIALS`, même corps (hors horodatage)  653ms
+   ✓ R-3 (D341) / MP-8 — tous les refus sont IDENTIQUES à l'octet > ⛔ MP-18 — le nom d'un membre d'une AUTRE salle est inconnu ici : 401 identique, aucun compteur de l'autre salle ne bouge  636ms
+   ✓ MP-16 / MP-17 / S-102 — la pause de 5 échecs, jamais définitive > ⛔ VINGT connexions parallèles au mauvais mot de passe : exactement CINQ comptées, au plus CINQ vérifications du VRAI hachage, les quinze autres paient le factice ; vingt corps identiques ; la pause court  1005ms
+   ✓ MP-16 / MP-17 / S-102 — la pause de 5 échecs, jamais définitive > ⛔ PENDANT la pause, le BON mot de passe est refusé du même refus, sans vérifier le vrai hachage, sans toucher aux compteurs — et la pause ne se prolonge pas  578ms
+   ✓ MP-16 / MP-17 / S-102 — la pause de 5 échecs, jamais définitive > ⛔ la pause n'est JAMAIS définitive : une fois son échéance passée (vieillissement SQL), le bon mot de passe ouvre une session et remet les compteurs à zéro  662ms
+   ✓ MP-16 / MP-17 / S-102 — la pause de 5 échecs, jamais définitive > ⛔ après l'échéance, un mauvais mot de passe REPART du début (1 échec, pas 6) : le compteur ne survit pas à la pause  739ms
+   ✓ MP-16 / MP-17 / S-102 — la pause de 5 échecs, jamais définitive > quatre échecs ne font PAS de pause ; un bon mot de passe les remet à zéro (échecs CONSÉCUTIFS)  807ms
+   ✓ MP-16 / MP-17 / S-102 — la pause de 5 échecs, jamais définitive > la pause d'un membre ne touche pas un autre membre, ni une autre salle  752ms
+   ✓ K-17 — l'état de session : exemptée, jamais un refus, jamais une prolongation > ⛔ MP-3 — seuls les membres de CETTE salle sont reconnus : le cookie d'appareil d'une autre salle n'ajoute personne ; un appareil révoqué ou expiré non plus  390ms
+   ✓ MP-11 — AUCUN jeton du personnel dans la sortie RÉELLE du journal des requêtes > ⛔ activer, se connecter, se déconnecter, lire l'état, changer son mot de passe : les valeurs des cookies posés et les mots de passe ne sont NULLE PART dans la sortie, et chaque route a bien été journalisée  642ms
+ ✓ test/int/staff-session-guard.int-spec.ts (18 tests) 5653ms
+   ✓ MP-35 — AVANT l'activation, l'app Pro marche comme aujourd'hui > ⛔ pour chaque route atteignable par un PRO dont la salle n'a PAS activé la couche : la réponse n'est JAMAIS `STAFF_SESSION_REQUIRED`  617ms
+   ✓ MP-35 — AVANT l'activation, l'app Pro marche comme aujourd'hui > un cookie de session d'une autre salle présenté à une salle SANS couche ne change rien : le garde ne regarde pas les cookies quand le drapeau est éteint  367ms
+   ✓ la couche ACTIVÉE — sans session, avec la bonne, avec celle d'autrui > ⛔ AVEC la session de la salle : AUCUNE route atteignable par un PRO ne rend `STAFF_SESSION_REQUIRED` (le garde laisse passer ; la déconnexion, qui termine la session, est jouée à part)  560ms
+   ✓ la couche ACTIVÉE — sans session, avec la bonne, avec celle d'autrui > ⛔ MP-18 — la session de la salle A présentée avec le Bearer de la salle B : TOUTES les routes non exemptées rendent 401 `STAFF_SESSION_REQUIRED` — et la session de A n'est PAS terminée par ce refus (on ne termine pas la session d'autrui)  382ms
+   ✓ MP-34 — ni un ADMIN ni un CLIENT ne voient JAMAIS le garde du personnel > ⛔ un ADMIN et un CLIENT, sur TOUTES les routes (couche activée chez un pro, cookie de session présenté ou non) : aucune réponse n'est `STAFF_SESSION_REQUIRED`  1146ms
+   ✓ MP-19 / MP-4 — la révocation à l'instant > ⛔ une session INACTIVE puis refusée : la fin `IDLE` est écrite ; la session de l'AUTRE salle, qui a le même âge, n'est pas touchée  392ms
+   ✓ MP-19 / MP-4 — la révocation à l'instant > ⛔ MP-18 — la session INACTIVE d'une autre salle, présentée avec le Bearer de B : 401, et la session de A n'est PAS terminée par ce refus (l'inactivité d'autrui ne s'écrit pas : la sonde doit dire « autre salle »)  395ms
+ ✓ test/int/logout.int-spec.ts (6 tests) 1173ms
+   ✓ POST /api/v1/auth/logout (intégration — D11 idempotent) > session valide : 200 {status:'ok'}, ligne révoquée, cookie EFFACÉ aux bons attributs  351ms
+
+ Test Files  3 passed (3)
+      Tests  58 passed (58)
+   Start at  15:34:34
+   Duration  27.47s (transform 1.08s, setup 91ms, collect 5.81s, tests 20.20s, environment 0ms, prepare 249ms)
+
+
+--- stderr ---
+(node:19380) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

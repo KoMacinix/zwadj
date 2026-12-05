@@ -559,12 +559,12 @@ describe("R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur e
 });
 
 describe("⛔ sous le verrou (S-298, LA-5, LA-6)", () => {
-  it("V-1 ⛔ le MÊME responsable retrouve le temporaire qu'il n'a pas noté ; pendant le verrou, masqué et inerte, absent de l'écran de verrouillage, aucune lecture des membres", async () => {
+  // ⛔ Rang 71 (D369, (D)) — V-1 est MODIFIÉ (déclaré) : il affirmait S-386 (« le MÊME responsable retrouve le temporaire qu'il n'a pas noté ») ; la consigne du rang 71 REMPLACE S-386 par (D) — le temporaire ne survit
+  // plus au verrou (`staff-lock-secrets.test.tsx`, D-1 à D-7). Ce qui reste de S-386, et que V-1 mesure désormais : la SAISIE du formulaire d'ajout, qui n'est pas un secret, revient au même responsable.
+  it("V-1 ⛔ le MÊME responsable retrouve la saisie du formulaire d'ajout qu'il n'a pas envoyée (la part de S-386 qui reste, D369) ; pendant le verrou, masqué et inerte, absent de l'écran de verrouillage, aucune lecture des membres", async () => {
     const { staff, moi } = monte();
     await ligneAttendue(CAISSE);
     await ouvreLAjout();
-    envoieLAjout();
-    await elementAttendu(secret);
     // le compte se prend AVANT le verrou : une lecture partie au moment même où l'écran se couvre doit se voir (D209, mesure confondue)
     await laisseRepondre();
     const avant = compte(staff);
@@ -572,13 +572,14 @@ describe("⛔ sous le verrou (S-298, LA-5, LA-6)", () => {
     const conteneur = elementPresent(() => document.querySelector(".staff-app")) as HTMLElement;
     expect(conteneur.hasAttribute("inert")).toBe(true);
     expect(conteneur.style.display).toBe("none");
-    expect(conteneur.contains(elementPresent(secret))).toBe(true);
-    expect(horsApplication().includes(FAKE_TEMPORARIES[0]!)).toBe(false);
+    expect(conteneur.contains(elementPresent(champNom))).toBe(true);
+    expect(horsApplication().includes(NOUVEAU)).toBe(false);
     await laisseRepondre();
     expect(compte(staff)).toBe(avant);
     await deverrouille(moi);
     await waitFor(() => expect(phase()).toBe("active"));
-    expect(secret()?.textContent).toBe(FAKE_TEMPORARIES[0]);
+    expect(champNom()?.value).toBe(NOUVEAU);
+    expect(staff.count("createMember")).toBe(0);
     await waitFor(() => expect(compte(staff)).toBeGreaterThan(avant));
   });
 

@@ -1,0 +1,94 @@
+# D360 — pièce « D369 — rouges contre 84bc3bc — avant-existants-pro » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 94 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 11384 octets, sha256 be097b00e2a2331c6e669807d4b3ef30da932e2071744a1f94cc1a2a06987fc8.
+⛔ PIÈCE MASQUÉE — D369 — rouges contre 84bc3bc — avant-existants-pro. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 10596 octets, sha256 87a43bb729a4cdb6dc9c801f32d2e0a2698fa38a2c112c340e0f23cb043f2a55. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D369 — avant — famille « existants-pro » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/staff/staff-session-menu.test.tsx src/staff/staff-team-section.test.tsx src/staff/staff-members-source-guard.test.ts src/staff/staff-source-guard.test.ts src/staff/staff-lock.test.tsx src/staff/staff-gate.test.tsx src/staff/staff-layer-context.test.tsx
+# code de sortie : 1 ; durée : 7 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   d28288fd6e48d5a4fb26cf0b45a9380ba2eeb16977dd9212919a84febd5d4dec  apps/pro/src/staff/staff-gate.test.tsx
+#   5a064a274ef7ff25e5353609487d8bcd7a40127664379174ee9f0d8ea6dc34aa  apps/pro/src/staff/staff-layer-context.test.tsx
+#   7bd8fc9247a80f08a7f06b978be3493e8a2e03e9d48c3a3634bce00658e2d440  apps/pro/src/staff/staff-lock.test.tsx
+#   468b563cced507057d0c810ecb9a8431719b86a588740a2c2c5b5138124d5eac  apps/pro/src/staff/staff-members-source-guard.test.ts
+#   0504b9a6ea6e6dac8d48bd9a453f8e23056e2ba4e2d917de2b3047015b62a2cf  apps/pro/src/staff/staff-session-menu.test.tsx
+#   e96d867eca15b72e8b86b374d03a191db4f47dfd6410e70348cdbf386fdd0606  apps/pro/src/staff/staff-source-guard.test.ts
+#   85ca672ae35960267d6889140a3b13ca02034224f6011a30bf45cd50cc7c727f  apps/pro/src/staff/staff-team-section.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   5f42cf8e4bebe4d19830ee2b9fcfb4b3d7541e318f0213571584ef33e4e40a96  apps/pro/src/test-support/staff-doubles.ts
+#   c675c0461d2eb7db05c2f4da460f02c48e140fc1ad5d940cecc1696218a34774  apps/pro/src/test-support/staff-harness.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-gate.test.tsx > ME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17 > avant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-layer-context.test.tsx > la couche éteinte : l'application d'hier (ME-7) > K-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-gate.test.tsx (12 tests) 550ms
+ ❯ src/staff/staff-lock.test.tsx (18 tests | 1 failed) 1293ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne 116ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'application : ni la saisie, ni le libellé du champ, ni le brouillon, ni son texte 60ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17) 49ms
+   ✓ ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326) 60ms
+   ✓ ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17) 76ms
+   ✓ ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu 107ms
+   ✓ ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES 91ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ rien avant 30 secondes, une lecture à 30 secondes, une de plus à 60 — et la période est LA constante, pas un chiffre recopié 124ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > onglet MASQUÉ : aucune lecture ; au retour de visibilité : une lecture 77ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > le retour de focus de la fenêtre : une lecture 60ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBLE : UNE seule lecture (jamais deux requêtes pour un même retour sur l'onglet) 62ms
+   × S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule 53ms
+     → expected null not to be null
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus 73ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert 60ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là 66ms
+   ✓ S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant 110ms
+   ✓ « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé 34ms
+   ✓ une garde posée, pas un rouge — la couche éteinte reste l'application d'hier > aucun élément de l'écran du personnel, aucun conteneur : l'application seule 12ms
+ ✓ src/staff/staff-layer-context.test.tsx (28 tests) 1823ms
+ ✓ src/staff/staff-team-section.test.tsx (24 tests) 2069ms
+stdout | src/staff/staff-session-menu.test.tsx > couche éteinte : le menu d'aujourd'hui, à l'identique > trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-session-menu.test.tsx (6 tests) 396ms
+ ✓ src/staff/staff-source-guard.test.ts (43 tests) 334ms
+ ✓ src/staff/staff-members-source-guard.test.ts (6 tests) 113ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 136 passed (137)
+   Start at  15:32:30
+   Duration  5.76s (transform 1.20s, setup 875ms, collect 7.04s, tests 6.58s, environment 4.68s, prepare 909ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-session-menu.test.tsx src/staff/staff-team-section.test.tsx src/staff/staff-members-source-guard.test.ts src/staff/staff-source-guard.test.ts src/staff/staff-lock.test.tsx src/staff/staff-gate.test.tsx src/staff/staff-layer-context.test.tsx
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule
+AssertionError: expected null not to be null
+ ❯ src/staff/staff-lock.test.tsx:242:25
+    240|     expect(boite()).toBeNull();
+    241|     await avance(30_000);
+    242|     expect(boite()).not.toBeNull();
+       |                         ^
+    243|     expect(saisieAccessible()).toBeNull();
+    244|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

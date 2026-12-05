@@ -223,13 +223,21 @@ describe("rang 58 — le PIN et son secret : les gardes de SOURCE", () => {
     expect(/\bdigest\(\s*memberId\s*:\s*string\s*,\s*pin\s*:\s*string\s*\)/.test(hacheur!.code), "`digest` reçoit l'identifiant du membre ET le PIN").toBe(true);
   });
 
-  it("⛔ rang 59, R-2 — le module de rotation ne NOMME ni session ni appareil (C-3 : aucune notion de « session ouverte par PIN » n'existe, le script n'y touche pas) — calibré sur deux bras", () => {
-    const touche = /proStaffSession|proStaffDevice|pro_staff_sessions|pro_staff_devices/;
-    expect(touche.test("tx.proStaffSession.updateMany({})"), "calibration : une session touchée est VUE").toBe(true);
-    expect(touche.test("tx.proStaffMember.updateMany({})"), "calibration : les membres ne sont PAS vus").toBe(false);
+  // ⛔ Rang 71 (D369, L36-3c, (B)) — CETTE GARDE EST RÉORIENTÉE (fichier MODIFIÉ, déclaré) : elle disait « le module de rotation ne NOMME ni session ni appareil » (rang 59, C-3) ; Ko a décidé que la rotation FERME
+  // toutes les sessions avec une valeur NEUVE (D358 1 c et 1 d). Ce qui reste interdit : nommer un APPAREIL (S-399), et écrire une raison de fin EXISTANTE (le journal mentirait).
+  it("⛔ rang 59, R-2 — le module de rotation ne NOMME aucun appareil ; ⛔ rang 71 (D369, (B)) — il termine les sessions, par la raison NEUVE `PIN_SECRET_ROTATED` du type partagé, jamais par une raison existante — calibré sur deux bras", () => {
+    const appareil = /proStaffDevice|pro_staff_devices/;
+    expect(appareil.test("tx.proStaffDevice.updateMany({})"), "calibration : un appareil touché est VU").toBe(true);
+    expect(appareil.test("tx.proStaffSession.updateMany({})"), "calibration : une session n'est PAS vue comme un appareil").toBe(false);
+    const raisonExistante = /end_reason\s*=\s*'(IDLE|LOGOUT|DISABLED|PASSWORD_CHANGED|PIN_LOCKED)'/;
+    expect(raisonExistante.test("SET ended_at = now(), end_reason = 'LOGOUT'"), "calibration : une raison existante écrite en dur est VUE").toBe(true);
+    expect(raisonExistante.test('SET ended_at = now(), end_reason = ${ROTATION_END_REASON}::"StaffSessionEndReason"'), "calibration : la raison passée en paramètre n'est PAS vue").toBe(false);
     const rotation = sources.find((s) => s.chemin === "staff/staff-pin-rotation.ts");
     expect(rotation, "le module de rotation existe").toBeDefined();
-    expect(touche.test(rotation!.code)).toBe(false);
+    expect(appareil.test(rotation!.code), "aucun appareil n'est nommé").toBe(false);
+    expect(/UPDATE\s+pro_staff_sessions\b/.test(rotation!.code), "la rotation TERMINE les sessions (rang 71)").toBe(true);
+    expect(raisonExistante.test(rotation!.code), "aucune raison EXISTANTE n'est écrite par la rotation").toBe(false);
+    expect(/\bROTATION_END_REASON\s*=\s*StaffSessionEndReason\.PIN_SECRET_ROTATED\b/.test(rotation!.code), "la raison est la valeur NEUVE du type partagé").toBe(true);
   });
 
   it("⛔ la comparaison des hachés est À TEMPS CONSTANT : `timingSafeEqual` est employé, et aucun haché n'est comparé par `===` ou `==` (calibré : un échantillon fautif est VU, un sain ne l'est pas)", () => {

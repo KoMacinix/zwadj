@@ -134,7 +134,8 @@ describe("le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14)", () => {
   });
   it("ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans l'état", () => {
     const s = after({ type: "read", dto: stateDto({ member: A }) }, { type: "refused" });
-    expect(Object.keys(s).sort()).toEqual(["epoch", "knownMembers", "lastMemberId", "lastRole", "member", "ownerId", "phase", "shown", "sticky"]);
+    // ⛔ Rang 71 (D369, (D), S-402) — deux clés de plus (fichier MODIFIÉ, déclaré) : `temporaryOnScreen` et `unnotedTemporary` portent le NOM d'un membre, jamais un texte d'erreur ni un secret.
+    expect(Object.keys(s).sort()).toEqual(["epoch", "knownMembers", "lastMemberId", "lastRole", "member", "ownerId", "phase", "shown", "sticky", "temporaryOnScreen", "unnotedTemporary"]);
   });
   it("la lecture qui suit rend le MÊME membre : on retrouve l'application (le 401 était passager), même époque", () => {
     const refuse = after({ type: "read", dto: stateDto({ member: A, knownMembers: [knownOf(A)] }) }, { type: "refused" });

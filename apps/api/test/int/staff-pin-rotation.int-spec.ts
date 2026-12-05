@@ -3,7 +3,9 @@
 // ⛔ CE QUE CE FICHIER MESURE (consigne, R-2 ; lecture adverse, C-1 à C-3) :
 //   · le script efface les CINQ colonnes du PIN de TOUS les membres qui en ont un état, dans toutes les salles ; il écrit UNE ligne `audit_logs` d'acteur `SCRIPT`, sans nom, numéro, haché ni PIN ;
 //   · `--dry-run` n'écrit RIEN (ni colonne, ni `updated_at`, ni ligne) ;
-//   · il ne touche NI une session NI un appareil (aucune notion de « session ouverte par PIN » n'existe : C-3) — une session déjà ouverte continue de servir ;
+//   · ~~il ne touche NI une session NI un appareil~~ ⛔ RANG 71 (D369, L36-3c, (B)) : il TERMINE toutes les sessions VIVANTES du personnel, avec la valeur NEUVE `PIN_SECRET_ROTATED` (Ko, D358 1 c et 1 d) — une session
+//     ouverte avant la rotation ne sert PLUS après ; une session déjà morte (inactive, au plafond) ou déjà terminée garde son état ; il ne touche AUCUN appareil (S-399) ; un membre qui se reconnecte PENDANT la rotation
+//     voit sa session neuve terminée (entrelacement FORCÉ) ; une fin de session refusée annule tout (MD-B1 à MD-B10 de `docs/preuves/D369/modes-de-defaillance.md` ; fichier MODIFIÉ, déclaré) ;
 //   · l'action et sa trace sont UNE transaction : un journal qui refuse, ou un commit qui échoue, ne laisse NI effacement NI ligne (échec FORCÉ par un déclencheur, patron de D349 : une ligne écrite hors transaction y survivrait) ;
 //   · C-1 : un PIN de l'ANCIEN format (le HMAC du PIN seul), non expiré, reste VALIDE pour la règle d'émission — la connexion par mot de passe n'en émet pas, la connexion par PIN le refuse ; APRÈS la rotation, le même membre se
 //     reconnecte par mot de passe et reçoit un PIN neuf, qui fonctionne ; un PIN verrouillé et un PIN expiré aussi sont remis à zéro ;
@@ -13,14 +15,18 @@
 import { spawnSync } from "node:child_process";
 import { createHmac } from "node:crypto";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { STAFF_LIMITS } from "@zwadj/types";
 import { databaseNameOf, rotateStaffPins, type RotationDb } from "../../src/staff/staff-pin-rotation";
 import { TEST_DB } from "./db-url";
 import { createTestApp, truncateAll, type TestContext } from "./helpers";
+import { holdRow, waitBlocked } from "./row-lock";
 import {
   AUTRE_PIN_DE_TEST,
   PIN_DE_TEST,
   Jar,
   appeler,
+  atteindrePlafond,
+  codeDe,
   connecter,
   connecterParPin,
   effacerPin,
@@ -30,6 +36,9 @@ import {
   poserPin,
   posteDe,
   proActive,
+  rendreInactive,
+  sessionParJeton,
+  sha256,
   texteDeTousLesAudits
 } from "./staff-helpers";
 
@@ -52,6 +61,8 @@ async function retirerLesDeclencheurs(): Promise<void> {
   await ctx.prisma.$executeRawUnsafe("DROP FUNCTION IF EXISTS pin_rotate_fail_audit()");
   await ctx.prisma.$executeRawUnsafe("DROP TRIGGER IF EXISTS pin_rotate_fail_commit ON pro_staff_members");
   await ctx.prisma.$executeRawUnsafe("DROP FUNCTION IF EXISTS pin_rotate_fail_commit()");
+  await ctx.prisma.$executeRawUnsafe("DROP TRIGGER IF EXISTS pin_rotate_fail_sessions ON pro_staff_sessions");
+  await ctx.prisma.$executeRawUnsafe("DROP FUNCTION IF EXISTS pin_rotate_fail_sessions()");
 }
 
 /** Le HMAC du PIN SEUL — le format d'AVANT le rang 59, écrit ici à la main (l'oracle de l'ancien format). */
@@ -63,7 +74,10 @@ interface Membre {
   password: string;
 }
 
-/** Deux salles, sept membres, chacun dans un état de PIN différent — chaque état est celui qu'un lot réel peut laisser derrière lui. */
+/**
+ * Deux salles, sept membres, chacun dans un état de PIN différent — chaque état est celui qu'un lot réel peut laisser derrière lui. ⛔ Rang 71 : et leurs SESSIONS, dans chaque état qu'un lot réel peut laisser —
+ * quatre VIVANTES (Amine, Bilal, Lina, Omar), une INACTIVE au-delà de la limite (Nora), une au PLAFOND (Sami), une TERMINÉE par K-16 (Karim). L'oracle des vivantes est cette liste, écrite ici : jamais la formule du module.
+ */
 async function monde() {
   await truncateAll(ctx.prisma);
   const a = await proActive(ctx, "Amine"); // Manager de A : PIN rendu par K-14
@@ -79,7 +93,20 @@ async function monde() {
   const omar: Membre = await membreActif(ctx, b.pro, b.jar, "Omar"); // PIN d'ANCIEN format, valide, jamais expiré (C-1)
   await poserPin(ctx, omar.id, PIN_DE_TEST);
   await ctx.prisma.$executeRaw`UPDATE pro_staff_members SET pin_hash = ${hacheAncienFormat(PIN_DE_TEST)} WHERE id = ${omar.id}::uuid`;
-  return { a, b, karim, lina, sami, nora, omar };
+  // Rang 71 — les sessions qui ne sont PLUS vivantes : Nora inactive au-delà de la limite, Sami au plafond, Karim sorti par K-16.
+  await rendreInactive(ctx.prisma, (await sessionParJeton(ctx.prisma, nora.jar.session()!)).id, STAFF_LIMITS.IDLE_TIMEOUT_MINUTES * 60 + 60);
+  await atteindrePlafond(ctx.prisma, (await sessionParJeton(ctx.prisma, sami.jar.session()!)).id);
+  const sortie = await appeler(ctx, a.pro.token, karim.jar, "post", "/api/v1/pro/staff/logout");
+  if (sortie.status !== 200) throw new Error(`K-16 de test échoué (${sortie.status}) : ${JSON.stringify(sortie.body)}`);
+  const vivantes = [a.jar, b.jar, lina.jar, omar.jar].map((j) => sha256(j.session()!));
+  return { a, b, karim, lina, sami, nora, omar, vivantes };
+}
+
+/** Rang 71 — la fin et la raison de chaque session, par son jeton haché. */
+async function finsParJeton(): Promise<Map<string, { ended: boolean; reason: string | null }>> {
+  const lignes = await ctx.prisma.$queryRaw<Array<{ h: string; ended: boolean; reason: string | null }>>`
+    SELECT token_hash AS h, (ended_at IS NOT NULL) AS ended, end_reason::text AS reason FROM pro_staff_sessions`;
+  return new Map(lignes.map((l) => [l.h, { ended: l.ended, reason: l.reason }]));
 }
 
 /** Le nombre de membres qui ont un ÉTAT de PIN, compté par SQL (jamais recopié) — la quantité que le script déclare effacer. */
@@ -101,12 +128,12 @@ async function instantane(): Promise<{ membres: string; sessions: string; appare
 }
 
 describe("⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN", () => {
-  it("le résultat dit combien de membres seraient effacés (compté par SQL) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris", async () => {
-    await monde();
+  it("le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES seraient fermées (rang 71) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris", async () => {
+    const w = await monde();
     const attendu = await avecEtatDePin();
     expect(attendu, "précondition : des membres ont un état de PIN, mais pas tous").toBeGreaterThan(0);
     const avant = await instantane();
-    expect(await rotateStaffPins(db(), { dryRun: true })).toEqual({ outcome: "WOULD_ROTATE", cleared: attendu });
+    expect(await rotateStaffPins(db(), { dryRun: true })).toEqual({ outcome: "WOULD_ROTATE", cleared: attendu, sessionsEnded: w.vivantes.length });
     expect(await instantane()).toEqual(avant);
     expect(await lignesAudit(ctx.prisma, "staff.pin_rotate")).toEqual([]);
   });
@@ -116,7 +143,7 @@ describe("⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne
   it("les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle", async () => {
     const w = await monde();
     const attendu = await avecEtatDePin();
-    expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "ROTATED", cleared: attendu });
+    expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "ROTATED", cleared: attendu, sessionsEnded: w.vivantes.length });
 
     expect(await avecEtatDePin(), "plus aucun membre n'a le moindre état de PIN").toBe(0);
     const colonnes = await ctx.prisma.$queryRaw<Array<{ n: number }>>`
@@ -134,29 +161,51 @@ describe("⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne
       actor_member_id: null,
       entity_type: "staff_member",
       entity_id: null,
-      before: { membersWithPinState: attendu },
-      after: { membersWithPinState: 0 }
+      before: { membersWithPinState: attendu, liveSessions: w.vivantes.length },
+      after: { membersWithPinState: 0, liveSessions: 0 }
     });
     const texte = await texteDeTousLesAudits(ctx.prisma);
     for (const secret of [PIN_DE_TEST, AUTRE_PIN_DE_TEST]) expect(texte.includes(`"${secret}"`), `le PIN ${secret} n'est pas dans le journal`).toBe(false);
     expect(texte.includes(w.karim.password), "ni mot de passe").toBe(false);
   });
 
-  it("⛔ ni session ni appareil n'est touché (C-3 : aucune notion de « session ouverte par PIN ») : mêmes lignes, mêmes dates, `last_activity_at` compris ; une session ouverte AVANT la rotation sert APRÈS", async () => {
+  it("⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux salles, sont terminées `PIN_SECRET_ROTATED` ; l'inactive, la plafonnée et la terminée gardent leur état ; les appareils sont IDENTIQUES ; une session ouverte AVANT la rotation ne sert PLUS après (401)", async () => {
     const w = await monde();
     const lecture = await appeler(ctx, w.a.pro.token, w.a.jar, "get", "/api/v1/pro/staff/members");
     expect(lecture.status, "précondition : la session du Manager sert avant la rotation").toBe(200);
-    // L'instantané est pris APRÈS cette lecture, qui prolonge la session : on mesure la rotation, pas la lecture.
     const avant = await instantane();
+    const finsAvant = await finsParJeton();
 
     await rotateStaffPins(db(), {});
     const apres = await instantane();
-    expect(apres.sessions, "les sessions sont IDENTIQUES à l'instantané pris juste avant la rotation").toBe(avant.sessions);
+    const finsApres = await finsParJeton();
     expect(apres.appareils, "les appareils sont IDENTIQUES").toBe(avant.appareils);
     expect(apres.audits, "UNE ligne de journal de plus, rien d'autre").toBe(avant.audits + 1);
+    for (const [hache, fin] of finsApres) {
+      const vivante = w.vivantes.includes(hache);
+      expect(fin, vivante ? "une session VIVANTE est terminée par la rotation" : "une session morte ou terminée garde son état").toEqual(vivante ? { ended: true, reason: "PIN_SECRET_ROTATED" } : finsAvant.get(hache));
+    }
+    expect(finsApres.size, "aucune session n'est créée ni supprimée").toBe(finsAvant.size);
 
     const apresSession = await appeler(ctx, w.a.pro.token, w.a.jar, "get", "/api/v1/pro/staff/members");
-    expect(apresSession.status, "la session ouverte avant la rotation sert encore après").toBe(200);
+    expect(apresSession.status, "la session ouverte avant la rotation ne sert PLUS après").toBe(401);
+    expect(codeDe(apresSession)).toBe("STAFF_SESSION_REQUIRED");
+  });
+
+  it("⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation les termine ET écrit sa ligne (0 membre, n sessions)", async () => {
+    const w = await monde();
+    await ctx.prisma.$executeRaw`UPDATE pro_staff_members SET pin_hash = NULL, pin_generated_at = NULL, pin_expires_at = NULL, pin_failed_count = 0, pin_locked_at = NULL`;
+    expect(await avecEtatDePin(), "précondition : plus aucun état de PIN").toBe(0);
+    expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "ROTATED", cleared: 0, sessionsEnded: w.vivantes.length });
+    const lignes = await lignesAudit(ctx.prisma, "staff.pin_rotate");
+    expect(lignes.map((l) => l.before)).toEqual([{ membersWithPinState: 0, liveSessions: w.vivantes.length }]);
+  });
+
+  it("⛔ MD-B7 (rang 71) — une rotation SANS MEMBRE : `NOTHING`, aucune ligne de journal", async () => {
+    await truncateAll(ctx.prisma);
+    expect(await rotateStaffPins(db(), { dryRun: true })).toEqual({ outcome: "NOTHING" });
+    expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "NOTHING" });
+    expect(await lignesAudit(ctx.prisma, "staff.pin_rotate")).toEqual([]);
   });
 
   it("une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de journal", async () => {
@@ -185,6 +234,23 @@ describe("⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, 
     expect(await instantane(), "rien n'a bougé : ni colonne, ni session, ni journal").toEqual(avant);
   });
 
+  it("⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au milieu : la base REFUSE la fin des sessions, APRÈS l'effacement des PIN — rien ne reste : ni PIN effacé, ni session terminée, ni ligne", async () => {
+    await monde();
+    await ctx.prisma.$executeRawUnsafe(
+      "CREATE OR REPLACE FUNCTION pin_rotate_fail_sessions() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'échec forcé de la fin des sessions (test rang 71)'; END; $$"
+    );
+    await ctx.prisma.$executeRawUnsafe(
+      "CREATE TRIGGER pin_rotate_fail_sessions BEFORE UPDATE ON pro_staff_sessions FOR EACH ROW WHEN (OLD.ended_at IS NULL AND NEW.ended_at IS NOT NULL) EXECUTE FUNCTION pin_rotate_fail_sessions()"
+    );
+    const avant = await instantane();
+    const issue = await rotateStaffPins(db(), {}).then(
+      () => "aboutie",
+      () => "refusée"
+    );
+    expect(issue, "la rotation dit qu'elle a échoué").toBe("refusée");
+    expect(await instantane(), "rien n'a bougé : ni colonne, ni session, ni journal").toEqual(avant);
+  });
+
   it("un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite dans la transaction n'y survit pas — aucun PIN effacé, aucune ligne", async () => {
     await monde();
     await ctx.prisma.$executeRawUnsafe(
@@ -196,6 +262,29 @@ describe("⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, 
     const avant = await instantane();
     await expect(rotateStaffPins(db(), {})).rejects.toThrow();
     expect(await instantane(), "une ligne écrite hors de la transaction survivrait : celle-ci n'existe pas").toEqual(avant);
+  });
+});
+
+describe("⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation", () => {
+  it("sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encore validée) : la rotation L'ATTEND ; la session validée avant la fin des sessions est TERMINÉE `PIN_SECRET_ROTATED` — entrelacement FORCÉ, jamais un délai", async () => {
+    const w = await monde();
+    const [appareil] = await ctx.prisma.$queryRaw<Array<{ id: string }>>`SELECT id::text AS id FROM pro_staff_devices WHERE member_id = ${w.omar.id}::uuid AND revoked_at IS NULL ORDER BY created_at LIMIT 1`;
+    expect(appareil, "précondition : Omar a un appareil reconnu").toBeDefined();
+    const jetonNeuf = sha256("session-neuve-pendant-la-rotation-rang-71");
+    const verrou = holdRow(ctx.prisma, "pro_staff_members", w.omar.id, async (tx) => {
+      await tx.$executeRaw`INSERT INTO pro_staff_sessions (member_id, device_id, token_hash, expires_at) VALUES (${w.omar.id}::uuid, ${appareil!.id}::uuid, ${jetonNeuf}, now() + make_interval(hours => ${STAFF_LIMITS.SESSION_MAX_HOURS}::int))`;
+    });
+    await verrou.ready;
+    const enCours = rotateStaffPins(db(), {});
+    try {
+      await waitBlocked(ctx.prisma, 1);
+    } finally {
+      verrou.release();
+      await verrou.done;
+    }
+    const r = await enCours;
+    expect(r.outcome).toBe("ROTATED");
+    expect((await finsParJeton()).get(jetonNeuf), "la session ouverte pendant la rotation, validée avant la fin des sessions, est terminée").toEqual({ ended: true, reason: "PIN_SECRET_ROTATED" });
   });
 });
 
@@ -271,7 +360,7 @@ describe("⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base 
   }, 240_000);
 
   it("avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret", async () => {
-    await monde();
+    const w = await monde();
     const attendu = await avecEtatDePin();
     const r = lancer(["--confirmer", TEST_DB]);
     expect(r.status, r.sortie).toBe(0);
@@ -279,7 +368,7 @@ describe("⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base 
     const lignes = await lignesAudit(ctx.prisma, "staff.pin_rotate");
     expect(lignes).toHaveLength(1);
     expect(lignes[0]!.before).toEqual({ membersWithPinState: attendu });
-    expect(r.sortie, "le script le dit : aucune session n'est touchée").toMatch(/session/i);
+    expect(r.sortie, "le script dit combien de sessions il a fermées (rang 71)").toMatch(new RegExp(`et ${w.vivantes.length} session\\(s\\) ouverte\\(s\\) du personnel ont été fermées`));
     expect(r.sortie.includes("zwadj:zwadj"), "jamais l'identifiant ni le mot de passe de connexion").toBe(false);
     expect(r.sortie.includes(process.env.STAFF_PIN_HMAC_SECRET ?? "#"), "jamais le secret").toBe(false);
   }, 120_000);

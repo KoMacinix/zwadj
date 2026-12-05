@@ -1,0 +1,1290 @@
+# D360 — pièce « D369 — rouges contre 84bc3bc — avant-pro » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 1290 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 54754 octets, sha256 e55781b0ccc4989d4fe3bffbea1ce7d516997a97bba5ee09a08c0082e7e48edd.
+⛔ PIÈCE MASQUÉE — D369 — rouges contre 84bc3bc — avant-pro. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 53976 octets, sha256 c14f5c33eddde9c72c9d9ce4adf9d49fc00f237f2991889511a5e0810464fa97. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D369 — avant — famille « pro » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/staff/staff-lock-secrets.test.tsx src/staff/staff-layer-unnoted.test.ts src/staff/staff-members-section.test.tsx src/staff/staff-layer-state.test.ts
+# code de sortie : 1 ; durée : 8 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   2ab4cbfca9d84e833c414beb43083624b9c4efa1b8308599a289c9d105f71e79  apps/pro/src/staff/staff-layer-state.test.ts
+#   01757d6636a48c2f39474e7337aa18414a82437347f394fb1c54cc5e2b7f56c1  apps/pro/src/staff/staff-layer-unnoted.test.ts
+#   a600510836662305d3170b6e624c7013fb7a9ab6135d7cec0278e89421c1ec0c  apps/pro/src/staff/staff-lock-secrets.test.tsx
+#   61c80d7645524469a449260abdb7bd22f5af86d0aedfb29bf45f02796ed9275a  apps/pro/src/staff/staff-members-section.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   5f42cf8e4bebe4d19830ee2b9fcfb4b3d7541e318f0213571584ef33e4e40a96  apps/pro/src/test-support/staff-doubles.ts
+#   c675c0461d2eb7db05c2f4da460f02c48e140fc1ad5d940cecc1696218a34774  apps/pro/src/test-support/staff-harness.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-layer-unnoted.test.ts (11 tests | 11 failed) 9ms
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-1 ⛔ MD-D2 — « Verrouiller » : la marque porte le responsable et le NOM du membre ; plus rien n'est « à l'écran » 4ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-2 ⛔ MD-D3 — le REFUS de session (401) : la même marque 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-3 ⛔ MD-D1 — l'INACTIVITÉ lue par K-17 (plus personne) : la même marque 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-4 — une PANNE de K-17 (l'application masquée sous « indisponible ») et un AUTRE membre vu ailleurs (ME-4) : la même marque 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-5 ⛔ MD-D6 — le temporaire NOTÉ avant le verrou (l'écran du secret l'a rendu : `null`) : AUCUNE marque 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-6 ⛔ MD-D9 — la marque ne porte qu'un IDENTIFIANT et un NOM : deux chaînes, aucune autre clé (jamais le secret) 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — à qui la marque appartient > U-7 ⛔ MD-D4 — le MÊME responsable revient (par le PIN) : la marque reste, pour lui 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — à qui la marque appartient > U-8 ⛔ MD-D5 — un AUTRE membre prend le poste : la marque est EFFACÉE, et ne revient pas au premier responsable 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — à qui la marque appartient > U-9 ⛔ MD-D8 — la phrase a servi (le geste suivant confirmé) : la marque est effacée 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — à qui la marque appartient > U-10 — un AUTRE compte, ou la couche ÉTEINTE : on repart de rien 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+   × ⛔ (D) — à qui la marque appartient > U-11 — LB-15 : une lecture qui n'apporte rien rend le MÊME objet, marque posée comprise (pas de rendu toutes les 30 s) 0ms
+     → le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ src/staff/staff-layer-state.test.ts (54 tests | 1 failed) 25ms
+   ✓ les états de départ > sans compte PRO, le portillon est « inactif » : il ne lit rien et ne s'ouvre pas 1ms
+   ✓ les états de départ > avec un compte PRO, il part de « chargement » : aucun enfant (ME-16) 0ms
+   ✓ les états de départ > un changement de compte repart de zéro : l'état d'un compte n'appartient qu'à lui (MD-ADM-10, LA-23) 1ms
+   ✓ les états de départ > le MÊME compte relu ne remet rien à zéro 0ms
+   ✓ les états de départ > la déconnexion du compte rend le portillon « inactif » 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > couche éteinte : « éteint », la garde est ouverte, aucun membre 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > couche allumée, aucun membre, aucun poste reconnu : l'écran du mot de passe 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > couche allumée, aucun membre, des membres reconnus : l'état « PIN » (S-310 : le lot a lui rend l'écran du mot de passe, le lot b le sien) 1ms
+   ✓ la lecture de K-17 (ME-7, R-5) > un membre sans rien à changer : « actif », la garde est ouverte 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > un membre dont le mot de passe est à changer : « changement obligatoire », la garde reste FERMÉE 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > ⛔ UNE PANNE DE K-17 N'EST JAMAIS LUE « ÉTEINT » : l'état « inconnu », la garde reste fermée (S-295, R-5) 1ms
+   ✓ la lecture de K-17 (ME-7, R-5) > une panne après une couche éteinte la FERME : on ne reste pas ouvert sur une panne 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > une relecture nouvelle, après « inconnu », repart de « chargement » (retry) 0ms
+   ✓ la lecture de K-17 (ME-7, R-5) > une lecture qui ne dit pas « allumée » et rend un membre n'invente pas de couche : « éteint », sans membre 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > un membre actif est mis hors de l'application : « entrée », sans membre, et l'application reste MONTÉE (S-311) 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > couche éteinte puis allumée depuis un autre poste : le refus fait passer à « entrée », jamais « éteint » (ME-13) 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > pendant le chargement ou une panne, un refus ne change rien (il n'y a rien à fermer) 0ms
+   × le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans l'état 8ms
+     → expected [ 'epoch', 'knownMembers', …(7) ] to deeply equal [ 'epoch', 'knownMembers', …(9) ]
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > la lecture qui suit rend le MÊME membre : on retrouve l'application (le 401 était passager), même époque 0ms
+   ✓ le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > la lecture qui suit rend un AUTRE membre (une autre fenêtre) : on n'adopte PAS, il faut s'identifier (ME-4) 0ms
+   ✓ l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > le premier membre adopté : actif, même époque 0ms
+   ✓ l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > un membre dont le mot de passe est à changer : « changement obligatoire » 0ms
+   ✓ l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > ⛔ UN AUTRE MEMBRE prend la place : l'époque AVANCE (l'application est remontée, la saisie du précédent ne survit pas) 0ms
+   ✓ l'adoption d'un membre (la connexion aboutie) et l'époque (S-313) > LE MÊME membre qui revient : l'époque ne bouge pas (tout reprend, DR5) 0ms
+   ✓ « Verrouiller » (le geste voulu, P8, S-313) > met dehors, remonte l'application à la prochaine ouverture (l'époque avance) et EMPÊCHE qu'une lecture rende l'accès sans identification 0ms
+   ✓ « Verrouiller » (le geste voulu, P8, S-313) > l'identification de nouveau (adoption) lève le verrou 0ms
+   ✓ « Verrouiller » (le geste voulu, P8, S-313) > sans session ouverte (chargement, entrée, panne), il ne change rien 0ms
+   ✓ une lecture qui arrive pendant qu'un secret est à l'écran n'adopte PAS le membre (ME-1, LA-19) > « retenir » : le membre rendu par K-17 ne rouvre pas la garde tant que l'écran du secret n'a pas été acquitté 0ms
+   ✓ une lecture qui arrive pendant qu'un secret est à l'écran n'adopte PAS le membre (ME-1, LA-19) > sans « retenir », la même lecture adopte (c'est le démarrage d'une page rechargée avec une session vivante) 0ms
+   ✓ ce que la garde garde MONTÉ (S-311) > avant d'avoir jamais montré l'application, une entrée ou un changement obligatoire n'en monte aucun enfant 0ms
+   ✓ ce que la garde garde MONTÉ (S-311) > une fois montrée, l'application reste montée sous une entrée, un changement obligatoire ou une panne 0ms
+   ✓ ce que la garde garde MONTÉ (S-311) > un autre compte ne garde rien de l'application du précédent 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > le propriétaire DÉPEND du compte, du membre et de l'époque — et de rien d'autre 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ deux comptes communs, le MÊME membre et la même époque : deux propriétaires (le brouillon d'un compte n'est jamais rendu à un autre, D345) 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ le 401 (et plus tard l'inactivité) NE change PAS le propriétaire : le même membre retrouve son brouillon (DR5) 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > ⛔ un AUTRE membre qui s'identifie change le propriétaire : le brouillon du précédent ne lui est pas rendu 0ms
+   ✓ le PROPRIÉTAIRE du brouillon (R-4, S-299, S-313) : (compte, dernier membre actif, époque) > couche éteinte : le propriétaire est celui du compte seul, et il ne bouge pas (l'application est celle d'hier) 0ms
+   ✓ l'horloge des opérations (ME-12) : une réponse plus ancienne ne l'emporte jamais sur une plus récente > une opération démarrée plus tard rend la précédente périmée 0ms
+   ✓ l'horloge des opérations (ME-12) : une réponse plus ancienne ne l'emporte jamais sur une plus récente > deux horloges sont indépendantes (aucun état partagé de module) 0ms
+   ✓ ⛔ ME-4 — une lecture qui rend un AUTRE membre alors que l'application a été montrée efface le brouillon du premier (LB-14) > l'époque AVANCE, donc le propriétaire du brouillon change — et l'état n'adopte pas l'autre membre 0ms
+   ✓ ⛔ ME-4 — une lecture qui rend un AUTRE membre alors que l'application a été montrée efface le brouillon du premier (LB-14) > ⛔ après quoi A qui revient par son PIN ne retrouve PAS le brouillon d'avant (le serveur attribuait ses gestes à B) 0ms
+   ✓ ⛔ ME-4 — une lecture qui rend un AUTRE membre alors que l'application a été montrée efface le brouillon du premier (LB-14) > contre-épreuve : une lecture qui rend le MÊME membre ne touche ni à l'époque ni au propriétaire 0ms
+   ✓ ⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15) > même membre, mêmes membres reconnus : exactement le même objet 0ms
+   ✓ ⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15) > un membre reconnu de plus : un état NEUF 0ms
+   ✓ ⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15) > le mot de passe du membre devient « à changer » : un état NEUF, dans la phase du changement obligatoire 0ms
+   ✓ ⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15) > le rôle ou le nom du membre change : un état NEUF 1ms
+   ✓ ⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15) > une session qui n'existe plus : un état NEUF, couvert 0ms
+   ✓ S-297, S-323 — qui interroge K-17, et à quelle période > la période est de 30 secondes (cadrage D358, S-297) — UNE constante, que la garde de source confronte au fournisseur 0ms
+   ✓ S-297, S-323 — qui interroge K-17, et à quelle période > ⛔ seuls les états où UN MEMBRE est identifié interrogent : actif et changement obligatoire ; ni l'inactif, ni le chargement, ni la couche éteinte, ni la panne, ni l'entrée 1ms
+   ✓ S-297, S-323 — qui interroge K-17, et à quelle période > « verrouillé » = l'application a été montrée, et l'on est à l'entrée ; une entrée à froid n'est pas un verrou 0ms
+   ✓ ⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'éteigne > aucun avant une identification ; celui du membre adopté ensuite 0ms
+   ✓ ⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'éteigne > ⛔ le refus, la panne, le verrou voulu et une lecture sans membre le GARDENT (sinon l'écran changerait sous le voile) 0ms
+   ✓ ⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'éteigne > un AUTRE membre identifié le remplace ; un autre membre seulement VU sur le poste ne le remplace pas (ME-4) 0ms
+   ✓ ⛔ rang 64 (D362), S-342 — le RÔLE retenu : celui du dernier membre identifié, jusqu'à ce qu'un autre s'identifie ou que la couche s'éteigne > la couche éteinte et le changement de compte l'effacent 0ms
+stdout | src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-members-section.test.tsx (35 tests) 3734ms
+ ❯ src/staff/staff-lock-secrets.test.tsx (11 tests | 7 failed) 3986ms
+   × ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas 205ms
+     → expected <div …(4)>…(2)</div> to be null
+   × ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-2 ⛔ MD-C2 — le REFUS de session (401 d'un appel protégé) : la boîte n'est plus dans le document 100ms
+     → expected <div …(4)>…(2)</div> to be null
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-3 MD-C3 — « Verrouiller » (l'époque avance, l'en-tête est remonté) : la boîte n'est pas dans le document 46ms
+   × ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-4 ⛔ MD-C4, S-401 — la boîte MONTRE un PIN rendu par K-18 (le membre n'en avait pas de valable) : au verrou, la boîte part et le PIN n'est NULLE PART 181ms
+     → expected <div …(4)>…(2)</div> to be null
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le verrou, le temporaire n'est NULLE PART (ni masqué) ; le MÊME responsable revient : la phrase « non noté, réinitialisez », jamais le temporaire 175ms
+     → expected [ 'texte' ] to deeply equal []
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n'est nulle part ; au retour du MÊME responsable, la phrase 1116ms
+     → la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_1f_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_1f_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le temporaire n'est nulle part ; au retour, la phrase 168ms
+     → expected [ 'texte' ] to deeply equal []
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-4 ⛔ MD-D5 — un AUTRE responsable déverrouille : ni temporaire ni phrase ; et le premier qui revient ensuite ne la lit pas non plus  344ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-5 ⛔ MD-D6 — le temporaire NOTÉ (« Je l'ai noté ») avant le verrou : au retour, AUCUNE phrase 216ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-6 MD-D7 — quitter la page pendant que le temporaire est affiché : rien ne change (le temporaire perdu, aucune phrase) — même si l'écran se verrouille PENDANT l'absence de la page, puis qu'on y revient 281ms
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant CONFIRMÉ de la carte (réinitialiser ce membre) 1153ms
+     → la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3b_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3b_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-temporary"
+          >
+            <div
+              class="state-panel staff-secret"
+            >
+              <h1>
+                Mot de passe temporaire de « Yacine accueil »
+              </h1>
+              <p>
+                Notez-le maintenant : il ne sera plus affiché. Zwadj ne l'envoie à personne : transmettez-le vous-même. Il expire le 11/12/2026.
+              </p>
+              <p
+                class="staff-secret-value"
+                dir="ltr"
+              >
+                KQ7WM3HPZT4C
+              </p>
+              <button
+                class="btn btn-accent"
+                type="button"
+              >
+                Je l'ai noté
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  19 failed | 92 passed (111)
+   Start at  15:32:22
+   Duration  7.49s (transform 1.10s, setup 1.10s, collect 3.62s, tests 7.75s, environment 4.53s, prepare 573ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock-secrets.test.tsx src/staff/staff-layer-unnoted.test.ts src/staff/staff-members-section.test.tsx src/staff/staff-layer-state.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans l'état
+AssertionError: expected [ 'epoch', 'knownMembers', …(7) ] to deeply equal [ 'epoch', 'knownMembers', …(9) ]
+
+- Expected
++ Received
+
+@@ -6,8 +6,6 @@
+    "member",
+    "ownerId",
+    "phase",
+    "shown",
+    "sticky",
+-   "temporaryOnScreen",
+-   "unnotedTemporary",
+  ]
+
+ ❯ src/staff/staff-layer-state.test.ts:138:35
+    136|     const s = after({ type: "read", dto: stateDto({ member: A }) }, { …
+    137|     // ⛔ Rang 71 (D369, (D), S-402) — deux clés de plus (fichier MODIF…
+    138|     expect(Object.keys(s).sort()).toEqual(["epoch", "knownMembers", "l…
+       |                                   ^
+    139|   });
+    140|   it("la lecture qui suit rend le MÊME membre : on retrouve l'applicat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-1 ⛔ MD-D2 — « Verrouiller » : la marque porte le responsable et le NOM du membre ; plus rien n'est « à l'écran »
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:42:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-2 ⛔ MD-D3 — le REFUS de session (401) : la même marque
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:49:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-3 ⛔ MD-D1 — l'INACTIVITÉ lue par K-17 (plus personne) : la même marque
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:55:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-4 — une PANNE de K-17 (l'application masquée sous « indisponible ») et un AUTRE membre vu ailleurs (ME-4) : la même marque
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:61:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-5 ⛔ MD-D6 — le temporaire NOTÉ avant le verrou (l'écran du secret l'a rendu : `null`) : AUCUNE marque
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:66:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-6 ⛔ MD-D9 — la marque ne porte qu'un IDENTIFIANT et un NOM : deux chaînes, aucune autre clé (jamais le secret)
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:71:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-7 ⛔ MD-D4 — le MÊME responsable revient (par le PIN) : la marque reste, pour lui
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:79:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-8 ⛔ MD-D5 — un AUTRE membre prend le poste : la marque est EFFACÉE, et ne revient pas au premier responsable
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:85:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-9 ⛔ MD-D8 — la phrase a servi (le geste suivant confirmé) : la marque est effacée
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:92:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-10 — un AUTRE compte, ou la couche ÉTEINTE : on repart de rien
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:97:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-11 — LB-15 : une lecture qui n'apporte rien rend le MÊME objet, marque posée comprise (pas de rendu toutes les 30 s)
+AssertionError: le réducteur ne sait pas jouer l'événement « temporary-shown »
+ ❯ apres src/staff/staff-layer-unnoted.test.ts:27:39
+     25|   for (const e of events) {
+     26|     const suivant = staffLayerReducer(s, e) as StaffLayerState | undef…
+     27|     if (suivant === undefined) expect.fail(`le réducteur ne sait pas j…
+       |                                       ^
+     28|     s = suivant;
+     29|   }
+ ❯ src/staff/staff-layer-unnoted.test.ts:103:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas
+AssertionError: expected <div …(4)>…(2)</div> to be null
+
+- Expected: 
+null
+
++ Received: 
+<div
+  aria-labelledby="_r_1_"
+  aria-modal="true"
+  class="dialog-panel staff-dialog"
+  role="dialog"
+>
+  <h2
+    id="_r_1_"
+  >
+    Changer mon mot de passe
+  </h2>
+  <form
+    class="form"
+    novalidate=""
+  >
+    <p
+      class="staff-intro"
+    >
+      Choisissez un nouveau mot de passe pour votre profil du personnel.
+    </p>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_2_"
+          >
+            Mot de passe actuel
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="current-password"
+        dir="ltr"
+        id="_r_2_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_3_"
+          >
+            Nouveau mot de passe
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="new-password"
+        dir="ltr"
+        id="_r_3_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_4_"
+          >
+            Confirmer le nouveau mot de passe
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="new-password"
+        dir="ltr"
+        id="_r_4_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <button
+      class="btn btn-accent"
+      type="submit"
+    >
+      Changer le mot de passe
+    </button>
+    <button
+      class="btn btn-ghost"
+      type="button"
+    >
+      Annuler
+    </button>
+  </form>
+</div>
+
+ ❯ src/staff/staff-lock-secrets.test.tsx:145:33
+    143|     await ouvreLaBoiteDuMenu();
+    144|     await verrouilleParInactivite(staff);
+    145|     expect(boiteDuMotDePasse()).toBeNull();
+       |                                 ^
+    146|     await deverrouille(moi);
+    147|     expect(boiteDuMotDePasse()).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-2 ⛔ MD-C2 — le REFUS de session (401 d'un appel protégé) : la boîte n'est plus dans le document
+AssertionError: expected <div …(4)>…(2)</div> to be null
+
+- Expected: 
+null
+
++ Received: 
+<div
+  aria-labelledby="_r_9_"
+  aria-modal="true"
+  class="dialog-panel staff-dialog"
+  role="dialog"
+>
+  <h2
+    id="_r_9_"
+  >
+    Changer mon mot de passe
+  </h2>
+  <form
+    class="form"
+    novalidate=""
+  >
+    <p
+      class="staff-intro"
+    >
+      Choisissez un nouveau mot de passe pour votre profil du personnel.
+    </p>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_a_"
+          >
+            Mot de passe actuel
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="current-password"
+        dir="ltr"
+        id="_r_a_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_b_"
+          >
+            Nouveau mot de passe
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="new-password"
+        dir="ltr"
+        id="_r_b_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_c_"
+          >
+            Confirmer le nouveau mot de passe
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="new-password"
+        dir="ltr"
+        id="_r_c_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <button
+      class="btn btn-accent"
+      type="submit"
+    >
+      Changer le mot de passe
+    </button>
+    <button
+      class="btn btn-ghost"
+      type="button"
+    >
+      Annuler
+    </button>
+  </form>
+</div>
+
+ ❯ src/staff/staff-lock-secrets.test.tsx:154:33
+    152|     await ouvreLaBoiteDuMenu();
+    153|     await verrouilleParRefus(staff);
+    154|     expect(boiteDuMotDePasse()).toBeNull();
+       |                                 ^
+    155|   });
+    156| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-4 ⛔ MD-C4, S-401 — la boîte MONTRE un PIN rendu par K-18 (le membre n'en avait pas de valable) : au verrou, la boîte part et le PIN n'est NULLE PART
+AssertionError: expected <div …(4)>…(2)</div> to be null
+
+- Expected: 
+null
+
++ Received: 
+<div
+  aria-labelledby="_r_r_"
+  aria-modal="true"
+  class="dialog-panel staff-dialog"
+  role="dialog"
+>
+  <h2
+    id="_r_r_"
+  >
+    Changer mon mot de passe
+  </h2>
+  <div
+    class="state-panel staff-secret"
+  >
+    <h1>
+      Voici votre code PIN
+    </h1>
+    <p>
+      Notez-le maintenant : il ne sera plus affiché.
+    </p>
+    <p
+      class="staff-secret-value"
+      dir="ltr"
+    >
+      7391
+    </p>
+    <button
+      class="btn btn-accent"
+      type="button"
+    >
+      Je l'ai noté
+    </button>
+  </div>
+</div>
+
+ ❯ src/staff/staff-lock-secrets.test.tsx:174:33
+    172|     await elementAttendu(() => (secret()?.textContent === FAKE_NEW_PIN…
+    173|     await verrouilleParInactivite(staff);
+    174|     expect(boiteDuMotDePasse()).toBeNull();
+       |                                 ^
+    175|     expect(partout(FAKE_NEW_PIN)).toEqual([]);
+    176|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le verrou, le temporaire n'est NULLE PART (ni masqué) ; le MÊME responsable revient : la phrase « non noté, réinitialisez », jamais le temporaire
+AssertionError: expected [ 'texte' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "texte",
++ ]
+
+ ❯ src/staff/staff-lock-secrets.test.tsx:219:43
+    217|     await creeUnMembre();
+    218|     await verrouilleParInactivite(staff);
+    219|     expect(partout(FAKE_TEMPORARIES[0]!)).toEqual([]);
+       |                                           ^
+    220|     await deverrouille(moi);
+    221|     await elementAttendu(() => phrase(), "la phrase « non noté »");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n'est nulle part ; au retour du MÊME responsable, la phrase
+AssertionError: la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_1f_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_1f_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le temporaire n'est nulle part ; au retour, la phrase
+AssertionError: expected [ 'texte' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "texte",
++ ]
+
+ ❯ src/staff/staff-lock-secrets.test.tsx:240:43
+    238|     await creeUnMembre();
+    239|     await verrouilleParRefus(staff);
+    240|     expect(partout(FAKE_TEMPORARIES[0]!)).toEqual([]);
+       |                                           ^
+    241|     await deverrouille(moi);
+    242|     await elementAttendu(() => phrase(), "la phrase « non noté »");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant CONFIRMÉ de la carte (réinitialiser ce membre)
+AssertionError: la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3b_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3b_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-temporary"
+          >
+            <div
+              class="state-panel staff-secret"
+            >
+              <h1>
+                Mot de passe temporaire de « Yacine accueil »
+              </h1>
+              <p>
+                Notez-le maintenant : il ne sera plus affiché. Zwadj ne l'envoie à personne : transmettez-le vous-même. Il expire le 11/12/2026.
+              </p>
+              <p
+                class="staff-secret-value"
+                dir="ltr"
+              >
+                KQ7WM3HPZT4C
+              </p>
+              <button
+                class="btn btn-accent"
+                type="button"
+              >
+                Je l'ai noté
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯
+

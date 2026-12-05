@@ -1,0 +1,117 @@
+calibration du lecteur (dix bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « expect non web-first » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect avec message » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect en diff » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D369/rouges/avant-api.txt — 414 lignes parcourues, 16 échec(s) lu(s)
+  résumé de l'outil : Test Files  4 failed (4)
+  résumé de l'outil : Tests  15 failed | 46 passed (61)
+  [collecte (fichier tombé)] src/auth/account-logout.spec.ts [ src/auth/account-logout.spec.ts ]
+  [AssertionError] src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin 
+  [AssertionError] src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7, MD-A8 — une session ter
+  [AssertionError] src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A9, MD-A10, MD-A11 — AUCUNE
+  [AssertionError] src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7 — un journal qui ÉCHOUE 
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, 
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compt
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE (les membres ET les session
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AU
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instr
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B6 — le comptage du `--dry-ru
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes ma
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B5 — une fin de session REFUS
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > pinRotationEntry — la ligne de journal, construite à UN endroit > la charge utile ne porte que des valeurs simples : des nombres, j
+  [AssertionError] src/staff/staff-pin-rotation.spec.ts > pinRotationEntry — la ligne de journal, construite à UN endroit > un nombre qui n'est pas un entier positif ou nul LÈVE, et deux zé
+  [AssertionError] src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME aucun appareil ; ⛔ rang 71
+  ventilation : {'collecte (fichier tombé)': 1, 'AssertionError': 15}
+
+docs/preuves/D369/rouges/avant-int.txt — 560 lignes parcourues, 22 échec(s) lu(s)
+  résumé de l'outil : Test Files  4 failed (4)
+  résumé de l'outil : Tests  22 failed | 61 passed (83)
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > L35-3 — la numérotation des salles et des devis sur une base NON VIDE > prépare : rend cohérentes les deux lignes fautives de D
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, trois énumérations, deux colonnes) sur une base NON VIDE > pré
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > prép
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > ⛔ MD
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > ⛔ MD
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, 
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, 
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A2 — un cookie de membre MAL FORMÉ : auc
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de 
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la lign
+  [AssertionError] test/int/staff-account-logout.int-spec.ts > ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la ses
+  [AssertionError] test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combi
+  [AssertionError] test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles 
+  [AssertionError] test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les session
+  [AssertionError] test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN é
+  [AssertionError] test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > ⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au mili
+  [AssertionError] test/int/staff-pin-rotation.int-spec.ts > ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une conne
+  [AssertionError] test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la bas
+  [AssertionError] test/int/staff-schema.int-spec.ts > la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > trois tables, trois énumérations, la c
+  ventilation : {'AssertionError': 22}
+
+docs/preuves/D369/rouges/avant-pro.txt — 1290 lignes parcourues, 19 échec(s) lu(s)
+  résumé de l'outil : Test Files  3 failed | 1 passed (4)
+  résumé de l'outil : Tests  19 failed | 92 passed (111)
+  [AssertionError] src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-1 ⛔ MD-D2 — « Verrouiller
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-2 ⛔ MD-D3 — le REFUS de s
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-3 ⛔ MD-D1 — l'INACTIVITÉ 
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-4 — une PANNE de K-17 (l'
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-5 ⛔ MD-D6 — le temporaire
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-6 ⛔ MD-D9 — la marque ne 
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-7 ⛔ MD-D4 — le MÊME responsable revient (par le PIN) : la marque reste, pour lui
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-8 ⛔ MD-D5 — un AUTRE membre prend le poste : la marque est EFFACÉE, et ne revient pas au pr
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-9 ⛔ MD-D8 — la phrase a servi (le geste suivant confirmé) : la marque est effacée
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-10 — un AUTRE compte, ou la couche ÉTEINTE : on repart de rien
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-11 — LB-15 : une lecture qui n'apporte rien rend le MÊME objet, marque posée comprise (pas 
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-2 ⛔ MD-C2 — le REFUS de session
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-4 ⛔ MD-C4, S-401 — la boîte MON
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verroui
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS 
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase
+  ventilation : {'AssertionError': 19}
+
+docs/preuves/D369/rouges/avant-existants-api.txt — 63 lignes parcourues, 0 échec(s) lu(s)
+  résumé de l'outil : Test Files  3 passed (3)
+  résumé de l'outil : Tests  58 passed (58)
+  ventilation : {}
+
+docs/preuves/D369/rouges/avant-existants-pro.txt — 94 lignes parcourues, 1 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed | 6 passed (7)
+  résumé de l'outil : Tests  1 failed | 136 passed (137)
+  [AssertionError] src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la sess
+  ventilation : {'AssertionError': 1}
+
+docs/preuves/D369/rouges/rejeu-existants-pro.txt — 55 lignes parcourues, 0 échec(s) lu(s)
+  résumé de l'outil : Test Files  7 passed (7)
+  résumé de l'outil : Tests  137 passed (137)
+  ventilation : {}
+
+docs/preuves/D369/rouges/avant-e2e.txt — 775 lignes parcourues, 4 échec(s) lu(s)
+  résumé de l'outil : 4 failed
+  résumé de l'outil : 1 passed (1.8m)
+  [assertion expect( (attendu et reçu lus : morsure, D323)] [chromium] › specs\r71-fin-de-session.e2e.ts:128:5 › E-1 — (A) ME-15 : K-16 en échec, « Quitter ce poste », reconnexion du MÊME compte sur le MÊME navigateur : l'écran RE
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r71-fin-de-session.e2e.ts:168:5 › E-2 — (C) la boîte « Changer mon mot de passe » du MENU, ouverte : l'inactivité couvre l'écran — la boîte n'est plus 
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r71-fin-de-session.e2e.ts:189:5 › E-3 — (D) « Verrouiller » avant d'avoir noté le temporaire d'un membre créé par l'écran : il n'est NULLE PART pendant
+  [assertion expect( (attendu et reçu lus : morsure, D323)] [chromium] › specs\r71-fin-de-session.e2e.ts:209:5 › E-4 — (D) l'INACTIVITÉ couvre l'écran (l'application n'est pas remontée) pendant que le temporaire est affiché : il n
+  ventilation : {'assertion expect( (attendu et reçu lus : morsure, D323)': 2, 'web-first expiré (attendu et reçu lus : morsure, D323)': 2}
+
+docs/preuves/D369/rouges/avant-e2e-existant.txt — 1445 lignes parcourues, 0 échec(s) lu(s)
+  résumé de l'outil : 14 passed (1.2m)
+  ventilation : {}
+
+docs/preuves/D369/mesures/me15-avant.txt — 428 lignes parcourues, 0 échec(s) lu(s)
+  résumé de l'outil : 3 passed (49.6s)
+  ventilation : {}
