@@ -103,3 +103,12 @@ docs/preuves/D368/rouges/avant-e2e-existant.txt
 docs/preuves/D368/rouges/lecture-rouges.txt
 docs/preuves/D368/rouges/lecture-des-rouges.md
 ```
+
+**Extension 2** (04/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. Deux tests du lot corrigés APRÈS leurs rouges (types seuls, vus au `typecheck`) : la note de correction avec les empreintes avant et après, les rouges des tests corrigés rejoués contre le code d'avant et leur lecture.
+
+```
+docs/preuves/D368/corrections-tests-apres-rouges.txt
+docs/preuves/D368/rouges/corrige-pro.txt
+docs/preuves/D368/rouges/corrige-e2e.txt
+docs/preuves/D368/rouges/lecture-rouges-corrige.txt
+```
