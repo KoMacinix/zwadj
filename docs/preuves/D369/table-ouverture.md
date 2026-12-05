@@ -211,3 +211,15 @@ docs/preuves/D369/neutralisation/verifier-mutations-avant-report.txt
 docs/preuves/D369/neutralisation/verifier-mutations-apres-report.txt
 docs/preuves/D369/neutralisation/construction/reporter-r59.py
 ```
+
+**Extension 7** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. **Les mesures sans verdict de porte** (règle des portes, § 3), jouées sur l'arbre du code : la sonde P-PIN (R-4) telle qu'elle a tourné et sa sortie — et, parce qu'un DÉFAUT D'INSTRUMENT a été trouvé à son premier jeu (D298 : réparé, rejoué entièrement, écrit avec la sortie qui l'a montré), la sonde du premier jeu et sa sortie ; la sonde de la dérive du schéma (base jetable créée VIDE) et sa sortie ; la lecture des trois mesures (M-15, P-PIN, dérive).
+
+```
+docs/preuves/D369/mesures/sonde-ppin.test.tsx
+docs/preuves/D369/mesures/sonde-ppin.txt
+docs/preuves/D369/mesures/sonde-ppin-premier-jeu.test.tsx
+docs/preuves/D369/mesures/sonde-ppin-premier-jeu.txt
+docs/preuves/D369/mesures/sonde-derive.py
+docs/preuves/D369/mesures/derive-schema.txt
+docs/preuves/D369/mesures/lecture-mesures.md
+```
