@@ -1363,7 +1363,8 @@ describe("⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTA
   const PROFIL = "018f0000-0000-7000-8000-000000007102";
   const MEMBRE = "018f0000-0000-7000-8000-000000007103";
   const APPAREIL = "018f0000-0000-7000-8000-000000007104";
-  const SESSION_OUVERTE = "018f0000-0000-7000-8000-000000007110";
+  // ⚠ Corrigé après le rouge (D369) : `…7110` est l'identifiant de la PREMIÈRE session terminée du semis (`…711${i}`) — la session ouverte en a un à elle.
+  const SESSION_OUVERTE = "018f0000-0000-7000-8000-000000007120";
   const RAISONS = ["IDLE", "LOGOUT", "DISABLED", "PASSWORD_CHANGED", "PIN_LOCKED"] as const;
   /** Les sessions, ligne ENTIÈRE : la migration ne doit pas en bouger un octet. */
   const sessions = `SELECT to_jsonb(s) AS ligne FROM pro_staff_sessions s ORDER BY id`;

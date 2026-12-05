@@ -367,7 +367,8 @@ describe("⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base 
     expect(await avecEtatDePin()).toBe(0);
     const lignes = await lignesAudit(ctx.prisma, "staff.pin_rotate");
     expect(lignes).toHaveLength(1);
-    expect(lignes[0]!.before).toEqual({ membersWithPinState: attendu });
+    // ⚠ Corrigé après le rouge (D369) : la ligne de journal du rang 71 porte AUSSI le nombre de sessions fermées.
+    expect(lignes[0]!.before).toEqual({ membersWithPinState: attendu, liveSessions: w.vivantes.length });
     expect(r.sortie, "le script dit combien de sessions il a fermées (rang 71)").toMatch(new RegExp(`et ${w.vivantes.length} session\\(s\\) ouverte\\(s\\) du personnel ont été fermées`));
     expect(r.sortie.includes("zwadj:zwadj"), "jamais l'identifiant ni le mot de passe de connexion").toBe(false);
     expect(r.sortie.includes(process.env.STAFF_PIN_HMAC_SECRET ?? "#"), "jamais le secret").toBe(false);

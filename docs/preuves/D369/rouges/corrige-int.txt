@@ -1,0 +1,559 @@
+# D360 — pièce « D369 — rejeu des tests corrigés contre 84bc3bc — corrige-int » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 559 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 49083 octets, sha256 cb3c7facc39f23d2d9d7982174198e005a9cad4f7fa0d7d2f83513d062da9458.
+⛔ PIÈCE MASQUÉE — D369 — rejeu des tests corrigés contre 84bc3bc — corrige-int. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 48284 octets, sha256 d4e612f37c8d9776ee26ce70e9da3e687a107728830809bfb665321160c3c4f5. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D369 — corrige — famille « int » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api run test:int test/int/staff-account-logout.int-spec.ts test/int/staff-pin-rotation.int-spec.ts test/int/staff-schema.int-spec.ts test/int/migration-non-empty.int-spec.ts
+# code de sortie : 1 ; durée : 57 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   fc28563a0e75601748ea75787b96eaa6367c59482d1b64e8626d4f9c34780e91  apps/api/test/int/db-url.ts
+#   c8572aa33ebcc43448b516dc0c8b55f47430bc00a04623041ee24f8fc3780f10  apps/api/test/int/helpers.ts
+#   0c36c222a61f4ff214b15802b97798e2d82784658aec07aa583619ff4e08cbcd  apps/api/test/int/migration-non-empty.int-spec.ts
+#   60564351f2774a4b2af62299f80fc176e2ec54f66f9abbbeb4d425157610494e  apps/api/test/int/row-lock.ts
+#   719b1eeedb2b3fff740ade81acb5a95e66a8de587cc86c8ed6344129647b268d  apps/api/test/int/setup-env.ts
+#   074e69eb25db7c5148f81a18186f276856fe6341d7e83e5fe087aa2b1f687ccb  apps/api/test/int/setup-global.ts
+#   9493ec253b56e03f7db8c5b7e2c28533eea68f2b7ea0a911fe48b4eaadbb25e0  apps/api/test/int/staff-account-logout.int-spec.ts
+#   529d3aa439e2e73ff526b6248b2f008780500ebb2314aaccfad610ce3b19be05  apps/api/test/int/staff-helpers.ts
+#   abb6401f902bfb3872beba8ec679a2a7521b184fee30d189ed170b2547541da8  apps/api/test/int/staff-pin-rotation.int-spec.ts
+#   ff1774ba39d3377a5f35a3367e8ef4be36059e1d8064eca2c2f7a557aef15ea5  apps/api/test/int/staff-schema.int-spec.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/staff-account-logout.int-spec.ts" "test/int/staff-pin-rotation.int-spec.ts" "test/int/staff-schema.int-spec.ts" "test/int/migration-non-empty.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts (14 tests | 7 failed) 26061ms
+   × ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES seraient fermées (rang 71) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris 2023ms
+     → expected { outcome: 'WOULD_ROTATE', cleared: 6 } to deeply equal { outcome: 'WOULD_ROTATE', …(2) }
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle 1809ms
+     → expected { outcome: 'ROTATED', cleared: 6 } to deeply equal { Object (outcome, cleared, ...) }
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux salles, sont terminées `PIN_SECRET_ROTATED` ; l'inactive, la plafonnée et la terminée gardent leur état ; les appareils sont IDENTIQUES ; une session ouverte AVANT la rotation ne sert PLUS après (401) 1814ms
+     → une session VIVANTE est terminée par la rotation: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation les termine ET écrit sa ligne (0 membre, n sessions) 1776ms
+     → expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B7 (rang 71) — une rotation SANS MEMBRE : `NOTHING`, aucune ligne de journal 29ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de journal  1787ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé, AUCUNE ligne n'existe  1838ms
+   × ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > ⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au milieu : la base REFUSE la fin des sessions, APRÈS l'effacement des PIN — rien ne reste : ni PIN effacé, ni session terminée, ni ligne 1860ms
+     → la rotation dit qu'elle a échoué: expected 'aboutie' to be 'refusée' // Object.is equality
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite dans la transaction n'y survit pas — aucun PIN effacé, aucune ligne  1742ms
+   × ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encore validée) : la rotation L'ATTEND ; la session validée avant la fin des sessions est TERMINÉE `PIN_SECRET_ROTATED` — entrelacement FORCÉ, jamais un délai 1827ms
+     → la session ouverte pendant la rotation, validée avant la fin des sessions, est terminée: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien format valide : la connexion par mot de passe n'en émet PAS (`pin: null`) et la connexion par PIN le REFUSE ; APRÈS — un PIN neuf est rendu et ouvre une session  1922ms
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ sont remis à zéro : leur membre se reconnecte par mot de passe et reçoit un PIN neuf (compteur et verrou à zéro)  1988ms
+   ✓ ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ (code 1 ou 2) et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit  3077ms
+   × ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret 2413ms
+     → expected { membersWithPinState: 6 } to deeply equal { membersWithPinState: 6, …(1) }
+ ❯ test/int/migration-non-empty.int-spec.ts (34 tests | 5 failed) 3856ms
+   ✓ B9 — la dernière migration sur une base NON VIDE (D123) > prépare une base à l'avant-dernière migration, puis la sème  341ms
+   ✓ B9 — la dernière migration sur une base NON VIDE (D123) > ⛔ D282 — la dernière migration REFUSE une base incohérente, et ne laisse RIEN 67ms
+   ✓ B9 — la dernière migration sur une base NON VIDE (D123) > ⚠ E3d-1 — l'index EXISTE ; son départage n'est plus mesurable ici (D282) 10ms
+   ✓ B9 — la dernière migration sur une base NON VIDE (D123) > ⚠ Q4 — la colonne a disparu, et RIEN d'autre 29ms
+   ✓ B9 — la dernière migration sur une base NON VIDE (D123) > ⚠ R4 — un BROUILLON JAMAIS REMIS peut être clos : les DEUX défauts sont fermés 34ms
+   ✓ B9 — la dernière migration sur une base NON VIDE (D123) > les objets du lot PRÉCÉDENT n'ont pas bougé, et aucun canal n'a été inventé 34ms
+   ✓ B9 — la dernière migration sur une base NON VIDE (D123) > ⚠ l'index partiel des SENT tient encore — la migration ne l'a pas emporté 9ms
+   × L35-3 — la numérotation des salles et des devis sur une base NON VIDE > prépare : rend cohérentes les deux lignes fautives de D282, applique D282 (qui PASSE désormais), sème les salles et les devis du lot 191ms
+     → les migrations qui SUIVENT D282 sont celles de L35-3, de L35-4, de L36-1, de L36-2, de L36-3a-1 puis de L36-3c : un lot de plus doit re-pointer ce bloc: expected [ 'venue_number', …(5) ] to deeply equal [ 'venue_number', …(6) ]
+   ✓ L35-3 — la numérotation des salles et des devis sur une base NON VIDE > ⛔ M-A — toutes les salles, SUPPRIMÉES comprises, sont numérotées dans l'ordre de création, départage par identifiant ; la séquence repart du maximum 70ms
+   ✓ L35-3 — la numérotation des salles et des devis sur une base NON VIDE > ⛔ M-B — les devis existants sont numérotés par (salle, ANNÉE D'ALGER) dans l'ordre de création ; les révisions recopient leur tête ; les compteurs valent le maximum 61ms
+   ✓ L35-3 — la numérotation des salles et des devis sur une base NON VIDE > ⛔ la migration de numérotation des devis LÈVE si une ligne resterait sans numéro (une révision orpheline) — et ne laisse RIEN derrière elle  305ms
+   ✓ ⛔ L35-4 (D336, MD-13) — la fiche client et la copie du nom sur une base NON VIDE > prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée d'un pro, d'un compte client, d'une salle et de devis (une tête, une révision, un devis hérité lié à un compte) 288ms
+   ✓ ⛔ L35-4 (D336, MD-13) — la fiche client et la copie du nom sur une base NON VIDE > ⛔ la migration passe sur la base NON VIDE : les devis existants la traversent INCHANGÉS, leurs trois colonnes neuves sont NULLES, la table neuve est VIDE 67ms
+   ✓ ⛔ L35-4 (D336, MD-13) — la fiche client et la copie du nom sur une base NON VIDE > ⛔ les garanties que la migration pose (D186) : quatre CHECK, deux unicités PARTIELLES par pro, et l'action de chaque clé étrangère 25ms
+   ✓ ⛔ L35-4 (D336, MD-13) — la fiche client et la copie du nom sur une base NON VIDE > après la migration : une fiche s'écrit, un devis EXISTANT s'y rattache ; supprimer la fiche remet son lien à NULL et le devis garde sa COPIE du nom 36ms
+   ✓ ⛔ L36-1 (D337, ML-12) — le numéro facultatif et le CHECK, sur une base NON VIDE > prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée de deux réservations (numéro + e-mail ; numéro seul) — où `contact_phone` est encore NOT NULL 274ms
+   ✓ ⛔ L36-1 (D337, ML-12) — le numéro facultatif et le CHECK, sur une base NON VIDE > ⛔ ML-4 — la migration passe sur la base NON VIDE : les deux réservations la traversent INTACTES, ligne à ligne, les trois colonnes de contact comprises 28ms
+   ✓ ⛔ L36-1 (D337, ML-12) — le numéro facultatif et le CHECK, sur une base NON VIDE > ⛔ la colonne est FACULTATIVE et la contrainte est posée (D186) : le CHECK porte les DEUX colonnes, sous son nom 29ms
+   ✓ ⛔ L36-1 (D337, ML-12) — le numéro facultatif et le CHECK, sur une base NON VIDE > ⛔ ML-11 — après la migration : un e-mail SEUL s'écrit ; ni numéro ni e-mail est REFUSÉ (23514) ; retirer le dernier canal d'une ligne existante aussi, sans rien écrire 80ms
+   ✓ ⛔ L36-1 (D337, ML-12) — le numéro facultatif et le CHECK, sur une base NON VIDE > ML-15 — `visit_bookings.contact_phone` n'a pas bougé (nullable depuis D61, hors lot) et ne porte aucun CHECK de ce lot 20ms
+   ✓ ⛔ L36-2 (D339, D-10) — le devis brouillon (`is_official`, la CHECK, le déclencheur) sur une base NON VIDE > prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée de huit devis dans CHAQUE état (hérités compris), d'une fiche, et de deux réservations (l'une rattachée à un devis)  429ms
+   ✓ ⛔ L36-2 (D339, D-10) — le devis brouillon (`is_official`, la CHECK, le déclencheur) sur une base NON VIDE > ⛔ la migration passe sur la base NON VIDE : les huit devis et les deux réservations la traversent INTACTS, ligne à ligne, et CHAQUE devis existant est OFFICIEL 55ms
+   ✓ ⛔ L36-2 (D339, D-10) — le devis brouillon (`is_official`, la CHECK, le déclencheur) sur une base NON VIDE > ⛔ les garanties que la migration pose (D186) : la colonne est un booléen OBLIGATOIRE de défaut `true`, la CHECK porte les sept colonnes sous son nom, le déclencheur est actif sur INSERT et UPDATE OF quote_id 27ms
+   ✓ ⛔ L36-2 (D339, D-10) — le devis brouillon (`is_official`, la CHECK, le déclencheur) sur une base NON VIDE > ⛔ après la migration : un devis neuf peut être un BROUILLON ; ce qu'un brouillon ne peut pas porter est REFUSÉ (23514) — et les devis HÉRITÉS qui porteraient ces états n'ont pas été touchés 92ms
+   ✓ ⛔ L36-2 (D339, D-10) — le devis brouillon (`is_official`, la CHECK, le déclencheur) sur une base NON VIDE > ⛔ la CHECK refuse un brouillon COLONNE PAR COLONNE (M-3, M-4, M-6, M-7 de `neutralize-r43.py`) : chacune, ÉCRITE SEULE sur un brouillon qui sinon est valide — le test du dessus en écrit deux à la fois et ne sépare pas la fautive 76ms
+   ✓ ⛔ L36-2 (D339, D-10) — le devis brouillon (`is_official`, la CHECK, le déclencheur) sur une base NON VIDE > ⚠ LIMITE ÉCRITE (cadrage D339, 2.1) : la base n'interdit PAS `true → false` d'un devis INERTE, même rattaché à une réservation — aucun code n'écrit ce sens (le fermer est une entrée de backlog) 34ms
+   ✓ ⛔ L36-2 (D339, D-10) — le devis brouillon (`is_official`, la CHECK, le déclencheur) sur une base NON VIDE > ⛔ après la migration, le déclencheur : les deux réservations existantes sont intactes ; rattacher une réservation à un BROUILLON est refusé à l'INSERT et à l'UPDATE de `quote_id` (R-4), sans rien écrire 53ms
+   × ⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, trois énumérations, deux colonnes) sur une base NON VIDE > prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée de deux profils de pros (dont un avec un second numéro) et de trois lignes d'audit (dont une avec auteur) 290ms
+     → la migration de L36-3a-1 est suivie de celle de L36-3c, et d'aucune autre : un lot de plus doit re-pointer ce bloc: expected [] to deeply equal [ 'staff_session_pin_secret_rotated' ]
+   ✓ ⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, trois énumérations, deux colonnes) sur une base NON VIDE > ⛔ la migration passe sur la base NON VIDE : les deux profils et les trois lignes d'audit la traversent INTACTS, ligne à ligne ; AUCUN profil n'est activé (avant toute activation, rien ne change) et aucune ligne d'audit n'a d'auteur-membre 90ms
+   ✓ ⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, trois énumérations, deux colonnes) sur une base NON VIDE > ⛔ les garanties que la migration pose (D186), par nom et par nature : les CHECK de la tranche et des six garanties adoptées, les trois uniques, les clés étrangères avec leur action de suppression (RESTRICT, et SET NULL pour l'audit) 29ms
+   ✓ ⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, trois énumérations, deux colonnes) sur une base NON VIDE > après la migration : un membre se rattache à un profil d'AVANT la migration (les clés étrangères tiennent sur des lignes anciennes) et sa suppression-par-profil est refusée 26ms
+   × ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée d'un profil, d'un membre, d'un appareil et de SIX sessions — une par raison de fin existante, et une OUVERTE 47ms
+     → la migration du lot L36-3c existe: expected -1 to be greater than or equal to 0
+   × ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > ⛔ MD-B14 — la migration passe sur la base NON VIDE : les six sessions la traversent INTACTES, ligne à ligne ; la valeur neuve est EN QUEUE 1ms
+     → la préparation a trouvé la migration du lot: expected '' not to be '' // Object.is equality
+   × ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > ⛔ MD-B13 — après la migration : une session OUVERTE d'avant se termine par la valeur neuve ; une valeur inconnue reste refusée par le type 0ms
+     → la préparation a trouvé la migration du lot: expected '' not to be '' // Object.is equality
+ ❯ test/int/staff-account-logout.int-spec.ts (14 tests | 9 failed) 14411ms
+   × ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVANTE du Manager : terminée `LOGOUT` ; UNE ligne `staff.logout` (acteur : le compte de la salle, LU EN BASE ; le membre ; `{ memberId }`) ; `zwadj_ss` effacé aux attributs de la pose ; le jeton de rafraîchissement révoqué 421ms
+     → la session du Manager est terminée par la déconnexion: expected null to be 'LOGOUT' // Object.is equality
+   × ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A13, MD-A15 — LE CHEMIN DE ME-15 : K-16 JAMAIS appelé ; le compte se déconnecte puis se RECONNECTE sur le MÊME navigateur : aucun membre n'est identifié — et le jeton du membre, même REJOUÉ, ne sert plus (K-17 : aucun membre ; une route du personnel : 401 `STAFF_SESSION_REQUIRED`) 337ms
+     → le compte reconnecté n'agit au nom de personne: expected { …(4) } to be null
+   × ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 — D11 : la session du MÊME membre sur un AUTRE poste n'est PAS fermée 338ms
+     → seule la session présentée est terminée: expected null to be 'LOGOUT' // Object.is equality
+   ✓ ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A1 — un compte CLIENT : 200, son jeton révoqué et son cookie effacé ; AUCUN `Set-Cookie` du cookie du membre ; aucune ligne de journal 153ms
+   ✓ ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A1 — un PRO dont la couche est ÉTEINTE : 200, son jeton révoqué ; AUCUN `Set-Cookie` du cookie du membre ; aucune ligne de journal 206ms
+   ✓ ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A2 — la couche allumée, AUCUN cookie de membre présenté : aucune écriture (la session ouverte ailleurs reste), aucune ligne, aucun `Set-Cookie` du cookie du membre 259ms
+   × ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A2 — un cookie de membre MAL FORMÉ : aucune écriture, aucune ligne ; le cookie présenté est EFFACÉ 276ms
+     → zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+   × ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — INACTIVE au-delà de la limite (que personne n'a encore touchée) : `ended_at` reste nul, aucune ligne ; son cookie est effacé 266ms
+     → zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+   × ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — au PLAFOND : `ended_at` reste nul, aucune ligne ; son cookie est effacé 268ms
+     → zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+   ✓ ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A10, MD-A17 — « Quitter ce poste » : K-16 PUIS la déconnexion : la fin de K-16 reste (sa date ne bouge pas), UNE seule ligne `staff.logout` — même si le navigateur représentait le cookie 273ms
+   ✓ ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A10, MD-A16 — un membre DÉSACTIVÉ entre-temps : la fin `DISABLED` de K-22 reste, aucune ligne `staff.logout`  615ms
+   × ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de la session : 500 ; les DEUX cookies effacés ; le jeton de rafraîchissement révoqué quand même ; la session reste ouverte, aucune ligne 268ms
+     → la déconnexion dit qu'elle a échoué: expected 200 to be 500 // Object.is equality
+   × ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE avec elle (une transaction) ; 500 ; les deux cookies effacés ; le jeton révoqué 283ms
+     → expected 200 to be 500 // Object.is equality
+   × ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hors du service, les deux déconnexions l'attendent, puis le verrou tombe 10308ms
+     → requêtes bloquées sur le verrou de la ligne (attendu au moins 2): expected 0 to be greater than or equal to 2
+ ❯ test/int/staff-schema.int-spec.ts (21 tests | 1 failed) 4823ms
+   × la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > trois tables, trois énumérations, la colonne du drapeau, la colonne d'audit 367ms
+     → expected [ { t: 'StaffRole', …(1) }, …(2) ] to deeply equal [ { t: 'StaffRole', …(1) }, …(2) ]
+   ✓ la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > ⛔ 1 a — la NULLABILITÉ du § 5.2 du cadrage, colonne par colonne (la table est celle du cadrage, lue ici comme une donnée à confronter à la base) 193ms
+   ✓ la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > les défauts du § 5.2 : statut ACTIVE, `must_change_password` faux, compteurs à 0, aucun PIN, aucune pause ; la session naît active à l'instant 215ms
+   ✓ la tranche ratifiée — ses garanties > UNIQUE (salle, clé de nom) : la même clé dans la MÊME salle est refusée par la base ; la même clé dans une AUTRE salle passe  351ms
+   ✓ la tranche ratifiée — ses garanties > CHECK pin_failed_count entre 0 et 3 : -1 et 4 refusés, 0 à 3 acceptés 207ms
+   ✓ la tranche ratifiée — ses garanties > UNIQUE (token_hash) sur les appareils ET sur les sessions 200ms
+   ✓ la tranche ratifiée — ses garanties > clés étrangères : un membre sans salle, un appareil sans membre, une session sans appareil sont refusés 219ms
+   ✓ la tranche ratifiée — ses garanties > ⛔ les énumérations refusent une valeur hors schéma — chacune PAR SON NOM (un rôle `ADMIN`, un statut `ARCHIVED`, une fin `INCONNUE`) : un refus pour une autre raison (une table absente) ne prouverait rien 230ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (a) `status = 'DISABLED'` ⇔ `disabled_at IS NOT NULL` : DISABLED sans date refusé, ACTIVE avec date refusé, DISABLED avec date accepté 238ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (b) `pin_hash`, `pin_generated_at`, `pin_expires_at` : tous nuls ou tous non nuls — chacun des trois, isolé, est refusé ; les trois ensemble sont acceptés 256ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (c) `ended_at` et `end_reason` : tous deux nuls ou tous deux non nuls — chacun isolé est refusé 208ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (d) `expires_at > created_at` sur les sessions ET sur les appareils : égalité et antériorité refusées 219ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (e) `password_failed_count >= 0` : -1 refusé ; 0 et une valeur au-delà du seuil de pause acceptés (le seuil est une règle du service, pas de la base) 203ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (f) `account_name_key <> ''` : une clé vide est refusée 176ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ 1 b — AUCUN déclencheur : « jamais zéro Manager » n'est pas une garde de base (§ 3.2 du cadrage) ; la table n'en porte aucun, et un dernier Manager peut être désactivé en SQL 187ms
+   ✓ l'audit et les suppressions > ⛔ `audit_logs.actor_member_id` est une clé étrangère : un membre inexistant est refusé 172ms
+   ✓ l'audit et les suppressions > ⛔ `ON DELETE SET NULL` : supprimer un membre (sans appareil ni session) met `actor_member_id` à NULL dans le journal — la ligne d'audit SURVIT, sans son auteur 192ms
+   ✓ l'audit et les suppressions > ⛔ RESTRICT : une salle qui porte un membre ne se supprime pas en dur ; un membre qui porte un appareil ne se supprime pas ; un appareil qui porte une session non plus 203ms
+   ✓ l'audit et les suppressions > ⛔ RESTRICT sur `pro_staff_sessions.member_id`, ISOLÉ : un membre qui porte une session ne se supprime pas — la session pointe l'appareil d'un AUTRE membre, pour que ce ne soit pas la clé de l'appareil qui refuse à sa place 227ms
+   ✓ l'audit et les suppressions > les index simples existent sous les noms que `schema.prisma` leur donne (sinon dérive permanente, D186) : appareils et sessions par membre, sessions par appareil, journal par auteur-membre 187ms
+   ✓ l'audit et les suppressions > `created_by_member_id` : une clé étrangère RESTRICT — le créateur d'un autre membre ne se supprime pas (les membres se désactivent, ils ne se suppriment jamais) 181ms
+
+ Test Files  4 failed (4)
+      Tests  22 failed | 61 passed (83)
+   Start at  15:51:53
+   Duration  56.29s (transform 956ms, setup 61ms, collect 5.79s, tests 49.15s, environment 1ms, prepare 334ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/staff-account-logout.int-spec.ts" "test/int/staff-pin-rotation.int-spec.ts" "test/int/staff-schema.int-spec.ts" "test/int/migration-non-empty.int-spec.ts"`
+Exit status 1
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/migration-non-empty.int-spec.ts > L35-3 — la numérotation des salles et des devis sur une base NON VIDE > prépare : rend cohérentes les deux lignes fautives de D282, applique D282 (qui PASSE désormais), sème les salles et les devis du lot
+AssertionError: les migrations qui SUIVENT D282 sont celles de L35-3, de L35-4, de L36-1, de L36-2, de L36-3a-1 puis de L36-3c : un lot de plus doit re-pointer ce bloc: expected [ 'venue_number', …(5) ] to deeply equal [ 'venue_number', …(6) ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,6 @@
+    "quote_reference",
+    "pro_client_records",
+    "booking_contact_phone_optional",
+    "quote_unofficial_draft",
+    "staff_layer",
+-   "staff_session_pin_secret_rotated",
+  ]
+
+ ❯ test/int/migration-non-empty.int-spec.ts:727:215
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  test/int/migration-non-empty.int-spec.ts > ⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, trois énumérations, deux colonnes) sur une base NON VIDE > prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée de deux profils de pros (dont un avec un second numéro) et de trois lignes d'audit (dont une avec auteur)
+AssertionError: la migration de L36-3a-1 est suivie de celle de L36-3c, et d'aucune autre : un lot de plus doit re-pointer ce bloc: expected [] to deeply equal [ 'staff_session_pin_secret_rotated' ]
+
+- Expected
++ Received
+
+- [
+-   "staff_session_pin_secret_rotated",
+- ]
++ []
+
+ ❯ test/int/migration-non-empty.int-spec.ts:1271:195
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée d'un profil, d'un membre, d'un appareil et de SIX sessions — une par raison de fin existante, et une OUVERTE
+AssertionError: la migration du lot L36-3c existe: expected -1 to be greater than or equal to 0
+ ❯ test/int/migration-non-empty.int-spec.ts:1377:55
+    1375|     const toutes = migrationsOrdonnees();
+    1376|     const rang = toutes.findIndex((m) => m.replace(/^\d+_/u, "") === N…
+    1377|     expect(rang, "la migration du lot L36-3c existe").toBeGreaterThanO…
+       |                                                       ^
+    1378|     derniere = toutes[rang]!;
+    1379|     expect(rang, "c'est la DERNIÈRE migration au moment du lot : un lo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > ⛔ MD-B14 — la migration passe sur la base NON VIDE : les six sessions la traversent INTACTES, ligne à ligne ; la valeur neuve est EN QUEUE
+AssertionError: la préparation a trouvé la migration du lot: expected '' not to be '' // Object.is equality
+ ❯ test/int/migration-non-empty.int-spec.ts:1409:73
+    1407| 
+    1408|   it("⛔ MD-B14 — la migration passe sur la base NON VIDE : les six ses…
+    1409|     expect(derniere, "la préparation a trouvé la migration du lot").no…
+       |                                                                         ^
+    1410|     const avant = await sql(sessions);
+    1411|     expect(avant, "le semis du test précédent a disparu").toHaveLength…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > ⛔ MD-B13 — après la migration : une session OUVERTE d'avant se termine par la valeur neuve ; une valeur inconnue reste refusée par le type
+AssertionError: la préparation a trouvé la migration du lot: expected '' not to be '' // Object.is equality
+ ❯ test/int/migration-non-empty.int-spec.ts:1418:73
+    1416| 
+    1417|   it("⛔ MD-B13 — après la migration : une session OUVERTE d'avant se t…
+    1418|     expect(derniere, "la préparation a trouvé la migration du lot").no…
+       |                                                                         ^
+    1419|     await sql(`UPDATE pro_staff_sessions SET ended_at = now(), end_rea…
+    1420|     expect(await sql(`SELECT end_reason::text AS r FROM pro_staff_sess…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVANTE du Manager : terminée `LOGOUT` ; UNE ligne `staff.logout` (acteur : le compte de la salle, LU EN BASE ; le membre ; `{ memberId }`) ; `zwadj_ss` effacé aux attributs de la pose ; le jeton de rafraîchissement révoqué
+AssertionError: la session du Manager est terminée par la déconnexion: expected null to be 'LOGOUT' // Object.is equality
+
+- Expected: 
+"LOGOUT"
+
++ Received: 
+null
+
+ ❯ test/int/staff-account-logout.int-spec.ts:100:126
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A13, MD-A15 — LE CHEMIN DE ME-15 : K-16 JAMAIS appelé ; le compte se déconnecte puis se RECONNECTE sur le MÊME navigateur : aucun membre n'est identifié — et le jeton du membre, même REJOUÉ, ne sert plus (K-17 : aucun membre ; une route du personnel : 401 `STAFF_SESSION_REQUIRED`)
+AssertionError: le compte reconnecté n'agit au nom de personne: expected { …(4) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "accountName": "Amine",
+  "id": "01a247fa-d08d-746b-a5be-d1e8d2383ac4",
+  "mustChangePassword": false,
+  "role": "MANAGER",
+}
+
+ ❯ test/int/staff-account-logout.int-spec.ts:117:105
+    115|     const etat = await appeler(ctx, acces, p.jar, "get", "/api/v1/pro/…
+    116|     expect(etat.status).toBe(200);
+    117|     expect((etat.body as { member: unknown }).member, "le compte recon…
+       |                                                                                                         ^
+    118|     // un navigateur qui aurait GARDÉ le cookie (une réponse perdue) :…
+    119|     p.jar.poser("zwadj_ss", p.jeton, "/api/v1");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 — D11 : la session du MÊME membre sur un AUTRE poste n'est PAS fermée
+AssertionError: seule la session présentée est terminée: expected null to be 'LOGOUT' // Object.is equality
+
+- Expected: 
+"LOGOUT"
+
++ Received: 
+null
+
+ ❯ test/int/staff-account-logout.int-spec.ts:134:112
+    132|     expect((await sessionParJeton(ctx.prisma, autrePoste.session()!)).…
+    133|     expect((await appeler(ctx, p.pro.token, autrePoste, "get", "/api/v…
+    134|     expect((await sessionParJeton(ctx.prisma, p.jeton)).end_reason, "s…
+       |                                                                                                                ^
+    135|   });
+    136| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A2 — un cookie de membre MAL FORMÉ : aucune écriture, aucune ligne ; le cookie présenté est EFFACÉ
+AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ zwadj_ss absent de la réponse
+
+ ❯ exigeEffacement test/int/staff-account-logout.int-spec.ts:66:101
+     64| function exigeEffacement(res: Parameters<typeof lireCookies>[0], nom: …
+     65|   const c = cookieDe(res, nom);
+     66|   expect(c === undefined ? `${nom} absent de la réponse` : c.value, `$…
+       |                                                                                                     ^
+     67|   expect(c!.attributs.get("path"), `${nom} : même chemin que la pose`)…
+     68|   expect((c!.attributs.get("samesite") ?? "").toLowerCase(), `${nom} :…
+ ❯ test/int/staff-account-logout.int-spec.ts:181:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — INACTIVE au-delà de la limite (que personne n'a encore touchée) : `ended_at` reste nul, aucune ligne ; son cookie est effacé
+AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ zwadj_ss absent de la réponse
+
+ ❯ exigeEffacement test/int/staff-account-logout.int-spec.ts:66:101
+     64| function exigeEffacement(res: Parameters<typeof lireCookies>[0], nom: …
+     65|   const c = cookieDe(res, nom);
+     66|   expect(c === undefined ? `${nom} absent de la réponse` : c.value, `$…
+       |                                                                                                     ^
+     67|   expect(c!.attributs.get("path"), `${nom} : même chemin que la pose`)…
+     68|   expect((c!.attributs.get("samesite") ?? "").toLowerCase(), `${nom} :…
+ ❯ test/int/staff-account-logout.int-spec.ts:195:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — au PLAFOND : `ended_at` reste nul, aucune ligne ; son cookie est effacé
+AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ zwadj_ss absent de la réponse
+
+ ❯ exigeEffacement test/int/staff-account-logout.int-spec.ts:66:101
+     64| function exigeEffacement(res: Parameters<typeof lireCookies>[0], nom: …
+     65|   const c = cookieDe(res, nom);
+     66|   expect(c === undefined ? `${nom} absent de la réponse` : c.value, `$…
+       |                                                                                                     ^
+     67|   expect(c!.attributs.get("path"), `${nom} : même chemin que la pose`)…
+     68|   expect((c!.attributs.get("samesite") ?? "").toLowerCase(), `${nom} :…
+ ❯ test/int/staff-account-logout.int-spec.ts:205:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de la session : 500 ; les DEUX cookies effacés ; le jeton de rafraîchissement révoqué quand même ; la session reste ouverte, aucune ligne
+AssertionError: la déconnexion dit qu'elle a échoué: expected 200 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 200
+
+ ❯ test/int/staff-account-logout.int-spec.ts:243:63
+    241|     );
+    242|     const res = await appeler(ctx, undefined, p.jar.copie(), "post", D…
+    243|     expect(res.status, "la déconnexion dit qu'elle a échoué").toBe(500…
+       |                                                               ^
+    244|     exigeEffacement(res, "zwadj_ss", "/api/v1", "strict");
+    245|     exigeEffacement(res, "zwadj_rt", "/api/v1/auth", "lax");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE avec elle (une transaction) ; 500 ; les deux cookies effacés ; le jeton révoqué
+AssertionError: expected 200 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 200
+
+ ❯ test/int/staff-account-logout.int-spec.ts:260:24
+    258|     );
+    259|     const res = await appeler(ctx, undefined, p.jar.copie(), "post", D…
+    260|     expect(res.status).toBe(500);
+       |                        ^
+    261|     exigeEffacement(res, "zwadj_ss", "/api/v1", "strict");
+    262|     exigeEffacement(res, "zwadj_rt", "/api/v1/auth", "lax");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hors du service, les deux déconnexions l'attendent, puis le verrou tombe
+AssertionError: requêtes bloquées sur le verrou de la ligne (attendu au moins 2): expected 0 to be greater than or equal to 2
+ ❯ waitBlocked test/int/row-lock.ts:66:91
+     64|     await new Promise<void>((resolve) => setTimeout(resolve, 25));
+     65|   }
+     66|   expect(bloquees, `requêtes bloquées sur le verrou de la ligne (atten…
+       |                                                                                           ^
+     67| }
+     68| 
+ ❯ test/int/staff-account-logout.int-spec.ts:291:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES seraient fermées (rang 71) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris
+AssertionError: expected { outcome: 'WOULD_ROTATE', cleared: 6 } to deeply equal { outcome: 'WOULD_ROTATE', …(2) }
+
+- Expected
++ Received
+
+  {
+    "cleared": 6,
+    "outcome": "WOULD_ROTATE",
+-   "sessionsEnded": 4,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:136:59
+    134|     expect(attendu, "précondition : des membres ont un état de PIN, ma…
+    135|     const avant = await instantane();
+    136|     expect(await rotateStaffPins(db(), { dryRun: true })).toEqual({ ou…
+       |                                                           ^
+    137|     expect(await instantane()).toEqual(avant);
+    138|     expect(await lignesAudit(ctx.prisma, "staff.pin_rotate")).toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle
+AssertionError: expected { outcome: 'ROTATED', cleared: 6 } to deeply equal { Object (outcome, cleared, ...) }
+
+- Expected
++ Received
+
+  {
+    "cleared": 6,
+    "outcome": "ROTATED",
+-   "sessionsEnded": 4,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:146:45
+    144|     const w = await monde();
+    145|     const attendu = await avecEtatDePin();
+    146|     expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "ROTATE…
+       |                                             ^
+    147| 
+    148|     expect(await avecEtatDePin(), "plus aucun membre n'a le moindre ét…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux salles, sont terminées `PIN_SECRET_ROTATED` ; l'inactive, la plafonnée et la terminée gardent leur état ; les appareils sont IDENTIQUES ; une session ouverte AVANT la rotation ne sert PLUS après (401)
+AssertionError: une session VIVANTE est terminée par la rotation: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ended": true,
+-   "reason": "PIN_SECRET_ROTATED",
++   "ended": false,
++   "reason": null,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:186:130
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation les termine ET écrit sa ligne (0 membre, n sessions)
+AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "cleared": 0,
+-   "outcome": "ROTATED",
+-   "sessionsEnded": 4,
++   "outcome": "NOTHING",
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:199:45
+    197|     await ctx.prisma.$executeRaw`UPDATE pro_staff_members SET pin_hash…
+    198|     expect(await avecEtatDePin(), "précondition : plus aucun état de P…
+    199|     expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "ROTATE…
+       |                                             ^
+    200|     const lignes = await lignesAudit(ctx.prisma, "staff.pin_rotate");
+    201|     expect(lignes.map((l) => l.before)).toEqual([{ membersWithPinState…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > ⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au milieu : la base REFUSE la fin des sessions, APRÈS l'effacement des PIN — rien ne reste : ni PIN effacé, ni session terminée, ni ligne
+AssertionError: la rotation dit qu'elle a échoué: expected 'aboutie' to be 'refusée' // Object.is equality
+
+Expected: "refusée"
+Received: "aboutie"
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:250:55
+    248|       () => "refusée"
+    249|     );
+    250|     expect(issue, "la rotation dit qu'elle a échoué").toBe("refusée");
+       |                                                       ^
+    251|     expect(await instantane(), "rien n'a bougé : ni colonne, ni sessio…
+    252|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encore validée) : la rotation L'ATTEND ; la session validée avant la fin des sessions est TERMINÉE `PIN_SECRET_ROTATED` — entrelacement FORCÉ, jamais un délai
+AssertionError: la session ouverte pendant la rotation, validée avant la fin des sessions, est terminée: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ended": true,
+-   "reason": "PIN_SECRET_ROTATED",
++   "ended": false,
++   "reason": null,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:287:142
+    285|     const r = await enCours;
+    286|     expect(r.outcome).toBe("ROTATED");
+    287|     expect((await finsParJeton()).get(jetonNeuf), "la session ouverte …
+       |                                                                                                                                              ^
+    288|   });
+    289| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret
+AssertionError: expected { membersWithPinState: 6 } to deeply equal { membersWithPinState: 6, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "liveSessions": 4,
+    "membersWithPinState": 6,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:371:31
+    369|     expect(lignes).toHaveLength(1);
+    370|     // ⚠ Corrigé après le rouge (D369) : la ligne de journal du rang 7…
+    371|     expect(lignes[0]!.before).toEqual({ membersWithPinState: attendu, …
+       |                               ^
+    372|     expect(r.sortie, "le script dit combien de sessions il a fermées (…
+    373|     expect(r.sortie.includes("zwadj:zwadj"), "jamais l'identifiant ni …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  test/int/staff-schema.int-spec.ts > la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > trois tables, trois énumérations, la colonne du drapeau, la colonne d'audit
+AssertionError: expected [ { t: 'StaffRole', …(1) }, …(2) ] to deeply equal [ { t: 'StaffRole', …(1) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "t": "StaffRole",
+      "v": "MANAGER,EMPLOYEE",
+    },
+    {
+      "t": "StaffSessionEndReason",
+-     "v": "IDLE,LOGOUT,DISABLED,PASSWORD_CHANGED,PIN_LOCKED,PIN_SECRET_ROTATED",
++     "v": "IDLE,LOGOUT,DISABLED,PASSWORD_CHANGED,PIN_LOCKED",
+    },
+    {
+      "t": "StaffStatus",
+      "v": "ACTIVE,DISABLED",
+    },
+
+ ❯ test/int/staff-schema.int-spec.ts:60:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+
