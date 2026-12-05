@@ -1,0 +1,641 @@
+# D360 — pièce « D368 — rouges des tests corrigés (2), corrige2-e2e » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 5 occurrence(s) remplacée(s) sur 641 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 122269 octets, sha256 98a47f0d32cbeee6d9aeeda203a5f233f99459eab13e7871fc2c2cce60641149.
+⛔ PIÈCE MASQUÉE — D368 — rouges des tests corrigés (2), corrige2-e2e. La sortie brute porte 6 occurrence(s) de 6 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 121571 octets, sha256 c8916fe629dc7ff12b26466b3fe553bfe37ccc95b5f5b3fdd44f28acbc218785. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D368 — corrige2 — famille « e2e » — 1 commande(s)
+# commande : pnpm --filter @zwadj/e2e exec playwright test --project=chromium --reporter=line specs/r70-gestion-membres.e2e.ts
+# code de sortie : 1 ; durée : 144 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   a9ce8b1697791fefa699e889337c19fb705a35476864c8ee53f3156ac2eaf51e  e2e/fixtures/harness.ts
+#   d70567eefa3fee7b63e950e6168735dbe1eea595aca22151844af84425d68328  e2e/playwright.config.ts
+#   1b62554779da152101e6738178320a048685f37682195e775167d581361013b9  e2e/specs/r70-gestion-membres.e2e.ts
+# ---- sortie brute, sans codes ANSI ----
+[WebServer] [22:25:12.113] INFO (27296): Starting Nest application... {"context":"NestFactory"}
+
+[WebServer] [22:25:12.113] INFO (27296): ConfigModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.113] INFO (27296): ConfigHostModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.113] INFO (27296): ThrottlerModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.113] INFO (27296): ConfigModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.113] INFO (27296): LoggerModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): PrismaModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): EmailModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): WhatsAppModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): HealthModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): JwtModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): MediaModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): PaymentsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): AppModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): ReferentialsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): DocumentsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): ProClientsModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): StaffModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): AuthModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): AccountModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] INFO (27296): VenuesModule dependencies initialized {"context":"InstanceLoader"}
+[WebServer] [22:25:12.114] WARN (27296): Unsupported route path: "/api/v1/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requires the use of named parameters. For example, instead of using a route like /users/* to capture all routes starting with "/users", you should use /users/*path. For more details, refer to the migration guide. Attempting to auto-convert... {"context":"LegacyRouteConverter"}
+[WebServer] [22:25:12.114] WARN (27296): Unsupported route path: "/api/v1/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requires the use of named parameters. For example, instead of using a route like /users/* to capture all routes starting with "/users", you should use /users/*path. For more details, refer to the migration guide. Attempting to auto-convert... {"context":"LegacyRouteConverter"}
+[WebServer] [22:25:12.114] INFO (27296): AuthController {/api/v1/auth}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/register, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/verify-email/:token, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/resend-verification, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/login, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/google, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/me, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/forgot-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/reset-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/refresh, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/logout, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): AccountController {/api/v1/me}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/me/profile, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/me/change-email, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/me/change-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/me/deletion-request, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/me/deletion-request, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/me/deletion-request/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): AccountPublicController {/api/v1/auth}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/auth/confirm-email-change/:token, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): AccountAdminController {/api/v1/admin/deletion-requests}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/admin/deletion-requests, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/admin/deletion-requests/:id/approve, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/admin/deletion-requests/:id/reject, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): HealthController {/api/v1/health}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/health, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): MediaController {/api/v1/media}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/media/:key, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): ReferentialsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/wilayas, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/amenities, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venue-styles, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): VenuesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/pro/venues, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/pro/venues/:id, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/pro/venues/:id/publication, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): VenueMediaController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/photos, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/photos/order, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/photos/:photoId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/photos/:photoId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/virtual-tour, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): SlotTemplatesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/slot-templates, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/slot-templates/:slotId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/slot-templates/:slotId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): PricingRulesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules/:ruleId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/slot-templates/:slotId/pricing-rules/:ruleId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): VenuesAdminController {/api/v1/admin/venues}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/admin/venues/pending-publication, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/admin/venues/:id, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/admin/venues/:id/publish, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/admin/venues/:id/reject, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/admin/venues/:id/commission-rate, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): VenuesPublicController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:slug, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): VenueMapController {/api/v1/venue-map}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venue-map, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): AvailabilityController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:slug/availability, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): AvailabilityProController {/api/v1/pro/venues}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/pro/venues/:id/availability, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): AvailabilityBlocksController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/pro/venues/:id/availability-blocks, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/availability-blocks, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/availability-blocks/:blockId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): VisitAvailabilitiesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/pro/venues/:id/visit-availabilities, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/visit-availabilities, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/visit-availabilities/:availabilityId, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:id/visit-availabilities/:availabilityId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): VisitSlotsController {/api/v1/venues}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:slug/visit-slots, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): VisitBookingsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:slug/visit-bookings, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/me/visit-bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/visit-bookings/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/pro/venues/:id/visit-bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/pro/venues/:id/visit-bookings/:bookingId, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): BookingsController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/venues/:slug/bookings, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/me/bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): Mapped {/api/v1/bookings/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.114] INFO (27296): BookingsProController {/api/v1/pro}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/venues/:id/bookings, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/bookings/:id/accept, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/bookings/:id/decline, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/bookings/:id/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): ServicesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/venues/:id/services, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/venues/:id/services, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/services/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/services/:id, DELETE} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): QuotesController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/venues/:id/quotes, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/venues/:id/quotes/conversion, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/venues/:id/quotes, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/quotes/:id/deliver, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/quotes/:id/revise, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/quotes/:id/convert, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/quotes/:id/cancel, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/quotes/:id/promote, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/quotes/:id/client-name, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): QuoteDocumentController {/api/v1}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/quotes/:id/document, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): ProClientsController {/api/v1/pro/clients}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/clients/lookup, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/clients, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/clients/:id/names, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/clients/:id, PATCH} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): StaffSessionController {/api/v1/pro/staff}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/activate, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/login, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/pin-login, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/session, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/logout, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/password, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): StaffMembersController {/api/v1/pro/staff/members}: {"context":"RoutesResolver"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/members, GET} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/members, POST} route {"context":"RouterExplorer"}
+
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/members/:id/reset-password, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Mapped {/api/v1/pro/staff/members/:id/disable, POST} route {"context":"RouterExplorer"}
+[WebServer] [22:25:12.115] INFO (27296): Nest application successfully started {"context":"NestApplication"}
+
+[WebServer] [22:25:12.444] INFO (27296): request completed {"req":{"id":1,"method":"GET","url":"/api/v1/health","query":{},"params":{"path":["health"]},"headers":{"accept":"*/*","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::ffff:127.0.0.1","remotePort":50081},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","content-type":"application/json; charset=utf-8","content-length":"64","etag":"W/\"40-rUhy8UOdhDMckQ+XEn9XpJ3rEt4\""}},"responseTime":36}
+
+[WebServer] [22:25:18.166] INFO (27296): request completed {"req":{"id":2,"method":"GET","url":"/api/v1/venues?sort=recent&pageSize=6","query":{"sort":"recent","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50095},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"1334","etag":"W/\"536-hFvFnXzDi4FRgV0uLGiUgWgN1lo\""}},"responseTime":53}
+
+[WebServer] [22:25:18.175] INFO (27296): request completed {"req":{"id":3,"method":"GET","url":"/api/v1/venues?sort=price_asc&pageSize=6","query":{"sort":"price_asc","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50096},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"1334","etag":"W/\"536-44ZVMO1kGUCtYFJGP+ONtCd/0Rk\""}},"responseTime":23}
+
+
+> @zwadj/api@0.0.0 prisma:migrate C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> prisma migrate deploy
+
+Datasource "db": PostgreSQL database "zwadj_e2e", schema "public" at "localhost:5432"
+
+33 migrations found in prisma/migrations
+
+Applying migration `20260707000000_init`
+Applying migration `20260707000001_booking_constraints`
+Applying migration `20260717120000_refresh_token_persistent`
+Applying migration `20260718150000_user_google_oauth`
+Applying migration `20260720120000_city_natural_key`
+Applying migration `20260720140000_venue_status_lifecycle`
+Applying migration `20260720160000_venue_cashback_public_read`
+Applying migration `20260722090000_venue_media_tour`
+Applying migration `20260723090000_venue_drop_capacity_min`
+Applying migration `20260723120000_account_profile_email_change`
+Applying migration `20260723120100_account_deletion_request`
+Applying migration `20260726100000_a6a_matterport_replace_360_tour`
+Applying migration `20260727120000_slot_template_base_price`
+Applying migration `20260727130000_pricing_rule_per_slot`
+Applying migration `20260729000000_visits_exclusive_and_pro_channels`
+Applying migration `20260730000000_visit_booking_contact_phone`
+Applying migration `20260730120000_venue_styles_and_ceremony_type`
+Applying migration `20260802120000_booking_request_and_deposit_policy`
+Applying migration `20260802140000_quote_lifecycle`
+Applying migration `20260804120000_refresh_token_rotation_grace`
+Applying migration `20260814120000_quote_sent_via`
+Applying migration `20260814140000_quote_delivery_switch`
+Applying migration `20260815120000_quote_drop_valid_until`
+Applying migration `20260821000000_quote_status_cancelled`
+Applying migration `20260821000100_quote_cancel_without_delivery`
+Applying migration `20260824120000_payment_one_pending_per_booking`
+Applying migration `20260909120000_booking_quote_total_coherent`
+Applying migration `20261015100000_venue_number`
+Applying migration `20261015100100_quote_reference`
+Applying migration `20261022120000_pro_client_records`
+Applying migration `20261024100000_booking_contact_phone_optional`
+Applying migration `20261028100000_quote_unofficial_draft`
+Applying migration `20261104170000_staff_layer`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260707000000_init/
+    └─ migration.sql
+  └─ 20260707000001_booking_constraints/
+    └─ migration.sql
+  └─ 20260717120000_refresh_token_persistent/
+    └─ migration.sql
+  └─ 20260718150000_user_google_oauth/
+    └─ migration.sql
+  └─ 20260720120000_city_natural_key/
+    └─ migration.sql
+  └─ 20260720140000_venue_status_lifecycle/
+    └─ migration.sql
+  └─ 20260720160000_venue_cashback_public_read/
+    └─ migration.sql
+  └─ 20260722090000_venue_media_tour/
+    └─ migration.sql
+  └─ 20260723090000_venue_drop_capacity_min/
+    └─ migration.sql
+  └─ 20260723120000_account_profile_email_change/
+    └─ migration.sql
+  └─ 20260723120100_account_deletion_request/
+    └─ migration.sql
+  └─ 20260726100000_a6a_matterport_replace_360_tour/
+    └─ migration.sql
+  └─ 20260727120000_slot_template_base_price/
+    └─ migration.sql
+  └─ 20260727130000_pricing_rule_per_slot/
+    └─ migration.sql
+  └─ 20260729000000_visits_exclusive_and_pro_channels/
+    └─ migration.sql
+  └─ 20260730000000_visit_booking_contact_phone/
+    └─ migration.sql
+  └─ 20260730120000_venue_styles_and_ceremony_type/
+    └─ migration.sql
+  └─ 20260802120000_booking_request_and_deposit_policy/
+    └─ migration.sql
+  └─ 20260802140000_quote_lifecycle/
+    └─ migration.sql
+  └─ 20260804120000_refresh_token_rotation_grace/
+    └─ migration.sql
+  └─ 20260814120000_quote_sent_via/
+    └─ migration.sql
+  └─ 20260814140000_quote_delivery_switch/
+    └─ migration.sql
+  └─ 20260815120000_quote_drop_valid_until/
+    └─ migration.sql
+  └─ 20260821000000_quote_status_cancelled/
+    └─ migration.sql
+  └─ 20260821000100_quote_cancel_without_delivery/
+    └─ migration.sql
+  └─ 20260824120000_payment_one_pending_per_booking/
+    └─ migration.sql
+  └─ 20260909120000_booking_quote_total_coherent/
+    └─ migration.sql
+  └─ 20261015100000_venue_number/
+    └─ migration.sql
+  └─ 20261015100100_quote_reference/
+    └─ migration.sql
+  └─ 20261022120000_pro_client_records/
+    └─ migration.sql
+  └─ 20261024100000_booking_contact_phone_optional/
+    └─ migration.sql
+  └─ 20261028100000_quote_unofficial_draft/
+    └─ migration.sql
+  └─ 20261104170000_staff_layer/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+Running 4 tests using 1 worker
+
+
+
+
+
+[1/4] [warmup] › specs\warmup.setup.ts:57:5 › préchauffe les routes des deux applications
+[WebServer] [22:25:24.258] INFO (27296): request completed {"req":{"id":4,"method":"GET","url":"/api/v1/venues?sort=recent&pageSize=6","query":{"sort":"recent","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50110},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"54","content-type":"application/json; charset=utf-8","content-length":"63","etag":"W/\"3f-F96qtxKkV5hEkn1KpjPZkLgbDOg\""}},"responseTime":38}
+
+[WebServer] [22:25:24.264] INFO (27296): request completed {"req":{"id":5,"method":"GET","url":"/api/v1/venues?sort=price_asc&pageSize=6","query":{"sort":"price_asc","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50111},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999996","x-ratelimit-reset":"54","content-type":"application/json; charset=utf-8","content-length":"63","etag":"W/\"3f-F96qtxKkV5hEkn1KpjPZkLgbDOg\""}},"responseTime":41}
+
+[WebServer] [22:25:24.972] INFO (27296): request completed {"req":{"id":6,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-d1HOHoEzXhltqrojzPGMOBsEoSc\""}},"responseTime":4}
+
+[WebServer] [22:25:25.038] INFO (27296): request completed {"req":{"id":8,"method":"GET","url":"/api/v1/venues?sort=price_asc&pageSize=6","query":{"sort":"price_asc","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50111},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999994","x-ratelimit-reset":"54","content-type":"application/json; charset=utf-8","content-length":"63","etag":"W/\"3f-F96qtxKkV5hEkn1KpjPZkLgbDOg\""}},"responseTime":13}
+
+[WebServer] [22:25:25.038] INFO (27296): request completed {"req":{"id":7,"method":"GET","url":"/api/v1/venues?sort=recent&pageSize=6","query":{"sort":"recent","pageSize":"6"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50110},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999995","x-ratelimit-reset":"54","content-type":"application/json; charset=utf-8","content-length":"63","etag":"W/\"3f-F96qtxKkV5hEkn1KpjPZkLgbDOg\""}},"responseTime":16}
+
+[WebServer] [22:25:25.821] INFO (27296): request completed {"req":{"id":9,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9998","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-kEiHfxf9KfOgESlOnkABPdvNQ6M\""}},"responseTime":2}
+
+[WebServer] [22:25:27.093] INFO (27296): request completed {"req":{"id":10,"method":"GET","url":"/api/v1/venues?sort=recent&page=1&pageSize=12","query":{"sort":"recent","page":"1","pageSize":"12"},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50110},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999993","x-ratelimit-reset":"52","content-type":"application/json; charset=utf-8","content-length":"64","etag":"W/\"40-HWTW6wpUKLfRLvzVtF9xcX8IXwI\""}},"responseTime":9}
+
+[WebServer] [22:25:27.193] INFO (27296): request completed {"req":{"id":11,"method":"GET","url":"/api/v1/amenities","query":{},"params":{"path":["amenities"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50110},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":5}
+[WebServer] [22:25:27.194] INFO (27296): request completed {"req":{"id":12,"method":"GET","url":"/api/v1/venue-styles","query":{},"params":{"path":["venue-styles"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50111},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":4}
+
+[WebServer] [22:25:27.762] INFO (27296): request completed {"req":{"id":13,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9997","x-ratelimit-reset":"898","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-ZlmaInUrlTXHpk68YZarke6djr8\""}},"responseTime":0}
+
+[WebServer] [22:25:29.492] INFO (27296): request completed {"req":{"id":14,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9996","x-ratelimit-reset":"896","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-OUpyuj7DOo1NwT4PoH9qa4ENFrg\""}},"responseTime":2}
+
+[WebServer] [22:25:31.331] INFO (27296): request completed {"req":{"id":15,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9995","x-ratelimit-reset":"894","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-9DppOw7gSXVISrj5+pornPHPUT4\""}},"responseTime":1}
+
+[WebServer] [22:25:31.514] INFO (27296): request completed {"req":{"id":16,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9994","x-ratelimit-reset":"894","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-icovb6vN/t7+TAqS+OsXxMqjjhE\""}},"responseTime":1}
+[WebServer] [22:25:31.663] INFO (27296): request completed {"req":{"id":17,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9993","x-ratelimit-reset":"894","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-dzEZcdJGzm+s34Pd/X5DGoT1TUQ\""}},"responseTime":0}
+[WebServer] [22:25:31.801] INFO (27296): request completed {"req":{"id":18,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9992","x-ratelimit-reset":"894","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-t9a9anM3Bbb85TVpCXnClVCaklg\""}},"responseTime":1}
+[WebServer] [22:25:31.936] INFO (27296): request completed {"req":{"id":19,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9991","x-ratelimit-reset":"894","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-JBYh4WqzY/mP3wra88r+cezdpNI\""}},"responseTime":1}
+
+[WebServer] [22:25:33.041] INFO (27296): request completed {"req":{"id":20,"method":"GET","url":"/api/v1/venues/prechauffage-route-dynamique","query":{},"params":{"path":["venues","prechauffage-route-dynamique"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","pragma":"no-cache","cache-control":"no-cache","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":50142},"res":{"statusCode":404,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"181","etag":"W/\"b5-4GGEd9RXuVTHX/s6d/ReehbqxYM\""}},"responseTime":46}
+
+[WebServer] [22:25:33.665] INFO (27296): request completed {"req":{"id":21,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:3100","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:3100/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50125},"res":{"statusCode":401,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:3100","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9990","x-ratelimit-reset":"892","content-type":"application/json; charset=utf-8","content-length":"164","etag":"W/\"a4-YQWwpgvjGHwi4BSAwxfPY5DxKTs\""}},"responseTime":1}
+
+
+
+
+
+[2/4] [chromium] › specs\r70-gestion-membres.e2e.ts:122:5 › E-1 — scénario e : créer un employé, noter, ne plus revoir ; réinitialiser ; désactiver ; « jamais zéro Manager » refusé par le serveur
+
+[WebServer] [22:25:38.439] INFO (27296): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:5273/auth/verification-email?token=<jeton masqué #1 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":22,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":50150},"context":"EmailDev","to":"e2e-054adc89-305b-4bc4-94b8-29170d406f96@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+
+[WebServer] [22:25:38.440] INFO (27296): request completed {"req":{"id":22,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":50150},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"143","etag":"W/\"8f-XQmZFRxRkitFfPJAa+KoCGVjzBE\""}},"responseTime":126}
+[WebServer] [22:25:38.569] INFO (27296): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:3100/fr/auth/verification-email?token=<jeton masqué #2 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":23,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"142"},"remoteAddress":"::1","remotePort":50152},"context":"EmailDev","to":"e2e-c440da81-9199-49cd-a0a4-351befada728@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+[WebServer] [22:25:38.570] INFO (27296): request completed {"req":{"id":23,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"142"},"remoteAddress":"::1","remotePort":50152},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9998","x-ratelimit-reset":"900","content-type":"application/json; charset=utf-8","content-length":"146","etag":"W/\"92-+1kukAng4UwhtFT1k58cKb3NUBA\""}},"responseTime":62}
+[WebServer] [22:25:38.759] INFO (27296): request completed {"req":{"id":24,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":50155},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-bU+lynxocHj7nf0XKLFNgZJk/C0\""}},"responseTime":70}
+[WebServer] [22:25:38.819] INFO (27296): request completed {"req":{"id":25,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":50156},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9998","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"497","etag":"W/\"1f1-FN+P/LGTTIzmzOYFIxn7dL4DKO4\""}},"responseTime":56}
+[WebServer] [22:25:38.843] INFO (27296): request completed {"req":{"id":26,"method":"POST","url":"/api/v1/venues","query":{},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"170"},"remoteAddress":"::1","remotePort":50157},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"669","etag":"W/\"29d-c52pX9jZaPJcpvRp/fcWr/5lXuc\""}},"responseTime":20}
+[WebServer] [22:25:38.866] INFO (27296): request completed {"req":{"id":27,"method":"POST","url":"/api/v1/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/slot-templates","query":{},"params":{"path":["venues","01a2443c-6693-7341-9a83-b2fb22a5693e","slot-templates"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"104"},"remoteAddress":"::1","remotePort":50158},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"221","etag":"W/\"dd-JyJcW8MVFMzEkm+owukHg3fOdXE\""}},"responseTime":18}
+[WebServer] [22:25:38.900] INFO (27296): request completed {"req":{"id":28,"method":"POST","url":"/api/v1/admin/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/publish","query":{},"params":{"path":["admin","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","publish"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"0"},"remoteAddress":"::1","remotePort":50159},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"938","etag":"W/\"3aa-qpktf/jy/vdv6kfT8YF1ybDQZBA\""}},"responseTime":31}
+
+[WebServer] [22:25:38.988] INFO (27296): request completed {"req":{"id":29,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","content-type":"application/json","content-length":"106","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":50160},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9997","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-bU+lynxocHj7nf0XKLFNgZJk/C0\""}},"responseTime":55}
+
+[WebServer] [22:25:39.049] INFO (27296): request completed {"req":{"id":30,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":50161},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9996","x-ratelimit-reset":"900","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-oiA+3UWbqNGDNJfWYay77GjdLRM\""}},"responseTime":54}
+
+[WebServer] [22:25:39.118] INFO (27296): request completed {"req":{"id":31,"method":"POST","url":"/api/v1/pro/staff/activate","query":{},"params":{"path":["pro","staff","activate"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","authorization":"[Redacted]","content-type":"application/json","content-length":"70","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":50160},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9999","x-ratelimit-reset":"900","cache-control":"no-store","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"149","etag":"W/\"95-CE/kbVrEqMJw21A9KPPCluRoDIU\""}},"responseTime":64}
+
+[WebServer] [22:25:39.491] INFO (27296): request completed {"req":{"id":32,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50169},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9989","x-ratelimit-reset":"886","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-oiA+3UWbqNGDNJfWYay77GjdLRM\""}},"responseTime":20}
+
+[WebServer] [22:25:39.513] INFO (27296): request completed {"req":{"id":34,"method":"GET","url":"/api/v1/pro/staff/session","query":{},"params":{"path":["pro","staff","session"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50172},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"267","etag":"W/\"10b-XgMvtNYBd4RdzTCNQ+GivuwFhh0\""}},"responseTime":8}
+[WebServer] [22:25:39.517] INFO (27296): request completed {"req":{"id":33,"method":"GET","url":"/api/v1/pro/venues","query":{},"params":{"path":["pro","venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50169},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"896","etag":"W/\"380-lDc4zFyH21xA1itFQWmvba+qT2w\""}},"responseTime":16}
+[WebServer] [22:25:39.592] INFO (27296): request completed {"req":{"id":35,"method":"GET","url":"/api/v1/pro/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/visit-bookings?from=2026-12-05&to=2026-12-05","query":{"from":"2026-12-05","to":"2026-12-05"},"params":{"path":["pro","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","visit-bookings"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50169},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":29}
+[WebServer] [22:25:39.593] INFO (27296): request completed {"req":{"id":38,"method":"GET","url":"/api/v1/pro/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/quotes/conversion","query":{},"params":{"path":["pro","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","quotes","conversion"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50176},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"42","etag":"W/\"2a-HhqiOA6DNWEX5bNDBhhVSyZ/bT8\""}},"responseTime":20}
+[WebServer] [22:25:39.596] INFO (27296): request completed {"req":{"id":36,"method":"GET","url":"/api/v1/pro/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/bookings","query":{},"params":{"path":["pro","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","bookings"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50172},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":31}
+[WebServer] [22:25:39.598] INFO (27296): request completed {"req":{"id":37,"method":"GET","url":"/api/v1/pro/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/services","query":{},"params":{"path":["pro","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","services"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50175},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"2","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":29}
+[WebServer] [22:25:39.614] INFO (27296): request completed {"req":{"id":39,"method":"GET","url":"/api/v1/pro/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/quotes/conversion","query":{},"params":{"path":["pro","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","quotes","conversion"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"2a-HhqiOA6DNWEX5bNDBhhVSyZ/bT8\""},"remoteAddress":"::1","remotePort":50177},"res":{"statusCode":304,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","etag":"W/\"2a-HhqiOA6DNWEX5bNDBhhVSyZ/bT8\""}},"responseTime":19}
+[WebServer] [22:25:39.619] INFO (27296): request completed {"req":{"id":40,"method":"GET","url":"/api/v1/pro/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/visit-bookings?from=2026-12-05&to=2026-12-05","query":{"from":"2026-12-05","to":"2026-12-05"},"params":{"path":["pro","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","visit-bookings"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""},"remoteAddress":"::1","remotePort":50169},"res":{"statusCode":304,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":22}
+[WebServer] [22:25:39.620] INFO (27296): request completed {"req":{"id":41,"method":"GET","url":"/api/v1/pro/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/bookings","query":{},"params":{"path":["pro","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","bookings"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""},"remoteAddress":"::1","remotePort":50176},"res":{"statusCode":304,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":20}
+[WebServer] [22:25:39.622] INFO (27296): request completed {"req":{"id":42,"method":"GET","url":"/api/v1/pro/venues/01a2443c-6693-7341-9a83-b2fb22a5693e/services","query":{},"params":{"path":["pro","venues","01a2443c-6693-7341-9a83-b2fb22a5693e","services"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""},"remoteAddress":"::1","remotePort":50172},"res":{"statusCode":304,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","etag":"W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""}},"responseTime":20}
+
+[WebServer] [22:25:39.793] INFO (27296): request completed {"req":{"id":43,"method":"GET","url":"/api/v1/me/deletion-request","query":{},"params":{"path":["me","deletion-request"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":50172},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"4","etag":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""}},"responseTime":17}
+
+[WebServer] [22:25:39.804] INFO (27296): request completed {"req":{"id":44,"method":"GET","url":"/api/v1/me/deletion-request","query":{},"params":{"path":["me","deletion-request"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""},"remoteAddress":"::1","remotePort":50176},"res":{"statusCode":304,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","etag":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""}},"responseTime":10}
+
+[WebServer] [22:26:09.581] INFO (27296): request completed {"req":{"id":45,"method":"GET","url":"/api/v1/pro/staff/session","query":{},"params":{"path":["pro","staff","session"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"10b-XgMvtNYBd4RdzTCNQ+GivuwFhh0\""},"remoteAddress":"::1","remotePort":50179},"res":{"statusCode":304,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"30","etag":"W/\"10b-XgMvtNYBd4RdzTCNQ+GivuwFhh0\""}},"responseTime":31}
+
+  1) [chromium] › specs\r70-gestion-membres.e2e.ts:122:5 › E-1 — scénario e : créer un employé, noter, ne plus revoir ; réinitialiser ; désactiver ; « jamais zéro Manager » refusé par le serveur 
+
+    Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+
+    Locator: getByRole('heading', { name: 'Équipe', exact: true }).locator('xpath=ancestor::section[1]').getByRole('button', { name: '(texte absent : add)', exact: true })
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 30000ms
+      - waiting for getByRole('heading', { name: 'Équipe', exact: true }).locator('xpath=ancestor::section[1]').getByRole('button', { name: '(texte absent : add)', exact: true })
+
+
+      135 |     await page.getByRole("menuitem", { name: MENU.settings }).click();
+      136 |     const section = sectionEquipe(page);
+    > 137 |     await expect(section.getByRole("button", { name: M.add, exact: true })).toBeVisible({ timeout: 30_000 });
+          |                                                                             ^
+      138 |
+      139 |     // MA ligne : « Changer mon mot de passe », ni « Réinitialiser » ni « Désactiver »
+      140 |     const moi = ligne(section, MANAGER);
+        at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e\specs\r70-gestion-membres.e2e.ts:137:77
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\r70-gestion-membres.e2e.ts-1204f-ger-»-refusé-par-le-serveur-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\r70-gestion-membres.e2e.ts-1204f-ger-»-refusé-par-le-serveur-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\r70-gestion-membres.e2e.ts-1204f-ger-»-refusé-par-le-serveur-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+[3/4] [chromium] › specs\r70-gestion-membres.e2e.ts:247:5 › E-2 — scénario d : un employé créé PAR L'ÉCRAN s'identifie, change son mot de passe, et AUCUNE entrée ne répond 401 ni 403
+[WebServer] [22:26:15.201] INFO (27296): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:5273/auth/verification-email?token=<jeton masqué #3 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":46,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":50183},"context":"EmailDev","to":"e2e-10910e01-aa6f-4b70-8bbe-00ddb750470b@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+
+[WebServer] [22:26:15.202] INFO (27296): request completed {"req":{"id":46,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":50183},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9997","x-ratelimit-reset":"864","content-type":"application/json; charset=utf-8","content-length":"143","etag":"W/\"8f-M5/vs/hkRHriPDXloqE1T07ZVUY\""}},"responseTime":113}
+
+[WebServer] [22:26:15.569] INFO (27296): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:3100/fr/auth/verification-email?token=<jeton masqué #4 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":47,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"142"},"remoteAddress":"::1","remotePort":50185},"context":"EmailDev","to":"e2e-990b397f-25fb-4f92-8abd-5dce6ce54c65@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+
+[WebServer] [22:26:15.570] INFO (27296): request completed {"req":{"id":47,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"142"},"remoteAddress":"::1","remotePort":50185},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9996","x-ratelimit-reset":"863","content-type":"application/json; charset=utf-8","content-length":"146","etag":"W/\"92-Som9o09wwqth6bybzBqtLlqjOwQ\""}},"responseTime":94}
+
+[WebServer] [22:26:15.830] INFO (27296): request completed {"req":{"id":48,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":64085},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9995","x-ratelimit-reset":"863","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-PqXgwMFxlWgAR6rKsKSd88rv/ac\""}},"responseTime":75}
+
+[WebServer] [22:26:15.903] INFO (27296): request completed {"req":{"id":49,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":64086},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9994","x-ratelimit-reset":"863","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"497","etag":"W/\"1f1-Ztl7k68i1VzkJIDy/5TLWmaj3W0\""}},"responseTime":69}
+[WebServer] [22:26:15.920] INFO (27296): request completed {"req":{"id":50,"method":"POST","url":"/api/v1/venues","query":{},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"170"},"remoteAddress":"::1","remotePort":64087},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"23","content-type":"application/json; charset=utf-8","content-length":"669","etag":"W/\"29d-aNmu6Z3B9VgX96pC/VnwJMg5Y3g\""}},"responseTime":14}
+
+[WebServer] [22:26:15.936] INFO (27296): request completed {"req":{"id":51,"method":"POST","url":"/api/v1/venues/01a2443c-f76a-7431-b194-4f63be9121b4/slot-templates","query":{},"params":{"path":["venues","01a2443c-f76a-7431-b194-4f63be9121b4","slot-templates"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"104"},"remoteAddress":"::1","remotePort":64088},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"23","content-type":"application/json; charset=utf-8","content-length":"221","etag":"W/\"dd-T9zeAsYIn6vTFpsI8ZhBEIJJ1nI\""}},"responseTime":12}
+
+[WebServer] [22:26:15.955] INFO (27296): request completed {"req":{"id":52,"method":"POST","url":"/api/v1/admin/venues/01a2443c-f76a-7431-b194-4f63be9121b4/publish","query":{},"params":{"path":["admin","venues","01a2443c-f76a-7431-b194-4f63be9121b4","publish"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"0"},"remoteAddress":"::1","remotePort":64089},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"23","content-type":"application/json; charset=utf-8","content-length":"938","etag":"W/\"3aa-Ew+x/4wYc5ItvWfkIjeMMHG2jVU\""}},"responseTime":16}
+
+[WebServer] [22:26:16.057] INFO (27296): request completed {"req":{"id":53,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","content-type":"application/json","content-length":"106","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":64090},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9993","x-ratelimit-reset":"863","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-BonjMimDF6+pv+lifiYIWKWUCxo\""}},"responseTime":67}
+
+[WebServer] [22:26:16.139] INFO (27296): request completed {"req":{"id":54,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":64091},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9992","x-ratelimit-reset":"863","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-BonjMimDF6+pv+lifiYIWKWUCxo\""}},"responseTime":73}
+
+[WebServer] [22:26:16.216] INFO (27296): request completed {"req":{"id":55,"method":"POST","url":"/api/v1/pro/staff/activate","query":{},"params":{"path":["pro","staff","activate"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","authorization":"[Redacted]","content-type":"application/json","content-length":"70","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":64090},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9998","x-ratelimit-reset":"863","cache-control":"no-store","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"149","etag":"W/\"95-s3IKbVMFCPQJYX+f588Urv7X3yA\""}},"responseTime":71}
+
+[WebServer] [22:26:16.742] INFO (27296): request completed {"req":{"id":56,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":64099},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9988","x-ratelimit-reset":"849","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-BonjMimDF6+pv+lifiYIWKWUCxo\""}},"responseTime":22}
+
+[WebServer] [22:26:16.817] INFO (27296): request completed {"req":{"id":58,"method":"GET","url":"/api/v1/pro/staff/session","query":{},"params":{"path":["pro","staff","session"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":64102},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"23","content-type":"application/json; charset=utf-8","content-length":"267","etag":"W/\"10b-P0SJf6h6hMQmOePwbI/JOFzZd5I\""}},"responseTime":34}
+[WebServer] [22:26:16.823] INFO (27296): request completed {"req":{"id":57,"method":"GET","url":"/api/v1/pro/venues","query":{},"params":{"path":["pro","venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":64099},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"23","content-type":"application/json; charset=utf-8","content-length":"896","etag":"W/\"380-YPutVZAW5nsBagEjWdr6qo505g0\""}},"responseTime":44}
+
+[WebServer] [22:26:16.888] INFO (27296): request completed {"req":{"id":59,"method":"GET","url":"/api/v1/me/deletion-request","query":{},"params":{"path":["me","deletion-request"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":64099},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"23","content-type":"application/json; charset=utf-8","content-length":"4","etag":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""}},"responseTime":18}
+
+[WebServer] [22:26:16.903] INFO (27296): request completed {"req":{"id":60,"method":"GET","url":"/api/v1/me/deletion-request","query":{},"params":{"path":["me","deletion-request"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""},"remoteAddress":"::1","remotePort":64102},"res":{"statusCode":304,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999996","x-ratelimit-reset":"23","etag":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""}},"responseTime":14}
+
+[WebServer] [22:26:46.887] INFO (27296): request aborted {"req":{"id":61,"method":"GET","url":"/api/v1/pro/staff/session","query":{},"params":{"path":["pro","staff","session"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"10b-P0SJf6h6hMQmOePwbI/JOFzZd5I\""},"remoteAddress":"::1","remotePort":64110},"res":{"statusCode":null,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"60"}},"responseTime":17}
+
+  2) [chromium] › specs\r70-gestion-membres.e2e.ts:247:5 › E-2 — scénario d : un employé créé PAR L'ÉCRAN s'identifie, change son mot de passe, et AUCUNE entrée ne répond 401 ni 403 
+
+    Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+
+    Locator: getByRole('heading', { name: 'Équipe', exact: true }).locator('xpath=ancestor::section[1]').getByRole('button', { name: '(texte absent : add)', exact: true })
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 30000ms
+      - waiting for getByRole('heading', { name: 'Équipe', exact: true }).locator('xpath=ancestor::section[1]').getByRole('button', { name: '(texte absent : add)', exact: true })
+
+
+      256 |   try {
+      257 |     await page.goto(`${PRO}/compte`);
+    > 258 |     await expect(sectionEquipe(page).getByRole("button", { name: M.add, exact: true })).toBeVisible({ timeout: 30_000 });
+          |                                                                                         ^
+      259 |     const { temporaire } = await creerParLEcran(page, EMPLOYE, S.pin.roleEmployee);
+      260 |     await noter(page);
+      261 |
+        at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e\specs\r70-gestion-membres.e2e.ts:258:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\r70-gestion-membres.e2e.ts-eaf44-entrée-ne-répond-401-ni-403-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\r70-gestion-membres.e2e.ts-eaf44-entrée-ne-répond-401-ni-403-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\r70-gestion-membres.e2e.ts-eaf44-entrée-ne-répond-401-ni-403-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+[4/4] [chromium] › specs\r70-gestion-membres.e2e.ts:306:5 › E-3 — en arabe à 360 px : la liste, le formulaire, la boîte et le temporaire ne débordent pas ; le temporaire se lit de gauche à droite
+[WebServer] [22:26:52.146] INFO (27296): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:5273/auth/verification-email?token=<jeton masqué #5 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":62,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":64114},"context":"EmailDev","to":"e2e-1aee6bba-1890-4c2d-b127-725f47fb6329@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+
+[WebServer] [22:26:52.146] INFO (27296): request completed {"req":{"id":62,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"152"},"remoteAddress":"::1","remotePort":64114},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9995","x-ratelimit-reset":"827","content-type":"application/json; charset=utf-8","content-length":"143","etag":"W/\"8f-B4ixmSyaKM8gjIj2Vc3+b0KS1sY\""}},"responseTime":110}
+[WebServer] [22:26:52.335] INFO (27296): 
+[WebServer] ───────── EMAIL (dev, non envoyé) ─────────
+[WebServer] Bonjour,
+[WebServer] 
+[WebServer] Bienvenue sur Zwadj ! Pour activer votre compte, ouvrez ce lien :
+[WebServer] http://localhost:3100/fr/auth/verification-email?token=<jeton masqué #6 (43 car.)>
+[WebServer] 
+[WebServer] Ce lien expire dans 48 heures.
+[WebServer] 
+[WebServer] Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+[WebServer] ─────────────────────────────────────────── {"req":{"id":63,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"142"},"remoteAddress":"::1","remotePort":64116},"context":"EmailDev","to":"e2e-9b623d45-0e12-4895-833b-f1d7f99daa3a@example.dz","from":"Zwadj <no-reply@zwadj.dz>","subject":"Confirmez votre adresse email — Zwadj"}
+[WebServer] [22:26:52.335] INFO (27296): request completed {"req":{"id":63,"method":"POST","url":"/api/v1/auth/register","query":{},"params":{"path":["auth","register"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"142"},"remoteAddress":"::1","remotePort":64116},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9994","x-ratelimit-reset":"827","content-type":"application/json; charset=utf-8","content-length":"146","etag":"W/\"92-1FdMyy12/Z0PBruGkguIpM8BPuo\""}},"responseTime":78}
+
+[WebServer] [22:26:52.611] INFO (27296): request completed {"req":{"id":64,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":64119},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9991","x-ratelimit-reset":"827","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-R61XNgwUTTIUuhAA9eP6EktpORo\""}},"responseTime":89}
+
+[WebServer] [22:26:52.685] INFO (27296): request completed {"req":{"id":65,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":64120},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9990","x-ratelimit-reset":"827","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"497","etag":"W/\"1f1-H61lBEQ/jkD84r2a9Vd50NMVRpI\""}},"responseTime":69}
+
+[WebServer] [22:26:52.713] INFO (27296): request completed {"req":{"id":66,"method":"POST","url":"/api/v1/venues","query":{},"params":{"path":["venues"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"170"},"remoteAddress":"::1","remotePort":64121},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"669","etag":"W/\"29d-wde52U7PkTqJXsUN10iW4pMNF2E\""}},"responseTime":24}
+
+[WebServer] [22:26:52.727] INFO (27296): request completed {"req":{"id":67,"method":"POST","url":"/api/v1/venues/01a2443d-871d-7753-b747-156829790c76/slot-templates","query":{},"params":{"path":["venues","01a2443d-871d-7753-b747-156829790c76","slot-templates"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"104"},"remoteAddress":"::1","remotePort":64122},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"221","etag":"W/\"dd-tWgR3BjhQ0+cdHYbJxzx56mB29c\""}},"responseTime":11}
+
+[WebServer] [22:26:52.746] INFO (27296): request completed {"req":{"id":68,"method":"POST","url":"/api/v1/admin/venues/01a2443d-871d-7753-b747-156829790c76/publish","query":{},"params":{"path":["admin","venues","01a2443d-871d-7753-b747-156829790c76","publish"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","authorization":"[Redacted]","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"0"},"remoteAddress":"::1","remotePort":64123},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"938","etag":"W/\"3aa-00WXTK4yl009Pf8ZzdcwcrDoyj4\""}},"responseTime":15}
+
+[WebServer] [22:26:52.843] INFO (27296): request completed {"req":{"id":69,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","content-type":"application/json","content-length":"106","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":64124},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9989","x-ratelimit-reset":"826","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-R61XNgwUTTIUuhAA9eP6EktpORo\""}},"responseTime":65}
+
+[WebServer] [22:26:52.913] INFO (27296): request completed {"req":{"id":70,"method":"POST","url":"/api/v1/auth/login","query":{},"params":{"path":["auth","login"]},"headers":{"host":"localhost:3101","connection":"close","content-type":"application/json","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate","content-length":"88"},"remoteAddress":"::1","remotePort":64125},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9988","x-ratelimit-reset":"826","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-R61XNgwUTTIUuhAA9eP6EktpORo\""}},"responseTime":62}
+
+[WebServer] [22:26:52.993] INFO (27296): request completed {"req":{"id":71,"method":"POST","url":"/api/v1/pro/staff/activate","query":{},"params":{"path":["pro","staff","activate"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","authorization":"[Redacted]","content-type":"application/json","content-length":"70","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":64124},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9997","x-ratelimit-reset":"827","cache-control":"no-store","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"149","etag":"W/\"95-26n7u7HZLOpfXpA4f93JVJgGx4U\""}},"responseTime":75}
+
+[WebServer] [22:26:53.085] INFO (27296): request completed {"req":{"id":72,"method":"POST","url":"/api/v1/pro/staff/members","query":{},"params":{"path":["pro","staff","members"]},"headers":{"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","accept":"*/*","accept-encoding":"gzip,deflate,br","authorization":"[Redacted]","content-type":"application/json","content-length":"76","cookie":"[Redacted]","host":"localhost:3101","connection":"keep-alive"},"remoteAddress":"::1","remotePort":64124},"res":{"statusCode":201,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","cache-control":"no-store","content-type":"application/json; charset=utf-8","content-length":"311","etag":"W/\"137-DNdBLgF33nW/tqAJRXt9t6PGG68\""}},"responseTime":83}
+
+[WebServer] [22:26:53.645] INFO (27296): request completed {"req":{"id":73,"method":"POST","url":"/api/v1/auth/refresh","query":{},"params":{"path":["auth","refresh"]},"headers":{"host":"localhost:3101","connection":"keep-alive","content-length":"0","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":64133},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"10000","x-ratelimit-remaining":"9987","x-ratelimit-reset":"812","set-cookie":"[Redacted]","content-type":"application/json; charset=utf-8","content-length":"590","etag":"W/\"24e-7RTLpzEyHSgcdNCUKbIQpwZv9kk\""}},"responseTime":23}
+
+[WebServer] [22:26:53.705] INFO (27296): request completed {"req":{"id":75,"method":"GET","url":"/api/v1/pro/staff/session","query":{},"params":{"path":["pro","staff","session"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":64136},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999996","x-ratelimit-reset":"54","content-type":"application/json; charset=utf-8","content-length":"267","etag":"W/\"10b-mqQnDxdmPes7R1TXUALHRZ5WDlU\""}},"responseTime":24}
+
+[WebServer] [22:26:53.712] INFO (27296): request completed {"req":{"id":74,"method":"GET","url":"/api/v1/pro/venues","query":{},"params":{"path":["pro","venues"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":64133},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999998","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"896","etag":"W/\"380-ahSD9rpVJYasq6nLujZVj5vLQqc\""}},"responseTime":36}
+
+[WebServer] [22:26:53.777] INFO (27296): request completed {"req":{"id":76,"method":"GET","url":"/api/v1/me/deletion-request","query":{},"params":{"path":["me","deletion-request"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]"},"remoteAddress":"::1","remotePort":64133},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999997","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"4","etag":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""}},"responseTime":17}
+
+[WebServer] [22:26:53.791] INFO (27296): request completed {"req":{"id":77,"method":"GET","url":"/api/v1/me/deletion-request","query":{},"params":{"path":["me","deletion-request"]},"headers":{"host":"localhost:3101","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","authorization":"[Redacted]","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.6943.16 Safari/537.36","sec-ch-ua":"\"Not(A:Brand\";v=\"99\", \"HeadlessChrome\";v=\"133\", \"Chromium\";v=\"133\"","accept-language":"en-US","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"http://localhost:5273","sec-fetch-site":"same-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","referer":"http://localhost:5273/","accept-encoding":"gzip, deflate, br, zstd","cookie":"[Redacted]","if-none-match":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""},"remoteAddress":"::1","remotePort":64136},"res":{"statusCode":304,"headers":{"x-powered-by":"Express","access-control-allow-origin":"http://localhost:5273","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999996","x-ratelimit-reset":"60","etag":"W/\"4-K+iMpCQsduglOsYkdIUQZQMtaDM\""}},"responseTime":13}
+
+  3) [chromium] › specs\r70-gestion-membres.e2e.ts:306:5 › E-3 — en arabe à 360 px : la liste, le formulaire, la boîte et le temporaire ne débordent pas ; le temporaire se lit de gauche à droite 
+
+    Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+
+    Locator: getByRole('heading', { name: 'الفريق', exact: true }).locator('xpath=ancestor::section[1]').getByRole('button', { name: '(texte absent : add)', exact: true })
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 30000ms
+      - waiting for getByRole('heading', { name: 'الفريق', exact: true }).locator('xpath=ancestor::section[1]').getByRole('button', { name: '(texte absent : add)', exact: true })
+
+
+      317 |     await page.goto(`${PRO}/compte`);
+      318 |     const section = sectionEquipe(page, AR.team.title);
+    > 319 |     await expect(section.getByRole("button", { name: MAR.add, exact: true })).toBeVisible({ timeout: 30_000 });
+          |                                                                               ^
+      320 |     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+      321 |     const long = ligne(section, LONG);
+      322 |     await expect(long).toBeVisible();
+        at C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e\specs\r70-gestion-membres.e2e.ts:319:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\r70-gestion-membres.e2e.ts-6ab21-e-se-lit-de-gauche-à-droite-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\r70-gestion-membres.e2e.ts-6ab21-e-se-lit-de-gauche-à-droite-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\r70-gestion-membres.e2e.ts-6ab21-e-se-lit-de-gauche-à-droite-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  3 failed
+    [chromium] › specs\r70-gestion-membres.e2e.ts:122:5 › E-1 — scénario e : créer un employé, noter, ne plus revoir ; réinitialiser ; désactiver ; « jamais zéro Manager » refusé par le serveur 
+    [chromium] › specs\r70-gestion-membres.e2e.ts:247:5 › E-2 — scénario d : un employé créé PAR L'ÉCRAN s'identifie, change son mot de passe, et AUCUNE entrée ne répond 401 ni 403 
+    [chromium] › specs\r70-gestion-membres.e2e.ts:306:5 › E-3 — en arabe à 360 px : la liste, le formulaire, la boîte et le temporaire ne débordent pas ; le temporaire se lit de gauche à droite 
+  1 passed (2.4m)
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test --project=chromium --reporter=line specs/r70-gestion-membres.e2e.ts
+
+--- stderr ---
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+(node:5552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27296) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+[WebServer] (Use `node --trace-deprecation ...` to show where the warning was created)
+(node:25708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

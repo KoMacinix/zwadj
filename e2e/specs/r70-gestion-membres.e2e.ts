@@ -268,11 +268,13 @@ test("E-2 — scénario d : un employé créé PAR L'ÉCRAN s'identifie, change 
     await page.getByRole("button", { name: S.entry.submit }).click();
     await expect(page.getByText(S.secret.pinTitle)).toBeVisible({ timeout: 30_000 });
     await noter(page);
-    await expect(page.getByRole("heading", { name: S.password.title })).toBeVisible({ timeout: 30_000 });
-    await page.getByLabel(S.password.current, { exact: true }).fill(temporaire);
-    await page.getByLabel(S.password.new, { exact: true }).fill(SECRET_EMPLOYE);
-    await page.getByLabel(S.password.confirm, { exact: true }).fill(SECRET_EMPLOYE);
-    await page.getByRole("button", { name: S.password.submit, exact: true }).click();
+    // les champs se cherchent DANS l'écran du changement : l'application masquée peut porter les mêmes libellés (la page Compte d'un responsable)
+    const changement = page.locator(".staff-card");
+    await expect(changement.getByRole("heading", { name: S.password.title })).toBeVisible({ timeout: 30_000 });
+    await changement.getByLabel(S.password.current, { exact: true }).fill(temporaire);
+    await changement.getByLabel(S.password.new, { exact: true }).fill(SECRET_EMPLOYE);
+    await changement.getByLabel(S.password.confirm, { exact: true }).fill(SECRET_EMPLOYE);
+    await changement.getByRole("button", { name: S.password.submit, exact: true }).click();
     await expect(page.locator(ENTETE)).toBeVisible({ timeout: 30_000 });
 
     // l'application de l'employé : chaque entrée, sans un seul refus

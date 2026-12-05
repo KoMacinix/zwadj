@@ -13,3 +13,17 @@ Vus au `pnpm typecheck` joué avec le code (vitest et Playwright ne typent pas :
    changement : le type des textes lus du catalogue passe de `Record<string, string>` aux clés nommées (TS2345 sous `noUncheckedIndexedAccess`). Aucune assertion, aucune valeur touchée.
 
 Rejoués contre le code d'avant (`a95519c` pour le code ; le code du lot mis de côté par `git stash push -u` sur ses dix fichiers, puis restauré, les dix empreintes identiques avant et après) : `rouges/corrige-pro.txt` 39 `AssertionError` + 1 fichier à la collecte sur 49, `rouges/corrige-e2e.txt` 3 assertions web-first expirées sur 3 — le même classement qu'à l'origine (`rouges/lecture-rouges-corrige.txt`).
+
+SECONDE correction, vue à la découverte du harnais (`R70_DECOUVERTE=1`), APRÈS le commit du code `608c08f`
+
+3. apps/pro/src/staff/staff-members-section.test.tsx
+   avant : 07852ca33112653bf7957a03c1fd236cb6fa10fc257bda76f62058170455a50c
+   après : 8a87fac6507f5434ea5fa27e820ea472e7d4674e545906caa7d1ef927d367e92
+   V-1 est DURCI : le compte des lectures de la liste se prend AVANT le verrou (après une attente), plus après. La mutation V-2 de la campagne (« la liste est lue sous le verrou ») y restait VERTE : la lecture fautive partait au moment même où l'écran se couvrait, avant la prise du compte (D209, mesure confondue).
+
+4. e2e/specs/r70-gestion-membres.e2e.ts
+   avant : fd1c6bfb3823bbeb67fad8d38be69e7abe72c0701a127f30eeaf54c99d46a003
+   après : 1b62554779da152101e6738178320a048685f37682195e775167d581361013b9
+   E-2 : le titre, les trois champs et le bouton du changement de mot de passe se cherchent DANS l'écran du personnel (`.staff-card`). Sous la mutation X-4 (l'employé devient responsable), l'application masquée sur la page Compte portait aussi « Mot de passe actuel » : l'échec était une erreur de sélecteur (« strict mode violation »), pas une assertion. Aucune assertion retirée ni affaiblie.
+
+Rejoués contre le code d'avant (les dix fichiers du code remis au texte de `5e75671` le temps du rejeu, les fichiers neufs retirés, puis restaurés par `git checkout HEAD`, dix empreintes identiques) : `rouges/corrige2-pro.txt` et `rouges/corrige2-e2e.txt`, lus dans `rouges/lecture-rouges-corrige2.txt`. Rejoués AVEC le code : la section 35 sur 35, la spec e2e 3 sur 3.

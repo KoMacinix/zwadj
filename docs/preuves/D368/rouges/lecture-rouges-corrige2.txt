@@ -1,0 +1,68 @@
+# D360 — pièce « D368 — rouges des tests corrigés (2), lecture-rouges-corrige2 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 68 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10462 octets, sha256 c412c8010694c4cba2cf5946d1f1c5b5973c78c370b6e5c86c8af562f234e245.
+⛔ PIÈCE MASQUÉE — D368 — rouges des tests corrigés (2), lecture-rouges-corrige2. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 9665 octets, sha256 db3c0726207fcb0d431082369ed6113958da8d9619dc18df1ba75c939d3174ce. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+calibration du lecteur (sept bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+corrige2-pro.txt — 3594 lignes parcourues, 40 échec(s) lu(s)
+  résumé de l'outil : Test Files  4 failed (4)
+  résumé de l'outil : Tests  39 failed | 10 passed (49)
+  [collecte (fichier tombé)] src/staff/staff-members.test.ts [ src/staff/staff-members.test.ts ]
+  [AssertionError] src/staff/staff-access-source-guard.test.ts > ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > ⛔ TOUTE écriture d'un client de l'app Pro a SA ligne, ou une exe
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, te
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-2 ⛔ la dernière connexion est une date au FUSEAU D'ALGER ; un membre jamais connecté le d
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-3 ⛔ sur MA ligne : « Changer mon mot de passe », ni « Réinitialiser » ni « Désactiver » (
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-6 ⛔ une PANNE de lecture : son message et « Réessayer », qui relit
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-7 ⛔ un 403 de CAPACITÉ à la lecture se lit comme un refus, sans « Réessayer »
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-8 ⛔ une liste MAL FORMÉE est une panne (D120) : jamais « undefined » à l'écran
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-1 le formulaire n'apparaît qu'au clic ; AUCUN rôle n'est présélectionné ; `required` natif ;
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-2 ⛔ créer : K-20 reçoit EXACTEMENT le nom et le rôle ; le temporaire est montré UNE fois, un
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouvea
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-4 ⛔ la page quittée PENDANT que le temporaire est affiché : il n'est NULLE PART, et rien ne 
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fo
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-6 ⛔ nom déjà pris (409, un membre désactivé compris) : le message dans le formulaire, aucun 
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-7 ⛔ un second envoi PENDANT que K-20 est en vol n'en fait pas un second
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-8 ⛔ une réponse SANS mot de passe temporaire est une panne : aucun écran du secret vide
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-9 ⛔ un 403 de capacité à la création se lit comme un refus, dans le bandeau de la section
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-1 ⛔ « Réinitialiser » ouvre une boîte qui nomme le membre et dit ce que cela fait ; « Annuler » 
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », n
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre d
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-1 ⛔ la boîte dit que c'est DÉFINITIF et que le nom reste pris ; son bouton est celui d'une destruct
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvri
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le 
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la lig
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près 
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message pr
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-4 ⛔ un 403 de CAPACITÉ reste dans le
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-5 ⛔ la liste est relue après un gest
+  [AssertionError] src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-6 ⛔ pendant qu'un geste est en vol, 
+  [AssertionError] src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-1 ⛔ le MÊME responsable retrouve le temporaire qu'il n'a pas noté ; pendant le verrou,
+  [AssertionError] src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART
+  [AssertionError] src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-3 ⛔ la boîte de confirmation ouverte se ferme au verrou et ne revient pas
+  [AssertionError] src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-4 « Changer mon mot de passe » de ma ligne ouvre le changement ; au verrou la boîte se
+  [AssertionError] src/staff/staff-members-source-guard.test.ts > le périmètre > la section des membres et son module pur existent, parmi plus de soixante fichiers de production
+  [AssertionError] src/staff/staff-members-source-guard.test.ts > ⛔ R-2 — la règle du secret > UN SEUL fichier de production lit `.temporaryPassword` : le module pur qui sépare ; la section
+  [AssertionError] src/staff/staff-members-source-guard.test.ts > ⛔ R-2 — la règle du secret > ⛔ la section ne journalise rien, n'écrit aucune adresse et ne pose aucun attribut avec le secr
+  [AssertionError] src/staff/staff-members-source-guard.test.ts > R-3 — la section ne décide pas ce qu'un rôle peut > elle passe par le contexte des membres, jamais par un client à elle ni 
+  [AssertionError] src/staff/staff-members-source-guard.test.ts > ⛔ R-4 — UN patron des échecs, partagé (D367), jamais recopié > la liste des demandes et la liste des membres importent `use
+  ventilation : {'collecte (fichier tombé)': 1, 'AssertionError': 39}
+
+corrige2-e2e.txt — 635 lignes parcourues, 3 échec(s) lu(s)
+  résumé de l'outil : 3 failed
+  résumé de l'outil : 1 passed (2.4m)
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r70-gestion-membres.e2e.ts:122:5 › E-1 — scénario e : créer un employé, noter, ne plus revoir ; réinitialiser ; désactiver ; « jamais zéro Manager » re
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r70-gestion-membres.e2e.ts:247:5 › E-2 — scénario d : un employé créé PAR L'ÉCRAN s'identifie, change son mot de passe, et AUCUNE entrée ne répond 401 
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r70-gestion-membres.e2e.ts:306:5 › E-3 — en arabe à 360 px : la liste, le formulaire, la boîte et le temporaire ne débordent pas ; le temporaire se lit
+  ventilation : {'web-first expiré (attendu et reçu lus : morsure, D323)': 3}

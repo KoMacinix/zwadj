@@ -565,19 +565,21 @@ describe("⛔ sous le verrou (S-298, LA-5, LA-6)", () => {
     await ouvreLAjout();
     envoieLAjout();
     await elementAttendu(secret);
+    // le compte se prend AVANT le verrou : une lecture partie au moment même où l'écran se couvre doit se voir (D209, mesure confondue)
+    await laisseRepondre();
+    const avant = compte(staff);
     await verrouillePar(staff);
     const conteneur = elementPresent(() => document.querySelector(".staff-app")) as HTMLElement;
     expect(conteneur.hasAttribute("inert")).toBe(true);
     expect(conteneur.style.display).toBe("none");
     expect(conteneur.contains(elementPresent(secret))).toBe(true);
     expect(horsApplication().includes(FAKE_TEMPORARIES[0]!)).toBe(false);
-    const pendant = compte(staff);
     await laisseRepondre();
-    expect(compte(staff)).toBe(pendant);
+    expect(compte(staff)).toBe(avant);
     await deverrouille(moi);
     await waitFor(() => expect(phase()).toBe("active"));
     expect(secret()?.textContent).toBe(FAKE_TEMPORARIES[0]);
-    await waitFor(() => expect(compte(staff)).toBeGreaterThan(pendant));
+    await waitFor(() => expect(compte(staff)).toBeGreaterThan(avant));
   });
 
   it("V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART", async () => {
