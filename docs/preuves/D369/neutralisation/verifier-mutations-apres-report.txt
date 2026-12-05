@@ -1,0 +1,492 @@
+# D360 — pièce « D369 — verifier-mutations-apres-report.txt » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 492 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 39864 octets, sha256 bef1503324d0a453685365e4ea79dd4461e2de99d8254f7bae53768806e6bbb2.
+⛔ PIÈCE MASQUÉE — D369 — verifier-mutations-apres-report.txt. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 39086 octets, sha256 6121c0f8b57a3cbd62296c485463cba930919379b6949796e2aad10ce8ce82cb. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D369 — neutralisation/verifier-mutations.py r59, rejoué APRÈS le report (docs/preuves/D369/neutralisation/construction/reporter-r59.py) ; puis la découverte de r59 sur les cinq cibles touchées (R59_DECOUVERTE=1 R59_FILTRE="T-6.,T-7.,T-9.,T-10.,G-1." … --int)
+CALIBRATION — des cas dont la reponse est connue d'avance
+   ✓ 1. positif                       → POSEE
+   ✓ 2. fantome CRLF (sans normal.)   → NON POSEE
+   ✓ 2b. meme motif, harnais normal.  → POSEE
+   ✓ 3. interversion                  → POSEE
+   ✓ 4. taille egale                  → POSEE
+   ✓ 5. marqueur inclus               → POSEE
+   ✓ 6. suppression (apres vide)      → POSEE
+   ✓ 7. insertion (ancre survit)      → POSEE
+   ⇒ les 8 cas rendent leur verdict connu.
+empreinte du harnais (sha256) : c13a9182bfd8b5ff6e0b00dce1166db6dc3e575df8d546959a60e9ac608faa94  (neutralize-r59.py)
+
+==============================================================================
+neutralize-r59.py
+   normalisation CRLF des motifs par le harnais : OUI
+
+── cible 1 : L-1. ⛔ R-1 — le HMAC ne porte plus que sur le PIN SEUL (le défaut du r
+   fichier          : apps/api/src/staff/staff-pin-hasher.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5562 → 5512 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+     +  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+
+── cible 2 : L-2. ⛔ R-1 — l'entrée du HMAC est une CONCATÉNATION (`identifiant + PI
+   fichier          : apps/api/src/staff/staff-pin-hasher.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5562 → 5523 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+     +  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+
+── cible 3 : L-3. ⛔ R-1 — l'ÉTIQUETTE de version disparaît de l'entrée : le haché n
+   fichier          : apps/api/src/staff/staff-pin-hasher.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5562 → 5540 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+     +  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+
+── cible 4 : L-4. ⛔ R-1 — la VÉRIFICATION calcule sur un identifiant VIDE : le hach
+   fichier          : apps/api/src/staff/staff-pin-hasher.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5562 → 5556 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+     +  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+
+── cible 5 : L-5. ⛔ R-3 — le chemin FACTICE calcule sur un identifiant VIDE : son c
+   fichier          : apps/api/src/staff/staff-pin-hasher.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5562 → 5556 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+     +  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+
+── cible 6 : L-6. ⛔ R-1 — le HACHAGE calcule sur un identifiant VIDE : tous les mem
+   fichier          : apps/api/src/staff/staff-pin-hasher.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5562 → 5556 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+     +  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+
+── cible 7 : S-1. ⛔ R-1 — à l'ACTIVATION, le PIN du Manager est haché avec un ident
+   fichier          : apps/api/src/staff/staff-session.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 19849 → 19843 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+     +  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+
+── cible 8 : S-2. ⛔ R-1 — l'identifiant tiré d'avance n'est PAS transmis au magasin
+   fichier          : apps/api/src/staff/staff-session.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 19849 → 19853 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+     +  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+
+── cible 9 : S-3. ⛔ R-1 — à la CONNEXION (K-15), le PIN candidat est haché avec l'i
+   fichier          : apps/api/src/staff/staff-session.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 19849 → 19858 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+     +  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+
+── cible 10 : S-4. ⛔ R-1 — au CHANGEMENT de mot de passe (K-18), le PIN candidat est
+   fichier          : apps/api/src/staff/staff-session.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 19849 → 19853 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+     +  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+
+── cible 11 : S-5. ⛔ R-1 — K-23 vérifie avec l'identifiant du CORPS de la requête (l
+   fichier          : apps/api/src/staff/staff-session.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 19849 → 19854 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+     +  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+
+── cible 12 : S-6. ⛔ R-3 — le refus FACTICE de K-23 calcule sur un identifiant VIDE 
+   fichier          : apps/api/src/staff/staff-session.service.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 19849 → 19843 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+     +  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+
+── cible 13 : M-1. ⛔ R-1 — `allocateMemberId` ne rend plus l'identifiant tiré par la
+   fichier          : apps/api/src/staff/staff-store.prisma.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 48534 → 48523 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // ⛔ L'ADAPTATEUR PRISMA DE LA COUCHE DU PERSONNEL — rang 44, L36-3a-1 (D341) ; rang 56, L36-3a-2 (D354) : K-19 à K-22 et l'état du compte. 
+     +  // ⛔ L'ADAPTATEUR PRISMA DE LA COUCHE DU PERSONNEL — rang 44, L36-3a-1 (D341) ; rang 56, L36-3a-2 (D354) : K-19 à K-22 et l'état du compte. 
+
+── cible 14 : M-2. ⛔ R-1 — l'INSERT du Manager écrit l'identifiant de la SALLE à la 
+   fichier          : apps/api/src/staff/staff-store.prisma.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 48534 → 48529 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // ⛔ L'ADAPTATEUR PRISMA DE LA COUCHE DU PERSONNEL — rang 44, L36-3a-1 (D341) ; rang 56, L36-3a-2 (D354) : K-19 à K-22 et l'état du compte. 
+     +  // ⛔ L'ADAPTATEUR PRISMA DE LA COUCHE DU PERSONNEL — rang 44, L36-3a-1 (D341) ; rang 56, L36-3a-2 (D354) : K-19 à K-22 et l'état du compte. 
+
+── cible 15 : M-3. ⛔ invariant « IDs en UUIDv7 » — l'identifiant tiré d'avance est u
+   fichier          : apps/api/src/staff/staff-store.prisma.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 48534 → 48543 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // ⛔ L'ADAPTATEUR PRISMA DE LA COUCHE DU PERSONNEL — rang 44, L36-3a-1 (D341) ; rang 56, L36-3a-2 (D354) : K-19 à K-22 et l'état du compte. 
+     +  // ⛔ L'ADAPTATEUR PRISMA DE LA COUCHE DU PERSONNEL — rang 44, L36-3a-1 (D341) ; rang 56, L36-3a-2 (D354) : K-19 à K-22 et l'état du compte. 
+
+── cible 16 : T-1. ⛔ R-2 — le haché du PIN n'est PAS effacé (la colonne n'est plus r
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12614 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 17 : T-2. ⛔ R-2 — le COMPTEUR d'essais est remis à UN au lieu de zéro (un m
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12609 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 18 : T-3. ⛔ R-2 — le VERROU du PIN n'est PAS levé (un PIN verrouillé le res
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12614 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 19 : T-4. ⛔ R-2 — l'ÉCHÉANCE du PIN n'est PAS effacée (la base refuse un ha
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12614 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 20 : T-5. ⛔ R-2 — le filtre ne retient plus les membres dont SEUL le compte
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12609 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 21 : T-6. ⛔ R-2 — la rotation n'écrit AUCUNE ligne de journal (une action s
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12578 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 22 : T-7. ⛔ R-2 — « rien à effacer » n'est plus reconnu : une ligne de jour
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12611 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 23 : T-8. ⛔ R-2 — la ligne de journal est d'acteur `ADMIN` au lieu de `SCRI
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12608 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 24 : T-9. ⛔ R-2 — `--dry-run` n'est plus reconnu : il ÉCRIT (l'effacement e
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12610 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 25 : T-10. ⛔ MD-ADM-6 — la ligne de journal est écrite HORS de la transacti
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12609 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 26 : T-11. ⛔ MD-ADM-6 — l'EFFACEMENT est écrit HORS de la transaction : un 
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12609 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 27 : T-12. ⛔ « refus sans confirmation » — le nom retapé n'est plus comparé
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12599 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 28 : T-13. ⛔ « refus sans confirmation » — `--dry-run` EXIGE la confirmatio
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12618 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 29 : T-14. ⛔ « refus sans confirmation » — une adresse sans nom de base ren
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 12609 → 12569 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 30 : E-1. ⛔ « refus sans confirmation » — l'enveloppe ne demande plus la co
+   fichier          : apps/api/prisma/rotate-staff-pins.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5788 → 5757 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 54 :
+     -  const verdict = judgeRotationConfirmation(args, databaseNameOf(url));
+     +  const verdict = { ok: true } as const;
+
+── cible 31 : E-2. ⛔ `--dry-run` — l'enveloppe ne le transmet plus à la rotation : l
+   fichier          : apps/api/prisma/rotate-staff-pins.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5788 → 5782 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 63 :
+     -  const r = await rotateStaffPins(prisma as unknown as RotationDb, { dryRun: args.dryRun });
+     +  const r = await rotateStaffPins(prisma as unknown as RotationDb, { dryRun: false });
+
+── cible 32 : G-1. ⛔ C-3, S-399 — le module de rotation se met à NOMMER les APPAREIL
+   fichier          : apps/api/src/staff/staff-pin-rotation.ts
+   genre            : insertion
+   ancre            : 1 → 1   (le harnais en attend NON DECLARE)   ⚠ elle SURVIT, c'est correct pour une insertion
+   marqueur         : SANS OBJET pour une insertion
+   taille           : 12609 → 12663 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+     +  // LA ROTATION DU SECRET DU PIN, PAR EFFACEMENT — rang 59 (D357, R-2 ; décision du relecteur adoptée par Ko, 1 c). Module PUR (aucun Nest, a
+
+── cible 33 : G-2. ⛔ MP-33 — un TROISIÈME site d'écriture de l'audit apparaît dans l
+   fichier          : apps/api/src/staff/staff-pin-hasher.ts
+   genre            : insertion
+   ancre            : 1 → 1   (le harnais en attend NON DECLARE)   ⚠ elle SURVIT, c'est correct pour une insertion
+   marqueur         : SANS OBJET pour une insertion
+   taille           : 5562 → 5605 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+     +  // LE HACHEUR DU PIN — rang 58, L36-3b (D356, DR5, R-2, MP-11) ; rang 59 (D357, R-1) : le haché est LIÉ AU MEMBRE. Le SEUL fichier qui conna
+
+── cible 34 : G-3. ⛔ MP-11 — un HMAC est calculé HORS du hacheur (le service)
+   fichier          : apps/api/src/staff/staff-session.service.ts
+   genre            : insertion
+   ancre            : 1 → 1   (le harnais en attend NON DECLARE)   ⚠ elle SURVIT, c'est correct pour une insertion
+   marqueur         : SANS OBJET pour une insertion
+   taille           : 19849 → 19897 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 1 :
+     -  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+     +  // Le SERVICE de la couche du personnel — rang 44, L36-3a-1 (D341) ; rang 56 (D354) : S-104, l'état du compte ; rang 58, L36-3b (D356) : le 
+
+==============================================================================
+POSEES 34   ·   NON POSEES 0   ·   NON COUVERTES 0
+✓ TOUTES LES MUTATIONS SONT POSEES, ET TOUTES LES CIBLES ONT ETE REGARDEES
+
+######## découverte de r59, cibles touchées ########
+empreinte du harnais (sha256) : c13a9182bfd8b5ff6e0b00dce1166db6dc3e575df8d546959a60e9ac608faa94  (neutralize-r59.py)
+empreinte du harnais (sha256) : c13a9182bfd8b5ff6e0b00dce1166db6dc3e575df8d546959a60e9ac608faa94  (neutralize-r59.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library (pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 10 bras · 0 manqué(s) (attendu 0)
+cibles : 34 déclarées · 5 jouées · 0 non jouée(s) (sans --int) · 3 mesure(s) distincte(s) · 1 fichier(s) muté(s)
+  pré-vol int-rotation : code 0 · passés 14 · en échec 0
+  pré-vol rotation : code 0 · passés 20 · en échec 0
+  pré-vol sources : code 0 · passés 37 · en échec 0
+■ T-6. ⛔ R-2 — la rotation n'écrit AUCUNE ligne de journal (une action sans trace, MD-ADM-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · ROUGE — passés 16 · en échec 4
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, terminer les sessions, j
+         ↳ AssertionError: expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ 'begin', 'updateMany', …(3) ]
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la
+         ↳ AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3, …(1) }" instead of rejecting
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : l
+         ↳ AssertionError: expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ 'begin', 'updateMany', …(3) ]
+   [int-rotation] code 1 · ROUGE — passés 8 · en échec 6
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux sal
+         ↳ AssertionError: UNE ligne de journal de plus, rien d'autre: expected 18 to be 19 // Object.is equality
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation
+         ↳ AssertionError: expected [] to deeply equal [ { membersWithPinState: +0, …(1) } ]
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé,
+         ↳ AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 6, …(1) }" instead of rejecting
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+■ T-7. ⛔ R-2 — « rien à effacer » n'est plus reconnu : une ligne de journal est écrite pour une action qui n'a touché personne (et la construction de la ligne LÈVE)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · ROUGE — passés 18 · en échec 2
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (u
+         ↳ AssertionError: expected null to deeply equal { outcome: 'NOTHING' }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B7 — ni état de PIN ni session vivante : `NOTHING`, a
+         ↳ Error: pinRotationEntry : deux nombres entiers, positifs ou nuls, dont un au moins non nul, sont exigés ; reçu 0 et 0
+   [int-rotation] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B7 (rang 71) — une rotation SANS MEMBRE : `NOTHING`, aucune ligne de jour
+         ↳ Error: pinRotationEntry : deux nombres entiers, positifs ou nuls, dont un au moins non nul, sont exigés ; reçu 0 et 0
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ AssertionError: un résultat « rien à effacer », pas une exception: expected null to deeply equal { outcome: 'NOTHING' }
+■ T-9. ⛔ R-2 — `--dry-run` n'est plus reconnu : il ÉCRIT (l'effacement et la ligne partent)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · ROUGE — passés 18 · en échec 2
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE (les membres ET les sessions vivantes), il n'écrit 
+         ↳ AssertionError: expected { Object (outcome, cleared, ...) } to deeply equal { outcome: 'WOULD_ROTATE', …(2) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B6 — le comptage du `--dry-run` porte les MÊMES condi
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+   [int-rotation] code 1 · ROUGE — passés 11 · en échec 3
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES 
+         ↳ AssertionError: expected { Object (outcome, cleared, ...) } to deeply equal { outcome: 'WOULD_ROTATE', …(2) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE ba
+         ↳ AssertionError: aucun de ces appels n'a écrit: expected { …(4) } to deeply equal { …(4) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected 6 to be +0 // Object.is equality
+■ T-10. ⛔ MD-ADM-6 — la ligne de journal est écrite HORS de la transaction (par la base elle-même, pas par la transaction) : un commit qui échoue la laisse derrière lui
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · ROUGE — passés 16 · en échec 4
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, terminer les sessions, j
+         ↳ AssertionError: expected [ 'begin', 'updateMany', …(3) ] to deeply equal [ 'begin', 'updateMany', …(3) ]
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la
+         ↳ AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3, …(1) }" instead of rejecting
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : l
+         ↳ AssertionError: expected [ 'begin', 'updateMany', …(3) ] to deeply equal [ 'begin', 'updateMany', …(3) ]
+   [int-rotation] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite
+         ↳ AssertionError: une ligne écrite hors de la transaction survivrait : celle-ci n'existe pas: expected { …(4) } to deeply equal { …(4) }
+■ G-1. ⛔ C-3, S-399 — le module de rotation se met à NOMMER les APPAREILS (il les toucherait ; RÉORIENTÉE au rang 71, D369 : il nomme désormais les sessions À BON DROIT, il les termine)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · ROUGE — passés 36 · en échec 1
+      FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME aucun appareil ; ⛔ rang 71 (D369, (B)) — il termin
+         ↳ AssertionError: aucun appareil n'est nommé: expected true to be false // Object.is equality
+  empreintes : 5 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 5 cible(s) jouée(s) sur 34, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

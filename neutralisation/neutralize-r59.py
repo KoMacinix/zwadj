@@ -182,15 +182,15 @@ cible("T-4. ⛔ R-2 — l'ÉCHÉANCE du PIN n'est PAS effacée (la base refuse u
 cible("T-5. ⛔ R-2 — le filtre ne retient plus les membres dont SEUL le compteur est au-dessus de zéro (un état de PIN laissé en place)", ROTATION,
       r'''{ pinFailedCount: { gt: 0 } }''', r'''{ pinFailedCount: { gt: 3 } }''', ["rotation"])
 cible("T-6. ⛔ R-2 — la rotation n'écrit AUCUNE ligne de journal (une action sans trace, MD-ADM-6)", ROTATION,
-      r'''    await tx.auditLog.create({ data: pinRotationEntry(count) });''', r'''    void pinRotationEntry(count);''', ["rotation", "int-rotation"])
+      r'''    await tx.auditLog.create({ data: pinRotationEntry(count, sessionsEnded) });''', r'''    void pinRotationEntry(count, sessionsEnded);''', ["rotation", "int-rotation"])
 cible("T-7. ⛔ R-2 — « rien à effacer » n'est plus reconnu : une ligne de journal est écrite pour une action qui n'a touché personne (et la construction de la ligne LÈVE)", ROTATION,
-      r'''    if (count === 0) return { outcome: "NOTHING" };''', r'''    if (count === -1) return { outcome: "NOTHING" };''', ["rotation", "int-rotation"])
+      r'''    if (count === 0 && sessionsEnded === 0) return { outcome: "NOTHING" };''', r'''    if (count === -1 && sessionsEnded === -1) return { outcome: "NOTHING" };''', ["rotation", "int-rotation"])
 cible("T-8. ⛔ R-2 — la ligne de journal est d'acteur `ADMIN` au lieu de `SCRIPT`", ROTATION,
       r'''    actorRole: "SCRIPT",''', r'''    actorRole: "ADMIN",''', ["rotation", "int-rotation"])
 cible("T-9. ⛔ R-2 — `--dry-run` n'est plus reconnu : il ÉCRIT (l'effacement et la ligne partent)", ROTATION,
       r'''    if (options.dryRun === true) {''', r'''    if (options.dryRun === false) {''', ["rotation", "int-rotation"])
 cible("T-10. ⛔ MD-ADM-6 — la ligne de journal est écrite HORS de la transaction (par la base elle-même, pas par la transaction) : un commit qui échoue la laisse derrière lui", ROTATION,
-      r'''    await tx.auditLog.create({ data: pinRotationEntry(count) });''', r'''    await db.auditLog.create({ data: pinRotationEntry(count) });''', ["rotation", "int-rotation"])
+      r'''    await tx.auditLog.create({ data: pinRotationEntry(count, sessionsEnded) });''', r'''    await db.auditLog.create({ data: pinRotationEntry(count, sessionsEnded) });''', ["rotation", "int-rotation"])
 cible("T-11. ⛔ MD-ADM-6 — l'EFFACEMENT est écrit HORS de la transaction : un journal ou un commit qui échoue le laisse derrière lui", ROTATION,
       r'''    const { count } = await tx.proStaffMember.updateMany(''', r'''    const { count } = await db.proStaffMember.updateMany(''', ["rotation", "int-rotation"])
 cible("T-12. ⛔ « refus sans confirmation » — le nom retapé n'est plus comparé à celui de la base : n'importe quel nom confirme", ROTATION,
@@ -207,9 +207,9 @@ cible("E-2. ⛔ `--dry-run` — l'enveloppe ne le transmet plus à la rotation :
       r'''{ dryRun: args.dryRun }''', r'''{ dryRun: false }''', ["int-rotation"])
 
 # ── G — les gardes de SOURCE (un défaut introduit dans le code doit les faire rougir).
-cible("G-1. ⛔ C-3 — le module de rotation se met à NOMMER les sessions (il les toucherait : aucune notion de « session ouverte par PIN » n'existe)", ROTATION,
+cible("G-1. ⛔ C-3, S-399 — le module de rotation se met à NOMMER les APPAREILS (il les toucherait ; RÉORIENTÉE au rang 71, D369 : il nomme désormais les sessions À BON DROIT, il les termine)", ROTATION,
       r'''export const PIN_ROTATE_ACTION = "staff.pin_rotate";''', r'''export const PIN_ROTATE_ACTION = "staff.pin_rotate";
-export const SESSIONS_TOUCHEES = "pro_staff_sessions";''', ["sources"], "insertion")
+export const APPAREILS_TOUCHES = "pro_staff_devices";''', ["sources"], "insertion")
 cible("G-2. ⛔ MP-33 — un TROISIÈME site d'écriture de l'audit apparaît dans le module du personnel (le hacheur)", HACHEUR,
       r'''const FACTICE = Buffer.alloc(32);''', r'''const FACTICE = Buffer.alloc(32);
 const troisiemeSite = auditLog.create({});''', ["sources"], "insertion")
@@ -258,7 +258,7 @@ TITRES: dict[str, str] = {
     "T-8|int-rotation": "⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membre",
     "T-8|rotation": "rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acte",
     "T-9|int-rotation": "⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté",
-    "T-9|rotation": "rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE, il n'",
+    "T-9|rotation": "rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE (les membres ET les sessions vivantes)",  # ⛔ rang 71 (D369) : le titre a changé avec le test
     "T-10|int-rotation": "⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur ",
     "T-10|rotation": "rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre es",
     "T-11|int-rotation": "⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : l",
@@ -269,7 +269,7 @@ TITRES: dict[str, str] = {
     "T-14|rotation": "databaseNameOf — le nom de la base, lu dans l'adresse de connexion (jamais l'identifiant ni le mot de passe) >",
     "E-1|int-rotation": "⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > san",
     "E-2|int-rotation": "⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > san",
-    "G-1|sources": "rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME ni ses",
+    "G-1|sources": "rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME aucun appareil",  # ⛔ rang 71 (D369) : la garde réorientée, son titre relevé
     "G-2|sources": "les sources du personnel > ⛔ MP-33 — l'audit n'a que DEUX sites d'écriture dans le module, NOMMÉS : `auditLog.",
     "G-3|sources": "rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-11 — `createHmac` n'est appelé que dans le hacheu",
     "T-7|rotation": "rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN",
