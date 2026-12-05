@@ -1,0 +1,31 @@
+# D360 — pièce « D369 — sonde-ppin.txt » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 31 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3021 octets, sha256 76f94f940cc59e4b8002cd059c68e0d1178b2ccb5aa420b247a7b63ffe466212.
+⛔ PIÈCE MASQUÉE — D369 — sonde-ppin.txt. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2265 octets, sha256 24e04c0e6ac7f1947d555a283e31fb51d5cae89d5566d8835faf61f5a7ba06d8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro[39m
+
+[90mstdout[2m | src/staff/sonde-ppin.test.tsx[2m > [22m[2msonde P-PIN (i) — après K-15, à l'entrée
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/sonde-ppin.test.tsx[2m > [22m[2msonde P-PIN (i) — après K-15, à l'entrée
+[22m[39mSONDE P-PIN (i) après K-15 : PIN encore AFFICHÉ (écran du secret) : true ; PIN encore dans le document : true ; écran du portillon : aucun écran du portillon ; phase : (non lue : l'application n'est pas montée)
+
+[90mstdout[2m | src/staff/sonde-ppin.test.tsx[2m > [22m[2msonde P-PIN (ii) — après K-14, dans la section « Équipe »
+[22m[39mSONDE P-PIN (ii) après K-14 : PIN encore AFFICHÉ (écran du secret) : true ; PIN encore dans le document : true ; écran du portillon : aucun écran du portillon ; phase : off
+
+[90mstdout[2m | src/staff/sonde-ppin.test.tsx[2m > [22m[2msonde P-PIN (iii) — au changement OBLIGATOIRE du mot de passe (K-18 rend un PIN : celui du membre n'est plus valable)
+[22m[39mSONDE P-PIN (iii) au changement obligatoire : PIN encore AFFICHÉ (écran du secret) : false ; PIN encore dans le document : false ; écran du portillon : saisie du PIN ; phase : (non lue : l'application n'est pas montée)
+
+[90mstdout[2m | src/staff/sonde-ppin.test.tsx[2m > [22m[2msonde P-PIN (iv) — dans la boîte « Changer mon mot de passe » du menu (K-18 volontaire, le PIN du membre n'était plus valable)
+[22m[39mSONDE P-PIN (iv) dans la boîte du menu : PIN encore AFFICHÉ (écran du secret) : false ; PIN encore dans le document : false ; écran du portillon : saisie du PIN, écran verrouillé ; phase : entry
+
+ [32m✓[39m src/staff/sonde-ppin.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1012[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 16:32:56
+[2m   Duration [22m 3.54s[2m (transform 754ms, setup 118ms, collect 1.44s, tests 1.01s, environment 621ms, prepare 102ms)[22m
+
