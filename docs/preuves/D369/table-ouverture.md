@@ -151,3 +151,12 @@ docs/preuves/D369/mesures/me15-avant.txt
 ```
 docs/preuves/D369/rouges/rejeu-existants-pro.txt
 ```
+
+**Extension 3** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. **Deux tests du lot corrigés APRÈS leurs rouges**, vus en jouant les familles contre le code neuf (avant tout commit de code) : `apps/api/test/int/migration-non-empty.int-spec.ts` (le semis du bloc L36-3c : deux sessions avaient le même identifiant) et `apps/api/test/int/staff-pin-rotation.int-spec.ts` (l'enveloppe : la ligne de journal exigée sans le nombre de sessions) — deux fichiers DÉJÀ déclarés (liste B) ; la note avec les empreintes avant et après et le motif, leur rejeu contre le code d'avant et sa lecture. Et **M-15 après le code** (règle des portes, § 3, 1) : le bras (a) de D361 rejoué tel quel sur l'arbre du code.
+
+```
+docs/preuves/D369/corrections-tests-apres-rouges.txt
+docs/preuves/D369/rouges/corrige-int.txt
+docs/preuves/D369/rouges/lecture-rouges-corrige.txt
+docs/preuves/D369/mesures/me15-apres.txt
+```
