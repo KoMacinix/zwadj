@@ -170,3 +170,19 @@ docs/preuves/D369/rouges/corrige2-api.txt
 docs/preuves/D369/rouges/lecture-rouges-corrige2.txt
 docs/preuves/D369/mesures/session-switch-une-fois.txt
 ```
+
+**Extension 5** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Un test du lot corrigé APRÈS son rouge**, vu à la découverte du harnais, après le commit du code : D-7 de `apps/pro/src/staff/staff-lock-secrets.test.tsx` (déjà déclaré, liste B) lisait l'absence de la phrase pendant que l'écran du secret la masque — mesure confondue ; la note avec les empreintes avant et après et le motif, son rejeu contre le code d'avant et sa lecture. (b) **La construction du harnais `neutralisation/neutralize-r71.py`** (déclaré, liste B) : l'assembleur, l'en-tête, les cibles avant et après les titres, l'outil qui pose les titres, les deux découvertes masquées, et le pilote des campagnes.
+
+```
+docs/preuves/D369/corrections-tests-apres-rouges-3.txt
+docs/preuves/D369/rouges/corrige3-pro.txt
+docs/preuves/D369/rouges/lecture-rouges-corrige3.txt
+docs/preuves/D369/neutralisation/construction/assembler-r71.py
+docs/preuves/D369/neutralisation/construction/r71-entete.py
+docs/preuves/D369/neutralisation/construction/r71-cibles.avant-titres.py
+docs/preuves/D369/neutralisation/construction/r71-cibles.py
+docs/preuves/D369/neutralisation/construction/titres-r71.py
+docs/preuves/D369/neutralisation/construction/decouverte-1.txt
+docs/preuves/D369/neutralisation/construction/decouverte-2.txt
+docs/preuves/D369/neutralisation/construction/jouer-campagnes-r71.sh
+```
