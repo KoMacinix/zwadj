@@ -145,3 +145,9 @@ docs/preuves/D369/rouges/lecture-rouges.txt
 docs/preuves/D369/rouges/lecture-des-rouges.md
 docs/preuves/D369/mesures/me15-avant.txt
 ```
+
+**Extension 2** (05/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. **Le rejeu unique** de la famille « existants-pro » contre le code d'avant : à la première passe, un test NON modifié de `apps/pro/src/staff/staff-lock.test.tsx` a rougi (l'intermittence connue de ce fichier, règle des portes, § 2 — le code est celui de `84bc3bc`, inchangé) ; la règle donne UN rejeu, dit comme tel ; sa sortie masquée est versée à côté de la première, qui reste.
+
+```
+docs/preuves/D369/rouges/rejeu-existants-pro.txt
+```
