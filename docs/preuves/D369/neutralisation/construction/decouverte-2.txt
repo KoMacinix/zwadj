@@ -1,0 +1,45 @@
+# D360 — pièce « D369 — découverte du harnais r71 (decouverte-2) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 45 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4499 octets, sha256 ae9ec612eab70b2eb43d7a1cb9e9f4946a9691abb1ea9561936a1f690f04febb.
+⛔ PIÈCE MASQUÉE — D369 — découverte du harnais r71 (decouverte-2). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3716 octets, sha256 cce50c8c481cafd2c6193dcd3b20222f3b4dfc9c975ecd02a0494f5e2d5b8076. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 175d63bf28778b5b321398afae9874f5c6d4155cbf3fbefc5e5df36f803c6e78  (neutralize-r71.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (aucune ligne d'`apps/client`, de `packages/ui`, `packages/api-client` ; UNE migration, celle du lot ; plage close du rang 71) :
+  contrôle de périmètre ✓ 58 fichier(s) du rang 71 (`84bc3bc..3aa4790`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · migration du lot présente : True (attendu True) · calibration 2 bras ✓
+cibles : 45 déclarées · 2 jouées · 27 non jouée(s) (sans --int ni --e2e) · 2 mesure(s) distincte(s) · 2 fichier(s) muté(s)
+  pré-vol unnoted : code 0 · passés 11 · en échec 0
+  pré-vol verrou : code 0 · passés 11 · en échec 0
+■ D-5. ⛔ MD-D8 — la phrase ne part plus au geste suivant confirmé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant C
+         ↳ AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+■ D-9. ⛔ MD-D8 — « la phrase a servi » n'efface plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant C
+         ↳ AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+   [unnoted] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-9 ⛔ MD-D8 — la phrase a servi (le geste suivant confirmé) : la marque est effacée
+         ↳ AssertionError: expected { …(2) } to be null
+  empreintes : 11 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 2 cible(s) jouée(s) sur 45, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

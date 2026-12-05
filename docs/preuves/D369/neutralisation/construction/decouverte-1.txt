@@ -1,0 +1,531 @@
+# D360 — pièce « D369 — découverte du harnais r71 (decouverte-1) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 531 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 67465 octets, sha256 3a201270212ca5e0878c78724c63c0c00d5907296ce7fff56f1a0b67f5a45ccc.
+⛔ PIÈCE MASQUÉE — D369 — découverte du harnais r71 (decouverte-1). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 66681 octets, sha256 7510d208482405f131c8cf265ffa0ebff46f16aa4fcec58637227dd768bb46db. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 175d63bf28778b5b321398afae9874f5c6d4155cbf3fbefc5e5df36f803c6e78  (neutralize-r71.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (aucune ligne d'`apps/client`, de `packages/ui`, `packages/api-client` ; UNE migration, celle du lot ; plage close du rang 71) :
+  contrôle de périmètre ✓ 58 fichier(s) du rang 71 (`84bc3bc..3aa4790`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · migration du lot présente : True (attendu True) · calibration 2 bras ✓
+cibles : 45 déclarées · 45 jouées · 0 non jouée(s) (sans --int ni --e2e) · 11 mesure(s) distincte(s) · 11 fichier(s) muté(s)
+  pré-vol e2e-r71 : code 0 · ok 4 · x 0
+  pré-vol int-logout : code 0 · passés 14 · en échec 0
+  pré-vol int-migration : code 0 · passés 34 · en échec 0
+  pré-vol int-rotation : code 0 · passés 14 · en échec 0
+  pré-vol int-schema : code 0 · passés 21 · en échec 0
+  pré-vol logout-pur : code 0 · passés 6 · en échec 0
+  pré-vol magasin : code 0 · passés 4 · en échec 0
+  pré-vol rotation : code 0 · passés 20 · en échec 0
+  pré-vol sources : code 0 · passés 37 · en échec 0
+  pré-vol unnoted : code 0 · passés 11 · en échec 0
+  pré-vol verrou : code 0 · passés 11 · en échec 0
+■ A-1. ⛔ MD-A3 — la déconnexion du compte ne ferme PLUS la session du membre (ME-15 rouverte)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · ROUGE — passés 8 · en échec 6
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVAN
+         ↳ AssertionError: la session du Manager est terminée par la déconnexion: expected null to be 'LOGOUT' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A13, MD-A15 — LE CHEM
+         ↳ AssertionError: le jeton rejoué n'identifie personne: expected { …(4) } to be null
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 — D11 : la session du MÊ
+         ↳ AssertionError: seule la session présentée est terminée: expected null to be 'LOGOUT' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de la session : 500 ; les D
+         ↳ AssertionError: la déconnexion dit qu'elle a échoué: expected 200 to be 500 // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE a
+         ↳ AssertionError: expected 200 to be 500 // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hor
+         ↳ AssertionError: requêtes bloquées sur le verrou de la ligne (attendu au moins 2): expected 0 to be greater than or equal to 2
+■ A-2. ⛔ MD-A13 — le magasin reçoit le jeton EN CLAIR (aucune session ne se trouve : rien n'est fermé)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · ROUGE — passés 8 · en échec 6
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVAN
+         ↳ AssertionError: la session du Manager est terminée par la déconnexion: expected null to be 'LOGOUT' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A13, MD-A15 — LE CHEM
+         ↳ AssertionError: le jeton rejoué n'identifie personne: expected { …(4) } to be null
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 — D11 : la session du MÊ
+         ↳ AssertionError: seule la session présentée est terminée: expected null to be 'LOGOUT' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de la session : 500 ; les D
+         ↳ AssertionError: la déconnexion dit qu'elle a échoué: expected 200 to be 500 // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE a
+         ↳ AssertionError: expected 200 to be 500 // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hor
+         ↳ AssertionError: requêtes bloquées sur le verrou de la ligne (attendu au moins 2): expected 0 to be greater than or equal to 2
+■ A-3. ⛔ MD-A3 — le cookie du membre n'est PAS effacé par la réponse
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · ROUGE — passés 8 · en échec 6
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVAN
+         ↳ AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A2 — un cookie de membre MAL FORMÉ : aucune écriture, aucune lig
+         ↳ AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — INACTIVE au-delà de l
+         ↳ AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — au PLAFOND : `ended_a
+         ↳ AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de la session : 500 ; les D
+         ↳ AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE a
+         ↳ AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+■ A-4. ⛔ S-396, MD-A1 — le cookie du membre est effacé même quand il n'est PAS présenté (un en-tête de plus pour un compte CLIENT)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · ROUGE — passés 11 · en échec 3
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A1 — un compte CLIENT : 200, son jeton révoqué et son cookie eff
+         ↳ AssertionError: aucun en-tête de plus pour un compte sans couche: expected { name: 'zwadj_ss', value: '', …(2) } to be undefined
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A1 — un PRO dont la couche est ÉTEINTE : 200, son jeton révoqué 
+         ↳ AssertionError: expected { name: 'zwadj_ss', value: '', …(2) } to be undefined
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A2 — la couche allumée, AUCUN cookie de membre présenté : aucune
+         ↳ AssertionError: expected { name: 'zwadj_ss', value: '', …(2) } to be undefined
+■ A-5. ⛔ MD-A5 — l'ORDRE est inversé : le jeton de rafraîchissement d'abord, la session du membre ensuite
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [logout-pur] code 1 · ROUGE — passés 2 · en échec 4
+      FAIL  src/auth/account-logout.spec.ts > logoutAccount — la session du membre, puis le jeton, puis les cookies > ⛔ MD-A5 — une session de membre présentée : elle se ferme D'ABORD, le jeton de rafraîchi
+         ↳ AssertionError: expected [ 'jeton', 'membre', 'cookies' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton est révoqué QUAN
+         ↳ AssertionError: expected [ 'jeton', 'membre', 'cookies' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A6 — la révocation du jeton échoue : la session du membre est FERMÉE, les co
+         ↳ AssertionError: expected [ 'jeton', 'membre', 'cookies' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est la PREMIÈRE erre
+         ↳ AssertionError: expected 'échec forcé : jeton' to be 'échec forcé : membre' // Object.is equality
+■ A-6. ⛔ MD-A4 — un échec de la session du membre ARRÊTE tout : le jeton n'est pas révoqué, les cookies ne s'effacent pas
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [logout-pur] code 1 · ROUGE — passés 4 · en échec 2
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton est révoqué QUAN
+         ↳ AssertionError: expected [ 'membre' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est la PREMIÈRE erre
+         ↳ AssertionError: expected [ 'membre' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+■ A-7. ⛔ S-394 — les cookies ne s'effacent PLUS après un échec (l'erreur part avant l'effacement)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [logout-pur] code 1 · ROUGE — passés 2 · en échec 4
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton est révoqué QUAN
+         ↳ AssertionError: expected [ 'membre', 'jeton' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A6 — la révocation du jeton échoue : la session du membre est FERMÉE, les co
+         ↳ AssertionError: expected [ 'membre', 'jeton' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est la PREMIÈRE erre
+         ↳ AssertionError: expected [ 'membre', 'jeton' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > sans session de membre, la révocation du jeton échoue : les cookies s'effacent, l
+         ↳ AssertionError: expected [ 'jeton' ] to deeply equal [ 'jeton', 'cookies' ]
+   [int-logout] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de la session : 500 ; les D
+         ↳ AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE a
+         ↳ AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+■ A-8. ⛔ S-394 — un échec est TU : la déconnexion répond « ok » alors qu'une fermeture a échoué
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [logout-pur] code 1 · ROUGE — passés 2 · en échec 4
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton est révoqué QUAN
+         ↳ AssertionError: expected null to be 'échec forcé : membre' // Object.is equality
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A6 — la révocation du jeton échoue : la session du membre est FERMÉE, les co
+         ↳ AssertionError: expected null to be 'échec forcé : jeton' // Object.is equality
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est la PREMIÈRE erre
+         ↳ AssertionError: expected null to be 'échec forcé : membre' // Object.is equality
+      FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > sans session de membre, la révocation du jeton échoue : les cookies s'effacent, l
+         ↳ AssertionError: expected null to be 'échec forcé : jeton' // Object.is equality
+   [int-logout] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de la session : 500 ; les D
+         ↳ AssertionError: la déconnexion dit qu'elle a échoué: expected 200 to be 500 // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE a
+         ↳ AssertionError: expected 200 to be 500 // Object.is equality
+■ A-9. ⛔ MD-A10 — une session DÉJÀ terminée est réécrite (sa date, une seconde ligne)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · ROUGE — passés 3 · en échec 1
+      FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin `LOGOUT` de la session d
+         ↳ AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'ended_at IS NULL'
+   [int-logout] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A10, MD-A17 — « Quitter ce
+         ↳ AssertionError: la date de fin est celle de K-16: expected '2026-12-05T21:05:25.623Z' to be '2026-12-05T21:05:25.612Z' // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hor
+         ↳ AssertionError: deux déconnexions simultanées ne font pas deux lignes: expected [ …(2) ] to have a length of 1 but got 2
+■ A-10. ⛔ MD-A9 — une session INACTIVE (morte) est réécrite `LOGOUT`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · ROUGE — passés 3 · en échec 1
+      FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin `LOGOUT` de la session d
+         ↳ AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'last_activity_at > now() - make_inter…'
+   [int-logout] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — INACTIVE au-delà de l
+         ↳ AssertionError: la déconnexion ne réécrit pas une session morte d'inactivité: expected 2026-12-05T21:05:36.194Z to be null
+■ A-11. ⛔ MD-A9 — une session au PLAFOND (morte) est réécrite `LOGOUT`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · ROUGE — passés 3 · en échec 1
+      FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin `LOGOUT` de la session d
+         ↳ AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'expires_at > now()'
+   [int-logout] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — au PLAFOND : `ended_a
+         ↳ AssertionError: expected 2026-12-05T21:05:47.626Z to be null
+■ A-12. ⛔ MD-A7 — une fin SANS trace : la ligne `staff.logout` n'est plus écrite
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · ROUGE — passés 1 · en échec 3
+      FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7, MD-A8 — une session terminée : UNE ligne `staff
+         ↳ AssertionError: expected [] to deeply equal [ { data: { …(7) } } ]
+      FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A9, MD-A10, MD-A11 — AUCUNE session vivante ne répo
+         ↳ AssertionError: expected { ended: true } to deeply equal { ended: false }
+      FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7 — un journal qui ÉCHOUE fait échouer la fermetur
+         ↳ AssertionError: expected 'aboutie' to be 'échec forcé du journal' // Object.is equality
+   [int-logout] code 1 · ROUGE — passés 11 · en échec 3
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVAN
+         ↳ AssertionError: expected [] to deeply equal [ { action: 'staff.logout', …(7) } ]
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE a
+         ↳ AssertionError: expected 200 to be 500 // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hor
+         ↳ AssertionError: deux déconnexions simultanées ne font pas deux lignes: expected [] to have a length of 1 but got +0
+■ A-13. ⛔ MD-A8 — la ligne porte le MAUVAIS acteur (le membre à la place du compte de la salle)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · ROUGE — passés 3 · en échec 1
+      FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7, MD-A8 — une session terminée : UNE ligne `staff
+         ↳ AssertionError: expected [ { data: { …(7) } } ] to deeply equal [ { data: { …(7) } } ]
+   [int-logout] code 1 · ROUGE — passés 10 · en échec 4
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVAN
+         ↳ AssertionError: {"statusCode":500,"message":"Internal server error","path":"/api/v1/auth/logout","timestamp":"2026-12-05T21:06:07.230Z"}: expected 500
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A13, MD-A15 — LE CHEM
+         ↳ AssertionError: expected 500 to be 200 // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 — D11 : la session du MÊ
+         ↳ AssertionError: expected 500 to be 200 // Object.is equality
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hor
+         ↳ AssertionError: expected [ 500, 500 ] to deeply equal [ 200, 200 ]
+■ A-14. ⛔ MD-A12 — D11 : TOUTES les sessions du membre se ferment (celle d'un autre poste comprise)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 — D11 : la session du MÊ
+         ↳ AssertionError: la session de l'autre poste est ouverte: expected 2026-12-05T21:06:16.551Z to be null
+■ A-15. ⛔ S-395 — un membre NON actif : sa session est réécrite `LOGOUT`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · ROUGE — passés 3 · en échec 1
+      FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin `LOGOUT` de la session d
+         ↳ AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'status = \'ACTIVE\''
+■ B-1. ⛔ MD-B1 — la rotation ne ferme AUCUNE session
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 8 · en échec 6
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ AssertionError: expected { Object (outcome, cleared, ...) } to deeply equal { Object (outcome, cleared, ...) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux sal
+         ↳ AssertionError: une session VIVANTE est terminée par la rotation: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation
+         ↳ AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > ⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au milieu : la base REFUSE la f
+         ↳ AssertionError: la rotation dit qu'elle a échoué: expected 'aboutie' to be 'refusée' // Object.is equality
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encor
+         ↳ AssertionError: la session ouverte pendant la rotation, validée avant la fin des sessions, est terminée: expected { ended: false, reason: null } to de
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected { liveSessions: +0, …(1) } to deeply equal { membersWithPinState: 6, …(1) }
+   [rotation] code 1 · ROUGE — passés 14 · en échec 6
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, terminer les sessions, j
+         ↳ AssertionError: expected { Object (outcome, cleared, ...) } to deeply equal { Object (outcome, cleared, ...) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected { nom: 'audit', …(1) } to deeply equal { nom: 'audit', …(1) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (u
+         ↳ AssertionError: expected [ 'begin', 'updateMany', 'commit' ] to deeply equal [ 'begin', 'updateMany', …(2) ]
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instruction termine les sessi
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : l
+         ↳ AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B5 — une fin de session REFUSÉE (une rotation interro
+         ↳ AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3, …(1) }" instead of rejecting
+■ B-2. ⛔ MD-B2 — la rotation écrit une raison EXISTANTE (`LOGOUT`) : le journal ment
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · ROUGE — passés 36 · en échec 1
+      FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME aucun appareil ; ⛔ rang 71 (D369, (B)) — il termin
+         ↳ AssertionError: aucune raison EXISTANTE n'est écrite par la rotation: expected true to be false // Object.is equality
+   [int-rotation] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux sal
+         ↳ AssertionError: une session VIVANTE est terminée par la rotation: expected { ended: true, reason: 'LOGOUT' } to deeply equal { ended: true, …(1) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encor
+         ↳ AssertionError: la session ouverte pendant la rotation, validée avant la fin des sessions, est terminée: expected { ended: true, reason: 'LOGOUT' } to
+   [rotation] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instruction termine les sessi
+         ↳ AssertionError: expected 'UPDATE pro_staff_sessions AS rs SET e…' to contain 'SET ended_at = now(), end_reason = ?:…'
+■ B-3. ⛔ MD-B4 — la rotation ferme aussi les sessions MORTES d'inactivité (la condition d'inactivité tombe de la fin)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 10 · en échec 4
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ AssertionError: expected { Object (outcome, cleared, ...) } to deeply equal { Object (outcome, cleared, ...) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux sal
+         ↳ AssertionError: une session morte ou terminée garde son état: expected { ended: true, …(1) } to deeply equal { ended: false, reason: null }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation
+         ↳ AssertionError: expected { outcome: 'ROTATED', …(2) } to deeply equal { outcome: 'ROTATED', …(2) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected { liveSessions: 5, …(1) } to deeply equal { membersWithPinState: 6, …(1) }
+   [rotation] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instruction termine les sessi
+         ↳ AssertionError: expected 'UPDATE pro_staff_sessions AS rs SET e…' to contain 'last_activity_at > now() - make_inter…'
+■ B-4. ⛔ MD-B6 — le `--dry-run` compte AUTRE CHOSE que ce que la rotation ferme (la condition d'inactivité tombe du comptage)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES 
+         ↳ AssertionError: expected { outcome: 'WOULD_ROTATE', …(2) } to deeply equal { outcome: 'WOULD_ROTATE', …(2) }
+   [rotation] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B6 — le comptage du `--dry-run` porte les MÊMES condi
+         ↳ AssertionError: last_activity_at > now() - make_interval(mins => ?::int): expected 'SELECT count(*)::int AS n FROM pro_st…' to contain 'last_activity_
+■ B-5. ⛔ MD-B8 — « rien à faire » ignore les sessions : des sessions vivantes sans état de PIN ne sont pas fermées par une rotation qui les voit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation
+         ↳ AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+   [rotation] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : l
+         ↳ AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+■ B-6. ⛔ MD-B5 — la fin des sessions est écrite HORS de la transaction : un journal ou un commit qui échoue la laisse derrière lui
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé,
+         ↳ AssertionError: rien n'a bougé : ni colonne, ni session, ni journal: expected { …(4) } to deeply equal { …(4) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite
+         ↳ AssertionError: une ligne écrite hors de la transaction survivrait : celle-ci n'existe pas: expected { …(4) } to deeply equal { …(4) }
+   [rotation] code 1 · ROUGE — passés 14 · en échec 6
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, terminer les sessions, j
+         ↳ AssertionError: expected { Object (outcome, cleared, ...) } to deeply equal { Object (outcome, cleared, ...) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected { nom: 'audit', …(1) } to deeply equal { nom: 'audit', …(1) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (u
+         ↳ AssertionError: expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ 'begin', 'updateMany', …(2) ]
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instruction termine les sessi
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : l
+         ↳ AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B5 — une fin de session REFUSÉE (une rotation interro
+         ↳ AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3, …(1) }" instead of rejecting
+■ B-7. ⛔ MD-B10 — la ligne de journal ne dit plus combien de sessions ont été fermées
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 11 · en échec 3
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ AssertionError: expected { action: 'staff.pin_rotate', …(7) } to deeply equal { action: 'staff.pin_rotate', …(7) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation
+         ↳ AssertionError: expected [ { liveSessions: +0, …(1) } ] to deeply equal [ { membersWithPinState: +0, …(1) } ]
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: expected { liveSessions: +0, …(1) } to deeply equal { membersWithPinState: 6, …(1) }
+   [rotation] code 1 · ROUGE — passés 17 · en échec 3
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le 
+         ↳ AssertionError: expected { nom: 'audit', …(1) } to deeply equal { nom: 'audit', …(1) }
+      FAIL  src/staff/staff-pin-rotation.spec.ts > pinRotationEntry — la ligne de journal, construite à UN endroit > la charge utile ne porte que des valeurs simples : des nombres, jamais un nom, un numéro,
+         ↳ AssertionError: expected '{"actorId":null,"actorRole":"SCRIPT",…' to be '{"actorId":null,"actorRole":"SCRIPT",…' // Object.is equality
+      FAIL  src/staff/staff-pin-rotation.spec.ts > pinRotationEntry — la ligne de journal, construite à UN endroit > un nombre qui n'est pas un entier positif ou nul LÈVE, et deux zéros aussi (une ligne san
+         ↳ AssertionError: expected { membersWithPinState: +0, …(1) } to deeply equal { membersWithPinState: +0, …(1) }
+■ B-8. ⛔ MD-B6 — le `--dry-run` FERME les sessions (il écrit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES 
+         ↳ AssertionError: expected { …(4) } to deeply equal { …(4) }
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE ba
+         ↳ AssertionError: aucun de ces appels n'a écrit: expected { …(4) } to deeply equal { …(4) }
+   [rotation] code 1 · ROUGE — passés 18 · en échec 2
+      FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE (les membres ET les sessions vivantes), il n'écrit 
+         ↳ AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B6 — le comptage du `--dry-run` porte les MÊMES condi
+         ↳ AssertionError: expected [] to have a length of 1 but got +0
+■ B-9. ⛔ MD-B15 — le type PARTAGÉ diverge de la base (la valeur renommée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-schema] code 1 · ROUGE — passés 20 · en échec 1
+      FAIL  test/int/staff-schema.int-spec.ts > la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > trois tables, trois énumérations, la colonne du drapeau, la co
+         ↳ AssertionError: le type partagé `StaffSessionEndReason` = l'énumération de la base: expected 'IDLE,LOGOUT,DISABLED,PASSWORD_CHANGED…' to be 'IDLE,LOGO
+   [int-rotation] code 1 · ROUGE — passés 6 · en échec 8
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux sal
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B7 (rang 71) — une rotation SANS MEMBRE : `NOTHING`, aucune ligne de jour
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encor
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien forma
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ 
+         ↳ PrismaClientKnownRequestError:
+   [rotation] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instruction termine les sessi
+         ↳ AssertionError: expected [ 'SECRET_ROTATED', 10 ] to deeply equal [ 'PIN_SECRET_ROTATED', 10 ]
+■ B-10. ⛔ MD-B13, MD-B14 — la MIGRATION ajoute une autre valeur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-migration] code 1 · ROUGE — passés 32 · en échec 2
+      FAIL  test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > ⛔ MD-B14 — la migration pass
+         ↳ AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      FAIL  test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > ⛔ MD-B13 — après la migratio
+         ↳ error: invalid input value for enum "StaffSessionEndReason": "PIN_SECRET_ROTATED"
+   [int-schema] code 1 · ROUGE — passés 20 · en échec 1
+      FAIL  test/int/staff-schema.int-spec.ts > la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > trois tables, trois énumérations, la colonne du drapeau, la co
+         ↳ AssertionError: expected [ { t: 'StaffRole', …(1) }, …(2) ] to deeply equal [ { t: 'StaffRole', …(1) }, …(2) ]
+   [int-rotation] code 1 · ROUGE — passés 5 · en échec 9
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux sal
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B7 (rang 71) — une rotation SANS MEMBRE : `NOTHING`, aucune ligne de jour
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de j
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encor
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien forma
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ 
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: Base visée : localhost:5432/zwadj_test
+■ B-11. ⛔ MD-B16 — l'enveloppe ne dit plus combien de sessions elle a fermées
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout
+         ↳ AssertionError: le script dit combien de sessions il a fermées (rang 71): expected 'Base visée : localhost:5432/zwadj_tes…' to match /et 4 session\(s\
+■ B-12. ⛔ S-399, MD-B12 — le module de rotation se met à NOMMER les appareils
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · ROUGE — passés 36 · en échec 1
+      FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME aucun appareil ; ⛔ rang 71 (D369, (B)) — il termin
+         ↳ AssertionError: aucun appareil n'est nommé: expected true to be false // Object.is equality
+■ C-1. ⛔ MD-C1 à MD-C4 — la boîte du menu ne se ferme PLUS au verrou (ni au rendu, ni par l'état)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 8 · en échec 3
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) :
+         ↳ AssertionError: expected <div …(4)>…(2)</div> to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-2 ⛔ MD-C2 — le REFUS de session (401 d'un appel protégé
+         ↳ AssertionError: expected <div …(4)>…(2)</div> to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-4 ⛔ MD-C4, S-401 — la boîte MONTRE un PIN rendu par K-1
+         ↳ AssertionError: expected <div …(4)>…(2)</div> to be null
+■ C-2. ⛔ MD-C1 — la boîte n'est fermée qu'AU RENDU : son état reste ouvert, elle REVIENT au même membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) :
+         ↳ AssertionError: expected <div …(4)>…(2)</div> to be null
+■ D-1. ⛔ MD-D1, MD-D4 — le temporaire n'est plus EFFACÉ au verrou : il revient au même responsable
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 8 · en échec 3
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le 
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le te
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant C
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+■ D-2. ⛔ MD-D2, MD-D4 — la carte ne dit plus au portillon qu'un temporaire est à l'écran : aucune phrase au retour
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 7 · en échec 4
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le 
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le te
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant C
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+■ D-3. ⛔ MD-D6 — un temporaire NOTÉ n'est pas retiré de l'écran pour le portillon : une phrase sans objet au retour
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-5 ⛔ MD-D6 — le temporaire NOTÉ (« Je l'ai not
+         ↳ AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+■ D-4. ⛔ MD-D7 — quitter la page laisse la marque « à l'écran » : un verrou pendant l'absence pose une phrase sans objet
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-6 MD-D7 — quitter la page pendant que le temp
+         ↳ AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+■ D-5. ⛔ MD-D8 — la phrase ne part plus au geste suivant confirmé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 0 · VERT — passés 11 · en échec 0
+■ D-6. ⛔ MD-D4 — la carte n'affiche plus la phrase
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 7 · en échec 4
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le 
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le te
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant C
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+■ D-7. ⛔ MD-D1 à MD-D3 — le portillon ne pose plus la marque quand l'application se couvre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 7 · en échec 4
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le 
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le te
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant C
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+   [unnoted] code 1 · ROUGE — passés 5 · en échec 6
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-1 ⛔ MD-D2 — « Verrouiller » : la marque porte le 
+         ↳ AssertionError: expected null to deeply equal { …(2) }
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-2 ⛔ MD-D3 — le REFUS de session (401) : la même m
+         ↳ AssertionError: expected null to deeply equal { …(2) }
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-3 ⛔ MD-D1 — l'INACTIVITÉ lue par K-17 (plus perso
+         ↳ AssertionError: expected null to deeply equal { …(2) }
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-4 — une PANNE de K-17 (l'application masquée sous
+         ↳ AssertionError: expected null to deeply equal { …(2) }
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-6 ⛔ MD-D9 — la marque ne porte qu'un IDENTIFIANT 
+         ↳ AssertionError: expected null to deeply equal [ 'managerId', 'memberName' ]
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-7 ⛔ MD-D4 — le MÊME responsable revient (par le PIN) : la marque reste, pour lui
+         ↳ AssertionError: expected null to deeply equal { …(2) }
+■ D-8. ⛔ MD-D5 — un AUTRE membre identifié n'efface plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-4 ⛔ MD-D5 — un AUTRE responsable déverrouille
+         ↳ AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+   [unnoted] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-8 ⛔ MD-D5 — un AUTRE membre prend le poste : la marque est EFFACÉE, et ne revient pas au premier responsable
+         ↳ AssertionError: expected { …(2) } to be null
+■ D-9. ⛔ MD-D8 — « la phrase a servi » n'efface plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 0 · VERT — passés 11 · en échec 0
+   [unnoted] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-9 ⛔ MD-D8 — la phrase a servi (le geste suivant confirmé) : la marque est effacée
+         ↳ AssertionError: expected { …(2) } to be null
+■ D-10. — la couche ÉTEINTE n'efface plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [unnoted] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-10 — un AUTRE compte, ou la couche ÉTEINTE : on repart de rien
+         ↳ AssertionError: expected { …(2) } to be null
+■ D-11. ⛔ MD-D4 — le fournisseur n'expose plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 7 · en échec 4
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le 
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le te
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant C
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+■ D-12. ⛔ MD-D2 — le fournisseur ne transmet plus « un temporaire est à l'écran »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 7 · en échec 4
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le 
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le te
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+      FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant C
+         ↳ AssertionError: la phrase « non noté »: expected null not to be null
+   [unnoted] code 0 · VERT — passés 11 · en échec 0
+■ X-1. ⛔ (navigateur) ME-15 rouverte : la déconnexion du compte ne ferme plus la session du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r71] code 1 · ROUGE — ok 3 · x 1
+■ X-2. ⛔ (navigateur) la boîte du menu reste au-dessus de l'écran de verrouillage
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r71] code 1 · ROUGE — ok 3 · x 1
+■ X-3. ⛔ (navigateur) la carte ne dit plus « non noté » au même responsable
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r71] code 1 · ROUGE — ok 2 · x 2
+■ X-4. ⛔ (navigateur) le temporaire n'est plus effacé au verrou par l'inactivité : il revient au même responsable
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r71] code 1 · ROUGE — ok 3 · x 1
+  empreintes : 11 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 45 cible(s) jouée(s) sur 45, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+code 0
