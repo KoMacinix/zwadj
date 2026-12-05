@@ -1,0 +1,15 @@
+-- Rang 71 (D369, L36-3c, (B)) — UNE VALEUR DE PLUS À `StaffSessionEndReason` : `PIN_SECRET_ROTATED`, la fin qu'écrit la rotation du secret du PIN (`pnpm --filter @zwadj/api run staff:rotate-pins`).
+--
+-- Arbitrages de Ko : D358, 1 c — « la rotation du secret ferme toutes les sessions du personnel » ; 1 d (réponse à LA-13) — « UNE VALEUR DE PLUS à l'énumération, migration autorisée (DR8) — mais dans le lot
+-- L36-3c ». Motif : « un journal qui ment est pire qu'une migration d'une ligne ». Aucune des cinq valeurs existantes (IDLE, LOGOUT, DISABLED, PASSWORD_CHANGED, PIN_LOCKED) ne dit « rotation » : en réemployer une ferait
+-- mentir le journal des sessions.
+--
+-- ⚠ LE NOM (S-398, à ratifier) : la seule rotation de secret qui existe est celle du secret du PIN (`STAFF_PIN_HMAC_SECRET`) ; « SECRET_ROTATED » seul se confondrait demain avec la rotation d'un autre secret (jetons,
+-- cookies). Le préfixe suit `PIN_LOCKED`, déjà au type.
+-- ⚠ EN QUEUE, comme dans `schema.prisma` : l'ordre d'une énumération PostgreSQL porte les comparaisons et les `ORDER BY` (précédent : `20260821000000_quote_status_cancelled`) ; `staff-schema.int-spec.ts` confronte
+-- l'énumération de la base, dans l'ordre, au type partagé `StaffSessionEndReason` (`@zwadj/types`).
+-- ⚠ `ALTER TYPE … ADD VALUE` s'exécute dans une transaction depuis PostgreSQL 12, à une condition : la valeur neuve ne peut pas être UTILISÉE avant le commit. Cette migration ne fait donc QUE l'ajouter — aucun
+-- `UPDATE`, aucune donnée réécrite, aucune autre colonne (consigne du rang 71, R-3) : aucune ligne ne peut porter une valeur qui n'existait pas.
+-- ⚠ Une base SANS cette migration refuse la rotation (« invalid input value for enum ») sans rien écrire — la rotation est une seule transaction. La migration s'applique sur la base de développement de Ko par Ko
+-- lui-même, en tête de ses scénarios (`docs/preuves/D369/scenarios-ko.md`, précédent NB-5 de D335). `migration-non-empty.int-spec.ts` la mesure sur une base NON VIDE (D123).
+ALTER TYPE "StaffSessionEndReason" ADD VALUE IF NOT EXISTS 'PIN_SECRET_ROTATED';

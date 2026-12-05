@@ -6,6 +6,8 @@ import { AuthEmailsService } from "./auth-emails.service";
 import { AuthService } from "./auth.service";
 import { GoogleAuthLibraryVerifier } from "./google-verifier";
 import { GOOGLE_TOKEN_VERIFIER } from "./google.types";
+import { PrismaStaffStore } from "../staff/staff-store.prisma";
+import { STAFF_ACCOUNT_LOGOUT } from "../staff/staff-store.types";
 import { JwtAuthGuard } from "./jwt-auth.guard";
 import { PasswordService } from "./password.service";
 import { RolesGuard } from "./roles.guard";
@@ -39,7 +41,10 @@ import { TokenService } from "./token.service";
     // Lot 8 : port → adapter réel google-auth-library. Les tests d'intégration
     // substituent une table idToken → payload via overrideProvider (patron
     // EMAIL_SENDER) — Google n'est jamais joint depuis la suite de tests.
-    { provide: GOOGLE_TOKEN_VERIFIER, useClass: GoogleAuthLibraryVerifier }
+    { provide: GOOGLE_TOKEN_VERIFIER, useClass: GoogleAuthLibraryVerifier },
+    // ⛔ Rang 71 (D369, L36-3c, (A), S-397) — la déconnexion du COMPTE ferme la session de membre que le navigateur présente (ME-15). Le port étroit est implémenté par la classe d'adaptateur EXISTANTE du personnel :
+    // le SQL des sessions reste dans UN fichier (`staff-store.prisma.ts`), et `AuthModule` n'importe pas `StaffModule` (qui l'importe déjà : un cycle). Sa seule dépendance, `PrismaService`, est globale.
+    { provide: STAFF_ACCOUNT_LOGOUT, useClass: PrismaStaffStore }
   ],
   // JwtModule exporté : les APP_GUARD déclarés dans app.module (contexte racine)
   // doivent pouvoir résoudre JwtService.

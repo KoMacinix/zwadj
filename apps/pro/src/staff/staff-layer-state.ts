@@ -14,7 +14,8 @@
 // « Verrouillé » n'est PAS un état de plus : c'est `entry` après avoir été `active` (`shown`) — l'application reste alors MONTÉE, masquée et inerte (S-311).
 //
 // ── Ce qui n'est PAS ici ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-// Le secret rendu par la connexion (le PIN) : aucun état, aucun événement ne le porte (ME-1). `adopt` ne reçoit que le MEMBRE.
+// Le secret rendu par la connexion (le PIN) : aucun état, aucun événement ne le porte (ME-1). `adopt` ne reçoit que le MEMBRE. ⛔ Rang 71 (D369, (D)) : ni le mot de passe temporaire d'un membre — seulement son NOM, le temps
+// qu'il est à l'écran de la carte des membres, pour que le portillon sache, quand l'application se COUVRE, qu'il n'a pas été noté (S-402).
 import type { StaffKnownMemberDTO, StaffMemberDTO, StaffRole, StaffSessionStateDTO } from "@zwadj/types";
 
 /**
@@ -43,6 +44,16 @@ export interface StaffLayerState {
   shown: boolean;
   /** Un verrou voulu (« Verrouiller ») : aucune lecture ne rend l'accès sans identification. */
   sticky: boolean;
+  /**
+   * Rang 71 (D369, (D), S-402) — le NOM du membre dont le mot de passe temporaire est À L'ÉCRAN dans la carte des membres, ou `null`. JAMAIS le secret : il vit dans l'état LOCAL de la carte (ME-1) ; ce nom seul dit
+   * qu'un temporaire est affiché.
+   */
+  temporaryOnScreen: string | null;
+  /**
+   * Rang 71 (D369, (D), S-402) — un temporaire était à l'écran quand l'application s'est COUVERTE (verrou, inactivité, refus de session, panne de lecture, un autre membre vu ailleurs) : le responsable qui le regardait et
+   * le NOM du membre. La carte le DIT à ce responsable quand il revient ; un AUTRE membre qui prend le poste l'efface ; la couche éteinte ou un autre compte repartent de rien.
+   */
+  unnotedTemporary: { managerId: string; memberName: string } | null;
 }
 
 export type StaffLayerEvent =
@@ -56,10 +67,26 @@ export type StaffLayerEvent =
   /** Un appel protégé a rendu 401 `STAFF_SESSION_REQUIRED` (S-296). */
   | { type: "refused" }
   /** Le geste voulu « Verrouiller » (P8). */
-  | { type: "lock" };
+  | { type: "lock" }
+  /** Rang 71 (D369, (D)) — la carte des membres montre un mot de passe temporaire : le NOM du membre (jamais le secret) ; `null` à l'acquittement ou au démontage. */
+  | { type: "temporary-shown"; memberName: string | null }
+  /** Rang 71 (D369, (D)) — la phrase « non noté » a servi : le geste suivant confirmé de la carte l'efface. */
+  | { type: "unnoted-dismissed" };
 
 export function initialStaffState(ownerId: string | null = null): StaffLayerState {
-  return { ownerId, phase: ownerId === null ? "idle" : "loading", member: null, knownMembers: [], lastMemberId: null, lastRole: null, epoch: 0, shown: false, sticky: false };
+  return {
+    ownerId,
+    phase: ownerId === null ? "idle" : "loading",
+    member: null,
+    knownMembers: [],
+    lastMemberId: null,
+    lastRole: null,
+    epoch: 0,
+    shown: false,
+    sticky: false,
+    temporaryOnScreen: null,
+    unnotedTemporary: null
+  };
 }
 
 /** La garde est OUVERTE : l'application se montre (couche éteinte, ou un membre actif). Aucune autre phase ne l'ouvre — surtout pas « inconnu ». */
@@ -108,6 +135,11 @@ function sameKnownMembers(a: StaffKnownMemberDTO[], b: StaffKnownMemberDTO[]): b
   return a.length === b.length && a.every((m, i) => m.id === b[i]?.id && m.accountName === b[i]?.accountName && m.role === b[i]?.role);
 }
 
+function sameUnnoted(a: StaffLayerState["unnotedTemporary"], b: StaffLayerState["unnotedTemporary"]): boolean {
+  if (a === b) return true;
+  return a !== null && b !== null && a.managerId === b.managerId && a.memberName === b.memberName;
+}
+
 /** Deux états qui disent la MÊME chose : l'interrogation toutes les 30 s ne doit pas re-rendre la coquille quand rien n'a changé (LB-15). */
 function sameState(a: StaffLayerState, b: StaffLayerState): boolean {
   return (
@@ -119,18 +151,41 @@ function sameState(a: StaffLayerState, b: StaffLayerState): boolean {
     a.lastRole === b.lastRole &&
     a.epoch === b.epoch &&
     a.shown === b.shown &&
-    a.sticky === b.sticky
+    a.sticky === b.sticky &&
+    a.temporaryOnScreen === b.temporaryOnScreen &&
+    sameUnnoted(a.unnotedTemporary, b.unnotedTemporary)
   );
 }
 
 /** Une LECTURE qui n'apporte rien rend le MÊME état (rang 62, LB-15) : React ne re-rend rien. Toute autre transition est celle de `reduceStaffLayer`, inchangée. */
 export function staffLayerReducer(state: StaffLayerState, event: StaffLayerEvent): StaffLayerState {
-  const next = reduceStaffLayer(state, event);
+  const next = suivreLeTemporaire(reduceStaffLayer(state, event));
   return event.type === "read" && sameState(state, next) ? state : next;
+}
+
+/**
+ * ⛔ Rang 71 (D369, (D), S-402) — LE TEMPORAIRE NON NOTÉ, une règle pour toutes les transitions (appliquée APRÈS chacune) :
+ *   · l'application se COUVRE (toute phase autre qu'« active ») pendant qu'un temporaire est à l'écran : il n'a pas été noté — la marque garde le responsable et le NOM du membre ; le secret, lui, quitte la page avec
+ *     la carte (elle ne le rend que couche active, et l'efface au verrou) ;
+ *   · un AUTRE membre est identifié : la marque est effacée (elle appartient au responsable qui regardait le temporaire) ;
+ *   · la couche éteinte : rien ne reste.
+ * Rend le MÊME objet quand rien ne change (LB-15).
+ */
+function suivreLeTemporaire(state: StaffLayerState): StaffLayerState {
+  if (state.phase === "off" && (state.temporaryOnScreen !== null || state.unnotedTemporary !== null)) return { ...state, temporaryOnScreen: null, unnotedTemporary: null };
+  if (state.temporaryOnScreen !== null && state.phase !== "active" && state.lastMemberId !== null) {
+    return { ...state, temporaryOnScreen: null, unnotedTemporary: { managerId: state.lastMemberId, memberName: state.temporaryOnScreen } };
+  }
+  if (state.unnotedTemporary !== null && state.member !== null && state.member.id !== state.unnotedTemporary.managerId) return { ...state, unnotedTemporary: null };
+  return state;
 }
 
 function reduceStaffLayer(state: StaffLayerState, event: StaffLayerEvent): StaffLayerState {
   switch (event.type) {
+    case "temporary-shown":
+      return state.temporaryOnScreen === event.memberName ? state : { ...state, temporaryOnScreen: event.memberName };
+    case "unnoted-dismissed":
+      return state.unnotedTemporary === null ? state : { ...state, unnotedTemporary: null };
     case "owner":
       return event.ownerId === state.ownerId ? state : initialStaffState(event.ownerId);
     case "retry":

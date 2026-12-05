@@ -14,7 +14,7 @@
 // place à un ROND À INITIALES ouvrant un menu. « Ajouter une salle » y est
 // DÉPLACÉ depuis la page liste — il n'existe plus qu'ici, sinon il y aurait
 // deux chemins pour la même action.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { AccountMenu, ThemeToggle, ZwadjLogo, type AccountMenuItem } from "@zwadj/ui";
@@ -33,6 +33,13 @@ export function ProHeader() {
   const staff = useStaffLayer();
   const can = useStaffAccess();
   const [passwordOpen, setPasswordOpen] = useState(false);
+  // ⛔ Rang 71 (D369, L36-3c, (C), S-387, S-401) — la boîte du MENU se FERME au verrou, comme celles de la carte des membres : c'est un portail dans `document.body`, hors du conteneur que le portillon masque — ouverte,
+  // elle resterait au-dessus de l'écran de verrouillage (LA-6 de D368, mesuré). La condition est AU RENDU (aucune image de la boîte sous le verrou) ET l'état repart à faux (elle ne revient pas au même membre). Un PIN
+  // que K-18 venait d'y rendre part avec elle (S-401).
+  const sessionActive = staff.phase === "active";
+  useEffect(() => {
+    if (!sessionActive) setPasswordOpen(false);
+  }, [sessionActive]);
 
   // Rang 61 (D359, L36-4a, P8, S-303, S-305) — COUCHE ÉTEINTE, le menu est CELUI D'AUJOURD'HUI. Couche active : « Se déconnecter » devient « Quitter ce poste » (K-16 d'abord, puis le compte commun, ME-15),
   // et « Changer mon mot de passe » et « Verrouiller » s'ajoutent.
@@ -76,7 +83,7 @@ export function ProHeader() {
       </div>
       </header>
       <ProNav />
-      <StaffPasswordDialog open={passwordOpen} onClose={() => setPasswordOpen(false)} />
+      <StaffPasswordDialog open={passwordOpen && sessionActive} onClose={() => setPasswordOpen(false)} />
     </>
   );
 }

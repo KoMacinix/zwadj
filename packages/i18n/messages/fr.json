@@ -787,7 +787,8 @@
         "disableCta": "Désactiver définitivement",
         "secretTitle": "Mot de passe temporaire de « {name} »",
         "secretSend": "Zwadj ne l'envoie à personne : transmettez-le vous-même.",
-        "secretExpiry": "Il expire le {date}."
+        "secretExpiry": "Il expire le {date}.",
+        "secretLost": "Le mot de passe temporaire de « {name} » n'a pas été noté avant le verrouillage : il n'est plus affiché. Réinitialisez le mot de passe de ce membre pour en recevoir un nouveau."
       }
     },
     "errors": {

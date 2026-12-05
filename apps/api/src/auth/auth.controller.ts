@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Req, Res } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Req, Res } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import {
   ApiBearerAuth,
@@ -39,19 +39,26 @@ import {
 } from "@zwadj/types";
 import type { CookieOptions, Request, Response } from "express";
 import { ZodValidationPipe } from "../common/pipes/zod-validation.pipe";
+import { STAFF_SESSION_COOKIE, readSessionCookie, staffSessionCookieOptions } from "../staff/staff-cookies";
 import { StaffExempt } from "../staff/staff-decorators";
+import { STAFF_ACCOUNT_LOGOUT, type StaffAccountLogoutStore } from "../staff/staff-store.types";
+import { logoutAccount } from "./account-logout";
 import { AUTH } from "./auth.constants";
 import { CurrentUser, Public } from "./auth.decorators";
 import { AUTH_THROTTLE } from "./auth.throttle";
 import { AuthService } from "./auth.service";
 import type { AuthenticatedUser } from "./auth.types";
+import { TokenService } from "./token.service";
 
 @ApiTags("auth")
 @Controller("auth")
 export class AuthController {
   constructor(
     private readonly auth: AuthService,
-    private readonly config: ConfigService
+    private readonly config: ConfigService,
+    // Rang 71 (D369, L36-3c, (A)) — le haché du jeton de session du membre (MP-11 : le magasin ne voit jamais un cookie) et le port de la fermeture (S-397).
+    private readonly tokens: TokenService,
+    @Inject(STAFF_ACCOUNT_LOGOUT) private readonly staffSessions: StaffAccountLogoutStore
   ) {}
 
   @Public()
@@ -191,13 +198,24 @@ export class AuthController {
   @Post("logout")
   @HttpCode(HttpStatus.OK)
   @Throttle({ default: AUTH_THROTTLE.logout })
-  @ApiOperation({ summary: "Déconnexion (D11) — idempotente, ne révoque que la session de CE navigateur" })
-  @ApiOkResponse({ description: "{ status: 'ok' } constant + effacement du cookie (même sans session valide)" })
+  @ApiOperation({ summary: "Déconnexion (D11) — idempotente, ne révoque que la session de CE navigateur (rang 71 : la session de membre qu'il présente comprise)" })
+  @ApiOkResponse({ description: "{ status: 'ok' } constant + effacement du cookie (même sans session valide) ; 500 si une fermeture a échoué, les cookies effacés quand même" })
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<LogoutResponse> {
-    await this.auth.logout(this.refreshCookieFrom(req));
-    // Effacement : mêmes attributs que la pose (express matche par name+path),
-    // sinon le navigateur garderait l'ancien cookie à côté du « vide ».
-    res.clearCookie(AUTH.REFRESH_COOKIE_NAME, this.clearCookieOptions());
+    // ⛔ Rang 71 (D369, L36-3c, (A), ME-15) — la session du MEMBRE que CE navigateur présente (`zwadj_ss`, chemin `/api/v1` : elle parvient à cette route) se ferme D'ABORD, le jeton de rafraîchissement ENSUITE ; les
+    // cookies s'effacent TOUJOURS, même après un échec, qui est relancé (S-394). L'ordre et ces règles vivent dans `account-logout.ts` (module pur) ; le magasin ne reçoit que le HACHÉ du jeton (MP-11).
+    const cookies = req.cookies as Record<string, unknown> | undefined;
+    const jetonDuMembre = readSessionCookie(cookies);
+    await logoutAccount({
+      endStaffSession: jetonDuMembre === undefined ? null : () => this.staffSessions.endSessionOnAccountLogout({ tokenHash: this.tokens.hash(jetonDuMembre) }),
+      revokeRefresh: () => this.auth.logout(this.refreshCookieFrom(req)),
+      clearCookies: () => {
+        // Effacement : mêmes attributs que la pose (express matche par name+path),
+        // sinon le navigateur garderait l'ancien cookie à côté du « vide ».
+        res.clearCookie(AUTH.REFRESH_COOKIE_NAME, this.clearCookieOptions());
+        // S-396 : le cookie du membre ne s'efface que s'il est PRÉSENTÉ — la réponse d'un compte CLIENT, ou d'une salle sans couche, ne change pas d'un en-tête. `Secure` suit le levier existant (MP-37).
+        if (cookies?.[STAFF_SESSION_COOKIE] !== undefined) res.clearCookie(STAFF_SESSION_COOKIE, staffSessionCookieOptions(this.config.getOrThrow<boolean>("AUTH_COOKIE_SECURE")));
+      }
+    });
     return { status: "ok" };
   }
 

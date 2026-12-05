@@ -7,8 +7,11 @@
 // ni l'adresse, ni l'historique, ni un stockage, ni un attribut ne le voient ; à « Je l'ai noté » ou au démontage il n'est plus nulle part. Zwadj ne l'envoie à personne (D325) : l'écran le dit.
 // ⛔ R-4 — un échec de geste reste près de SA ligne (`useRowFailures`, le patron de D367), effacé au geste suivant CONFIRMÉ sur elle (ouvrir puis annuler une boîte ne l'efface pas) ; un refus de capacité reste au
 // bandeau de la section (D362).
-// ⛔ S-298, LA-6 — sous le verrou, ce composant reste MONTÉ (masqué et inerte par le portillon) : ce que le Manager remplissait, ou le temporaire qu'il n'a pas noté, reviennent quand LUI se ré-identifie ; un autre
-// membre remonte l'application et ne trouve rien. Les boîtes, elles, sont des portails hors du conteneur masqué : elles se FERMENT au verrou. Aucun appel de membres sous le verrou ; la liste est relue à la réouverture.
+// ⛔ S-298, LA-6 — sous le verrou, ce composant reste MONTÉ (masqué et inerte par le portillon) : ce que le Manager remplissait revient quand LUI se ré-identifie ; un autre membre remonte l'application et ne trouve
+// rien. Les boîtes, elles, sont des portails hors du conteneur masqué : elles se FERMENT au verrou. Aucun appel de membres sous le verrou ; la liste est relue à la réouverture.
+// ⛔ Rang 71 (D369, L36-3c, (D), S-402 — S-386 remplacée) — LE TEMPORAIRE NE SURVIT PAS AU VERROU : sous le verrou la page est cachée, pas vidée (ME-3), et le mot de passe d'un AUTRE compte n'y attend pas. Il est
+// effacé dès que l'application se couvre (et l'écran du secret ne se rend que couche ACTIVE : aucune image sous le verrou) ; le portillon a gardé le NOM du membre, et la carte DIT au même responsable revenu que le
+// mot de passe n'a pas été noté et qu'il faut réinitialiser ; la phrase part au geste suivant confirmé.
 // ⚠ LIMITES ÉCRITES : quitter la page pendant que le temporaire est affiché le perd (le membre existe : réinitialiser) ; « masqué » n'est pas « effacé de la mémoire de la page » (ME-3) ; un membre désactivé ne se
 // réactive pas et son nom reste pris (Q1).
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -75,18 +78,27 @@ export function StaffMembersPanel({ ownId }: { ownId: string | null }) {
   /** Le temporaire, le temps de l'écran du secret — l'état LOCAL de ce composant, nulle part ailleurs (ME-1). */
   const [issued, setIssued] = useState<{ name: string; secret: IssuedSecret } | null>(null);
   const [passwordOpen, setPasswordOpen] = useState(false);
-  // un verrou referme les boîtes : elles sont hors du conteneur masqué
+  // un verrou referme les boîtes : elles sont hors du conteneur masqué ; ⛔ rang 71, (D) : et il EFFACE le temporaire (le portillon en a gardé le NOM)
   useEffect(() => {
     if (open) return;
+    setIssued(null);
     setPending(null);
     setPasswordOpen(false);
   }, [open]);
+
+  // ⛔ Rang 71 (D369, (D), S-402) — le portillon apprend qu'un temporaire est À L'ÉCRAN : le NOM du membre, jamais le secret (ME-1) ; `null` à l'acquittement et au démontage (quitter la page : comportement d'avant).
+  const { temporaryShown, dismissUnnoted } = layer;
+  useEffect(() => {
+    temporaryShown(issued === null ? null : issued.name);
+  }, [issued, temporaryShown]);
+  useEffect(() => () => temporaryShown(null), [temporaryShown]);
 
   // la boîte se ferme à la confirmation et les gestes de la ligne s'éteignent le temps du vol : un seul appel
   const run = async ({ kind, member }: Gesture) => {
     const { id } = member;
     setBusy((all) => new Set(all).add(id));
     setCapability(null);
+    dismissUnnoted();
     forget(id);
     try {
       if (kind === "disable") {
@@ -135,6 +147,7 @@ export function StaffMembersPanel({ ownId }: { ownId: string | null }) {
       return;
     }
     setFieldErrors({});
+    dismissUnnoted();
     createInFlight.current = true;
     setCreating(true);
     try {
@@ -154,7 +167,7 @@ export function StaffMembersPanel({ ownId }: { ownId: string | null }) {
     }
   };
 
-  if (issued !== null) {
+  if (issued !== null && open) {
     return (
       <div className="staff-temporary">
         <StaffSecretScreen
@@ -175,6 +188,11 @@ export function StaffMembersPanel({ ownId }: { ownId: string | null }) {
   return (
     <div className="staff-admin">
       <h3>{t("staff.ui.members.title")}</h3>
+      {open && layer.unnotedTemporary !== null ? (
+        <p className="alert alert-error" role="status">
+          {t("staff.ui.members.secretLost", { name: layer.unnotedTemporary })}
+        </p>
+      ) : null}
       {capability !== null ? (
         <p className="alert alert-error" role="alert">
           {say(capability)}

@@ -17,13 +17,18 @@ export type StaffRole = (typeof StaffRole)[keyof typeof StaffRole];
 export const StaffStatus = { ACTIVE: "ACTIVE", DISABLED: "DISABLED" } as const;
 export type StaffStatus = (typeof StaffStatus)[keyof typeof StaffStatus];
 
-/** Pourquoi une session du personnel s'est terminée. ⚠ Pas de valeur « plafond » : le schéma est ratifié (DR8), un plafond atteint se refuse par `expires_at` sans rien écrire. */
+/**
+ * Pourquoi une session du personnel s'est terminée. ⚠ Pas de valeur « plafond » : le schéma est ratifié (DR8), un plafond atteint se refuse par `expires_at` sans rien écrire.
+ * ⛔ Rang 71 (D369, L36-3c, (B)) — `PIN_SECRET_ROTATED` : la rotation du secret du PIN ferme toutes les sessions (Ko, D358 1 c) avec une valeur À ELLE (Ko, D358 1 d : « un journal qui ment est pire qu'une migration
+ * d'une ligne ») ; EN QUEUE, dans l'ordre de l'énumération de la base (migration `20261205100000_staff_session_pin_secret_rotated`) — `staff-schema.int-spec.ts` confronte les deux.
+ */
 export const StaffSessionEndReason = {
   IDLE: "IDLE",
   LOGOUT: "LOGOUT",
   DISABLED: "DISABLED",
   PASSWORD_CHANGED: "PASSWORD_CHANGED",
-  PIN_LOCKED: "PIN_LOCKED"
+  PIN_LOCKED: "PIN_LOCKED",
+  PIN_SECRET_ROTATED: "PIN_SECRET_ROTATED"
 } as const;
 export type StaffSessionEndReason = (typeof StaffSessionEndReason)[keyof typeof StaffSessionEndReason];
 

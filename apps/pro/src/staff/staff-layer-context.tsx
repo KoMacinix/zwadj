@@ -80,6 +80,15 @@ export interface StaffLayerValue {
   leave(): Promise<void>;
   /** Relit K-17 après une panne. */
   retry(): void;
+  /**
+   * Rang 71 (D369, (D), S-402) — le NOM du membre dont le mot de passe temporaire n'a pas été noté avant que l'application se couvre ; `null` sinon. La marque appartient au responsable qui le regardait : un autre membre
+   * identifié l'efface (`staff-layer-state.ts`). Jamais le secret.
+   */
+  unnotedTemporary: string | null;
+  /** Rang 71 (D369, (D)) — la carte des membres dit qu'un temporaire est À L'ÉCRAN : le NOM du membre, jamais le secret (ME-1) ; `null` à l'acquittement ou au démontage. Stable. */
+  temporaryShown(memberName: string | null): void;
+  /** Rang 71 (D369, (D)) — la phrase « non noté » a servi (le geste suivant confirmé de la carte). Stable. */
+  dismissUnnoted(): void;
 }
 
 const StaffLayerContext = createContext<StaffLayerValue | null>(null);
@@ -279,6 +288,10 @@ export function StaffLayerProvider({ children, client }: { children: React.React
     void read();
   }, [read]);
 
+  // Rang 71 (D369, (D), S-402) — la carte des membres dit au portillon qu'un temporaire est à l'écran (le NOM, jamais le secret), puis que la phrase a servi. Stables (`dispatch` l'est) : la carte s'en sert dans ses effets.
+  const temporaryShown = useCallback((memberName: string | null) => dispatch({ type: "temporary-shown", memberName }), []);
+  const dismissUnnoted = useCallback(() => dispatch({ type: "unnoted-dismissed" }), []);
+
   const value = useMemo<StaffLayerValue>(
     () => ({
       phase: state.phase,
@@ -299,9 +312,12 @@ export function StaffLayerProvider({ children, client }: { children: React.React
       adopt,
       lock,
       leave,
-      retry
+      retry,
+      unnotedTemporary: state.unnotedTemporary?.memberName ?? null,
+      temporaryShown,
+      dismissUnnoted
     }),
-    [state, login, changePassword, activate, pinLogin, adopt, lock, leave, retry]
+    [state, login, changePassword, activate, pinLogin, adopt, lock, leave, retry, temporaryShown, dismissUnnoted]
   );
 
   const membersApi = useMemo<StaffMembersApi>(

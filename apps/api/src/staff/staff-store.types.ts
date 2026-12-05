@@ -299,6 +299,26 @@ export interface StaffStore {
  */
 export type StaffGuardStore = Pick<StaffStore, "readLayer" | "touchSession">;
 
+// ── Rang 71 (D369, L36-3c, (A), ME-15) : la déconnexion du COMPTE de la salle ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+/**
+ * Le port de `POST /auth/logout` (Interface Segregation, comme `StaffGuardStore`) : fermer la session de MEMBRE que CE navigateur présente. Un port À PART de `StaffStore` — le module `auth` ne voit que cette méthode, et
+ * les doubles existants de `StaffStore` n'ont rien à apprendre. `AuthModule` le fournit avec la classe d'adaptateur existante (S-397) : aucun cycle de modules, UN fichier SQL pour les sessions.
+ */
+export const STAFF_ACCOUNT_LOGOUT = Symbol("STAFF_ACCOUNT_LOGOUT");
+
+export interface AccountLogoutInput {
+  /** Le HACHÉ du jeton de session présenté (MP-11 : le magasin ne voit jamais la valeur d'un cookie). */
+  tokenHash: string;
+}
+
+export interface StaffAccountLogoutStore {
+  /**
+   * La fin `LOGOUT` de la session présentée si elle est VIVANTE (les conditions du garde : non terminée, sous le plafond, sous l'inactivité, membre actif — S-395 : une session déjà morte n'est pas réécrite), et sa ligne
+   * `staff.logout` (S-393 : l'acteur est le compte de la salle du membre, lu en base) — UNE transaction. `ended` : la session s'est VRAIMENT terminée par cet appel.
+   */
+  endSessionOnAccountLogout(input: AccountLogoutInput): Promise<{ ended: boolean }>;
+}
+
 // ── L'audit : une charge utile FERMÉE (MP-33, MP-11) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 /**
  * Les seules lignes d'audit que la couche écrit. `after` ne porte QUE les champs listés — ni nom de compte, ni hachage, ni jeton, ni mot de passe, ni PIN (jamais). L'adaptateur n'a qu'UN site d'écriture

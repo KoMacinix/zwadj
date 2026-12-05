@@ -20,6 +20,7 @@ import { etatDuPin } from "./staff-account-state";
 import { disableVerdict } from "./staff-members-policy";
 import { SessionNotRefusedError, classifySessionRefusal, pickReusableDevice, type DeviceRow, type SessionProbe } from "./staff-session-policy";
 import type {
+  AccountLogoutInput,
   ActivateInput,
   ActivateResult,
   ChangePasswordInput,
@@ -45,6 +46,7 @@ import type {
   ResetMemberInput,
   ResetMemberResult,
   SessionTouchResult,
+  StaffAccountLogoutStore,
   StaffActor,
   StaffAuditEntry,
   StaffLayer,
@@ -154,7 +156,7 @@ class ActivationAbandonnee extends Error {
 }
 
 @Injectable()
-export class PrismaStaffStore implements StaffStore {
+export class PrismaStaffStore implements StaffStore, StaffAccountLogoutStore {
   constructor(private readonly prisma: PrismaService) {}
 
   // UNE lecture indexée (`user_id` est unique) : le profil du compte commun, sa salle et le drapeau. Pas de requête brute.
@@ -488,6 +490,29 @@ export class PrismaStaffStore implements StaffStore {
       if (fermees === 1) {
         await ecrireAudit(tx, input.actor, input.memberId, { action: "staff.logout", entityType: "staff_session", entityId: input.sessionId, after: { memberId: input.memberId } });
       }
+    });
+  }
+
+  // ⛔ Rang 71 (D369, L36-3c, (A), ME-15) — la déconnexion du COMPTE DE LA SALLE (`POST /auth/logout`, route PUBLIQUE : aucun Bearer) ferme la session de membre que CE navigateur présente. La fin `LOGOUT`, sous les
+  // MÊMES conditions qu'une session vivante pour le garde (S-395 : une session déjà morte que personne n'a touchée garde `ended_at` nul — lui écrire LOGOUT ferait mentir le journal, D358 1 d) ; le compte de la salle du
+  // membre est LU EN BASE (S-393) pour être l'acteur de la MÊME ligne `staff.logout` que K-16, écrite dans la MÊME transaction et SEULEMENT si la session s'est vraiment terminée (compte 1 : deux déconnexions ne font pas
+  // deux lignes, MD-A11). L'instruction ne verrouille que la session (L4) : aucun cycle avec l'ordre des verrous.
+  async endSessionOnAccountLogout(input: AccountLogoutInput): Promise<{ ended: boolean }> {
+    return this.prisma.$transaction(async (tx) => {
+      const fermees = await tx.$queryRaw<Array<{ sessionId: string; memberId: string; userId: string }>>`
+        UPDATE pro_staff_sessions AS sortie SET ended_at = now(), end_reason = 'LOGOUT'
+          FROM pro_staff_members AS membre JOIN pro_profiles AS salle ON salle.id = membre.pro_profile_id
+         WHERE sortie.token_hash = ${input.tokenHash}
+           AND membre.id = sortie.member_id
+           AND membre.status = 'ACTIVE'
+           AND sortie.ended_at IS NULL
+           AND sortie.expires_at > now()
+           AND sortie.last_activity_at > now() - make_interval(mins => ${STAFF_LIMITS.IDLE_TIMEOUT_MINUTES}::int)
+        RETURNING sortie.id::text AS "sessionId", membre.id::text AS "memberId", salle.user_id::text AS "userId"`;
+      const fermee = fermees[0];
+      if (fermee === undefined) return { ended: false };
+      await ecrireAudit(tx, { userId: fermee.userId, role: "PRO" }, fermee.memberId, { action: "staff.logout", entityType: "staff_session", entityId: fermee.sessionId, after: { memberId: fermee.memberId } });
+      return { ended: true };
     });
   }
 

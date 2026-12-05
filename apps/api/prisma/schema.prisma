@@ -1102,6 +1102,8 @@ enum StaffSessionEndReason {
   DISABLED
   PASSWORD_CHANGED
   PIN_LOCKED
+  // Rang 71 (D369, L36-3c, (B), S-398) — la fin écrite par la rotation du secret du PIN (`staff:rotate-pins`), EN QUEUE ; migration `20261205100000_staff_session_pin_secret_rotated` (l'autorité, D186).
+  PIN_SECRET_ROTATED
 }
 
 /// D341 (rang 44) — un MEMBRE du personnel d'une salle. Jamais supprimé : désactivé. Le nom de compte est unique PAR SALLE à la normalisation près (`accountNameKey`, `normalizeStaffAccountName`).
