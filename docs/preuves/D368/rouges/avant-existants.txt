@@ -1,0 +1,69 @@
+# D360 — pièce « D368 — rouges, avant-existants » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 69 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 7313 octets, sha256 01fb6825cff0d75dfd90856d3ba0dc0d766072a27e8f64a444c1a4811b8a729f.
+⛔ PIÈCE MASQUÉE — D368 — rouges, avant-existants. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6548 octets, sha256 3c417230d26a559ca2a1477c01ec30bd2589112b0439abf769a8b9033a8dd475. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D368 — avant — famille « existants » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/staff/staff-team-section.test.tsx src/venues/booking-requests-refusal.test.tsx src/venues/booking-requests-section.test.tsx src/staff/staff-access.test.ts src/staff/staff-source-guard.test.ts src/staff/staff-lock.test.tsx src/staff/staff-pin-screen.test.tsx src/staff/staff-entry-screen.test.tsx src/staff/staff-capabilities-screens.test.tsx
+# code de sortie : 0 ; durée : 11 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   8a135597eefb5297c3d7673d81f387b79a8e57bca8ee931c1af494b3227972b3  apps/pro/src/staff/staff-access.test.ts
+#   7ac1ab2267c0c7f283273113caa91629234d5d95af740b5b3c00911c25d58e0e  apps/pro/src/staff/staff-capabilities-screens.test.tsx
+#   6be8c545d3eaaa742016cdf44503186be45e03e702f25106282bc47d6faf9159  apps/pro/src/staff/staff-entry-screen.test.tsx
+#   7bd8fc9247a80f08a7f06b978be3493e8a2e03e9d48c3a3634bce00658e2d440  apps/pro/src/staff/staff-lock.test.tsx
+#   c91e9f38ee7cce191bfc5e4f1258339db8e6fbe44af52db0641f36814dde37a2  apps/pro/src/staff/staff-pin-screen.test.tsx
+#   e96d867eca15b72e8b86b374d03a191db4f47dfd6410e70348cdbf386fdd0606  apps/pro/src/staff/staff-source-guard.test.ts
+#   85ca672ae35960267d6889140a3b13ca02034224f6011a30bf45cd50cc7c727f  apps/pro/src/staff/staff-team-section.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   5f42cf8e4bebe4d19830ee2b9fcfb4b3d7541e318f0213571584ef33e4e40a96  apps/pro/src/test-support/staff-doubles.ts
+#   c675c0461d2eb7db05c2f4da460f02c48e140fc1ad5d940cecc1696218a34774  apps/pro/src/test-support/staff-harness.tsx
+#   bd8d7a5c3cf024c2c8d307ec4694c9adde359a898289d29c4731ed8a20f426ec  apps/pro/src/venues/booking-requests-refusal.test.tsx
+#   0f2215087655e731d91ffc4c46567ca13abee1f59b6f379f5bdd3c66b8222f60  apps/pro/src/venues/booking-requests-section.test.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/venues/booking-requests-refusal.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-capabilities-screens.test.tsx > ⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu > la navigation : quatre entrées, sans « Ma salle »
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | src/staff/staff-team-section.test.tsx > couche éteinte, e-mail vérifié — la porte (P1) > ⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-lock.test.tsx (18 tests) 1359ms
+ ✓ src/staff/staff-team-section.test.tsx (24 tests) 2224ms
+stdout | src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/booking-requests-refusal.test.tsx (18 tests) 3311ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-1 « Accepter » refusé (période bloquée) : le message reste près de la demande APRÈS la relecture  304ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-11 une demande qui QUITTE la liste emporte son message : revenue à une relecture suivante, elle revient sans  304ms
+   ✓ ⛔ Rang 69 (D367, LD-13) — le message d'un geste refusé reste près de la demande > R-15 sur « Demandes » : une demande partie vers « Réservations » (acceptée ailleurs), puis revenue (annulée), revient sans le message d'avant  315ms
+ ✓ src/staff/staff-capabilities-screens.test.tsx (30 tests) 4018ms
+   ✓ ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié > un AUTRE membre qui déverrouille donne SES entrées : l'employé puis le Manager voit « Ma salle »  304ms
+stdout | src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > demande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/staff/staff-pin-screen.test.tsx (20 tests) 1107ms
+ ✓ src/staff/staff-source-guard.test.ts (41 tests) 105ms
+ ✓ src/staff/staff-entry-screen.test.tsx (14 tests) 849ms
+ ✓ src/staff/staff-access.test.ts (7 tests) 6ms
+stdout | src/venues/booking-requests-section.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ src/venues/booking-requests-section.test.tsx (11 tests) 201ms
+
+ Test Files  9 passed (9)
+      Tests  183 passed (183)
+   Start at  21:54:47
+   Duration  9.61s (transform 1.45s, setup 1.46s, collect 10.22s, tests 13.18s, environment 7.55s, prepare 1.57s)
+

@@ -1,0 +1,3600 @@
+# D360 — pièce « D368 — rouges, avant-pro » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 3600 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 113590 octets, sha256 5095d33c7a52cd994581831f2b1f2403d1053e8eeb8596acdd599ebfab689a19.
+⛔ PIÈCE MASQUÉE — D368 — rouges, avant-pro. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 112829 octets, sha256 7e59851f9ad6487d73bb4e051f357f2768425f7540ac2f430868a167262d03e9. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D368 — avant — famille « pro » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/staff/staff-members-section.test.tsx src/staff/staff-members.test.ts src/staff/staff-members-source-guard.test.ts src/staff/staff-access-source-guard.test.ts
+# code de sortie : 1 ; durée : 39 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   24fd20f4284cd436e3c341d4bc01fa300a91d1dbc0c99c6fbb114fa549d421bf  apps/pro/src/staff/staff-access-source-guard.test.ts
+#   c53137a99e6c14dd95c3bdad4fbc507d116345662735358742720bfb23ffc9f5  apps/pro/src/staff/staff-members-section.test.tsx
+#   468b563cced507057d0c810ecb9a8431719b86a588740a2c2c5b5138124d5eac  apps/pro/src/staff/staff-members-source-guard.test.ts
+#   afe2abfbe334f3152accd506c2755d2c15c6e63ce2978b11f489f5fcf9790cae  apps/pro/src/staff/staff-members.test.ts
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   5f42cf8e4bebe4d19830ee2b9fcfb4b3d7541e318f0213571584ef33e4e40a96  apps/pro/src/test-support/staff-doubles.ts
+#   c675c0461d2eb7db05c2f4da460f02c48e140fc1ad5d940cecc1696218a34774  apps/pro/src/test-support/staff-harness.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-members-source-guard.test.ts (6 tests | 5 failed) 35ms
+   × le périmètre > la section des membres et son module pur existent, parmi plus de soixante fichiers de production 15ms
+     → expected false to be true // Object.is equality
+   × ⛔ R-2 — la règle du secret > UN SEUL fichier de production lit `.temporaryPassword` : le module pur qui sépare ; la section appelle la séparation 16ms
+     → expected [] to deeply equal [ 'staff/staff-members.ts' ]
+   ✓ ⛔ R-2 — la règle du secret > ⛔ ni le fournisseur, ni la logique pure du portillon, ni la garde ne nomment le secret des membres : il passe par l'APPELANT 1ms
+   × ⛔ R-2 — la règle du secret > ⛔ la section ne journalise rien, n'écrit aucune adresse et ne pose aucun attribut avec le secret 0ms
+     → expected 0 to be greater than 0
+   × R-3 — la section ne décide pas ce qu'un rôle peut > elle passe par le contexte des membres, jamais par un client à elle ni par `peut()` 1ms
+     → expected false to be true // Object.is equality
+   × ⛔ R-4 — UN patron des échecs, partagé (D367), jamais recopié > la liste des demandes et la liste des membres importent `useRowFailures` ; aucun autre fichier ne redéfinit l'oubli 1ms
+     → venues/booking-requests-section.tsx: expected false to be true // Object.is equality
+ ❯ src/staff/staff-access-source-guard.test.ts (8 tests | 1 failed) 15ms
+   ✓ la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru > au moins 25 contrôleurs, 90 routes et 55 méthodes de client 1ms
+   ✓ la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru > quatre cas connus : devis, exempte, la déclaration de CLASSE d'un contrôleur aux rôles mêlés, deux classes dans un fichier 0ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ACTION : une méthode de client qui existe, qui ÉCRIT, et la capacité de sa route est CELLE de la ligne 2ms
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > chaque ligne d'ENTRÉE nomme la route qui la justifie, et sa capacité est CELLE de la ligne 0ms
+   × ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > ⛔ TOUTE écriture d'un client de l'app Pro a SA ligne, ou une exemption que le serveur confirme — une ligne retirée rougit ici 7ms
+     → expected [ 'staff.createMember', …(2) ] to deeply equal []
+   ✓ ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > les capacités de la table sont des capacités du serveur 1ms
+   ✓ ⛔ aucune entrée sans capacité > chaque route PRO de `App.tsx` (sous `RequireProSession`) passe par `StaffScreen`, avec une entrée de la table 1ms
+   ✓ ⛔ aucune entrée sans capacité > chaque entrée de la navigation et du panneau porte son `access` 1ms
+stdout | src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-members-section.test.tsx (35 tests | 33 failed) 33830ms
+   × R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé 1048ms
+     → la ligne de Samir parti: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_0_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_0_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — la liste des membres (K-19) > L-2 ⛔ la dernière connexion est une date au FUSEAU D'ALGER ; un membre jamais connecté le dit 1054ms
+     → la ligne de Nadia neuve: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_1_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_1_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — la liste des membres (K-19) > L-3 ⛔ sur MA ligne : « Changer mon mot de passe », ni « Réinitialiser » ni « Désactiver » (S-305) ; les autres ont les deux ; une ligne désactivée n'en a aucun 1015ms
+     → la ligne de Samir parti: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_2_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_2_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ R-5 — la liste des membres (K-19) > L-4 un EMPLOYÉ ne voit rien de la section et n'appelle aucune route des membres 60ms
+   ✓ R-5 — la liste des membres (K-19) > L-5 couche éteinte : aucune route des membres n'est appelée 62ms
+   × R-5 — la liste des membres (K-19) > L-6 ⛔ une PANNE de lecture : son message et « Réessayer », qui relit 1009ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_5_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_5_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — la liste des membres (K-19) > L-7 ⛔ un 403 de CAPACITÉ à la lecture se lit comme un refus, sans « Réessayer » 1016ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_6_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_6_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — la liste des membres (K-19) > L-8 ⛔ une liste MAL FORMÉE est une panne (D120) : jamais « undefined » à l'écran 1014ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_7_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_7_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-1 le formulaire n'apparaît qu'au clic ; AUCUN rôle n'est présélectionné ; `required` natif ; sans rôle ou avec un nom trop court : refusé à l'écran, aucun appel 1016ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_8_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_8_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-2 ⛔ créer : K-20 reçoit EXACTEMENT le nom et le rôle ; le temporaire est montré UNE fois, un seul bouton, avec « Zwadj ne l'envoie à personne » et son échéance au fuseau d'Alger 1017ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_9_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_9_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe à changer » 1017ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_a_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_a_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-4 ⛔ la page quittée PENDANT que le temporaire est affiché : il n'est NULLE PART, et rien ne le fait revenir 1019ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_b_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_b_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fournisseur expose, ni l'adresse, l'historique, un stockage, un cookie, un attribut ou un champ (détecteurs CALIBRÉS) 1030ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_c_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_c_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-6 ⛔ nom déjà pris (409, un membre désactivé compris) : le message dans le formulaire, aucun secret, la liste relue 1011ms
+     → la ligne de Yacine accueil: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_d_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_d_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-7 ⛔ un second envoi PENDANT que K-20 est en vol n'en fait pas un second 1010ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_e_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_e_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-8 ⛔ une réponse SANS mot de passe temporaire est une panne : aucun écran du secret vide 1009ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_f_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_f_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — ajouter un membre (K-20) > C-9 ⛔ un 403 de capacité à la création se lit comme un refus, dans le bandeau de la section 1017ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_g_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_g_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — réinitialiser (K-21) > I-1 ⛔ « Réinitialiser » ouvre une boîte qui nomme le membre et dit ce que cela fait ; « Annuler » n'appelle rien 1022ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_h_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_h_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne relue « mot de passe à changer » 1023ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_i_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_i_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé 1014ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_j_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_j_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — désactiver (K-22) > D-1 ⛔ la boîte dit que c'est DÉFINITIF et que le nom reste pris ; son bouton est celui d'une destruction ; « Annuler » n'appelle rien 1026ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_k_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_k_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste 1026ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_l_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_l_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message 1059ms
+     → la ligne de Second responsable: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_m_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_m_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER le laisse ; le geste suivant CONFIRMÉ sur la ligne l'efface 1025ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_n_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_n_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse 1016ms
+     → la ligne de Nadia neuve: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_o_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_o_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue 1027ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_p_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_p_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste relue 1022ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_q_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_q_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la liste relue 1021ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_r_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_r_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-4 ⛔ un 403 de CAPACITÉ reste dans le bandeau de la section (D362, S-375), pas sous la ligne 1014ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_s_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_s_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-5 ⛔ la liste est relue après un geste RÉUSSI aussi 1026ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_t_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_t_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-6 ⛔ pendant qu'un geste est en vol, les gestes de SA ligne sont éteints : un seul appel 1017ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_u_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_u_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ sous le verrou (S-298, LA-5, LA-6) > V-1 ⛔ le MÊME responsable retrouve le temporaire qu'il n'a pas noté ; pendant le verrou, masqué et inerte, absent de l'écran de verrouillage, aucune lecture des membres 1016ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_v_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_v_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ sous le verrou (S-298, LA-5, LA-6) > V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART 1011ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_10_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_10_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ sous le verrou (S-298, LA-5, LA-6) > V-3 ⛔ la boîte de confirmation ouverte se ferme au verrou et ne revient pas 1015ms
+     → la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_11_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_11_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ sous le verrou (S-298, LA-5, LA-6) > V-4 « Changer mon mot de passe » de ma ligne ouvre le changement ; au verrou la boîte se ferme 1019ms
+     → la ligne de Amine responsable: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_12_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_12_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+ Test Files  4 failed (4)
+      Tests  39 failed | 10 passed (49)
+   Start at  21:54:08
+   Duration  37.30s (transform 948ms, setup 883ms, collect 2.66s, tests 33.88s, environment 4.07s, prepare 640ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-members-section.test.tsx src/staff/staff-members.test.ts src/staff/staff-members-source-guard.test.ts src/staff/staff-access-source-guard.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-members.test.ts [ src/staff/staff-members.test.ts ]
+Error: Failed to resolve import "./staff-members" from "src/staff/staff-members.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/staff/staff-members.test.ts:5:59
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { readMembers, rowKind, splitTemporarySecret } from "./staff-members";
+     |                                                              ^
+  3  |  const LIGNE = {
+  4  |    id: "44444444-4444-4444-8444-444444444444",
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/40]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 39 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-access-source-guard.test.ts > ⛔ R-2 — la table de l'app Pro dit ce que le serveur exige > ⛔ TOUTE écriture d'un client de l'app Pro a SA ligne, ou une exemption que le serveur confirme — une ligne retirée rougit ici
+AssertionError: expected [ 'staff.createMember', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "staff.createMember",
++   "staff.resetMemberPassword",
++   "staff.disableMember",
++ ]
+
+ ❯ src/staff/staff-access-source-guard.test.ts:195:18
+    193|     expect(ecritures.length).toBeGreaterThanOrEqual(40);
+    194|     const sans = ecritures.filter((cle) => !(cle in PRO_ACCESS) && !(c…
+    195|     expect(sans).toEqual([]);
+       |                  ^
+    196|     for (const [cle, raison] of Object.entries(EXEMPTIONS)) {
+    197|       const r = route(cle);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé
+AssertionError: la ligne de Samir parti: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_0_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_0_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-2 ⛔ la dernière connexion est une date au FUSEAU D'ALGER ; un membre jamais connecté le dit
+AssertionError: la ligne de Nadia neuve: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_1_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_1_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-3 ⛔ sur MA ligne : « Changer mon mot de passe », ni « Réinitialiser » ni « Désactiver » (S-305) ; les autres ont les deux ; une ligne désactivée n'en a aucun
+AssertionError: la ligne de Samir parti: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_2_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_2_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-6 ⛔ une PANNE de lecture : son message et « Réessayer », qui relit
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_5_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_5_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-7 ⛔ un 403 de CAPACITÉ à la lecture se lit comme un refus, sans « Réessayer »
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_6_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_6_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — la liste des membres (K-19) > L-8 ⛔ une liste MAL FORMÉE est une panne (D120) : jamais « undefined » à l'écran
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_7_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_7_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-1 le formulaire n'apparaît qu'au clic ; AUCUN rôle n'est présélectionné ; `required` natif ; sans rôle ou avec un nom trop court : refusé à l'écran, aucun appel
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_8_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_8_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-2 ⛔ créer : K-20 reçoit EXACTEMENT le nom et le rôle ; le temporaire est montré UNE fois, un seul bouton, avec « Zwadj ne l'envoie à personne » et son échéance au fuseau d'Alger
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_9_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_9_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-3 ⛔ après « Je l'ai noté », le temporaire n'est NULLE PART ; la liste relue montre le nouveau membre « mot de passe à changer »
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_a_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_a_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-4 ⛔ la page quittée PENDANT que le temporaire est affiché : il n'est NULLE PART, et rien ne le fait revenir
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_b_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_b_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-5 ⛔ R-2 : tant qu'il est affiché, le temporaire n'est qu'un TEXTE — jamais dans ce que le fournisseur expose, ni l'adresse, l'historique, un stockage, un cookie, un attribut ou un champ (détecteurs CALIBRÉS)
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_c_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_c_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-6 ⛔ nom déjà pris (409, un membre désactivé compris) : le message dans le formulaire, aucun secret, la liste relue
+AssertionError: la ligne de Yacine accueil: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_d_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_d_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-7 ⛔ un second envoi PENDANT que K-20 est en vol n'en fait pas un second
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_e_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_e_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-8 ⛔ une réponse SANS mot de passe temporaire est une panne : aucun écran du secret vide
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_f_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_f_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — ajouter un membre (K-20) > C-9 ⛔ un 403 de capacité à la création se lit comme un refus, dans le bandeau de la section
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_g_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_g_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-1 ⛔ « Réinitialiser » ouvre une boîte qui nomme le membre et dit ce que cela fait ; « Annuler » n'appelle rien
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_h_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_h_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-2 ⛔ confirmer : K-21 pour CE membre ; le nouveau temporaire une fois ; après « Je l'ai noté », nulle part ; la ligne relue « mot de passe à changer »
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_i_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_i_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — réinitialiser (K-21) > I-3 ⛔ un membre désactivé AILLEURS : 409, le message près de la ligne ; la liste relue le montre désactivé
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_j_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_j_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-1 ⛔ la boîte dit que c'est DÉFINITIF et que le nom reste pris ; son bouton est celui d'une destruction ; « Annuler » n'appelle rien
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_k_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_k_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-2 ⛔ confirmer : K-22 pour CE membre ; la ligne relue « désactivé », plus aucun geste
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_l_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_l_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-5 — désactiver (K-22) > D-3 ⛔ « jamais zéro Manager » : le 409 du serveur s'écrit près de la ligne, avec son message
+AssertionError: la ligne de Second responsable: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_m_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_m_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-1 ⛔ il survit à la relecture ; ouvrir une boîte puis ANNULER le laisse ; le geste suivant CONFIRMÉ sur la ligne l'efface
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_n_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_n_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-2 ⛔ un geste sur une AUTRE ligne le laisse
+AssertionError: la ligne de Nadia neuve: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_o_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_o_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 429 : son message près de la ligne, et la liste relue
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_p_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_p_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ panne réseau : son message près de la ligne, et la liste relue
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_q_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_q_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-3 ⛔ 404 introuvable : son message près de la ligne, et la liste relue
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_r_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_r_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-4 ⛔ un 403 de CAPACITÉ reste dans le bandeau de la section (D362, S-375), pas sous la ligne
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_s_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_s_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-5 ⛔ la liste est relue après un geste RÉUSSI aussi
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_t_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_t_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > R-4 — un échec reste PRÈS DE LA LIGNE jusqu'au geste suivant sur elle (patron de D367) > F-6 ⛔ pendant qu'un geste est en vol, les gestes de SA ligne sont éteints : un seul appel
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_u_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_u_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-1 ⛔ le MÊME responsable retrouve le temporaire qu'il n'a pas noté ; pendant le verrou, masqué et inerte, absent de l'écran de verrouillage, aucune lecture des membres
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_v_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_v_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-2 ⛔ un AUTRE membre déverrouille : le temporaire n'est NULLE PART
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_10_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_10_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-3 ⛔ la boîte de confirmation ouverte se ferme au verrou et ne revient pas
+AssertionError: la ligne de Karima caisse: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_11_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_11_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/40]⎯
+
+ FAIL  src/staff/staff-members-section.test.tsx > ⛔ sous le verrou (S-298, LA-5, LA-6) > V-4 « Changer mon mot de passe » de ma ligne ouvre le changement ; au verrou la boîte se ferme
+AssertionError: la ligne de Amine responsable: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_12_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_12_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/40]⎯
+
+ FAIL  src/staff/staff-members-source-guard.test.ts > le périmètre > la section des membres et son module pur existent, parmi plus de soixante fichiers de production
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-members-source-guard.test.ts:23:36
+     21|     const tous = production();
+     22|     expect(tous.length).toBeGreaterThan(60);
+     23|     expect(tous.includes(SECTION)).toBe(true);
+       |                                    ^
+     24|     expect(tous.includes(PUR)).toBe(true);
+     25|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/40]⎯
+
+ FAIL  src/staff/staff-members-source-guard.test.ts > ⛔ R-2 — la règle du secret > UN SEUL fichier de production lit `.temporaryPassword` : le module pur qui sépare ; la section appelle la séparation
+AssertionError: expected [] to deeply equal [ 'staff/staff-members.ts' ]
+
+- Expected
++ Received
+
+- [
+-   "staff/staff-members.ts",
+- ]
++ []
+
+ ❯ src/staff/staff-members-source-guard.test.ts:31:20
+     29|   it("UN SEUL fichier de production lit `.temporaryPassword` : le modu…
+     30|     const lisent = production().filter((f) => /\.temporaryPassword\b/.…
+     31|     expect(lisent).toEqual([PUR]);
+       |                    ^
+     32|     expect(/splitTemporarySecret\(/.test(sansCommentaires(lire(SECTION…
+     33|     const appellent = production().filter((f) => f !== PUR && /\bsplit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/40]⎯
+
+ FAIL  src/staff/staff-members-source-guard.test.ts > ⛔ R-2 — la règle du secret > ⛔ la section ne journalise rien, n'écrit aucune adresse et ne pose aucun attribut avec le secret
+AssertionError: expected 0 to be greater than 0
+ ❯ src/staff/staff-members-source-guard.test.ts:43:27
+     41|   it("⛔ la section ne journalise rien, n'écrit aucune adresse et ne po…
+     42|     const source = sansCommentaires(lire(SECTION));
+     43|     expect(source.length).toBeGreaterThan(0);
+       |                           ^
+     44|     expect(/\bconsole\./.test(source)).toBe(false);
+     45|     expect(/data-[a-z-]*=\{[^}]*(secret|password)/i.test(source)).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/40]⎯
+
+ FAIL  src/staff/staff-members-source-guard.test.ts > R-3 — la section ne décide pas ce qu'un rôle peut > elle passe par le contexte des membres, jamais par un client à elle ni par `peut()`
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-members-source-guard.test.ts:53:49
+     51|   it("elle passe par le contexte des membres, jamais par un client à e…
+     52|     const source = sansCommentaires(lire(SECTION));
+     53|     expect(/useStaffMembersApi\(/.test(source)).toBe(true);
+       |                                                 ^
+     54|     expect(/createStaffClient|createDefaultStaffClient|\bpeut\(/.test(…
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/40]⎯
+
+ FAIL  src/staff/staff-members-source-guard.test.ts > ⛔ R-4 — UN patron des échecs, partagé (D367), jamais recopié > la liste des demandes et la liste des membres importent `useRowFailures` ; aucun autre fichier ne redéfinit l'oubli
+AssertionError: venues/booking-requests-section.tsx: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/staff/staff-members-source-guard.test.ts:61:135
+     59|   it("la liste des demandes et la liste des membres importent `useRowF…
+     60|     for (const f of ["venues/booking-requests-section.tsx", SECTION]) {
+     61|       expect(/import\s*\{[^}]*\buseRowFailures\b[^}]*\}\s*from\s*["']\…
+       |                                                                                                                                       ^
+     62|     }
+     63|     const redefinissent = production().filter((f) => f !== "lib/row-fa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/40]⎯
+

@@ -148,11 +148,7 @@ const EXEMPTIONS: Record<string, (r: Route) => boolean> = {
   "staff.pinLogin": (r) => r.exempt,
   // routes du membre sur sa propre session : tout rôle
   "staff.logout": (r) => r.anyMember,
-  "staff.changePassword": (r) => r.anyMember,
-  // la gestion des membres : aucun écran avant le lot e (L36-4e)
-  "staff.createMember": (r) => r.capability === "personnel",
-  "staff.resetMemberPassword": (r) => r.capability === "personnel",
-  "staff.disableMember": (r) => r.capability === "personnel"
+  "staff.changePassword": (r) => r.anyMember
 };
 
 describe("la lecture est calibrée sur des cas connus, et dit ce qu'elle a parcouru", () => {
