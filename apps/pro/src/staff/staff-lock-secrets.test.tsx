@@ -292,6 +292,12 @@ describe("⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la ca
     fireEvent.click(elementPresent(() => within(ligne as HTMLElement).queryByRole("button", { name: M.reset })));
     const boite = await elementAttendu(() => screen.queryByRole("dialog", { name: avec(M.resetTitle, { name: NOUVEAU }) }));
     fireEvent.click(elementPresent(() => within(boite as HTMLElement).queryByRole("button", { name: M.resetCta })));
-    await waitFor(() => expect(phrase()).toBeNull());
+    // ⚠ Corrigé après la découverte du harnais (D369) : pendant que l'écran du secret montre le NOUVEAU temporaire, la carte — et donc la phrase — n'est pas rendue ; lire l'absence de la phrase à cet instant ne
+    // mesurait RIEN (mesure confondue, AGENTS.md, « six façons », 1 : les cibles D-5 et D-9 restaient vertes). La phrase se lit APRÈS l'acquittement, la carte de nouveau rendue.
+    await elementAttendu(() => secret(), "le NOUVEAU temporaire, montré une fois");
+    fireEvent.click(elementPresent(() => screen.queryByRole("button", { name: T.secret.ack })));
+    await waitFor(() => expect(secret()).toBeNull());
+    await elementAttendu(() => screen.queryByRole("button", { name: M.add }), "la carte des membres, de nouveau rendue");
+    expect(phrase()).toBeNull();
   });
 });

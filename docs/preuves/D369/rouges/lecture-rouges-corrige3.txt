@@ -1,0 +1,36 @@
+calibration du lecteur (dix bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « expect non web-first » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect avec message » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect en diff » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D369/rouges/corrige3-pro.txt — 1290 lignes parcourues, 19 échec(s) lu(s)
+  résumé de l'outil : Test Files  3 failed | 1 passed (4)
+  résumé de l'outil : Tests  19 failed | 92 passed (111)
+  [AssertionError] src/staff/staff-layer-state.test.ts > le refus 401 `STAFF_SESSION_REQUIRED` (S-296, ME-13, ME-14) > ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-1 ⛔ MD-D2 — « Verrouiller
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-2 ⛔ MD-D3 — le REFUS de s
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-3 ⛔ MD-D1 — l'INACTIVITÉ 
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-4 — une PANNE de K-17 (l'
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-5 ⛔ MD-D6 — le temporaire
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-6 ⛔ MD-D9 — la marque ne 
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-7 ⛔ MD-D4 — le MÊME responsable revient (par le PIN) : la marque reste, pour lui
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-8 ⛔ MD-D5 — un AUTRE membre prend le poste : la marque est EFFACÉE, et ne revient pas au pr
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-9 ⛔ MD-D8 — la phrase a servi (le geste suivant confirmé) : la marque est effacée
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-10 — un AUTRE compte, ou la couche ÉTEINTE : on repart de rien
+  [AssertionError] src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-11 — LB-15 : une lecture qui n'apporte rien rend le MÊME objet, marque posée comprise (pas 
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-2 ⛔ MD-C2 — le REFUS de session
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-4 ⛔ MD-C4, S-401 — la boîte MON
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verroui
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS 
+  [AssertionError] src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase
+  ventilation : {'AssertionError': 19}
