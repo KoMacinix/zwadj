@@ -20,6 +20,7 @@ import { useTranslation } from "react-i18next";
 import { formatDZD } from "@zwadj/i18n";
 import { HARD_BOOKING_STATUSES, reachableContact, type ProBookingDTO } from "@zwadj/types";
 import { useApiErrorMessage } from "../auth/auth-ui";
+import { RowFailure, useRowFailures } from "../lib/row-failures";
 import { useBookingsPro } from "./venue-client-context";
 import { StaffOnly } from "../staff/staff-access-view";
 import { isCapabilityRefusal } from "../staff/staff-errors";
@@ -55,17 +56,6 @@ export type RequestScope = "all" | "open" | "locked";
 /** La partition ci-dessus, en UN endroit : l'affichage et l'oubli du message d'une demande la lisent tous les deux. */
 const inScope = (row: ProBookingDTO, show: RequestScope): boolean => show === "all" || LOCKING.has(row.status) === (show === "locked");
 
-/** Rang 69 (D367, LD-13) — l'échec d'un geste, PAR DEMANDE. On garde la CAUSE, traduite au rendu : la langue peut changer après le refus. */
-type Failures = ReadonlyMap<string, unknown>;
-
-const withoutFailure = (all: Failures, id: string): Failures => new Map([...all].filter(([key]) => key !== id));
-
-/** Ne garde que les messages des demandes à l'écran ; rend la MÊME carte quand rien ne part (pas de rendu de plus). */
-function onlyShown(all: Failures, shown: ReadonlySet<string>): Failures {
-  const kept = [...all].filter(([id]) => shown.has(id));
-  return kept.length === all.size ? all : new Map(kept);
-}
-
 export function BookingRequestsSection({ venueId, show = "all" }: { venueId: string; show?: RequestScope }) {
   const { t, i18n } = useTranslation();
   const bookings = useBookingsPro();
@@ -75,7 +65,8 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
 
   const [rows, setRows] = useState<ProBookingDTO[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [failures, setFailures] = useState<Failures>(() => new Map());
+  // Rang 69 (D367, LD-13) — l'échec d'un geste, PAR DEMANDE : le patron partagé (`lib/row-failures`, extrait au rang 70).
+  const { failures, forget, record, keepOnly } = useRowFailures();
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -107,7 +98,7 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
   async function run(id: string, action: () => Promise<unknown>): Promise<void> {
     setBusy(id);
     setError(null);
-    setFailures((all) => withoutFailure(all, id));
+    forget(id);
     try {
       await action();
       await load();
@@ -115,7 +106,7 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
       // Le refus de CAPACITÉ garde le bandeau de la section (D362) ; tout autre échec se lit près de la demande.
       const refusedByRole = isCapabilityRefusal(cause);
       if (refusedByRole) setError(toMessageRef.current(cause));
-      else setFailures((all) => new Map(all).set(id, cause));
+      else record(id, cause);
       // On recharge MÊME en cas d'échec : un 409 `BOOKING_SLOT_TAKEN` signifie
       // précisément que l'état affiché n'est plus le vrai.
       await load();
@@ -130,8 +121,8 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
   useEffect(() => {
     if (rows === null) return;
     const shown = new Set(rows.filter((row) => inScope(row, show)).map((row) => row.id));
-    setFailures((all) => onlyShown(all, shown));
-  }, [rows, show]);
+    keepOnly(shown);
+  }, [rows, show, keepOnly]);
 
   const locale = i18n.language === "ar" ? "ar" : "fr";
 
@@ -258,11 +249,7 @@ export function BookingRequestsSection({ venueId, show = "all" }: { venueId: str
                 ) : null}
 
                 {/* Rang 69 (D367, LD-13) — le refus d'un geste, PRÈS de la demande qui l'a reçu, annoncé au lecteur d'écran (`role="alert"`, le mécanisme de la section). */}
-                {failures.has(row.id) ? (
-                  <p className="field-error" role="alert" style={{ margin: 0 }}>
-                    {toMessage(failures.get(row.id))}
-                  </p>
-                ) : null}
+                {failures.has(row.id) ? <RowFailure message={toMessage(failures.get(row.id))} /> : null}
               </li>
             );
           })}

@@ -6,7 +6,8 @@
 //     confirmation du mot de passe se vérifie À L'ÉCRAN ; l'envoi du formulaire N'APPELLE RIEN : il ouvre une boîte de confirmation qui REDIT l'avertissement et nomme le responsable ; seul « Confirmer » appelle K-14,
 //     à VOL UNIQUE (ME-10) ;
 //   · couche éteinte, e-mail non vérifié : une carte qui renvoie vers la section e-mail (une ancre), sans formulaire ni appel — K-14 le refuserait (403) ;
-//   · couche allumée, le MANAGER identifié : « l'équipe est en place », à son nom ; un employé, ou toute autre phase : RIEN (P1 : « ensuite, le Manager seulement »).
+//   · couche allumée, le MANAGER identifié : « l'équipe est en place », à son nom, et LA GESTION DES MEMBRES (rang 70, D368 : `StaffMembersPanel`) ; un employé : RIEN (P1 : « ensuite, le Manager seulement ») ;
+//     sous un verrou, la carte du Manager reste MONTÉE (masquée et inerte par le portillon, S-298) : elle se tient au rôle du dernier membre identifié, un autre membre remonte l'application.
 // ⛔ ME-1 : le PIN rendu par K-14 vit dans l'état LOCAL de cette section, le temps de l'écran du secret (un seul bouton, jamais copier ni imprimer) ; le fournisseur ne reçoit que le MEMBRE, à l'acquittement. Tant que le PIN
 // est affiché, la couche reste « éteinte » à l'écran (le fournisseur retient ses lectures). ⛔ S-335 : si la section DISPARAÎT pendant que le PIN est affiché (on quitte la page), cela vaut acquittement — le Manager est
 // adopté au démontage, comme le ferait un rechargement ; le PIN est perdu (« il ne sera plus affiché »).
@@ -22,6 +23,7 @@ import { staffActivateSchema, type StaffActivateInput, type StaffMemberDTO } fro
 import { useAuth } from "../auth/auth-context";
 import { Field, FormError, PasswordField, useValidationMessage } from "../auth/auth-ui";
 import { classifyStaffError, staffProblemMessageKey } from "./staff-errors";
+import { StaffMembersPanel } from "./staff-members-section";
 import { useStaffLayer } from "./staff-layer-context";
 import { StaffSecretScreen } from "./staff-secret-screen";
 
@@ -33,7 +35,8 @@ export const ACCOUNT_EMAIL_SECTION_ID = "account-email";
 export function StaffTeamSection() {
   const { user } = useAuth();
   const layer = useStaffLayer();
-  if (layer.phase === "active" && layer.member?.role === "MANAGER") return <TeamActive name={layer.member.accountName} />;
+  // le rôle du dernier membre identifié (nul couche éteinte) : il survit au verrou, la carte aussi
+  if (layer.accessRole === "MANAGER") return <TeamActive />;
   if (layer.phase !== "off") return null;
   if (user?.emailVerified === true) return <TeamActivation />;
   return <TeamEmailRequired />;
@@ -50,11 +53,15 @@ function TeamCard({ children }: { children: React.ReactNode }) {
   );
 }
 
-function TeamActive({ name }: { name: string }) {
+function TeamActive() {
   const { t } = useTranslation();
+  const { member, lastMember } = useStaffLayer();
+  // sous le verrou `member` est nul : le dernier membre identifié reste « moi » (LA-18)
+  const me = member ?? lastMember;
   return (
     <TeamCard>
-      <p className="account-hint">{t("staff.ui.team.activeBody", { name, role: t("staff.ui.pin.roleManager") })}</p>
+      <p className="account-hint">{t("staff.ui.team.activeBody", { name: me?.accountName ?? "", role: t("staff.ui.pin.roleManager") })}</p>
+      <StaffMembersPanel ownId={me?.id ?? null} />
     </TeamCard>
   );
 }

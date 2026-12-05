@@ -84,6 +84,13 @@ export interface StaffLayerValue {
 
 const StaffLayerContext = createContext<StaffLayerValue | null>(null);
 
+/**
+ * Rang 70 (D368, L36-4e) — K-19 à K-22, dans un contexte À PART de la valeur du portillon : la section des membres reçoit la réponse du serveur À L'APPELANT, et le mot de passe temporaire de K-20 et K-21 ne
+ * passe par AUCUN état du fournisseur (R-2). Les refus de session passent par l'interrupteur de `authedRequest` (S-296), comme pour toute autre route.
+ */
+export type StaffMembersApi = Pick<StaffClient, "listMembers" | "createMember" | "resetMemberPassword" | "disableMember">;
+const StaffMembersContext = createContext<StaffMembersApi | null>(null);
+
 function isThenable(valeur: unknown): valeur is PromiseLike<unknown> {
   return typeof (valeur as { then?: unknown } | null)?.then === "function";
 }
@@ -297,7 +304,27 @@ export function StaffLayerProvider({ children, client }: { children: React.React
     [state, login, changePassword, activate, pinLogin, adopt, lock, leave, retry]
   );
 
-  return <StaffLayerContext.Provider value={value}>{children}</StaffLayerContext.Provider>;
+  const membersApi = useMemo<StaffMembersApi>(
+    () => ({
+      listMembers: () => staff.listMembers(),
+      createMember: (input) => staff.createMember(input),
+      resetMemberPassword: (memberId) => staff.resetMemberPassword(memberId),
+      disableMember: (memberId) => staff.disableMember(memberId)
+    }),
+    [staff]
+  );
+
+  return (
+    <StaffLayerContext.Provider value={value}>
+      <StaffMembersContext.Provider value={membersApi}>{children}</StaffMembersContext.Provider>
+    </StaffLayerContext.Provider>
+  );
+}
+
+export function useStaffMembersApi(): StaffMembersApi {
+  const api = useContext(StaffMembersContext);
+  if (api === null) throw new Error("useStaffMembersApi doit être utilisé sous <StaffLayerProvider>.");
+  return api;
 }
 
 export function useStaffLayer(): StaffLayerValue {

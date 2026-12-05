@@ -109,3 +109,68 @@
   gap: 8px 16px;
   margin-block-start: 12px;
 }
+
+/* Rang 70 (D368, L36-4e) — la gestion des membres. Aucune couleur en dur (D26) : tokens partagés ; propriétés LOGIQUES (RTL, D19) ; un nom de 40 caractères ne déborde pas à 360 px (ME-8). */
+.staff-admin h3 {
+  margin-block: 16px 8px;
+}
+
+.staff-roster {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.staff-roster-row {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.staff-roster-row p {
+  margin: 0;
+}
+
+.staff-roster-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.staff-roster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.staff-role {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.staff-role label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 32px;
+}
+
+/* Le mot de passe temporaire : douze caractères, lisibles sur une ligne même à 360 px (l'écran du secret est celui du PIN, inchangé). */
+.staff-temporary .state-panel.staff-secret .staff-secret-value {
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+}
+
+/* Le titre porte le NOM du membre (40 caractères sans espace admis) : il passe à la ligne au lieu d'élargir la page (mesuré à 360 px en arabe, rang 70). */
+.staff-temporary .state-panel.staff-secret h1 {
+  overflow-wrap: anywhere;
+}
