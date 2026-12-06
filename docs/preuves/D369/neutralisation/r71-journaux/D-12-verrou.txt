@@ -1,0 +1,1646 @@
+# D360 — pièce « D369 — journal r71 D-12-verrou.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 1646 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 50233 octets, sha256 f754b82a1e152514a3547548e458f843476cbf27c4e07b9941699a7c0addbc3d.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 D-12-verrou.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 49463 octets, sha256 8e0fc9643c6976e944e3ca4ec9eeae3809cf1e3bd97bf305001595fbea800b8e. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-lock-secrets.test.tsx (11 tests | 4 failed) 5815ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas 182ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-2 ⛔ MD-C2 — le REFUS de session (401 d'un appel protégé) : la boîte n'est plus dans le document 104ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-3 MD-C3 — « Verrouiller » (l'époque avance, l'en-tête est remonté) : la boîte n'est pas dans le document 55ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-4 ⛔ MD-C4, S-401 — la boîte MONTRE un PIN rendu par K-18 (le membre n'en avait pas de valable) : au verrou, la boîte part et le PIN n'est NULLE PART 121ms
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le verrou, le temporaire n'est NULLE PART (ni masqué) ; le MÊME responsable revient : la phrase « non noté, réinitialisez », jamais le temporaire 1191ms
+     → la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_12_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_12_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n'est nulle part ; au retour du MÊME responsable, la phrase 1122ms
+     → la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_1h_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_1h_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le temporaire n'est nulle part ; au retour, la phrase 1177ms
+     → la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_1o_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_1o_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-4 ⛔ MD-D5 — un AUTRE responsable déverrouille : ni temporaire ni phrase ; et le premier qui revient ensuite ne la lit pas non plus 264ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-5 ⛔ MD-D6 — le temporaire NOTÉ (« Je l'ai noté ») avant le verrou : au retour, AUCUNE phrase 248ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-6 MD-D7 — quitter la page pendant que le temporaire est affiché : rien ne change (le temporaire perdu, aucune phrase) — même si l'écran se verrouille PENDANT l'absence de la page, puis qu'on y revient 214ms
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant CONFIRMÉ de la carte (réinitialiser ce membre) 1135ms
+     → la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3h_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3h_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 7 passed (11)
+   Start at  16:45:43
+   Duration  8.18s (transform 764ms, setup 113ms, collect 1.46s, tests 5.81s, environment 514ms, prepare 88ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock-secrets.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le verrou, le temporaire n'est NULLE PART (ni masqué) ; le MÊME responsable revient : la phrase « non noté, réinitialisez », jamais le temporaire
+AssertionError: la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_12_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_12_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n'est nulle part ; au retour du MÊME responsable, la phrase
+AssertionError: la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_1h_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_1h_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le temporaire n'est nulle part ; au retour, la phrase
+AssertionError: la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_1o_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_1o_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant CONFIRMÉ de la carte (réinitialiser ce membre)
+AssertionError: la phrase « non noté »: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <div
+        class="staff-app"
+        style="display: contents;"
+      >
+        <p
+          data-testid="phase"
+        >
+          active
+        </p>
+        <button
+          data-testid="agir"
+          type="button"
+        >
+          agir
+        </button>
+        <button
+          type="button"
+        >
+          basculer la page
+        </button>
+        <section
+          aria-labelledby="_r_3h_"
+          class="account-section"
+          id="account-team"
+        >
+          <h2
+            id="_r_3h_"
+          >
+            Équipe
+          </h2>
+          <p
+            class="account-hint"
+          >
+            L'équipe est en place. Vous êtes connecté comme « Amine responsable » (Responsable).
+          </p>
+          <div
+            class="staff-admin"
+          >
+            <h3>
+              Membres
+            </h3>
+            <ul
+              class="staff-roster"
+            >
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Amine responsable
+                  </strong>
+                  <span
+                    class="account-hint"
+                  >
+                    (vous)
+                  </span>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Responsable
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Changer mon mot de passe
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Karima caisse
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Actif
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+              <li
+                class="staff-roster-row"
+              >
+                <p
+                  class="staff-roster-head"
+                >
+                  <strong
+                    class="staff-member-name"
+                    dir="auto"
+                  >
+                    Yacine accueil
+                  </strong>
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Employé
+                   · 
+                  Mot de passe à changer
+                </p>
+                <p
+                  class="account-hint"
+                >
+                  Jamais connecté
+                </p>
+                <div
+                  class="staff-roster-actions"
+                >
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Désactiver
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <button
+              class="btn btn-accent"
+              type="button"
+            >
+              Ajouter un membre
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/test-support/native-presence.ts:21:54
+     19| /** L'élément ARRIVE (la page lit, la réponse revient) : `waitFor` sur…
+     20| export async function elementAttendu<T extends Element>(requete: () =>…
+     21|   await waitFor(() => expect(requete(), message).not.toBeNull());
+       |                                                      ^
+     22|   return requete() as T;
+     23| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

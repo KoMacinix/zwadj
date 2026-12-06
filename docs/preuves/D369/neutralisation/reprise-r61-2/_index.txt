@@ -1,0 +1,14 @@
+# D360 — pièce « D369 — index de la seconde reprise de r61 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 14 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2057 octets, sha256 23fb77b4268e039ce5482697c97991abdbb46c093f35cc5361fee42b49db90c3.
+⛔ PIÈCE MASQUÉE — D369 — index de la seconde reprise de r61. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1275 octets, sha256 326aa64c98694b05372d717677ca899181aa5773efecd02ba7869669feed00c8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+    empreintes des harnais (empreintes-harnais-avant-reprise-204152.txt) : 85 fichier(s)
+=== r61-e2e — départ — 2026-12-05 20:41:54 | SECTEUR | RAM libre 5,052 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b92914a · porcelain [0 ligne(s)]
+    r61-e2e : code 0 · 953 s · fin — 2026-12-05 20:57:48 | SECTEUR | RAM libre 5,046 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b92914a · porcelain [0 ligne(s)]
+      contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `2441c31..56f9f2e` du rang 61) :
+        contrôle R-2 ✓ 238 fichier(s) du rang 61 (`2441c31..56f9f2e`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+      99 garde(s) mordue(s) sur 99 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 99 sur 99, 0, 0, 0)
+    empreintes des harnais (empreintes-harnais-apres-reprise-205749.txt) : 85 fichier(s)
+FIN 2026-12-05 20:57:50 | SECTEUR | RAM libre 5,022 Mo | chrome 0 | headless_shell 0 | node 0 | ports de le2e occup�s 0 — HEAD b92914a · porcelain [0 ligne(s)]

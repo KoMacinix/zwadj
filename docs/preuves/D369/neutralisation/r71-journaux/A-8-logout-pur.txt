@@ -1,0 +1,110 @@
+# D360 — pièce « D369 — journal r71 A-8-logout-pur.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 110 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6779 octets, sha256 6ab718137245d3ce29b4d10c33a3e7a05746e679aa0303aeab4926350b60d66b.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 A-8-logout-pur.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6007 octets, sha256 ebe30f74dbb366d289a92680e3302765f1d0b9b02518540b6a21b753445d1756. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/auth/account-logout.spec.ts (6 tests | 4 failed) 8ms
+   ✓ logoutAccount — la session du membre, puis le jeton, puis les cookies > ⛔ MD-A5 — une session de membre présentée : elle se ferme D'ABORD, le jeton de rafraîchissement ENSUITE, les cookies EN DERNIER ; aucune erreur 1ms
+   ✓ logoutAccount — la session du membre, puis le jeton, puis les cookies > ⛔ MD-A1, MD-A2 — aucune session de membre présentée (un compte sans couche, un compte CLIENT) : rien n'est demandé de ce côté ; le jeton, puis les cookies 0ms
+   × ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton est révoqué QUAND MÊME, les cookies s'effacent, et l'erreur de la session est relancée 4ms
+     → expected null to be 'échec forcé : membre' // Object.is equality
+   × ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A6 — la révocation du jeton échoue : la session du membre est FERMÉE, les cookies s'effacent, et l'erreur du jeton est relancée 0ms
+     → expected null to be 'échec forcé : jeton' // Object.is equality
+   × ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est la PREMIÈRE erreur (la session du membre) qui est relancée 0ms
+     → expected null to be 'échec forcé : membre' // Object.is equality
+   × ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > sans session de membre, la révocation du jeton échoue : les cookies s'effacent, l'erreur est relancée 0ms
+     → expected null to be 'échec forcé : jeton' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  16:37:46
+   Duration  461ms (transform 39ms, setup 0ms, collect 43ms, tests 8ms, environment 0ms, prepare 107ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/account-logout.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton est révoqué QUAND MÊME, les cookies s'effacent, et l'erreur de la session est relancée
+AssertionError: expected null to be 'échec forcé : membre' // Object.is equality
+
+- Expected: 
+"échec forcé : membre"
+
++ Received: 
+null
+
+ ❯ src/auth/account-logout.spec.ts:60:34
+     58|   it("⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton…
+     59|     const e = etapes({ echecMembre: true });
+     60|     expect(await issue(e.steps)).toBe("échec forcé : membre");
+       |                                  ^
+     61|     expect(e.journal).toEqual(["membre", "jeton", "cookies"]);
+     62|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A6 — la révocation du jeton échoue : la session du membre est FERMÉE, les cookies s'effacent, et l'erreur du jeton est relancée
+AssertionError: expected null to be 'échec forcé : jeton' // Object.is equality
+
+- Expected: 
+"échec forcé : jeton"
+
++ Received: 
+null
+
+ ❯ src/auth/account-logout.spec.ts:66:34
+     64|   it("⛔ MD-A6 — la révocation du jeton échoue : la session du membre e…
+     65|     const e = etapes({ echecJeton: true });
+     66|     expect(await issue(e.steps)).toBe("échec forcé : jeton");
+       |                                  ^
+     67|     expect(e.journal).toEqual(["membre", "jeton", "cookies"]);
+     68|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est la PREMIÈRE erreur (la session du membre) qui est relancée
+AssertionError: expected null to be 'échec forcé : membre' // Object.is equality
+
+- Expected: 
+"échec forcé : membre"
+
++ Received: 
+null
+
+ ❯ src/auth/account-logout.spec.ts:72:34
+     70|   it("⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est…
+     71|     const e = etapes({ echecMembre: true, echecJeton: true });
+     72|     expect(await issue(e.steps)).toBe("échec forcé : membre");
+       |                                  ^
+     73|     expect(e.journal).toEqual(["membre", "jeton", "cookies"]);
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > sans session de membre, la révocation du jeton échoue : les cookies s'effacent, l'erreur est relancée
+AssertionError: expected null to be 'échec forcé : jeton' // Object.is equality
+
+- Expected: 
+"échec forcé : jeton"
+
++ Received: 
+null
+
+ ❯ src/auth/account-logout.spec.ts:78:34
+     76|   it("sans session de membre, la révocation du jeton échoue : les cook…
+     77|     const e = etapes({ membre: "absent", echecJeton: true });
+     78|     expect(await issue(e.steps)).toBe("échec forcé : jeton");
+       |                                  ^
+     79|     expect(e.journal).toEqual(["jeton", "cookies"]);
+     80|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

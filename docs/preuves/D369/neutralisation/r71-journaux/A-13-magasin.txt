@@ -1,0 +1,58 @@
+# D360 — pièce « D369 — journal r71 A-13-magasin.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 58 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4085 octets, sha256 35fbdc03d66028a705442c4450eaa7d8a5fd6960587ffd5c628b7e91034fc622.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 A-13-magasin.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3315 octets, sha256 8fc1e9301c430173b8da115c4ba45dddce6cc68cad03e50275d9eed1a023aa76. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/staff/staff-account-logout.spec.ts (4 tests | 1 failed) 11ms
+   ✓ endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin `LOGOUT` de la session dont le HACHÉ est présenté : non terminée, sous le plafond, sous l'inactivité (un PARAMÈTRE, MP-43), membre actif ; l'heure est celle de la BASE 3ms
+   × endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7, MD-A8 — une session terminée : UNE ligne `staff.logout`, l'acteur est le compte de la salle LU EN BASE (rôle `PRO`), le membre, `{ memberId }` — rien d'autre ; dans la transaction validée ; `ended: true` 6ms
+     → expected [ { data: { …(7) } } ] to deeply equal [ { data: { …(7) } } ]
+   ✓ endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A9, MD-A10, MD-A11 — AUCUNE session vivante ne répond (déjà terminée, morte, inconnue, ou terminée par la déconnexion concurrente) : AUCUNE ligne, `ended: false` 0ms
+   ✓ endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7 — un journal qui ÉCHOUE fait échouer la fermeture : l'erreur remonte, la transaction n'est PAS validée (aucune fin sans trace) 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:38:48
+   Duration  1.18s (transform 259ms, setup 0ms, collect 710ms, tests 11ms, environment 0ms, prepare 160ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-account-logout.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7, MD-A8 — une session terminée : UNE ligne `staff.logout`, l'acteur est le compte de la salle LU EN BASE (rôle `PRO`), le membre, `{ memberId }` — rien d'autre ; dans la transaction validée ; `ended: true`
+AssertionError: expected [ { data: { …(7) } } ] to deeply equal [ { data: { …(7) } } ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "data": {
+        "action": "staff.logout",
+-       "actorId": "018f0000-0000-7000-8000-0000000071c1",
++       "actorId": "018f0000-0000-7000-8000-0000000071b1",
+        "actorMemberId": "018f0000-0000-7000-8000-0000000071b1",
+        "actorRole": "PRO",
+        "after": {
+          "memberId": "018f0000-0000-7000-8000-0000000071b1",
+        },
+
+ ❯ src/staff/staff-account-logout.spec.ts:95:22
+     93|     const f = faux([[LIGNE_FERMEE]]);
+     94|     expect(await fermeture(f.store)({ tokenHash: HACHE })).toEqual({ e…
+     95|     expect(f.audits).toEqual([
+       |                      ^
+     96|       { data: { actorId: COMPTE, actorRole: "PRO", actorMemberId: MEMB…
+     97|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,45 @@
+# D360 — pièce « D369 — journal r71 A-15-magasin.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 45 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4271 octets, sha256 e97849ce36f3048e807e6f168f1865cccc5498c67580a23506f9f9d1881eb77b.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 A-15-magasin.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3501 octets, sha256 b84ae9c33936fb112a89e248d687db82a3b07d295a69d8746cd48a0e84a7204d. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/staff/staff-account-logout.spec.ts (4 tests | 1 failed) 11ms
+   × endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin `LOGOUT` de la session dont le HACHÉ est présenté : non terminée, sous le plafond, sous l'inactivité (un PARAMÈTRE, MP-43), membre actif ; l'heure est celle de la BASE 8ms
+     → expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'status = \'ACTIVE\''
+   ✓ endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7, MD-A8 — une session terminée : UNE ligne `staff.logout`, l'acteur est le compte de la salle LU EN BASE (rôle `PRO`), le membre, `{ memberId }` — rien d'autre ; dans la transaction validée ; `ended: true` 1ms
+   ✓ endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A9, MD-A10, MD-A11 — AUCUNE session vivante ne répond (déjà terminée, morte, inconnue, ou terminée par la déconnexion concurrente) : AUCUNE ligne, `ended: false` 0ms
+   ✓ endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7 — un journal qui ÉCHOUE fait échouer la fermeture : l'erreur remonte, la transaction n'est PAS validée (aucune fin sans trace) 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:38:58
+   Duration  1.16s (transform 262ms, setup 0ms, collect 709ms, tests 11ms, environment 0ms, prepare 155ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-account-logout.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin `LOGOUT` de la session dont le HACHÉ est présenté : non terminée, sous le plafond, sous l'inactivité (un PARAMÈTRE, MP-43), membre actif ; l'heure est celle de la BASE
+AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'status = \'ACTIVE\''
+
+Expected: "status = 'ACTIVE'"
+Received: "UPDATE pro_staff_sessions AS sortie SET ended_at = now(), end_reason = 'LOGOUT' FROM pro_staff_members AS membre JOIN pro_profiles AS salle ON salle.id = membre.pro_profile_id WHERE sortie.token_hash = ? AND membre.id = sortie.member_id AND membre.status IS NOT NULL AND sortie.ended_at IS NULL AND sortie.expires_at > now() AND sortie.last_activity_at > now() - make_interval(mins => ?::int) RETURNING sortie.id::text AS "sessionId", membre.id::text AS "memberId", salle.user_id::text AS "userId""
+
+ ❯ src/staff/staff-account-logout.spec.ts:87:17
+     85|     expect(sql).toContain("expires_at > now()");
+     86|     expect(sql).toContain("last_activity_at > now() - make_interval(mi…
+     87|     expect(sql).toContain("status = 'ACTIVE'");
+       |                 ^
+     88|     expect(sql).toContain("RETURNING");
+     89|     expect(valeurs).toEqual([HACHE, STAFF_LIMITS.IDLE_TIMEOUT_MINUTES]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

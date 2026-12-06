@@ -1,0 +1,188 @@
+# D360 — pièce « D369 — journal r71 B-6-rotation.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 188 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 13018 octets, sha256 071298f086c5d884b750b9d82e09c351c74619e4f75609180c877da763ca6936.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 B-6-rotation.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 12247 octets, sha256 a4a18162734aaa5846c882d98800c035e64adc7c0de2b9f8f4e59f1ea979bd77. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/staff/staff-pin-rotation.spec.ts (20 tests | 6 failed) 24ms
+   ✓ l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ les données écrites sont EXACTEMENT les cinq colonnes du PIN remises à leur état d'avant le PIN (haché, deux dates, verrou : nuls ; compteur : zéro) 1ms
+   ✓ l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ le filtre cible les membres qui ont un ÉTAT de PIN : une clause par colonne effacée, et aucune de plus (un membre déjà propre n'est pas réécrit) 1ms
+   × rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, terminer les sessions, journaliser, valider » (rang 71 : les membres, PUIS les sessions) ; le résultat dit combien de membres et de sessions ; RIEN n'est écrit hors de la transaction 8ms
+     → expected { Object (outcome, cleared, ...) } to deeply equal { Object (outcome, cleared, ...) }
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ l'effacement est écrit avec le filtre et les données de R-2, rien d'autre 0ms
+   × rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le nombre de membres ET de sessions, n'a aucune donnée personnelle — et c'est la SEULE ligne 1ms
+     → expected { nom: 'audit', …(1) } to deeply equal { nom: 'audit', …(1) }
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE (les membres ET les sessions vivantes), il n'écrit RIEN (ni effacement, ni fin de session, ni ligne), et le dit ; l'ouverture d'une transaction n'est pas une écriture 1ms
+   × rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (une ligne sans action est un mensonge) 1ms
+     → expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ 'begin', 'updateMany', …(2) ]
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la transaction n'est pas validée (le script sort en échec, rien n'est effacé en base — mesuré sur PostgreSQL réel) 1ms
+   × ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instruction termine les sessions : la raison `PIN_SECRET_ROTATED` (jamais une valeur existante), l'heure de la BASE (`now()`), sous les conditions du garde (non terminée, sous le plafond, sous l'inactivité — un PARAMÈTRE —, membre actif) 3ms
+     → expected [] to have a length of 1 but got +0
+   ✓ ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B6 — le comptage du `--dry-run` porte les MÊMES conditions que la fin (une session comptée est une session que la rotation terminerait) 2ms
+   × ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : la rotation termine les sessions ET écrit la ligne (rien à effacer n'est pas « rien à faire ») 1ms
+     → expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+   ✓ ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B7 — ni état de PIN ni session vivante : `NOTHING`, aucune ligne ; le `--dry-run` aussi rend `NOTHING` 0ms
+   × ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B5 — une fin de session REFUSÉE (une rotation interrompue au milieu) fait échouer toute l'opération : l'erreur remonte, AUCUNE ligne, la transaction n'est pas validée 1ms
+     → promise resolved "{ outcome: 'ROTATED', cleared: 3, …(1) }" instead of rejecting
+   ✓ pinRotationEntry — la ligne de journal, construite à UN endroit > la charge utile ne porte que des valeurs simples : des nombres, jamais un nom, un numéro, un haché ni un PIN 0ms
+   ✓ pinRotationEntry — la ligne de journal, construite à UN endroit > un nombre qui n'est pas un entier positif ou nul LÈVE, et deux zéros aussi (une ligne sans action) : une ligne incomprise n'est pas écrite à moitié 0ms
+   ✓ parseRotationArgs — les arguments du script > aucun argument, `--dry-run`, `--confirmer <nom>` et `--confirmer=<nom>` sont compris ; le `--` que `pnpm run` peut transmettre est ignoré 0ms
+   ✓ parseRotationArgs — les arguments du script > ⛔ une option inconnue, un argument qui n'est pas une option, `--confirmer` sans nom ou deux fois : REFUSÉ (un mauvais appel n'écrit rien) 0ms
+   ✓ judgeRotationConfirmation — « refus sans confirmation » : le nom de la base visée, retapé (C-2, S-285) > ⛔ sans confirmation ou avec un autre nom : REFUSÉ ; avec le nom de la base : accepté 0ms
+   ✓ judgeRotationConfirmation — « refus sans confirmation » : le nom de la base visée, retapé (C-2, S-285) > `--dry-run` n'exige AUCUNE confirmation (il n'écrit rien) ; une base dont le nom est illisible refuse toute écriture 0ms
+   ✓ databaseNameOf — le nom de la base, lu dans l'adresse de connexion (jamais l'identifiant ni le mot de passe) > rend le dernier segment du chemin, sans le paramétrage ; `null` quand l'adresse est illisible ou sans base 0ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 14 passed (20)
+   Start at  16:42:13
+   Duration  816ms (transform 166ms, setup 0ms, collect 268ms, tests 24ms, environment 0ms, prepare 126ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-rotation.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, terminer les sessions, journaliser, valider » (rang 71 : les membres, PUIS les sessions) ; le résultat dit combien de membres et de sessions ; RIEN n'est écrit hors de la transaction
+AssertionError: expected { Object (outcome, cleared, ...) } to deeply equal { Object (outcome, cleared, ...) }
+
+- Expected
++ Received
+
+  {
+    "cleared": 3,
+    "outcome": "ROTATED",
+-   "sessionsEnded": 2,
++   "sessionsEnded": 0,
+  }
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:106:45
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le nombre de membres ET de sessions, n'a aucune donnée personnelle — et c'est la SEULE ligne
+AssertionError: expected { nom: 'audit', …(1) } to deeply equal { nom: 'audit', …(1) }
+
+- Expected
++ Received
+
+@@ -7,11 +7,11 @@
+        "after": {
+          "liveSessions": 0,
+          "membersWithPinState": 0,
+        },
+        "before": {
+-         "liveSessions": 2,
++         "liveSessions": 0,
+          "membersWithPinState": 3,
+        },
+        "entityId": null,
+        "entityType": "staff_member",
+      },
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:121:28
+    119|     await rotateStaffPins(m.db, {});
+    120|     expect(m.ecritures.filter((e) => e.nom === "audit")).toHaveLength(…
+    121|     expect(m.ecritures[1]).toEqual({
+       |                            ^
+    122|       nom: "audit",
+    123|       args: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (une ligne sans action est un mensonge)
+AssertionError: expected [ 'begin', 'updateMany', …(2) ] to deeply equal [ 'begin', 'updateMany', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "begin",
+    "updateMany",
+-   "sessions",
++   "HORS-TRANSACTION:sessions",
+    "commit",
+  ]
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:156:22
+    154|     expect(issue.r).toEqual({ outcome: "NOTHING" });
+    155|     expect(m.tx.auditLog.create).not.toHaveBeenCalled();
+    156|     expect(m.appels).toEqual(["begin", "updateMany", "sessions", "comm…
+       |                      ^
+    157|   });
+    158| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instruction termine les sessions : la raison `PIN_SECRET_ROTATED` (jamais une valeur existante), l'heure de la BASE (`now()`), sous les conditions du garde (non terminée, sous le plafond, sous l'inactivité — un PARAMÈTRE —, membre actif)
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:171:18
+    169|     await rotateStaffPins(m.db, {});
+    170|     const fins = m.sql.filter((s) => s.type === "execute");
+    171|     expect(fins).toHaveLength(1);
+       |                  ^
+    172|     const { texte, valeurs } = fins[0]!;
+    173|     expect(texte.startsWith("UPDATE pro_staff_sessions"), texte).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : la rotation termine les sessions ET écrit la ligne (rien à effacer n'est pas « rien à faire »)
+AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "cleared": 0,
+-   "outcome": "ROTATED",
+-   "sessionsEnded": 2,
++   "outcome": "NOTHING",
+  }
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:196:45
+    194|   it("⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : la rota…
+    195|     const m = monde({ avecEtatDePin: 0, sessionsVivantes: 2 });
+    196|     expect(await rotateStaffPins(m.db, {})).toEqual({ outcome: "ROTATE…
+       |                                             ^
+    197|     expect(m.appels).toEqual(["begin", "updateMany", "sessions", "audi…
+    198|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B5 — une fin de session REFUSÉE (une rotation interrompue au milieu) fait échouer toute l'opération : l'erreur remonte, AUCUNE ligne, la transaction n'est pas validée
+AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3, …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "cleared": 3,
++   "outcome": "ROTATED",
++   "sessionsEnded": 0,
+  }
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:210:41
+    208|   it("⛔ MD-B5 — une fin de session REFUSÉE (une rotation interrompue a…
+    209|     const m = monde({ avecEtatDePin: 3, sessionsVivantes: 2, echecDesS…
+    210|     await expect(rotateStaffPins(m.db, {})).rejects.toThrow("échec for…
+       |                                         ^
+    211|     expect(m.tx.auditLog.create).not.toHaveBeenCalled();
+    212|     expect(m.appels).not.toContain("commit");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

@@ -1,0 +1,92 @@
+# D360 — pièce « D369 — journal r71 B-8-int-rotation.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 92 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 18195 octets, sha256 7a2834a14fae1d69e3e9fd238fcaf7ca7ab8be7a911b4ab6d21106b2df34f34e.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 B-8-int-rotation.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 17420 octets, sha256 29ef56732a8bb82262299981a3ae9ffc84fc43ce0b499b7cc601aee096766b4a. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/staff-pin-rotation.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts (14 tests | 2 failed) 26245ms
+   × ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES seraient fermées (rang 71) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris 2036ms
+     → expected { …(4) } to deeply equal { …(4) }
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle  1786ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux salles, sont terminées `PIN_SECRET_ROTATED` ; l'inactive, la plafonnée et la terminée gardent leur état ; les appareils sont IDENTIQUES ; une session ouverte AVANT la rotation ne sert PLUS après (401)  1807ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation les termine ET écrit sa ligne (0 membre, n sessions)  1790ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B7 (rang 71) — une rotation SANS MEMBRE : `NOTHING`, aucune ligne de journal 29ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de journal  1833ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé, AUCUNE ligne n'existe  1831ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > ⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au milieu : la base REFUSE la fin des sessions, APRÈS l'effacement des PIN — rien ne reste : ni PIN effacé, ni session terminée, ni ligne  1790ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite dans la transaction n'y survit pas — aucun PIN effacé, aucune ligne  1773ms
+   ✓ ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encore validée) : la rotation L'ATTEND ; la session validée avant la fin des sessions est TERMINÉE `PIN_SECRET_ROTATED` — entrelacement FORCÉ, jamais un délai  1839ms
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien format valide : la connexion par mot de passe n'en émet PAS (`pin: null`) et la connexion par PIN le REFUSE ; APRÈS — un PIN neuf est rendu et ouvre une session  1910ms
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ sont remis à zéro : leur membre se reconnecte par mot de passe et reçoit un PIN neuf (compteur et verrou à zéro)  1989ms
+   × ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ (code 1 ou 2) et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit 3196ms
+     → aucun de ces appels n'a écrit: expected { …(4) } to deeply equal { …(4) }
+   ✓ ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret  2476ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  16:42:47
+   Duration  29.34s (transform 849ms, setup 27ms, collect 2.53s, tests 26.24s, environment 0ms, prepare 79ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/staff-pin-rotation.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES seraient fermées (rang 71) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "appareils": "[{\"id\":\"01a24828-ebff-7985-b7c8-c5524293d109\",\"expires_at\":\"2027-03-05T21:42:51.129Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24828-ecd1-7ab9-bcc3-21162463c783\",\"expires_at\":\"2027-03-05T21:42:51.338Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24828-ed6d-7e11-ae8d-ac4129394c54\",\"expires_at\":\"2027-03-05T21:42:51.498Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24828-ee84-7187-a931-a52d01d3c7f0\",\"expires_at\":\"2027-03-05T21:42:51.776Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24828-ef9a-7ad8-b85c-631972fe8f7b\",\"expires_at\":\"2027-03-05T21:42:52.055Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24828-f0ad-7515-9336-809df71be0f0\",\"expires_at\":\"2027-03-05T21:42:52.330Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24828-f1b9-7df9-b130-4fd62e587ef3\",\"expires_at\":\"2027-03-05T21:42:52.599Z\",\"revoked_at\":null,\"last_used_at\":null}]",
+    "audits": 18,
+    "membres": "[{\"id\":\"01a24828-ebf7-7e70-bca6-02e0d611a6b6\",\"pin_hash\":\"b660c1b79664e8e1d32a5b238a944d3b9ec4671dbd49c3394ddf22e2321c1e6b\",\"pin_generated_at\":\"2026-12-05T21:42:51.129Z\",\"pin_expires_at\":\"2027-03-05T21:42:51.129Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:42:51.129Z\"},{\"id\":\"01a24828-ecc8-728c-9a30-34c6d7328ccc\",\"pin_hash\":\"dcffae29faf5c05f1a8caf30459a82d1d26448199c0607eb9e09ad60de499550\",\"pin_generated_at\":\"2026-12-05T21:42:51.338Z\",\"pin_expires_at\":\"2027-03-05T21:42:51.338Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:42:51.338Z\"},{\"id\":\"01a24828-ed26-7a09-be75-eb873dced8e9\",\"pin_hash\":\"7686f07f77be5ab0e084cc7b02d8ff981f0c1e4f99e25dd09bb4d0c392e004d9\",\"pin_generated_at\":\"2026-12-04T21:42:51.663Z\",\"pin_expires_at\":\"2027-01-04T21:42:51.663Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:42:51.655Z\"},{\"id\":\"01a24828-ee47-715a-9f7c-99531817235c\",\"pin_hash\":\"c36a0bf884a70337529cfada62c4bccdd6b1ad2f0ff6f0030accfc6f8542ceb1\",\"pin_generated_at\":\"2026-12-04T21:42:51.940Z\",\"pin_expires_at\":\"2027-01-04T21:42:51.940Z\",\"pin_failed_count\":3,\"pin_locked_at\":\"2026-12-05T21:42:51.940Z\",\"updated_at\":\"2026-12-05T21:42:51.933Z\"},{\"id\":\"01a24828-ef5e-78aa-8b35-84c41b0e7e49\",\"pin_hash\":\"3252dc24ab5570d4a71b7e137fe2316124d2725951a39d115e2bbc6a3a3ccbd2\",\"pin_generated_at\":\"2026-12-04T21:42:52.218Z\",\"pin_expires_at\":\"2026-12-05T21:42:42.218Z\",\"pin_failed_count\":2,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:42:52.211Z\"},{\"id\":\"01a24828-f072-74e7-932a-492cd84fc601\",\"pin_hash\":null,\"pin_generated_at\":null,\"pin_expires_at\":null,\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:42:52.482Z\"},{\"id\":\"01a24828-f17f-700a-920f-516b85d972bb\",\"pin_hash\":\"fcf236b1dd3ce5570a931e5532173475cc0da2d0dc5da73a72521691dedc96eb\",\"pin_generated_at\":\"2026-12-04T21:42:52.759Z\",\"pin_expires_at\":\"2027-01-04T21:42:52.759Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:42:52.752Z\"}]",
+-   "sessions": "[{\"id\":\"01a24828-ec00-7d09-92cc-e61daf8e9845\",\"last_activity_at\":\"2026-12-05T21:42:52.223Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24828-ecd3-7542-be51-f208ac8f0361\",\"last_activity_at\":\"2026-12-05T21:42:52.494Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24828-ed6e-78fc-bba9-d6f78bd6070f\",\"last_activity_at\":\"2026-12-05T21:42:52.770Z\",\"ended_at\":\"2026-12-05T21:42:52.772Z\",\"end_reason\":\"LOGOUT\"},{\"id\":\"01a24828-ee84-7cdb-a0fc-5b3d9d7eeb35\",\"last_activity_at\":\"2026-12-05T21:42:51.789Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24828-ef9b-756d-b8dd-3d119a5cfa75\",\"last_activity_at\":\"2026-12-05T21:42:52.765Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24828-f0ad-7f33-a0dc-ef91aa2d49f2\",\"last_activity_at\":\"2026-12-05T21:31:52.763Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24828-f1ba-77ad-b4d6-32470b8fc7ef\",\"last_activity_at\":\"2026-12-05T21:42:52.610Z\",\"ended_at\":null,\"end_reason\":null}]",
++   "sessions": "[{\"id\":\"01a24828-ec00-7d09-92cc-e61daf8e9845\",\"last_activity_at\":\"2026-12-05T21:42:52.223Z\",\"ended_at\":\"2026-12-05T21:42:52.780Z\",\"end_reason\":\"PIN_SECRET_ROTATED\"},{\"id\":\"01a24828-ecd3-7542-be51-f208ac8f0361\",\"last_activity_at\":\"2026-12-05T21:42:52.494Z\",\"ended_at\":\"2026-12-05T21:42:52.780Z\",\"end_reason\":\"PIN_SECRET_ROTATED\"},{\"id\":\"01a24828-ed6e-78fc-bba9-d6f78bd6070f\",\"last_activity_at\":\"2026-12-05T21:42:52.770Z\",\"ended_at\":\"2026-12-05T21:42:52.772Z\",\"end_reason\":\"LOGOUT\"},{\"id\":\"01a24828-ee84-7cdb-a0fc-5b3d9d7eeb35\",\"last_activity_at\":\"2026-12-05T21:42:51.789Z\",\"ended_at\":\"2026-12-05T21:42:52.780Z\",\"end_reason\":\"PIN_SECRET_ROTATED\"},{\"id\":\"01a24828-ef9b-756d-b8dd-3d119a5cfa75\",\"last_activity_at\":\"2026-12-05T21:42:52.765Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24828-f0ad-7f33-a0dc-ef91aa2d49f2\",\"last_activity_at\":\"2026-12-05T21:31:52.763Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24828-f1ba-77ad-b4d6-32470b8fc7ef\",\"last_activity_at\":\"2026-12-05T21:42:52.610Z\",\"ended_at\":\"2026-12-05T21:42:52.780Z\",\"end_reason\":\"PIN_SECRET_ROTATED\"}]",
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:137:32
+    135|     const avant = await instantane();
+    136|     expect(await rotateStaffPins(db(), { dryRun: true })).toEqual({ ou…
+    137|     expect(await instantane()).toEqual(avant);
+       |                                ^
+    138|     expect(await lignesAudit(ctx.prisma, "staff.pin_rotate")).toEqual(…
+    139|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ (code 1 ou 2) et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit
+AssertionError: aucun de ces appels n'a écrit: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "appareils": "[{\"id\":\"01a24829-3b12-74d1-923b-5da6c5167359\",\"expires_at\":\"2027-03-05T21:43:11.373Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24829-3bbf-7cb4-8261-fdaba166ffa1\",\"expires_at\":\"2027-03-05T21:43:11.548Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24829-3c35-70cf-b803-c24d2624e7ae\",\"expires_at\":\"2027-03-05T21:43:11.666Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24829-3d52-7bb2-bb05-38837bd8fa19\",\"expires_at\":\"2027-03-05T21:43:11.951Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24829-3e61-719a-9517-c1dcb6c63cfd\",\"expires_at\":\"2027-03-05T21:43:12.222Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24829-3f71-7ab4-8da3-26a47eb3a81e\",\"expires_at\":\"2027-03-05T21:43:12.495Z\",\"revoked_at\":null,\"last_used_at\":null},{\"id\":\"01a24829-407d-7019-b9d7-6b4a8892db93\",\"expires_at\":\"2027-03-05T21:43:12.762Z\",\"revoked_at\":null,\"last_used_at\":null}]",
+    "audits": 18,
+    "membres": "[{\"id\":\"01a24829-3b0d-7025-b8c3-3313ba3aafc2\",\"pin_hash\":\"e3523a97e27d71397339abbc1291c66883f8e84113f3d4845f436729016c616a\",\"pin_generated_at\":\"2026-12-05T21:43:11.373Z\",\"pin_expires_at\":\"2027-03-05T21:43:11.373Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:43:11.373Z\"},{\"id\":\"01a24829-3bbb-7c0f-b49e-6e96463e71f6\",\"pin_hash\":\"506f1df54d738301d4c94ac5d66bd8fe48b40431d38e5122d3157602258e702f\",\"pin_generated_at\":\"2026-12-05T21:43:11.548Z\",\"pin_expires_at\":\"2027-03-05T21:43:11.548Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:43:11.548Z\"},{\"id\":\"01a24829-3bfb-70f3-8b34-26d828f50459\",\"pin_hash\":\"638bf9ff1c4e039cd2149fccaa875e38312a94afc9ef097a081f66da22131e7b\",\"pin_generated_at\":\"2026-12-04T21:43:11.839Z\",\"pin_expires_at\":\"2027-01-04T21:43:11.839Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:43:11.827Z\"},{\"id\":\"01a24829-3d17-74c7-bb2a-1e40d8e10214\",\"pin_hash\":\"5056cd2e6a6ce8d4fa7769b0d59066907d7656fa26d3a07fcc0089431896c432\",\"pin_generated_at\":\"2026-12-04T21:43:12.112Z\",\"pin_expires_at\":\"2027-01-04T21:43:12.112Z\",\"pin_failed_count\":3,\"pin_locked_at\":\"2026-12-05T21:43:12.112Z\",\"updated_at\":\"2026-12-05T21:43:12.105Z\"},{\"id\":\"01a24829-3e26-791e-9e0a-eee0b441fe3e\",\"pin_hash\":\"a69983d26b03aa4dbfbda9d2d57a9bc95ff1ed398edf7f064ca055c4ffa2f2d2\",\"pin_generated_at\":\"2026-12-04T21:43:12.381Z\",\"pin_expires_at\":\"2026-12-05T21:43:02.381Z\",\"pin_failed_count\":2,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:43:12.375Z\"},{\"id\":\"01a24829-3f34-7205-bd6f-698474a12092\",\"pin_hash\":null,\"pin_generated_at\":null,\"pin_expires_at\":null,\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:43:12.645Z\"},{\"id\":\"01a24829-4042-7620-98d0-cd406a3cc602\",\"pin_hash\":\"fcf236b1dd3ce5570a931e5532173475cc0da2d0dc5da73a72521691dedc96eb\",\"pin_generated_at\":\"2026-12-04T21:43:12.922Z\",\"pin_expires_at\":\"2027-01-04T21:43:12.922Z\",\"pin_failed_count\":0,\"pin_locked_at\":null,\"updated_at\":\"2026-12-05T21:43:12.915Z\"}]",
+-   "sessions": "[{\"id\":\"01a24829-3b13-74d8-b67a-644ee13096a9\",\"last_activity_at\":\"2026-12-05T21:43:12.386Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24829-3bc1-702c-8d4e-b99be72ba1ff\",\"last_activity_at\":\"2026-12-05T21:43:12.656Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24829-3c35-7b51-8fcd-527f6b06ef6b\",\"last_activity_at\":\"2026-12-05T21:43:12.931Z\",\"ended_at\":\"2026-12-05T21:43:12.932Z\",\"end_reason\":\"LOGOUT\"},{\"id\":\"01a24829-3d53-7631-aa84-49d29fc8eca8\",\"last_activity_at\":\"2026-12-05T21:43:11.961Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24829-3e61-7d1e-832c-e50853fe5238\",\"last_activity_at\":\"2026-12-05T21:43:12.927Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24829-3f72-74fc-bf03-121142294232\",\"last_activity_at\":\"2026-12-05T21:32:12.926Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24829-407d-7a7b-a081-5715ab5825cb\",\"last_activity_at\":\"2026-12-05T21:43:12.772Z\",\"ended_at\":null,\"end_reason\":null}]",
++   "sessions": "[{\"id\":\"01a24829-3b13-74d8-b67a-644ee13096a9\",\"last_activity_at\":\"2026-12-05T21:43:12.386Z\",\"ended_at\":\"2026-12-05T21:43:14.142Z\",\"end_reason\":\"PIN_SECRET_ROTATED\"},{\"id\":\"01a24829-3bc1-702c-8d4e-b99be72ba1ff\",\"last_activity_at\":\"2026-12-05T21:43:12.656Z\",\"ended_at\":\"2026-12-05T21:43:14.142Z\",\"end_reason\":\"PIN_SECRET_ROTATED\"},{\"id\":\"01a24829-3c35-7b51-8fcd-527f6b06ef6b\",\"last_activity_at\":\"2026-12-05T21:43:12.931Z\",\"ended_at\":\"2026-12-05T21:43:12.932Z\",\"end_reason\":\"LOGOUT\"},{\"id\":\"01a24829-3d53-7631-aa84-49d29fc8eca8\",\"last_activity_at\":\"2026-12-05T21:43:11.961Z\",\"ended_at\":\"2026-12-05T21:43:14.142Z\",\"end_reason\":\"PIN_SECRET_ROTATED\"},{\"id\":\"01a24829-3e61-7d1e-832c-e50853fe5238\",\"last_activity_at\":\"2026-12-05T21:43:12.927Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24829-3f72-74fc-bf03-121142294232\",\"last_activity_at\":\"2026-12-05T21:32:12.926Z\",\"ended_at\":null,\"end_reason\":null},{\"id\":\"01a24829-407d-7a7b-a081-5715ab5825cb\",\"last_activity_at\":\"2026-12-05T21:43:12.772Z\",\"ended_at\":\"2026-12-05T21:43:14.142Z\",\"end_reason\":\"PIN_SECRET_ROTATED\"}]",
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:359:65
+    357|     expect(essai.sortie).toContain("--dry-run");
+    358| 
+    359|     expect(await instantane(), "aucun de ces appels n'a écrit").toEqua…
+       |                                                                 ^
+    360|   }, 240_000);
+    361| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

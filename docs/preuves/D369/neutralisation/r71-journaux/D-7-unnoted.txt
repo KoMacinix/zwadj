@@ -1,0 +1,173 @@
+# D360 — pièce « D369 — journal r71 D-7-unnoted.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 173 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9230 octets, sha256 e216609673fca327a409f9902a05da3dfd8f8936bbf803c45b6c6ede892201d1.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 D-7-unnoted.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8461 octets, sha256 a5267fef98f756080b8fadbf0697b47191cf1ea24e85360bdbc167534b280d57. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/staff/staff-layer-unnoted.test.ts (11 tests | 6 failed) 11ms
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-1 ⛔ MD-D2 — « Verrouiller » : la marque porte le responsable et le NOM du membre ; plus rien n'est « à l'écran » 6ms
+     → expected null to deeply equal { …(2) }
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-2 ⛔ MD-D3 — le REFUS de session (401) : la même marque 1ms
+     → expected null to deeply equal { …(2) }
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-3 ⛔ MD-D1 — l'INACTIVITÉ lue par K-17 (plus personne) : la même marque 1ms
+     → expected null to deeply equal { …(2) }
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-4 — une PANNE de K-17 (l'application masquée sous « indisponible ») et un AUTRE membre vu ailleurs (ME-4) : la même marque 0ms
+     → expected null to deeply equal { …(2) }
+   ✓ ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-5 ⛔ MD-D6 — le temporaire NOTÉ avant le verrou (l'écran du secret l'a rendu : `null`) : AUCUNE marque 0ms
+   × ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-6 ⛔ MD-D9 — la marque ne porte qu'un IDENTIFIANT et un NOM : deux chaînes, aucune autre clé (jamais le secret) 1ms
+     → expected null to deeply equal [ 'managerId', 'memberName' ]
+   × ⛔ (D) — à qui la marque appartient > U-7 ⛔ MD-D4 — le MÊME responsable revient (par le PIN) : la marque reste, pour lui 0ms
+     → expected null to deeply equal { …(2) }
+   ✓ ⛔ (D) — à qui la marque appartient > U-8 ⛔ MD-D5 — un AUTRE membre prend le poste : la marque est EFFACÉE, et ne revient pas au premier responsable 0ms
+   ✓ ⛔ (D) — à qui la marque appartient > U-9 ⛔ MD-D8 — la phrase a servi (le geste suivant confirmé) : la marque est effacée 0ms
+   ✓ ⛔ (D) — à qui la marque appartient > U-10 — un AUTRE compte, ou la couche ÉTEINTE : on repart de rien 0ms
+   ✓ ⛔ (D) — à qui la marque appartient > U-11 — LB-15 : une lecture qui n'apporte rien rend le MÊME objet, marque posée comprise (pas de rendu toutes les 30 s) 0ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  16:45:17
+   Duration  941ms (transform 63ms, setup 122ms, collect 25ms, tests 11ms, environment 461ms, prepare 119ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-layer-unnoted.test.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-1 ⛔ MD-D2 — « Verrouiller » : la marque porte le responsable et le NOM du membre ; plus rien n'est « à l'écran »
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected: 
+{
+  "managerId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "memberName": "Yacine accueil",
+}
+
++ Received: 
+null
+
+ ❯ src/staff/staff-layer-unnoted.test.ts:44:23
+     42|     const s = apres(...devantLeTemporaire, { type: "lock" });
+     43|     expect(s.phase).toBe("entry");
+     44|     expect(marque(s)).toEqual({ managerId: A.id, memberName: NOUVEAU }…
+       |                       ^
+     45|     expect(aLEcran(s)).toBeNull();
+     46|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-2 ⛔ MD-D3 — le REFUS de session (401) : la même marque
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected: 
+{
+  "managerId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "memberName": "Yacine accueil",
+}
+
++ Received: 
+null
+
+ ❯ src/staff/staff-layer-unnoted.test.ts:51:23
+     49|     const s = apres(...devantLeTemporaire, { type: "refused" });
+     50|     expect(s.phase).toBe("entry");
+     51|     expect(marque(s)).toEqual({ managerId: A.id, memberName: NOUVEAU }…
+       |                       ^
+     52|   });
+     53| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-3 ⛔ MD-D1 — l'INACTIVITÉ lue par K-17 (plus personne) : la même marque
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected: 
+{
+  "managerId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "memberName": "Yacine accueil",
+}
+
++ Received: 
+null
+
+ ❯ src/staff/staff-layer-unnoted.test.ts:57:23
+     55|     const s = apres(...devantLeTemporaire, { type: "read", dto: stateD…
+     56|     expect(s.phase).toBe("entry");
+     57|     expect(marque(s)).toEqual({ managerId: A.id, memberName: NOUVEAU }…
+       |                       ^
+     58|   });
+     59| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-4 — une PANNE de K-17 (l'application masquée sous « indisponible ») et un AUTRE membre vu ailleurs (ME-4) : la même marque
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected: 
+{
+  "managerId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "memberName": "Yacine accueil",
+}
+
++ Received: 
+null
+
+ ❯ src/staff/staff-layer-unnoted.test.ts:61:75
+     59| 
+     60|   it("U-4 — une PANNE de K-17 (l'application masquée sous « indisponib…
+     61|     expect(marque(apres(...devantLeTemporaire, { type: "read-failed" }…
+       |                                                                           ^
+     62|     expect(marque(apres(...devantLeTemporaire, { type: "read", dto: st…
+     63|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — l'application se COUVRE pendant qu'un temporaire est à l'écran : la marque, jamais le secret > U-6 ⛔ MD-D9 — la marque ne porte qu'un IDENTIFIANT et un NOM : deux chaînes, aucune autre clé (jamais le secret)
+AssertionError: expected null to deeply equal [ 'managerId', 'memberName' ]
+
+- Expected: 
+[
+  "managerId",
+  "memberName",
+]
+
++ Received: 
+null
+
+ ❯ src/staff/staff-layer-unnoted.test.ts:72:55
+     70|   it("U-6 ⛔ MD-D9 — la marque ne porte qu'un IDENTIFIANT et un NOM : d…
+     71|     const m = marque(apres(...devantLeTemporaire, { type: "lock" })) a…
+     72|     expect(m === null ? null : Object.keys(m).sort()).toEqual(["manage…
+       |                                                       ^
+     73|     expect(Object.values(m ?? {}).every((v) => typeof v === "string"))…
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/staff/staff-layer-unnoted.test.ts > ⛔ (D) — à qui la marque appartient > U-7 ⛔ MD-D4 — le MÊME responsable revient (par le PIN) : la marque reste, pour lui
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected: 
+{
+  "managerId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "memberName": "Yacine accueil",
+}
+
++ Received: 
+null
+
+ ❯ src/staff/staff-layer-unnoted.test.ts:81:23
+     79|     const s = apres(...devantLeTemporaire, { type: "lock" }, { type: "…
+     80|     expect(s.phase).toBe("active");
+     81|     expect(marque(s)).toEqual({ managerId: A.id, memberName: NOUVEAU }…
+       |                       ^
+     82|   });
+     83| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

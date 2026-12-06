@@ -1,0 +1,18 @@
+# D360 — pièce « D369 — journal r71 prevol-sources.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1208 octets, sha256 233b6726cbf8231770d3c4311ce842bcb305d0c20072ea7ff27971db790e12c5.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 prevol-sources.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 437 octets, sha256 2c60048f6f742b7abc83812da980d22b0607667600518de317b092c0bdb6e5df. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/staff/staff-source-guards.spec.ts (37 tests) 30ms
+
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  16:36:29
+   Duration  795ms (transform 185ms, setup 0ms, collect 356ms, tests 30ms, environment 0ms, prepare 130ms)
+
+

@@ -1,0 +1,18 @@
+# D360 — pièce « D369 — journal r71 prevol-magasin.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1204 octets, sha256 46df1c4224c0157a36e8b85ad97c8ad6152f6416a5ebcc0e30964162eb5b66a8.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 prevol-magasin.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 433 octets, sha256 3239aa45ffadfc525c89243d8cd16ed6708830fbaf424d442b021f21543b25b1. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/staff/staff-account-logout.spec.ts (4 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:36:25
+   Duration  1.09s (transform 232ms, setup 0ms, collect 681ms, tests 5ms, environment 0ms, prepare 106ms)
+
+

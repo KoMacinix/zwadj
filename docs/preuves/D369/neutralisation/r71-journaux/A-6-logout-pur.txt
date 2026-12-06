@@ -1,0 +1,76 @@
+# D360 — pièce « D369 — journal r71 A-6-logout-pur.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 76 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4739 octets, sha256 baa6002d54e5cda9593e84f56b085a689ceeb246f271cc9081f36a48d9150117.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 A-6-logout-pur.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3967 octets, sha256 d707b8488c3ffcc867d4de21da373f55e704f88579f418e19a86553c1c6b6db7. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/auth/account-logout.spec.ts (6 tests | 2 failed) 9ms
+   ✓ logoutAccount — la session du membre, puis le jeton, puis les cookies > ⛔ MD-A5 — une session de membre présentée : elle se ferme D'ABORD, le jeton de rafraîchissement ENSUITE, les cookies EN DERNIER ; aucune erreur 1ms
+   ✓ logoutAccount — la session du membre, puis le jeton, puis les cookies > ⛔ MD-A1, MD-A2 — aucune session de membre présentée (un compte sans couche, un compte CLIENT) : rien n'est demandé de ce côté ; le jeton, puis les cookies 0ms
+   × ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton est révoqué QUAND MÊME, les cookies s'effacent, et l'erreur de la session est relancée 6ms
+     → expected [ 'membre' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+   ✓ ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A6 — la révocation du jeton échoue : la session du membre est FERMÉE, les cookies s'effacent, et l'erreur du jeton est relancée 0ms
+   × ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est la PREMIÈRE erreur (la session du membre) qui est relancée 1ms
+     → expected [ 'membre' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+   ✓ ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > sans session de membre, la révocation du jeton échoue : les cookies s'effacent, l'erreur est relancée 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  16:37:34
+   Duration  444ms (transform 38ms, setup 0ms, collect 38ms, tests 9ms, environment 0ms, prepare 121ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/account-logout.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la fermeture de la session du membre échoue : le jeton est révoqué QUAND MÊME, les cookies s'effacent, et l'erreur de la session est relancée
+AssertionError: expected [ 'membre' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+
+- Expected
++ Received
+
+  [
+    "membre",
+-   "jeton",
+-   "cookies",
+  ]
+
+ ❯ src/auth/account-logout.spec.ts:61:23
+     59|     const e = etapes({ echecMembre: true });
+     60|     expect(await issue(e.steps)).toBe("échec forcé : membre");
+     61|     expect(e.journal).toEqual(["membre", "jeton", "cookies"]);
+       |                       ^
+     62|   });
+     63| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/auth/account-logout.spec.ts > ⛔ S-394 — un échec : la déconnexion ÉCHOUE, et le navigateur sort QUAND MÊME > ⛔ les DEUX échouent : les cookies s'effacent, une fois, et c'est la PREMIÈRE erreur (la session du membre) qui est relancée
+AssertionError: expected [ 'membre' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+
+- Expected
++ Received
+
+  [
+    "membre",
+-   "jeton",
+-   "cookies",
+  ]
+
+ ❯ src/auth/account-logout.spec.ts:73:23
+     71|     const e = etapes({ echecMembre: true, echecJeton: true });
+     72|     expect(await issue(e.steps)).toBe("échec forcé : membre");
+     73|     expect(e.journal).toEqual(["membre", "jeton", "cookies"]);
+       |                       ^
+     74|   });
+     75| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

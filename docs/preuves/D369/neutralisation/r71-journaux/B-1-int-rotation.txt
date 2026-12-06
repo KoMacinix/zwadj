@@ -1,0 +1,173 @@
+# D360 — pièce « D369 — journal r71 B-1-int-rotation.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 173 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 12471 octets, sha256 4ef4062b46f752e80197902c6584a4f150a35cd1e53bb69d48429a0a021e819d.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 B-1-int-rotation.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 11696 octets, sha256 24d00cd6ee58f775b221f2c090004b903b760deea7720f0e6898e229726b6cd2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/staff-pin-rotation.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts (14 tests | 6 failed) 26195ms
+   ✓ ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES seraient fermées (rang 71) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris  2039ms
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle 1803ms
+     → expected { Object (outcome, cleared, ...) } to deeply equal { Object (outcome, cleared, ...) }
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux salles, sont terminées `PIN_SECRET_ROTATED` ; l'inactive, la plafonnée et la terminée gardent leur état ; les appareils sont IDENTIQUES ; une session ouverte AVANT la rotation ne sert PLUS après (401) 1797ms
+     → une session VIVANTE est terminée par la rotation: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation les termine ET écrit sa ligne (0 membre, n sessions) 1785ms
+     → expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B7 (rang 71) — une rotation SANS MEMBRE : `NOTHING`, aucune ligne de journal 28ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de journal  1781ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé, AUCUNE ligne n'existe  1802ms
+   × ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > ⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au milieu : la base REFUSE la fin des sessions, APRÈS l'effacement des PIN — rien ne reste : ni PIN effacé, ni session terminée, ni ligne 1793ms
+     → la rotation dit qu'elle a échoué: expected 'aboutie' to be 'refusée' // Object.is equality
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite dans la transaction n'y survit pas — aucun PIN effacé, aucune ligne  1771ms
+   × ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encore validée) : la rotation L'ATTEND ; la session validée avant la fin des sessions est TERMINÉE `PIN_SECRET_ROTATED` — entrelacement FORCÉ, jamais un délai 1818ms
+     → la session ouverte pendant la rotation, validée avant la fin des sessions, est terminée: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien format valide : la connexion par mot de passe n'en émet PAS (`pin: null`) et la connexion par PIN le REFUSE ; APRÈS — un PIN neuf est rendu et ouvre une session  1914ms
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ sont remis à zéro : leur membre se reconnecte par mot de passe et reçoit un PIN neuf (compteur et verrou à zéro)  1989ms
+   ✓ ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ (code 1 ou 2) et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit  3306ms
+   × ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret 2416ms
+     → expected { liveSessions: +0, …(1) } to deeply equal { membersWithPinState: 6, …(1) }
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 8 passed (14)
+   Start at  16:39:01
+   Duration  29.27s (transform 858ms, setup 24ms, collect 2.53s, tests 26.19s, environment 0ms, prepare 79ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/staff-pin-rotation.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle
+AssertionError: expected { Object (outcome, cleared, ...) } to deeply equal { Object (outcome, cleared, ...) }
+
+- Expected
++ Received
+
+  {
+    "cleared": 6,
+    "outcome": "ROTATED",
+-   "sessionsEnded": 4,
++   "sessionsEnded": 0,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:146:45
+    144|     const w = await monde();
+    145|     const attendu = await avecEtatDePin();
+    146|     expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "ROTATE…
+       |                                             ^
+    147| 
+    148|     expect(await avecEtatDePin(), "plus aucun membre n'a le moindre ét…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux salles, sont terminées `PIN_SECRET_ROTATED` ; l'inactive, la plafonnée et la terminée gardent leur état ; les appareils sont IDENTIQUES ; une session ouverte AVANT la rotation ne sert PLUS après (401)
+AssertionError: une session VIVANTE est terminée par la rotation: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ended": true,
+-   "reason": "PIN_SECRET_ROTATED",
++   "ended": false,
++   "reason": null,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:186:130
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation les termine ET écrit sa ligne (0 membre, n sessions)
+AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "cleared": 0,
+-   "outcome": "ROTATED",
+-   "sessionsEnded": 4,
++   "outcome": "NOTHING",
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:199:45
+    197|     await ctx.prisma.$executeRaw`UPDATE pro_staff_members SET pin_hash…
+    198|     expect(await avecEtatDePin(), "précondition : plus aucun état de P…
+    199|     expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "ROTATE…
+       |                                             ^
+    200|     const lignes = await lignesAudit(ctx.prisma, "staff.pin_rotate");
+    201|     expect(lignes.map((l) => l.before)).toEqual([{ membersWithPinState…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > ⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au milieu : la base REFUSE la fin des sessions, APRÈS l'effacement des PIN — rien ne reste : ni PIN effacé, ni session terminée, ni ligne
+AssertionError: la rotation dit qu'elle a échoué: expected 'aboutie' to be 'refusée' // Object.is equality
+
+Expected: "refusée"
+Received: "aboutie"
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:250:55
+    248|       () => "refusée"
+    249|     );
+    250|     expect(issue, "la rotation dit qu'elle a échoué").toBe("refusée");
+       |                                                       ^
+    251|     expect(await instantane(), "rien n'a bougé : ni colonne, ni sessio…
+    252|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encore validée) : la rotation L'ATTEND ; la session validée avant la fin des sessions est TERMINÉE `PIN_SECRET_ROTATED` — entrelacement FORCÉ, jamais un délai
+AssertionError: la session ouverte pendant la rotation, validée avant la fin des sessions, est terminée: expected { ended: false, reason: null } to deeply equal { ended: true, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ended": true,
+-   "reason": "PIN_SECRET_ROTATED",
++   "ended": false,
++   "reason": null,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:287:142
+    285|     const r = await enCours;
+    286|     expect(r.outcome).toBe("ROTATED");
+    287|     expect((await finsParJeton()).get(jetonNeuf), "la session ouverte …
+       |                                                                                                                                              ^
+    288|   });
+    289| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret
+AssertionError: expected { liveSessions: +0, …(1) } to deeply equal { membersWithPinState: 6, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "liveSessions": 4,
++   "liveSessions": 0,
+    "membersWithPinState": 6,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:371:31
+    369|     expect(lignes).toHaveLength(1);
+    370|     // ⚠ Corrigé après le rouge (D369) : la ligne de journal du rang 7…
+    371|     expect(lignes[0]!.before).toEqual({ membersWithPinState: attendu, …
+       |                               ^
+    372|     expect(r.sortie, "le script dit combien de sessions il a fermées (…
+    373|     expect(r.sortie.includes("zwadj:zwadj"), "jamais l'identifiant ni …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

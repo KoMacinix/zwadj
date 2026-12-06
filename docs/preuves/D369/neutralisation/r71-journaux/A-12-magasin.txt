@@ -1,0 +1,101 @@
+# D360 — pièce « D369 — journal r71 A-12-magasin.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 101 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6041 octets, sha256 15871086d3cdb937ddbd75868d1c342c3218e87c88d6cbbd052e124b062b1b61.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 A-12-magasin.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5271 octets, sha256 1f014082be923c53ddb6610ac66428af3fe74c5eb1072bb5150e0550a78fc0aa. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/staff/staff-account-logout.spec.ts (4 tests | 3 failed) 12ms
+   ✓ endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A3, MD-A9, MD-A13 — la fin `LOGOUT` de la session dont le HACHÉ est présenté : non terminée, sous le plafond, sous l'inactivité (un PARAMÈTRE, MP-43), membre actif ; l'heure est celle de la BASE 3ms
+   × endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7, MD-A8 — une session terminée : UNE ligne `staff.logout`, l'acteur est le compte de la salle LU EN BASE (rôle `PRO`), le membre, `{ memberId }` — rien d'autre ; dans la transaction validée ; `ended: true` 6ms
+     → expected [] to deeply equal [ { data: { …(7) } } ]
+   × endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A9, MD-A10, MD-A11 — AUCUNE session vivante ne répond (déjà terminée, morte, inconnue, ou terminée par la déconnexion concurrente) : AUCUNE ligne, `ended: false` 1ms
+     → expected { ended: true } to deeply equal { ended: false }
+   × endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7 — un journal qui ÉCHOUE fait échouer la fermeture : l'erreur remonte, la transaction n'est PAS validée (aucune fin sans trace) 1ms
+     → expected 'aboutie' to be 'échec forcé du journal' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  16:38:37
+   Duration  1.19s (transform 233ms, setup 0ms, collect 678ms, tests 12ms, environment 0ms, prepare 175ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-account-logout.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7, MD-A8 — une session terminée : UNE ligne `staff.logout`, l'acteur est le compte de la salle LU EN BASE (rôle `PRO`), le membre, `{ memberId }` — rien d'autre ; dans la transaction validée ; `ended: true`
+AssertionError: expected [] to deeply equal [ { data: { …(7) } } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "data": {
+-       "action": "staff.logout",
+-       "actorId": "018f0000-0000-7000-8000-0000000071c1",
+-       "actorMemberId": "018f0000-0000-7000-8000-0000000071b1",
+-       "actorRole": "PRO",
+-       "after": {
+-         "memberId": "018f0000-0000-7000-8000-0000000071b1",
+-       },
+-       "entityId": "018f0000-0000-7000-8000-0000000071a1",
+-       "entityType": "staff_session",
+-     },
+-   },
+- ]
++ []
+
+ ❯ src/staff/staff-account-logout.spec.ts:95:22
+     93|     const f = faux([[LIGNE_FERMEE]]);
+     94|     expect(await fermeture(f.store)({ tokenHash: HACHE })).toEqual({ e…
+     95|     expect(f.audits).toEqual([
+       |                      ^
+     96|       { data: { actorId: COMPTE, actorRole: "PRO", actorMemberId: MEMB…
+     97|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A9, MD-A10, MD-A11 — AUCUNE session vivante ne répond (déjà terminée, morte, inconnue, ou terminée par la déconnexion concurrente) : AUCUNE ligne, `ended: false`
+AssertionError: expected { ended: true } to deeply equal { ended: false }
+
+- Expected
++ Received
+
+  {
+-   "ended": false,
++   "ended": true,
+  }
+
+ ❯ src/staff/staff-account-logout.spec.ts:103:60
+    101|   it("⛔ MD-A9, MD-A10, MD-A11 — AUCUNE session vivante ne répond (déjà…
+    102|     const f = faux([[]]);
+    103|     expect(await fermeture(f.store)({ tokenHash: HACHE })).toEqual({ e…
+       |                                                            ^
+    104|     expect(f.audits).toEqual([]);
+    105|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/staff/staff-account-logout.spec.ts > endSessionOnAccountLogout — UNE instruction, sous les conditions d'une session VIVANTE (S-395) > ⛔ MD-A7 — un journal qui ÉCHOUE fait échouer la fermeture : l'erreur remonte, la transaction n'est PAS validée (aucune fin sans trace)
+AssertionError: expected 'aboutie' to be 'échec forcé du journal' // Object.is equality
+
+Expected: "échec forcé du journal"
+Received: "aboutie"
+
+ ❯ src/staff/staff-account-logout.spec.ts:113:19
+    111|       (e: unknown) => (e instanceof Error ? e.message : String(e))
+    112|     );
+    113|     expect(issue).toBe("échec forcé du journal");
+       |                   ^
+    114|     expect(f.issues).toEqual(["annulée"]);
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

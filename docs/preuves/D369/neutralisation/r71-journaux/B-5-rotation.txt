@@ -1,0 +1,68 @@
+# D360 — pièce « D369 — journal r71 B-5-rotation.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 68 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 7624 octets, sha256 b3f6434d356144303a51c44d83e07c9795d7515b0a6a333d2536e9034b6312d2.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 B-5-rotation.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6854 octets, sha256 72921d578d7b3f33fe6c95dbc7f6a8ac377cc8f8a59b5d6dd4bcff0bd2981c5c. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/staff/staff-pin-rotation.spec.ts (20 tests | 1 failed) 19ms
+   ✓ l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ les données écrites sont EXACTEMENT les cinq colonnes du PIN remises à leur état d'avant le PIN (haché, deux dates, verrou : nuls ; compteur : zéro) 1ms
+   ✓ l'effacement — les cinq colonnes de R-2, rien d'autre > ⛔ le filtre cible les membres qui ont un ÉTAT de PIN : une clause par colonne effacée, et aucune de plus (un membre déjà propre n'est pas réécrit) 1ms
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ des PIN à effacer : l'ordre est « ouvrir, effacer, terminer les sessions, journaliser, valider » (rang 71 : les membres, PUIS les sessions) ; le résultat dit combien de membres et de sessions ; RIEN n'est écrit hors de la transaction 1ms
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ l'effacement est écrit avec le filtre et les données de R-2, rien d'autre 0ms
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ la ligne de journal est d'acteur `SCRIPT` (ni compte, ni membre), porte le nombre de membres ET de sessions, n'a aucune donnée personnelle — et c'est la SEULE ligne 1ms
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ `--dry-run` : il COMPTE (les membres ET les sessions vivantes), il n'écrit RIEN (ni effacement, ni fin de session, ni ligne), et le dit ; l'ouverture d'une transaction n'est pas une écriture 1ms
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ aucun membre n'a d'état de PIN : rien à effacer, AUCUNE ligne de journal (une ligne sans action est un mensonge) 0ms
+   ✓ rotateStaffPins — une transaction : l'effacement, puis UNE ligne de journal > ⛔ un journal qui ÉCHOUE fait échouer toute l'opération : l'erreur remonte, la transaction n'est pas validée (le script sort en échec, rien n'est effacé en base — mesuré sur PostgreSQL réel) 1ms
+   ✓ ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B1, MD-B2, MD-B11 — UNE instruction termine les sessions : la raison `PIN_SECRET_ROTATED` (jamais une valeur existante), l'heure de la BASE (`now()`), sous les conditions du garde (non terminée, sous le plafond, sous l'inactivité — un PARAMÈTRE —, membre actif) 1ms
+   ✓ ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B6 — le comptage du `--dry-run` porte les MÊMES conditions que la fin (une session comptée est une session que la rotation terminerait) 0ms
+   × ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : la rotation termine les sessions ET écrit la ligne (rien à effacer n'est pas « rien à faire ») 7ms
+     → expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+   ✓ ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B7 — ni état de PIN ni session vivante : `NOTHING`, aucune ligne ; le `--dry-run` aussi rend `NOTHING` 2ms
+   ✓ ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B5 — une fin de session REFUSÉE (une rotation interrompue au milieu) fait échouer toute l'opération : l'erreur remonte, AUCUNE ligne, la transaction n'est pas validée 0ms
+   ✓ pinRotationEntry — la ligne de journal, construite à UN endroit > la charge utile ne porte que des valeurs simples : des nombres, jamais un nom, un numéro, un haché ni un PIN 0ms
+   ✓ pinRotationEntry — la ligne de journal, construite à UN endroit > un nombre qui n'est pas un entier positif ou nul LÈVE, et deux zéros aussi (une ligne sans action) : une ligne incomprise n'est pas écrite à moitié 1ms
+   ✓ parseRotationArgs — les arguments du script > aucun argument, `--dry-run`, `--confirmer <nom>` et `--confirmer=<nom>` sont compris ; le `--` que `pnpm run` peut transmettre est ignoré 0ms
+   ✓ parseRotationArgs — les arguments du script > ⛔ une option inconnue, un argument qui n'est pas une option, `--confirmer` sans nom ou deux fois : REFUSÉ (un mauvais appel n'écrit rien) 0ms
+   ✓ judgeRotationConfirmation — « refus sans confirmation » : le nom de la base visée, retapé (C-2, S-285) > ⛔ sans confirmation ou avec un autre nom : REFUSÉ ; avec le nom de la base : accepté 0ms
+   ✓ judgeRotationConfirmation — « refus sans confirmation » : le nom de la base visée, retapé (C-2, S-285) > `--dry-run` n'exige AUCUNE confirmation (il n'écrit rien) ; une base dont le nom est illisible refuse toute écriture 0ms
+   ✓ databaseNameOf — le nom de la base, lu dans l'adresse de connexion (jamais l'identifiant ni le mot de passe) > rend le dernier segment du chemin, sans le paramétrage ; `null` quand l'adresse est illisible ou sans base 0ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  16:41:41
+   Duration  732ms (transform 168ms, setup 0ms, collect 262ms, tests 19ms, environment 0ms, prepare 171ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-pin-rotation.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-pin-rotation.spec.ts > ⛔ rang 71 (D369, (B)) — la rotation TERMINE toutes les sessions VIVANTES, avec la valeur NEUVE > ⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : la rotation termine les sessions ET écrit la ligne (rien à effacer n'est pas « rien à faire »)
+AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "cleared": 0,
+-   "outcome": "ROTATED",
+-   "sessionsEnded": 2,
++   "outcome": "NOTHING",
+  }
+
+ ❯ src/staff/staff-pin-rotation.spec.ts:196:45
+    194|   it("⛔ MD-B8 — des sessions vivantes mais AUCUN état de PIN : la rota…
+    195|     const m = monde({ avecEtatDePin: 0, sessionsVivantes: 2 });
+    196|     expect(await rotateStaffPins(m.db, {})).toEqual({ outcome: "ROTATE…
+       |                                             ^
+    197|     expect(m.appels).toEqual(["begin", "updateMany", "sessions", "audi…
+    198|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

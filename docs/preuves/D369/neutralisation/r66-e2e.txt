@@ -1,0 +1,114 @@
+# D360 — pièce « D369 — campagne r66-e2e » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 114 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10644 octets, sha256 c468e372c4fcf01ab89bc5df74049b0e4d472fcbfd56642243ce9083cd3a2dd0.
+⛔ PIÈCE MASQUÉE — D369 — campagne r66-e2e. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 9886 octets, sha256 b40ce6c4eb10c2407560da46dedabae799958bae227f1b103c413ec259dfaa51. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 18a6fe0f4d7b90ec1f2bdf2bcbfdb73181ded1d59d2a07ff7b18c7fccac33c35  (neutralize-r66.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-1 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `7cb68e6..1c8b190` du rang 66) :
+  contrôle R-1 ✓ 111 fichier(s) du rang 66 (`7cb68e6..1c8b190`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 27 déclarées · 27 jouées · 0 non jouée(s) (sans --int) · 3 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol e2e-r66 : code 0 · ok 2 · x 0
+  pré-vol marques : code 0 · passés 26 · en échec 0
+  pré-vol style : code 0 · passés 31 · en échec 0
+✓ M-1. ⛔ une seule marque par jour (le premier créneau)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 9 · en échec 17 · AssertionError: expected [ 'is-available' ] to deeply equal [ Array(3) ]
+✓ M-2. ⛔ toutes les marques prennent l'état du premier créneau
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 19 · en échec 7 · AssertionError: expected [ Array(3) ] to deeply equal [ Array(3) ]
+✓ M-3. ⛔ les marques sont rendues dans l'ordre INVERSE de la réponse
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 19 · en échec 7 · AssertionError: expected [ 'is-booked', 'is-available', …(1) ] to deeply equal [ Array(3) ]
+✓ M-4. ⛔ la marque n'emploie plus les couleurs de la LÉGENDE (classe `.cal-chip` perdue)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 25 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ M-5. ⛔ les marques ne sont plus décoratives (`aria-hidden` perdu)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 25 · en échec 1 · AssertionError: expected null to be 'true' // Object.is equality
+✓ M-6. ⛔ la rangée des marques disparaît
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 4 · en échec 22 · AssertionError: expected [] to deeply equal [ Array(3) ]
+✓ C-1. ⛔ la case prend toujours la couleur de son premier créneau (l'uniformité n'est plus exigée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 21 · en échec 5 · AssertionError: expected [ 'is-available' ] to deeply equal [ 'is-mixed' ]
+✓ C-2. ⛔ une case mixte repasse « Réservé » en entier (la règle d'avant)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 21 · en échec 5 · AssertionError: expected [ 'is-booked' ] to deeply equal [ 'is-mixed' ]
+✓ C-3. ⛔ la case n'est plus jamais colorée, même uniforme
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 15 · en échec 11 · AssertionError: expected [ 'is-mixed' ] to deeply equal [ 'is-available' ]
+✓ C-4. ⛔ un jour sans créneau paraît libre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 25 · en échec 1 · AssertionError: expected [ 'is-available' ] to deeply equal [ 'is-empty' ]
+✓ T-1. ⛔ le texte ne nomme que le premier créneau
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [marques] code 1 · passés 22 · en échec 4 · AssertionError: expected ', Matin : Disponible' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+✓ T-2. ⛔ le numéro du jour se colle au premier créneau (plus de séparateur en tête)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 22 · en échec 4 · AssertionError: expected 'Matin : Disponible, Après-midi : Disp…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+✓ T-3. ⛔ les créneaux s'enchaînent sans séparateur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 22 · en échec 4 · AssertionError: expected ', Matin : DisponibleAprès-midi : Disp…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+✓ T-4. ⛔ l'état n'est plus dit dans la langue de l'écran (le code brut)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 22 · en échec 4 · AssertionError: expected ', Matin : AVAILABLE, Après-midi : AVA…' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+✓ T-5. ⛔ en arabe, le nom du créneau reste en français
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 25 · en échec 1 · AssertionError: expected '، Matin: محجوب، Après-midi: طلب قيد ا…' to be '، صباح: محجوب، بعد الظهر: طلب قيد الد…' // Object.is equality
+✓ T-6. ⛔ la case ne porte plus qu'un mot d'état, sans les créneaux
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 22 · en échec 4 · AssertionError: expected 'Disponible' to be ', Matin : Disponible, Après-midi : Di…' // Object.is equality
+✓ S-1. ⛔ la rangée des marques ne passe plus à la ligne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · passés 30 · en échec 1 · AssertionError: expected 'display: flex; flex-wrap: nowrap; jus…' to match /flex-wrap:\s*wrap/
+✓ S-2. ⛔ la marque redéfinit son remplissage (les couleurs de la légende sont écrasées)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · passés 30 · en échec 1 · AssertionError: expected 'flex: 1 1 8px; inline-size: auto; max…' not to match /background/
+✓ S-3. ⛔ le contour des marques redevient pâle (`--line`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · passés 30 · en échec 1 · AssertionError: clair · available: expected 1.2688774649087908 to be greater than or equal to 3
+✓ S-4. ⛔ un week-end mixte reprend la teinte foncée de la règle partagée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · passés 29 · en échec 2 · AssertionError: règle week-end mixte: expected undefined to be defined
+✓ S-5. ⛔ une propriété PHYSIQUE dans la rangée des marques
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [style] code 1 · passés 30 · en échec 1 · AssertionError: expected 'display: flex; flex-wrap: wrap; justi…' not to match /(^|[;{\s-])(left|right|width|height|m…/
+✓ K-1. ⛔ le modèle français perd l'état du créneau
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 25 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ K-2. ⛔ la clé arabe du séparateur disparaît (clé renommée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [marques] code 1 · passés 25 · en échec 1 · AssertionError: expected ', صباح: محجوب, بعد الظهر: طلب قيد الد…' to be '(séparateur absent)صباح: محجوب(sépara…' // Object.is equality
+✓ X-1. ⛔ (navigateur) la marque ne porte plus la couleur de son état
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r66] code 1 · ok 1 · x 1 · Error: expect(received).toBe(expected) // Object.is equality
+✓ X-2. ⛔ (navigateur) une case mixte repasse « Réservé » en entier
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r66] code 1 · ok 1 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toHaveClass(expected)
+✓ X-3. ⛔ (navigateur) à 360 px, les marques ne tiennent plus sur une ligne dans la case
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r66] code 1 · ok 1 · x 1 · Error: expect(received).toBe(expected) // Object.is equality
+✓ X-4. ⛔ (navigateur) les marques s'aplatissent jusqu'à disparaître
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r66] code 1 · ok 1 · x 1 · Error: marque 0
+  empreintes : 4 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+27 garde(s) mordue(s) sur 27 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 27 sur 27, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

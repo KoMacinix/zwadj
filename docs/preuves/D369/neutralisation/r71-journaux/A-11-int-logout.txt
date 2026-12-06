@@ -1,0 +1,62 @@
+# D360 — pièce « D369 — journal r71 A-11-int-logout.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 62 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6691 octets, sha256 295126dfa1e040ef9ecf8b22c6b86becf4b4e13219a62f578714a92852479515.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 A-11-int-logout.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5918 octets, sha256 8936ba78f118d37add03225620283e9487cea34826107b84056cd79432c0e523. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/staff-account-logout.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-account-logout.int-spec.ts (14 tests | 1 failed) 4565ms
+   ✓ ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVANTE du Manager : terminée `LOGOUT` ; UNE ligne `staff.logout` (acteur : le compte de la salle, LU EN BASE ; le membre ; `{ memberId }`) ; `zwadj_ss` effacé aux attributs de la pose ; le jeton de rafraîchissement révoqué  485ms
+   ✓ ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A13, MD-A15 — LE CHEMIN DE ME-15 : K-16 JAMAIS appelé ; le compte se déconnecte puis se RECONNECTE sur le MÊME navigateur : aucun membre n'est identifié — et le jeton du membre, même REJOUÉ, ne sert plus (K-17 : aucun membre ; une route du personnel : 401 `STAFF_SESSION_REQUIRED`)  365ms
+   ✓ ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 — D11 : la session du MÊME membre sur un AUTRE poste n'est PAS fermée  338ms
+   ✓ ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A1 — un compte CLIENT : 200, son jeton révoqué et son cookie effacé ; AUCUN `Set-Cookie` du cookie du membre ; aucune ligne de journal 157ms
+   ✓ ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A1 — un PRO dont la couche est ÉTEINTE : 200, son jeton révoqué ; AUCUN `Set-Cookie` du cookie du membre ; aucune ligne de journal 202ms
+   ✓ ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A2 — la couche allumée, AUCUN cookie de membre présenté : aucune écriture (la session ouverte ailleurs reste), aucune ligne, aucun `Set-Cookie` du cookie du membre 267ms
+   ✓ ⛔ MD-A1, MD-A2 — sans session de membre à fermer, la déconnexion d'aujourd'hui > ⛔ MD-A2 — un cookie de membre MAL FORMÉ : aucune écriture, aucune ligne ; le cookie présenté est EFFACÉ 268ms
+   ✓ ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — INACTIVE au-delà de la limite (que personne n'a encore touchée) : `ended_at` reste nul, aucune ligne ; son cookie est effacé 271ms
+   × ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — au PLAFOND : `ended_at` reste nul, aucune ligne ; son cookie est effacé 280ms
+     → expected 2026-12-05T21:38:23.890Z to be null
+   ✓ ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A10, MD-A17 — « Quitter ce poste » : K-16 PUIS la déconnexion : la fin de K-16 reste (sa date ne bouge pas), UNE seule ligne `staff.logout` — même si le navigateur représentait le cookie 272ms
+   ✓ ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A10, MD-A16 — un membre DÉSACTIVÉ entre-temps : la fin `DISABLED` de K-22 reste, aucune ligne `staff.logout`  606ms
+   ✓ ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A4 — la base REFUSE la fin de la session : 500 ; les DEUX cookies effacés ; le jeton de rafraîchissement révoqué quand même ; la session reste ouverte, aucune ligne 298ms
+   ✓ ⛔ S-394 — un ÉCHEC FORCÉ : la déconnexion échoue (500), et le navigateur sort QUAND MÊME > ⛔ MD-A7 — le JOURNAL refuse la ligne : la fin est ANNULÉE avec elle (une transaction) ; 500 ; les deux cookies effacés ; le jeton révoqué 282ms
+   ✓ ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hors du service, les deux déconnexions l'attendent, puis le verrou tombe  321ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  16:38:18
+   Duration  7.65s (transform 860ms, setup 27ms, collect 2.55s, tests 4.57s, environment 0ms, prepare 78ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/staff-account-logout.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-account-logout.int-spec.ts > ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A9 — au PLAFOND : `ended_at` reste nul, aucune ligne ; son cookie est effacé
+AssertionError: expected 2026-12-05T21:38:23.890Z to be null
+
+- Expected: 
+null
+
++ Received: 
+2026-12-05T21:38:23.890Z
+
+ ❯ test/int/staff-account-logout.int-spec.ts:203:67
+    201|     const res = await appeler(ctx, undefined, p.jar, "post", DECONNEXI…
+    202|     expect(res.status).toBe(200);
+    203|     expect((await sessionParJeton(ctx.prisma, p.jeton)).ended_at).toBe…
+       |                                                                   ^
+    204|     expect(await lignesAudit(ctx.prisma, "staff.logout")).toEqual([]);
+    205|     exigeEffacement(res, "zwadj_ss", "/api/v1", "strict");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

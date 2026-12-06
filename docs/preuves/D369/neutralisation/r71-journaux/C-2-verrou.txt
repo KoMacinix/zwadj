@@ -1,0 +1,196 @@
+# D360 — pièce « D369 — journal r71 C-2-verrou.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 196 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8212 octets, sha256 1d5d669139cb2e8da2c3ac2ec9bc39e932b1645ef1796690a62ea673e7e30e65.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 C-2-verrou.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7444 octets, sha256 15f169b778210cef0b2af987fd70a9164b9e0de9fc7f93f166cb3ff9562ecf84. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-lock-secrets.test.tsx (11 tests | 1 failed) 2006ms
+   × ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas 266ms
+     → expected <div …(4)>…(2)</div> to be null
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-2 ⛔ MD-C2 — le REFUS de session (401 d'un appel protégé) : la boîte n'est plus dans le document 100ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-3 MD-C3 — « Verrouiller » (l'époque avance, l'en-tête est remonté) : la boîte n'est pas dans le document 63ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-4 ⛔ MD-C4, S-401 — la boîte MONTRE un PIN rendu par K-18 (le membre n'en avait pas de valable) : au verrou, la boîte part et le PIN n'est NULLE PART 128ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le verrou, le temporaire n'est NULLE PART (ni masqué) ; le MÊME responsable revient : la phrase « non noté, réinitialisez », jamais le temporaire 204ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n'est nulle part ; au retour du MÊME responsable, la phrase 142ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le temporaire n'est nulle part ; au retour, la phrase 138ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-4 ⛔ MD-D5 — un AUTRE responsable déverrouille : ni temporaire ni phrase ; et le premier qui revient ensuite ne la lit pas non plus  327ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-5 ⛔ MD-D6 — le temporaire NOTÉ (« Je l'ai noté ») avant le verrou : au retour, AUCUNE phrase 248ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-6 MD-D7 — quitter la page pendant que le temporaire est affiché : rien ne change (le temporaire perdu, aucune phrase) — même si l'écran se verrouille PENDANT l'absence de la page, puis qu'on y revient 207ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant CONFIRMÉ de la carte (réinitialiser ce membre) 182ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  16:44:20
+   Duration  4.31s (transform 756ms, setup 114ms, collect 1.44s, tests 2.01s, environment 466ms, prepare 97ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock-secrets.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas
+AssertionError: expected <div …(4)>…(2)</div> to be null
+
+- Expected: 
+null
+
++ Received: 
+<div
+  aria-labelledby="_r_1_"
+  aria-modal="true"
+  class="dialog-panel staff-dialog"
+  role="dialog"
+>
+  <h2
+    id="_r_1_"
+  >
+    Changer mon mot de passe
+  </h2>
+  <form
+    class="form"
+    novalidate=""
+  >
+    <p
+      class="staff-intro"
+    >
+      Choisissez un nouveau mot de passe pour votre profil du personnel.
+    </p>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_8_"
+          >
+            Mot de passe actuel
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="current-password"
+        dir="ltr"
+        id="_r_8_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_9_"
+          >
+            Nouveau mot de passe
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="new-password"
+        dir="ltr"
+        id="_r_9_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <div
+      class="field"
+    >
+      <div
+        class="field-head"
+      >
+        <span>
+          <label
+            for="_r_a_"
+          >
+            Confirmer le nouveau mot de passe
+          </label>
+          <span
+            aria-hidden="true"
+            class="req"
+          >
+            *
+          </span>
+        </span>
+        <button
+          class="pw-toggle"
+          type="button"
+        >
+          Afficher
+        </button>
+      </div>
+      <input
+        autocomplete="new-password"
+        dir="ltr"
+        id="_r_a_"
+        required=""
+        type="password"
+        value=""
+      />
+    </div>
+    <button
+      class="btn btn-accent"
+      type="submit"
+    >
+      Changer le mot de passe
+    </button>
+    <button
+      class="btn btn-ghost"
+      type="button"
+    >
+      Annuler
+    </button>
+  </form>
+</div>
+
+ ❯ src/staff/staff-lock-secrets.test.tsx:147:33
+    145|     expect(boiteDuMotDePasse()).toBeNull();
+    146|     await deverrouille(moi);
+    147|     expect(boiteDuMotDePasse()).toBeNull();
+       |                                 ^
+    148|   });
+    149| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,27 @@
+# D360 — pièce « D369 — journal r71 prevol-int-logout.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 27 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2961 octets, sha256 12616332781a0a46d178204aacaecbb9f7e41dd8578d6071385f20a4e7433345.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 prevol-int-logout.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2186 octets, sha256 2555318236c53fcd9c604a01017541b575a7a42e8e2258614824e979a72bdbe3. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/staff-account-logout.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ test/int/staff-account-logout.int-spec.ts (14 tests) 4647ms
+   ✓ ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A8 — la session VIVANTE du Manager : terminée `LOGOUT` ; UNE ligne `staff.logout` (acteur : le compte de la salle, LU EN BASE ; le membre ; `{ memberId }`) ; `zwadj_ss` effacé aux attributs de la pose ; le jeton de rafraîchissement révoqué  460ms
+   ✓ ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A3, MD-A13, MD-A15 — LE CHEMIN DE ME-15 : K-16 JAMAIS appelé ; le compte se déconnecte puis se RECONNECTE sur le MÊME navigateur : aucun membre n'est identifié — et le jeton du membre, même REJOUÉ, ne sert plus (K-17 : aucun membre ; une route du personnel : 401 `STAFF_SESSION_REQUIRED`)  364ms
+   ✓ ⛔ (A) ME-15 — la déconnexion du COMPTE ferme la session du membre que ce navigateur présente, et efface son cookie > ⛔ MD-A12 — D11 : la session du MÊME membre sur un AUTRE poste n'est PAS fermée  359ms
+   ✓ ⛔ MD-A9, MD-A10, MD-A16 — une session déjà morte ou déjà terminée n'est PAS réécrite (un journal qui ment, D358 1 d) > ⛔ MD-A10, MD-A16 — un membre DÉSACTIVÉ entre-temps : la fin `DISABLED` de K-22 reste, aucune ligne `staff.logout`  620ms
+   ✓ ⛔ MD-A11 — deux déconnexions au même instant (deux onglets, le même pot) > ⛔ UNE fin, UNE ligne — entrelacement FORCÉ : la session est verrouillée hors du service, les deux déconnexions l'attendent, puis le verrou tombe  322ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  16:35:29
+   Duration  8.17s (transform 945ms, setup 25ms, collect 2.73s, tests 4.65s, environment 0ms, prepare 94ms)
+
+

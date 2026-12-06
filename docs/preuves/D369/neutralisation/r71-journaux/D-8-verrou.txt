@@ -1,0 +1,63 @@
+# D360 — pièce « D369 — journal r71 D-8-verrou.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 63 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5948 octets, sha256 4aa488dd41b87dab854961cc4158a42c83a17d120d4306321db103a6253362dd.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 D-8-verrou.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5180 octets, sha256 9735bbfe0e65e5d2068c1236c58896b9f770502f9e506d6b9585236a32c11a63. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/staff/staff-lock-secrets.test.tsx > ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/staff/staff-lock-secrets.test.tsx (11 tests | 1 failed) 1848ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas 198ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-2 ⛔ MD-C2 — le REFUS de session (401 d'un appel protégé) : la boîte n'est plus dans le document 119ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-3 MD-C3 — « Verrouiller » (l'époque avance, l'en-tête est remonté) : la boîte n'est pas dans le document 61ms
+   ✓ ⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368) > C-4 ⛔ MD-C4, S-401 — la boîte MONTRE un PIN rendu par K-18 (le membre n'en avait pas de valable) : au verrou, la boîte part et le PIN n'est NULLE PART 147ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-1 ⛔ MD-D1, MD-D4 — l'INACTIVITÉ : pendant le verrou, le temporaire n'est NULLE PART (ni masqué) ; le MÊME responsable revient : la phrase « non noté, réinitialisez », jamais le temporaire 167ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-2 ⛔ MD-D2 — « Verrouiller » : le temporaire n'est nulle part ; au retour du MÊME responsable, la phrase 113ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-3 ⛔ MD-D3 — le REFUS de session (401) : le temporaire n'est nulle part ; au retour, la phrase 157ms
+   × ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-4 ⛔ MD-D5 — un AUTRE responsable déverrouille : ni temporaire ni phrase ; et le premier qui revient ensuite ne la lit pas non plus 205ms
+     → expected <p class="alert alert-error" …(1)></p> to be null
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-5 ⛔ MD-D6 — le temporaire NOTÉ (« Je l'ai noté ») avant le verrou : au retour, AUCUNE phrase 229ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-6 MD-D7 — quitter la page pendant que le temporaire est affiché : rien ne change (le temporaire perdu, aucune phrase) — même si l'écran se verrouille PENDANT l'absence de la page, puis qu'on y revient 217ms
+   ✓ ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-7 ⛔ MD-D8 — la phrase part au geste suivant CONFIRMÉ de la carte (réinitialiser ce membre) 233ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  16:45:19
+   Duration  4.16s (transform 769ms, setup 117ms, collect 1.46s, tests 1.85s, environment 452ms, prepare 80ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/staff/staff-lock-secrets.test.tsx
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/staff/staff-lock-secrets.test.tsx > ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402) > D-4 ⛔ MD-D5 — un AUTRE responsable déverrouille : ni temporaire ni phrase ; et le premier qui revient ensuite ne la lit pas non plus
+AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+
+- Expected: 
+null
+
++ Received: 
+<p
+  class="alert alert-error"
+  role="status"
+>
+  Le mot de passe temporaire de « Yacine accueil » n'a pas été noté avant le verrouillage : il n'est plus affiché. Réinitialisez le mot de passe de ce membre pour en recevoir un nouveau.
+</p>
+
+ ❯ src/staff/staff-lock-secrets.test.tsx:252:22
+    250|     await settled(staff);
+    251|     expect(secret()).toBeNull();
+    252|     expect(phrase()).toBeNull();
+       |                      ^
+    253|     expect(partout(FAKE_TEMPORARIES[0]!)).toEqual([]);
+    254|     await verrouilleVolontairement();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

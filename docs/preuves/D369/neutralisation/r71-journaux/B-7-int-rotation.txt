@@ -1,0 +1,121 @@
+# D360 — pièce « D369 — journal r71 B-7-int-rotation.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 121 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9124 octets, sha256 e6621fb896b4717584b48bb047f34b9eca41564e8507e1ac533bf6e301937787.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 B-7-int-rotation.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8350 octets, sha256 f82447745d6727e784424ea0aa7ad08e6c46a525be4a1018bf57ce87031b1c30. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/staff-pin-rotation.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts (14 tests | 3 failed) 26444ms
+   ✓ ⛔ R-2 — `--dry-run` : il COMPTE, il n'écrit RIEN > le résultat dit combien de membres seraient effacés (compté par SQL) et combien de sessions VIVANTES seraient fermées (rang 71) ; membres, sessions, appareils et journal sont IDENTIQUES avant et après, `updated_at` compris  2040ms
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle 1832ms
+     → expected { action: 'staff.pin_rotate', …(7) } to deeply equal { action: 'staff.pin_rotate', …(7) }
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B1 à MD-B4, MD-B12 (rang 71) — TOUTES les sessions VIVANTES, des deux salles, sont terminées `PIN_SECRET_ROTATED` ; l'inactive, la plafonnée et la terminée gardent leur état ; les appareils sont IDENTIQUES ; une session ouverte AVANT la rotation ne sert PLUS après (401)  1864ms
+   × ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation les termine ET écrit sa ligne (0 membre, n sessions) 1793ms
+     → expected [ { liveSessions: +0, …(1) } ] to deeply equal [ { membersWithPinState: +0, …(1) } ]
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B7 (rang 71) — une rotation SANS MEMBRE : `NOTHING`, aucune ligne de journal 31ms
+   ✓ ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > une SECONDE rotation n'a rien à effacer : `NOTHING`, aucune seconde ligne de journal  1820ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un journal qui REFUSE la ligne : la rotation échoue, AUCUN PIN n'est effacé, AUCUNE ligne n'existe  1805ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > ⛔ MD-B5 (rang 71) — une rotation INTERROMPUE au milieu : la base REFUSE la fin des sessions, APRÈS l'effacement des PIN — rien ne reste : ni PIN effacé, ni session terminée, ni ligne  1827ms
+   ✓ ⛔ R-2 — l'action et sa trace sont UNE transaction (échec FORCÉ, MD-ADM-6) > un COMMIT qui échoue (déclencheur DIFFÉRÉ sur les membres) : la ligne écrite dans la transaction n'y survit pas — aucun PIN effacé, aucune ligne  1812ms
+   ✓ ⛔ MD-B9 (rang 71) — un membre se RECONNECTE pendant la rotation > sa ligne est verrouillée et sa session NEUVE écrite (une connexion en cours, pas encore validée) : la rotation L'ATTEND ; la session validée avant la fin des sessions est TERMINÉE `PIN_SECRET_ROTATED` — entrelacement FORCÉ, jamais un délai  1824ms
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > C-1 : AVANT — un PIN d'ancien format valide : la connexion par mot de passe n'en émet PAS (`pin: null`) et la connexion par PIN le REFUSE ; APRÈS — un PIN neuf est rendu et ouvre une session  1925ms
+   ✓ ⛔ R-2 / C-1 — après la rotation, chaque membre se reconnecte par mot de passe et reçoit un PIN NEUF qui fonctionne > un PIN VERROUILLÉ et un PIN EXPIRÉ sont remis à zéro : leur membre se reconnecte par mot de passe et reçoit un PIN neuf (compteur et verrou à zéro)  2000ms
+   ✓ ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ (code 1 ou 2) et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit  3228ms
+   × ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret 2466ms
+     → expected { liveSessions: +0, …(1) } to deeply equal { membersWithPinState: 6, …(1) }
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed (14)
+   Start at  16:42:15
+   Duration  29.62s (transform 881ms, setup 27ms, collect 2.59s, tests 26.44s, environment 0ms, prepare 84ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/staff-pin-rotation.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > les cinq colonnes de TOUS les membres des DEUX salles sont remises à zéro ; le résultat dit combien ; une seule ligne de journal, d'acteur `SCRIPT`, sans aucune donnée personnelle
+AssertionError: expected { action: 'staff.pin_rotate', …(7) } to deeply equal { action: 'staff.pin_rotate', …(7) }
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+    "after": {
+      "liveSessions": 0,
+      "membersWithPinState": 0,
+    },
+    "before": {
+-     "liveSessions": 4,
++     "liveSessions": 0,
+      "membersWithPinState": 6,
+    },
+    "entity_id": null,
+    "entity_type": "staff_member",
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:157:23
+    155|     const lignes = await lignesAudit(ctx.prisma, "staff.pin_rotate");
+    156|     expect(lignes).toHaveLength(1);
+    157|     expect(lignes[0]).toEqual({
+       |                       ^
+    158|       action: "staff.pin_rotate",
+    159|       actor_id: null,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — la rotation : tout est effacé, UNE ligne, rien d'autre ne bouge > ⛔ MD-B8 (rang 71) — des sessions vivantes mais AUCUN état de PIN : la rotation les termine ET écrit sa ligne (0 membre, n sessions)
+AssertionError: expected [ { liveSessions: +0, …(1) } ] to deeply equal [ { membersWithPinState: +0, …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "liveSessions": 4,
++     "liveSessions": 0,
+      "membersWithPinState": 0,
+    },
+  ]
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:201:41
+    199|     expect(await rotateStaffPins(db(), {})).toEqual({ outcome: "ROTATE…
+    200|     const lignes = await lignesAudit(ctx.prisma, "staff.pin_rotate");
+    201|     expect(lignes.map((l) => l.before)).toEqual([{ membersWithPinState…
+       |                                         ^
+    202|   });
+    203| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/int/staff-pin-rotation.int-spec.ts > ⛔ R-2 — l'ENVELOPPE du script, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, tout est effacé, UNE ligne `staff.pin_rotate` ; la sortie ne contient NI identifiant de connexion, NI mot de passe de base, NI secret
+AssertionError: expected { liveSessions: +0, …(1) } to deeply equal { membersWithPinState: 6, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "liveSessions": 4,
++   "liveSessions": 0,
+    "membersWithPinState": 6,
+  }
+
+ ❯ test/int/staff-pin-rotation.int-spec.ts:371:31
+    369|     expect(lignes).toHaveLength(1);
+    370|     // ⚠ Corrigé après le rouge (D369) : la ligne de journal du rang 7…
+    371|     expect(lignes[0]!.before).toEqual({ membersWithPinState: attendu, …
+       |                               ^
+    372|     expect(r.sortie, "le script dit combien de sessions il a fermées (…
+    373|     expect(r.sortie.includes("zwadj:zwadj"), "jamais l'identifiant ni …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

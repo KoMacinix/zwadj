@@ -1,0 +1,75 @@
+# D360 — pièce « D369 — journal r71 B-10-int-schema.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 75 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6956 octets, sha256 b03a18ed72e3ed315325659b4560b40adc82c3d2b2ae7663944d7bf975e0af17.
+⛔ PIÈCE MASQUÉE — D369 — journal r71 B-10-int-schema.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6183 octets, sha256 70bd833023a25fa5eb5a7971dbfe7986e82dc1c43d55fe61e3efcb1cbc0a4635. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/staff-schema.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/staff-schema.int-spec.ts (21 tests | 1 failed) 3915ms
+   × la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > trois tables, trois énumérations, la colonne du drapeau, la colonne d'audit 288ms
+     → expected [ { t: 'StaffRole', …(1) }, …(2) ] to deeply equal [ { t: 'StaffRole', …(1) }, …(2) ]
+   ✓ la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > ⛔ 1 a — la NULLABILITÉ du § 5.2 du cadrage, colonne par colonne (la table est celle du cadrage, lue ici comme une donnée à confronter à la base) 158ms
+   ✓ la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > les défauts du § 5.2 : statut ACTIVE, `must_change_password` faux, compteurs à 0, aucun PIN, aucune pause ; la session naît active à l'instant 154ms
+   ✓ la tranche ratifiée — ses garanties > UNIQUE (salle, clé de nom) : la même clé dans la MÊME salle est refusée par la base ; la même clé dans une AUTRE salle passe  305ms
+   ✓ la tranche ratifiée — ses garanties > CHECK pin_failed_count entre 0 et 3 : -1 et 4 refusés, 0 à 3 acceptés 176ms
+   ✓ la tranche ratifiée — ses garanties > UNIQUE (token_hash) sur les appareils ET sur les sessions 159ms
+   ✓ la tranche ratifiée — ses garanties > clés étrangères : un membre sans salle, un appareil sans membre, une session sans appareil sont refusés 185ms
+   ✓ la tranche ratifiée — ses garanties > ⛔ les énumérations refusent une valeur hors schéma — chacune PAR SON NOM (un rôle `ADMIN`, un statut `ARCHIVED`, une fin `INCONNUE`) : un refus pour une autre raison (une table absente) ne prouverait rien 184ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (a) `status = 'DISABLED'` ⇔ `disabled_at IS NOT NULL` : DISABLED sans date refusé, ACTIVE avec date refusé, DISABLED avec date accepté 177ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (b) `pin_hash`, `pin_generated_at`, `pin_expires_at` : tous nuls ou tous non nuls — chacun des trois, isolé, est refusé ; les trois ensemble sont acceptés 205ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (c) `ended_at` et `end_reason` : tous deux nuls ou tous deux non nuls — chacun isolé est refusé 174ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (d) `expires_at > created_at` sur les sessions ET sur les appareils : égalité et antériorité refusées 189ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (e) `password_failed_count >= 0` : -1 refusé ; 0 et une valeur au-delà du seuil de pause acceptés (le seuil est une règle du service, pas de la base) 165ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ (f) `account_name_key <> ''` : une clé vide est refusée 144ms
+   ✓ 1 b — les SIX garanties de base adoptées par la consigne > ⛔ 1 b — AUCUN déclencheur : « jamais zéro Manager » n'est pas une garde de base (§ 3.2 du cadrage) ; la table n'en porte aucun, et un dernier Manager peut être désactivé en SQL 169ms
+   ✓ l'audit et les suppressions > ⛔ `audit_logs.actor_member_id` est une clé étrangère : un membre inexistant est refusé 145ms
+   ✓ l'audit et les suppressions > ⛔ `ON DELETE SET NULL` : supprimer un membre (sans appareil ni session) met `actor_member_id` à NULL dans le journal — la ligne d'audit SURVIT, sans son auteur 164ms
+   ✓ l'audit et les suppressions > ⛔ RESTRICT : une salle qui porte un membre ne se supprime pas en dur ; un membre qui porte un appareil ne se supprime pas ; un appareil qui porte une session non plus 165ms
+   ✓ l'audit et les suppressions > ⛔ RESTRICT sur `pro_staff_sessions.member_id`, ISOLÉ : un membre qui porte une session ne se supprime pas — la session pointe l'appareil d'un AUTRE membre, pour que ce ne soit pas la clé de l'appareil qui refuse à sa place 160ms
+   ✓ l'audit et les suppressions > les index simples existent sous les noms que `schema.prisma` leur donne (sinon dérive permanente, D186) : appareils et sessions par membre, sessions par appareil, journal par auteur-membre 153ms
+   ✓ l'audit et les suppressions > `created_by_member_id` : une clé étrangère RESTRICT — le créateur d'un autre membre ne se supprime pas (les membres se désactivent, ils ne se suppriment jamais) 146ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  16:43:34
+   Duration  7.35s (transform 853ms, setup 24ms, collect 2.58s, tests 3.91s, environment 0ms, prepare 82ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/staff-schema.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/staff-schema.int-spec.ts > la tranche : les objets existent, avec les noms que les tests et la sonde de dérive attendent > trois tables, trois énumérations, la colonne du drapeau, la colonne d'audit
+AssertionError: expected [ { t: 'StaffRole', …(1) }, …(2) ] to deeply equal [ { t: 'StaffRole', …(1) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "t": "StaffRole",
+      "v": "MANAGER,EMPLOYEE",
+    },
+    {
+      "t": "StaffSessionEndReason",
+-     "v": "IDLE,LOGOUT,DISABLED,PASSWORD_CHANGED,PIN_LOCKED,PIN_SECRET_ROTATED",
++     "v": "IDLE,LOGOUT,DISABLED,PASSWORD_CHANGED,PIN_LOCKED,SECRET_ROTATED",
+    },
+    {
+      "t": "StaffStatus",
+      "v": "ACTIVE,DISABLED",
+    },
+
+ ❯ test/int/staff-schema.int-spec.ts:60:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
