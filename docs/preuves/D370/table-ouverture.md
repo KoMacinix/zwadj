@@ -91,3 +91,11 @@ AGENTS.md
 ## Extensions de la table
 
 (Aucune à l'ouverture. Chaque extension s'ajoute ici, en commit propre, AVANT les fichiers qu'elle couvre.)
+
+**Extension 1** (06/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. La lecture adverse (LA-1, `docs/preuves/D370/lecture-adverse/lecture-adverse.md`) a conclu que la lecture du compte passe par un **port étroit** et son adaptateur Prisma (le garde ne connaît pas Prisma, D187 ; patron de `STAFF_STORE`), fournis dans `AppModule` (un `APP_GUARD` se résout dans le contexte d'`AppModule`). Elle remplit la condition de la table, § C : « l'injection de la lecture du compte dans `RolesGuard` exige une déclaration de fournisseur ». Le port et le verdict vivent dans `admin-access.ts` (déjà déclaré) ; les deux fichiers de plus :
+
+```
+apps/api/src/auth/admin-account.prisma.ts
+apps/api/src/app.module.ts
+```
+
