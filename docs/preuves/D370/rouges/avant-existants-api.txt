@@ -1,0 +1,78 @@
+# D360 — pièce « D370 — rouges contre d65569f — avant-existants-api » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 78 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 10221 octets, sha256 aee459d1a6248ecc713e908c40c2a88fc89728d35e2f25863fda7bc1afe483d1.
+⛔ PIÈCE MASQUÉE — D370 — rouges contre d65569f — avant-existants-api. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 9434 octets, sha256 da92d6fc4de0efb1d63a543d47849b705c13ff6aa2b1f595b3d74fe19e7de808. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D370 — avant — famille « existants-api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api run test:int test/int/rbac.int-spec.ts test/int/rbac-all-routes.int-spec.ts test/int/venues-admin.int-spec.ts test/int/admin-moderation.int-spec.ts test/int/admin-audit.int-spec.ts test/int/first-admin.int-spec.ts
+# code de sortie : 0 ; durée : 34 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   f8853c180f17d46d1c6855accf097a4762f42df64f816a1f5efcf1866220d444  apps/api/test/int/admin-audit.int-spec.ts
+#   563a6d3807cdee42a5685411e93d15bc75be19ea5e13432bcdeae6f2e67ca8f1  apps/api/test/int/admin-moderation.int-spec.ts
+#   fc28563a0e75601748ea75787b96eaa6367c59482d1b64e8626d4f9c34780e91  apps/api/test/int/db-url.ts
+#   5fc30b774cfeea016f713684c2377675e809f04b57389455b3206c0527541ed4  apps/api/test/int/first-admin.int-spec.ts
+#   c8572aa33ebcc43448b516dc0c8b55f47430bc00a04623041ee24f8fc3780f10  apps/api/test/int/helpers.ts
+#   a8e8dc70a2cb57bbf2d122c65e69605ff8d382f39c2114f0316ad52065598f88  apps/api/test/int/rbac-all-routes.int-spec.ts
+#   d2e85ef06ab3c997cb871e8c76e2bb6af86d419a495f9640dc0e64c65123da84  apps/api/test/int/rbac.int-spec.ts
+#   719b1eeedb2b3fff740ade81acb5a95e66a8de587cc86c8ed6344129647b268d  apps/api/test/int/setup-env.ts
+#   074e69eb25db7c5148f81a18186f276856fe6341d7e83e5fe087aa2b1f687ccb  apps/api/test/int/setup-global.ts
+#   7ef30383b593a66c21e29dabbbdcc64f5c2625618a5fd92577427a91bec625ea  apps/api/test/int/venues-admin.int-spec.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/rbac.int-spec.ts" "test/int/rbac-all-routes.int-spec.ts" "test/int/venues-admin.int-spec.ts" "test/int/admin-moderation.int-spec.ts" "test/int/admin-audit.int-spec.ts" "test/int/first-admin.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ test/int/admin-moderation.int-spec.ts (35 tests) 11784ms
+   ✓ GET /admin/venues/pending-publication — la file (D-6 l2, MD-ADM-8) > ne rend QUE les brouillons vivants qui ont au moins un créneau ACTIF — jamais une publiée, une supprimée, une sans créneau, une dont les créneaux sont tous inactifs  521ms
+   ✓ GET /admin/venues/pending-publication — la file (D-6 l2, MD-ADM-8) > MD-ADM-8 — le filtre vit dans le WHERE : le total est celui du jeu FILTRÉ et la dernière page n'est pas vide  359ms
+   ✓ GET /admin/venues/pending-publication — la file (D-6 l2, MD-ADM-8) > R-2 — les salles déjà rejetées RESTENT dans la file, rangées APRÈS les autres ; chaque groupe par date de création ; une page peut chevaucher les deux  337ms
+   ✓ GET /admin/venues/pending-publication — la file (D-6 l2, MD-ADM-8) > une salle rejetée porte son motif et la DATE de la ligne du journal ; une autre n'a pas de refus  301ms
+   ✓ GET /admin/venues/:id — le détail > une salle PUBLIÉE se lit aussi (l'admin voit toute salle vivante) ; une rejetée porte son motif et sa date  307ms
+   ✓ MD-ADM-4 — la course publier / rejeter : le statut se décide DANS la transaction > publier et rejeter en MÊME TEMPS, vingt fois : jamais une salle publiée qui garde un motif de rejet ; la trace correspond à ce qui s'est passé  885ms
+   ✓ MD-ADM-4 — la course publier / rejeter : le statut se décide DANS la transaction > rejeter DEUX FOIS en même temps (même motif) : deux 200, UNE ligne de journal  377ms
+   ✓ MD-ADM-4 — la course publier / rejeter : le statut se décide DANS la transaction > publier DEUX FOIS en même temps : deux 200, UNE ligne de journal  459ms
+   ✓ R-3 — la course de deux corrections (MD-ADM-4) : l'entrelacement est FORCÉ par un verrou de ligne, pas par un décalage > deux corrections à motifs DIFFÉRENTS sur une salle déjà rejetée, bloquées sur la même ligne : l'une passe (200), l'autre est refusée (409 VENUE_ALREADY_REJECTED, jamais écrasée) ; la salle porte le motif de la gagnante ; la chaîne du journal est continue  355ms
+   ✓ R-3 — la course de deux corrections (MD-ADM-4) : l'entrelacement est FORCÉ par un verrou de ligne, pas par un décalage > une correction et une PUBLICATION bloquées sur la même ligne, la publication d'abord : la publication gagne, la correction est refusée (409 VENUE_NOT_DRAFT), la salle est publiée sans motif  395ms
+   ✓ GET /pro/venues/:id/publication — le pro lit SON refus (R-3, D-5 p2) > l'état de publication, le motif et la date — rien d'autre ; la date est celle de la ligne du journal  301ms
+   ✓ GET /pro/venues/:id/publication — le pro lit SON refus (R-3, D-5 p2) > 404 indistincts : la salle d'un AUTRE pro, supprimée, uuid inconnu, id malformé — la même réponse  397ms
+   ✓ GET /pro/venues/:id/publication — le pro lit SON refus (R-3, D-5 p2) > les rôles : un ADMIN → 403, un CLIENT → 403, anonyme → 401  380ms
+ ✓ test/int/admin-audit.int-spec.ts (13 tests) 4338ms
+   ✓ chaque action écrit UNE ligne, avec son acteur, son entité et l'avant → après > publier une salle : `venue.publish`, entité `venue`, l'admin, le statut avant → après  487ms
+   ✓ chaque action écrit UNE ligne, avec son acteur, son entité et l'avant → après > approuver une suppression : `account_deletion.approve`, le NOMBRE de salles archivées (vivantes seulement) — et NI l'adresse e-mail, NI la note, NI l'identifiant du compte  339ms
+   ✓ chaque action écrit UNE ligne, avec son acteur, son entité et l'avant → après > R-1 — le réglage des taux n'écrit AUCUNE ligne (MD-ADM-17 : il n'est pas journalisé)  302ms
+   ✓ MD-ADM-6 — un journal qui échoue ANNULE l'action (échec forcé dans la transaction) > publier : la route répond 500, la salle reste un BROUILLON, aucune ligne ; sans le déclencheur, le même appel réussit  338ms
+   ✓ MD-ADM-6 — un journal qui échoue ANNULE l'action (échec forcé dans la transaction) > rejeter une salle : 500, AUCUN motif écrit, aucune ligne ; sans le déclencheur, le même appel réussit  303ms
+   ✓ MD-ADM-6 — un journal qui échoue ANNULE l'action (échec forcé dans la transaction) > approuver une suppression : 500, le compte N'EST PAS anonymisé, les salles ne sont PAS archivées, la demande reste PENDING, aucun e-mail ne part, aucune ligne  327ms
+   ✓ MD-ADM-6 — un journal qui échoue ANNULE l'action (échec forcé dans la transaction) > rejeter une suppression : 500, la demande reste PENDING, l'utilisateur n'est PAS notifié, aucune ligne ; sans le déclencheur, le même appel réussit  323ms
+   ✓ MD-ADM-6 — un échec au COMMIT annule AUSSI la ligne du journal (elle est DANS la transaction, pas à côté) > approuver une suppression : un échec au COMMIT annule aussi la ligne  305ms
+ ✓ test/int/venues-admin.int-spec.ts (5 tests) 1816ms
+   ✓ Accès admin (guards) > anonyme → 401 ; CLIENT → 403 ; PRO → 403 (même sur SA salle) — publish et taux  464ms
+   ✓ POST /admin/venues/:id/publish — one-way idempotent > rend la salle visible publiquement ; re-publier = 200 sans changer updatedAt  339ms
+   ✓ POST /admin/venues/:id/publish — one-way idempotent > 404 indistincts : salle supprimée, uuid inconnu, id malformé — réponse identique  348ms
+   ✓ PATCH /admin/venues/:id/commission-rate — les deux taux D35 > pose les deux, puis un seul (fusion avec l'existant) ; validation applicative du dépassement  346ms
+ ✓ test/int/first-admin.int-spec.ts (10 tests) 1696ms
+   ✓ un compte vérifié et actif est promu > le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN ; le hachage du mot de passe est INTACT ; UNE ligne de journal sans e-mail  361ms
+   ✓ atomicité (MD-ADM-6 appliqué au premier admin) > DEUX promotions simultanées : un seul PROMOTED, UNE seule ligne de journal  502ms
+ ✓ test/int/rbac-all-routes.int-spec.ts (9 tests) 1199ms
+ ✓ test/int/rbac.int-spec.ts (5 tests) 907ms
+
+ Test Files  6 passed (6)
+      Tests  77 passed (77)
+   Start at  01:48:10
+   Duration  32.90s (transform 931ms, setup 78ms, collect 9.49s, tests 21.74s, environment 1ms, prepare 475ms)
+
+
+--- stderr ---
+(node:7160) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:26360) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:19680) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:1832) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

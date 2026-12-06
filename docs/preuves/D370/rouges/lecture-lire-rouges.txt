@@ -1,0 +1,67 @@
+calibration du lecteur (dix bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « expect non web-first » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect avec message » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect en diff » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D370/rouges/avant-api.txt — 331 lignes parcourues, 18 échec(s) lu(s)
+  résumé de l'outil : Test Files  3 failed (3)
+  résumé de l'outil : Tests  17 failed | 13 passed (30)
+  [collecte (fichier tombé)] src/auth/admin-access.spec.ts [ src/auth/admin-access.spec.ts ]
+  [AssertionError] src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur 
+  [AssertionError] src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > seuls le module pur, le garde et la déclara
+  [AssertionError] src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde appelle `.read(` EXACTEMENT une fo
+  [AssertionError] src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le module pur ne dépend de rien (aucun impo
+  [AssertionError] src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par cl
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un ADMIN actif : passe, avec UNE seule lecture, de SO
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handl
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé CLIENT (MD-1) : 403 FORBIDDEN, le MÊME cor
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé PRO (MD-1) : 403 FORBIDDEN, le MÊME corps 
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > suspendu (MD-2) : 403 FORBIDDEN, le MÊME corps que le
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > anonymisé (MD-3) : 403 FORBIDDEN, le MÊME corps que l
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > compte absent (MD-4) : 403 FORBIDDEN, le MÊME corps q
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un refus ne laisse PAS le rôle lu sur la requête : le
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la base en panne (MD-6) : l'exception REMONTE telle q
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrog
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un PRO sur une route ADMIN-ou-PRO : la route exige AD
+  [AssertionError] src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > aucune mémoire entre deux appels (MD-12) : le second 
+  ventilation : {'collecte (fichier tombé)': 1, 'AssertionError': 17}
+
+docs/preuves/D370/rouges/avant-int.txt — 381 lignes parcourues, 11 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  11 failed | 3 passed (14)
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-2 
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-12
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE ÉCRITE : l'action en cours se termine ; le geste SUIVANT est refusé) >
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-6 : la base en panne REFUSE, elle n'admet jamais > le lecteur lève : la réponse n'est pas un 2xx, et le handler n'est JAM
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit A
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIEN
+  [AssertionError] test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > une route ADMIN de PRODUCTION, appelée par un ADMIN act
+  ventilation : {'AssertionError': 11}
+
+docs/preuves/D370/rouges/avant-existants-api.txt — 78 lignes parcourues, 0 échec(s) lu(s)
+  résumé de l'outil : Test Files  6 passed (6)
+  résumé de l'outil : Tests  77 passed (77)
+  ventilation : {}
+
+docs/preuves/D370/rouges/avant-e2e.txt — 569 lignes parcourues, 2 échec(s) lu(s)
+  résumé de l'outil : 2 failed
+  résumé de l'outil : 2 passed (1.4m)
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r72-admin-retrograde.e2e.ts:84:7 › e3-c — un admin rétrogradé ou suspendu est refusé au geste suivant, dans un vrai navigateur › E-1 (lecture) : rétrog
+  [web-first expiré (attendu et reçu lus : morsure, D323)] [chromium] › specs\r72-admin-retrograde.e2e.ts:111:7 › e3-c — un admin rétrogradé ou suspendu est refusé au geste suivant, dans un vrai navigateur › E-2 (écriture) : susp
+  ventilation : {'web-first expiré (attendu et reçu lus : morsure, D323)': 2}
+
+docs/preuves/D370/rouges/avant-e2e-existant.txt — 726 lignes parcourues, 0 échec(s) lu(s)
+  résumé de l'outil : 6 passed (50.7s)
+  ventilation : {}
