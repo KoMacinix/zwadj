@@ -1,0 +1,36 @@
+# D370 — les modes de défaillance de e3-c, écrits AVANT les rouges et AVANT le code (R-3)
+
+**Règle d'écriture** : un mode de défaillance non listé ici ne se code pas. Chaque ligne dit ce qui se passe **aujourd'hui** (lu dans `d65569f`), ce qui doit se passer **après**, et la mesure qui le garde. Une ligne « écrit, non gardé » est dite telle.
+
+## 0. La règle codée, en une phrase (R-2)
+
+Pour une route dont le `@Roles` **contient ADMIN** : si le rôle du jeton n'est pas dans la liste → 403 comme aujourd'hui, **sans lecture** ; sinon **UNE** lecture du compte du jeton (`users`, par identifiant, `role` et `status`) ; le verdict (module pur `admin-access.ts`) refuse — **403, le même corps `{ code: "FORBIDDEN", message: "auth.errors.forbidden" }`** — si le compte n'existe pas, si `status` ≠ `ACTIVE`, ou si le rôle LU n'est pas dans la liste ; sinon la requête passe et `request.user.role` est **le rôle lu** (jamais celui du jeton). Une route dont le `@Roles` ne contient pas ADMIN, ou sans `@Roles` : aucune lecture.
+
+## 1. Les modes
+
+| # | mode | aujourd'hui | après | garde |
+|---|---|---|---|---|
+| MD-1 | **ADMIN rétrogradé** (`role` → CLIENT, puis → PRO) en base, jeton valable | les 8 routes répondent 200 (ou une réponse métier) jusqu'à 15 min | les 8 routes : 403 `FORBIDDEN`, corps identique à celui d'un CLIENT | int : une assertion par route **dérivée du routeur** ; unitaire sur le verdict |
+| MD-2 | **ADMIN suspendu** (`status = SUSPENDED`) | idem | 403 identique | int ; unitaire |
+| MD-3 | **ADMIN anonymisé** (`status = ANONYMIZED` : l'approbation d'une suppression de compte par la route elle-même, ou l'effacement) | idem | 403 identique | int ; unitaire |
+| MD-4 | **compte supprimé** (ligne absente) | idem | 403 identique (pas 500, pas 404) | int ; unitaire |
+| MD-5 | **rétrogradé PENDANT une action en cours** : le garde a lu `ADMIN`, puis la ligne change avant la fin du traitement | l'action se termine | **l'action en cours se termine** ; le geste SUIVANT est refusé. **LIMITE ÉCRITE, NON FERMÉE par ce lot** : la lecture est celle du garde, pas une relecture dans la transaction de l'action (une relecture sous verrou serait une garde de plus sur chaque action, dont l'approbation irréversible ; D-9 dit « à chaque appel », pas « à chaque écriture »). Mesurée par un entrelacement forcé : une sonde montée dans l'app de test (`@Roles("ADMIN")`) dont le handler **attend un signal** que le test ne donne qu'APRÈS avoir rétrogradé la ligne ; le garde a lu avant, l'action se termine en 200 ; l'appel suivant, même jeton, est refusé | int (les deux moitiés : la première passe, la seconde est refusée) ; dite dans `AGENTS.md` |
+| MD-6 | **base injoignable** ou lecture en échec | (sans objet : aucune lecture) | **la requête est REFUSÉE, jamais admise** : l'exception remonte (500 par le filtre global), le handler n'est jamais appelé ; **un défaut de lecture ne se traduit jamais en « ADMIN valide »** | unitaire (le lecteur lève : le garde lève, rien ne passe) ; int (le lecteur remplacé lève sur une route ADMIN : pas de 2xx) |
+| MD-7 | **le premier admin** (`first-admin.ts` : un compte CLIENT vérifié et actif devient ADMIN) | un jeton émis AVANT la promotion porte `CLIENT` : 403 sur les routes ADMIN jusqu'au prochain rafraîchissement | **inchangé** : le contrôle du rôle du jeton reste la première porte (le garde ne REHAUSSE jamais un droit à partir de la base, il ne fait que le retirer) ; après reconnexion, le compte promu passe et sa lecture rend `ADMIN`/`ACTIVE` | int : promotion en base, ancien jeton → 403 ; nouveau jeton → 200 ; `first-admin.int-spec.ts` (existant) reste vert |
+| MD-8 | **deux rôles dans `@Roles` dont ADMIN** (`@Roles("ADMIN", "PRO")`, sondes du spec existant) | le rôle du jeton suffit | la route « exige ADMIN » au sens de la règle (la liste contient ADMIN) : lecture ; le rôle lu doit être dans la LISTE (un ADMIN rétrogradé PRO passe comme PRO, avec `request.user.role = "PRO"`, jamais comme ADMIN) ; un PRO dont le jeton dit PRO passe par la même lecture | unitaire sur la sonde ; int sur une sonde montée dans l'app de test |
+| MD-9 | **le jeton dit CLIENT ou PRO sur une route ADMIN** | 403 sans lecture | **inchangé : 403 sans lecture** — c'est ce qui empêche qu'un client authentifié qui martèle une route ADMIN coûte une lecture de base par appel | unitaire : le lecteur n'est **pas appelé** (espion) ; int : 0 lecture |
+| MD-10 | **une route SANS exigence ADMIN** (toute autre route authentifiée) | aucune lecture | **aucune lecture** (R-2 : D-9 dit « sur les routes ADMIN ») | unitaire : lecteur non appelé ; int : une route `@Roles(PRO)` et une route sans `@Roles` ne lisent rien |
+| MD-11 | **une route ADMIN marquée autrement** (un contrôleur qui juge `user.role === "ADMIN"` dans son corps, ou une exigence posée par un autre décorateur) | aucune n'existe (relevé de `routes-admin.md`, § 1) | aucune ; **une garde de SOURCE** interdit qu'une apparition d'ADMIN comme CONDITION D'ACCÈS (`@Roles(…ADMIN…)` exclus) hors de `roles.guard.ts`, `admin-access.ts`, des deux contrôleurs et d'une liste blanche justifiée | `admin-routes-source-guard.spec.ts` ; mutation : un contrôleur neuf avec `if (user.role === "ADMIN")` la fait rougir |
+| MD-12 | **le cache** : une lecture mise en cache rouvre la fenêtre | — | **aucun cache** : une lecture par appel, jamais mémorisée (R-2 : « à chaque appel ») ; un test fait deux appels successifs entre lesquels la ligne change : le second est refusé | int (rétrogradation ENTRE deux appels) |
+| MD-13 | **un identifiant de jeton absent de la base mais bien formé** (jeton signé d'un compte purgé) | cru | MD-4 | int |
+| MD-14 | **`request.user.role` périmé** dans un handler après le passage du garde | possible (valeur du jeton) | écrasé par le rôle LU (MD-8) ; **ne change rien aujourd'hui** (les deux contrôleurs ne lisent que `userId`) | unitaire |
+| MD-15 | **l'écran `/admin` du Pro face au 403 neuf** | `classifyAdminError` classe 403 en « droits » (lu, `admin-texts.ts:137`) | l'écran dit « accès refusé » (texte existant), ne plante pas, ne montre pas « fait » | e2e `r72` dans un vrai navigateur : l'admin est rétrogradé en base PENDANT qu'il est sur `/admin`, **au geste suivant** il est refusé |
+| MD-16 | **le coût** : une lecture indexée par clé primaire de plus par appel ADMIN | — | **non mesuré** (écrit, pas déclaré sans importance) : les huit routes sont des écrans d'administration à très faible débit ; la lecture est `findUnique` par identifiant (clé primaire) | **écrit, non gardé** |
+| MD-17 | **un jeton dont `sub` n'est pas un UUID** | impossible (signé par nous) | la lecture d'un identifiant mal formé lève → refus (MD-6) | **écrit, non gardé** |
+
+## 2. Ce que ce lot ne fait pas (écrit pour ne pas se lire comme tenu)
+
+- **Il ne ferme pas la fenêtre de MD-5** (rétrogradé pendant une action).
+- **Il ne retire pas le jeton** : un admin rétrogradé garde son jeton, qui ne vaut plus rien SUR LES ROUTES ADMIN ; sur les autres routes il vaut ce que son rôle de jeton dit (jusqu'à 15 min) — c'est D4 pour les routes non ADMIN. Le jeton de rafraîchissement n'est pas touché.
+- **Il ne règle pas la MFA** (D-7, rang 73).
+- **Il ne journalise pas** les refus (aucune table nouvelle, aucun contrat).
