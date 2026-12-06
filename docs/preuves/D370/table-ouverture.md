@@ -121,3 +121,10 @@ docs/preuves/D370/audit-secrets-d370a.txt
 ```
 docs/preuves/D370/tri-audit-d370a.txt
 ```
+
+**Extension 4** (06/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. **La déclaration du fournisseur se déplace d'`AppModule` à `AuthModule`** (première exécution du code, rouge de DI mesuré : « Nest can't resolve dependencies of the RolesGuard (Reflector, ?) … ADMIN_ACCOUNT_READER … in the AuthModule module ») : `AuthModule` déclare AUSSI `RolesGuard` dans ses `providers` (une instance sans usage de garde, préexistante) et lui aurait donné SA propre instance du lecteur ; la déclarer dans `AuthModule` et l'EXPORTER (le patron déjà écrit pour `JwtModule`, « les APP_GUARD déclarés dans app.module doivent pouvoir résoudre… ») donne **une seule instance** que l'`APP_GUARD` d'`AppModule` résout par l'import. `apps/api/src/app.module.ts` (extension 1) n'est donc **PAS modifié** (le fichier reste cité par la table, jamais commité ; le rapport le dit) ; `apps/api/src/auth/auth.module.ts` (condition de la table, § C) est modifié. **Correction d'un test NEUF après son rouge** (`admin-routes-source-guard.spec.ts`, la liste des fichiers qui nomment le port : `app.module.ts` → `auth/auth.module.ts`) et **correction d'un test modifié** (`roles.guard.spec.ts` : le garde met à jour `request.user.role` sur l'objet reçu, les cas de la première famille partageaient deux objets `client` et `pro` entre tests — une fuite d'état que le code rend visible ; chaque cas reçoit sa copie) — déclarées avec empreinte avant et après, rejouées contre le code d'avant, dans `docs/preuves/D370/corrections-tests-apres-rouges.txt` :
+
+```
+apps/api/src/auth/auth.module.ts
+docs/preuves/D370/corrections-tests-apres-rouges.txt
+```
