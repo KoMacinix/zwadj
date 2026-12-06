@@ -1,0 +1,40 @@
+# D360 — pièce « D369 — porte etat-machine-pendant.txt » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 40 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3471 octets, sha256 797fd960748c7e3e4dd8554a3728c476c3563655e196f5c1db409ef8ce010f45.
+⛔ PIÈCE MASQUÉE — D369 — porte etat-machine-pendant.txt. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2699 octets, sha256 a3a11eae0449c50d574295d231435f345dcee1437834668cf70d10182aa10c97. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+20:59:02 | SECTEUR | RAM libre 4,494 Mo | chrome 0 | headless_shell 0 | node 0
+20:59:33 | SECTEUR | RAM libre 3,209 Mo | chrome 0 | headless_shell 0 | node 5
+21:00:05 | SECTEUR | RAM libre 2,903 Mo | chrome 0 | headless_shell 0 | node 14
+21:00:36 | SECTEUR | RAM libre 3,510 Mo | chrome 0 | headless_shell 0 | node 7
+21:01:07 | SECTEUR | RAM libre 3,589 Mo | chrome 0 | headless_shell 0 | node 7
+21:01:37 | SECTEUR | RAM libre 3,280 Mo | chrome 0 | headless_shell 0 | node 5
+21:02:08 | SECTEUR | RAM libre 3,999 Mo | chrome 0 | headless_shell 0 | node 4
+21:02:39 | SECTEUR | RAM libre 4,308 Mo | chrome 0 | headless_shell 0 | node 4
+21:03:09 | SECTEUR | RAM libre 4,311 Mo | chrome 0 | headless_shell 0 | node 4
+21:03:40 | SECTEUR | RAM libre 4,187 Mo | chrome 0 | headless_shell 0 | node 4
+21:04:11 | SECTEUR | RAM libre 4,183 Mo | chrome 0 | headless_shell 0 | node 4
+21:04:41 | SECTEUR | RAM libre 4,209 Mo | chrome 0 | headless_shell 0 | node 4
+21:05:12 | SECTEUR | RAM libre 4,134 Mo | chrome 0 | headless_shell 0 | node 4
+21:05:42 | SECTEUR | RAM libre 4,117 Mo | chrome 0 | headless_shell 0 | node 4
+21:06:13 | SECTEUR | RAM libre 4,079 Mo | chrome 0 | headless_shell 0 | node 4
+21:06:43 | SECTEUR | RAM libre 4,107 Mo | chrome 0 | headless_shell 0 | node 4
+21:07:14 | SECTEUR | RAM libre 3,998 Mo | chrome 0 | headless_shell 0 | node 4
+21:07:45 | SECTEUR | RAM libre 3,942 Mo | chrome 0 | headless_shell 0 | node 4
+21:08:15 | SECTEUR | RAM libre 3,906 Mo | chrome 0 | headless_shell 0 | node 4
+21:08:46 | SECTEUR | RAM libre 3,896 Mo | chrome 0 | headless_shell 0 | node 4
+21:09:16 | SECTEUR | RAM libre 3,965 Mo | chrome 0 | headless_shell 0 | node 4
+21:09:47 | SECTEUR | RAM libre 4,002 Mo | chrome 0 | headless_shell 0 | node 4
+21:10:17 | SECTEUR | RAM libre 3,048 Mo | chrome 0 | headless_shell 0 | node 11
+21:10:48 | SECTEUR | RAM libre 2,359 Mo | chrome 0 | headless_shell 8 | node 13
+21:11:19 | SECTEUR | RAM libre 1,862 Mo | chrome 0 | headless_shell 9 | node 14
+21:11:50 | SECTEUR | RAM libre 2,208 Mo | chrome 0 | headless_shell 8 | node 13
+21:12:20 | SECTEUR | RAM libre 1,876 Mo | chrome 0 | headless_shell 9 | node 14
+21:12:51 | SECTEUR | RAM libre 2,363 Mo | chrome 0 | headless_shell 9 | node 13
+21:13:23 | SECTEUR | RAM libre 2,040 Mo | chrome 0 | headless_shell 9 | node 14
+21:13:54 | SECTEUR | RAM libre 1,913 Mo | chrome 0 | headless_shell 9 | node 14
+21:14:25 | SECTEUR | RAM libre 1,261 Mo | chrome 0 | headless_shell 8 | node 18
+21:14:56 | SECTEUR | RAM libre 1,159 Mo | chrome 0 | headless_shell 9 | node 14
+21:15:27 | SECTEUR | RAM libre 1,920 Mo | chrome 0 | headless_shell 9 | node 13
+21:15:58 | SECTEUR | RAM libre 2,123 Mo | chrome 0 | headless_shell 9 | node 13
