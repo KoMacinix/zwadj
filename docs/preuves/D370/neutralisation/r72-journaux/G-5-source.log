@@ -1,0 +1,82 @@
+# D360 — pièce « D370 — r72-journaux/G-5-source.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 82 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6192 octets, sha256 56910095f6489d5a97a7f926d0e0216a34ca7fbaee385188b56dab1d989a1a15.
+⛔ PIÈCE MASQUÉE — D370 — r72-journaux/G-5-source.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5423 octets, sha256 c149195f1ddd82e3a835687dedc5d71fdab6c49362e3b7a052a58d28e9ae2975. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f14d9380790591b8b83428a41df86d8eae7abf32b4b90e620f09800c3c760c1d  (neutralize-r72.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+stdout | src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)
+[D370] fichiers de production parcourus : 158
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts (11 tests | 2 failed) 14ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > ADMIN_VALEUR : voit le littéral et le membre de l'énumération ; ne voit ni CLIENT, ni PRO, ni un mot qui contient « ADMIN » 1ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > LECTURE_DU_COMPTE : voit le jeton du port et le verdict ; ne voit pas un nom voisin 0ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > ESSAI_CAPTURE : voit try, catch et .catch( ; ne voit pas « retry » ni un identifiant voisin 0ms
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien) 1ms
+   × D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit 7ms
+     → fichiers qui nomment ADMIN hors de la liste fermée :
+auth/roles.guard.ts: expected [ 'auth/roles.guard.ts' ] to deeply equal []
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > les deux contrôleurs ADMIN portent l'exigence au niveau de la CLASSE (la relecture lit `@Roles` : une route de plus en hérite) 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > seuls le module pur, le garde et la déclaration du fournisseur nomment le port ou le verdict ; l'adaptateur nomme la classe, pas le jeton 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde appelle `.read(` EXACTEMENT une fois et le verdict EXACTEMENT une fois : une seule lecture par appel 0ms
+   × D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde ne CAPTURE aucune erreur (MD-6) et ne connaît pas Prisma (D187) 1ms
+     → un try/catch dans roles.guard.ts avalerait la panne de la base: expected true to be false // Object.is equality
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le module pur ne dépend de rien (aucun import de framework, de base ni d'horloge) 0ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire, bornée à deux colonnes (rôle, statut) — l'adaptateur ne rend rien d'autre 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  03:15:58
+   Duration  469ms (transform 33ms, setup 0ms, collect 63ms, tests 14ms, environment 0ms, prepare 131ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/admin-routes-source-guard.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit
+AssertionError: fichiers qui nomment ADMIN hors de la liste fermée :
+auth/roles.guard.ts: expected [ 'auth/roles.guard.ts' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "auth/roles.guard.ts",
++ ]
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:97:94
+     95|     const nommant = sources.filter((s) => ADMIN_VALEUR.test(s.code)).m…
+     96|     const hors = nommant.filter((c) => !(c in ADMIN_AUTORISE));
+     97|     expect(hors, `fichiers qui nomment ADMIN hors de la liste fermée :…
+       |                                                                                              ^
+     98|     // Et la liste n'est pas périmée : chacun des fichiers autorisés n…
+     99|     const inutiles = Object.keys(ADMIN_AUTORISE).filter((c) => !nomman…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde ne CAPTURE aucune erreur (MD-6) et ne connaît pas Prisma (D187)
+AssertionError: un try/catch dans roles.guard.ts avalerait la panne de la base: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:130:104
+    128|     const { existe, code } = lire("auth/roles.guard.ts");
+    129|     expect(existe).toBe(true);
+    130|     expect(ESSAI_CAPTURE.test(code), "un try/catch dans roles.guard.ts…
+       |                                                                                                        ^
+    131|     expect(/prisma/i.test(code), "roles.guard.ts nomme Prisma : la lec…
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

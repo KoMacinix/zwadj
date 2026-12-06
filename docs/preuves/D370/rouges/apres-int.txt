@@ -1,0 +1,42 @@
+# D360 — pièce « D370 — apres-int » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 42 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4352 octets, sha256 6d59448ff3bcf507492d6dddc16da246da70765bfbb0d9da953a4a9088ae8a79.
+⛔ PIÈCE MASQUÉE — D370 — apres-int. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3601 octets, sha256 a997bf0151790889ee49a12e36f31447e235da8ec01baa1fbe3ead60b4899ccd. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D370 — apres — famille « int » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api run test:int test/int/admin-live-role.int-spec.ts
+# code de sortie : 0 ; durée : 9 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   7e47eb41968be361467f2afe512792a0bdccd0322861b7b78b81569390124f42  apps/api/test/int/admin-live-role.int-spec.ts
+#   fc28563a0e75601748ea75787b96eaa6367c59482d1b64e8626d4f9c34780e91  apps/api/test/int/db-url.ts
+#   c8572aa33ebcc43448b516dc0c8b55f47430bc00a04623041ee24f8fc3780f10  apps/api/test/int/helpers.ts
+#   719b1eeedb2b3fff740ade81acb5a95e66a8de587cc86c8ed6344129647b268d  apps/api/test/int/setup-env.ts
+#   074e69eb25db7c5148f81a18186f276856fe6341d7e83e5fe087aa2b1f687ccb  apps/api/test/int/setup-global.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/admin-live-role.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ test/int/admin-live-role.int-spec.ts (14 tests) 3760ms
+   ✓ D370 — garde-fous (le test ne prouve pas que tout est fermé parce que la liste est vide) > un ADMIN ACTIF passe sur CHAQUE route ADMIN (ni 401 ni 403) : la relecture ne ferme pas ce qui doit rester ouvert  342ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé CLIENT : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  371ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé PRO : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  372ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-2 suspendu : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  335ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 anonymisé : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  359ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  344ms
+   ✓ D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIENT sur une route ADMIN, un PRO sur une route PRO et une route sans @Roles ne lisent RIEN  383ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  03:01:13
+   Duration  7.62s (transform 1.05s, setup 33ms, collect 3.07s, tests 3.76s, environment 0ms, prepare 95ms)
+
+
+--- stderr ---
+(node:14840) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

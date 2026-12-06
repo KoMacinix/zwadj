@@ -1,0 +1,18 @@
+# D360 — pièce « D370 — r72-journaux/prevol-verdict.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1197 octets, sha256 34235db516c96a1e5c620ffcbd4d8d416ab3a83a3da5b57c83b6e839286a2d0e.
+⛔ PIÈCE MASQUÉE — D370 — r72-journaux/prevol-verdict.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 425 octets, sha256 b1d0e5f66ab01493fff7c562ffdf92ddd7e38eb6fd85c72b4ceb79ae9b5a3220. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f14d9380790591b8b83428a41df86d8eae7abf32b4b90e620f09800c3c760c1d  (neutralize-r72.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/auth/admin-access.spec.ts (11 tests) 4ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  03:15:12
+   Duration  428ms (transform 39ms, setup 0ms, collect 40ms, tests 4ms, environment 0ms, prepare 110ms)
+
+

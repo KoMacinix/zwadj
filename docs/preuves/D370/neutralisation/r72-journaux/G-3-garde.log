@@ -1,0 +1,136 @@
+# D360 — pièce « D370 — r72-journaux/G-3-garde.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 136 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9163 octets, sha256 5b7b00b0802787e13fd4d741b724177ee54483e442f800682779b6ec12c12ece.
+⛔ PIÈCE MASQUÉE — D370 — r72-journaux/G-3-garde.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8395 octets, sha256 f1b3bd2f3cf645bccc684d7aa8148721b6d52263b8f6cbe697dd5c3a3db98043. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f14d9380790591b8b83428a41df86d8eae7abf32b4b90e620f09800c3c760c1d  (neutralize-r72.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/auth/roles.guard.spec.ts (19 tests | 3 failed) 15ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > sans métadonnée @Roles : passe, et NE LIT RIEN (cas nominal d'une route juste authentifiée, ex. /auth/me ; MD-10) 2ms
+   × RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > route @Roles('PRO') : un PRO passe SANS lecture ; un CLIENT est refusé SANS lecture (MD-10) 7ms
+     → expected { …(1) } to deeply equal { admis: true }
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > rôle du JETON insuffisant sur une route ADMIN : 403 FORBIDDEN avec la clé i18n, et AUCUNE lecture (MD-9 : un client qui martèle ne coûte rien) 1ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > liste de rôles : chacun des rôles listés passe (l'ADMIN après sa lecture), les autres non 0ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles au niveau CLASSE s'applique à toutes les méthodes 0ms
+   × RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles de MÉTHODE remplace celui de la classe (sémantique getAllAndOverride, verrouillée ici) : un ADMIN est refusé sur la méthode @Roles('PRO'), SANS lecture ; une liste ADMIN-ou-PRO refuse un CLIENT SANS lecture 1ms
+     → expected { …(1) } to deeply equal { admis: true }
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > pas d'identité sur une route @Roles : 401 UNAUTHENTICATED, pas 403 (défense en profondeur), et AUCUNE lecture 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un ADMIN actif : passe, avec UNE seule lecture, de SON identifiant 0ms
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handler ; un handler @Roles('PRO') qui surcharge la classe n'en fait pas une route ADMIN 1ms
+     → expected { …(1) } to deeply equal { admis: true }
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé CLIENT (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé PRO (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > suspendu (MD-2) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > anonymisé (MD-3) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > compte absent (MD-4) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un refus ne laisse PAS le rôle lu sur la requête : le rôle du jeton y reste, rien n'est muté sur un refus 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la base en panne (MD-6) : l'exception REMONTE telle quelle — la requête n'est jamais admise sur une panne 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO — la requête porte le rôle LU ; rétrogradé CLIENT : refusé 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un PRO sur une route ADMIN-ou-PRO : la route exige ADMIN au sens de la règle, donc UNE lecture ; admis comme PRO 0ms
+   ✓ RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > aucune mémoire entre deux appels (MD-12) : le second appel relit, et voit le changement 0ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed (19)
+   Start at  03:15:40
+   Duration  947ms (transform 154ms, setup 0ms, collect 543ms, tests 15ms, environment 0ms, prepare 96ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/roles.guard.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > route @Roles('PRO') : un PRO passe SANS lecture ; un CLIENT est refusé SANS lecture (MD-10)
+AssertionError: expected { …(1) } to deeply equal { admis: true }
+
+- Expected
++ Received
+
+  {
+-   "admis": true,
++   "refus": ForbiddenException {
++     "message": "auth.errors.forbidden",
++     "response": {
++       "code": "FORBIDDEN",
++       "message": "auth.errors.forbidden",
++     },
++     "status": 403,
++     "options": {},
++     "name": "ForbiddenException",
++   },
+  }
+
+ ❯ src/auth/roles.guard.spec.ts:87:80
+     85|     const { reader, read } = readerReturning(ADMIN_ACTIF);
+     86|     const guard = new RolesGuard(new Reflector(), reader);
+     87|     expect(await jouer(guard, contextFor(ProOnlyProbe, { user: { ...pr…
+       |                                                                                ^
+     88|     expect(corpsDe(await jouer(guard, contextFor(ProOnlyProbe, { user:…
+     89|     expect(read).toHaveBeenCalledTimes(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles de MÉTHODE remplace celui de la classe (sémantique getAllAndOverride, verrouillée ici) : un ADMIN est refusé sur la méthode @Roles('PRO'), SANS lecture ; une liste ADMIN-ou-PRO refuse un CLIENT SANS lecture
+AssertionError: expected { …(1) } to deeply equal { admis: true }
+
+- Expected
++ Received
+
+  {
+-   "admis": true,
++   "refus": ForbiddenException {
++     "message": "auth.errors.forbidden",
++     "response": {
++       "code": "FORBIDDEN",
++       "message": "auth.errors.forbidden",
++     },
++     "status": 403,
++     "options": {},
++     "name": "ForbiddenException",
++   },
+  }
+
+ ❯ src/auth/roles.guard.spec.ts:117:93
+    115|     const { reader, read } = readerReturning(ADMIN_ACTIF);
+    116|     const guard = new RolesGuard(new Reflector(), reader);
+    117|     expect(await jouer(guard, contextFor(MethodOverridesClassProbe, { …
+       |                                                                                             ^
+    118|     expect(corpsDe(await jouer(guard, contextFor(MethodOverridesClassP…
+    119|     expect(corpsDe(await jouer(guard, contextFor(AdminOrProProbe, { us…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handler ; un handler @Roles('PRO') qui surcharge la classe n'en fait pas une route ADMIN
+AssertionError: expected { …(1) } to deeply equal { admis: true }
+
+- Expected
++ Received
+
+  {
+-   "admis": true,
++   "refus": ForbiddenException {
++     "message": "auth.errors.forbidden",
++     "response": {
++       "code": "FORBIDDEN",
++       "message": "auth.errors.forbidden",
++     },
++     "status": 403,
++     "options": {},
++     "name": "ForbiddenException",
++   },
+  }
+
+ ❯ src/auth/roles.guard.spec.ts:151:129
+    149|     const b = readerReturning(ADMIN_ACTIF);
+    150|     const pro: AuthenticatedUser = { userId: "u2", role: "PRO" };
+    151|     expect(await jouer(new RolesGuard(new Reflector(), b.reader), cont…
+       |                                                                                                                                 ^
+    152|     expect(b.read).toHaveBeenCalledTimes(0);
+    153|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

@@ -1,0 +1,307 @@
+# D360 — pièce « D370 — r72-journaux/A-1-int.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 307 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 19679 octets, sha256 ff1e5a40cb9d92076ebcb9dd3066634549f356eddbe1216a6d31337f710f90df.
+⛔ PIÈCE MASQUÉE — D370 — r72-journaux/A-1-int.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 18912 octets, sha256 b04ef35e52b48fb7c49dc2c5208f4d67409df9e418183defafc448ce598db4b3. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f14d9380790591b8b83428a41df86d8eae7abf32b4b90e620f09800c3c760c1d  (neutralize-r72.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/admin-live-role.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/admin-live-role.int-spec.ts (14 tests | 13 failed) 33506ms
+   ✓ D370 — garde-fous (le test ne prouve pas que tout est fermé parce que la liste est vide) > la dérivation trouve au moins huit routes ADMIN de production, aucune publique 54ms
+   × D370 — garde-fous (le test ne prouve pas que tout est fermé parce que la liste est vide) > un ADMIN ACTIF passe sur CHAQUE route ADMIN (ni 401 ni 403) : la relecture ne ferme pas ce qui doit rester ouvert 285ms
+     → routes ADMIN fermées à un ADMIN actif :
+GET /api/v1/admin/deletion-requests → 403
+POST /api/v1/admin/deletion-requests/:id/approve → 403
+POST /api/v1/admin/deletion-requests/:id/reject → 403
+GET /api/v1/admin/venues/pending-publication → 403
+GET /api/v1/admin/venues/:id → 403
+POST /api/v1/admin/venues/:id/publish → 403
+POST /api/v1/admin/venues/:id/reject → 403
+PATCH /api/v1/admin/venues/:id/commission-rate → 403: expected [ …(8) ] to deeply equal []
+   × D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé CLIENT : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle 291ms
+     → le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+GET /api/v1/admin/deletion-requests → 403
+POST /api/v1/admin/deletion-requests/:id/approve → 403
+POST /api/v1/admin/deletion-requests/:id/reject → 403
+GET /api/v1/admin/venues/pending-publication → 403
+GET /api/v1/admin/venues/:id → 403
+POST /api/v1/admin/venues/:id/publish → 403
+POST /api/v1/admin/venues/:id/reject → 403
+PATCH /api/v1/admin/venues/:id/commission-rate → 403: expected [ …(8) ] to deeply equal []
+   × D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé PRO : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle 298ms
+     → le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+GET /api/v1/admin/deletion-requests → 403
+POST /api/v1/admin/deletion-requests/:id/approve → 403
+POST /api/v1/admin/deletion-requests/:id/reject → 403
+GET /api/v1/admin/venues/pending-publication → 403
+GET /api/v1/admin/venues/:id → 403
+POST /api/v1/admin/venues/:id/publish → 403
+POST /api/v1/admin/venues/:id/reject → 403
+PATCH /api/v1/admin/venues/:id/commission-rate → 403: expected [ …(8) ] to deeply equal []
+   × D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-2 suspendu : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle 279ms
+     → le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+GET /api/v1/admin/deletion-requests → 403
+POST /api/v1/admin/deletion-requests/:id/approve → 403
+POST /api/v1/admin/deletion-requests/:id/reject → 403
+GET /api/v1/admin/venues/pending-publication → 403
+GET /api/v1/admin/venues/:id → 403
+POST /api/v1/admin/venues/:id/publish → 403
+POST /api/v1/admin/venues/:id/reject → 403
+PATCH /api/v1/admin/venues/:id/commission-rate → 403: expected [ …(8) ] to deeply equal []
+   × D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 anonymisé : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle 280ms
+     → le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+GET /api/v1/admin/deletion-requests → 403
+POST /api/v1/admin/deletion-requests/:id/approve → 403
+POST /api/v1/admin/deletion-requests/:id/reject → 403
+GET /api/v1/admin/venues/pending-publication → 403
+GET /api/v1/admin/venues/:id → 403
+POST /api/v1/admin/venues/:id/publish → 403
+POST /api/v1/admin/venues/:id/reject → 403
+PATCH /api/v1/admin/venues/:id/commission-rate → 403: expected [ …(8) ] to deeply equal []
+   × D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle 285ms
+     → le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+GET /api/v1/admin/deletion-requests → 403
+POST /api/v1/admin/deletion-requests/:id/approve → 403
+POST /api/v1/admin/deletion-requests/:id/reject → 403
+GET /api/v1/admin/venues/pending-publication → 403
+GET /api/v1/admin/venues/:id → 403
+POST /api/v1/admin/venues/:id/publish → 403
+POST /api/v1/admin/venues/:id/reject → 403
+PATCH /api/v1/admin/venues/:id/commission-rate → 403: expected [ …(8) ] to deeply equal []
+   × D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-12 : aucune mémoire — le MÊME jeton, deux appels successifs, la ligne change ENTRE les deux : le second est refusé 140ms
+     → expected 403 to be 200 // Object.is equality
+   × D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE ÉCRITE : l'action en cours se termine ; le geste SUIVANT est refusé) > le garde lit avant ; la ligne est rétrogradée pendant que le handler attend ; l'action se termine en 200 ; l'appel suivant, même jeton, est 403 30032ms
+     → Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   × D370 — MD-6 : la base en panne REFUSE, elle n'admet jamais > le lecteur lève : la réponse n'est pas un 2xx, et le handler n'est JAMAIS appelé 249ms
+     → expected 403 to be 200 // Object.is equality
+   × D370 — MD-7 : le premier admin — la base ne REHAUSSE jamais un droit que le jeton refuse > un jeton émis AVANT la promotion (rôle CLIENT) reste refusé après elle ; un jeton émis APRÈS passe 292ms
+     → expected 403 to be 200 // Object.is equality
+   × D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : il passe COMME PRO (le handler voit PRO) ; rétrogradé CLIENT : 403 210ms
+     → expected 403 to be 200 // Object.is equality
+   × D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIENT sur une route ADMIN, un PRO sur une route PRO et une route sans @Roles ne lisent RIEN 496ms
+     → expected 403 to be 200 // Object.is equality
+   × D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > une route ADMIN de PRODUCTION, appelée par un ADMIN actif, lit aussi UNE fois (la lecture n'est pas propre à la sonde) 166ms
+     → expected 403 to be 200 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 1 passed (14)
+   Start at  03:17:02
+   Duration  36.47s (transform 845ms, setup 23ms, collect 2.46s, tests 33.51s, environment 0ms, prepare 75ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/admin-live-role.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — garde-fous (le test ne prouve pas que tout est fermé parce que la liste est vide) > un ADMIN ACTIF passe sur CHAQUE route ADMIN (ni 401 ni 403) : la relecture ne ferme pas ce qui doit rester ouvert
+AssertionError: routes ADMIN fermées à un ADMIN actif :
+GET /api/v1/admin/deletion-requests → 403
+POST /api/v1/admin/deletion-requests/:id/approve → 403
+POST /api/v1/admin/deletion-requests/:id/reject → 403
+GET /api/v1/admin/venues/pending-publication → 403
+GET /api/v1/admin/venues/:id → 403
+POST /api/v1/admin/venues/:id/publish → 403
+POST /api/v1/admin/venues/:id/reject → 403
+PATCH /api/v1/admin/venues/:id/commission-rate → 403: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "GET /api/v1/admin/deletion-requests → 403",
++   "POST /api/v1/admin/deletion-requests/:id/approve → 403",
++   "POST /api/v1/admin/deletion-requests/:id/reject → 403",
++   "GET /api/v1/admin/venues/pending-publication → 403",
++   "GET /api/v1/admin/venues/:id → 403",
++   "POST /api/v1/admin/venues/:id/publish → 403",
++   "POST /api/v1/admin/venues/:id/reject → 403",
++   "PATCH /api/v1/admin/venues/:id/commission-rate → 403",
++ ]
+
+ ❯ test/int/admin-live-role.int-spec.ts:183:87
+    181|       if (res.status === 401 || res.status === 403) fermees.push(`${r.…
+    182|     }
+    183|     expect(fermees, `routes ADMIN fermées à un ADMIN actif :\n${fermee…
+       |                                                                                       ^
+    184|   });
+    185| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé CLIENT : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé PRO : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-2 suspendu : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 anonymisé : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle
+AssertionError: le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+GET /api/v1/admin/deletion-requests → 403
+POST /api/v1/admin/deletion-requests/:id/approve → 403
+POST /api/v1/admin/deletion-requests/:id/reject → 403
+GET /api/v1/admin/venues/pending-publication → 403
+GET /api/v1/admin/venues/:id → 403
+POST /api/v1/admin/venues/:id/publish → 403
+POST /api/v1/admin/venues/:id/reject → 403
+PATCH /api/v1/admin/venues/:id/commission-rate → 403: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "GET /api/v1/admin/deletion-requests → 403",
++   "POST /api/v1/admin/deletion-requests/:id/approve → 403",
++   "POST /api/v1/admin/deletion-requests/:id/reject → 403",
++   "GET /api/v1/admin/venues/pending-publication → 403",
++   "GET /api/v1/admin/venues/:id → 403",
++   "POST /api/v1/admin/venues/:id/publish → 403",
++   "POST /api/v1/admin/venues/:id/reject → 403",
++   "PATCH /api/v1/admin/venues/:id/commission-rate → 403",
++ ]
+
+ ❯ test/int/admin-live-role.int-spec.ts:221:135
+    219|         if (res.status === 401 || res.status === 403) fermeesAvant.pus…
+    220|       }
+    221|       expect(fermeesAvant, `le contrôle d'avant la mutation est déjà f…
+       |                                                                                                                                       ^
+    222| 
+    223|       // 2. LA LIGNE CHANGE, le jeton non.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-12 : aucune mémoire — le MÊME jeton, deux appels successifs, la ligne change ENTRE les deux : le second est refusé
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/int/admin-live-role.int-spec.ts:242:50
+    240|     const token = await creerCompte(ADMIN, "ADMIN");
+    241|     const route = { method: "get" as const, path: "/api/v1/test-admin-…
+    242|     expect((await appeler(route, token)).status).toBe(200);
+       |                                                  ^
+    243|     await ctx.prisma.user.update({ where: { email: ADMIN.email }, data…
+    244|     expect((await appeler(route, token)).status).toBe(403);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE ÉCRITE : l'action en cours se termine ; le geste SUIVANT est refusé) > le garde lit avant ; la ligne est rétrogradée pendant que le handler attend ; l'action se termine en 200 ; l'appel suivant, même jeton, est 403
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/int/admin-live-role.int-spec.ts:251:3
+    249| 
+    250| describe("D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE…
+    251|   it("le garde lit avant ; la ligne est rétrogradée pendant que le han…
+       |   ^
+    252|     const token = await creerCompte(ADMIN, "ADMIN");
+    253|     const enCours = request(ctx.app.getHttpServer()).get("/api/v1/test…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-6 : la base en panne REFUSE, elle n'admet jamais > le lecteur lève : la réponse n'est pas un 2xx, et le handler n'est JAMAIS appelé
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/int/admin-live-role.int-spec.ts:279:143
+    277|     // Et la panne levée, la route redevient ouverte à un ADMIN actif …
+    278|     vi.restoreAllMocks();
+    279|     expect((await request(ctx.app.getHttpServer()).get("/api/v1/test-a…
+       |                                                                                                                                               ^
+    280|   });
+    281| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-7 : le premier admin — la base ne REHAUSSE jamais un droit que le jeton refuse > un jeton émis AVANT la promotion (rôle CLIENT) reste refusé après elle ; un jeton émis APRÈS passe
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/int/admin-live-role.int-spec.ts:291:49
+    289|     expect((await appeler(route, ancien)).status).toBe(403);
+    290|     const neuf = await loginAs(ctx, ADMIN.email, ADMIN.password);
+    291|     expect((await appeler(route, neuf)).status).toBe(200);
+       |                                                 ^
+    292|   });
+    293| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : il passe COMME PRO (le handler voit PRO) ; rétrogradé CLIENT : 403
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/int/admin-live-role.int-spec.ts:300:26
+    298|     const route = { method: "get" as const, path: "/api/v1/test-admin-…
+    299|     const actif = await appeler(route, token);
+    300|     expect(actif.status).toBe(200);
+       |                          ^
+    301|     expect(actif.body).toEqual({ role: "ADMIN" });
+    302|     await ctx.prisma.user.update({ where: { email: ADMIN.email }, data…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIENT sur une route ADMIN, un PRO sur une route PRO et une route sans @Roles ne lisent RIEN
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/int/admin-live-role.int-spec.ts:324:111
+    322|     const read = vi.spyOn(lecteur, "read");
+    323| 
+    324|     expect((await appeler({ method: "get", path: "/api/v1/test-admin-l…
+       |                                                                                                               ^
+    325|     expect(read).toHaveBeenCalledTimes(1);
+    326| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > une route ADMIN de PRODUCTION, appelée par un ADMIN actif, lit aussi UNE fois (la lecture n'est pas propre à la sonde)
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/int/admin-live-role.int-spec.ts:343:24
+    341|     const read = vi.spyOn(lecteur, "read");
+    342|     const res = await request(ctx.app.getHttpServer()).get("/api/v1/ad…
+    343|     expect(res.status).toBe(200);
+       |                        ^
+    344|     expect(read).toHaveBeenCalledTimes(1);
+    345|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+

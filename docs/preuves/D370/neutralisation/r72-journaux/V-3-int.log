@@ -1,0 +1,89 @@
+# D360 — pièce « D370 — r72-journaux/V-3-int.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 89 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 7894 octets, sha256 9a4520df4071a79fdc2b69b2a52ec228f144b6fecbda84b326ae48dc112bce09.
+⛔ PIÈCE MASQUÉE — D370 — r72-journaux/V-3-int.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7128 octets, sha256 9c14cea24b24a0d496112e1402f87fe052e2d0aaafafe6ae7471771f1986d5f4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f14d9380790591b8b83428a41df86d8eae7abf32b4b90e620f09800c3c760c1d  (neutralize-r72.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/admin-live-role.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/admin-live-role.int-spec.ts (14 tests | 1 failed) 3533ms
+   ✓ D370 — garde-fous (le test ne prouve pas que tout est fermé parce que la liste est vide) > la dérivation trouve au moins huit routes ADMIN de production, aucune publique 53ms
+   ✓ D370 — garde-fous (le test ne prouve pas que tout est fermé parce que la liste est vide) > un ADMIN ACTIF passe sur CHAQUE route ADMIN (ni 401 ni 403) : la relecture ne ferme pas ce qui doit rester ouvert  335ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé CLIENT : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  343ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé PRO : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  337ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-2 suspendu : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  342ms
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 anonymisé : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle  328ms
+   × D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle 344ms
+     → routes ADMIN encore ouvertes au jeton d'un compte « MD-4 / MD-13 ligne supprimée » :
+GET /api/v1/admin/deletion-requests → 500
+POST /api/v1/admin/deletion-requests/:id/approve → 500
+POST /api/v1/admin/deletion-requests/:id/reject → 500
+GET /api/v1/admin/venues/pending-publication → 500
+GET /api/v1/admin/venues/:id → 500
+POST /api/v1/admin/venues/:id/publish → 500
+POST /api/v1/admin/venues/:id/reject → 500
+PATCH /api/v1/admin/venues/:id/commission-rate → 500: expected [ …(8) ] to deeply equal []
+   ✓ D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-12 : aucune mémoire — le MÊME jeton, deux appels successifs, la ligne change ENTRE les deux : le second est refusé 153ms
+   ✓ D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE ÉCRITE : l'action en cours se termine ; le geste SUIVANT est refusé) > le garde lit avant ; la ligne est rétrogradée pendant que le handler attend ; l'action se termine en 200 ; l'appel suivant, même jeton, est 403 142ms
+   ✓ D370 — MD-6 : la base en panne REFUSE, elle n'admet jamais > le lecteur lève : la réponse n'est pas un 2xx, et le handler n'est JAMAIS appelé 145ms
+   ✓ D370 — MD-7 : le premier admin — la base ne REHAUSSE jamais un droit que le jeton refuse > un jeton émis AVANT la promotion (rôle CLIENT) reste refusé après elle ; un jeton émis APRÈS passe 193ms
+   ✓ D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : il passe COMME PRO (le handler voit PRO) ; rétrogradé CLIENT : 403 150ms
+   ✓ D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIENT sur une route ADMIN, un PRO sur une route PRO et une route sans @Roles ne lisent RIEN  376ms
+   ✓ D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > une route ADMIN de PRODUCTION, appelée par un ADMIN actif, lit aussi UNE fois (la lecture n'est pas propre à la sonde) 141ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  03:16:40
+   Duration  6.92s (transform 927ms, setup 31ms, collect 2.77s, tests 3.53s, environment 0ms, prepare 89ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/admin-live-role.int-spec.ts"`
+Exit status 1
+
+(node:4716) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée : contrôle (le jeton passe) → la ligne change → 403 sur les huit routes, au corps IDENTIQUE à un refus de rôle
+AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-4 / MD-13 ligne supprimée » :
+GET /api/v1/admin/deletion-requests → 500
+POST /api/v1/admin/deletion-requests/:id/approve → 500
+POST /api/v1/admin/deletion-requests/:id/reject → 500
+GET /api/v1/admin/venues/pending-publication → 500
+GET /api/v1/admin/venues/:id → 500
+POST /api/v1/admin/venues/:id/publish → 500
+POST /api/v1/admin/venues/:id/reject → 500
+PATCH /api/v1/admin/venues/:id/commission-rate → 500: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "GET /api/v1/admin/deletion-requests → 500",
++   "POST /api/v1/admin/deletion-requests/:id/approve → 500",
++   "POST /api/v1/admin/deletion-requests/:id/reject → 500",
++   "GET /api/v1/admin/venues/pending-publication → 500",
++   "GET /api/v1/admin/venues/:id → 500",
++   "POST /api/v1/admin/venues/:id/publish → 500",
++   "POST /api/v1/admin/venues/:id/reject → 500",
++   "PATCH /api/v1/admin/venues/:id/commission-rate → 500",
++ ]
+
+ ❯ test/int/admin-live-role.int-spec.ts:234:124
+    232|         else if (contratDuRefus(res) !== referenceDuRefus) corpsDiffer…
+    233|       }
+    234|       expect(pasRefusees, `routes ADMIN encore ouvertes au jeton d'un …
+       |                                                                                                                            ^
+    235|       expect(corpsDifferents, `refus au corps différent d'un refus de …
+    236|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

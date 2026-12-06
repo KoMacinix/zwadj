@@ -1,0 +1,21 @@
+# D360 — pièce « D370 — r72-journaux/prevol-source.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 21 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1454 octets, sha256 a76d2ef1e6105a95dfe4318c22c130f013e415a66e108192e8a25cb82a6aba9b.
+⛔ PIÈCE MASQUÉE — D370 — r72-journaux/prevol-source.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 683 octets, sha256 f21bf1cfc24d0b05f2e0e5bb61aa18618d3db140339ca38e97aa1aacaf5b2ead. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f14d9380790591b8b83428a41df86d8eae7abf32b4b90e620f09800c3c760c1d  (neutralize-r72.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+stdout | src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)
+[D370] fichiers de production parcourus : 158
+
+ ✓ src/auth/admin-routes-source-guard.spec.ts (11 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  03:15:11
+   Duration  627ms (transform 53ms, setup 0ms, collect 83ms, tests 7ms, environment 0ms, prepare 103ms)
+
+

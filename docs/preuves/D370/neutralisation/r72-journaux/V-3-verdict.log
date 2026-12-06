@@ -1,0 +1,63 @@
+# D360 — pièce « D370 — r72-journaux/V-3-verdict.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 63 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5200 octets, sha256 7b61dbdb40cb232f1213e7f3952688bde466d2f8fe323b292f6801a0362a197c.
+⛔ PIÈCE MASQUÉE — D370 — r72-journaux/V-3-verdict.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4430 octets, sha256 849ec812f9d5c53c4597587d6a29ab4f43ffa64dbb7f2066afa839959d933037. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : c776560f9eb1fe3384edcfc88e63adc0022fb9848fcc0214bbf113ff3a9427f2  (neutralize-r72.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/auth/admin-access.spec.ts (11 tests | 2 failed) 9ms
+   ✓ requiresAdmin — la règle « cette route exige ADMIN » > une liste qui CONTIENT ADMIN l'exige, seule ou avec un autre rôle (MD-8) 1ms
+   ✓ requiresAdmin — la règle « cette route exige ADMIN » > une liste sans ADMIN, ou vide, ne l'exige pas : aucune lecture ne lui est due (MD-10) 0ms
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > un ADMIN actif sur une route ADMIN : admis, avec le rôle LU 1ms
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > rétrogradé (MD-1) : refusé, quel que soit le nouveau rôle 0ms
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > suspendu ou anonymisé (MD-2, MD-3) : refusé, même s'il est encore ADMIN 0ms
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > on énumère le permis, pas l'interdit : un statut inconnu est refusé (LA-3) 0ms
+   × adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > compte absent (MD-4, MD-13) : refusé 4ms
+     → Cannot read properties of null (reading 'status')
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > un rôle lu hors de l'énumération n'est dans aucune liste : refusé (LA-6) 0ms
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > deux rôles (MD-8) : un ADMIN rétrogradé PRO est admis COMME PRO, avec le rôle lu — jamais comme ADMIN ; rétrogradé CLIENT : refusé 0ms
+   × adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le refus ne dit PAS pourquoi : le même objet pour toutes les causes (LA-4) 0ms
+     → Cannot read properties of null (reading 'status')
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le jeton d'injection du lecteur est une chaîne stable : un test d'intégration le retrouve par son nom 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  03:08:39
+   Duration  457ms (transform 39ms, setup 0ms, collect 37ms, tests 9ms, environment 0ms, prepare 136ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/admin-access.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > compte absent (MD-4, MD-13) : refusé
+TypeError: Cannot read properties of null (reading 'status')
+ ❯ adminAccessVerdict src/auth/admin-access.ts:43:13
+     41| export function adminAccessVerdict(requiredRoles: readonly string[], f…
+     42|   if (fresh === undefined) return { ok: false };
+     43|   if (fresh.status !== "ACTIVE") return { ok: false };
+       |             ^
+     44|   if (!isRoleOf(requiredRoles, fresh.role)) return { ok: false };
+     45|   return { ok: true, role: fresh.role };
+ ❯ src/auth/admin-access.spec.ts:43:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le refus ne dit PAS pourquoi : le même objet pour toutes les causes (LA-4)
+TypeError: Cannot read properties of null (reading 'status')
+ ❯ adminAccessVerdict src/auth/admin-access.ts:43:13
+     41| export function adminAccessVerdict(requiredRoles: readonly string[], f…
+     42|   if (fresh === undefined) return { ok: false };
+     43|   if (fresh.status !== "ACTIVE") return { ok: false };
+       |             ^
+     44|   if (!isRoleOf(requiredRoles, fresh.role)) return { ok: false };
+     45|   return { ok: true, role: fresh.role };
+ ❯ src/auth/admin-access.spec.ts:58:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

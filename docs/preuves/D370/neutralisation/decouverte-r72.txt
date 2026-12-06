@@ -1,0 +1,327 @@
+﻿empreinte du harnais (sha256) : c776560f9eb1fe3384edcfc88e63adc0022fb9848fcc0214bbf113ff3a9427f2  (neutralize-r72.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (apps/api/src/auth seul ; aucune ligne d'`apps/client`, `apps/pro`, `packages/`, `apps/api/prisma` ni de migration ; plage close du rang 72) :
+  contrôle de périmètre ✓ 29 fichier(s) du rang 72 (`d65569f..8bed76d`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 19 déclarées · 19 jouées · 0 non jouée(s) (sans --e2e) · 5 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol e2e-r72 : code 0 · ok 3 · x 0
+  pré-vol garde : code 0 · passés 19 · en échec 0
+  pré-vol int : code 0 · passés 14 · en échec 0
+  pré-vol source : code 0 · passés 11 · en échec 0
+  pré-vol verdict : code 0 · passés 11 · en échec 0
+■ G-1. ⛔ la lecture du compte est supprimée : le jeton est cru de nouveau (le défaut d'origine, D-9)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · ROUGE — passés 3 · en échec 11
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé CLIENT : cont
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-1 rétrogradé CLIENT » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé PRO : contrôl
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-1 rétrogradé PRO » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-2 suspendu : contrôle (le 
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-2 suspendu » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 anonymisé : contrôle (le
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-3 anonymisé » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée 
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-4 / MD-13 ligne supprimée » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-12 : aucune mémoire — le M
+         ↳ AssertionError: expected 200 to be 403 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE ÉCRITE : l'action en cours se termine ; le geste SUIVANT est refusé) > le garde lit avant ; la
+         ↳ AssertionError: expected 200 to be 403 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-6 : la base en panne REFUSE, elle n'admet jamais > le lecteur lève : la réponse n'est pas un 2xx, et le handler n'est JAMAIS appelé
+         ↳ AssertionError: expected 200 to be greater than or equal to 400
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : 
+         ↳ AssertionError: expected { role: 'ADMIN' } to deeply equal { role: 'PRO' }
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIENT sur une route ADMIN, u
+         ↳ AssertionError: expected "read" to be called 1 times, but got 0 times
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > une route ADMIN de PRODUCTION, appelée par un ADMIN actif, lit aussi UNE fois (
+         ↳ AssertionError: expected "read" to be called 1 times, but got 0 times
+   [garde] code 1 · ROUGE — passés 7 · en échec 12
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un ADMIN actif : passe, avec UNE seule lecture, de SON identifiant
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 0 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handler ; un handler @Roles('
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 0 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé CLIENT (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle 
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé PRO (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'a
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > suspendu (MD-2) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > anonymisé (MD-3) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujour
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > compte absent (MD-4) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'au
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un refus ne laisse PAS le rôle lu sur la requête : le rôle du jeton y reste, 
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la base en panne (MD-6) : l'exception REMONTE telle quelle — la requête n'est
+         ↳ AssertionError: expected { admis: true } to not deeply equal { admis: true }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO
+         ↳ AssertionError: expected 'ADMIN' to be 'PRO' // Object.is equality
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un PRO sur une route ADMIN-ou-PRO : la route exige ADMIN au sens de la règle,
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 0 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > aucune mémoire entre deux appels (MD-12) : le second appel relit, et voit le 
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+■ G-2. ⛔ le rôle du JETON n'est plus la première porte : un CLIENT qui martèle une route ADMIN coûte une lecture
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-7 : le premier admin — la base ne REHAUSSE jamais un droit que le jeton refuse > un jeton émis AVANT la promotion (rôle CLIENT) reste refusé aprè
+         ↳ AssertionError: expected 200 to be 403 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIENT sur une route ADMIN, u
+         ↳ AssertionError: expected "read" to be called +0 times, but got 2 times
+   [garde] code 1 · ROUGE — passés 14 · en échec 5
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > route @Roles('PRO') : un PRO passe SANS lecture ; un CLIENT est refusé SANS lecture (MD-10)
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > rôle du JETON insuffisant sur une route ADMIN : 403 FORBIDDEN avec la clé i18n, et AUCUNE lecture (MD-9 
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > liste de rôles : chacun des rôles listés passe (l'ADMIN après sa lecture), les autres non
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles au niveau CLASSE s'applique à toutes les méthodes
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles de MÉTHODE remplace celui de la classe (sémantique getAllAndOverride, verrouillée ici) : un ADMIN
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+■ G-3. ⛔ la lecture a lieu sur TOUTE route à @Roles, pas seulement sur celles qui exigent ADMIN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIENT sur une route ADMIN, u
+         ↳ AssertionError: expected "read" to be called +0 times, but got 1 times
+   [garde] code 1 · ROUGE — passés 16 · en échec 3
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > route @Roles('PRO') : un PRO passe SANS lecture ; un CLIENT est refusé SANS lecture (MD-10)
+         ↳ AssertionError: expected { …(1) } to deeply equal { admis: true }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles de MÉTHODE remplace celui de la classe (sémantique getAllAndOverride, verrouillée ici) : un ADMIN
+         ↳ AssertionError: expected { …(1) } to deeply equal { admis: true }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handler ; un handler @Roles('
+         ↳ AssertionError: expected { …(1) } to deeply equal { admis: true }
+■ G-4. ⛔ le rôle LU n'est plus posé sur la requête : le handler voit celui du jeton
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : 
+         ↳ AssertionError: expected { role: 'ADMIN' } to deeply equal { role: 'PRO' }
+   [garde] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO
+         ↳ AssertionError: expected 'ADMIN' to be 'PRO' // Object.is equality
+■ G-5. ⛔ une panne de la base est AVALÉE et se lit « ADMIN actif » : la requête passe sur une panne (MD-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · ROUGE — passés 9 · en échec 2
+      FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le
+         ↳ AssertionError: fichiers qui nomment ADMIN hors de la liste fermée :
+      FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde ne CAPTURE aucune erreur (MD-6) et ne connaît pas Prisma (
+         ↳ AssertionError: un try/catch dans roles.guard.ts avalerait la panne de la base: expected true to be false // Object.is equality
+   [int] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-6 : la base en panne REFUSE, elle n'admet jamais > le lecteur lève : la réponse n'est pas un 2xx, et le handler n'est JAMAIS appelé
+         ↳ AssertionError: expected 200 to be greater than or equal to 400
+   [garde] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la base en panne (MD-6) : l'exception REMONTE telle quelle — la requête n'est
+         ↳ AssertionError: expected { admis: true } to not deeply equal { admis: true }
+■ G-6. ⛔ le refus du compte n'a plus le corps du refus de rôle (une clé i18n différente)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 0 · VERT — passés 14 · en échec 0
+   [garde] code 1 · ROUGE — passés 6 · en échec 13
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > route @Roles('PRO') : un PRO passe SANS lecture ; un CLIENT est refusé SANS lecture (MD-10)
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > rôle du JETON insuffisant sur une route ADMIN : 403 FORBIDDEN avec la clé i18n, et AUCUNE lecture (MD-9 
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > liste de rôles : chacun des rôles listés passe (l'ADMIN après sa lecture), les autres non
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles au niveau CLASSE s'applique à toutes les méthodes
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles de MÉTHODE remplace celui de la classe (sémantique getAllAndOverride, verrouillée ici) : un ADMIN
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé CLIENT (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle 
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé PRO (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'a
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > suspendu (MD-2) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > anonymisé (MD-3) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujour
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > compte absent (MD-4) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'au
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un refus ne laisse PAS le rôle lu sur la requête : le rôle du jeton y reste, 
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > aucune mémoire entre deux appels (MD-12) : le second appel relit, et voit le 
+         ↳ AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+■ G-7. ⛔ le compte est MÉMORISÉ entre deux appels : la fenêtre de quinze minutes se rouvre (MD-12)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · ROUGE — passés 5 · en échec 9
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé CLIENT : cont
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-1 rétrogradé CLIENT » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé PRO : contrôl
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-1 rétrogradé PRO » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-2 suspendu : contrôle (le 
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-2 suspendu » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 anonymisé : contrôle (le
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-3 anonymisé » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée 
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-4 / MD-13 ligne supprimée » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-12 : aucune mémoire — le M
+         ↳ AssertionError: expected 200 to be 403 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE ÉCRITE : l'action en cours se termine ; le geste SUIVANT est refusé) > le garde lit avant ; la
+         ↳ AssertionError: expected 200 to be 403 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-6 : la base en panne REFUSE, elle n'admet jamais > le lecteur lève : la réponse n'est pas un 2xx, et le handler n'est JAMAIS appelé
+         ↳ AssertionError: expected 500 to be 200 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : 
+         ↳ AssertionError: expected { role: 'ADMIN' } to deeply equal { role: 'PRO' }
+   [garde] code 1 · ROUGE — passés 7 · en échec 12
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un ADMIN actif : passe, avec UNE seule lecture, de SON identifiant
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 0 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handler ; un handler @Roles('
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 0 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé CLIENT (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle 
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé PRO (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'a
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > suspendu (MD-2) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > anonymisé (MD-3) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujour
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > compte absent (MD-4) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'au
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un refus ne laisse PAS le rôle lu sur la requête : le rôle du jeton y reste, 
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la base en panne (MD-6) : l'exception REMONTE telle quelle — la requête n'est
+         ↳ AssertionError: expected { admis: true } to not deeply equal { admis: true }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO
+         ↳ AssertionError: expected 'ADMIN' to be 'PRO' // Object.is equality
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un PRO sur une route ADMIN-ou-PRO : la route exige ADMIN au sens de la règle,
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 0 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > aucune mémoire entre deux appels (MD-12) : le second appel relit, et voit le 
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+■ V-1. ⛔ seul « SUSPENDED » est refusé : un compte ANONYMIZED, ou un statut inconnu, passe (on n'énumère plus le permis)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · ROUGE — passés 8 · en échec 3
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > suspendu ou anonymisé (MD-2, MD-3) : refusé, même s'il est encore 
+         ↳ AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > on énumère le permis, pas l'interdit : un statut inconnu est refus
+         ↳ AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le refus ne dit PAS pourquoi : le même objet pour toutes les cause
+         ↳ AssertionError: expected [ 'ok', 'role' ] to deeply equal [ 'ok' ]
+   [garde] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > anonymisé (MD-3) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujour
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+   [int] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 anonymisé : contrôle (le
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-3 anonymisé » :
+■ V-2. ⛔ le rôle LU n'est plus jugé contre la liste de la route : un ADMIN rétrogradé passe
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · ROUGE — passés 7 · en échec 4
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > rétrogradé (MD-1) : refusé, quel que soit le nouveau rôle
+         ↳ AssertionError: expected { ok: true, role: 'CLIENT' } to deeply equal { ok: false }
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > un rôle lu hors de l'énumération n'est dans aucune liste : refusé 
+         ↳ AssertionError: expected { ok: true, role: 'SUPERUSER' } to deeply equal { ok: false }
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > deux rôles (MD-8) : un ADMIN rétrogradé PRO est admis COMME PRO, a
+         ↳ AssertionError: expected { ok: true, role: 'CLIENT' } to deeply equal { ok: false }
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le refus ne dit PAS pourquoi : le même objet pour toutes les cause
+         ↳ AssertionError: expected [ 'ok', 'role' ] to deeply equal [ 'ok' ]
+   [garde] code 1 · ROUGE — passés 15 · en échec 4
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé CLIENT (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle 
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé PRO (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'a
+         ↳ AssertionError: expected undefined to be an instance of ForbiddenException
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un refus ne laisse PAS le rôle lu sur la requête : le rôle du jeton y reste, 
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO
+         ↳ AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+   [int] code 1 · ROUGE — passés 10 · en échec 4
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé CLIENT : cont
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-1 rétrogradé CLIENT » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé PRO : contrôl
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-1 rétrogradé PRO » :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE ÉCRITE : l'action en cours se termine ; le geste SUIVANT est refusé) > le garde lit avant ; la
+         ↳ AssertionError: expected 200 to be 403 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : 
+         ↳ AssertionError: expected 200 to be 403 // Object.is equality
+■ V-3. ⛔ un compte ABSENT n'est plus refusé proprement : le verdict plante (une erreur 500, pas un 403)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · ROUGE — passés 9 · en échec 2
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > compte absent (MD-4, MD-13) : refusé
+         ↳ TypeError: Cannot read properties of null (reading 'status')
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le refus ne dit PAS pourquoi : le même objet pour toutes les cause
+         ↳ TypeError: Cannot read properties of null (reading 'status')
+   [garde] code 1 · ROUGE — passés 18 · en échec 1
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > compte absent (MD-4) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'au
+         ↳ AssertionError: expected TypeError: Cannot read properties of null… to be an instance of ForbiddenException
+   [int] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée 
+         ↳ AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-4 / MD-13 ligne supprimée » :
+■ V-4. ⛔ « exige ADMIN » ne regarde que le PREMIER rôle de la liste (deux rôles dont ADMIN, MD-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/auth/admin-access.spec.ts > requiresAdmin — la règle « cette route exige ADMIN » > une liste qui CONTIENT ADMIN l'exige, seule ou avec un autre rôle (MD-8)
+         ↳ AssertionError: expected false to be true // Object.is equality
+   [garde] code 0 · VERT — passés 19 · en échec 0
+   [int] code 0 · VERT — passés 14 · en échec 0
+■ V-5. ⛔ le verdict rend le premier rôle de la LISTE au lieu du rôle LU (un PRO passe « comme ADMIN »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > deux rôles (MD-8) : un ADMIN rétrogradé PRO est admis COMME PRO, a
+         ↳ AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: true, role: 'PRO' }
+   [garde] code 1 · ROUGE — passés 17 · en échec 2
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO
+         ↳ AssertionError: expected 'ADMIN' to be 'PRO' // Object.is equality
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un PRO sur une route ADMIN-ou-PRO : la route exige ADMIN au sens de la règle,
+         ↳ AssertionError: expected 'ADMIN' to be 'PRO' // Object.is equality
+   [int] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : 
+         ↳ AssertionError: expected { role: 'ADMIN' } to deeply equal { role: 'PRO' }
+■ A-1. ⛔ la lecture ne rend plus le statut : tout compte se lit « non actif » (aucun ADMIN n'entre)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire, bornée à deu
+         ↳ AssertionError: expected '\r\n\r\n\r\n\r\nimport { Injectable }…' to match /select:\s*\{\s*role:\s*true,\s*status…/
+   [int] code 1 · ROUGE — passés 1 · en échec 13
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — garde-fous (le test ne prouve pas que tout est fermé parce que la liste est vide) > un ADMIN ACTIF passe sur CHAQUE route ADMIN (ni 401 ni 403) : la
+         ↳ AssertionError: routes ADMIN fermées à un ADMIN actif :
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé CLIENT : cont
+         ↳ AssertionError: le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-1 rétrogradé PRO : contrôl
+         ↳ AssertionError: le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-2 suspendu : contrôle (le 
+         ↳ AssertionError: le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-3 anonymisé : contrôle (le
+         ↳ AssertionError: le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-4 / MD-13 ligne supprimée 
+         ↳ AssertionError: le contrôle d'avant la mutation est déjà fermé : le test ne mesurerait rien
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne change, le MÊME jeton est refusé sur chaque route ADMIN > MD-12 : aucune mémoire — le M
+         ↳ AssertionError: expected 403 to be 200 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-5 : rétrogradé PENDANT une action en cours (LIMITE ÉCRITE : l'action en cours se termine ; le geste SUIVANT est refusé) > le garde lit avant ; la
+         ↳ Error: Test timed out in 30000ms.
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-6 : la base en panne REFUSE, elle n'admet jamais > le lecteur lève : la réponse n'est pas un 2xx, et le handler n'est JAMAIS appelé
+         ↳ AssertionError: expected 403 to be 200 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-7 : le premier admin — la base ne REHAUSSE jamais un droit que le jeton refuse > un jeton émis AVANT la promotion (rôle CLIENT) reste refusé aprè
+         ↳ AssertionError: expected 403 to be 200 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-8, MD-14 : deux rôles dont ADMIN — le handler voit le rôle LU, jamais celui du jeton > un ADMIN actif : le handler voit ADMIN ; rétrogradé PRO : 
+         ↳ AssertionError: expected 403 to be 200 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > un appel ADMIN actif lit EXACTEMENT une fois ; un CLIENT sur une route ADMIN, u
+         ↳ AssertionError: expected 403 to be 200 // Object.is equality
+      FAIL  test/int/admin-live-role.int-spec.ts > D370 — MD-9, MD-10 : une seule lecture par appel ADMIN, aucune autre part > une route ADMIN de PRODUCTION, appelée par un ADMIN actif, lit aussi UNE fois (
+         ↳ AssertionError: expected 403 to be 200 // Object.is equality
+■ A-3. ⛔ la lecture n'est plus par clé primaire (`findFirst` au lieu de `findUnique`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire, bornée à deu
+         ↳ AssertionError: expected +0 to be 1 // Object.is equality
+■ S-1. ⛔ un contrôleur qui n'est pas dans la liste fermée nomme ADMIN comme valeur (une route « marquée autrement »)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le
+         ↳ AssertionError: fichiers qui nomment ADMIN hors de la liste fermée :
+✗ S-2. ⛔ le garde lit le compte DEUX fois par appel
+   MUTATION NON POSÉE : ancre 1→2, marqueur 0→1 (attendu 1→1 et 0→1, genre insertion)
+  empreintes : 4 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 19 cible(s) jouée(s) sur 19, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

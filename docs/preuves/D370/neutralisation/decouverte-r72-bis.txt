@@ -1,0 +1,61 @@
+﻿empreinte du harnais (sha256) : f14d9380790591b8b83428a41df86d8eae7abf32b4b90e620f09800c3c760c1d  (neutralize-r72.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (apps/api/src/auth seul ; aucune ligne d'`apps/client`, `apps/pro`, `packages/`, `apps/api/prisma` ni de migration ; plage close du rang 72) :
+  contrôle de périmètre ✓ 29 fichier(s) du rang 72 (`d65569f..8bed76d`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 19 déclarées · 5 jouées · 0 non jouée(s) (sans --e2e) · 3 mesure(s) distincte(s) · 3 fichier(s) muté(s)
+  pré-vol e2e-r72 : code 0 · ok 3 · x 0
+  pré-vol garde : code 0 · passés 19 · en échec 0
+  pré-vol source : code 0 · passés 11 · en échec 0
+■ S-1. ⛔ un contrôleur qui n'est pas dans la liste fermée nomme ADMIN comme valeur (une route « marquée autrement »)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le
+         ↳ AssertionError: fichiers qui nomment ADMIN hors de la liste fermée :
+■ S-2. ⛔ le garde lit le compte DEUX fois par appel
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde appelle `.read(` EXACTEMENT une fois et le verdict EXACTEM
+         ↳ AssertionError: expected 2 to be 1 // Object.is equality
+   [garde] code 1 · ROUGE — passés 13 · en échec 6
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un ADMIN actif : passe, avec UNE seule lecture, de SON identifiant
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 2 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handler ; un handler @Roles('
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 2 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la base en panne (MD-6) : l'exception REMONTE telle quelle — la requête n'est
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 2 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 2 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un PRO sur une route ADMIN-ou-PRO : la route exige ADMIN au sens de la règle,
+         ↳ AssertionError: expected "spy" to be called 1 times, but got 2 times
+      FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > aucune mémoire entre deux appels (MD-12) : le second appel relit, et voit le 
+         ↳ AssertionError: expected "spy" to be called 2 times, but got 4 times
+■ S-4. ⛔ le module pur importe une dépendance (de la base)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le module pur ne dépend de rien (aucun import de framework, de base
+         ↳ AssertionError: expected [ '@prisma/client' ] to deeply equal []
+■ X-1. ⛔ (navigateur) la lecture est supprimée : l'admin rétrogradé garde ses droits au geste suivant
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r72] code 1 · ROUGE — ok 1 · x 2
+■ X-2. ⛔ (navigateur) un compte SUSPENDU n'est plus refusé : « Publier » réussit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r72] code 1 · ROUGE — ok 2 · x 1
+  empreintes : 4 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 5 cible(s) jouée(s) sur 19, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

@@ -1,0 +1,331 @@
+# D360 — pièce « D370 — avant-corrige-api » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 4 occurrence(s) remplacée(s) sur 331 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 22351 octets, sha256 98eb0e9c3eeea392b7bcde121bf0f2d0b936c85ad3f875c1d9cd8ccfbc0d7c50.
+⛔ PIÈCE MASQUÉE — D370 — avant-corrige-api. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 21591 octets, sha256 d4c5f3dec5bcd52c0d32bc3fa1117d4a756f1eee4ddda3f9a4e64ae6a7792ee6. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D370 — avant-corrige — famille « api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/auth/admin-access.spec.ts src/auth/roles.guard.spec.ts src/auth/admin-routes-source-guard.spec.ts
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   c7e6e9c66d119c21e7c8e4a8a0b3dbf6ea85850988b27603f90b0bf7f901a308  apps/api/src/auth/admin-access.spec.ts
+#   40095869d33c7fd0464be9e79f67b7227b64daca5cd55c5550eef04787e446dc  apps/api/src/auth/admin-routes-source-guard.spec.ts
+#   108ba920c5a663d8a2f4e40dd56023de8669c8c07173ae133f0b8dffe499d131  apps/api/src/auth/roles.guard.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+stdout | src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)
+[D370] fichiers de production parcourus : 156
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts (11 tests | 5 failed) 18ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > ADMIN_VALEUR : voit le littéral et le membre de l'énumération ; ne voit ni CLIENT, ni PRO, ni un mot qui contient « ADMIN » 1ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > LECTURE_DU_COMPTE : voit le jeton du port et le verdict ; ne voit pas un nom voisin 0ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > ESSAI_CAPTURE : voit try, catch et .catch( ; ne voit pas « retry » ni un identifiant voisin 0ms
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien) 1ms
+   × D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit 8ms
+     → entrées autorisées qui ne nomment plus ADMIN :
+auth/admin-access.ts: expected [ 'auth/admin-access.ts' ] to deeply equal []
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > les deux contrôleurs ADMIN portent l'exigence au niveau de la CLASSE (la relecture lit `@Roles` : une route de plus en hérite) 1ms
+   × D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > seuls le module pur, le garde et la déclaration du fournisseur nomment le port ou le verdict ; l'adaptateur nomme la classe, pas le jeton 2ms
+     → expected [] to deeply equal [ 'auth/admin-access.ts', …(2) ]
+   × D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde appelle `.read(` EXACTEMENT une fois et le verdict EXACTEMENT une fois : une seule lecture par appel 1ms
+     → expected +0 to be 1 // Object.is equality
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde ne CAPTURE aucune erreur (MD-6) et ne connaît pas Prisma (D187) 1ms
+   × D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le module pur ne dépend de rien (aucun import de framework, de base ni d'horloge) 1ms
+     → expected false to be true // Object.is equality
+   × D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire, bornée à deux colonnes (rôle, statut) — l'adaptateur ne rend rien d'autre 1ms
+     → expected false to be true // Object.is equality
+ ❯ src/auth/roles.guard.spec.ts (19 tests | 12 failed) 16ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > sans métadonnée @Roles : passe, et NE LIT RIEN (cas nominal d'une route juste authentifiée, ex. /auth/me ; MD-10) 2ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > route @Roles('PRO') : un PRO passe SANS lecture ; un CLIENT est refusé SANS lecture (MD-10) 1ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > rôle du JETON insuffisant sur une route ADMIN : 403 FORBIDDEN avec la clé i18n, et AUCUNE lecture (MD-9 : un client qui martèle ne coûte rien) 0ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > liste de rôles : chacun des rôles listés passe (l'ADMIN après sa lecture), les autres non 0ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles au niveau CLASSE s'applique à toutes les méthodes 0ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > @Roles de MÉTHODE remplace celui de la classe (sémantique getAllAndOverride, verrouillée ici) : un ADMIN est refusé sur la méthode @Roles('PRO'), SANS lecture ; une liste ADMIN-ou-PRO refuse un CLIENT SANS lecture 0ms
+   ✓ RolesGuard (@Roles — RBAC, D6) — sans lecture de la base > pas d'identité sur une route @Roles : 401 UNAUTHENTICATED, pas 403 (défense en profondeur), et AUCUNE lecture 0ms
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un ADMIN actif : passe, avec UNE seule lecture, de SON identifiant 4ms
+     → expected "spy" to be called 1 times, but got 0 times
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handler ; un handler @Roles('PRO') qui surcharge la classe n'en fait pas une route ADMIN 1ms
+     → expected "spy" to be called 1 times, but got 0 times
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé CLIENT (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 1ms
+     → expected undefined to be an instance of ForbiddenException
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé PRO (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+     → expected undefined to be an instance of ForbiddenException
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > suspendu (MD-2) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+     → expected undefined to be an instance of ForbiddenException
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > anonymisé (MD-3) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+     → expected undefined to be an instance of ForbiddenException
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > compte absent (MD-4) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui 0ms
+     → expected undefined to be an instance of ForbiddenException
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un refus ne laisse PAS le rôle lu sur la requête : le rôle du jeton y reste, rien n'est muté sur un refus 1ms
+     → expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la base en panne (MD-6) : l'exception REMONTE telle quelle — la requête n'est jamais admise sur une panne 1ms
+     → expected { admis: true } to not deeply equal { admis: true }
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO — la requête porte le rôle LU ; rétrogradé CLIENT : refusé 1ms
+     → expected 'ADMIN' to be 'PRO' // Object.is equality
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un PRO sur une route ADMIN-ou-PRO : la route exige ADMIN au sens de la règle, donc UNE lecture ; admis comme PRO 0ms
+     → expected "spy" to be called 1 times, but got 0 times
+   × RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > aucune mémoire entre deux appels (MD-12) : le second appel relit, et voit le changement 0ms
+     → expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+
+ Test Files  3 failed (3)
+      Tests  17 failed | 13 passed (30)
+   Start at  03:01:28
+   Duration  1.24s (transform 267ms, setup 0ms, collect 790ms, tests 34ms, environment 1ms, prepare 654ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/admin-access.spec.ts src/auth/roles.guard.spec.ts src/auth/admin-routes-source-guard.spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/admin-access.spec.ts [ src/auth/admin-access.spec.ts ]
+Error: Cannot find module './admin-access' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/auth/admin-access.spec.ts'
+ ❯ src/auth/admin-access.spec.ts:2:1
+      1| import { describe, expect, it } from "vitest";
+      2| import { ADMIN_ACCOUNT_READER, adminAccessVerdict, requiresAdmin } fro…
+       | ^
+      3| 
+      4| // D370 (rang 72, e3-c, D-9) — le verdict PUR de la relecture du compt…
+
+Caused by: Error: Failed to load url ./admin-access (resolved id: ./admin-access) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/auth/admin-access.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit
+AssertionError: entrées autorisées qui ne nomment plus ADMIN :
+auth/admin-access.ts: expected [ 'auth/admin-access.ts' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "auth/admin-access.ts",
++ ]
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:100:96
+     98|     // Et la liste n'est pas périmée : chacun des fichiers autorisés n…
+     99|     const inutiles = Object.keys(ADMIN_AUTORISE).filter((c) => !nomman…
+    100|     expect(inutiles, `entrées autorisées qui ne nomment plus ADMIN :\n…
+       |                                                                                                ^
+    101|   });
+    102| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > seuls le module pur, le garde et la déclaration du fournisseur nomment le port ou le verdict ; l'adaptateur nomme la classe, pas le jeton
+AssertionError: expected [] to deeply equal [ 'auth/admin-access.ts', …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "auth/admin-access.ts",
+-   "auth/auth.module.ts",
+-   "auth/roles.guard.ts",
+- ]
++ []
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:117:21
+    115|   it("seuls le module pur, le garde et la déclaration du fournisseur n…
+    116|     const nommant = sources.filter((s) => LECTURE_DU_COMPTE.test(s.cod…
+    117|     expect(nommant).toEqual(["auth/admin-access.ts", "auth/auth.module…
+       |                     ^
+    118|   });
+    119| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde appelle `.read(` EXACTEMENT une fois et le verdict EXACTEMENT une fois : une seule lecture par appel
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:123:50
+    121|     const { existe, code } = lire("auth/roles.guard.ts");
+    122|     expect(existe).toBe(true);
+    123|     expect(code.match(/\.read\(/g)?.length ?? 0).toBe(1);
+       |                                                  ^
+    124|     expect(code.match(/\badminAccessVerdict\(/g)?.length ?? 0).toBe(1);
+    125|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le module pur ne dépend de rien (aucun import de framework, de base ni d'horloge)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:136:20
+    134|   it("le module pur ne dépend de rien (aucun import de framework, de b…
+    135|     const { existe, code } = lire("auth/admin-access.ts");
+    136|     expect(existe).toBe(true);
+       |                    ^
+    137|     const imports = [...code.matchAll(/^\s*import\s[^;]*from\s+["']([^…
+    138|     expect(imports.filter((i) => i !== "@zwadj/types")).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire, bornée à deux colonnes (rôle, statut) — l'adaptateur ne rend rien d'autre
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:144:20
+    142|   it("la lecture du compte est UNE requête par clé primaire, bornée à …
+    143|     const { existe, code } = lire("auth/admin-account.prisma.ts");
+    144|     expect(existe).toBe(true);
+       |                    ^
+    145|     expect(code.match(/\bfindUnique\(/g)?.length ?? 0).toBe(1);
+    146|     expect(code).toMatch(/select:\s*\{\s*role:\s*true,\s*status:\s*tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un ADMIN actif : passe, avec UNE seule lecture, de SON identifiant
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/auth/roles.guard.spec.ts:140:18
+    138|     const guard = new RolesGuard(new Reflector(), reader);
+    139|     expect(await jouer(guard, contextFor(AdminOnlyProbe, { user: { ...…
+    140|     expect(read).toHaveBeenCalledTimes(1);
+       |                  ^
+    141|     expect(read).toHaveBeenCalledWith("u3");
+    142|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la lecture vaut au niveau de la classe comme du handler ; un handler @Roles('PRO') qui surcharge la classe n'en fait pas une route ADMIN
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/auth/roles.guard.spec.ts:147:20
+    145|     const a = readerReturning(ADMIN_ACTIF);
+    146|     expect(await jouer(new RolesGuard(new Reflector(), a.reader), cont…
+    147|     expect(a.read).toHaveBeenCalledTimes(1);
+       |                    ^
+    148| 
+    149|     const b = readerReturning(ADMIN_ACTIF);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé CLIENT (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > rétrogradé PRO (MD-1) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > suspendu (MD-2) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > anonymisé (MD-3) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > compte absent (MD-4) : 403 FORBIDDEN, le MÊME corps que le refus de rôle d'aujourd'hui
+AssertionError: expected undefined to be an instance of ForbiddenException
+ ❯ src/auth/roles.guard.spec.ts:165:31
+    163|     const guard = new RolesGuard(new Reflector(), reader);
+    164|     const decision = await jouer(guard, contextFor(AdminOnlyProbe, { u…
+    165|     expect(refusDe(decision)).toBeInstanceOf(ForbiddenException);
+       |                               ^
+    166|     expect(corpsDe(decision)).toEqual(FORBIDDEN);
+    167|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un refus ne laisse PAS le rôle lu sur la requête : le rôle du jeton y reste, rien n'est muté sur un refus
+AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+
+- Expected: 
+{
+  "code": "FORBIDDEN",
+  "message": "auth.errors.forbidden",
+}
+
++ Received: 
+undefined
+
+ ❯ src/auth/roles.guard.spec.ts:173:78
+    171|     const guard = new RolesGuard(new Reflector(), reader);
+    172|     const request: FakeRequest = { user: { ...adminJeton } };
+    173|     expect(corpsDe(await jouer(guard, contextFor(AdminOnlyProbe, reque…
+       |                                                                              ^
+    174|     expect(request.user?.role).toBe("ADMIN");
+    175|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > la base en panne (MD-6) : l'exception REMONTE telle quelle — la requête n'est jamais admise sur une panne
+AssertionError: expected { admis: true } to not deeply equal { admis: true }
+
+Compared values have no visual difference.
+
+ ❯ src/auth/roles.guard.spec.ts:183:26
+    181|     const guard = new RolesGuard(new Reflector(), { read } satisfies A…
+    182|     const decision = await jouer(guard, contextFor(AdminOnlyProbe, { u…
+    183|     expect(decision).not.toEqual({ admis: true });
+       |                          ^
+    184|     expect((refusDe(decision) as Error | undefined)?.message).toBe("co…
+    185|     expect(read).toHaveBeenCalledTimes(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > deux rôles dont ADMIN (MD-8, MD-14) : un ADMIN rétrogradé PRO passe COMME PRO — la requête porte le rôle LU ; rétrogradé CLIENT : refusé
+AssertionError: expected 'ADMIN' to be 'PRO' // Object.is equality
+
+Expected: "PRO"
+Received: "ADMIN"
+
+ ❯ src/auth/roles.guard.spec.ts:192:32
+    190|     const request: FakeRequest = { user: { ...adminJeton } };
+    191|     expect(await jouer(new RolesGuard(new Reflector(), lu.reader), con…
+    192|     expect(request.user?.role).toBe("PRO");
+       |                                ^
+    193|     expect(lu.read).toHaveBeenCalledTimes(1);
+    194| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > un PRO sur une route ADMIN-ou-PRO : la route exige ADMIN au sens de la règle, donc UNE lecture ; admis comme PRO
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/auth/roles.guard.spec.ts:204:18
+    202|     const request: FakeRequest = { user: { userId: "u2", role: "PRO" }…
+    203|     expect(await jouer(new RolesGuard(new Reflector(), reader), contex…
+    204|     expect(read).toHaveBeenCalledTimes(1);
+       |                  ^
+    205|     expect(request.user?.role).toBe("PRO");
+    206|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  src/auth/roles.guard.spec.ts > RolesGuard — la relecture du compte sur une route qui exige ADMIN (D370, e3-c, D-9) > aucune mémoire entre deux appels (MD-12) : le second appel relit, et voit le changement
+AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+
+- Expected: 
+{
+  "code": "FORBIDDEN",
+  "message": "auth.errors.forbidden",
+}
+
++ Received: 
+undefined
+
+ ❯ src/auth/roles.guard.spec.ts:214:98
+    212|     expect(await jouer(guard, contextFor(AdminOnlyProbe, { user: { ...…
+    213|     row = { role: "ADMIN", status: "SUSPENDED" };
+    214|     expect(corpsDe(await jouer(guard, contextFor(AdminOnlyProbe, { use…
+       |                                                                                                  ^
+    215|     expect(read).toHaveBeenCalledTimes(2);
+    216|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+

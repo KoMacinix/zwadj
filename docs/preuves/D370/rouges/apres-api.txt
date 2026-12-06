@@ -1,0 +1,30 @@
+# D360 — pièce « D370 — apres-api » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 30 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2244 octets, sha256 9dc05510ab83e4d4133179defe26f83c3715cc1bf3793c6f996a50dbc129a948.
+⛔ PIÈCE MASQUÉE — D370 — apres-api. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1493 octets, sha256 507a0dfb6ffb6f5a2e23d3a3f3416f9b57a145aef10123b8e1f8fa6403e423fd. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D370 — apres — famille « api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/auth/admin-access.spec.ts src/auth/roles.guard.spec.ts src/auth/admin-routes-source-guard.spec.ts
+# code de sortie : 0 ; durée : 3 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   c7e6e9c66d119c21e7c8e4a8a0b3dbf6ea85850988b27603f90b0bf7f901a308  apps/api/src/auth/admin-access.spec.ts
+#   40095869d33c7fd0464be9e79f67b7227b64daca5cd55c5550eef04787e446dc  apps/api/src/auth/admin-routes-source-guard.spec.ts
+#   108ba920c5a663d8a2f4e40dd56023de8669c8c07173ae133f0b8dffe499d131  apps/api/src/auth/roles.guard.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/auth/admin-access.spec.ts (11 tests) 6ms
+stdout | src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)
+[D370] fichiers de production parcourus : 158
+
+ ✓ src/auth/admin-routes-source-guard.spec.ts (11 tests) 19ms
+ ✓ src/auth/roles.guard.spec.ts (19 tests) 10ms
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  03:00:07
+   Duration  1.53s (transform 269ms, setup 0ms, collect 1.05s, tests 35ms, environment 1ms, prepare 614ms)
+

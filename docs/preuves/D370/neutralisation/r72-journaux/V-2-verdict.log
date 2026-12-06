@@ -1,0 +1,126 @@
+# D360 — pièce « D370 — r72-journaux/V-2-verdict.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 126 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 7215 octets, sha256 dfe669bb48850a58976ef064c8e7c4399947b0aa53f56fe745d77578f2c9fb56.
+⛔ PIÈCE MASQUÉE — D370 — r72-journaux/V-2-verdict.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6445 octets, sha256 a573bdfd3ccaa1648a5748e03f91f97cc1d6456c2207f7fbf0e83a3583c0077e. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : f14d9380790591b8b83428a41df86d8eae7abf32b4b90e620f09800c3c760c1d  (neutralize-r72.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/auth/admin-access.spec.ts (11 tests | 4 failed) 14ms
+   ✓ requiresAdmin — la règle « cette route exige ADMIN » > une liste qui CONTIENT ADMIN l'exige, seule ou avec un autre rôle (MD-8) 1ms
+   ✓ requiresAdmin — la règle « cette route exige ADMIN » > une liste sans ADMIN, ou vide, ne l'exige pas : aucune lecture ne lui est due (MD-10) 0ms
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > un ADMIN actif sur une route ADMIN : admis, avec le rôle LU 1ms
+   × adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > rétrogradé (MD-1) : refusé, quel que soit le nouveau rôle 7ms
+     → expected { ok: true, role: 'CLIENT' } to deeply equal { ok: false }
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > suspendu ou anonymisé (MD-2, MD-3) : refusé, même s'il est encore ADMIN 0ms
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > on énumère le permis, pas l'interdit : un statut inconnu est refusé (LA-3) 0ms
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > compte absent (MD-4, MD-13) : refusé 0ms
+   × adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > un rôle lu hors de l'énumération n'est dans aucune liste : refusé (LA-6) 1ms
+     → expected { ok: true, role: 'SUPERUSER' } to deeply equal { ok: false }
+   × adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > deux rôles (MD-8) : un ADMIN rétrogradé PRO est admis COMME PRO, avec le rôle lu — jamais comme ADMIN ; rétrogradé CLIENT : refusé 1ms
+     → expected { ok: true, role: 'CLIENT' } to deeply equal { ok: false }
+   × adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le refus ne dit PAS pourquoi : le même objet pour toutes les causes (LA-4) 1ms
+     → expected [ 'ok', 'role' ] to deeply equal [ 'ok' ]
+   ✓ adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le jeton d'injection du lecteur est une chaîne stable : un test d'intégration le retrouve par son nom 0ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 7 passed (11)
+   Start at  03:16:36
+   Duration  607ms (transform 44ms, setup 0ms, collect 49ms, tests 14ms, environment 0ms, prepare 106ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/admin-access.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > rétrogradé (MD-1) : refusé, quel que soit le nouveau rôle
+AssertionError: expected { ok: true, role: 'CLIENT' } to deeply equal { ok: false }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
++   "role": "CLIENT",
+  }
+
+ ❯ src/auth/admin-access.spec.ts:27:81
+     25| 
+     26|   it("rétrogradé (MD-1) : refusé, quel que soit le nouveau rôle", () =…
+     27|     expect(adminAccessVerdict(["ADMIN"], { role: "CLIENT", status: "AC…
+       |                                                                                 ^
+     28|     expect(adminAccessVerdict(["ADMIN"], { role: "PRO", status: "ACTIV…
+     29|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > un rôle lu hors de l'énumération n'est dans aucune liste : refusé (LA-6)
+AssertionError: expected { ok: true, role: 'SUPERUSER' } to deeply equal { ok: false }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
++   "role": "SUPERUSER",
+  }
+
+ ❯ src/auth/admin-access.spec.ts:47:84
+     45| 
+     46|   it("un rôle lu hors de l'énumération n'est dans aucune liste : refus…
+     47|     expect(adminAccessVerdict(["ADMIN"], { role: "SUPERUSER", status: …
+       |                                                                                    ^
+     48|   });
+     49| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > deux rôles (MD-8) : un ADMIN rétrogradé PRO est admis COMME PRO, avec le rôle lu — jamais comme ADMIN ; rétrogradé CLIENT : refusé
+AssertionError: expected { ok: true, role: 'CLIENT' } to deeply equal { ok: false }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
++   "role": "CLIENT",
+  }
+
+ ❯ src/auth/admin-access.spec.ts:53:88
+     51|     expect(adminAccessVerdict(["ADMIN", "PRO"], { role: "PRO", status:…
+     52|     expect(adminAccessVerdict(["ADMIN", "PRO"], { role: "ADMIN", statu…
+     53|     expect(adminAccessVerdict(["ADMIN", "PRO"], { role: "CLIENT", stat…
+       |                                                                                        ^
+     54|   });
+     55| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/auth/admin-access.spec.ts > adminAccessVerdict — ce que la base dit du compte, jugé contre la liste des rôles de la route > le refus ne dit PAS pourquoi : le même objet pour toutes les causes (LA-4)
+AssertionError: expected [ 'ok', 'role' ] to deeply equal [ 'ok' ]
+
+- Expected
++ Received
+
+  [
+    "ok",
++   "role",
+  ]
+
+ ❯ src/auth/admin-access.spec.ts:63:52
+     61|       adminAccessVerdict(["ADMIN"], { role: "ADMIN", status: "ANONYMIZ…
+     62|     ];
+     63|     for (const c of causes) expect(Object.keys(c)).toEqual(["ok"]);
+       |                                                    ^
+     64|   });
+     65| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
