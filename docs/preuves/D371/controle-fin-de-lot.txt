@@ -1,0 +1,17 @@
+D371 — contrôle de fin de lot. SHA de départ f37204b ; HEAD examiné 3b00533.
+commits du lot (--first-parent, ordre chronologique) : 9 ; fusions parmi eux : 0
+[1] premier commit 1248e64 : fichiers ['docs/preuves/D371/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 18 ; chemins complets déclarés par la table : 19 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « docs/preuves/D371/invente.md » déclaré ? False (attendu False) ; bras positif : « docs/preuves/D371/cadrage.md » déclaré ? True (attendu True)
+[2 bis] déclarés et ABSENTS du diff : 1 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · docs/preuves/D371/controle-fin-de-lot.txt
+[3] cadrage versé au commit fd7adf8 (rang 3), lecture adverse au commit fd7adf8 (rang 3) ; premiers commits des trois .md d'autorité : ['220f5c7', '7a47e19', '7a47e19'] (rangs [4, 5, 5]) ; la PREMIÈRE écriture d'autorité (220f5c7) ne porte que ZWADJ_CONTINUITE.md : True -> ✓
+[4] PÉRIMÈTRE (rien hors docs/preuves/D371/ et des trois .md d'autorité) : 18 fichiers examinés, 0 hors périmètre (attendu 0) [] ; calibration 2 bras ✓
+[5] extensions de la table : 0 (attendu 0) ; commits qui touchent la table : ['1248e64'] (attendu le seul 1248e64) -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] .gitattributes touché par le lot : False (attendu False)
+[8] fusions parmi les commits du lot : 0 (attendu 0) []
+[9] tests et specs e2e touchés : 0 (attendu 0) []
+[10] la copie de la table dans ZWADJ_CONTINUITE.md : trouvée True, 4573 caractères, table 4573 ; identique : True -> ✓
+[11] le registre : 326 lignes examinées ; D371 : 1 fois (attendu 1) ; dernière ligne : D371 (attendu D371) -> ✓
+VERDICT : ✓ toutes les conditions tenues
