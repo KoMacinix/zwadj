@@ -19,6 +19,8 @@ MOTIFS = {
     "invalide · compteur courant QUARANTE-NEUF": r"compteur POUR MÉMOIRE QUARANTE-NEUF\b|POUR MÉMOIRE \*\*QUARANTE-NEUF\*\*",
     "invalide · L36-3c candidat du rang 71": r"candidat[^.;]{0,40}(?:du rang \*{0,2}71|L36-3c)",
     "à revoir · sans migration (rotation)": r"[« ]sans migration[ »][^.;]{0,80}(?:rotation|end_reason)|end_reason` n'a aucune valeur « rotation »",
+    # ajouté au rejeu « avant » (tri de l'audit « b ») : trois PIN de la base jetable trouvés dans une pièce, la même forme dans 8 lots poussés
+    "à revoir · aucun PIN dans une pièce": r"(?:[Aa]ucun|0|jamais un) PIN[^.;]{0,80}(?:pièce|versé)",
     # ── ce que ce lot rend PERMIS (sens 2)
     "permis · rang 72": r"RANG 72|rang 72|rang \*\*72",
     "permis · L36-3c avant la production du personnel": r"L36-3c avant toute mise en production|avant toute mise en production du personnel",
