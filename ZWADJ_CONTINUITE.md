@@ -3002,7 +3002,7 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ **RANG 72 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 71, § 4) : **la MFA et la relecture du rôle sur les routes ADMIN** (D-7, D-9 e3-c — elles BLOQUENT TOUT DÉPLOIEMENT) — **pas arbitré** : le rang 72 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : **la migration du rang 71 sur sa base** (geste 0 de `docs/preuves/D369/scenarios-ko.md`), puis ses gestes de ce rang ; la ratification de S-393 à S-403 ; la question de ce rang (au changement OBLIGATOIRE du mot de passe, le PIN que K-18 vient de rendre disparaît si la session se termine ailleurs avant qu'il soit noté — mesuré, non changé : faut-il le garder affiché jusqu'à l'acquittement, comme après K-15 et K-14 ?) ; la phrase arabe neuve à faire relire ; le fournisseur des fonds de carte de production et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée**.
 
-⛔ **TABLE D'OUVERTURE DU RANG 71 (D369), recopiée à l'IDENTIQUE de `docs/preuves/D369/table-ouverture.md`** (premier commit du lot, `5bb6217`, SEUL ; extension 1 `25df842`, extension 2 `80e9ee1`, extension 3 `89ea9ac`, extension 4 `6fe3c38`, extension 5 `fd24811`, extension 6 `c0f7d05`, extension 7 `25c026b`, extension 8 `709e760`, extension 9 `b55dd7b`, extension 10 `68f4cee`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les dix extensions) :
+⛔ **TABLE D'OUVERTURE DU RANG 71 (D369), recopiée à l'IDENTIQUE de `docs/preuves/D369/table-ouverture.md`** (premier commit du lot, `5bb6217`, SEUL ; extension 1 `25df842`, extension 2 `80e9ee1`, extension 3 `89ea9ac`, extension 4 `6fe3c38`, extension 5 `fd24811`, extension 6 `c0f7d05`, extension 7 `25c026b`, extension 8 `709e760`, extension 9 `b55dd7b`, extension 10 `68f4cee`, extension 11 `b615152`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les onze extensions) :
 
 ~~~~markdown
 # D369 — rang 71 — table d'ouverture
@@ -3384,6 +3384,13 @@ docs/preuves/D369/outils/masquer-pin-serveur.txt
 docs/preuves/D369/outils/masquer-pin-serveur-premier-jeu.txt
 docs/preuves/D369/outils/pin-dans-pieces.py
 docs/preuves/D369/outils/pin-dans-pieces.txt
+```
+
+
+**Extension 11** (05/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. La passe D277 « après » est lue par un **classement de session** — pour chaque occurrence imprimée par `passe-d277.py` : la ligne porte-t-elle « D369 » (annotée par ce lot, ou texte neuf), sa section « ## », et si elle est inchangée depuis le départ du lot (`84bc3bc`) ; `docs/preuves/D369/passe-d277.txt` en cite la sortie, l'outil est donc archivé comme pièce (D291).
+
+```
+docs/preuves/D369/outils/classer-d277.py
 ```
 ~~~~
 
