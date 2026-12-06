@@ -1,0 +1,321 @@
+
+== M00 — SHA de départ, arbre (lignes non commitées), poste
+1248e642219ff4fde2493bfbd9149ab6ea5a35e6
+4
+v22.23.5
+10.34.4
+
+== M01 — routes de apps/api/src/auth/auth.controller.ts : décorateurs de méthode HTTP (nombre, puis liste)
+10
+65:  @Post("register")
+76:  @Get("verify-email/:token")
+87:  @Post("resend-verification")
+98:  @Post("login")
+115:  @Post("google")
+140:  @Get("me")
+150:  @Post("forgot-password")
+162:  @Post("reset-password")
+176:  @Post("refresh")
+198:  @Post("logout")
+
+== M02 — sites d'émission d'un access token (jwt.signAsync) dans auth.service.ts : nombre puis lignes (attendu 3 : issueSession, refresh, graceResult)
+3
+299:    const accessToken = await this.jwt.signAsync(payload);
+582:      response: { accessToken: await this.jwt.signAsync(payload), user: this.toAuthUserDTO(user) },
+623:      response: { accessToken: await this.jwt.signAsync(payload), user: this.toAuthUserDTO(user) }
+
+== M03 — sites d'appel de issueSession : nombre puis lignes (login, Google création, Google liaison)
+3
+289:    return this.issueSession(user, input.rememberMe ?? true);
+370:      return await this.issueSession(created, true);
+448:    return this.issueSession(row, true);
+
+== M04 — le rôle de l'access token est lu dans la ligne FRAÎCHE de l'utilisateur (« role: user.role ») : lignes
+298:    const payload: AccessTokenPayload = { sub: user.id, role: user.role };
+580:    const payload: AccessTokenPayload = { sub: user.id, role: user.role };
+621:    const payload: AccessTokenPayload = { sub: user.id, role: user.role };
+682:      role: user.role,
+804:        { email: user.email, role: user.role, locale: user.locale },
+818:        { email: user.email, role: user.role, locale: user.locale },
+
+== M05 — ce que le jeton porte : le type de la charge utile et du contexte authentifié
+import type { UserRole } from "@zwadj/types";
+
+/**
+ * Claims du JWT d'accès (D4) : le strict minimum — `sub` (id utilisateur) et
+ * `role` (lu par RolesGuard sans aller-retour BDD). Volontairement AUCUNE
+ * autre donnée : pas d'email ni de PII (le JWT transite en clair côté client),
+ * pas d'`emailVerified` (figé 15 min, il serait périmé juste après la
+ * vérification — `/auth/me` fait foi pour les données fraîches).
+ * Type interne à l'API : les fronts traitent le JWT comme opaque.
+ */
+export interface AccessTokenPayload {
+  sub: string;
+  role: UserRole;
+}
+
+/** Ce que JwtAuthGuard attache à `request.user` après vérification de la
+ *  signature — exposé aux handlers via le décorateur `@CurrentUser()`. */
+export interface AuthenticatedUser {
+  userId: string;
+  role: UserRole;
+}
+
+== M06 — ce que le refresh_tokens porte : colonnes du modèle (lignes du modèle RefreshToken)
+9
+  id        String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+  rotatedAt DateTime? @map("rotated_at") @db.Timestamptz(6)
+  persistent Boolean  @default(true)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+== M07 — durées : JWT_ACCESS_TTL (défaut), REFRESH_TOKEN_TTL_DAYS (défaut), fenêtre de grâce, TTL du cookie
+29:  JWT_ACCESS_TTL: z
+31:    .regex(/^\d+(s|m|h|d)$/, "JWT_ACCESS_TTL doit être de la forme 900s / 15m / 1h")
+34:  REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).max(365).default(30),
+38:  REFRESH_ROTATION_GRACE_MS: 30_000
+
+== M08 — limites de débit par IP des routes /auth : lignes login, refresh, reset (levier THROTTLE_* de test, D128)
+46:  login: { limit: num("THROTTLE_LOGIN_LIMIT", 10), ttl: TTL },
+50:  refresh: { limit: num("THROTTLE_REFRESH_LIMIT", 30), ttl: TTL },
+52:  logout: { limit: num("THROTTLE_LOGOUT_LIMIT", 10), ttl: TTL },
+58:  reset: { limit: num("THROTTLE_RESET_LIMIT", 10), ttl: TTL },
+71:  google: { limit: num("THROTTLE_GOOGLE_LIMIT", 5), ttl: TTL },
+
+== M09 — verrouillage PAR COMPTE sur le login du compte commun : mentions de « lockout » / « verrouill » dans apps/api/src/auth (hors spec). Calibration : le mot « argon2 » doit être trouvé
+apps/api/src/auth/auth.throttle.ts:45:   *  le lockout PAR COMPTE (Phase 13, P1) reste consciemment différé. */
+apps/api/src/auth/auth.throttle.ts:79:   *  déverrouillé six fois par heure par huit personnes) ; la protection du PIN est le compteur PAR MEMBRE (trois essais, atomique), pas l'IP. Le MÊME levier 
+calibration (attendu > 0) : 15
+
+== M10 — la connexion Google refuse tout compte non CLIENT (GOOGLE_ACCOUNT_NOT_CLIENT) : ligne
+278:    if (user.role !== "CLIENT" && !user.emailVerifiedAt) {
+400:    // réutilisable, GOOGLE_ACCOUNT_NOT_CLIENT, enverrait un CLIENT suspendu
+413:    if (user.role !== "CLIENT") {
+415:        code: AuthErrorCode.GOOGLE_ACCOUNT_NOT_CLIENT,
+
+== M11 — l'e-mail non vérifié refuse PRO et ADMIN au login (D1) : lignes
+278:    if (user.role !== "CLIENT" && !user.emailVerifiedAt) {
+
+== M12 — cookies du compte commun : nom, chemin, SameSite du refresh (auth.constants.ts, auth.controller.ts)
+9:  REFRESH_COOKIE_NAME: "zwadj_rt",
+11:  REFRESH_COOKIE_PATH: "/api/v1/auth",
+245:      sameSite: "lax",
+
+== M20 — RolesGuard (D370) : la lecture du compte sur une route ADMIN — colonnes lues par l'adaptateur et verdict pur (lignes utiles)
+// L'ADAPTATEUR Prisma du port de lecture du compte — rang 72 (D370, e3-c). Le garde ne connaît pas Prisma (D187) : tout le SQL de la relecture vit ICI, en UNE requête.
+//
+// ⛔ UNE requête par clé primaire, bornée à deux colonnes (le rôle et le statut) : aucune liste, aucun comptage, aucun cache. Une panne de la base LÈVE — elle n'est
+// jamais avalée ici ni dans le garde (MD-6 : un défaut de lecture ne se traduit jamais en « ADMIN valide »).
+import { Injectable } from "@nestjs/common";
+import { PrismaService } from "../prisma/prisma.service";
+import type { AdminAccountReader, AdminAccountRow } from "./admin-access";
+
+@Injectable()
+export class PrismaAdminAccountReader implements AdminAccountReader {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async read(userId: string): Promise<AdminAccountRow | null> {
+    return this.prisma.user.findUnique({ where: { id: userId }, select: { role: true, status: true } });
+  }
+}
+9://   · on ÉNUMÈRE LE PERMIS, pas l'interdit : seul `status === "ACTIVE"` passe — un statut futur, vide ou en minuscules est refusé ;
+22:  readonly role: string;
+23:  readonly status: string;
+31:export type AdminVerdict = { readonly ok: true; readonly role: UserRole } | { readonly ok: false };
+38:const isRoleOf = (requiredRoles: readonly string[], role: string): role is UserRole => requiredRoles.includes(role);
+43:  if (fresh.status !== "ACTIVE") return { ok: false };
+44:  if (!isRoleOf(requiredRoles, fresh.role)) return { ok: false };
+45:  return { ok: true, role: fresh.role };
+
+== M21 — routes ADMIN : décorateurs HTTP des deux contrôleurs sous @Roles(ADMIN) (attendu 8)
+8
+apps/api/src/account/account-admin.controller.ts:30:  @Get()
+apps/api/src/account/account-admin.controller.ts:39:  @Post(":id/approve")
+apps/api/src/account/account-admin.controller.ts:55:  @Post(":id/reject")
+apps/api/src/venues/venues-admin.controller.ts:37:  @Get("pending-publication")
+apps/api/src/venues/venues-admin.controller.ts:44:  @Get(":id")
+apps/api/src/venues/venues-admin.controller.ts:52:  @Post(":id/publish")
+apps/api/src/venues/venues-admin.controller.ts:61:  @Post(":id/reject")
+apps/api/src/venues/venues-admin.controller.ts:75:  @Patch(":id/commission-rate")
+
+== M22 — fichiers de production qui nomment UserRole.ADMIN ou le rôle ADMIN dans une liste @Roles (liste fermée de la garde de source D370)
+apps/api/src/account/account-admin.controller.ts
+apps/api/src/account/account-deletion.service.ts
+apps/api/src/admin/first-admin.ts
+apps/api/src/common/admin-audit.ts
+apps/api/src/venues/venues-admin.controller.ts
+
+== M23 — le script du premier admin : ce qu'il lit, ce qu'il écrit (clause WHERE de l'écriture) ; et le patron d'un script d'exploitation avec confirmation du nom de la base
+5:// ⛔ AUCUN mot de passe n'est manipulé : la lecture ne SÉLECTIONNE pas `password_hash`, l'écriture n'écrit que `role`. La personne s'est inscrite elle-même et a vérifié 
+44:    updateMany(args: {
+75:    const { count } = await tx.user.updateMany({
+76:      where: { id: compte.id, role: UserRole.CLIENT, status: UserStatus.ACTIVE, emailVerifiedAt: { not: null } },
+77:      data: { role: UserRole.ADMIN }
+10://   pnpm --filter @zwadj/api run staff:rotate-pins -- --confirmer <nom de la base>   (efface ; le nom de la base est imprimé à chaque lancement)
+12:// ⛔ « Refus sans confirmation » : toute ÉCRITURE exige que le NOM DE LA BASE visée soit retapé (`--confirmer`). Effacer le PIN de tout le personnel s
+23:const USAGE = "usage : staff:rotate-pins [--dry-run] [--confirmer <nom de la base>]";
+26:  CONFIRMATION_MISSING: "aucune confirmation : retapez le NOM DE LA BASE visée, imprimé ci-dessus (--confirmer <nom>)",
+apps/api/prisma/promote-first-admin.ts
+apps/api/prisma/rotate-staff-pins.ts
+apps/api/prisma/seed-demo.ts
+apps/api/prisma/seed.ts
+
+== M24 — le journal d'audit : actions écrites pour l'ADMIN (définies dans packages/types/src/venue-moderation.ts, écrites par apps/api/src/common/admin-audit.ts) — noms des actions
+5
+139:  VENUE_PUBLISH: "venue.publish",
+140:  VENUE_REJECT: "venue.reject",
+141:  DELETION_APPROVE: "account_deletion.approve",
+142:  DELETION_REJECT: "account_deletion.reject",
+143:  USER_PROMOTE_ADMIN: "user.promote_admin"
+
+== M30 — écrans : connexion du Pro (fichier, destination par rôle) et routes /admin dans App.tsx
+9:import { ADMIN_PATH, DASHBOARD_PATH, FORGOT_PASSWORD_PATH, REGISTER_PATH } from "../routes";
+42:      void navigate(user.role === "ADMIN" ? ADMIN_PATH : DASHBOARD_PATH);
+29:import { LoginPage } from "./auth/login-page";
+33:import { RequireAdminSession } from "./auth/require-admin";
+52:import { ACCOUNT_PATH, ADMIN_DELETIONS_PATH, ADMIN_PATH, ADMIN_VENUE_PATH_PATTERN, BOOKINGS_PATH, CALENDAR_PATH, DASHBOARD_PATH, FORGOT_PASSWORD_PATH, LOGIN_PATH, NEW_
+128:            <LoginPage />
+237:      {/* ADM-2 (D350, D-1) — la section d'ADMINISTRATION : un ADMIN y entre, un PRO ou un CLIENT y lit un refus explicite, un anonyme est renvoyé à la connexion 
+239:        path={ADMIN_PATH}
+241:          <RequireAdminSession>
+245:          </RequireAdminSession>
+251:          <RequireAdminSession>
+255:          </RequireAdminSession>
+261:          <RequireAdminSession>
+265:          </RequireAdminSession>
+
+== M31 — le client d'API : méthodes d'auth qui touchent la réponse du login (LoginResponse), consommateurs hors tests (fichiers)
+apps/api/src/auth/auth.controller.ts
+apps/api/src/auth/auth.service.ts
+packages/api-client/src/auth-client.ts
+packages/types/src/auth.ts
+--- appelants de api.login( hors tests :
+apps/pro/src/auth/auth-context.tsx
+apps/pro/src/staff/staff-entry-screen.tsx
+apps/pro/src/staff/staff-layer-context.tsx
+apps/client/src/lib/auth/auth-context.tsx
+
+== M32 — textes de l'administration : fichier, et exemption D-2 (français seul, hors packages/i18n) — première ligne du fichier
+// ADM-2 (D350, rang 52, D-2) — TOUS les textes de l'administration, en FRANÇAIS seul, HORS de `packages/i18n`.
+//
+// ⛔ EXEMPTION ÉCRITE, BORNÉE AUX ÉCRANS `/admin` — arbitrage de Ko (D321, D-2) : « Les textes de l'admin vivent hors de `packages/i18n`, en français seul. Exemption écrite de l'invariant bi
+
+== M40 — fournisseurs du port EMAIL_SENDER : liaisons « provide: EMAIL_SENDER » (nombre) et classe liée
+apps/api/src/common/email/email.module.ts:7:  providers: [{ provide: EMAIL_SENDER, useClass: DevLoggerEmailSender }],
+
+== M41 — dépendances d'envoi d'e-mail réelles dans les package.json suivis (nodemailer, sendgrid, mailgun, postmark, resend, ses) : fichiers examinés puis occurrences. Calibration : google-auth-library doit être trouvé
+10
+0
+calibration (attendu >= 1) : 1
+
+== M42 — SPF/DKIM/DMARC : entrées du backlog, ouvertes « - [ ] » ou cochées « - [x] » (nombre d'entrées examinées)
+576:- [ ] Configure SPF, DKIM, DMARC for the sending domain — **do this now**: the very first email (account verification) depends on it, and withou
+1106:- [ ] Configure SPF / DKIM / DMARC for sending domain [INFRA][P0]
+
+== M43 — dépendances MFA déjà présentes (otplib, otpauth, speakeasy, simplewebauthn, qrcode, argon2) : fichiers package.json examinés ; occurrences MFA ; calibration sur argon2 (attendu >= 1)
+10
+0
+calibration argon2 (attendu >= 1) : 1
+
+== M44 — code MFA déjà présent dans le dépôt (totp, webauthn, passkey, mfa_) hors docs, node_modules, generated, dist : fichiers examinés puis occurrences. Calibration : « refresh_token » doit être trouvé
+807
+0
+calibration (attendu >= 1) : 14
+
+== M45 — variables d'environnement qui montrent le patron d'un secret obligatoire partout ET en production : STAFF_PIN_HMAC_SECRET (schéma, liste PROD_REQUIRED_EXPLICIT, .env.example)
+27:  STAFF_PIN_HMAC_SECRET: z.string().min(32, "STAFF_PIN_HMAC_SECRET doit faire au moins 32 caractères"),
+169:  "STAFF_PIN_HMAC_SECRET"
+1
+19:STAFF_PIN_HMAC_SECRET=<valeur non imprimée>
+
+== M50 — tests d'intégration et specs e2e qui élèvent un compte à ADMIN ou s'en servent (fichiers examinés, puis fichiers). Calibration : « UserRole.ADMIN » ou « 'ADMIN' » dans le harnais e2e
+120
+apps/api/test/int/accept-judged-window.int-spec.ts
+apps/api/test/int/account-deletion-race.int-spec.ts
+apps/api/test/int/account.int-spec.ts
+apps/api/test/int/admin-audit.int-spec.ts
+apps/api/test/int/admin-live-role.int-spec.ts
+apps/api/test/int/admin-moderation.int-spec.ts
+apps/api/test/int/availability-blocks.int-spec.ts
+apps/api/test/int/availability-day-rule.int-spec.ts
+apps/api/test/int/availability.int-spec.ts
+apps/api/test/int/bookings.int-spec.ts
+apps/api/test/int/first-admin.int-spec.ts
+apps/api/test/int/login.int-spec.ts
+apps/api/test/int/rbac-all-routes.int-spec.ts
+apps/api/test/int/rbac.int-spec.ts
+apps/api/test/int/register.int-spec.ts
+apps/api/test/int/services.int-spec.ts
+apps/api/test/int/slot-templates.int-spec.ts
+apps/api/test/int/staff-activation.int-spec.ts
+apps/api/test/int/staff-members.int-spec.ts
+apps/api/test/int/staff-session-guard.int-spec.ts
+apps/api/test/int/venue-media.int-spec.ts
+apps/api/test/int/venues-admin.int-spec.ts
+apps/api/test/int/venues-pro.int-spec.ts
+apps/api/test/int/visit-bookings.int-spec.ts
+apps/api/test/int/visit-slots.int-spec.ts
+e2e/fixtures/harness.ts
+e2e/specs/r37-ma-salle.e2e.ts
+e2e/specs/r50-salle-publiee.e2e.ts
+e2e/specs/r52-administration.e2e.ts
+e2e/specs/r72-admin-retrograde.e2e.ts
+calibration (attendu >= 1) : 1
+
+== M50b — parmi eux, ceux qui NOMMENT ADMIN et se connectent par l'API (loginAs, accessTokenOf, auth/login, loginContext) : BORNE HAUTE — nommer ADMIN n'est pas se connecter EN TANT QU'ADMIN (certains testent un refus)
+28
+dont des specs e2e : 5
+
+== M51 — tests unitaires de apps/api/src/auth qui fabriquent un compte ADMIN (fichiers)
+apps/api/src/auth/admin-access.spec.ts
+apps/api/src/auth/admin-routes-source-guard.spec.ts
+apps/api/src/auth/auth.schemas.spec.ts
+apps/api/src/auth/auth.service.spec.ts
+apps/api/src/auth/google-auth.spec.ts
+apps/api/src/auth/roles.guard.spec.ts
+
+== M52 — les comptes de test e2e : l'e2e se connecte-t-elle à l'API par POST /auth/login (fichiers du harnais) ?
+112:  const res = await context.request.post(`${API}/api/v1/auth/login`, {
+304:  const res = await apiCall("POST", "/auth/login", undefined, { email: account.email, password: account.password });
+
+== M60 — le temps du compte commun : Date.now()/new Date() dans auth.service.ts (nombre de lignes) — à comparer avec le module du personnel (le temps est celui de la base, D341)
+14
+staff (hors spec), occurrences : 0
+
+== M61 — le serveur d'API ferme une connexion inactive : sans objet ici — non mesuré (aucune route MFA n'existe)
+non mesuré, écrit pour ne pas se lire comme mesuré
+
+== M70 — registre npm, lecture : version, licence, dernière modification, taille décompressée (octets), dépendances directes
+otpauth : {"version":"9.6.0","license":"MIT","time.modified":"2026-11-02T14:50:21.716Z","dist.unpackedSize":1021255} | dépendances : {"@noble/hashes":"2.4.0"}
+
+otplib : {"version":"13.6.0","license":"MIT","time.modified":"2026-10-31T09:40:54.497Z","dist.unpackedSize":561365} | dépendances : {"@otplib/uri":"13.6.0","@otplib/core":"13.6.0","@otplib/hotp":"13.6.0","@otplib/totp":"13.6.0","@otplib/plugin-base32-scure":"13.6.0","@otplib/plugin-crypto-noble":"13.6.0"}
+
+@simplewebauthn/server : {"version":"14.1.0","license":"MIT","time.modified":"2026-11-06T20:23:39.011Z","dist.unpackedSize":869933} | dépendances : {"@peculiar/x509":"^2.1.0","@hexagon/base64":"^1.1.27","reflect-metadata":"^0.2.2","@peculiar/asn1-ecc":"^2.6.1","@peculiar/asn1-rsa":"^2.6.1","@peculiar/asn1-x509":"^2.6.1","@levischuck/tiny-cbor":"^0.2.2","@peculiar/asn1-schema":"^2.6.0","@peculiar/asn1-android":"^2.6.0","@peculiar/asn1-x509-post-
+
+qrcode : {"version":"1.5.4","license":"MIT","time.modified":"2025-11-13T00:56:56.222Z","dist.unpackedSize":135364} | dépendances : {"pngjs":"^5.0.0","yargs":"^15.3.1","dijkstrajs":"^1.0.1"}
+
+
+== M71 — faisabilité d'un TOTP SANS dépendance : node:crypto expose HMAC-SHA1 et AES-256-GCM (versions de Node ci-dessus)
+hmac-sha1 true
+aes-256-gcm true
+randomInt true
+timingSafeEqual true
+
+== M72 — TOTP de référence : RFC 6238, annexe B (vecteurs publiés), rejoué par un instrument jetable, deux bras
+bras POSITIF : 6 vecteurs reproduits sur 6 examinés (attendu 6)
+bras NÉGATIF : 12 non-reproductions sur 12 examinées (attendu 12)
+base32 : « foobar » -> MZXW6YTBOI====== (attendu MZXW6YTBOI======) ; retour -> foobar (attendu foobar)
+six chiffres (T=59, T=1111111109) : 287082, 081804 (les six derniers chiffres des vecteurs à huit : 287082 et 081804)
+VERDICT : un TOTP se calcule avec node:crypto seul, et reproduit les vecteurs publiés.
+
+CALCUL — probabilité qu'une personne qui CONNAÎT déjà le mot de passe devine un code à six chiffres (arithmétique pure, hypothèse : tirages indépendants).
+  pause de 15 min après 5 échecs, jamais définitive (comme le personnel, D341) : 480 essais par jour ; P(succès en 1 jour) = 0.1439 % ; P(succès en 1 an) = 40.88 %
+  verrou DUR après 10 échecs consécutifs, levé par Ko (un seul lot de dix essais) : 10 essais par jour ; P(succès en 1 jour) = 0.0030 % ; P(succès en 1 an) = 0.00 %
+  aucun verrou par compte, seule la limite par adresse : 10 essais / 15 min / IP, une seule adresse : 960 essais par jour ; P(succès en 1 jour) = 0.2876 % ; P(succès en 1 an) = 65.05 %
+  (la deuxième ligne n'a qu'UNE série d'essais par construction : le verrou dur ne se lève que par Ko ; les deux autres comptent 365 jours d'essais ininterrompus)
+  (le nombre d'examens ci-dessus : 3 politiques, espace 1000000, fenêtre 3)
+
+FIN DES MESURES — 2026-12-06T14:41Z
