@@ -1,0 +1,1502 @@
+# D360 — pièce « D369 — verifier-mutations r61 après le report » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 1502 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 76300 octets, sha256 ac1f5751700bb48d261fd19ff18d2b7cf6b059cca1c855abad686a6eb07c2b19.
+⛔ PIÈCE MASQUÉE — D369 — verifier-mutations r61 après le report. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 75518 octets, sha256 274e3bb21b0ad41fce252788516cf941d24f93f6b254ed5f1d4c8d5ed2cdfef5. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+CALIBRATION — des cas dont la reponse est connue d'avance
+   ✓ 1. positif                       → POSEE
+   ✓ 2. fantome CRLF (sans normal.)   → NON POSEE
+   ✓ 2b. meme motif, harnais normal.  → POSEE
+   ✓ 3. interversion                  → POSEE
+   ✓ 4. taille egale                  → POSEE
+   ✓ 5. marqueur inclus               → POSEE
+   ✓ 6. suppression (apres vide)      → POSEE
+   ✓ 7. insertion (ancre survit)      → POSEE
+   ⇒ les 8 cas rendent leur verdict connu.
+empreinte du harnais (sha256) : 102169c35cee3db8c2c7203dd7a585bdacefb21ee85684a7666ca1b418d2f965  (neutralize-r61.py)
+
+==============================================================================
+neutralize-r61.py
+   normalisation CRLF des motifs par le harnais : OUI
+
+── cible 1 : S-1. ⛔ S-295 — une PANNE de K-17 est lue « couche éteinte » (la garde 
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15214 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 195 :
+     -  return state.phase === "idle" ? state : { ...state, phase: "unknown", member: null };
+     +  return state.phase === "idle" ? state : { ...state, phase: "off", member: null };
+
+── cible 2 : S-2. ⛔ S-295 — la garde est ouverte pendant l'état « inconnu »
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15247 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 94 :
+     -  return state.phase === "off" || state.phase === "active";
+     +  return state.phase === "off" || state.phase === "active" || state.phase === "unknown";
+
+── cible 3 : S-3. ⛔ ME-13 — un refus de session n'est pas lu quand la couche est « 
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15220 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 198 :
+     -  return state.phase === "off" || state.phase === "active" || state.phase === "must-change" ? { ...state, phase: "entry", member: null, sticky
+     +  return state.phase === "autre" || state.phase === "active" || state.phase === "must-change" ? { ...state, phase: "entry", member: null, stic
+
+── cible 4 : S-4. ⛔ R-4, S-313 — un AUTRE membre qui prend la place ne fait pas ava
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15190 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 126 :
+     -  return { ...state, phase, member, lastMemberId: member.id, lastRole: member.role, epoch: changed ? state.epoch + 1 : state.epoch, shown: sta
+     +  return { ...state, phase, member, lastMemberId: member.id, lastRole: member.role, epoch: state.epoch, shown: state.shown || phase === "activ
+
+── cible 5 : S-5. ⛔ DR5 — LE MÊME membre qui revient fait avancer l'époque (sa sais
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15194 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 126 :
+     -  return { ...state, phase, member, lastMemberId: member.id, lastRole: member.role, epoch: changed ? state.epoch + 1 : state.epoch, shown: sta
+     +  return { ...state, phase, member, lastMemberId: member.id, lastRole: member.role, epoch: state.epoch + 1, shown: state.shown || phase === "a
+
+── cible 6 : S-6. ⛔ S-313 — « Verrouiller » ne fait pas avancer l'époque (le brouil
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15214 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 200 :
+     -  return state.phase === "active" || state.phase === "must-change" ? { ...state, phase: "entry", member: null, sticky: true, epoch: state.epoc
+     +  return state.phase === "active" || state.phase === "must-change" ? { ...state, phase: "entry", member: null, sticky: true, epoch: state.epoc
+
+── cible 7 : S-7. ⛔ P8 — « Verrouiller » ne pose pas le verrou voulu (une lecture q
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15219 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 200 :
+     -  return state.phase === "active" || state.phase === "must-change" ? { ...state, phase: "entry", member: null, sticky: true, epoch: state.epoc
+     +  return state.phase === "active" || state.phase === "must-change" ? { ...state, phase: "entry", member: null, sticky: false, epoch: state.epo
+
+── cible 8 : S-8. ⛔ P8 — le verrou voulu est ignoré à la lecture
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15211 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 210 :
+     -  if (state.sticky) return { ...state, phase: "entry", member: null, knownMembers: dto.knownMembers };
+     +  if (false) return { ...state, phase: "entry", member: null, knownMembers: dto.knownMembers };
+
+── cible 9 : S-9. ⛔ LA-19, ME-1 — un secret à l'écran n'empêche plus une lecture d'
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15213 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 209 :
+     -  if (event.hold) return { ...state, knownMembers: dto.knownMembers };
+     +  if (false) return { ...state, knownMembers: dto.knownMembers };
+
+── cible 10 : S-10. ⛔ ME-4 — une lecture qui rend un AUTRE membre l'adopte sans iden
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15212 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 213 :
+     -  if (state.shown && state.lastMemberId !== null && dto.member.id !== state.lastMemberId) return { ...state, phase: "entry", member: null, kno
+     +  if (false && state.lastMemberId !== null && dto.member.id !== state.lastMemberId) return { ...state, phase: "entry", member: null, knownMemb
+
+── cible 11 : S-11. ⛔ R-4 — le propriétaire du brouillon ne dépend plus de l'époque
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15205 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 120 :
+     -  return `${state.ownerId ?? ""}|${state.lastMemberId ?? ""}|${state.epoch}`;
+     +  return `${state.ownerId ?? ""}|${state.lastMemberId ?? ""}|0`;
+
+── cible 12 : S-12. ⛔ R-4 — le propriétaire du brouillon ne dépend plus du membre
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15191 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 120 :
+     -  return `${state.ownerId ?? ""}|${state.lastMemberId ?? ""}|${state.epoch}`;
+     +  return `${state.ownerId ?? ""}||${state.epoch}`;
+
+── cible 13 : S-13. ⛔ D345 — le propriétaire du brouillon ne dépend plus du compte
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15196 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 120 :
+     -  return `${state.ownerId ?? ""}|${state.lastMemberId ?? ""}|${state.epoch}`;
+     +  return `|${state.lastMemberId ?? ""}|${state.epoch}`;
+
+── cible 14 : S-14. ⛔ S-311 — avant d'avoir jamais montré l'application, une entrée 
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15203 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 100 :
+     -  return state.shown && (state.phase === "entry" || state.phase === "must-change" || state.phase === "unknown");
+     +  return (state.phase === "entry" || state.phase === "must-change" || state.phase === "unknown");
+
+── cible 15 : S-15. ⛔ famille D115 — sans compte PRO, le portillon part de « chargem
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 1 → 2   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 15218 → 15190 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 79 :
+     -  phase: ownerId === null ? "idle" : "loading",
+     +  phase: "loading",
+
+── cible 16 : S-16. ⛔ MD-ADM-10 — le même compte relu remet tout à zéro
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15176 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 190 :
+     -  return event.ownerId === state.ownerId ? state : initialStaffState(event.ownerId);
+     +  return initialStaffState(event.ownerId);
+
+── cible 17 : S-17. ⛔ ME-12 — l'horloge des opérations juge toute réponse « courante
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15198 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 227 :
+     -  isCurrent: (ticket) => ticket === courant
+     +  isCurrent: () => true
+
+── cible 18 : S-18. ⛔ S-310 — le choix « mot de passe » / « PIN » est inversé
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15218 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 105 :
+     -  return state.knownMembers.length === 0 ? "password" : "pin";
+     +  return state.knownMembers.length === 0 ? "pin" : "password";
+
+── cible 19 : S-19. ⛔ P8 — l'adoption ne lève pas le verrou voulu
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15225 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 126 :
+     -  return { ...state, phase, member, lastMemberId: member.id, lastRole: member.role, epoch: changed ? state.epoch + 1 : state.epoch, shown: sta
+     +  return { ...state, phase, member, lastMemberId: member.id, lastRole: member.role, epoch: changed ? state.epoch + 1 : state.epoch, shown: sta
+
+── cible 20 : S-20. ⛔ P3 — un mot de passe à changer n'est pas reconnu (le membre en
+   fichier          : apps/pro/src/staff/staff-layer-state.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 15218 → 15227 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 125 :
+     -  const phase: StaffPhase = member.mustChangePassword ? "must-change" : "active";
+     +  const phase: StaffPhase = member.mustChangePassword && false ? "must-change" : "active";
+
+── cible 21 : E-1. ⛔ ME-6 — la limite de débit (429) est lue comme une panne
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4703 → 4655 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 45 :
+     -  if (error.status === 429 || error.code === "RATE_LIMITED") return { kind: "rate-limit" };
+     +  if (false) return { kind: "rate-limit" };
+
+── cible 22 : E-2. ⛔ S-296 — le 401 de session du personnel n'est plus reconnu (il s
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4703 → 4673 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 46 :
+     -  if (error.status === 401 && error.code === StaffErrorCode.STAFF_SESSION_REQUIRED) return { kind: "session" };
+     +  if (error.status === 401 && error.code === "AUTRE") return { kind: "session" };
+
+── cible 23 : E-3. ⛔ ME-6 — une panne serveur (5xx) est lue comme un REFUS
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4703 → 4681 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 49 :
+     -  if (error.status >= 400 && error.status < 500) {
+     +  if (error.status >= 400) {
+
+── cible 24 : E-4. ⛔ ME-5 — le 403 `STAFF_CAPABILITY_DENIED` n'est plus la classe « 
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4703 → 4672 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 48 :
+     -  if (error.status === 403 && error.code === StaffErrorCode.STAFF_CAPABILITY_DENIED) return { kind: "rights" };
+     +  if (error.status === 403 && error.code === "AUTRE") return { kind: "rights" };
+
+── cible 25 : E-5. ⛔ MD-ADM-15 — une erreur d'API n'est plus reconnue (tout devient 
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4703 → 4703 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 38 :
+     -  return typeof e === "object" && e !== null && e.name === "ApiError" && typeof e.status === "number" && typeof e.code === "string";
+     +  return typeof e === "object" && e !== null && e.name !== "ApiError" && typeof e.status === "number" && typeof e.code === "string";
+
+── cible 26 : E-6. ⛔ D217 — un refus de code inconnu est lu comme une panne
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4703 → 4656 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 53 :
+     -  return { kind: "refused", messageKey: "staff.ui.errors.refusedGeneric" };
+     +  return { kind: "outage" };
+
+── cible 27 : E-7. ⛔ ME-6 — le message d'une panne est celui d'un refus générique
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 1 → 2   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 4703 → 4711 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 84 :
+     -  return "staff.ui.errors.outage";
+     +  return "staff.ui.errors.refusedGeneric";
+
+── cible 28 : E-8. ⛔ ME-6 — le message de la limite de débit est celui d'une panne
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 1 → 2   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 4703 → 4698 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 78 :
+     -  return "staff.ui.errors.rateLimited";
+     +  return "staff.ui.errors.outage";
+
+── cible 29 : E-9. ⛔ R-3 de D341 — le refus d'identifiants n'a plus son message du c
+   fichier          : apps/pro/src/staff/staff-errors.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 1 → 2   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 4703 → 4685 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 74 :
+     -  return STAFF_ERROR_MESSAGE_KEYS.STAFF_INVALID_CREDENTIALS;
+     +  return "staff.ui.errors.refusedGeneric";
+
+── cible 30 : R-1. ⛔ S-296 — l'enveloppeur ne signale plus le refus de session
+   fichier          : apps/pro/src/staff/staff-refusal.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 2003 → 1976 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 24 :
+     -  if (isStaffSessionRefusal(error)) onRefusal();
+     +  /* signal retiré */
+
+── cible 31 : R-2. ⛔ S-296 — l'enveloppeur signale TOUT 401, y compris celui du comp
+   fichier          : apps/pro/src/staff/staff-refusal.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 2003 → 1981 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 14 :
+     -  return typeof e === "object" && e !== null && e.name === "ApiError" && e.status === 401 && e.code === StaffErrorCode.STAFF_SESSION_REQUIRED;
+     +  return typeof e === "object" && e !== null && e.name === "ApiError" && e.status === 401 && typeof e.code === "string";
+
+── cible 32 : R-3. ⛔ S-296 — l'enveloppeur AVALE le refus (l'appelant croit à un suc
+   fichier          : apps/pro/src/staff/staff-refusal.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 2003 → 2030 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 24 :
+     -  if (isStaffSessionRefusal(error)) onRefusal();
+     +  if (isStaffSessionRefusal(error)) { onRefusal(); return undefined as T; }
+
+── cible 33 : R-4. ⛔ LA-21 — l'enveloppeur ne transmet plus les arguments tels quels
+   fichier          : apps/pro/src/staff/staff-refusal.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 2003 → 2003 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 22 :
+     -  return await api.authedRequest<T>(...args);
+     +  return await api.authedRequest<T>(args[0]);
+
+── cible 34 : D-1. ⛔ S-309 — la valeur de PRODUCTION n'est plus le vrai client
+   fichier          : apps/pro/src/staff/staff-default-client.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 944 → 1012 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 10 :
+     -  return createStaffClient(request);
+     +  return createStaffClient((async () => ({ enabled: false, member: null, knownMembers: [] })) as never);
+
+── cible 35 : D-2. ⛔ S-309 — `test-setup.ts` remplace un AUTRE module que la seule f
+   fichier          : apps/pro/src/test-setup.ts
+   genre            : insertion
+   ancre            : 1 → 1   (le harnais en attend NON DECLARE)   ⚠ elle SURVIT, c'est correct pour une insertion
+   marqueur         : SANS OBJET pour une insertion
+   taille           : 19194 → 19237 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 63 :
+     -  vi.mock("./staff/staff-default-client", () => {
+     +  vi.mock("./auth/require-pro", () => ({}));
+vi.mock("./staff/staff-default-client", () => {
+
+── cible 36 : P-1. ⛔ S-295, D120 — une réponse de K-17 mal formée est lue « couche é
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17312 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 146 :
+     -  if (!quiet) dispatch({ type: "read-failed" });
+     +  if (!quiet) dispatch({ type: "read", dto: { enabled: false, member: null, knownMembers: [] } });
+
+── cible 37 : P-2. ⛔ S-295 — une PANNE de K-17 (la requête échoue) est lue « couche 
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17312 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 152 :
+     -  if (!quiet) dispatch({ type: "read-failed" });
+     +  if (!quiet) dispatch({ type: "read", dto: { enabled: false, member: null, knownMembers: [] } });
+
+── cible 38 : P-3. ⛔ ME-12 — une réponse de K-17 plus ancienne est appliquée
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17243 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 143 :
+     -  if (!clock.isCurrent(ticket)) return;
+     +  if (false) return;
+
+── cible 39 : P-4. ⛔ ME-1, LA-19 — la connexion adopte le membre AVANT l'acquittemen
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17326 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 202 :
+     -  return await staff.login(input);
+     +  { const r = await staff.login(input); dispatch({ type: "adopt", member: r.member }); return r; }
+
+── cible 40 : P-5. ⛔ LA-19 — une lecture n'est plus « retenue » pendant qu'un secret
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17249 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 149 :
+     -  dispatch({ type: "read", dto, hold: pendingRef.current });
+     +  dispatch({ type: "read", dto, hold: false });
+
+── cible 41 : P-6. ⛔ S-296 — un refus qui arrive pendant une lecture en déclenche un
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17233 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 192 :
+     -  if (readsInFlight.current === 0) void read();
+     +  { void read(); }
+
+── cible 42 : P-7. ⛔ ME-13 — un refus de session ne relit pas K-17
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17240 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 192 :
+     -  if (readsInFlight.current === 0) void read();
+     +  /* relecture retirée */
+
+── cible 43 : P-8. ⛔ P8 — un K-16 en échec empêche le verrou (l'erreur remonte)
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17282 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 266 :
+     -  } catch {
+     +  } catch (e) {
+   ligne 267 :
+     -  // Un K-16 en échec n'empêche PAS le verrou : l'application est mise dehors, et le verrou voulu interdit qu'une lecture la rouvre sans ident
+     +  throw e;
+   ligne 268 :
+     -  }
+     +  // Un K-16 en échec n'empêche PAS le verrou : l'application est mise dehors, et le verrou voulu interdit qu'une lecture la rouvre sans ident
+   ligne 269 :
+     -  pendingRef.current = false;
+     +  }
+   ligne 270 :
+     -  clock.begin();
+     +  pendingRef.current = false;
+   ligne 271 :
+     -  dispatch({ type: "lock" });
+     +  clock.begin();
+   ligne 272 :
+     -  void read();
+     +  dispatch({ type: "lock" });
+   ligne 273 :
+     -  }, [clock, read, staff]);
+     +  void read();
+   ligne 274 :
+     -  
+     +  }, [clock, read, staff]);
+   ligne 275 :
+     -  const leave = useCallback(async () => {
+     +  
+   ligne 276 :
+     -  try {
+     +  const leave = useCallback(async () => {
+   ligne 277 :
+     -  await staff.logout();
+     +  try {
+   ligne 278 :
+     -  } catch {
+     +  await staff.logout();
+   ligne 279 :
+     -  // ME-15 : K-16 d'abord ; son échec est IGNORÉ, jamais bloquant — sans quoi un poste qui ne joint plus le serveur ne pourrait plus quitter.
+     +  } catch {
+   ligne 280 :
+     -  }
+     +  // ME-15 : K-16 d'abord ; son échec est IGNORÉ, jamais bloquant — sans quoi un poste qui ne joint plus le serveur ne pourrait plus quitter.
+   ligne 281 :
+     -  pendingRef.current = false;
+     +  }
+   ligne 282 :
+     -  clock.begin();
+     +  pendingRef.current = false;
+   ligne 283 :
+     -  await logout();
+     +  clock.begin();
+   ligne 284 :
+     -  }, [clock, logout, staff]);
+     +  await logout();
+   ligne 285 :
+     -  
+     +  }, [clock, logout, staff]);
+   ligne 286 :
+     -  const retry = useCallback(() => {
+     +  
+   ligne 287 :
+     -  dispatch({ type: "retry" });
+     +  const retry = useCallback(() => {
+   ligne 288 :
+     -  void read();
+     +  dispatch({ type: "retry" });
+   ligne 289 :
+     -  }, [read]);
+     +  void read();
+   ligne 290 :
+     -  
+     +  }, [read]);
+   ligne 291 :
+     -  // Rang 71 (D369, (D), S-402) — la carte des membres dit au portillon qu'un temporaire est à l'écran (le NOM, jamais le secret), puis que la
+     +  
+   ligne 292 :
+     -  const temporaryShown = useCallback((memberName: string | null) => dispatch({ type: "temporary-shown", memberName }), []);
+     +  // Rang 71 (D369, (D), S-402) — la carte des membres dit au portillon qu'un temporaire est à l'écran (le NOM, jamais le secret), puis que la
+   ligne 293 :
+     -  const dismissUnnoted = useCallback(() => dispatch({ type: "unnoted-dismissed" }), []);
+     +  const temporaryShown = useCallback((memberName: string | null) => dispatch({ type: "temporary-shown", memberName }), []);
+   ligne 294 :
+     -  
+     +  const dismissUnnoted = useCallback(() => dispatch({ type: "unnoted-dismissed" }), []);
+   ligne 295 :
+     -  const value = useMemo<StaffLayerValue>(
+     +  
+   ligne 296 :
+     -  () => ({
+     +  const value = useMemo<StaffLayerValue>(
+   ligne 297 :
+     -  phase: state.phase,
+     +  () => ({
+   ligne 298 :
+     -  member: state.member,
+     +  phase: state.phase,
+   ligne 299 :
+     -  accessRole: state.lastRole,
+     +  member: state.member,
+   ligne 300 :
+     -  knownMembers: state.knownMembers,
+     +  accessRole: state.lastRole,
+   ligne 301 :
+     -  gateOpen: isGateOpen(state),
+     +  knownMembers: state.knownMembers,
+   ligne 302 :
+     -  keepMounted: keepsChildrenMounted(state),
+     +  gateOpen: isGateOpen(state),
+   ligne 303 :
+     -  entryKind: entryKindOf(state),
+     +  keepMounted: keepsChildrenMounted(state),
+   ligne 304 :
+     -  locked: isLockedState(state),
+     +  entryKind: entryKindOf(state),
+   ligne 305 :
+     -  lastMember: state.knownMembers.find((m) => m.id === state.lastMemberId) ?? null,
+     +  locked: isLockedState(state),
+   ligne 306 :
+     -  epoch: state.epoch,
+     +  lastMember: state.knownMembers.find((m) => m.id === state.lastMemberId) ?? null,
+   ligne 307 :
+     -  draftOwner: draftOwnerOf(state),
+     +  epoch: state.epoch,
+   ligne 308 :
+     -  login,
+     +  draftOwner: draftOwnerOf(state),
+   ligne 309 :
+     -  changePassword,
+     +  login,
+   ligne 310 :
+     -  activate,
+     +  changePassword,
+   ligne 311 :
+     -  pinLogin,
+     +  activate,
+   ligne 312 :
+     -  adopt,
+     +  pinLogin,
+   ligne 313 :
+     -  lock,
+     +  adopt,
+   ligne 314 :
+     -  leave,
+     +  lock,
+   ligne 315 :
+     -  retry,
+     +  leave,
+   ligne 316 :
+     -  unnotedTemporary: state.unnotedTemporary?.memberName ?? null,
+     +  retry,
+   ligne 317 :
+     -  temporaryShown,
+     +  unnotedTemporary: state.unnotedTemporary?.memberName ?? null,
+   ligne 318 :
+     -  dismissUnnoted
+     +  temporaryShown,
+   ligne 319 :
+     -  }),
+     +  dismissUnnoted
+   ligne 320 :
+     -  [state, login, changePassword, activate, pinLogin, adopt, lock, leave, retry, temporaryShown, dismissUnnoted]
+     +  }),
+   ligne 321 :
+     -  );
+     +  [state, login, changePassword, activate, pinLogin, adopt, lock, leave, retry, temporaryShown, dismissUnnoted]
+   ligne 322 :
+     -  
+     +  );
+   ligne 323 :
+     -  const membersApi = useMemo<StaffMembersApi>(
+     +  
+   ligne 324 :
+     -  () => ({
+     +  const membersApi = useMemo<StaffMembersApi>(
+   ligne 325 :
+     -  listMembers: () => staff.listMembers(),
+     +  () => ({
+   ligne 326 :
+     -  createMember: (input) => staff.createMember(input),
+     +  listMembers: () => staff.listMembers(),
+   ligne 327 :
+     -  resetMemberPassword: (memberId) => staff.resetMemberPassword(memberId),
+     +  createMember: (input) => staff.createMember(input),
+   ligne 328 :
+     -  disableMember: (memberId) => staff.disableMember(memberId)
+     +  resetMemberPassword: (memberId) => staff.resetMemberPassword(memberId),
+   ligne 329 :
+     -  }),
+     +  disableMember: (memberId) => staff.disableMember(memberId)
+   ligne 330 :
+     -  [staff]
+     +  }),
+   ligne 331 :
+     -  );
+     +  [staff]
+   ligne 332 :
+     -  
+     +  );
+   ligne 333 :
+     -  return (
+     +  
+   ligne 334 :
+     -  <StaffLayerContext.Provider value={value}>
+     +  return (
+   ligne 335 :
+     -  <StaffMembersContext.Provider value={membersApi}>{children}</StaffMembersContext.Provider>
+     +  <StaffLayerContext.Provider value={value}>
+   ligne 336 :
+     -  </StaffLayerContext.Provider>
+     +  <StaffMembersContext.Provider value={membersApi}>{children}</StaffMembersContext.Provider>
+   ligne 337 :
+     -  );
+     +  </StaffLayerContext.Provider>
+   ligne 338 :
+     -  }
+     +  );
+   ligne 339 :
+     -  
+     +  }
+   ligne 340 :
+     -  export function useStaffMembersApi(): StaffMembersApi {
+     +  
+   ligne 341 :
+     -  const api = useContext(StaffMembersContext);
+     +  export function useStaffMembersApi(): StaffMembersApi {
+   ligne 342 :
+     -  if (api === null) throw new Error("useStaffMembersApi doit être utilisé sous <StaffLayerProvider>.");
+     +  const api = useContext(StaffMembersContext);
+   ligne 343 :
+     -  return api;
+     +  if (api === null) throw new Error("useStaffMembersApi doit être utilisé sous <StaffLayerProvider>.");
+   ligne 344 :
+     -  }
+     +  return api;
+   ligne 345 :
+     -  
+     +  }
+   ligne 346 :
+     -  export function useStaffLayer(): StaffLayerValue {
+     +  
+   ligne 347 :
+     -  const ctx = useContext(StaffLayerContext);
+     +  export function useStaffLayer(): StaffLayerValue {
+   ligne 348 :
+     -  if (ctx === null) throw new Error("useStaffLayer doit être utilisé sous <StaffLayerProvider>.");
+     +  const ctx = useContext(StaffLayerContext);
+   ligne 349 :
+     -  return ctx;
+     +  if (ctx === null) throw new Error("useStaffLayer doit être utilisé sous <StaffLayerProvider>.");
+   ligne 350 :
+     -  }
+     +  return ctx;
+   ligne 351 :
+     -  
+     +  }
+
+── cible 44 : P-9. ⛔ ME-15 — « Quitter ce poste » ne tente plus K-16 avant la déconn
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17258 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 277 :
+     -  await staff.logout();
+     +  /* K-16 retiré */
+
+── cible 45 : P-10. ⛔ famille D115 — le portillon lit K-17 pour tout compte (un ADMI
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17241 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 122 :
+     -  const ownerId = user?.role === "PRO" ? user.id : null;
+     +  const ownerId = user?.id ?? null;
+
+── cible 46 : P-11. ⛔ ME-6 — « Verrouiller » ne met pas l'application dehors
+   fichier          : apps/pro/src/staff/staff-layer-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 17262 → 17254 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 271 :
+     -  dispatch({ type: "lock" });
+     +  /* verrou retiré */
+
+── cible 47 : G-1. ⛔ R-1, ME-7 — couche éteinte, la garde ne rend plus les enfants t
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5044 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 70 :
+     -  if (phase === "off" || phase === "idle") return <>{children}</>;
+     +  if (phase === "idle") return <>{children}</>;
+
+── cible 48 : G-2. ⛔ ME-16 — pendant le chargement de K-17, les enfants sont montés
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5088 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 87 :
+     -  {keepMounted ? (
+     +  {(keepMounted || phase === "loading") ? (
+
+── cible 49 : G-3. ⛔ S-295 — pendant une panne de K-17, les enfants sont montés
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5088 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 87 :
+     -  {keepMounted ? (
+     +  {(keepMounted || phase === "unknown") ? (
+
+── cible 50 : G-4. ⛔ ME-3 — l'application verrouillée n'est plus masquée (`display: 
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5032 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 88 :
+     -  <div key={epoch} ref={conteneur} className="staff-app" style={{ display: open ? "contents" : "none" }} hidden={!open} inert={!open}>
+     +  <div key={epoch} ref={conteneur} className="staff-app" style={{ display: "contents" }} inert={!open}>
+
+── cible 51 : G-5. ⛔ ME-3 — l'application verrouillée n'est plus INERTE (au clavier,
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5049 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 88 :
+     -  <div key={epoch} ref={conteneur} className="staff-app" style={{ display: open ? "contents" : "none" }} hidden={!open} inert={!open}>
+     +  <div key={epoch} ref={conteneur} className="staff-app" style={{ display: open ? "contents" : "none" }} hidden={!open}>
+
+── cible 52 : G-6. ⛔ R-4, S-313 — l'époque n'est plus la clé du conteneur (un autre 
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5051 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 88 :
+     -  <div key={epoch} ref={conteneur} className="staff-app" style={{ display: open ? "contents" : "none" }} hidden={!open} inert={!open}>
+     +  <div ref={conteneur} className="staff-app" style={{ display: open ? "contents" : "none" }} hidden={!open} inert={!open}>
+
+── cible 53 : G-7. ⛔ S-311 — un refus DÉMONTE l'application (sa saisie est perdue)
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5056 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 87 :
+     -  {keepMounted ? (
+     +  {open ? (
+
+── cible 54 : G-8. ⛔ P3 — le changement obligatoire n'affiche plus son écran
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 6 → 7   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 5063 → 5036 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 82 :
+     -  <StaffPasswordForm mandatory />
+     +  null
+
+── cible 55 : G-9. ⛔ S-295 — « Réessayer » ne relit rien
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5073 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 34 :
+     -  <button type="button" className="btn btn-accent" onClick={retry}>
+     +  <button type="button" className="btn btn-accent" onClick={() => undefined}>
+
+── cible 56 : G-10. ⛔ S-294 — le portillon n'est plus posé dans la garde du PRO
+   fichier          : apps/pro/src/auth/require-pro.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 1 → 2   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 4998 → 4980 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 59 :
+     -  return <StaffGate>{children}</StaffGate>;
+     +  return <>{children}</>;
+
+── cible 57 : N-1. ⛔ ME-10 — un second envoi part pendant le premier (deux essais co
+   fichier          : apps/pro/src/staff/staff-entry-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6431 → 6427 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 44 :
+     -  if (inFlight.current) return;
+     +  /* envoi unique retiré */
+
+── cible 58 : N-2. ⛔ ME-1 — le membre est adopté avant le PIN (l'application s'ouvre
+   fichier          : apps/pro/src/staff/staff-entry-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6431 → 6416 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 56 :
+     -  if (result.pin === null) layer.adopt(result.member);
+     +  if (true) layer.adopt(result.member);
+
+── cible 59 : N-3. ⛔ ME-6 — toute erreur de connexion est lue comme une panne
+   fichier          : apps/pro/src/staff/staff-entry-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6431 → 6406 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 59 :
+     -  setFormError(t(staffProblemMessageKey(classifyStaffError(error))));
+     +  setFormError(t("staff.ui.errors.outage"));
+
+── cible 60 : N-4. ⛔ S-302 — l'aide « demandez à votre responsable » n'apparaît qu'a
+   fichier          : apps/pro/src/staff/staff-entry-screen.tsx
+   genre            : insertion
+   ancre            : 1 → 1   (le harnais en attend NON DECLARE)   ⚠ elle SURVIT, c'est correct pour une insertion
+   marqueur         : SANS OBJET pour une insertion
+   taille           : 6431 → 6452 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 127 :
+     -  <p className="staff-help">{t("staff.ui.entry.help")}</p>
+     +  {formError ? <p className="staff-help">{t("staff.ui.entry.help")}</p> : null}
+
+── cible 61 : N-5. ⛔ ME-11 — le nom de compte est un champ « e-mail »
+   fichier          : apps/pro/src/staff/staff-entry-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6431 → 6432 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 106 :
+     -  type="text"
+     +  type="email"
+
+── cible 62 : N-6. ⛔ D32 — la validation partagée n'est plus rejouée avant l'envoi (
+   fichier          : apps/pro/src/staff/staff-entry-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6431 → 6435 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 46 :
+     -  const checked = validate(staffLoginSchema, { accountName, password });
+     +  const checked = { errors: null as null, data: { accountName, password } };
+
+── cible 63 : N-7. ⛔ P8 — « Quitter ce poste » de l'écran d'identification ne fait r
+   fichier          : apps/pro/src/staff/staff-entry-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6431 → 6422 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 91 :
+     -  <button type="button" className="link-accent" onClick={() => void layer.leave()}>
+     +  <button type="button" className="link-accent" onClick={() => undefined}>
+
+── cible 64 : N-8. ⛔ R-3 — le PIN part dans l'adresse (`#`) — il survit à l'écran qu
+   fichier          : apps/pro/src/staff/staff-entry-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6431 → 6470 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 57 :
+     -  else setIssued({ member: result.member, pin: result.pin });
+     +  else { window.location.hash = result.pin; setIssued({ member: result.member, pin: result.pin }); }
+
+── cible 65 : W-1. ⛔ ME-8 — les chiffres du secret ne sont plus de gauche à droite e
+   fichier          : apps/pro/src/staff/staff-secret-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 1863 → 1853 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 24 :
+     -  <p className="staff-secret-value" dir="ltr">
+     +  <p className="staff-secret-value">
+
+── cible 66 : W-2. ⛔ S-300 — un bouton « copier » apparaît à côté de « Je l'ai noté 
+   fichier          : apps/pro/src/staff/staff-secret-screen.tsx
+   genre            : insertion
+   ancre            : 1 → 1   (le harnais en attend NON DECLARE)   ⚠ elle SURVIT, c'est correct pour une insertion
+   marqueur         : SANS OBJET pour une insertion
+   taille           : 1863 → 1933 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 27 :
+     -  <button type="button" className="btn btn-accent" onClick={onAcknowledge}>
+     +  <button type="button" onClick={() => undefined}>copier</button>
+      <button type="button" className="btn btn-accent" onClick={onAcknowledg
+
+── cible 67 : W-3. ⛔ R-3 — « Je l'ai noté » ne fait rien
+   fichier          : apps/pro/src/staff/staff-secret-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 1863 → 1865 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 27 :
+     -  <button type="button" className="btn btn-accent" onClick={onAcknowledge}>
+     +  <button type="button" className="btn btn-accent" onClick={() => undefined}>
+
+── cible 68 : W-4. ⛔ ME-1 — le secret est copié dans un attribut du document
+   fichier          : apps/pro/src/staff/staff-secret-screen.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 1863 → 1878 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 24 :
+     -  <p className="staff-secret-value" dir="ltr">
+     +  <p className="staff-secret-value" dir="ltr" title={secret}>
+
+── cible 69 : W-5. ⛔ ME-1 — l'écran du secret importe un crochet d'état
+   fichier          : apps/pro/src/staff/staff-secret-screen.tsx
+   genre            : insertion
+   ancre            : 1 → 1   (le harnais en attend NON DECLARE)   ⚠ elle SURVIT, c'est correct pour une insertion
+   marqueur         : SANS OBJET pour une insertion
+   taille           : 1863 → 1912 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 7 :
+     -  import { StaffShell } from "./staff-shell";
+     +  import { StaffShell } from "./staff-shell";
+import { useState } from "react";
+void useState;
+
+── cible 70 : M-1. ⛔ P3 — la confirmation n'est plus vérifiée à l'écran
+   fichier          : apps/pro/src/staff/staff-password-form.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6048 → 5996 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 43 :
+     -  if (confirmation !== next) errors.confirmation = "staff.ui.password.mismatch";
+     +  /* confirmation retirée */
+
+── cible 71 : M-2. ⛔ D147 — la politique du nouveau mot de passe n'est plus rejouée 
+   fichier          : apps/pro/src/staff/staff-password-form.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6048 → 6043 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 41 :
+     -  const checked = validate(staffPasswordChangeSchema, { currentPassword: current, newPassword: next });
+     +  const checked = { errors: null as null, data: { currentPassword: current, newPassword: next } };
+
+── cible 72 : M-3. ⛔ ME-6 — tout refus du changement est lu comme une panne
+   fichier          : apps/pro/src/staff/staff-password-form.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6048 → 6023 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 56 :
+     -  setFormError(t(staffProblemMessageKey(classifyStaffError(error))));
+     +  setFormError(t("staff.ui.errors.outage"));
+
+── cible 73 : M-4. ⛔ ME-1 — le PIN neuf rendu par K-18 n'est jamais montré
+   fichier          : apps/pro/src/staff/staff-password-form.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6048 → 6033 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 53 :
+     -  if (result.pin === null) finish(result.member);
+     +  if (true) finish(result.member);
+
+── cible 74 : M-5. ⛔ ME-10 — un second envoi du changement part pendant le premier
+   fichier          : apps/pro/src/staff/staff-password-form.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6048 → 6044 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 39 :
+     -  if (inFlight.current) return;
+     +  /* envoi unique retiré */
+
+── cible 75 : M-6. ⛔ S-305 — le changement volontaire n'annonce pas son succès
+   fichier          : apps/pro/src/staff/staff-password-form.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6048 → 6023 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 83 :
+     -  <p role="status">{t("staff.ui.password.done")}</p>
+     +  <p role="status">{""}</p>
+
+── cible 76 : M-7. ⛔ S-305 — « Annuler » ne ferme pas la boîte de dialogue
+   fichier          : apps/pro/src/staff/staff-password-form.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 6048 → 6056 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 102 :
+     -  <button type="button" className="btn btn-ghost" onClick={onClose}>
+     +  <button type="button" className="btn btn-ghost" onClick={() => undefined}>
+
+── cible 77 : M-8. ⛔ ME-17 — la boîte de dialogue n'est plus annoncée modale
+   fichier          : apps/pro/src/staff/staff-password-dialog.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 1447 → 1447 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 21 :
+     -  <div className="dialog-panel staff-dialog" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panelRef}>
+     +  <div className="dialog-panel staff-dialog" role="dialog" data-modale="non" aria-labelledby={titleId} ref={panelRef}>
+
+── cible 78 : H-1. ⛔ P8 — couche active, le menu garde « Se déconnecter » (ni « Verr
+   fichier          : apps/pro/src/shell/pro-header.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4967 → 4967 octets   ⚠ INCHANGEE — un controle par taille aurait menti
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 47 :
+     -  staff.phase === "active"
+     +  staff.phase === "jamais"
+
+── cible 79 : H-2. ⛔ R-1, ME-7 — couche éteinte, le menu porte les entrées du person
+   fichier          : apps/pro/src/shell/pro-header.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4967 → 4947 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 47 :
+     -  staff.phase === "active"
+     +  true
+
+── cible 80 : H-3. ⛔ P8 — « Verrouiller » ne verrouille pas : il quitte le poste
+   fichier          : apps/pro/src/shell/pro-header.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4967 → 4968 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 50 :
+     -  { key: "staff-lock", label: t("staff.ui.menu.lock"), onSelect: () => void staff.lock() },
+     +  { key: "staff-lock", label: t("staff.ui.menu.lock"), onSelect: () => void staff.leave() },
+
+── cible 81 : H-4. ⛔ ME-15 — « Quitter ce poste » ne passe plus par K-16 (déconnexio
+   fichier          : apps/pro/src/shell/pro-header.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 1 → 2   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 4967 → 4962 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 51 :
+     -  { key: "staff-leave", label: t("staff.ui.menu.leave"), onSelect: () => void staff.leave(), destructive: true }
+     +  { key: "staff-leave", label: t("staff.ui.menu.leave"), onSelect: () => void logout(), destructive: true }
+
+── cible 82 : H-5. ⛔ S-305 — « Changer mon mot de passe » n'ouvre rien
+   fichier          : apps/pro/src/shell/pro-header.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4967 → 4955 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 49 :
+     -  { key: "staff-password", label: t("staff.ui.menu.changePassword"), onSelect: () => setPasswordOpen(true) },
+     +  { key: "staff-password", label: t("staff.ui.menu.changePassword"), onSelect: () => undefined },
+
+── cible 83 : B-1. ⛔ R-4 — la boîte du brouillon ne change plus avec le propriétaire
+   fichier          : apps/pro/src/dashboard/walkin-draft-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5022 → 4994 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 51 :
+     -  if (boite.proprietaire !== draftOwner) {
+     +  if (false) {
+
+── cible 84 : B-2. ⛔ R-4, D345 — le propriétaire du brouillon se réduit au COMPTE (l
+   fichier          : apps/pro/src/dashboard/walkin-draft-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5022 → 5105 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 47 :
+     -  const { draftOwner } = useStaffLayer();
+     +  const { draftOwner: proprietaireComplet } = useStaffLayer();
+  const draftOwner = proprietaireComplet.split("|")[0] ?? "";
+
+── cible 85 : B-3. ⛔ R-5 de D345 — le brouillon d'une AUTRE salle est rendu
+   fichier          : apps/pro/src/dashboard/walkin-draft-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5022 → 5002 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 62 :
+     -  if (garde.venueId !== venueId) {
+     +  if (false) {
+
+── cible 86 : B-4. ⛔ D345 — « effacer » n'efface plus
+   fichier          : apps/pro/src/dashboard/walkin-draft-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5022 → 5020 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 72 :
+     -  courante.garde = null;
+     +  /* effacer retiré */
+
+── cible 87 : V-1. ⛔ LA-14 — la lecture refusée n'est plus retentée à l'ouverture du
+   fichier          : apps/pro/src/shell/pro-venues-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 11755 → 11662 octets
+   ⚠ motif multi-lignes : ne correspond qu'en CRLF, et le harnais NORMALISE — legitime
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 164 :
+     -  silentRef.current = false;
+     +  }, [gateOpen, isPro]);
+   ligne 165 :
+     -  idleRef.current = false;
+     +  
+   ligne 166 :
+     -  setAttempt((n) => n + 1);
+     +  const venues = state.kind === "ready" ? state.venues : [];
+   ligne 167 :
+     -  }, [gateOpen, isPro]);
+     +  
+   ligne 168 :
+     -  
+     +  /** La sélection SURVIT au rechargement tant que la salle existe encore, et
+   ligne 169 :
+     -  const venues = state.kind === "ready" ? state.venues : [];
+     +  *  retombe sur la première sinon. Garder un id disparu afficherait un écran
+   ligne 170 :
+     -  
+     +  *  vide sans dire pourquoi. */
+   ligne 171 :
+     -  /** La sélection SURVIT au rechargement tant que la salle existe encore, et
+     +  const current = useMemo(() => {
+   ligne 172 :
+     -  *  retombe sur la première sinon. Garder un id disparu afficherait un écran
+     +  if (venues.length === 0) return null;
+   ligne 173 :
+     -  *  vide sans dire pourquoi. */
+     +  return venues.find((v) => v.id === selectedId) ?? venues[0]!;
+   ligne 174 :
+     -  const current = useMemo(() => {
+     +  }, [venues, selectedId]);
+   ligne 175 :
+     -  if (venues.length === 0) return null;
+     +  
+   ligne 176 :
+     -  return venues.find((v) => v.id === selectedId) ?? venues[0]!;
+     +  const reload = useCallback(() => {
+   ligne 177 :
+     -  }, [venues, selectedId]);
+     +  silentRef.current = false;
+   ligne 178 :
+     -  
+     +  idleRef.current = false;
+   ligne 179 :
+     -  const reload = useCallback(() => {
+     +  setAttempt((n) => n + 1);
+   ligne 180 :
+     -  silentRef.current = false;
+     +  }, []);
+   ligne 181 :
+     -  idleRef.current = false;
+     +  
+   ligne 182 :
+     -  setAttempt((n) => n + 1);
+     +  const revalidate = useCallback(() => {
+   ligne 183 :
+     -  }, []);
+     +  if (!idleRef.current) return;
+   ligne 184 :
+     -  
+     +  idleRef.current = false;
+   ligne 185 :
+     -  const revalidate = useCallback(() => {
+     +  silentRef.current = true;
+   ligne 186 :
+     -  if (!idleRef.current) return;
+     +  setAttempt((n) => n + 1);
+   ligne 187 :
+     -  idleRef.current = false;
+     +  }, []);
+   ligne 188 :
+     -  silentRef.current = true;
+     +  
+   ligne 189 :
+     -  setAttempt((n) => n + 1);
+     +  const count = state.kind === "ready" ? venues.length : knownCount;
+   ligne 190 :
+     -  }, []);
+     +  
+   ligne 191 :
+     -  
+     +  const value = useMemo<ProVenuesValue>(
+   ligne 192 :
+     -  const count = state.kind === "ready" ? venues.length : knownCount;
+     +  () => ({ state, current, count, select: setSelectedId, reload, revalidate }),
+   ligne 193 :
+     -  
+     +  [state, current, count, reload, revalidate]
+   ligne 194 :
+     -  const value = useMemo<ProVenuesValue>(
+     +  );
+   ligne 195 :
+     -  () => ({ state, current, count, select: setSelectedId, reload, revalidate }),
+     +  
+   ligne 196 :
+     -  [state, current, count, reload, revalidate]
+     +  return <ProVenuesContext.Provider value={value}>{children}</ProVenuesContext.Provider>;
+   ligne 197 :
+     -  );
+     +  }
+   ligne 199 :
+     -  return <ProVenuesContext.Provider value={value}>{children}</ProVenuesContext.Provider>;
+     +  export function useProVenues(): ProVenuesValue {
+   ligne 200 :
+     -  }
+     +  const ctx = useContext(ProVenuesContext);
+   ligne 201 :
+     -  
+     +  if (!ctx) throw new Error("useProVenues doit être utilisé sous <ProVenuesProvider>.");
+   ligne 202 :
+     -  export function useProVenues(): ProVenuesValue {
+     +  return ctx;
+   ligne 203 :
+     -  const ctx = useContext(ProVenuesContext);
+     +  }
+   ligne 204 :
+     -  if (!ctx) throw new Error("useProVenues doit être utilisé sous <ProVenuesProvider>.");
+     +  
+
+── cible 88 : V-2. ⛔ ME-7 — la liste est relue à CHAQUE ouverture du portillon (couc
+   fichier          : apps/pro/src/shell/pro-venues-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 11755 → 11732 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 162 :
+     -  if (!opened || !isPro || !refusedRef.current) return;
+     +  if (!opened || !isPro) return;
+
+── cible 89 : V-3. ⛔ LA-14 — le refus de session n'est plus retenu (rien à retenter)
+   fichier          : apps/pro/src/shell/pro-venues-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 11755 → 11717 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 147 :
+     -  if (isStaffSessionRefusal(error)) refusedRef.current = true;
+     +  /* refus non retenu */
+
+── cible 90 : A-1. ⛔ D128 — `api.authedRequest` n'est plus enveloppé (aucun refus de
+   fichier          : apps/pro/src/auth/auth-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4831 → 4718 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 55 :
+     -  const api = useMemo(() => observeStaffRefusals(rawApi, () => refusalListeners.current.forEach((listener) => listener())), [rawApi]);
+     +  const api = rawApi;
+
+── cible 91 : A-2. ⛔ S-296 — l'enveloppeur signale à PERSONNE (aucun abonné n'est ap
+   fichier          : apps/pro/src/auth/auth-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4831 → 4782 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 55 :
+     -  const api = useMemo(() => observeStaffRefusals(rawApi, () => refusalListeners.current.forEach((listener) => listener())), [rawApi]);
+     +  const api = useMemo(() => observeStaffRefusals(rawApi, () => undefined), [rawApi]);
+
+── cible 92 : K-1. ⛔ S-309 — le client du personnel injecté est ignoré par le montag
+   fichier          : apps/pro/src/App.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 11196 → 11175 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 88 :
+     -  <StaffLayerProvider client={staffClient}>
+     +  <StaffLayerProvider>
+
+── cible 93 : K-2. ⛔ S-294 — le brouillon du parcours sur place est monté AU-DESSUS 
+   fichier          : apps/pro/src/App.tsx
+   genre            : insertion
+   ancre            : 1 → 1   (le harnais en attend NON DECLARE)   ⚠ elle SURVIT, c'est correct pour une insertion
+   marqueur         : SANS OBJET pour une insertion
+   taille           : 11196 → 11217 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 88 :
+     -  <StaffLayerProvider client={staffClient}>
+     +  <WalkinDraftProvider><StaffLayerProvider client={staffClient}>
+
+── cible 94 : C-1. ⛔ R-6 — un texte arabe est la copie du français (non traduit)
+   fichier          : packages/i18n/messages/ar.json
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 79890 → 79897 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 720 :
+     -  "title": "حالة الموظفين غير متاحة",
+     +  "title": "État du personnel indisponible",
+
+── cible 95 : C-2. ⛔ R-6 — une clé du catalogue français est renommée (la source écr
+   fichier          : packages/i18n/messages/fr.json
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 93626 → 93627 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 739 :
+     -  "refusedGeneric": "Cette demande a été refusée."
+     +  "refuseGenerique": "Cette demande a été refusée."
+
+── cible 96 : X-1. ⛔ R-1 — le portillon est retiré de la garde du PRO : l'applicatio
+   fichier          : apps/pro/src/auth/require-pro.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 1 → 2   (hors sites d'ancre)   ⚠ DEJA PRESENT — une assertion naive serait VRAIE AVANT la mutation
+   taille           : 4998 → 4980 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 59 :
+     -  return <StaffGate>{children}</StaffGate>;
+     +  return <>{children}</>;
+
+── cible 97 : X-2. ⛔ ME-13 — l'enveloppeur ne signale plus le refus : la couche allu
+   fichier          : apps/pro/src/auth/auth-context.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 4831 → 4782 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 55 :
+     -  const api = useMemo(() => observeStaffRefusals(rawApi, () => refusalListeners.current.forEach((listener) => listener())), [rawApi]);
+     +  const api = useMemo(() => observeStaffRefusals(rawApi, () => undefined), [rawApi]);
+
+── cible 98 : X-3. ⛔ S-311 — l'application verrouillée n'est plus masquée NI inerte 
+   fichier          : apps/pro/src/staff/staff-gate.tsx
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 5063 → 5018 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 88 :
+     -  <div key={epoch} ref={conteneur} className="staff-app" style={{ display: open ? "contents" : "none" }} hidden={!open} inert={!open}>
+     +  <div key={epoch} ref={conteneur} className="staff-app" style={{ display: "contents" }}>
+
+── cible 99 : X-4. ⛔ S-309 — le vrai client du personnel est remplacé par un client 
+   fichier          : apps/pro/src/staff/staff-default-client.ts
+   genre            : substitution
+   ancre            : 1 → 0   (le harnais en attend NON DECLARE)
+   marqueur         : 0 → 1   (hors sites d'ancre)
+   taille           : 944 → 1012 octets
+   ✓ MUTATION POSEE — l'ancre disparait, le marqueur progresse, le contenu change
+   ligne 10 :
+     -  return createStaffClient(request);
+     +  return createStaffClient((async () => ({ enabled: false, member: null, knownMembers: [] })) as never);
+
+==============================================================================
+POSEES 99   ·   NON POSEES 0   ·   NON COUVERTES 0
+✓ TOUTES LES MUTATIONS SONT POSEES, ET TOUTES LES CIBLES ONT ETE REGARDEES

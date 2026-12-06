@@ -400,10 +400,10 @@ cible("M-8. ⛔ ME-17 — la boîte de dialogue n'est plus annoncée modale", DI
 
 # ── H — le MENU de compte (`pro-header.tsx`).
 cible("H-1. ⛔ P8 — couche active, le menu garde « Se déconnecter » (ni « Verrouiller » ni « Quitter ce poste »)", ENTETE,
-      'staff.phase === "active"', 'staff.phase === "jamais"',
+      'const sessionItems: AccountMenuItem[] =\n    staff.phase === "active"', 'const sessionItems: AccountMenuItem[] =\n    staff.phase === "jamais"',  # ⛔ rang 71 (D369) : ancre étendue, le site du menu seul
       {"menu": "cinq entrées : les trois d'hier, « Changer mon mot de passe », « Verrouiller », "})
 cible("H-2. ⛔ R-1, ME-7 — couche éteinte, le menu porte les entrées du personnel", ENTETE,
-      'staff.phase === "active"', "true",
+      'const sessionItems: AccountMenuItem[] =\n    staff.phase === "active"', 'const sessionItems: AccountMenuItem[] =\n    true',  # ⛔ rang 71 (D369) : ancre étendue, le site du menu seul
       {"menu": "trois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconn"})
 cible("H-3. ⛔ P8 — « Verrouiller » ne verrouille pas : il quitte le poste", ENTETE,
       "onSelect: () => void staff.lock() }", "onSelect: () => void staff.leave() }",
