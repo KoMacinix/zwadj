@@ -1,0 +1,8 @@
+D371 — tri de l'audit de secrets « b » (D298, D299), joué sur l'arbre FINAL des pièces. Sortie scellée : `docs/preuves/D371/audit-secrets-d371b.txt` (exit 1 = alertes).
+Procédure : `docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D371/audit-secrets-d371a.txt docs/preuves/D371/audit-secrets-d371b.txt` (calibrée à ses deux bras : 0 nouvelle contre elle-même, attendu 0 ; 2 nouvelles D298 contre D297, attendu 2). Résultat : **8 alertes absentes de la précédente** (« a ») : mot-de-passe 1, valeur-nommee-secrete 3, jeton 4 ; contextes 11 888 → 11 896.
+
+TRI — **les 8 sont lues au contexte** (lignes 26287 à 26301 de la sortie scellée) et aucune n'est une valeur réelle : **toutes les 8 sont sur `docs/preuves/D371/tri-audit-d371a.txt`**, le tri « a » qui RÉCITE les motifs qu'il a triés — « token= », « const SECRET = … » (le secret de test PUBLIÉ de la RFC 6238), « STAFF_PIN_HMAC_SECRET: z.string()… » (le nom d'une variable), « accessToken: await this.jwt.signAsync(payload) » (le nom d'une variable et un appel) et « password: account.password » (le nom d'une propriété). C'est l'écho d'une pièce déjà triée (la règle de D299 le dit : le tri se relit au contexte, il ne se recompte pas). **Aucune valeur de secret du projet.**
+Une neuvième ligne du contexte, `docs/preuves/front-client/FC-1/campagnes.txt:3`, accompagne ces lignes dans la sortie : c'est la pièce ancienne déjà triée en « a ».
+
+LE CONTRÔLE DÉDIÉ « 0 VALEUR RÉELLE SUR N FICHIERS » : non rejoué, pour la raison écrite dans `tri-audit-d371a.txt`.
+⚠ Pièces qui n'ont PAS été auditées par « b » : `tri-audit-d371b.txt` (ce fichier) et `controle-fin-de-lot.txt`, écrits après l'audit ; elles ne citent aucune valeur.
