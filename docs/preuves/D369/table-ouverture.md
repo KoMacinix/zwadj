@@ -366,3 +366,15 @@ docs/preuves/D369/outils/aucune-valeur-reelle.txt
 docs/preuves/D369/outils/passe-d277.py
 docs/preuves/D369/outils/controle-fin-de-lot.py
 ```
+
+
+**Extension 10** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Trois PIN tirés par l'API de test sur la base jetable `zwadj_test` sont dans une pièce déjà commitée** : `docs/preuves/D369/neutralisation/r58-int.txt` (commit `7fbbf68`, NON poussé), imprimés par la mesure `[int-emission]` de `neutralize-r58.py` sous mutation (« … expected '<PIN>' to be null ») — MESURÉ au tri de l'audit « b », contre la règle de cette table (« Aucun mot de passe temporaire ni aucun PIN n'entre dans une pièce ») ; `verser-pieces.py` (D361) masque les jetons et le nom d'utilisateur, pas les PIN. ⚠ Écart de plus, du même commit : la règle des portes plaçait l'audit « b » AVANT le commit des pièces des campagnes, et `7fbbf68` (20:58:45) l'a précédé (21:26:03). La pièce est **remplacée par sa version masquée** (précédent : D348, S-171) par un outil archivé, `masquer-pin-serveur.py` : une ligne d'en-tête dit ce qui a été masqué, par quoi, et l'empreinte d'avant. Son premier jeu a montré un défaut d'INSTRUMENT (il comptait comme un marqueur la description du format dans son propre en-tête, et il écrivait avant de vérifier) : la pièce a été remise octet pour octet depuis le commit, l'outil réparé et l'étape rejouée en entier (D298) ; la sortie du premier jeu est versée. ⚠ **L'historique de `7fbbf68` garde les trois valeurs** : le réécrire laisserait les pièces des portes citer un commit absent du dépôt (elles nomment `7fbbf68`, l'arbre où les six portes ont tourné), et le dépôt corrige à vue plutôt qu'il n'efface (D276). (b) **Le relevé des PIN dans les pièces**, `pin-dans-pieces.py` — les formes qui impriment un PIN, chaque valeur confrontée aux constantes et aux littéraux publics du dépôt, la même forme cherchée dans les pièces des autres lots — et sa sortie.
+
+```
+docs/preuves/D369/neutralisation/r58-int.txt
+docs/preuves/D369/outils/masquer-pin-serveur.py
+docs/preuves/D369/outils/masquer-pin-serveur.txt
+docs/preuves/D369/outils/masquer-pin-serveur-premier-jeu.txt
+docs/preuves/D369/outils/pin-dans-pieces.py
+docs/preuves/D369/outils/pin-dans-pieces.txt
+```
