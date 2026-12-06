@@ -2998,6 +2998,395 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 - **[R-1 à R-7] Décisions du relecteur (chat), déléguées par Ko** : méthode RENFORCÉE pour (A) et (B), les modes de défaillance écrits AVANT les rouges, aucune session B ni certification ; le rouge de (A) = le bras (a) de D361 relu contre `84bc3bc`, plus un test d'intégration ; le rouge de (B) en intégration ; R-3 : **UNE valeur ajoutée à `StaffSessionEndReason`, son nom proposé par la session avec son motif, aucune autre colonne, aucune donnée réécrite ; elle s'applique sur la base de Ko — le geste est écrit en tête de ses scénarios ; toute autre migration ou un contrat neuf = ARRÊT** ; (C) et (D) dans `apps/pro`, rouges d'abord, gardes au harnais, la carte qui le dit au même responsable (une phrase FR et AR), P-PIN MESURÉ sans être changé ; le serveur reste l'autorité, « K-16 puis /auth/logout » (S-303) gardé ; les e2e existantes vertes sans modification, parité FR/AR, les clés arabes neuves listées « à relire par un humain » ; R-7, hors lot (la liste de la consigne).
 - **[3, 4] La forme et la fin** : comme D368 ; `neutralisation/neutralize-r71.py` (périmètre sur la plage CLOSE) ; `lancer-touchees.py` sur le même arbre que les portes ; journaux masqués ; audits de secrets (D298) ; six portes après la dernière modification ; deux passes e2e vertes ; des doubles de serveur qui rendent un objet neuf à chaque lecture ; contrôle de fin de lot (D288, D328, `--first-parent`) ; push ; ordre des rangs « RANG 71 : CLOS » puis « RANG 72 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat proposé : la MFA et la relecture du rôle sur les routes ADMIN) ; les gestes de Ko dans `docs/preuves/D369/scenarios-ko.md` (en tête : la migration sur sa base) ; une session, un lot.
 
+⇒ **RANG 71 : CLOS SUR LE CODE (D369, 05/12/2026) — L36-3c, la fin de session côté serveur, et deux trous du verrou dans le Pro : lot de CODE, compteur POUR MÉMOIRE QUARANTE-NEUF → CINQUANTE (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** (A) **ME-15 est FERMÉE** : la déconnexion du compte de la salle ferme aussi la session du membre que le navigateur présente et efface son cookie (le bras (a) de D361, rejoué tel quel, échoue désormais) ; (B) la rotation du secret du PIN ferme toutes les sessions vivantes par **`PIN_SECRET_ROTATED`** — **une migration, une valeur** (`20261205100000_staff_session_pin_secret_rotated`) ; (C) la boîte « Changer mon mot de passe » du menu se ferme au verrou ; (D) le mot de passe temporaire ne survit pas au verrou, la carte le dit au même responsable. `apps/api`, la migration, `packages/types`, `apps/pro`, une clé FR et AR ; aucune ligne d'`apps/client`, de `packages/ui`, de `packages/api-client` ; aucun contrat d'API neuf. ⛔ **La migration n'est PAS sur la base de Ko : c'est son geste 0.** Pièces : `docs/preuves/D369/` ; section D369.
+
+⇒ **RANG 72 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé** (consigne du rang 71, § 4) : **la MFA et la relecture du rôle sur les routes ADMIN** (D-7, D-9 e3-c — elles BLOQUENT TOUT DÉPLOIEMENT) — **pas arbitré** : le rang 72 n'est **pas** nommé par la session. **Ce qui attend Ko avant** : **la migration du rang 71 sur sa base** (geste 0 de `docs/preuves/D369/scenarios-ko.md`), puis ses gestes de ce rang ; la ratification de S-393 à S-403 ; la question de ce rang (au changement OBLIGATOIRE du mot de passe, le PIN que K-18 vient de rendre disparaît si la session se termine ailleurs avant qu'il soit noté — mesuré, non changé : faut-il le garder affiché jusqu'à l'acquittement, comme après K-15 et K-14 ?) ; la phrase arabe neuve à faire relire ; le fournisseur des fonds de carte de production et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée**.
+
+⛔ **TABLE D'OUVERTURE DU RANG 71 (D369), recopiée à l'IDENTIQUE de `docs/preuves/D369/table-ouverture.md`** (premier commit du lot, `5bb6217`, SEUL ; extension 1 `25df842`, extension 2 `80e9ee1`, extension 3 `89ea9ac`, extension 4 `6fe3c38`, extension 5 `fd24811`, extension 6 `c0f7d05`, extension 7 `25c026b`, extension 8 `709e760`, extension 9 `b55dd7b`, extension 10 `68f4cee`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les dix extensions) :
+
+~~~~markdown
+# D369 — rang 71 — table d'ouverture
+
+Lot : **L36-3c, la fin de session côté serveur (ME-15, la rotation du secret), et deux trous du verrou dans le Pro (la boîte du menu, le mot de passe temporaire)**. (A) `POST /auth/logout` du compte de la salle ferme AUSSI la session du membre que ce navigateur présente et efface son cookie (ME-15, mesurée réelle en D361 ; `end_reason = LOGOUT` existe) ; (B) la rotation du secret (`staff:rotate-pins`) ferme toutes les sessions du personnel avec une valeur NEUVE de `end_reason` (Ko, D358 1 c et 1 d ; UNE migration, une valeur ajoutée, rien d'autre) ; (C) la boîte « Changer mon mot de passe » du MENU se ferme au verrou ; (D) le mot de passe temporaire d'un membre ne survit pas au verrou (effacé du DOM, et une phrase dit au même responsable revenu qu'il n'a pas été noté et qu'il faut réinitialiser). Lot de **CODE** : il compte (D283), compteur POUR MÉMOIRE **QUARANTE-NEUF → CINQUANTE**. Méthode **RENFORCÉE** pour (A) et (B) (chemin d'identité côté serveur, consigne R-1) : les modes de défaillance écrits AVANT les rouges ; ni session B, ni certification (pause, DR1).
+
+## A. Le départ
+
+- **SHA de départ** : `84bc3bc8579cac119c4b4b6374eeefd85d3d5e9c` (clôture de D368). `HEAD` = `origin/main` après `git fetch` (les deux sur ce SHA), arbre propre (`git status --porcelain` : 0 ligne), aucun stash (0), branche `main`.
+- **Numéro** : D369, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (lignes `^| D[0-9]+ |` : 323, dernier : D368). Compte sur le texte APLATI des quatre fichiers d'autorité (`ZWADJ_CONTINUITE.md`, `ZWADJ_BACKLOG.md`, `AGENTS.md`, `CLAUDE.md`), calibré sur les cas connus : `D368` rend `[179, 11, 11, 0]` et `D367` rend `[140, 8, 10, 0]` (le motif voit) ; `D369` rend `[0, 0, 0, 0]` ; `S-392` rend `[7, 0, 1, 0]` ; `S-393` rend `[0, 0, 0, 0]` ; `r71` et `R71` rendent `[0, 0, 0, 0]` ; caractères aplatis examinés : 5 547 051. **S-393** est le premier numéro de décision de la session.
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 70 CLOS SUR LE CODE (D368) ; compteur POUR MÉMOIRE QUARANTE-NEUF ; « RANG 71 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; `origin/main` = `84bc3bc` ; périmètre de D368 relu dans `git` (`a95519c..84bc3bc`, hors `docs/preuves/` : 22 fichiers — `apps/pro`, les deux catalogues, `e2e/specs/r70-gestion-membres.e2e.ts` AJOUTÉE, les harnais `r63`, `r69`, `r70`, les trois `.md` d'autorité ; aucune ligne d'`apps/api` ni de `packages/types`, `ui`, `api-client`, aucune migration ; aucune e2e existante modifiée) ; portes relues dans la section D368 (API 1 797, Pro 1 442, client 583, api-client 82, intégration 1 053, e2e 136 passés + 1 ignoré, deux passes) : **aucun écart**. Lus : `CLAUDE.md` et `AGENTS.md` (importés), la section D368, son état de clôture, l'ordre des rangs et le registre ; les arbitrages de D357 (1 c) et de D358 (1 c), la réponse de Ko à LA-13 (D359, 1 d) ; `docs/preuves/D358/cadrage.md` (§ 1.1, ME-15, § 5, § 6) ; `docs/preuves/D361/me15/` (lecture, `jouer-me15.py`, `me15-deconnexion.e2e.ts`) ; les entrées de backlog ME-15, L36-3c et LA-6 ; `apps/api/src/staff/staff-pin-rotation.ts`, `apps/api/prisma/rotate-staff-pins.ts`, le contrôleur, le service, le garde, les cookies, le port et l'adaptateur du personnel, `apps/api/src/auth/auth.controller.ts`, `auth.service.ts` (`logout`), `auth.module.ts`, `staff.module.ts` ; dans `apps/pro/src/staff/` : la section des membres, la boîte du mot de passe, l'écran du secret, la section « Équipe », le fournisseur, la logique pure, la garde ; `apps/pro/src/shell/pro-header.tsx` ; la sonde LA-6 de D368.
+- **Poste à l'ouverture** (05/12/2026, 09:10, heure du poste) : sur secteur (100 %), RAM libre 5 657 Mo, `chrome` 0, `headless_shell` 0, aucun processus `node`, Docker 29.9.3, `zwadj-db` « Up 6 days », Node v22.23.5, pnpm 10.34.4, Python 3.15.2, git 2.56.1. **Sur batterie : AUCUNE commande du lot** (consigne, § 0).
+- **Veille** : `docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1` rejoué tel quel (requête limitée à UN processus, aucun réglage d'alimentation modifié), permis aux conditions de S-338 ; à arrêter et vérifier arrêté à la fin.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 71 = L36-3c, (A), (B), (C), (D) ; **1 b** — S-382 à S-385 et S-387 à S-392 ratifiées par adoption, **S-386 remplacée par (D)** ; **1 c** — le motif de (D) pour Ko ; **1 d** — ce que Ko verra ; **R-1** méthode RENFORCÉE pour (A) et (B), les modes de défaillance avant les rouges ; **R-2** les rouges (le bras (a) de D361 LU contre `84bc3bc`, l'intégration) ; **R-3** la migration : UNE valeur, son nom proposé avec son motif, rien d'autre ; **R-4** (C) et (D) dans `apps/pro`, et la MESURE de P-PIN au verrou, sans rien changer ; **R-5** le serveur reste l'autorité, « K-16 puis `/auth/logout` » reste ; **R-6** les e2e existantes vertes sans modification, textes FR et AR ; **R-7** hors lot.
+- **Base de développement de Ko** : **aucune lecture, aucune écriture**. La migration s'y applique par **Ko lui-même** (geste en tête de ses scénarios, précédent NB-5 de D335). L'e2e travaille sur `zwadj_e2e`, `test:int` sur `zwadj_test` (et `zwadj_migration_test` pour la base non vide), jetables. **Aucun `.env` n'est lu ni modifié** (la génération du client Prisma reçoit une adresse jetable explicite).
+- **Ordre des commits de ce lot** (D328, D334 ; consigne, § 3) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (commitée AVANT toute passe), la lecture adverse, les modes de défaillance (R-1 : avant les rouges), l'audit de secrets « a » et son tri — **avant tout `.md` d'autorité** ; (3) **les tests du lot et les pièces de leurs rouges** (empreinte sha256 de chaque fichier de test joué), dont le bras (a) de D361 rejoué contre `84bc3bc` — AVANT le premier commit de code (D334, 5) ; (4) le code ; (5) le harnais `neutralize-r71.py` et les ancres reportées des harnais existants ; (6) les extensions, chacune en commit propre AVANT les fichiers qu'elle couvre ; (7) les pièces des campagnes et des portes ; (8) les gestes de Ko et les trois fichiers d'autorité, **les arbitrages de Ko en première écriture**, la table recopiée à l'identique ; (9) la sortie du contrôle de fin de lot ; push puis fetch, local = `origin/main`.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt (aucun) ; **toute autre migration, ou un contrat d'API neuf** ⇒ arrêt, rapport (R-3) ; **poste sur batterie ⇒ aucune commande du lot**.
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu : chacun se **mesure** et se rapporte avec ses chiffres.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le code du serveur — (A) la déconnexion du compte, (B) la rotation et la migration** :
+
+```
+apps/api/prisma/migrations/20261205100000_staff_session_pin_secret_rotated/migration.sql
+apps/api/prisma/schema.prisma
+packages/types/src/staff.ts
+apps/api/src/staff/staff-store.types.ts
+apps/api/src/staff/staff-store.prisma.ts
+apps/api/src/staff/staff-pin-rotation.ts
+apps/api/prisma/rotate-staff-pins.ts
+apps/api/src/config/env.ts
+apps/api/src/auth/account-logout.ts
+apps/api/src/auth/auth.controller.ts
+apps/api/src/auth/auth.module.ts
+```
+
+**Le code du Pro — (C) la boîte du menu, (D) le mot de passe temporaire** :
+
+```
+apps/pro/src/shell/pro-header.tsx
+apps/pro/src/staff/staff-members-section.tsx
+apps/pro/src/staff/staff-layer-state.ts
+apps/pro/src/staff/staff-layer-context.tsx
+packages/i18n/messages/fr.json
+packages/i18n/messages/ar.json
+```
+
+**Les tests du lot** (écrits AVANT le code ; leurs rouges versés avant le premier commit de code) — NEUFS :
+
+```
+apps/api/src/auth/account-logout.spec.ts
+apps/api/src/staff/staff-account-logout.spec.ts
+apps/api/test/int/staff-account-logout.int-spec.ts
+apps/pro/src/staff/staff-lock-secrets.test.tsx
+apps/pro/src/staff/staff-layer-unnoted.test.ts
+e2e/specs/r71-fin-de-session.e2e.ts
+```
+
+**Les tests EXISTANTS que le lot modifie**, chacun avec son motif (déclarés dès l'ouverture : ils affirment l'ancien comportement que la consigne change) :
+
+```
+apps/api/src/staff/staff-pin-rotation.spec.ts
+apps/api/src/staff/staff-source-guards.spec.ts
+apps/api/test/int/staff-pin-rotation.int-spec.ts
+apps/api/test/int/staff-schema.int-spec.ts
+apps/api/test/int/migration-non-empty.int-spec.ts
+apps/pro/src/staff/staff-members-section.test.tsx
+```
+
+- `staff-pin-rotation.spec.ts` et `staff-pin-rotation.int-spec.ts` : ils affirment que la rotation ne touche **aucune session** (D357, C-3) ; (B) le change.
+- `staff-source-guards.spec.ts` : sa garde « le module de rotation ne NOMME ni session ni appareil » (rang 59, R-2) devient « il ne nomme pas les appareils, et il ne termine les sessions que par la valeur neuve ».
+- `staff-schema.int-spec.ts` : il confronte l'énumération `StaffSessionEndReason` de la base à ses CINQ valeurs ; (B) en ajoute une.
+- `migration-non-empty.int-spec.ts` : son bloc `staff_layer` exige d'être la DERNIÈRE migration, son bloc L35-3 liste les migrations qui suivent D282 ; la migration du lot s'ajoute, et elle reçoit son propre bloc sur une base NON VIDE (D123).
+- `staff-members-section.test.tsx` : son test V-1 affirme S-386 (« le MÊME responsable retrouve le temporaire qu'il n'a pas noté ») ; la consigne remplace S-386 par (D).
+
+**Le harnais du lot** (D272) et les harnais EXISTANTS dont des ancres ou des titres sont périmés par ce lot (prédits à la lecture ; d'autres se déclareront par extension dès leur découverte) :
+
+```
+neutralisation/neutralize-r71.py
+neutralisation/neutralize-r59.py
+neutralisation/neutralize-r70.py
+```
+
+- `neutralize-r59.py` : ses cibles T-6, T-7 et T-10 ont pour ancres des lignes de `staff-pin-rotation.ts` que (B) réécrit (même défaut, même titre, ancre reportée) ; sa cible G-1 (« le module de rotation se met à NOMMER les sessions ») devient sans objet et se **réoriente par écrit** ; les titres des tests de la rotation qui changent sont reportés.
+- `neutralize-r70.py` : le titre de V-1 change avec (D).
+
+**Les pièces de preuve de ce lot** (`docs/preuves/D369/`, exemptées du compteur par D292) :
+
+```
+docs/preuves/D369/table-ouverture.md
+docs/preuves/D369/consigne.md
+docs/preuves/D369/regle-portes.md
+docs/preuves/D369/lecture-adverse/lecture-adverse.md
+docs/preuves/D369/modes-de-defaillance.md
+docs/preuves/D369/audit-secrets-d369a.txt
+docs/preuves/D369/tri-audit-d369a.txt
+docs/preuves/D369/rotation-secret-pin-ko.md
+docs/preuves/D369/scenarios-ko.md
+docs/preuves/D369/arabe-a-relire.md
+docs/preuves/D369/passe-d277.txt
+docs/preuves/D369/controle-fin-de-lot.txt
+```
+
+- `rotation-secret-pin-ko.md` : la procédure de rotation pour Ko, mise à jour pour (B) — la procédure de D357 (`docs/preuves/D357/rotation-secret-pin-ko.md`) est une pièce d'avant et n'est PAS retouchée ; le commentaire d'`env.ts` et l'en-tête du script renvoient à la nouvelle.
+
+**Les trois fichiers d'autorité** (écrits en dernier) :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+
+## C. Fichiers CONDITIONNELS — chacun avec sa condition (le rapport dit lesquels existent)
+
+- **Tout autre test ou spec EXISTANT** que le code rendrait faux (par exemple `apps/api/test/int/logout.int-spec.ts`, `apps/api/test/int/staff-login.int-spec.ts`, `apps/pro/src/staff/staff-layer-state.test.ts`, `apps/pro/src/staff/staff-session-menu.test.tsx`, `apps/pro/src/test-support/staff-doubles.ts`, les e2e `r61` à `r64` et `r70`) : **condition** — la correction est déclarée (empreinte avant / après, motif) et le chemin complet ajouté par une extension AVANT son commit. Attendu : aucun au-delà de la liste B ; **les e2e existantes restent vertes sans modification** (R-6), sinon c'est dit avec la raison.
+- **Un harnais EXISTANT désigné par `lancer-touchees.py`**, ou dont une ancre ou un titre est périmé par ce lot : **condition** — il est déclaré par son **chemin complet** dans une extension, **dès sa désignation ou sa découverte** (règle de Ko, rang 62, 1 b) et AVANT son commit, et rejoué EN ENTIER. **Prédiction** (la fonction de tri du lanceur appliquée à la liste des fichiers prévus, avant le code) : 18 campagnes sur 84 — `adm2`, `r33`, `r38`, `r39`, `r44`, `r56`, `r57`, `r58`, `r59`, `r61`, `r62`, `r63`, `r64`, `r65`, `r66`, `r67`, `r69`, `r70` — plus `r71`.
+- **`docs/preuves/D369/rouges/`**, **`docs/preuves/D369/mesures/`** (dont le bras (a) de D361 rejoué, la mesure de P-PIN au verrou, la dérive du schéma), **`docs/preuves/D369/construction/`**, **`docs/preuves/D369/neutralisation/`**, **`docs/preuves/D369/portes/`**, **`docs/preuves/D369/outils/`**, les audits de secrets et leurs tris au-delà du premier, **`docs/preuves/D369/corrections-tests-apres-rouges.txt`** : **condition** — ils existent quand la mesure qui les produit a eu lieu ; les noms exacts se relèvent à l'écriture et la table est étendue AVANT leur commit. Journaux **masqués** : les jetons par `docs/preuves/D355/neutralisation/masquer-jetons.py`, le nom d'utilisateur par `docs/preuves/D360/masquage/masquer-utilisateur.py`, rejoués tels quels (via `docs/preuves/D361/outils/verser-pieces.py`). ⛔ **Aucun mot de passe temporaire ni aucun PIN n'entre dans une pièce** : le tri des audits le dit explicitement.
+- **`docs/preuves/D369/intermittence/`** : **condition** — l'intermittence d'amorçage des tests d'intégration (D355) revient ; la trace complète de la première occurrence est versée.
+
+## D. Ce que cette table NE déclare PAS
+
+- **`apps/client/`, `packages/ui/`, `packages/api-client/`** ; **toute autre migration** ; **tout contrat d'API neuf** (R-3 : arrêt).
+- **La base de développement de Ko** (aucune lecture, aucune écriture : Ko applique la migration lui-même), tout fichier `.env`.
+- **R-7, hors lot** : la réactivation et le changement de rôle ; l'écran admin du recours ; la MFA et la relecture du rôle ADMIN ; le message « demande changée ailleurs » ; la liste des visites ; la phrase de « Ma salle » ; les couleurs de la légende ; `r62` (PIN = port) ; le nom d'utilisateur dans les sorties d'audit ; l'erreur du contrôle des mots de passe temporaires sur sa propre valeur d'essai (une ligne de backlog).
+- **L'écran du PIN d'un membre (P-PIN) au verrou** : MESURÉ et rapporté, **non modifié** (R-4).
+
+## Extensions de la table
+
+(Aucune à l'ouverture. Chaque extension s'ajoute ici, en commit propre, AVANT les fichiers qu'elle couvre.)
+
+**Extension 1** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Un test EXISTANT modifié** (§ C, première ligne : sa condition est tenue ici) : `apps/pro/src/staff/staff-layer-state.test.ts` — le test « ce n'est PAS un message : le refus ne laisse aucun texte d'erreur dans l'état » énumère les clés de l'état du portillon ; (D) en ajoute deux (`temporaryOnScreen`, `unnotedTemporary`, S-402), qui portent le NOM d'un membre, jamais un texte d'erreur ni un secret ; empreinte sha256 avant `c8d6077f7d1dec9303a61af30f625ae084144803a8fbf590dca83ec5648eae04`, après `2ab4cbfca9d84e833c414beb43083624b9c4efa1b8308599a289c9d105f71e79` (la modification appliquée à une copie, mesurée). (b) **Les pièces des rouges contre le code d'avant** (`84bc3bc`) : les deux scripts (jeu et lecture), les sept sorties MASQUÉES (une par famille), la sortie du lecteur, la lecture ; et **le bras (a) de D361 rejoué tel quel** (R-2), sa sortie masquée dans `mesures/`.
+
+```
+apps/pro/src/staff/staff-layer-state.test.ts
+docs/preuves/D369/rouges/jouer-rouges.py
+docs/preuves/D369/rouges/lire-rouges.py
+docs/preuves/D369/rouges/avant-api.txt
+docs/preuves/D369/rouges/avant-int.txt
+docs/preuves/D369/rouges/avant-pro.txt
+docs/preuves/D369/rouges/avant-existants-api.txt
+docs/preuves/D369/rouges/avant-existants-pro.txt
+docs/preuves/D369/rouges/avant-e2e.txt
+docs/preuves/D369/rouges/avant-e2e-existant.txt
+docs/preuves/D369/rouges/lecture-rouges.txt
+docs/preuves/D369/rouges/lecture-des-rouges.md
+docs/preuves/D369/mesures/me15-avant.txt
+```
+
+**Extension 2** (05/12/2026) — commitée SEULE, avant le fichier qu'elle couvre. **Le rejeu unique** de la famille « existants-pro » contre le code d'avant : à la première passe, un test NON modifié de `apps/pro/src/staff/staff-lock.test.tsx` a rougi (l'intermittence connue de ce fichier, règle des portes, § 2 — le code est celui de `84bc3bc`, inchangé) ; la règle donne UN rejeu, dit comme tel ; sa sortie masquée est versée à côté de la première, qui reste.
+
+```
+docs/preuves/D369/rouges/rejeu-existants-pro.txt
+```
+
+**Extension 3** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. **Deux tests du lot corrigés APRÈS leurs rouges**, vus en jouant les familles contre le code neuf (avant tout commit de code) : `apps/api/test/int/migration-non-empty.int-spec.ts` (le semis du bloc L36-3c : deux sessions avaient le même identifiant) et `apps/api/test/int/staff-pin-rotation.int-spec.ts` (l'enveloppe : la ligne de journal exigée sans le nombre de sessions) — deux fichiers DÉJÀ déclarés (liste B) ; la note avec les empreintes avant et après et le motif, leur rejeu contre le code d'avant et sa lecture. Et **M-15 après le code** (règle des portes, § 3, 1) : le bras (a) de D361 rejoué tel quel sur l'arbre du code.
+
+```
+docs/preuves/D369/corrections-tests-apres-rouges.txt
+docs/preuves/D369/rouges/corrige-int.txt
+docs/preuves/D369/rouges/lecture-rouges-corrige.txt
+docs/preuves/D369/mesures/me15-apres.txt
+```
+
+**Extension 4** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Un test EXISTANT que le code rend faux** (§ C, première ligne : sa condition est tenue ici), vu par la suite unitaire ENTIÈRE sur l'arbre du code avant son commit : `apps/api/src/common/staff-contract.spec.ts` — il énumère les raisons de fin du TYPE PARTAGÉ (cinq) ; la valeur neuve y entre (liste et titre) ; empreinte sha256 avant `8cad17b5f5d8cc84fe68178716ff7ac08a6e483279434a800785238bd9e1a500`, après `d5085a2555e25a14de5f1a7fdaf5c35fad6c2621e4f5c25c47c1baa1e066fb87` ; la table ne le nommait pas (relevé incomplet, dit dans la note). (b) Sa note, son rejeu contre le code d'avant et sa lecture. (c) **Une intermittence observée une fois** dans la même passe (`apps/pro/src/admin/session-switch.test.tsx`, fichier non touché) : son bloc d'échec, versé.
+
+```
+apps/api/src/common/staff-contract.spec.ts
+docs/preuves/D369/corrections-tests-apres-rouges-2.txt
+docs/preuves/D369/rouges/corrige2-api.txt
+docs/preuves/D369/rouges/lecture-rouges-corrige2.txt
+docs/preuves/D369/mesures/session-switch-une-fois.txt
+```
+
+**Extension 5** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Un test du lot corrigé APRÈS son rouge**, vu à la découverte du harnais, après le commit du code : D-7 de `apps/pro/src/staff/staff-lock-secrets.test.tsx` (déjà déclaré, liste B) lisait l'absence de la phrase pendant que l'écran du secret la masque — mesure confondue ; la note avec les empreintes avant et après et le motif, son rejeu contre le code d'avant et sa lecture. (b) **La construction du harnais `neutralisation/neutralize-r71.py`** (déclaré, liste B) : l'assembleur, l'en-tête, les cibles avant et après les titres, l'outil qui pose les titres, les deux découvertes masquées, et le pilote des campagnes.
+
+```
+docs/preuves/D369/corrections-tests-apres-rouges-3.txt
+docs/preuves/D369/rouges/corrige3-pro.txt
+docs/preuves/D369/rouges/lecture-rouges-corrige3.txt
+docs/preuves/D369/neutralisation/construction/assembler-r71.py
+docs/preuves/D369/neutralisation/construction/r71-entete.py
+docs/preuves/D369/neutralisation/construction/r71-cibles.avant-titres.py
+docs/preuves/D369/neutralisation/construction/r71-cibles.py
+docs/preuves/D369/neutralisation/construction/titres-r71.py
+docs/preuves/D369/neutralisation/construction/decouverte-1.txt
+docs/preuves/D369/neutralisation/construction/decouverte-2.txt
+docs/preuves/D369/neutralisation/construction/jouer-campagnes-r71.sh
+```
+
+**Extension 6** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Les campagnes DÉSIGNÉES** par `docs/preuves/D355/neutralisation/lancer-touchees.py 84bc3bc8579cac119c4b4b6374eeefd85d3d5e9c … --liste`, jouée sur le commit du harnais `7905ba0` : **19 sur 85, exactement la prédiction** (§ C) — déclarées ici par leur chemin complet dès leur désignation (règle de Ko, rang 62, 1 b) ; `neutralize-r59.py`, `neutralize-r70.py` et `neutralize-r71.py` le sont déjà (liste B). (b) **`neutralize-r59.py` reçoit le report** que le lot rend nécessaire, vu par `neutralisation/verifier-mutations.py` (3 mutations NON POSÉES sur 34 : T-6, T-7, T-10) et par la confrontation de ses titres aux tests (G-1 et T-9 périmés) : ancres reportées sur le code neuf, même défaut ; le titre de T-9 relevé ; **G-1 réorientée** (le module de rotation nomme désormais les sessions à bon droit : la faute possible devient « il nomme les APPAREILS »). (c) Les pièces : la désignation, les sorties du vérificateur pour les 19 harnais, le module du report.
+
+```
+neutralisation/neutralize-adm2.py
+neutralisation/neutralize-r33.py
+neutralisation/neutralize-r38.py
+neutralisation/neutralize-r39.py
+neutralisation/neutralize-r44.py
+neutralisation/neutralize-r56.py
+neutralisation/neutralize-r57.py
+neutralisation/neutralize-r58.py
+neutralisation/neutralize-r61.py
+neutralisation/neutralize-r62.py
+neutralisation/neutralize-r63.py
+neutralisation/neutralize-r64.py
+neutralisation/neutralize-r65.py
+neutralisation/neutralize-r66.py
+neutralisation/neutralize-r67.py
+neutralisation/neutralize-r69.py
+docs/preuves/D369/neutralisation/designation.txt
+docs/preuves/D369/neutralisation/verifier-mutations-avant-report.txt
+docs/preuves/D369/neutralisation/verifier-mutations-apres-report.txt
+docs/preuves/D369/neutralisation/construction/reporter-r59.py
+```
+
+**Extension 7** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. **Les mesures sans verdict de porte** (règle des portes, § 3), jouées sur l'arbre du code : la sonde P-PIN (R-4) telle qu'elle a tourné et sa sortie — et, parce qu'un DÉFAUT D'INSTRUMENT a été trouvé à son premier jeu (D298 : réparé, rejoué entièrement, écrit avec la sortie qui l'a montré), la sonde du premier jeu et sa sortie ; la sonde de la dérive du schéma (base jetable créée VIDE) et sa sortie ; la lecture des trois mesures (M-15, P-PIN, dérive).
+
+```
+docs/preuves/D369/mesures/sonde-ppin.test.tsx
+docs/preuves/D369/mesures/sonde-ppin.txt
+docs/preuves/D369/mesures/sonde-ppin-premier-jeu.test.tsx
+docs/preuves/D369/mesures/sonde-ppin-premier-jeu.txt
+docs/preuves/D369/mesures/sonde-derive.py
+docs/preuves/D369/mesures/derive-schema.txt
+docs/preuves/D369/mesures/lecture-mesures.md
+```
+
+
+**Extension 8** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Les pièces de la série des 19 campagnes** jouées sur `4a95d71` (de 16:34 à 20:22, sur secteur) : l'index, les 19 sorties, les empreintes des 85 harnais avant et après (identiques), la désignation relue, et les 77 journaux de `r71` — toutes MASQUÉES. (b) **`neutralize-r61.py` reçoit un report** : le code du lot a DOUBLÉ l'ancre `staff.phase === "active"` de H-1 et H-2 (`pro-header.tsx`, la ligne `sessionActive`) ; le harnais a refusé de jouer (« ancre ×2 », code 2, 0 s) ; ⚠ `verifier-mutations.py` ne l'avait pas signalé. L'ancre est étendue au seul site du menu, même défaut, même titre ; le module du report, la vérification de `r61` après lui, et sa REPRISE (jouée seule, en entier) : son index, sa sortie, les empreintes des harnais avant et après la reprise.
+
+```
+docs/preuves/D369/neutralisation/_index.txt
+docs/preuves/D369/neutralisation/empreintes-harnais-avant.txt
+docs/preuves/D369/neutralisation/empreintes-harnais-apres.txt
+docs/preuves/D369/neutralisation/designation-relue.txt
+docs/preuves/D369/neutralisation/adm2-e2e.txt
+docs/preuves/D369/neutralisation/r33-int.txt
+docs/preuves/D369/neutralisation/r38.txt
+docs/preuves/D369/neutralisation/r39-int.txt
+docs/preuves/D369/neutralisation/r44-int.txt
+docs/preuves/D369/neutralisation/r56-int.txt
+docs/preuves/D369/neutralisation/r57-int.txt
+docs/preuves/D369/neutralisation/r58-int.txt
+docs/preuves/D369/neutralisation/r59-int.txt
+docs/preuves/D369/neutralisation/r61-e2e.txt
+docs/preuves/D369/neutralisation/r62-e2e.txt
+docs/preuves/D369/neutralisation/r63-e2e.txt
+docs/preuves/D369/neutralisation/r64-e2e.txt
+docs/preuves/D369/neutralisation/r65-e2e.txt
+docs/preuves/D369/neutralisation/r66-e2e.txt
+docs/preuves/D369/neutralisation/r67-e2e.txt
+docs/preuves/D369/neutralisation/r69-e2e.txt
+docs/preuves/D369/neutralisation/r70-e2e.txt
+docs/preuves/D369/neutralisation/r71-e2e.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-1-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-10-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-10-magasin.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-11-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-11-magasin.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-12-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-12-magasin.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-13-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-13-magasin.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-14-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-15-magasin.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-2-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-3-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-4-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-5-logout-pur.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-6-logout-pur.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-7-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-7-logout-pur.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-8-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-8-logout-pur.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-9-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/A-9-magasin.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-1-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-1-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-10-int-migration.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-10-int-schema.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-11-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-12-sources.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-2-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-2-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-2-sources.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-3-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-3-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-4-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-4-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-5-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-5-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-6-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-6-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-7-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-7-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-8-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-8-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-9-int-schema.txt
+docs/preuves/D369/neutralisation/r71-journaux/B-9-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/C-1-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/C-2-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-1-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-10-unnoted.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-11-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-12-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-2-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-3-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-4-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-5-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-6-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-7-unnoted.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-7-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-8-unnoted.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-8-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-9-unnoted.txt
+docs/preuves/D369/neutralisation/r71-journaux/D-9-verrou.txt
+docs/preuves/D369/neutralisation/r71-journaux/X-1-e2e-r71.txt
+docs/preuves/D369/neutralisation/r71-journaux/X-2-e2e-r71.txt
+docs/preuves/D369/neutralisation/r71-journaux/X-3-e2e-r71.txt
+docs/preuves/D369/neutralisation/r71-journaux/X-4-e2e-r71.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-e2e-r71.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-int-logout.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-int-migration.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-int-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-int-schema.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-logout-pur.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-magasin.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-rotation.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-sources.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-unnoted.txt
+docs/preuves/D369/neutralisation/r71-journaux/prevol-verrou.txt
+docs/preuves/D369/neutralisation/construction/reporter-r61.py
+docs/preuves/D369/neutralisation/verifier-mutations-r61-apres-report.txt
+docs/preuves/D369/neutralisation/reprise-r61/_index.txt
+docs/preuves/D369/neutralisation/reprise-r61/r61-e2e.txt
+docs/preuves/D369/neutralisation/reprise-r61/empreintes-harnais-avant.txt
+docs/preuves/D369/neutralisation/reprise-r61/empreintes-harnais-apres.txt
+```
+
+
+**Extension 9** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Un second report dans `neutralize-r61.py`** : à la reprise de `r61`, **98 sur 99, H-4 MUETTE** par sa seule mesure du navigateur — depuis (A), `/auth/logout` termine lui-même la session du membre par `LOGOUT`, et sauter K-16 ne change plus rien que E-1 voie : la mutation y est ÉQUIVALENTE ; la mesure est RETIRÉE par écrit (D325), la mesure unitaire de H-4 reste et mord. C'est la mesure de R-5 (« K-16 d'abord », redondant pour la sécurité, gardé). Le module du report et la SECONDE reprise de `r61`, jouée seule, en entier. (b) **La clôture** : le pilote des portes (copie de celui de D368), les pièces des six portes et de la seconde passe e2e, l'audit de secrets « b » et son tri, le contrôle « aucun mot de passe temporaire » (copie de l'outil de D368) et sa sortie, le contrôle « 0 valeur réelle » (D299) et sa sortie, les scripts de la passe D277 et du contrôle de fin de lot.
+
+```
+docs/preuves/D369/neutralisation/construction/reporter-r61-h4.py
+docs/preuves/D369/neutralisation/reprise-r61-2/_index.txt
+docs/preuves/D369/neutralisation/reprise-r61-2/r61-e2e.txt
+docs/preuves/D369/neutralisation/reprise-r61-2/empreintes-harnais-avant.txt
+docs/preuves/D369/neutralisation/reprise-r61-2/empreintes-harnais-apres.txt
+docs/preuves/D369/neutralisation/construction/jouer-portes-r71.sh
+docs/preuves/D369/portes/_index.txt
+docs/preuves/D369/portes/typecheck.txt
+docs/preuves/D369/portes/lint.txt
+docs/preuves/D369/portes/test.txt
+docs/preuves/D369/portes/build.txt
+docs/preuves/D369/portes/test-int.txt
+docs/preuves/D369/portes/test-e2e.txt
+docs/preuves/D369/portes/etat-machine-pendant.txt
+docs/preuves/D369/portes/FIN.txt
+docs/preuves/D369/portes/_index-seconde.txt
+docs/preuves/D369/portes/etat-machine-seconde.txt
+docs/preuves/D369/portes/test-e2e-seconde.txt
+docs/preuves/D369/audit-secrets-d369b.txt
+docs/preuves/D369/tri-audit-d369b.txt
+docs/preuves/D369/outils/chercher-temporaires.py
+docs/preuves/D369/outils/chercher-temporaires.txt
+docs/preuves/D369/outils/aucune-valeur-reelle.txt
+docs/preuves/D369/outils/passe-d277.py
+docs/preuves/D369/outils/controle-fin-de-lot.py
+```
+
+
+**Extension 10** (05/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre. (a) **Trois PIN tirés par l'API de test sur la base jetable `zwadj_test` sont dans une pièce déjà commitée** : `docs/preuves/D369/neutralisation/r58-int.txt` (commit `7fbbf68`, NON poussé), imprimés par la mesure `[int-emission]` de `neutralize-r58.py` sous mutation (« … expected '<PIN>' to be null ») — MESURÉ au tri de l'audit « b », contre la règle de cette table (« Aucun mot de passe temporaire ni aucun PIN n'entre dans une pièce ») ; `verser-pieces.py` (D361) masque les jetons et le nom d'utilisateur, pas les PIN. ⚠ Écart de plus, du même commit : la règle des portes plaçait l'audit « b » AVANT le commit des pièces des campagnes, et `7fbbf68` (20:58:45) l'a précédé (21:26:03). La pièce est **remplacée par sa version masquée** (précédent : D348, S-171) par un outil archivé, `masquer-pin-serveur.py` : une ligne d'en-tête dit ce qui a été masqué, par quoi, et l'empreinte d'avant. Son premier jeu a montré un défaut d'INSTRUMENT (il comptait comme un marqueur la description du format dans son propre en-tête, et il écrivait avant de vérifier) : la pièce a été remise octet pour octet depuis le commit, l'outil réparé et l'étape rejouée en entier (D298) ; la sortie du premier jeu est versée. ⚠ **L'historique de `7fbbf68` garde les trois valeurs** : le réécrire laisserait les pièces des portes citer un commit absent du dépôt (elles nomment `7fbbf68`, l'arbre où les six portes ont tourné), et le dépôt corrige à vue plutôt qu'il n'efface (D276). (b) **Le relevé des PIN dans les pièces**, `pin-dans-pieces.py` — les formes qui impriment un PIN, chaque valeur confrontée aux constantes et aux littéraux publics du dépôt, la même forme cherchée dans les pièces des autres lots — et sa sortie.
+
+```
+docs/preuves/D369/neutralisation/r58-int.txt
+docs/preuves/D369/outils/masquer-pin-serveur.py
+docs/preuves/D369/outils/masquer-pin-serveur.txt
+docs/preuves/D369/outils/masquer-pin-serveur-premier-jeu.txt
+docs/preuves/D369/outils/pin-dans-pieces.py
+docs/preuves/D369/outils/pin-dans-pieces.txt
+```
+~~~~
+
 ⛔ **TABLE D'OUVERTURE DU RANG 70 (D368), recopiée à l'IDENTIQUE de `docs/preuves/D368/table-ouverture.md`** (premier commit du lot, `c484b8e`, SEUL ; extension 1 `1f8cb24`, extension 2 `4df30df`, extension 3 `fd8bf51`, extension 4 `a52bf47`, extension 5 `45c2cf6`, chacune en commit propre AVANT les fichiers qu'elle couvre ; **la copie ci-dessous est celle de la CLÔTURE** — elle porte les cinq extensions) :
 
 ~~~~markdown
@@ -8003,7 +8392,31 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 70 · `[CODE]` **L36-4e, la gestion des membres : le Manager crée, réinitialise et désactive ses employés** ⛔ **CLOS SUR LE CODE LE 05/12/2026 (D368)** *(ouvert le 04/12/2026 : la table d'ouverture seule, la lecture adverse avant l'autorité, les tests et leurs rouges, puis le code)*
+## PROCHAIN LOT — rang 71 · `[CODE]` **L36-3c, la fin de session côté serveur (ME-15, la rotation du secret) ; et deux trous du verrou dans le Pro (la boîte du menu, le mot de passe temporaire)** ⛔ **CLOS SUR LE CODE LE 05/12/2026 (D369)** *(ouvert le 05/12/2026 : la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes de défaillance avant l'autorité, les tests et leurs rouges, puis le code)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 71 (D369, 05/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : ME-15 EST FERMÉE** — se déconnecter du compte de la salle ferme aussi la session du membre ; **la rotation du secret du PIN ferme toutes les sessions** ; au verrou, la boîte du menu se ferme et un mot de passe temporaire non noté disparaît (la carte le dit au même responsable). ⛔ **Ce lot porte UNE MIGRATION, qui n'est PAS sur la base de Ko : c'est son geste 0.** Le lot n'a ni lu ni écrit la base de développement, ni un `.env`. ⛔ La MFA et la relecture du rôle en base bloquent toujours tout déploiement.
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **71 : CLOS SUR LE CODE** — L36-3c et deux trous du verrou ; `apps/api`, **une migration** (une valeur d'énumération), `packages/types`, `apps/pro`, une clé FR et AR ; **aucune ligne d'`apps/client`, `packages/ui`, `packages/api-client`, aucun contrat d'API neuf** | ordre des rangs |
+| rang suivant | **« RANG 72 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **la MFA et la relecture du rôle sur les routes ADMIN** — **pas arbitré** | ordre des rangs |
+| numéros | **D369 est au registre** ; dernier numéro attribué : **D369** ; décisions de la session : **S-393 à S-403**, à ratifier. Un numéro se prend en LISANT le registre | registre |
+| compteur | POUR MÉMOIRE **CINQUANTE** (QUARANTE-NEUF + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| ce que le lot livre | (A) la déconnexion du compte ferme la session du membre présentée et efface son cookie ; (B) la rotation ferme toutes les sessions vivantes par `PIN_SECRET_ROTATED` ; (C) la boîte du menu se ferme au verrou ; (D) le temporaire effacé au verrou, la phrase « non noté » au même responsable | section D369 |
+| ce que le lot NE livre PAS | P-PIN au changement obligatoire (mesuré, non changé) ; la réactivation et le changement de rôle ; l'écran admin du recours ; le message « demande changée ailleurs » ; la liste des visites ; la MFA et la relecture du rôle | section D369, § 7 |
+| portes | typecheck 0 · lint 0 · test 0 (api 100 / 1 812, pro 90 / 1 464, client 47 / 583, api-client 9 / 82) · build 0 · test:int 0 (68 / 1 074) · test:e2e 0 (140 passés + 1 ignoré) ; **deux passes e2e vertes de suite** ; sur `7fbbf68`, sur secteur | `docs/preuves/D369/portes/` |
+| campagnes | `neutralize-r71.py --int --e2e` **45 sur 45 mordues**, 0 muette, 0 non mesurée ; les 19 campagnes touchées (sur 85) toutes mordues : `r70` 45, `r69` 13, `r62` 69, `r63` 31, `r64` 72, `r65` 57, `r66` 27, `r67` 28, `adm2` 84, `r33` 95, `r38` 46, `r39` 51, `r44` 236, `r56` 117, `r57` 56, `r58` 106, `r59` 34 (après report), `r61` 99 (après deux reports et deux reprises) ; les 85 empreintes de harnais identiques avant et après | `docs/preuves/D369/neutralisation/` |
+| rouges | 56 `AssertionError` et 4 morsures du navigateur, un module pur à la collecte, **avant le code** ; le bras (a) de D361 PASSE avant (la fenêtre de ME-15) et ÉCHOUE après ; trois corrections de tests, rejouées contre le code d'avant | `docs/preuves/D369/rouges/`, `mesures/` |
+| décisions prises seule | **S-393 à S-403**, à ratifier | section D369, § 4 |
+| écritures sur la machine de Ko | **aucune** ; le poste tenu éveillé par une requête limitée à un processus (S-338), arrêtée et vérifiée arrêtée | section D369, § 5 |
+| gestes de Ko | **0. la migration du rang 71 sur sa base** ; puis « Quitter ce poste » et la reconnexion, le temporaire non noté, la boîte du menu au verrou ; la rotation (lecture seule) | `docs/preuves/D369/scenarios-ko.md` |
+| ce qui RESTE | (1) le rang 72, à cadrer ; (2) **la migration sur la base de Ko** ; (3) la ratification de S-393 à S-403 et la question de ce rang ; (4) les clés arabes à relire, dont une neuve ; (5) la montée de Node 22 ; (6) ⛔ le fournisseur des fonds de carte et la relecture juridique : BLOQUENT LE LANCEMENT ; (7) ⛔ **la MFA et la relecture du rôle en base : BLOQUENT TOUT DÉPLOIEMENT** ; (8) les entrées de backlog neuves (« Reports du 05/12/2026 — rang 71 »), dont **les PIN de la base jetable que chaque rejeu de `r58` verse dans ses pièces** (trois sont entrés dans une pièce de ce lot : masqués à HEAD, l'historique de `7fbbf68` les garde, S-403) | backlog |
+
+## ~~PROCHAIN LOT — rang 70~~ ⛔ *(D369 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 71 » juste au-dessus ; le bloc du rang 70 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **L36-4e, la gestion des membres : le Manager crée, réinitialise et désactive ses employés** ⛔ **CLOS SUR LE CODE LE 05/12/2026 (D368)** *(ouvert le 04/12/2026 : la table d'ouverture seule, la lecture adverse avant l'autorité, les tests et leurs rouges, puis le code)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 70 (D368, 05/12/2026) — À LIRE EN PREMIER
 
@@ -12522,6 +12935,80 @@ reflété en arabe. V-b · il efface les réponses. **Nouveau devis (Q)** — Q-
 vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du serveur. F-b · elle s'ouvre sur un échec. F-c · elle ne
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
+
+## Session du 05/12/2026 — D369 · rang 71 CLOS SUR LE CODE, lot de CODE : L36-3c, la fin de session côté serveur (ME-15, la rotation du secret) ; et deux trous du verrou dans le Pro
+
+⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Tous les chiffres sont ceux des pièces versées : `docs/preuves/D369/`.
+
+### 1. Ce que le lot livre
+
+`apps/api` (le contrôleur de la déconnexion, un module pur, le magasin du personnel, le module de rotation et son enveloppe), **UNE migration** (une valeur d'énumération), `packages/types` (la valeur dans le type partagé), `apps/pro` (l'en-tête, le portillon, la carte des membres) et les catalogues FR et AR (une clé) ; **aucune ligne d'`apps/client`, de `packages/ui`, de `packages/api-client`, aucune autre migration, aucun contrat d'API neuf** (contrôle de périmètre du harnais, sur la plage close `84bc3bc..3aa4790`).
+
+- **(A) ME-15 FERMÉE.** `POST /auth/logout` ferme aussi la session du MEMBRE que le navigateur présente (`zwadj_ss`), par son haché, et efface son cookie ; fin `LOGOUT` seulement si la session est VIVANTE (S-395) ; la MÊME ligne `staff.logout` que K-16, l'acteur étant le compte de la salle lu en base (S-393), dans la même transaction ; l'ordre et les échecs dans un module pur (`account-logout.ts` : le membre d'abord, le jeton ensuite, les cookies toujours, la première erreur relancée — S-394) ; le cookie du membre effacé seulement s'il est présenté (S-396) ; le port étroit `STAFF_ACCOUNT_LOGOUT` fourni par `AuthModule` avec la classe d'adaptateur existante (S-397).
+- **(B) LA ROTATION FERME LES SESSIONS.** `staff:rotate-pins` termine, dans la transaction de l'effacement, toutes les sessions VIVANTES par **`PIN_SECRET_ROTATED`** (S-398 : la seule rotation de secret du dépôt est celle du PIN, comme `PIN_LOCKED`) — une valeur EN QUEUE de `StaffSessionEndReason`, migration `20261205100000_staff_session_pin_secret_rotated` (une ligne, aucune donnée réécrite) ; le `--dry-run` compte les sessions aux mêmes conditions ; la ligne `staff.pin_rotate` porte `liveSessions` (S-400) ; aucun appareil révoqué (S-399) ; la procédure de Ko est réécrite (`docs/preuves/D369/rotation-secret-pin-ko.md`, celle de D357 est périmée sur les sessions).
+- **(C) LA BOÎTE DU MENU** « Changer mon mot de passe » se ferme au verrou (par l'état ET au rendu), comme les boîtes de S-387 ; un PIN neuf qu'elle montrait part avec elle (S-401).
+- **(D) LE MOT DE PASSE TEMPORAIRE NE SURVIT PAS AU VERROU** (S-386 remplacée) : effacé dès que l'application se couvre ; le portillon garde le NOM du membre et le responsable (S-402) ; au retour du même responsable, la carte DIT « Le mot de passe temporaire de « … » n'a pas été noté avant le verrouillage : il n'est plus affiché. Réinitialisez le mot de passe de ce membre pour en recevoir un nouveau. » (`staff.ui.members.secretLost`, FR et AR) ; un autre membre l'efface ; la phrase part au geste suivant confirmé.
+
+### 2. La lecture adverse et les modes de défaillance (avant tout `.md` d'autorité et avant le code, commit `3fb9065`)
+
+`lecture-adverse/lecture-adverse.md`, **LA-1 à LA-30** ; `modes-de-defaillance.md` (R-1 : méthode RENFORCÉE pour (A) et (B)) : MD-A1 à MD-A17, MD-B1 à MD-B17, MD-C1 à MD-C5, MD-D1 à MD-D11, et les décisions S-393 à S-402.
+
+### 3. Ce qui est MESURÉ
+
+- **Les rouges, AVANT le code** (`rouges/`, commit `64cff16`) : **56 `AssertionError`** — api 15 (le magasin 4 sur 4, la rotation 10, la garde de source 1 ; le module pur tombé à la collecte, ce n'est PAS une morsure), intégration 22 (la déconnexion 9 sur 14, la rotation 7, la migration 5, le schéma 1), Pro 19 (la marque 11 sur 11, le verrou 7 sur 11, l'état 1) — et **4 morsures du navigateur** (`r71` 4 sur 4 : deux web-first expirées, deux assertions `expect(` attendu et reçu lus) ; les tests existants verts (api 58, Pro 137 au rejeu unique — un rouge de `staff-lock.test.tsx`, l'intermittence connue, sur le code d'avant —, e2e `r61`, `r62`, `r63`, `r70` 14 sur 14). **Le bras (a) de D361, rejoué TEL QUEL : il PASSE** — la fenêtre de ME-15 est là. **Trois prédictions contredites**, écrites (`rouges/lecture-des-rouges.md`) : C-3 vert avant (le « Verrouiller » volontaire fermait déjà la boîte) ; deux blocs re-pointés de `migration-non-empty` rouges avant par construction ; MD-A2 (cookie mal formé) et MD-A9 rouges avant (l'effacement d'un cookie présenté est neuf, S-396). Le lecteur des rouges a reçu deux bras AVANT de servir (une assertion Playwright qui porte un message ; l'attendu et le reçu en diff).
+- **Trois corrections de mes tests**, chacune déclarée par une extension, avec ses empreintes avant et après et son motif, et REJOUÉE contre le code d'avant : (1) le semis du bloc L36-3c (deux sessions de même identifiant) et la ligne de journal de l'enveloppe (une assertion oubliée, qui PASSAIT contre le code d'avant) — 22 `AssertionError`, les mêmes comptes ; (2) un test EXISTANT que le code rend faux, `staff-contract.spec.ts` (l'énumération du type partagé), vu par la suite entière — 1 `AssertionError` ; (3) D-7, une MESURE CONFONDUE vue à la découverte du harnais (la phrase lue pendant que l'écran du secret la masquait) — 19 `AssertionError`, les mêmes comptes. Pour rejouer contre le code d'avant, les 17 fichiers du code ont été retirés puis remis, **17 sur 17 identiques octet pour octet, trois fois**.
+- **Avec le code** : les familles du lot vertes (api 67, Pro 111, Pro existants 137, intégration 83 après les corrections, api existants 58) ; `typecheck` et `lint` verts ; e2e `r71` 4 sur 4 et les e2e existantes 14 sur 14 ; **M-15 après le code : le bras (a) ÉCHOUE** (web-first expiré : l'application ne s'ouvre plus au nom du Manager), le témoin (b) passe (`mesures/me15-apres.txt`).
+- **La campagne du lot** : `neutralize-r71.py --int --e2e` **45 sur 45 mordues**, 0 muette, 0 non mesurée, toutes lues en `AssertionError` ou en assertion du navigateur ; titres relevés à deux découvertes ; 45 mutations sur 45 se prouvent posées ; le contrôle de périmètre sur la plage close `84bc3bc..3aa4790`. Trois cibles ajustées après la première découverte (D-12 : l'écran seul ; B-9 et B-10 : sans l'intégration de la rotation, qui y tombait en ERREUR Prisma).
+- **Les campagnes touchées** : **19 sur 85** désignées par `lancer-touchees.py` sur le commit du harnais — exactement la prédiction — et relues à la fin : 19 sur 85. Jouées en série sur `4a95d71` (16:34 → 20:22, sur secteur, 0 échantillon sur batterie), **les 85 empreintes de harnais identiques avant et après** : `r71` 45/45, `r70` 45/45, `r69` 13/13, `r62` 69/69, `r63` 31/31, `r64` 72/72, `r65` 57/57, `r66` 27/27, `r67` 28/28, `adm2` 84/84, `r33` 95/95, `r38` 46/46, `r39` 51/51, `r44` 236/236, `r56` 117/117, `r57` 56/56, `r58` 106/106, `r59` 34/34 (après le report : T-6, T-7, T-10 ancres, T-9 titre, G-1 réorientée) ; **`r61` s'est arrêtée au départ** (code 2 : le code du lot avait DOUBLÉ l'ancre de H-1 et H-2 — et `verifier-mutations.py` ne l'avait pas vu), ancre reportée, **reprise : 98 sur 99, H-4 muette par sa mesure du navigateur** (depuis (A), sauter K-16 ne change plus rien que E-1 voie : la mesure de R-5) — mesure retirée par écrit (D325), **seconde reprise : 99 sur 99**.
+- **Les mesures sans verdict** (`mesures/lecture-mesures.md`) : P-PIN au verrou (après K-15 et K-14 le PIN reste, au changement obligatoire il disparaît — prédiction contredite —, dans la boîte du menu il part ; un défaut d'instrument au premier jeu de la sonde, réparé, rejoué, écrit) ; la dérive du schéma sur une base jetable créée vide (11 lignes de diff, **0** sur l'énumération ; les trois différences connues et permanentes).
+- **Les six portes** (pilote de D340, non modifié, sur `7fbbf68`, sur secteur, 0 échantillon sur batterie sur 34) : typecheck 0 (19 s) · lint 0 (13 s) · test 0 (114 s : api-client 9 / 82, api 100 / 1 812, client 47 / 583, pro 90 / 1 464) · build 0 (26 s) · test:int 0 (465 s ; 68 / 1 074) · test:e2e 0 (382 s ; 140 passés + 1 ignoré) ; **seconde passe e2e verte** (357 s ; 140 + 1). **Toutes les prédictions de la règle des portes tiennent.**
+- **Audits de secrets** (D298) : « a » (avant le code) 0 alerte nouvelle ; « b » (les pièces des campagnes et des portes) 558 alertes nouvelles, toutes lues au contexte (451 adresses de vérification déjà masquées, des titres de test, des fragments de code des harnais, des constantes de test, l'adresse de la base jetable) : 0 valeur réelle (`tri-audit-d369b.txt`) — ⛔ **mais ce tri a TROUVÉ trois PIN tirés par l'API de test sur la base jetable dans une pièce déjà commitée** (`neutralisation/r58-int.txt`, `7fbbf68`, commité AVANT l'audit « b ») : masqués à HEAD avant toute poussée (extension 10 `68f4cee`, masquage `050996d`), gardés par l'historique de `7fbbf68` (S-403 ; § 8). **Contrôle « 0 valeur réelle » (D299)** : 480 valeurs réelles de 13 journaux bruts cherchées dans 423 fichiers : **0 porteur**. **Contrôle « aucun mot de passe temporaire »** : 0 tiré par un serveur ; 4 valeurs de la forme dans la campagne `r56` — des sorties de tests unitaires (octets FIXES, ou `Math.random` sous la mutation T-7), versées aussi par D354 (précédent) — et la constante d'essai de l'outil (R-7). **Relevé des PIN** (`outils/pin-dans-pieces.py`, neuf : les formes qui impriment un PIN, chaque valeur confrontée aux constantes et littéraux publics du dépôt) : après le masquage, **0 PIN de serveur dans une pièce de D369** ; 12 valeurs sur 13 égales à une constante ou un littéral public, la 13ᵉ la sortie du module pur muté par la cible P-1 de `r58` depuis le tirage fixe du test ; **la même forme dans 11 pièces de 8 lots déjà poussés, 33 occurrences**.
+- **Une intermittence observée UNE fois** : `apps/pro/src/admin/session-switch.test.tsx` dans `pnpm test` avant le commit du code ; ni seul (5 sur 5), ni dans deux suites Pro, ni aux portes.
+
+### 4. Décisions prises SEULE par la session (S-393 à S-403) — à ratifier ; aucune n'est une parole de Ko
+
+- **S-393 — la déconnexion du compte écrit la MÊME ligne `staff.logout` que K-16**, l'acteur étant le compte de la salle du membre, lu en base. *Pour Ko :* une seule action dans le journal pour « le membre est sorti », d'où qu'il sorte.
+- **S-394 — si une fermeture échoue, la déconnexion répond 500, mais les cookies sont effacés quand même** ; la session du membre d'abord, le jeton ensuite, les deux tentés. *Pour Ko :* le navigateur sort toujours ; l'erreur se voit.
+- **S-395 — seule une session VIVANTE est terminée** (par la déconnexion comme par la rotation) ; une session déjà morte que personne n'a touchée garde `ended_at` nul. *Pour Ko :* le journal ne dit jamais « LOGOUT » d'une session expirée.
+- **S-396 — le cookie du membre n'est effacé que s'il est présenté.** *Pour Ko :* rien ne change pour un compte client ou une salle sans équipe.
+- **S-397 — un port étroit, fourni par le module de l'authentification avec la classe existante du personnel.** *Pour Ko :* rien à l'écran ; le SQL des sessions reste dans un seul fichier.
+- **S-398 — la valeur neuve s'appelle `PIN_SECRET_ROTATED`.** *Pour Ko :* c'est le nom qui apparaîtra dans la base pour une session fermée par la rotation.
+- **S-399 — la rotation ne révoque aucun appareil.** *Pour Ko :* chaque poste reconnaît encore ses membres ; ils se reconnectent une fois par leur mot de passe.
+- **S-400 — la ligne de la rotation porte aussi le nombre de sessions fermées, et « rien à faire » exige zéro PIN ET zéro session.** *Pour Ko :* une rotation sur un poste sans PIN mais avec des sessions ouvertes les ferme et le dit.
+- **S-401 — la boîte du menu se ferme au verrou même si elle affiche un PIN neuf.** *Pour Ko :* ce PIN est perdu s'il n'était pas noté (comme dans la carte des membres).
+- **S-402 — la marque « non noté » est un NOM et un identifiant, jamais le secret ; elle part au geste suivant confirmé ou quand un autre membre prend le poste.** *Pour Ko :* la phrase n'apparaît qu'au responsable qui regardait le mot de passe.
+- **S-403 — trois PIN de la base jetable, trouvés dans une pièce déjà commitée mais pas encore poussée, sont masqués par un commit NEUF, sans réécrire `7fbbf68`.** *Pour Ko :* rien à faire ; ces trois valeurs (des PIN de membres fictifs d'une base détruite à chaque passe, qui n'ouvrent rien) restent dans l'historique public de ce commit, comme 33 autres dans les pièces de huit lots déjà poussés ; réécrire ce commit aurait laissé les pièces des portes citer un commit absent du dépôt.
+
+### 5. Ce que le lot a écrit sur la machine de Ko (règle de D337)
+
+**La base de développement : aucune lecture, aucune écriture.** ⛔ **La migration du lot N'Y EST PAS appliquée : c'est le geste 0 de Ko** (`docs/preuves/D369/scenarios-ko.md`). Aucun `.env` lu ni modifié (le client Prisma régénéré avec une adresse jetable passée explicitement et `DOTENV_CONFIG_PATH` sur un fichier vide). L'e2e sur `zwadj_e2e`, `test:int` sur `zwadj_test`, la dérive du schéma sur `zwadj_d369_derive` (créée vide, supprimée ; la liste des bases du serveur identique avant et après) — toutes jetables. `packages/types/dist/` reconstruit (une construction, comme `pnpm build`). Pour rejouer les tests corrigés contre le code d'avant, les fichiers de code du lot ont été retirés puis remis (17 sur 17 identiques octet pour octet, trois fois) ; la sonde P-PIN a été copiée dans `apps/pro/src/staff/` le temps de deux jeux puis retirée (arbre propre vérifié). **Le poste a été tenu éveillé** (S-338) par la requête LIMITÉE À UN PROCESSUS de `docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1` : posée à 09:27:59, expirée à 15:27:59 (sa durée de six heures), reposée à 15:28, arrêtée et reposée à 16:34 avant les campagnes, reposée à 20:59 avant les portes et l'audit « b », arrêtée à la fin des mesures et vérifiée arrêtée à 22:56:02 (0 processus ; `powercfg /requests` exige des droits d'administrateur et n'a pas été lu).
+
+### 6. Les gestes de Ko
+
+`docs/preuves/D369/scenarios-ko.md` : **0. appliquer la migration du rang 71 sur sa base** (l'API arrêtée), puis relancer par `pnpm dev` à la racine (qui construit les types partagés) ; 1. « Quitter ce poste » puis se reconnecter au même compte : l'écran redemande le membre ; 2. créer un membre, « Verrouiller » sans noter le temporaire, revenir : la phrase « non noté », puis réinitialiser ; 3. la boîte du menu ouverte au verrou : elle n'est plus là ; 4. la rotation (lecture seule : `rotation-secret-pin-ko.md`). Et la phrase arabe à faire relire (`arabe-a-relire.md`).
+
+### 7. Ce qui n'est PAS tenu — écrit pour ne pas se lire comme tenu
+
+(1) **la migration n'est pas sur la base de Ko** (son geste) ; (2) **le script de rotation et l'API lisent `@zwadj/types` compilé** : sans construction après ce lot, la rotation est refusée par la `CHECK` de cohérence, sans rien écrire (mesuré) ; (3) **P-PIN, mesuré et non changé** (R-4) : après K-15 et K-14, un PIN rendu reste affiché quand la session se termine ailleurs ; **au changement obligatoire, il disparaît** (perdu s'il n'était pas noté) ; (4) une session déjà morte que personne n'a touchée garde `ended_at` nul ; (5) quitter la page pendant que le temporaire est affiché le perd toujours, sans phrase (MD-D7, inchangé) ; (6) la phrase arabe neuve n'est relue par personne ; (7) ni réactivation ni changement de rôle, l'écran admin du recours, le message « demande changée ailleurs », la liste des visites, la phrase de « Ma salle », les couleurs de la légende, `r62` (R-7, hors lot) ; (8) **une intermittence observée UNE fois** (`apps/pro/src/admin/session-switch.test.tsx`), non élucidée ; (9) **l'historique de `7fbbf68` garde trois PIN de la base jetable** (masqués à HEAD, S-403), la même forme est dans 11 pièces de 8 lots déjà poussés, et **chaque rejeu de `r58` en reversera trois** tant que le versement ne masque pas les PIN (backlog) ; (10) ⛔ **la MFA et la relecture du rôle en base sur les routes ADMIN bloquent toujours tout déploiement** (D321) ; le fournisseur des fonds de carte et la relecture juridique bloquent le lancement.
+
+### 8. Écarts de cette session, écrits
+
+- **Mes tests corrigés APRÈS leurs rouges, trois fois** (le semis du bloc L36-3c et la ligne de journal de l'enveloppe ; puis un test existant oublié au relevé, `staff-contract.spec.ts` ; puis D-7, une mesure confondue vue à la découverte du harnais) : chaque fois déclarés par une extension, empreintes avant et après, rejoués contre le code d'avant ; les rouges d'origine, antérieurs au code, restent valides.
+- **Un test EXISTANT que la table ne nommait pas** (`staff-contract.spec.ts`) : le relevé avait cherché l'énumération de la BASE, pas celle du TYPE PARTAGÉ — relevé incomplet, déclaré (extension 4).
+- **Les prédictions des reports de harnais** : la table prévoyait `r59` (vrai) et `r70` (faux : aucun report) ; **`r61` en a demandé deux**, non prévus — une ancre DOUBLÉE par le code du lot (H-1, H-2) et une mesure devenue équivalente (H-4, la mesure de R-5) — chacun déclaré, reporté, la campagne rejouée en entier.
+- **`neutralisation/verifier-mutations.py` ne refuse pas une ancre présente deux fois** (il lisait « 2 → 0 » et déclarait la mutation posée) : c'est le contrôle d'arbre du harnais `r61` qui a mordu, au départ de sa campagne, sans rien muter. Au backlog.
+- **Une remise en état par `git stash` réécrit en CRLF les fichiers LF** (`core.autocrlf`) : mesuré ; les rejeux « contre le code d'avant » ont été vérifiés par empreinte (17 sur 17, trois fois), et le troisième s'est fait sans `git` (octets sauvegardés puis remis).
+- **Cinq défauts d'instrument, tous réparés avant de servir** : le lecteur des rouges a reçu deux bras (une assertion Playwright à message ; l'attendu et le reçu en diff) ; la sonde P-PIN lisait l'état du portillon au mauvais endroit au premier jeu (D298 : réparée, rejouée entièrement, écrite avec sa sortie) ; à la clôture, l'extracteur de session du tri « b » ignorait les codes ANSI des journaux du navigateur (il rendait 77 sur 451, D275) ; l'outil de masquage des PIN comptait comme un marqueur la description de son format et écrivait avant de vérifier (premier jeu versé, pièce remise octet pour octet, rejoué, D298) ; le relevé des PIN se trouvait lui-même et prenait l'année d'une date ISO pour un PIN (corrigé avant sa sortie versée).
+- ⛔ **TROIS PIN DE LA BASE JETABLE SONT ENTRÉS DANS UNE PIÈCE, ET LES PIÈCES DES CAMPAGNES ONT ÉTÉ COMMITÉES AVANT L'AUDIT « b »** : `7fbbf68` (20:58:45) a précédé l'audit (21:26:03), contre la règle des portes ; il portait `neutralisation/r58-int.txt`, où la mesure `[int-emission]` de `r58` imprime sous mutation le PIN que l'API de test vient de tirer (« … expected '<PIN>' to be null »), contre la règle de la table d'ouverture (« aucun PIN n'entre dans une pièce »). `verser-pieces.py` (D361) masque les jetons et le nom d'utilisateur, pas les PIN ; le contrôle ciblé des pièces ne les cherche pas — c'est par lui seul que `7fbbf68` avait été vérifié. **Trouvé au tri de l'audit « b »** par un relevé neuf ; la pièce **remplacée par sa version masquée** (extension 10 `68f4cee`, masquage `050996d` ; précédent D348) ; **l'historique de `7fbbf68` garde les trois valeurs** (S-403). Ce sont des PIN de membres fictifs d'une base détruite à chaque passe, qui n'ouvrent rien ; la même forme est dans 11 pièces de 8 lots déjà poussés (33) — backlog.
+- **Mon tri « b » corrigé avant la poussée** (`e39bcfa`) : il disait « aléa FIXE » des quatre valeurs de `r56` ; T-7 en tire une par `Math.random` (dans le processus du test, sans serveur).
+- **Deux séquences d'échappement consommées par une couche de la commande** (`\r` devenu un retour chariot, `\b` un retour arrière) dans deux outils de session générés par un script en ligne — exactement le piège de D289 et D295 ; vus par la syntaxe et par un balayage des caractères de contrôle AVANT usage, réparés par codes d'octets ; la passe D277 « avant » rejouée avec l'outil réparé.
+- **Le contrôle « 0 valeur réelle » (D299) abandonne si on lui nomme un journal sans valeur** : 13 journaux sans valeur (les consoles des campagnes) ont été écartés, nommés ; 13 journaux à valeurs contrôlés.
+- **La sortie des audits recopie le nom d'utilisateur du poste** sur 68 lignes tirées de pièces anciennes (même écart qu'à D360 → D368 ; hors lot, R-7).
+- **La requête d'éveil a expiré une fois** (sa durée de six heures, à 15:27:59, pendant une inactivité de la session de 10:28 à 15:28, aucune commande lancée) ; reposée trois fois, un seul processus chaque fois, arrêtée et vérifiée arrêtée à la fin.
+
+### 9. Phrases périmées par ce lot (annotées, pas réécrites — la passe D277 dans les deux sens : `docs/preuves/D369/passe-d277.txt`)
+
+**Sens 1, ce que le lot rend FAUX** : « RANG 71 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; « S-382 à S-392, à ratifier » ; « ME-15 est RÉELLE … non corrigée » (invariant de D361) ; « la boîte « Changer mon mot de passe » du MENU reste au-dessus de l'écran de verrouillage » et « ME-15 (L36-3c) … bloquent toujours tout déploiement » (invariant de D368, pour ME-15 seulement) ; « Le script ne révoque AUCUNE session » et « une session déjà ouverte survit à la rotation » (invariant de D357) ; le bloc « PROCHAIN LOT — rang 70 » (barré par son titre) ; la ligne D368 du registre (S-382 à S-392) ; les entrées de backlog ME-15 (D361), L36-3c (deux, D358), S-287 (D357) et la boîte du menu (D368). **Sens 2, ce que le lot rend PERMIS** : la rotation du secret sur une base qui a la migration (le geste 0 de Ko d'abord) ; « L36-3c avant toute mise en production du personnel » est TENU (la MFA et la relecture du rôle restent avant tout déploiement) ; la MFA et la relecture du rôle ADMIN, candidates du rang 72, pas arbitrées. ⚠ **Laissées telles quelles, avec leur motif** : les consignes adoptées ; les copies des tables d'ouverture ; les lignes de la chaîne d'AGENTS.md antérieures à D369 (la chaîne est datée, la ligne D369 dit ce qui est périmé, dont « sans migration » de D358) ; les blocs d'état des rangs barrés par leur titre ; les sections datées D357 à D368 et les pièces d'avant ; les entrées de liste « annotées » des reports antérieurs, datées. **La passe « avant » a été REJOUÉE** avec l'outil réparé (deux séquences d'échappement consommées par une couche de commande), et avec **un motif ajouté** au tri de l'audit « b » (« aucun PIN dans une pièce ») : **0 dans les quatre fichiers d'autorité** — la promesse ne vivait que dans la table d'ouverture et la règle des portes, dont le tri « b » rend compte.
 
 ## Session des 04 et 05/12/2026 — D368 · rang 70 CLOS SUR LE CODE, lot de CODE : L36-4e, la gestion des membres
 
@@ -34375,4 +34862,5 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D365 | A | D365 — rang 67 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 67 — « BLOQUER LE 13 » NE FERME QUE LES CRÉNEAUX QUI COMMENCENT LE 13 (la règle du jour, dans le serveur, sans migration) », verbatim : `docs/preuves/D365/consigne.md`) et **CLOS SUR LE CODE le 04/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-CINQ → QUARANTE-SIX ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **un blocage de journées entières (00:00 → 00:00, heure d'Alger) ferme ce qui COMMENCE ces jours-là, un blocage à des heures garde le recouvrement ; UN helper (`blockCloses`) pour le calendrier, la pose d'un blocage et l'acceptation, qui jugent tous les candidats ; le panneau du jour du Pro ne liste plus la journée du lendemain ; les blocages déjà en base réinterprétés ; la garantie entre deux réservations inchangée** ; **aucune migration, aucune ligne de `packages/api-client`, de `packages/types`, de `packages/ui`, d'`apps/client`, aucun contrat d'API neuf** ; méthode renforcée sous la pause : modes de défaillance puis rouges avant le code (`a78f135` avant `cdaf846`) ; S-357 à S-361 ratifiées par adoption ; décisions de la session **S-362 à S-368**, à ratifier ; `neutralize-r67.py` **28 sur 28 mordues**, 0 muette, 0 non mesurée, dont 4 dans le vrai navigateur ; 6 campagnes sur 81 touchées, toutes mordues (`neutralize-r65.py` : son contrôle de périmètre borné à la plage du rang 65) ; six portes à 0 dès la première passe (api 97 / 1 787, pro 84 / 1 361, client 47 / 583, intégration 66 / 1 037, e2e 129 passés + 1 ignoré, deux passes vertes de suite) ; écart : la découverte du harnais a tourné sur batterie (elle ne rend aucun verdict) | `ZWADJ_CONTINUITE.md`, section D365 ⛔ *(D366 : S-362 à S-368 sont RATIFIÉES ; la question de ce rang est RÉPONDUE et le rang 68 est clos. Annoté, pas réécrit.)* |
 | D366 | A | D366 — rang 68 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 68 — « ACCEPTER » JUGE LA MÊME HEURE QUE L'ÉCRAN DANS UNE SALLE « UNE RÉSERVATION PAR JOUR » ; ET LES CAMPAGNES r61 À r64, r66, r67 REDEVIENNENT JOUABLES », verbatim : `docs/preuves/D366/consigne.md`) et **CLOS SUR LE CODE le 04/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-SIX → QUARANTE-SEPT ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans une salle « une réservation par jour », « Accepter » et la pose d'un blocage jugent les heures courantes du créneau demandé, jamais la journée stockée** (`judgedWindow`) ; les contrôles de périmètre de six harnais bornés à la plage close de leur lot ; aucune migration, aucun contrat neuf, bornes stockées et `EXCLUDE` inchangés (M7 : 409 `BOOKING_SLOT_TAKEN`) ; S-369 à S-374 à ratifier ⛔ *(D367 : RATIFIÉES ; la question de ce rang est RÉPONDUE : OUI, et le rang 69 est clos. Annoté, pas réécrit.)* ; portes à 0 dès la première passe (api 98 / 1 797, pro 84 / 1 361, client 47 / 583, intégration 67 / 1 053, e2e 131 passés + 1 ignoré, deux passes vertes de suite) ; `neutralize-r68.py` 18 sur 18 ; les six campagnes de R-6 toutes mordues ; écarts : spec e2e corrigée après ses rouges (le message du refus s'efface, LD-13), premier lancement du harnais arrêté avant toute mesure (corrigé, rejoué en entier) | `ZWADJ_CONTINUITE.md`, section D366 |
 | D367 | A | D367 — rang 69 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 69 — UN « ACCEPTER » REFUSÉ GARDE SON MESSAGE À L'ÉCRAN (LD-13) », verbatim : `docs/preuves/D367/consigne.md`) et **CLOS SUR LE CODE le 04/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-SEPT → QUARANTE-HUIT ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans la liste des demandes du Pro, l'échec d'un geste (accepter, refuser, annuler) reste sous la demande après la relecture, jusqu'au geste suivant sur elle ou jusqu'à ce qu'elle quitte la liste ; le refus de capacité de D362 garde son bandeau** ; `apps/pro` seul, aucun texte neuf, aucune migration, aucun contrat neuf ; méthode normale : rouges avant le code (`adc012c` avant `33683d0`), puis tests durcis (le même objet liste rendu à chaque lecture) et rejoués rouges ; S-369 à S-374 ratifiées par adoption ; décisions de la session **S-375 à S-381**, à ratifier ⛔ *(D368 : RATIFIÉES ; la question de ce rang est RÉPONDUE : NON pour l'instant. Annoté, pas réécrit.)* ; `neutralize-r69.py` 13 sur 13 mordues, dont 2 dans le vrai navigateur ; `r64` 72/72, `r26` 4/4, `r42` 28/28 ; les six portes à 0 dès la première passe (pro 85 / 1 379, intégration 67 / 1 053, e2e 133 passés + 1 ignoré, deux passes vertes de suite) | `ZWADJ_CONTINUITE.md`, section D367 |
-| D368 | A | D368 — rang 70 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 70 — L36-4e, LA GESTION DES MEMBRES (P9) : LE MANAGER CRÉE, RÉINITIALISE ET DÉSACTIVE SES EMPLOYÉS », verbatim : `docs/preuves/D368/consigne.md`) et **CLOS SUR LE CODE le 05/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-HUIT → QUARANTE-NEUF ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans la page Compte, le Manager liste ses membres, en crée (mot de passe temporaire montré une fois, avec son échéance), réinitialise et désactive derrière une boîte, change son mot de passe depuis sa ligne ; un échec de geste reste près de la ligne (helper commun)** ; `apps/pro` et 26 clés FR et AR, aucune ligne d'`apps/api` ni de `packages/types`, `ui`, `api-client`, aucune migration, aucun contrat neuf ; méthode normale, la règle du secret en garde de sécurité : rouges avant le code (`5db8165` avant `608c08f`), deux corrections de tests rejouées rouges ; S-375 à S-381 ratifiées par adoption ; décisions de la session **S-382 à S-392**, à ratifier ; `neutralize-r70.py` 45 sur 45 mordues ; 16 campagnes sur 84 touchées, toutes mordues ; les six portes à 0 dès la première passe (api 98 / 1 797, pro 88 / 1 442, client 47 / 583, api-client 9 / 82, intégration 67 / 1 053, e2e 136 passés + 1 ignoré, deux passes vertes de suite) ; LA-6 (la boîte du menu sous le verrou) mesurée, non corrigée ; ME-15 reste ouverte et bloque tout déploiement | `ZWADJ_CONTINUITE.md`, section D368 |
+| D368 | A | D368 — rang 70 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 70 — L36-4e, LA GESTION DES MEMBRES (P9) : LE MANAGER CRÉE, RÉINITIALISE ET DÉSACTIVE SES EMPLOYÉS », verbatim : `docs/preuves/D368/consigne.md`) et **CLOS SUR LE CODE le 05/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-HUIT → QUARANTE-NEUF ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **dans la page Compte, le Manager liste ses membres, en crée (mot de passe temporaire montré une fois, avec son échéance), réinitialise et désactive derrière une boîte, change son mot de passe depuis sa ligne ; un échec de geste reste près de la ligne (helper commun)** ; `apps/pro` et 26 clés FR et AR, aucune ligne d'`apps/api` ni de `packages/types`, `ui`, `api-client`, aucune migration, aucun contrat neuf ; méthode normale, la règle du secret en garde de sécurité : rouges avant le code (`5db8165` avant `608c08f`), deux corrections de tests rejouées rouges ; S-375 à S-381 ratifiées par adoption ; décisions de la session **S-382 à S-392**, à ratifier ; `neutralize-r70.py` 45 sur 45 mordues ; 16 campagnes sur 84 touchées, toutes mordues ; les six portes à 0 dès la première passe (api 98 / 1 797, pro 88 / 1 442, client 47 / 583, api-client 9 / 82, intégration 67 / 1 053, e2e 136 passés + 1 ignoré, deux passes vertes de suite) ; LA-6 (la boîte du menu sous le verrou) mesurée, non corrigée ; ME-15 reste ouverte et bloque tout déploiement ⛔ *(D369 : S-382 à S-385 et S-387 à S-392 RATIFIÉES par adoption, S-386 REMPLACÉE ; LA-6 et ME-15 CORRIGÉES au rang 71. Annoté, pas réécrit.)* | `ZWADJ_CONTINUITE.md`, section D368 |
+| D369 | A | D369 — rang 71 ARBITRÉ PAR KO (adoption, tel quel, de la consigne du relecteur « RANG 71 — L36-3c, LA FIN DE SESSION CÔTÉ SERVEUR (ME-15, LA ROTATION DU SECRET) ; ET DEUX TROUS DU VERROU DANS LE PRO (LA BOÎTE DU MENU, LE MOT DE PASSE TEMPORAIRE) », verbatim : `docs/preuves/D369/consigne.md`) et **CLOS SUR LE CODE le 05/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE QUARANTE-NEUF → CINQUANTE ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **(A) `/auth/logout` ferme la session du membre présentée et efface son cookie — ME-15 FERMÉE ; (B) la rotation du secret ferme toutes les sessions vivantes par `PIN_SECRET_ROTATED`, une migration d'une valeur ; (C) la boîte du menu se ferme au verrou ; (D) le temporaire ne survit pas au verrou, la carte le dit au même responsable** ; `apps/api`, la migration, `packages/types`, `apps/pro`, une clé FR et AR ; aucune ligne d'`apps/client`, `packages/ui`, `packages/api-client`, aucun contrat neuf ; méthode RENFORCÉE pour (A) et (B) : modes de défaillance avant les rouges, rouges avant le code (`64cff16` avant `3aa4790`), trois corrections de tests rejouées contre le code d'avant ; S-382 à S-385 et S-387 à S-392 ratifiées par adoption, S-386 remplacée ; décisions de la session **S-393 à S-403**, à ratifier ; ⚠ trois PIN de la base jetable entrés dans une pièce (`7fbbf68`, commité avant l'audit « b ») : masqués à HEAD, gardés par l'historique (S-403) ; `neutralize-r71.py` 45 sur 45 mordues ; 19 campagnes sur 85 touchées, toutes mordues (`r59`, `r61` après report) ; les six portes à 0 dès la première passe (api 100 / 1 812, pro 90 / 1 464, client 47 / 583, api-client 9 / 82, intégration 68 / 1 074, e2e 140 passés + 1 ignoré, deux passes vertes de suite) ; la migration n'est PAS sur la base de Ko (son geste 0) ; P-PIN au changement obligatoire mesuré, non changé | `ZWADJ_CONTINUITE.md`, section D369 |
