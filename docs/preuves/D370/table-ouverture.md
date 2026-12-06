@@ -128,3 +128,10 @@ docs/preuves/D370/tri-audit-d370a.txt
 apps/api/src/auth/auth.module.ts
 docs/preuves/D370/corrections-tests-apres-rouges.txt
 ```
+
+**Extension 5** (06/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre : **la construction du harnais** `neutralisation/neutralize-r72.py` (déjà déclaré, § B) : l'assembleur (copie de l'infrastructure calibrée de `neutralize-r69.py`, jamais promu en instrument, D291) et les titres relevés par la découverte (`R72_DECOUVERTE=1`, deux passes : la première a abandonné sur la cible S-2 dont la mutation contenait son ancre deux fois, corrigée ; la seconde, filtrée sur S-/X-). Les titres sont un littéral du harnais :
+
+```
+docs/preuves/D370/neutralisation/construction/assembler-r72.py
+docs/preuves/D370/neutralisation/construction/titres.json
+```
