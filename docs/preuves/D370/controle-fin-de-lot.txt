@@ -1,0 +1,25 @@
+D370 — contrôle de fin de lot. SHA de départ d65569f ; HEAD examiné d89bb71.
+commits du lot (--first-parent, ordre chronologique) : 20 ; fusions parmi eux : 0
+[1] premier commit 64bd77c : fichiers ['docs/preuves/D370/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 110 ; chemins complets déclarés par la table (extensions comprises) : 112 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « apps/api/src/auth/invente.ts » déclaré ? False (attendu False) ; bras positif : « apps/api/src/auth/roles.guard.ts » déclaré ? True (attendu True)
+[2 bis] déclarés et ABSENTS du diff : 2 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · apps/api/src/app.module.ts
+      · docs/preuves/D370/controle-fin-de-lot.txt
+[3] lecture adverse versée au commit 278be36 (rang 2) ; premiers commits des trois .md d'autorité : ['d7f9546', '089fce5', '089fce5'] (rangs [15, 18, 18]) ; la PREMIÈRE écriture d'autorité (d7f9546) ne porte que ZWADJ_CONTINUITE.md : True -> ✓
+[4] pièces des rouges (api, int, existants-api, e2e, e2e-existant) aux commits ['4066d8d'] (rang max 6) ; premier commit de code 8bed76d (rang 9), 4 fichier(s) de code ; commits de code ['8bed76d'] -> ✓
+[4 bis] 7 pièces de rouge ; empreintes lues : 37 ; conformes au fichier du commit qui les verse (octets ou forme CRLF) : 36 ; écarts : [] (attendu []) ; écart DÉCLARÉ par la note : [('avant-corrige-api.txt', 'apps/api/src/auth/admin-routes-source-guard.spec.ts')] -> ✓
+[4 ter] correction après rouges (avant-corrige-int.txt) : commit 9cb0804 (rang 8), après l'extension 4 da975a1 (rang 7) ; tests portés : 3 sur 3 ; la note dans le même commit : True -> ✓
+[5] extension 1 : 2 fichier(s) dont 2 neuf(s), commit de l'extension 574b6f4 (rang 3, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 9 ; commités : 1 -> ✓
+[5] extension 2 : 12 fichier(s) dont 12 neuf(s), commit de l'extension d35802c (rang 4, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 6 ; commités : 12 -> ✓
+[5] extension 3 : 1 fichier(s) dont 1 neuf(s), commit de l'extension 0f65911 (rang 5, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 6 ; commités : 1 -> ✓
+[5] extension 4 : 2 fichier(s) dont 2 neuf(s), commit de l'extension da975a1 (rang 7, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 8 ; commités : 2 -> ✓
+[5] extension 5 : 2 fichier(s) dont 2 neuf(s), commit de l'extension 8f465b5 (rang 10, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 11 ; commités : 2 -> ✓
+[5] extension 6 : 70 fichier(s) dont 70 neuf(s), commit de l'extension c86a2cd (rang 12, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 13 ; commités : 70 -> ✓
+[5] extension 7 : 3 fichier(s) dont 3 neuf(s), commit de l'extension e41d7fe (rang 16, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 17 ; commités : 3 -> ✓
+    extensions lues : 7 (attendu 7) -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] le périmètre (aucune ligne d'apps/client, apps/pro, packages/, apps/api/prisma, aucune migration ; dans apps/api/src seul auth/) : 110 fichiers examinés, 0 interdits (attendu 0) [] ; calibration 2 bras ✓
+[8] .gitattributes touché par le lot : False (attendu False)
+[9] tests et specs e2e EXISTANTS modifiés ou supprimés : 1 ['apps/api/src/auth/roles.guard.spec.ts'] (attendu exactement ['apps/api/src/auth/roles.guard.spec.ts']) ; neufs : ['apps/api/src/auth/admin-access.spec.ts', 'apps/api/src/auth/admin-routes-source-guard.spec.ts', 'apps/api/test/int/admin-live-role.int-spec.ts', 'e2e/specs/r72-admin-retrograde.e2e.ts']
+VERDICT : ✓ toutes les conditions tenues
