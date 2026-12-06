@@ -3,6 +3,7 @@
 (`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
 BRUT (gardé HORS dépôt) : 45533 octets, sha256 7274b87f4525e8b65ea904fd0e46a6bbe271a340cb0e17d4e311240013946fa1. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
 Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+⛔ D369, À LA CLÔTURE (tri de l'audit « b ») : 3 PIN tiré(s) par l'API de test sur la base jetable `zwadj_test` — 3 valeur(s) distincte(s), imprimée(s) par la mesure `[int-emission]` de `neutralize-r58.py` sous mutation (« … expected '<PIN>' to be null ») — masqué(s) APRÈS le versement par `<PIN masqué #N (4 chiffres)>` (outil : `docs/preuves/D369/outils/masquer-pin-serveur.py`, aux lignes de sortie [179, 187, 319] comptées AVANT cette ligne). La pièce d'avant (commit 7fbbf68) : 46618 octets, sha256 885bf08787a39d191773956a42f2b932665363c9a8cd233b792699505c7fc1b9 ; le brut, hors dépôt, les garde.
 ═══ DÉBUT DE LA SORTIE ═══
 empreinte du harnais (sha256) : d51376cc6d63edddf6e404cfdb7dd608a9eac128ccb597f05aab184e604dd625  (neutralize-r58.py)
 empreinte du harnais (sha256) : d51376cc6d63edddf6e404cfdb7dd608a9eac128ccb597f05aab184e604dd625  (neutralize-r58.py)
@@ -176,7 +177,7 @@ cibles : 106 déclarées · 106 jouées · 0 non jouée(s) (sans --int) · 20 me
 ✓ S-13. ⛔ K-15 — la connexion rend le PIN même quand le magasin n'en a PAS installé de neuf (un PIN montré qui n'est pas celui qui est stocké)
    ancre 1→0 · marqueur 1→2 · genre substitution
    [service] code 1 · passés 62 · en échec 2 · AssertionError: expected { member: { id: 'm1', …(3) }, …(1) } to deeply equal { member: { id: 'm1', …(3) }, …(1) }
-   [int-emission] code 1 · passés 16 · en échec 2 · AssertionError: la clé `pin` est PRÉSENTE et nulle : le PIN n'est jamais relisible: expected '7380' to be null
+   [int-emission] code 1 · passés 16 · en échec 2 · AssertionError: la clé `pin` est PRÉSENTE et nulle : le PIN n'est jamais relisible: expected '<PIN masqué #1 (4 chiffres)>' to be null
 ✓ S-14. ⛔ K-15 — la connexion installe le haché d'un AUTRE tirage que le PIN qu'elle rend
    ancre 1→0 · marqueur 0→1 · genre substitution
    [service] code 1 · passés 63 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 2 times
@@ -184,7 +185,7 @@ cibles : 106 déclarées · 106 jouées · 0 non jouée(s) (sans --int) · 20 me
 ✓ S-15. ⛔ K-18 — le changement de mot de passe rend le PIN même quand le magasin n'en a PAS installé de neuf
    ancre 1→0 · marqueur 0→1 · genre substitution
    [service] code 1 · passés 62 · en échec 2 · AssertionError: expected { member: { id: 'm1', …(3) }, …(1) } to deeply equal { member: { id: 'm1', …(3) }, …(1) }
-   [int-emission] code 1 · passés 17 · en échec 1 · AssertionError: expected '0988' to be null
+   [int-emission] code 1 · passés 17 · en échec 1 · AssertionError: expected '<PIN masqué #2 (4 chiffres)>' to be null
 ✓ S-16. ⛔ K-18 — le changement de mot de passe installe le haché d'un AUTRE tirage que le PIN qu'il rend
    ancre 1→0 · marqueur 0→1 · genre substitution
    [int-emission] code 1 · passés 17 · en échec 1 · AssertionError: expected 'dda2438f2852f6bc0fd0fcb48f6475d40530a…' to be '939a8976c9ea4a9a61323ea2f184e27cd0d97…' // Object.is equality
@@ -316,7 +317,7 @@ cibles : 106 déclarées · 106 jouées · 0 non jouée(s) (sans --int) · 20 me
    [int-pin] code 1 · passés 13 · en échec 10 · AssertionError: {"statusCode":500,"message":"Internal server error","path":"/api/v1/pro/staff/pin-login","timestamp":"2026-12-06T01:07:52.95
 ✓ M-1. ⛔ R-4 — un PIN VALABLE est REMPLACÉ à chaque connexion par mot de passe (l'émission ne tient plus compte de l'état)
    ancre 1→0 · marqueur 0→1 · genre substitution
-   [int-emission] code 1 · passés 15 · en échec 3 · AssertionError: la clé `pin` est PRÉSENTE et nulle : le PIN n'est jamais relisible: expected '6112' to be null
+   [int-emission] code 1 · passés 15 · en échec 3 · AssertionError: la clé `pin` est PRÉSENTE et nulle : le PIN n'est jamais relisible: expected '<PIN masqué #3 (4 chiffres)>' to be null
 ✓ M-2. ⛔ R-4 — l'émission acceptée avec un compte de ZÉRO ligne (un PIN rendu qui n'a jamais été installé)
    ancre 1→0 · marqueur 0→1 · genre substitution
    [magasin] code 1 · passés 98 · en échec 2 · AssertionError: expected [Function] to throw error matching /compte = 1 exigé/ but got 'réponse non prévue pour : INSERT INTO…'

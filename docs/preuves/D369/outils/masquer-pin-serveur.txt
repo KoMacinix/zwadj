@@ -1,0 +1,14 @@
+# D360 — pièce « D369 — masquage des PIN de serveur dans r58-int.txt (jeu rejoué) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 14 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1965 octets, sha256 d2087b28feef7d8e58b9a97929841c2eef3602cad4aea88744096035082ad23a.
+⛔ PIÈCE MASQUÉE — D369 — masquage des PIN de serveur dans r58-int.txt (jeu rejoué). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1165 octets, sha256 2b25a66532d5f8c17f329b99d426beeb8fe45562ab5a1daa6e2c8f138eca2790. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+calibration : forme — positif 1 (attendu 1), négatifs 0 sur 2 (attendu 0) · compteur — marqueur numéroté 1 (attendu 1), description 0 (attendu 0) · ✓
+pièce : docs/preuves/D369/neutralisation/r58-int.txt · 46618 octets · sha256 885bf08787a39d191773956a42f2b932665363c9a8cd233b792699505c7fc1b9 · 416 lignes parcourues
+lignes de la forme « [int-…] … expected '<4 chiffres>' to be null » : 3 (attendu 3) · aux lignes [179, 187, 319]
+calculé (AVANT écriture) : 47319 octets · sha256 5b94aecf5bdfc4531c01c2197c086592f823aa266b283fa0a445fe9d364a43aa · lignes 417 (attendu 416 + 1)
+   valeurs restantes de la forme : 0 (attendu 0) · marqueurs numérotés : 3 (attendu 3) · lignes modifiées hors l'en-tête : 3 (attendu 3) · fins de ligne CRLF 410 (avant 410)
+relu (APRÈS écriture) : 47319 octets · sha256 5b94aecf5bdfc4531c01c2197c086592f823aa266b283fa0a445fe9d364a43aa · lignes 417 (attendu 416 + 1)
+   valeurs restantes de la forme : 0 (attendu 0) · marqueurs numérotés : 3 (attendu 3) · lignes modifiées hors l'en-tête : 3 (attendu 3) · fins de ligne CRLF 410 (avant 410)
+✓ masquage écrit et relu, identique au calcul

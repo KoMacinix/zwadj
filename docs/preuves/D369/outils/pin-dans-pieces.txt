@@ -1,0 +1,40 @@
+# D360 — pièce « D369 — relevé des PIN dans les pièces » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 40 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4267 octets, sha256 a498a084aeacf465930b9dc2f7c8fd9d669b9c18fd40e2490d85700bfc989463.
+⛔ PIÈCE MASQUÉE — D369 — relevé des PIN dans les pièces. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3493 octets, sha256 9fedbecb181b10bc812703fb1d7a8f3510268da184c599d55041a449d4817b1c. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+calibration : 6 formes × (positif 1, négatif 0 — dont une date ISO pour F5) · forme SERVEUR (positif 1, négatif 0) · ✓
+sources publiques lues : 90 fichiers · valeurs de quatre chiffres qu'elles portent : 41
+
+== D369 : 180 pièces parcourues (sorties d'audit exclues)
+== forme SERVEUR : 1 occurrence(s) · hors des lignes « assert » de calibration d'un outil : 0 (attendu 0 après le masquage)
+   outils/masquer-pin-serveur.py:33 · calibration d’un outil (ligne assert)
+== formes F1 à F6, une occurrence par position : 13
+   neutralisation/r58-int.txt:46 · formes ['F2'] · mesure [pin] · valeur #1 — SANS SOURCE PUBLIQUE, à lire au contexte
+   neutralisation/r58-int.txt:46 · formes ['F2'] · mesure [pin] · = littéral de apps/api/src/staff/staff-pin.spec.ts
+   neutralisation/r58-int.txt:49 · formes ['F2'] · mesure [pin] · = littéral de apps/api/src/staff/staff-pin.spec.ts
+   neutralisation/r58-int.txt:49 · formes ['F2'] · mesure [pin] · = littéral de apps/api/src/staff/staff-pin.spec.ts
+   neutralisation/r62-e2e.txt:38 · formes ['F2'] · mesure [regle] · = constante FAKE_PIN (apps/pro/src/test-support/staff-doubles.ts) ; littéral de apps/pro/src/staff/staff-pin-input.test.ts
+   neutralisation/r62-e2e.txt:41 · formes ['F2'] · mesure [regle] · = constante FAKE_PIN (apps/pro/src/test-support/staff-doubles.ts) ; littéral de apps/pro/src/staff/staff-pin-input.test.ts
+   neutralisation/r62-e2e.txt:44 · formes ['F2'] · mesure [regle] · = constante FAKE_PIN (apps/pro/src/test-support/staff-doubles.ts) ; littéral de apps/pro/src/staff/staff-pin-input.test.ts
+   neutralisation/r62-e2e.txt:50 · formes ['F2'] · mesure [regle] · = constante FAKE_PIN (apps/pro/src/test-support/staff-doubles.ts) ; littéral de apps/pro/src/staff/staff-pin-input.test.ts
+   neutralisation/r62-e2e.txt:87 · formes ['F2'] · mesure [pin] · = littéral de apps/pro/src/staff/staff-pin-screen.test.tsx
+   neutralisation/verifier-mutations-avant-report.txt:12673 · formes ['F1', 'F4'] · mesure (aucune) · = littéral de apps/api/src/staff/staff-pin.spec.ts ; littéral de apps/pro/src/staff/staff-pin-screen.test.tsx (+1)
+   outils/masquer-pin-serveur.py:33 · formes ['F2'] · mesure (aucune) · = littéral de apps/api/src/staff/staff-pin.spec.ts
+   outils/masquer-pin-serveur.py:34 · formes ['F2'] · mesure (aucune) · = littéral de apps/api/src/staff/staff-pin.spec.ts
+   outils/masquer-pin-serveur.py:34 · formes ['F2'] · mesure (aucune) · = littéral de apps/pro/src/staff/staff-pin-screen.test.tsx
+== occurrences sans source publique : 1
+
+== PRÉCÉDENT : pièces des autres lots parcourues : 7895 · porteuses de la forme SERVEUR : 11 · occurrences : 33 · lots : ['D356', 'D357', 'D360', 'D361', 'D362', 'D363', 'D364', 'D368']
+     3  docs/preuves/D356/neutralisation/campagne-r58-passe-1.txt
+     3  docs/preuves/D356/neutralisation/campagne-r58.txt
+     3  docs/preuves/D356/neutralisation/touchees/int-r58-passe-2.txt
+     3  docs/preuves/D357/neutralisation/campagne-r58-passe-1.txt
+     3  docs/preuves/D357/neutralisation/campagne-r58.txt
+     3  docs/preuves/D360/neutralisation/touchees/r58-int.log
+     3  docs/preuves/D361/neutralisation/touchees/r58-int.log
+     3  docs/preuves/D362/neutralisation/touchees/r58-int.log
+     3  docs/preuves/D363/neutralisation/touchees/r58-int.log
+     3  docs/preuves/D364/neutralisation/touchees/r58-int.log
+     3  docs/preuves/D368/neutralisation/r58-int.txt
