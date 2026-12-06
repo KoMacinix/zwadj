@@ -99,3 +99,19 @@ apps/api/src/auth/admin-account.prisma.ts
 apps/api/src/app.module.ts
 ```
 
+**Extension 2** (06/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre : **les pièces des rouges contre `d65569f`** (le commit des pièces de rouge précède le premier commit de code, D334 item 5) et l'outil qui les verse. Les cinq familles jouées (unitaire, intégration, existants de l'API, e2e neuve, e2e existante) et le `typecheck` de l'API ; la lecture et ses contradictions avec la règle (D291). Les fichiers de test sont ceux de l'arbre, normalisés en CRLF AVANT le jeu. L'audit de secrets « a » (D298) est joué avant le commit de ces pièces, et sa sortie scellée entre avec elles :
+
+```
+docs/preuves/D370/outils/verser.py
+docs/preuves/D370/rouges/jouer-rouges.py
+docs/preuves/D370/rouges/lire-rouges.py
+docs/preuves/D370/rouges/avant-api.txt
+docs/preuves/D370/rouges/avant-int.txt
+docs/preuves/D370/rouges/avant-existants-api.txt
+docs/preuves/D370/rouges/avant-e2e.txt
+docs/preuves/D370/rouges/avant-e2e-existant.txt
+docs/preuves/D370/rouges/avant-typecheck.txt
+docs/preuves/D370/rouges/lecture-lire-rouges.txt
+docs/preuves/D370/rouges/lecture-des-rouges.md
+docs/preuves/D370/audit-secrets-d370a.txt
+```
