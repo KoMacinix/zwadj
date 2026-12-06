@@ -8746,7 +8746,7 @@ concerné, et corriger le seul cas connu laisserait les autres armés.
 |---|---|---|
 | rang | **72 : CLOS SUR LE CODE** — e3-c ; `apps/api/src/auth` seul (le module pur `admin-access.ts`, l'adaptateur `admin-account.prisma.ts`, `roles.guard.ts`, la déclaration du fournisseur dans `auth.module.ts`) ; **aucune migration, aucun contrat d'API neuf, aucune ligne d'`apps/pro`, `apps/client`, `packages/`, `apps/api/prisma`** ; `app.module.ts` cité par la table et NON modifié (le fournisseur est dans `AuthModule`, extension 4) | ordre des rangs |
 | rang suivant | **« RANG 73 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **le CADRAGE de la MFA des comptes ADMIN (D-7), lot documentaire** — **pas arbitré** ⛔ *(D371, 06/12/2026 : **PÉRIMÉ** — le rang 73 est arbitré par Ko et CLOS (cadrage) ; « RANG 74 : EN ATTENTE DE CADRAGE DU RELECTEUR ». Annoté, pas réécrit.)* | ordre des rangs |
-| numéros | **D370 est au registre** ; dernier numéro attribué : **D370** ; décisions de la session : **S-404 à S-413**, à ratifier. Un numéro se prend en LISANT le registre | registre |
+| numéros | **D370 est au registre** ; dernier numéro attribué : **D370** ; décisions de la session : **S-404 à S-413**, à ratifier ⛔ *(D371 : **RATIFIÉES par adoption** ; dernier numéro attribué : **D371**)*. Un numéro se prend en LISANT le registre | registre |
 | compteur | POUR MÉMOIRE **CINQUANTE ET UN** (CINQUANTE + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
 | ce que le lot livre | le garde relit le compte (rôle, statut) sur toute route dont `@Roles` contient ADMIN : une lecture, un endroit, un refus, aucune capture de panne, aucun cache ; le handler voit le rôle LU | section D370 |
 | ce que le lot NE livre PAS | la MFA (rang 73) ; **la fenêtre de MD-5** (rétrogradé PENDANT une action : elle se termine, la suivante est refusée — dont l'approbation d'une suppression de compte, irréversible) ; les jetons CLIENT et PRO (quinze minutes sur leurs routes, D4) ; le coût d'une lecture de plus (non mesuré) | section D370, § 7 |
@@ -13301,6 +13301,66 @@ reflété en arabe. V-b · il efface les réponses. **Nouveau devis (Q)** — Q-
 vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du serveur. F-b · elle s'ouvre sur un échec. F-c · elle ne
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
+
+## Session du 06/12/2026 — D371 · rang 73 CLOS (cadrage), lot DOCUMENTAIRE : le cadrage de la MFA des comptes ADMIN (D-7)
+
+⛔ **Écrit à la CLÔTURE.** Si `git log` et cette section se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et cette section qui se corrige. Pièces : `docs/preuves/D371/` (la table d'ouverture, la consigne, l'instrument de mesure et sa sortie brute, le cadrage, sa lecture adverse, la passe D277, les audits de secrets, le contrôle de fin de lot). **Rang arbitré par Ko par adoption de la consigne du relecteur du 06/12/2026** (`docs/preuves/D371/consigne.md`). **Aucun code, aucune migration, aucun contrat écrit, aucun harnais.**
+
+### 1. Ce que le lot livre
+
+- **`docs/preuves/D371/cadrage.md`** : un résumé pour Ko (une page, en tête) ; l'état des lieux MESURÉ (le chemin de connexion pas à pas, les sept points où un second facteur s'insérerait, ce que le jeton porte, ce que `first-admin.ts` crée, les huit routes ADMIN dont une seule irréversible, l'état réel de l'envoi d'e-mails, les dépendances, ce que le changement coûte aux tests, la fenêtre de la question de D370) ; le dessin proposé (un défi puis la session ; la preuve dans la ligne de rafraîchissement et dans une claim portant la version du facteur ; un code d'inscription ; codes de secours et script de remise à zéro ; un drapeau) ; la migration DÉCRITE et non écrite ; **vingt modes de défaillance** avec le test qui chacun le prouvera ; les contrats d'API ; le découpage MFA-1 à MFA-5 (+ MFA-6 conditionnel) ; **quinze décisions de la session S-414 à S-428** ; **cinq questions à Ko Q1 à Q5** ; treize limites ; les scénarios de Ko.
+- **`docs/preuves/D371/mesures-cadrage.sh`** et sa sortie brute `mesures-cadrage.txt` (M00 à M72, lecture seule, chacune avec son nombre d'éléments examinés et une calibration quand elle rend zéro) ; **`mesure-rfc6238.cjs`**, instrument jetable archivé comme preuve (D291), qui reproduit les six vecteurs publiés de la RFC 6238 avec `node:crypto` seul (deux bras) et porte le CALCUL de force brute.
+- **La lecture adverse** `lecture-adverse/lecture-adverse.md`, **LA-1 à LA-22** (10 corrigés, 11 tenus, 1 ouvert), versée au commit `fd7adf8`, **avant toute écriture d'autorité** (la première : `220f5c7`).
+
+### 2. Ce que le cadrage conclut
+
+- **La MFA des administrateurs se livre en quatre lots obligatoires et un cinquième recommandé, côté serveur d'abord, derrière un drapeau fermé** : MFA-1 le moteur et la base (une migration, aucune route), MFA-2 la connexion à deux temps, MFA-3 l'inscription, MFA-4 les écrans, MFA-5 le code avant l'approbation irréversible. Environ **2,4 à 3,3 × ADM-2** (estimé, relatif à un seul lot de référence, non mesuré).
+- **Trois constats que le code actuel porte** (écrits comme **lus, non rejoués**) : (1) le renouvellement de session — `refresh()` et son chemin de grâce — signe le rôle de la ligne FRAÎCHE de l'utilisateur : un second facteur posé seulement à la connexion serait contourné par un compte promu ; (2) « à chaque connexion » = une fois par navigateur et par mois (30 jours glissants, cookie persistant par défaut) ; (3) entre la promotion et l'inscription, celui qui connaît le mot de passe s'inscrirait le premier.
+- **L'e-mail réel n'existe pas** (mesuré : un seul adaptateur, un logueur ; aucune dépendance d'envoi ; SPF/DKIM/DMARC ouverts) : Q1 (b) ne précède pas le lot de l'e-mail réel, et la boîte e-mail est déjà le canal de récupération du mot de passe (le second facteur doublerait le premier).
+- **Un TOTP ne demande aucune dépendance** (mesuré, M72) ; les quatre bibliothèques NOMMÉES (registre npm, lu) : `otpauth` 9.6.0, `otplib` 13.6.0, `@simplewebauthn/server` 14.1.0, `qrcode` 1.5.4, toutes MIT.
+- **La force brute est un CALCUL, pas une mesure** : avec une pause de 15 minutes seule, 40,88 % par an pour qui connaît déjà le mot de passe ; avec un verrou dur après dix échecs, 0,003 % par déverrouillage.
+
+### 3. Ce qui est MESURÉ, et ce qui ne l'est pas
+
+Mesuré (`mesures-cadrage.txt`) : 8 routes ADMIN ; 3 sites d'émission d'un jeton d'accès et 3 appels d'`issueSession` ; aucun verrouillage par compte sur le login du compte commun (une seule mention dans le code : un commentaire qui le dit « consciemment différé ») ; 1 seul adaptateur d'e-mail ; 0 dépendance d'envoi sur 10 `package.json`, 0 dépendance ni code MFA sur 10 `package.json` et 807 fichiers (calibrations à 1 et 14) ; 28 fichiers de tests qui nomment ADMIN et se connectent (borne haute). **Pas mesuré** : le comportement de l'API (aucun lancement), le coût de la couche, le nombre d'administrateurs de la base de Ko (non lue), le chronométrage de l'approbation, l'inférence sur Prisma (une ou deux requêtes), le décalage d'horloge réel d'un hôte.
+
+### 4. Décisions prises SEULE par la session (S-414 à S-428) — à ratifier ; aucune n'est une parole de Ko
+
+- **S-414** — le TOTP se calcule avec `node:crypto`, sans bibliothèque. *Pour Ko : rien de plus à installer ni à surveiller.*
+- **S-415** — un ADMIN ne reçoit jamais de session du seul mot de passe : un défi, puis la session. *Pour Ko : après le mot de passe, un deuxième écran.*
+- **S-416** — la preuve voyage dans la ligne de rafraîchissement et dans une claim portant la version du facteur. *Pour Ko : remettre un facteur à zéro coupe les sessions de l'administrateur à l'instant.*
+- **S-417** — pause de 15 min après 5 échecs, verrou dur après 10 (levé par le script). *Pour Ko : vous débloquez ; quelqu'un qui connaît le mot de passe peut enfermer l'administrateur dehors.*
+- **S-418** — un drapeau `ADMIN_MFA_ENFORCED`, fermé par défaut, exigé et refusé s'il n'est pas `true` en production. *Pour Ko : rien ne change en développement ; la production ne démarre pas sans lui.*
+- **S-419** — une clé maîtresse `MFA_ENCRYPTION_KEY`, dont on dérive les autres ; une version de clé écrite. *Pour Ko : une variable de plus dans votre `.env`.*
+- **S-420** — dix codes de secours à usage unique, montrés une fois, hachés. *Pour Ko : à imprimer ; non réaffichables.*
+- **S-421** — l'étape du code et l'inscription sous `/admin`, en français seul. **Lecture de la borne de D-2, À CONFIRMER.** *Pour Ko : si vous les voulez bilingues, dites-le.*
+- **S-422** — pas de QR code en v1. *Pour Ko : une clé de 32 caractères à taper, ou un lien à ouvrir.*
+- **S-423** — la remise à zéro est un script versionné, pas du SQL. *Pour Ko : une commande, un nom de base à retaper.*
+- **S-424** — l'ordre MFA-1 à MFA-5 ; le drapeau ne se lève en production qu'une fois MFA-1 à MFA-4 faits et la procédure de Ko jouée.
+- **S-425** — le code qui ouvre la session ne sert pas pour l'approbation de la même fenêtre de 30 s. *Pour Ko : un clic peut demander d'attendre le prochain code.*
+- **S-426** — un compte administrateur neuf par test, le facteur créé en base par l'assistant de test.
+- **S-427** — la lecture adverse est faite par la session elle-même, pas à froid. *Pour Ko : elle cherche, elle ne prouve pas l'absence de défaut.*
+- **S-428** — pas de lot pour la fenêtre « pendant une action » (réponse de Ko, 1 c). *Pour Ko : rien à faire.*
+
+### 5. Ce que le lot a écrit sur la machine de Ko (règle de D337)
+
+**La base de développement : aucune lecture, aucune écriture. Aucun `.env` lu ni modifié.** Ni l'API ni la base n'ont été lancées. Le poste était **sur secteur** à l'ouverture. Une seule requête est sortie du poste : la lecture du **registre public npm** pour les quatre noms de paquets cités (aucune donnée du projet n'y est envoyée).
+
+### 6. Les gestes de Ko
+
+**Lire le résumé en tête de `docs/preuves/D371/cadrage.md` et répondre à Q1 à Q5** (§ 8 du cadrage). Aucun écran à regarder. Les gestes de Ko des futurs lots (le téléphone, l'impression, l'heure, `admin:mfa-reset`) sont proposés au § 10 du cadrage.
+
+### 7. Ce qui n'est PAS tenu — écrit pour ne pas se lire comme tenu
+
+(1) **Rien n'est codé** : la MFA bloque toujours tout déploiement ; (2) **les trois constats sont LUS, non rejoués** — le premier lot qui touche `refresh()` doit jouer le défaut avant d'y écrire ; (3) **la lecture adverse n'est pas à froid** ; (4) **les tailles sont estimées**, relatives à ADM-2 (relevé de D358, non refait) ; (5) **l'unicité de la requête de relecture** (Prisma) est une inférence ouverte ; (6) **le coût de la couche n'est pas mesuré** ; (7) **si Ko perd le téléphone, le papier et l'accès au serveur, aucun recours** ; (8) **l'anonymisation d'un administrateur n'efface pas ses lignes de facteur** (mode ouvert, tranché au lot MFA-1) ; (9) **S-421 est ma lecture d'une borne de Ko** ; (10) **l'instrument `mesure-rfc6238.cjs` est une pièce, pas le code du futur lot** ; (11) **la perte ou le remplacement de `MFA_ENCRYPTION_KEY` enferme tous les administrateurs** (mode MD-19) : le script les rouvre, un à un ; (12) ⛔ **la MFA (D-7) bloque toujours tout déploiement**.
+
+### 8. Écarts de cette session, écrits
+
+(1) **Mon premier jet du cadrage écrivait « mesuré rouge » pour MD-6 (a), qui n'est qu'une LECTURE du code** — attrapé par la relecture critique de la même session (LA-2) et corrigé ; c'est exactement le défaut de statut que D291 interdit, commis puis repris dans le lot qui parle de défaut ; (2) l'instrument de mesure a été rejoué **trois fois** : M24 visait d'abord le mauvais fichier (les actions d'audit sont définies dans `packages/types/src/venue-moderation.ts`, pas dans `admin-audit.ts`) et M50b a été ajouté pour qualifier le compte des tests ; **la sortie versée est celle de la dernière passe** ; son M00 compte des lignes non suivies : ce sont les pièces du lot elles-mêmes ; (3) le compteur « 55 » du premier jet (51 + 5 = 56) a été corrigé (LA-20) ; (4) deux numéros de limite se sont croisés dans § 9 du cadrage (12 et 13) et ont été remis dans l'ordre ; (5) **un fichier temporaire** a été écrit un instant dans `docs/preuves/D371/` (le texte de la ligne de registre) puis supprimé avant tout commit ; (6) la première passe du classement D277 comptait « 25 anciennes » ; une ligne du bloc du rang 72 (« décisions de la session S-404 à S-413 ») n'était pas annotée — annotée, passe rejouée. (7) **l'audit de secrets (D298) a été joué APRÈS le commit local des pièces, alors que la consigne (§ 3) l'exige AVANT de les commiter** : j'ai commité la table, la consigne, les mesures, le cadrage, la lecture adverse et les trois `.md` d'autorité d'abord, et lancé l'audit ensuite ; **rien n'avait été poussé** (`origin/main` = `f37204b` jusqu'à la fin), donc une valeur réelle trouvée aurait pu être retirée de l'historique local ; l'audit est rapporté à la section D371 avec son résultat.
+
+### 9. Phrases périmées par ce lot (annotées, pas réécrites — la passe D277 dans les deux sens : `docs/preuves/D371/passe-d277.txt`)
+
+**Sens 1, ce que le lot rend FAUX** : « RANG 73 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : le cadrage de la MFA, pas arbitré) ; « S-404 à S-413, à ratifier » ; « la question de ce rang (la fenêtre de MD-5 : fermer ou non la relecture DANS la transaction de l'approbation) » ; « le rang 73 la cadre » (AGENTS.md, bloc ADMINISTRATION). **Sens 2, ce que le lot rend PERMIS** : « rang 74 » et « un lot de code de la MFA » sont le texte NEUF de ce lot ; **aucune phrase ancienne ne dit qu'un lot de code de la MFA ne peut pas s'ouvrir avant son cadrage** ; « AUCUN DÉPLOIEMENT TANT QUE LA MFA… » **tient** (la condition n'a pas changé). **Traitement** : annotées aux endroits lus (la chaîne de rangs d'`AGENTS.md` et son bloc ADMINISTRATION, la ligne de l'ordre des rangs, l'ancien bloc d'état du rang 72, les entrées de backlog `[SEC][MFA]` et `[SEC] Second facteur`), et l'en-tête de la section D370 § 4 ; les annotations DATÉES des rangs antérieurs, les sections de session, les copies de table d'ouverture et le registre ne sont PAS réécrits (ils disent ce qui était vrai à leur date). **Le compte monte, il ne se lit pas seul (D290)** : le tableau et le classement sont dans `passe-d277.txt` ; chaque occurrence ancienne tombe dans une catégorie nommée.
 
 ## Session du 06/12/2026 — D370 · rang 72 CLOS SUR LE CODE, lot de CODE : e3-c (D-9), sur les routes ADMIN le rôle et le statut sont relus en base à chaque appel
 
