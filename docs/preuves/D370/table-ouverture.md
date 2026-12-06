@@ -115,3 +115,9 @@ docs/preuves/D370/rouges/lecture-lire-rouges.txt
 docs/preuves/D370/rouges/lecture-des-rouges.md
 docs/preuves/D370/audit-secrets-d370a.txt
 ```
+
+**Extension 3** (06/12/2026) — commitée SEULE, avant le fichier qu'elle couvre : **le tri de l'audit de secrets « a »** (30 alertes absentes de la sortie scellée précédente, chacune lue au contexte ; contrôle « 0 valeur réelle »). La sortie scellée `audit-secrets-d370a.txt` est déjà déclarée par l'extension 2 :
+
+```
+docs/preuves/D370/tri-audit-d370a.txt
+```
