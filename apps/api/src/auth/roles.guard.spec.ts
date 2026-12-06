@@ -77,22 +77,22 @@ describe("RolesGuard (@Roles — RBAC, D6) — sans lecture de la base", () => {
   it("sans métadonnée @Roles : passe, et NE LIT RIEN (cas nominal d'une route juste authentifiée, ex. /auth/me ; MD-10)", async () => {
     const { reader, read } = readerReturning(ADMIN_ACTIF);
     const guard = new RolesGuard(new Reflector(), reader);
-    expect(await jouer(guard, contextFor(NoRolesProbe, { user: client }))).toEqual({ admis: true });
+    expect(await jouer(guard, contextFor(NoRolesProbe, { user: { ...client } }))).toEqual({ admis: true });
     expect(read).toHaveBeenCalledTimes(0);
   });
 
   it("route @Roles('PRO') : un PRO passe SANS lecture ; un CLIENT est refusé SANS lecture (MD-10)", async () => {
     const { reader, read } = readerReturning(ADMIN_ACTIF);
     const guard = new RolesGuard(new Reflector(), reader);
-    expect(await jouer(guard, contextFor(ProOnlyProbe, { user: pro }))).toEqual({ admis: true });
-    expect(corpsDe(await jouer(guard, contextFor(ProOnlyProbe, { user: client })))).toEqual(FORBIDDEN);
+    expect(await jouer(guard, contextFor(ProOnlyProbe, { user: { ...pro } }))).toEqual({ admis: true });
+    expect(corpsDe(await jouer(guard, contextFor(ProOnlyProbe, { user: { ...client } })))).toEqual(FORBIDDEN);
     expect(read).toHaveBeenCalledTimes(0);
   });
 
   it("rôle du JETON insuffisant sur une route ADMIN : 403 FORBIDDEN avec la clé i18n, et AUCUNE lecture (MD-9 : un client qui martèle ne coûte rien)", async () => {
     const { reader, read } = readerReturning(ADMIN_ACTIF);
     const guard = new RolesGuard(new Reflector(), reader);
-    const decision = await jouer(guard, contextFor(AdminOnlyProbe, { user: client }));
+    const decision = await jouer(guard, contextFor(AdminOnlyProbe, { user: { ...client } }));
     expect(refusDe(decision)).toBeInstanceOf(ForbiddenException);
     expect(corpsDe(decision)).toEqual(FORBIDDEN);
     expect(read).toHaveBeenCalledTimes(0);
@@ -100,23 +100,23 @@ describe("RolesGuard (@Roles — RBAC, D6) — sans lecture de la base", () => {
 
   it("liste de rôles : chacun des rôles listés passe (l'ADMIN après sa lecture), les autres non", async () => {
     const guard = new RolesGuard(new Reflector(), readerReturning(ADMIN_ACTIF).reader);
-    expect(await jouer(guard, contextFor(AdminOrProProbe, { user: pro }))).toEqual({ admis: true });
+    expect(await jouer(guard, contextFor(AdminOrProProbe, { user: { ...pro } }))).toEqual({ admis: true });
     expect(await jouer(guard, contextFor(AdminOrProProbe, { user: { userId: "u3", role: "ADMIN" } }))).toEqual({ admis: true });
-    expect(corpsDe(await jouer(guard, contextFor(AdminOrProProbe, { user: client })))).toEqual(FORBIDDEN);
+    expect(corpsDe(await jouer(guard, contextFor(AdminOrProProbe, { user: { ...client } })))).toEqual(FORBIDDEN);
   });
 
   it("@Roles au niveau CLASSE s'applique à toutes les méthodes", async () => {
     const guard = new RolesGuard(new Reflector(), readerReturning(ADMIN_ACTIF).reader);
-    expect(corpsDe(await jouer(guard, contextFor(ClassLevelProbe, { user: pro })))).toEqual(FORBIDDEN);
+    expect(corpsDe(await jouer(guard, contextFor(ClassLevelProbe, { user: { ...pro } })))).toEqual(FORBIDDEN);
     expect(await jouer(guard, contextFor(ClassLevelProbe, { user: { userId: "u3", role: "ADMIN" } }))).toEqual({ admis: true });
   });
 
   it("@Roles de MÉTHODE remplace celui de la classe (sémantique getAllAndOverride, verrouillée ici) : un ADMIN est refusé sur la méthode @Roles('PRO'), SANS lecture ; une liste ADMIN-ou-PRO refuse un CLIENT SANS lecture", async () => {
     const { reader, read } = readerReturning(ADMIN_ACTIF);
     const guard = new RolesGuard(new Reflector(), reader);
-    expect(await jouer(guard, contextFor(MethodOverridesClassProbe, { user: pro }))).toEqual({ admis: true });
+    expect(await jouer(guard, contextFor(MethodOverridesClassProbe, { user: { ...pro } }))).toEqual({ admis: true });
     expect(corpsDe(await jouer(guard, contextFor(MethodOverridesClassProbe, { user: { userId: "u3", role: "ADMIN" } })))).toEqual(FORBIDDEN);
-    expect(corpsDe(await jouer(guard, contextFor(AdminOrProProbe, { user: client })))).toEqual(FORBIDDEN);
+    expect(corpsDe(await jouer(guard, contextFor(AdminOrProProbe, { user: { ...client } })))).toEqual(FORBIDDEN);
     expect(read).toHaveBeenCalledTimes(0);
   });
 
@@ -148,7 +148,7 @@ describe("RolesGuard — la relecture du compte sur une route qui exige ADMIN (D
 
     const b = readerReturning(ADMIN_ACTIF);
     const pro: AuthenticatedUser = { userId: "u2", role: "PRO" };
-    expect(await jouer(new RolesGuard(new Reflector(), b.reader), contextFor(MethodOverridesClassProbe, { user: pro }))).toEqual({ admis: true });
+    expect(await jouer(new RolesGuard(new Reflector(), b.reader), contextFor(MethodOverridesClassProbe, { user: { ...pro } }))).toEqual({ admis: true });
     expect(b.read).toHaveBeenCalledTimes(0);
   });
 

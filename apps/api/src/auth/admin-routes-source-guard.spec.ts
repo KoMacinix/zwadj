@@ -87,7 +87,7 @@ describe("D370 — MD-11 : aucune route ADMIN « marquée autrement »", () => {
 
   it("le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)", () => {
     expect(sources.length).toBeGreaterThan(150);
-    // eslint-disable-next-line no-console -- le nombre de fichiers parcourus s'imprime à côté du verdict (D290)
+    // Le nombre de fichiers parcourus s'imprime à côté du verdict (D290).
     console.info(`[D370] fichiers de production parcourus : ${sources.length}`);
   });
 
@@ -114,7 +114,7 @@ describe("D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert »
 
   it("seuls le module pur, le garde et la déclaration du fournisseur nomment le port ou le verdict ; l'adaptateur nomme la classe, pas le jeton", () => {
     const nommant = sources.filter((s) => LECTURE_DU_COMPTE.test(s.code)).map((s) => s.chemin).sort();
-    expect(nommant).toEqual(["app.module.ts", "auth/admin-access.ts", "auth/roles.guard.ts"]);
+    expect(nommant).toEqual(["auth/admin-access.ts", "auth/auth.module.ts", "auth/roles.guard.ts"]);
   });
 
   it("le garde appelle `.read(` EXACTEMENT une fois et le verdict EXACTEMENT une fois : une seule lecture par appel", () => {

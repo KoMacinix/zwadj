@@ -1,0 +1,22 @@
+D370 — les corrections de tests APRÈS leurs rouges (déclarées : empreinte sha256 avant et après, motif ; chacune rejouée contre le code d'avant `d65569f`)
+
+Les empreintes « avant » sont celles des fichiers tels que commités à `4066d8d` (octets de l'arbre, CRLF) ; « après » celles de l'arbre au moment de cette pièce.
+
+apps/api/src/auth/roles.guard.spec.ts
+  avant : 0e663dd9dd12bc748ed2705c5b21aa56de0d9afe9f8908a5e8051eb131ee23ee
+  après : 108ba920c5a663d8a2f4e40dd56023de8669c8c07173ae133f0b8dffe499d131
+  motif : la première famille de tests partageait deux objets `client` et `pro` entre les cas ; le garde met à jour `request.user.role` sur l'objet reçu après sa lecture (c'est son rôle : MD-14), et la mutation d'un cas fuyait dans le suivant (deux cas ont rougi par `AssertionError` après le code). Chaque cas reçoit maintenant sa COPIE (10 sites). Aucune assertion n'est affaiblie ni retirée.
+
+apps/api/src/auth/admin-routes-source-guard.spec.ts
+  avant : ba910e0a63cb093d27220e24bf676a033934b18f419c3e80226f828bf0418a73
+  après : 375b8a64c12acb5affb34a32aed6775b8f77d9eb3124664c9756c3ac2d8c3c55
+  motif : (1) le fournisseur du lecteur est déclaré dans `auth/auth.module.ts` et non dans `app.module.ts` (extension 4 de la table) : la liste des fichiers qui nomment le port passe de [app.module.ts, auth/admin-access.ts, auth/roles.guard.ts] à [auth/admin-access.ts, auth/auth.module.ts, auth/roles.guard.ts] ; (2) un commentaire `eslint-disable` sans objet (la règle `no-console` n'est pas activée) retiré, remplacé par une phrase. Aucune assertion affaiblie.
+
+apps/api/test/int/admin-live-role.int-spec.ts
+  avant : 825b5065282fd338f278b2e49b76a9beb2dc591d370c12ea5186096a2be68e70
+  après : 7e47eb41968be361467f2afe512792a0bdccd0322861b7b78b81569390124f42
+  motif : la comparaison « le refus a le corps d'un refus de rôle » portait sur le corps COMPLET, qui contient `path` et `timestamp` (variables par appel) : elle rougissait sur un refus CORRECT. L'assertion était inatteignable aux rouges (l'assertion d'avant la mutation du même test ou la précédente échouait la première) — mesure confondue (D209, n° 1), vue à la première exécution après le code. Elle compare désormais le statut, `statusCode` et `message` (code + clé i18n) — le contrat du refus. L'assertion exige toujours le MÊME contrat que celui d'un refus de rôle d'un CLIENT, lu dans la même exécution.
+
+Rejeu CONTRE LE CODE D'AVANT (les quatre fichiers de code mis de côté par `git stash push -u`, restaurés par `git stash pop`, arbre revérifié) : unitaire `Tests 17 failed | 13 passed (30)` (le même compte que les rouges d'origine), intégration `Tests 11 failed | 3 passed (14)` (le même compte) — les corrections ne changent AUCUN verdict contre le code d'avant ; contre le code neuf : unitaire 41 sur 41, intégration 14 sur 14 (voir `portes/`).
+
+Précision : le rejeu contre le code d'avant a été joué AVANT le retrait du commentaire `eslint-disable` de `admin-routes-source-guard.spec.ts` (un changement de COMMENTAIRE seul, sans effet sur un verdict) ; l'empreinte « après » ci-dessus est celle du fichier avec ce retrait.

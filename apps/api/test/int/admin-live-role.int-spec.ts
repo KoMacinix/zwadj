@@ -157,11 +157,13 @@ function lecteurDuCompte(): { read: (userId: string) => Promise<unknown> } | nul
   }
 }
 
-/** Le corps d'un refus de rôle d'AUJOURD'HUI, tel que le rend un CLIENT : la référence à l'octet (LA-4). */
-async function corpsDuRefusDeRole(token: string): Promise<unknown> {
+/** Ce qu'un refus de rôle d'AUJOURD'HUI dit, tel que le rend un CLIENT : le statut et le `message` (code + clé i18n), la référence à l'octet (LA-4). ⚠ Le corps complet porte aussi `path` et `timestamp`, qui varient par appel : ils ne font pas partie du contrat du refus. */
+const contratDuRefus = (res: { status: number; body: { statusCode?: unknown; message?: unknown } }): string => JSON.stringify({ status: res.status, statusCode: res.body.statusCode, message: res.body.message });
+
+async function corpsDuRefusDeRole(token: string): Promise<string> {
   const res = await request(ctx.app.getHttpServer()).get("/api/v1/test-admin-live/admin-only").set("Authorization", `Bearer ${token}`);
   expect(res.status).toBe(403);
-  return res.body;
+  return contratDuRefus(res);
 }
 
 describe("D370 — garde-fous (le test ne prouve pas que tout est fermé parce que la liste est vide)", () => {
@@ -227,7 +229,7 @@ describe("D370 — MD-1 à MD-4, MD-12, MD-13 : le jeton reste valable, la ligne
       for (const r of routes) {
         const res = await appeler(r, adminToken);
         if (res.status !== 403) pasRefusees.push(`${r.method.toUpperCase()} ${r.path} → ${res.status}`);
-        else if (JSON.stringify(res.body) !== JSON.stringify(referenceDuRefus)) corpsDifferents.push(`${r.method.toUpperCase()} ${r.path} → ${JSON.stringify(res.body)}`);
+        else if (contratDuRefus(res) !== referenceDuRefus) corpsDifferents.push(`${r.method.toUpperCase()} ${r.path} → ${contratDuRefus(res)}`);
       }
       expect(pasRefusees, `routes ADMIN encore ouvertes au jeton d'un compte « ${v.titre} » :\n${pasRefusees.join("\n")}`).toEqual([]);
       expect(corpsDifferents, `refus au corps différent d'un refus de rôle :\n${corpsDifferents.join("\n")}`).toEqual([]);
