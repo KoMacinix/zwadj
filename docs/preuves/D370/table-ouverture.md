@@ -210,3 +210,11 @@ docs/preuves/D370/rouges/avant-corrige-int.txt
 docs/preuves/D370/audit-secrets-d370b.txt
 docs/preuves/D370/tri-audit-d370b.txt
 ```
+
+**Extension 7** (06/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre : **les trois outils de la clôture**, copies adaptées des outils de D369 (pièces, jamais promues en instruments, D291) — la passe D277 dans les deux sens (motifs de ce lot), le classement qui lit la passe « après », le contrôle de fin de lot (calibré sur deux bras, il imprime ce qu'il a examiné) :
+
+```
+docs/preuves/D370/outils/passe-d277.py
+docs/preuves/D370/outils/classer-d277.py
+docs/preuves/D370/outils/controle-fin-de-lot.py
+```
