@@ -410,7 +410,9 @@ cible("H-3. ⛔ P8 — « Verrouiller » ne verrouille pas : il quitte le poste"
       {"menu": "« Verrouiller » : K-16 est appelé, l'écran d'identification s'affiche, le compte"})
 cible("H-4. ⛔ ME-15 — « Quitter ce poste » ne passe plus par K-16 (déconnexion du compte seule)", ENTETE,
       "onSelect: () => void staff.leave(), destructive: true }", "onSelect: () => void logout(), destructive: true }",
-      {"menu": "« Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15)", "e2e-r61": "E-1 — couche allumée"})
+      # ⛔ rang 71 (D369) : la mesure du navigateur (`e2e-r61`, E-1) est RETIRÉE — depuis (A), `/auth/logout` termine lui-même la session du membre par `LOGOUT`, la mutation y est ÉQUIVALENTE (mesuré : la
+      # reprise de r61, H-4 muette par elle seule) ; « K-16 d'abord » reste gardé par la mesure unitaire (S-303, R-5 : redondant pour la sécurité, gardé).
+      {"menu": "« Quitter ce poste » : K-16 PUIS la déconnexion du compte (ME-15)"})
 cible("H-5. ⛔ S-305 — « Changer mon mot de passe » n'ouvre rien", ENTETE,
       "onSelect: () => setPasswordOpen(true) }", "onSelect: () => undefined }",
       {"menu": "« Changer mon mot de passe » ouvre la boîte de dialogue du changement volontaire"})
