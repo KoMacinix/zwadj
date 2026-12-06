@@ -1,0 +1,62 @@
+D369 — sortie du contrôle de fin de lot, relevée AVANT son propre commit (HEAD ci-dessous = fc3754d, le dernier commit du lot hors cette pièce ; l'outil, docs/preuves/D369/outils/controle-fin-de-lot.py, est commité depuis c8ba677).
+
+════════ 1. LE CONTRÔLE DE FIN DE LOT (docs/preuves/D369/outils/controle-fin-de-lot.py, lancé depuis la racine, argument 11 = nombre d'extensions)
+D369 — contrôle de fin de lot. SHA de départ 84bc3bc ; HEAD examiné fc3754d.
+commits du lot (--first-parent, ordre chronologique) : 33 ; fusions parmi eux : 0
+[1] premier commit 5bb6217 : fichiers ['docs/preuves/D369/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 228 ; chemins complets déclarés par la table (extensions comprises) : 245 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « apps/pro/src/venues/invente.tsx » déclaré ? False (attendu False) ; bras positif : « apps/api/src/auth/account-logout.ts » déclaré ? True (attendu True)
+[2 bis] déclarés et ABSENTS du diff : 17 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · docs/preuves/D369/controle-fin-de-lot.txt
+      · neutralisation/neutralize-adm2.py
+      · neutralisation/neutralize-r33.py
+      · neutralisation/neutralize-r38.py
+      · neutralisation/neutralize-r39.py
+      · neutralisation/neutralize-r44.py
+      · neutralisation/neutralize-r56.py
+      · neutralisation/neutralize-r57.py
+      · neutralisation/neutralize-r58.py
+      · neutralisation/neutralize-r62.py
+      · neutralisation/neutralize-r63.py
+      · neutralisation/neutralize-r64.py
+      · neutralisation/neutralize-r65.py
+      · neutralisation/neutralize-r66.py
+      · neutralisation/neutralize-r67.py
+      · neutralisation/neutralize-r69.py
+      · neutralisation/neutralize-r70.py
+[3] lecture adverse versée au commit 3fb9065 (rang 2) ; premiers commits des trois .md d'autorité : ['45742d5', '6f623ee', '6f623ee'] (rangs [28, 29, 29]) ; la PREMIÈRE écriture d'autorité (45742d5) ne porte que ZWADJ_CONTINUITE.md : True -> ✓
+[4] pièces des rouges (api, int, pro, existants-api, existants-pro, e2e, e2e-existant) aux commits ['64cff16'] (rang max 5) ; premier commit de code 3aa4790 (rang 10), 17 fichier(s) de code ; commits de code ['3aa4790'] -> ✓
+[4 bis] 11 pièces de rouge ; empreintes lues : 95 ; conformes au fichier du commit qui les verse (octets ou forme CRLF) : 95 ; écarts : [] (attendu []) -> ✓
+[4 ter] correction après rouges (corrige-int.txt) : commit 2490fe4 (rang 7), après l'extension 3 89ea9ac (rang 6) ; tests portés : 2 sur 2 ; la note dans le même commit : True -> ✓
+[4 ter] correction après rouges (corrige2-api.txt) : commit 083dbd0 (rang 9), après l'extension 4 6fe3c38 (rang 8) ; tests portés : 1 sur 1 ; la note dans le même commit : True -> ✓
+[4 ter] correction après rouges (corrige3-pro.txt) : commit b2c57a8 (rang 12), après l'extension 5 fd24811 (rang 11) ; tests portés : 1 sur 1 ; la note dans le même commit : True -> ✓
+[5] extension 1 : 13 fichier(s) dont 13 neuf(s), commit de l'extension 25df842 (rang 3, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 5 ; commités : 13 -> ✓
+[5] extension 2 : 1 fichier(s) dont 1 neuf(s), commit de l'extension 80e9ee1 (rang 4, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 5 ; commités : 1 -> ✓
+[5] extension 3 : 4 fichier(s) dont 4 neuf(s), commit de l'extension 89ea9ac (rang 6, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 7 ; commités : 4 -> ✓
+[5] extension 4 : 5 fichier(s) dont 5 neuf(s), commit de l'extension 6fe3c38 (rang 8, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 9 ; commités : 5 -> ✓
+[5] extension 5 : 11 fichier(s) dont 11 neuf(s), commit de l'extension fd24811 (rang 11, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 12 ; commités : 11 -> ✓
+[5] extension 6 : 20 fichier(s) dont 20 neuf(s), commit de l'extension c0f7d05 (rang 14, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 15 ; commités : 5 -> ✓
+[5] extension 7 : 7 fichier(s) dont 7 neuf(s), commit de l'extension 25c026b (rang 16, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 17 ; commités : 7 -> ✓
+[5] extension 8 : 106 fichier(s) dont 106 neuf(s), commit de l'extension 709e760 (rang 18, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 19 ; commités : 106 -> ✓
+[5] extension 9 : 25 fichier(s) dont 25 neuf(s), commit de l'extension b55dd7b (rang 20, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 21 ; commités : 25 -> ✓
+[5] extension 10 : 6 fichier(s) dont 5 neuf(s), commit de l'extension 68f4cee (rang 23, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 24 ; commités : 5 -> ✓
+[5] extension 11 : 1 fichier(s) dont 1 neuf(s), commit de l'extension b615152 (rang 30, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 33 ; commités : 1 -> ✓
+    extensions lues : 11 (attendu 11) -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] le périmètre (apps/client, packages/ui, packages/api-client interdits ; UNE migration, celle du lot) : 228 fichiers examinés, 0 interdits (attendu 0) [] ; la migration du lot présente : True
+[8] .gitattributes touché par le lot : False (attendu False)
+[9] tests et specs e2e EXISTANTS modifiés ou supprimés : 8 ['apps/api/src/common/staff-contract.spec.ts', 'apps/api/src/staff/staff-pin-rotation.spec.ts', 'apps/api/src/staff/staff-source-guards.spec.ts', 'apps/api/test/int/migration-non-empty.int-spec.ts', 'apps/api/test/int/staff-pin-rotation.int-spec.ts', 'apps/api/test/int/staff-schema.int-spec.ts', 'apps/pro/src/staff/staff-layer-state.test.ts', 'apps/pro/src/staff/staff-members-section.test.tsx'] (attendu exactement ['apps/api/src/common/staff-contract.spec.ts', 'apps/api/src/staff/staff-pin-rotation.spec.ts', 'apps/api/src/staff/staff-source-guards.spec.ts', 'apps/api/test/int/migration-non-empty.int-spec.ts', 'apps/api/test/int/staff-pin-rotation.int-spec.ts', 'apps/api/test/int/staff-schema.int-spec.ts', 'apps/pro/src/staff/staff-layer-state.test.ts', 'apps/pro/src/staff/staff-members-section.test.tsx']) ; neufs : ['apps/api/src/auth/account-logout.spec.ts', 'apps/api/src/staff/staff-account-logout.spec.ts', 'apps/api/test/int/staff-account-logout.int-spec.ts', 'e2e/specs/r71-fin-de-session.e2e.ts']
+VERDICT : ✓ toutes les conditions tenues
+
+[2 bis] se lit : cette pièce (commitée après ce relevé) ; et les seize harnais déclarés SOUS CONDITION par la table (désignés par lancer-touchees.py, à reporter si le code du lot périmait une de leurs ancres) que rien n'a eu à reporter — rejoués tels quels, empreintes identiques avant et après la série (neutralisation/empreintes-harnais-avant.txt et -apres.txt). Seuls neutralize-r59.py et neutralize-r61.py ont été reportés, et neutralize-r71.py est neuf.
+[3] se lit : la première écriture d'autorité (45742d5) ne porte que ZWADJ_CONTINUITE.md, l'arbitrage de Ko ; ZWADJ_CONTINUITE.md a ensuite reçu trois commits de plus (6f623ee, les écritures de clôture ; ce5ec60, la copie de la table remise à l'identique après l'extension 11 ; 1f6eb7f, deux catégories nommées au § 9).
+
+════════ 2. LES PORTES ET LES CAMPAGNES COUVRENT HEAD
+Les six portes et la seconde passe e2e ont été jouées sur 7fbbf68 (portes/_index.txt : « SHA: 7fbbf68… » ; portes/_index-seconde.txt : « HEAD 7fbbf68… », porcelain 0 au départ et à l'arrivée) ; les dix-neuf campagnes désignées sur 4a95d71 (neutralisation/_index.txt : « HEAD 4a95d71 · porcelain [0 ligne(s)] » aux 41 départs et arrivées) ; les deux reprises de r61 sur 0bc94d3 et b92914a. Depuis 7fbbf68 : 34 fichiers à fc3754d, dont hors docs/preuves/ : AGENTS.md, ZWADJ_BACKLOG.md, ZWADJ_CONTINUITE.md (les trois fichiers d'autorité) ; depuis b92914a, de même ; aucune ligne d'apps/, de packages/, d'e2e/ ni de neutralisation/. Le seul fichier de docs/preuves/ réécrit après les portes est neutralisation/r58-int.txt, une pièce que rien ne lit (D292) : trois PIN de la base jetable masqués (050996d ; tri-audit-d369b.txt).
+La passe D277 avant et après les écritures : docs/preuves/D369/passe-d277.txt.
+
+════════ 3. CE QUE LES ÉCRITURES D'AUTORITÉ PORTENT (contrôle ciblé de session : JWT, suites de 43 caractères, nom d'utilisateur du poste)
+Les trois fichiers d'autorité, relus entiers : 0 suite de forme JWT, 0 suite de 43 caractères ; 2 occurrences du nom d'utilisateur du poste, TOUTES DEUX ANTÉRIEURES AU LOT (ZWADJ_BACKLOG.md, lignes 3341 et 3384, un chemin d'un fichier hors dépôt cité par une entrée ancienne ; présentes à 84bc3bc) — non retouchées (le texte d'avant ne se réécrit pas) ; les 531 lignes que le lot a AJOUTÉES aux trois fichiers n'en portent aucune (diff 84bc3bc..HEAD). ⚠ Le commit 6f623ee est parti avant que ce compte soit lu (un « ; » à la place d'un « && » dans la commande) ; le compte a été instruit aussitôt après, avant toute poussée, et il n'accuse rien du lot.
+
+════════ 4. LE POSTE À LA FIN
+05/12/2026, 23:03:21 (heure du poste) : sur secteur (PowerLineStatus Online, BatteryStatus 2, charge 100 %) ; 0 événement Kernel-Power au journal système depuis 20:00 ; la requête d'éveil (docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1, rejouée telle quelle, reposée à 20:59 avant les portes) ARRÊTÉE à la fin des mesures et VÉRIFIÉE arrêtée à 22:56:02 puis à 23:03:21 (0 processus dont la ligne de commande nomme le script ; la requête du relevé assemble le nom en deux morceaux pour ne pas se compter elle-même ; `powercfg /requests` exige des droits d'administrateur et n'a pas été lu) ; node 0, chrome 0, headless_shell 0. La base de développement de Ko : ni lue ni écrite ; aucun .env lu ni modifié.
