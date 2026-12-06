@@ -1,0 +1,14 @@
+D371 — tri de l'audit de secrets « a » (D298, D299). Sortie scellée : `docs/preuves/D371/audit-secrets-d371a.txt` (sceau sha256:e388af0e…, 8 180 fichiers audités, 258 exclusions imprimées avec leur raison, 11 888 contextes d'alerte, exit 1 = alertes).
+Règle (D299) : TOUTE alerte absente de la sortie scellée précédente se trie au contexte avant le commit. Procédure : `docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D370/audit-secrets-d370b.txt docs/preuves/D371/audit-secrets-d371a.txt` (calibrée à ses deux bras : « D298 contre elle-même » 0 nouvelle, attendu 0 ; « D298 contre D297 » 2 nouvelles, attendu 2). Résultat : **11 alertes absentes de la précédente** (jeton 7, valeur-nommee-secrete 3, mot-de-passe 1), **les 11 lues au contexte** (lignes 26263 à 26283 de la sortie scellée).
+
+TRI — aucune des 11 n'est une valeur réelle :
+- 3 « jeton » sur `docs/preuves/D370/tri-audit-d370b.txt` (lignes 5, 6, 8) : le tri de D370 RÉCITE les motifs qu'il a triés (« token= », « const token = … creerCompte(ADMIN, "ADMIN") ») ; écho d'une pièce déjà triée.
+- 1 « valeur-nommee-secrete » sur `docs/preuves/D371/mesure-rfc6238.cjs:39` : `const SECRET = "12345678901234567890"` — **le secret de TEST PUBLIÉ de la RFC 6238, annexe B** (une valeur de la norme, pas un secret du projet) ; valeur « déjà présente dans 18 fichiers suivis ».
+- 1 « mot-de-passe » sur `docs/preuves/D371/mesures-cadrage.txt:282` : la ligne de CODE `password: account.password` du harnais e2e, citée par la mesure M52 (le nom d'une propriété).
+- 2 « valeur-nommee-secrete » sur `mesures-cadrage.txt:229` et `:232` : la déclaration `STAFF_PIN_HMAC_SECRET: z.string().min(32…)` du schéma d'environnement et la ligne de `.env.example` que la mesure M45 a **masquée elle-même** (`STAFF_PIN_HMAC_SECRET=<valeur non imprimée>`) ; aucune valeur n'a été imprimée.
+- 3 « jeton » sur `mesures-cadrage.txt:23, 24, 25` : les lignes de CODE `accessToken: await this.jwt.signAsync(payload)` (M02) ; le nom d'une variable et un appel.
+- 1 « jeton » sur `docs/preuves/front-client/FC-1/campagnes.txt:3` : une pièce ancienne, « valeur trop courte pour une recherche » (`token=` suivi d'un masque d'un caractère) ; la pièce est ANCIENNE (D351 et antérieures) et son contenu n'a pas changé ; **pourquoi elle apparaît « neuve » dans le différentiel n'est pas établi** (hypothèse : la clé de rapprochement du différentiel ; non vérifiée).
+Aucune de ces valeurs n'est un secret du projet.
+
+LE CONTRÔLE DÉDIÉ « 0 VALEUR RÉELLE SUR N FICHIERS » (D299, `docs/preuves/D299/outils/aucune-valeur-reelle.py`) : **non rejoué, et dit comme tel** — il cherche les valeurs d'un JOURNAL à valeurs réelles qu'on lui nomme ; ce lot n'en a produit aucun (aucune API, aucune base, aucun `.env` lu, M45 masque le seul fichier d'exemple qu'il ouvre).
+⚠ Une seule mesure de ce lot sort du dépôt : `npm view` sur quatre noms de paquets publics (M70) ; sa sortie ne porte aucune donnée du projet ni aucune valeur.
