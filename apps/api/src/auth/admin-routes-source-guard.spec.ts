@@ -57,6 +57,8 @@ const ADMIN_AUTORISE: Record<string, string> = {
   // Rang 74 (D372, MFA-1) — deux fichiers de la MFA nomment ADMIN SANS ouvrir aucune route (aucune route en MFA-1) :
   "mfa/mfa-audit.ts": "les lignes de journal de la MFA : le rôle de l'acteur est une valeur écrite (patron de common/admin-audit.ts)",
   "mfa/admin-mfa-reset.ts": "le script de remise à zéro refuse un compte qui n'est pas ADMIN (LA-8) : il LIT la base, il n'ouvre aucune route",
+  // Rang 76 (D374, MFA-2) — la session d'un administrateur : « ce rôle passe par un défi », « ce compte peut vérifier », « cette ligne doit porter une preuve ». Une décision sur la CONNEXION, pas une route.
+  "mfa/mfa-session.ts": "le module pur de la session d'un administrateur : le défi au login, la relecture du compte à la vérification, le verdict du renouvellement",
   "account/account-emails.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)",
   "auth/auth-emails.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)",
   "auth/auth.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)"
@@ -142,11 +144,13 @@ describe("D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert »
     expect(/\bnew Date\s*\(|\bDate\.now\s*\(/.test(code)).toBe(false);
   });
 
-  it("la lecture du compte est UNE requête par clé primaire, bornée à deux colonnes (rôle, statut) — l'adaptateur ne rend rien d'autre", () => {
+  // ⛔ Rang 76 (D374, R-4) — la forme change, la règle non : « deux colonnes par `findUnique` » devient UNE requête SQL écrite à la main, par clé primaire, avec la jointure du facteur
+  // (un `select` imbriqué de Prisma peut émettre deux requêtes : LA-13). Le NOMBRE de requêtes est MESURÉ au journal par `admin-mfa-login.int-spec.ts` ; ici, la forme.
+  it("la lecture du compte est UNE requête par clé primaire : le rôle, le statut et le facteur, par UNE jointure — l'adaptateur ne rend rien d'autre", () => {
     const { existe, code } = lire("auth/admin-account.prisma.ts");
     expect(existe).toBe(true);
-    expect(code.match(/\bfindUnique\(/g)?.length ?? 0).toBe(1);
-    expect(code).toMatch(/select:\s*\{\s*role:\s*true,\s*status:\s*true\s*\}/);
-    expect(/\bfindMany\(|\bfindFirst\(|\bcount\(/.test(code)).toBe(false);
+    expect(code.match(/\$queryRaw\b/g)?.length ?? 0).toBe(1);
+    expect(code).toMatch(/FROM users u LEFT JOIN admin_mfa_factors f ON f\.user_id = u\.id WHERE u\.id = /);
+    expect(/\bfindUnique\(|\bfindMany\(|\bfindFirst\(|\bcount\(|\$queryRawUnsafe|\$executeRaw/.test(code)).toBe(false);
   });
 });

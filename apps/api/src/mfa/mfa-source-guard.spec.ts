@@ -34,11 +34,15 @@ const rel = (base: string, chemin: string) => relative(base, chemin).split(sep).
 const sourcesMfa = () => fichiersTs(MFA).map((c) => ({ nom: rel(MFA, c), code: sansCommentaires(readFileSync(c, "utf8")) }));
 
 /** Les modules PURS de la MFA (D187) : aucune dépendance hors `node:crypto` et d'autres modules purs du même dossier. Liste FERMÉE. */
-const MODULES_PURS = ["admin-mfa-reset.ts", "mfa-attempts.ts", "mfa-audit.ts", "mfa-codes.ts", "mfa-store.types.ts", "mfa-vault.ts", "mfa-verifier.ts", "totp.ts"];
+// Rang 76 (D374, MFA-2) : + `mfa-session.ts`, le module pur des décisions de la session d'un administrateur.
+const MODULES_PURS = ["admin-mfa-reset.ts", "mfa-attempts.ts", "mfa-audit.ts", "mfa-codes.ts", "mfa-session.ts", "mfa-store.types.ts", "mfa-vault.ts", "mfa-verifier.ts", "totp.ts"];
 /** Les SEULS fichiers de `src` hors du dossier qui importent la MFA (LA-12 : aucun module, aucun fournisseur, aucune route). Liste FERMÉE. */
 /** Les modules purs HORS du dossier qu'un module pur de la MFA peut importer, NOMMÉS : la remise à zéro reprend la confirmation de la rotation (R-5 : une règle, pas une copie). */
-const PURS_EXTERIEURS: Record<string, string[]> = { "admin-mfa-reset.ts": ["../staff/staff-pin-rotation"] };
-const IMPORTEURS_AUTORISES = ["account/account-deletion.service.ts", "admin/first-admin.ts", "config/env.ts"];
+// Rang 76 (D374) : la session lit le TYPE de la claim dans le verdict pur du garde (`auth/admin-access.ts`, sans dépendance) — une forme, pas une copie.
+const PURS_EXTERIEURS: Record<string, string[]> = { "admin-mfa-reset.ts": ["../staff/staff-pin-rotation"], "mfa-session.ts": ["../auth/admin-access"] };
+// ⛔ Rang 76 (D374, MFA-2, LA-12) — « aucune route » était l'interdit de MFA-1 ; MFA-2 ouvre la connexion à deux temps : le service qui câble les ports et le module qui les fournit importent la MFA.
+// La liste reste FERMÉE : un sixième importeur la fait rougir.
+const IMPORTEURS_AUTORISES = ["account/account-deletion.service.ts", "admin/first-admin.ts", "auth/admin-mfa-login.service.ts", "auth/auth.module.ts", "config/env.ts"];
 
 // ── Les détecteurs ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const HORLOGE = /\bnew Date\s*\(\s*\)|\bDate\.now\s*\(|\bperformance\.now\s*\(|\bsetTimeout\s*\(|\bsetInterval\s*\(/;
@@ -89,6 +93,7 @@ describe("la MFA (MFA-1) : ce qu'elle ne contient PAS", () => {
     expect(noms.length, "zéro fichier parcouru ne prouve rien (D290)").toBeGreaterThanOrEqual(MODULES_PURS.length + 1);
     for (const pur of MODULES_PURS) expect(noms, pur).toContain(pur);
     expect(noms).toContain("admin-mfa-store.prisma.ts");
+    expect(noms).toContain("admin-mfa-challenges.prisma.ts");
   });
 
   it("aucune horloge de l'API (MD-5 : le temps est celui de la base, passé en paramètre)", () => {
@@ -137,7 +142,7 @@ describe("la MFA (MFA-1) : ce qu'elle ne contient PAS", () => {
 });
 
 describe("hors du dossier : qui touche la MFA", () => {
-  it("seuls trois fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la configuration)", () => {
+  it("seuls cinq fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la configuration, et depuis MFA-2 le service et le module de la connexion)", () => {
     const fichiers = fichiersTs(SRC).filter((c) => !c.startsWith(MFA + sep));
     expect(fichiers.length, "zéro fichier parcouru ne prouve rien (D290)").toBeGreaterThan(50);
     const importeurs = fichiers

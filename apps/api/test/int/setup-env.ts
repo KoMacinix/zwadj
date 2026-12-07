@@ -37,6 +37,8 @@ process.env.THROTTLE_STAFF_ACTIVATE_LIMIT = "10000";
 process.env.THROTTLE_STAFF_LOGIN_LIMIT = "10000";
 // Rang 58 (D356, MP-36) — le MÊME levier (D128) pour la connexion par PIN : les courses du PIN envoient vingt requêtes en parallèle, le 429 de cette clé n'est pas ce qu'elles mesurent.
 process.env.THROTTLE_STAFF_PIN_LIMIT = "10000";
+// Rang 76 (D374, S-453) — le MÊME levier (D128) pour la vérification du second facteur d'un administrateur : la course de MD-12 envoie vingt vérifications en parallèle.
+process.env.THROTTLE_MFA_VERIFY_LIMIT = "10000";
 process.env.THROTTLE_CHANGE_PASSWORD_LIMIT = "10000";
 // Rang 44 (D341) — LEVIER OUBLIÉ AUX ROUGES, trouvé à la première passe verte : `POST /me/change-email` (limite réelle : 3 / 15 min / IP, `AUTH_THROTTLE.changeEmail`) était la seule clé de la famille à ne pas être
 // relâchée. Le spec du garde du personnel rejoue TOUTES les routes d'un Pro plusieurs fois dans une même application : la quatrième requête rendait 429 (le ThrottlerGuard précède tout), et le cas « la session d'une

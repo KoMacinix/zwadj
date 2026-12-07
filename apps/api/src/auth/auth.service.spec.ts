@@ -3,11 +3,19 @@ import { JwtService } from "@nestjs/jwt";
 import type { ConfigService } from "@nestjs/config";
 import type { PinoLogger } from "nestjs-pino";
 import type { PrismaService } from "../prisma/prisma.service";
-import { AuthService } from "./auth.service";
+import { AuthService, type LoginResult } from "./auth.service";
+import type { AdminMfaLoginService } from "./admin-mfa-login.service";
 import type { AuthEmailsService } from "./auth-emails.service";
 import type { PasswordService } from "./password.service";
 import { TokenService } from "./token.service";
 import { AUTH } from "./auth.constants";
+
+/** Rang 76 (D374) — `login()` rend une UNION (une session, ou le défi d'un administrateur) : ces tests lisent une SESSION, et le disent. */
+async function seance(p: ReturnType<AuthService["login"]>): Promise<LoginResult> {
+  const r = await p;
+  if (r.refreshCookie === undefined) throw new Error("un défi, pas une session");
+  return r;
+}
 
 /**
  * Matrice de décision du LOGIN (D1 × D5) en unitaire avec mocks : les specs
@@ -101,7 +109,9 @@ function makeService(user: UserRow | null, passwordOk: boolean) {
     jwt,
     config as unknown as ConfigService,
     logger as unknown as PinoLogger,
-    googleVerifier
+    googleVerifier,
+    // Rang 76 (D374) — la MFA d'un administrateur, drapeau FERMÉ : aucun défi, aucun refus au renouvellement (ce spec mesure la connexion d'avant).
+    { enforced: false, needsChallenge: () => false, refreshVerdict: async () => ({ ok: true, claim: undefined }) } as unknown as AdminMfaLoginService
   );
   return { service, prisma, passwords, logger, emails, googleVerifier };
 }
@@ -184,7 +194,7 @@ describe("AuthService.login — matrice D1 × D5", () => {
 
   it("CLIENT non vérifié : connexion PERMISE (D1), emailVerified: false pour le bandeau", async () => {
     const { service, prisma } = makeService(makeUser({ emailVerifiedAt: null }), true);
-    const { response, refreshCookie } = await service.login(CREDENTIALS);
+    const { response, refreshCookie } = await seance(service.login(CREDENTIALS));
 
     expect(response.user.emailVerified).toBe(false);
     expect(response.user.proProfile).toBeNull();
@@ -200,7 +210,7 @@ describe("AuthService.login — matrice D1 × D5", () => {
       proProfile: { businessName: "Salle El Ryad", phone: "+213551234567", phone2: null, notifyByEmail: true, notifyBySms: false }
     });
     const { service } = makeService(user, true);
-    const { response } = await service.login(CREDENTIALS);
+    const { response } = await seance(service.login(CREDENTIALS));
 
     // D60 (F1) — les canaux voyagent AVEC la session : sans eux, l'écran de
     // réglage ne saurait pas quoi cocher au montage.
@@ -221,7 +231,7 @@ describe("AuthService.login — matrice D1 × D5", () => {
 
   it("rememberMe: false — persistent: false envoyé au create ET refreshCookie.persistent: false (D27)", async () => {
     const { service, prisma } = makeService(makeUser({}), true);
-    const { refreshCookie } = await service.login({ ...CREDENTIALS, rememberMe: false });
+    const { refreshCookie } = await seance(service.login({ ...CREDENTIALS, rememberMe: false }));
 
     expect(prisma.refreshToken.create).toHaveBeenCalledWith(
       expect.objectContaining({ data: expect.objectContaining({ persistent: false }) })
@@ -231,7 +241,7 @@ describe("AuthService.login — matrice D1 × D5", () => {
 
   it("rememberMe: true (défaut) — persistent: true en base et sur le contrat cookie (D27)", async () => {
     const { service, prisma } = makeService(makeUser({}), true);
-    const { refreshCookie } = await service.login(CREDENTIALS);
+    const { refreshCookie } = await seance(service.login(CREDENTIALS));
 
     expect(prisma.refreshToken.create).toHaveBeenCalledWith(
       expect.objectContaining({ data: expect.objectContaining({ persistent: true }) })
@@ -241,7 +251,7 @@ describe("AuthService.login — matrice D1 × D5", () => {
 
   it("le refresh token part HASHÉ en base (sha256 hex), jamais la valeur brute (D7)", async () => {
     const { service, prisma } = makeService(makeUser({}), true);
-    const { refreshCookie } = await service.login(CREDENTIALS);
+    const { refreshCookie } = await seance(service.login(CREDENTIALS));
 
     const created = prisma.refreshToken.create.mock.calls[0]![0] as {
       data: { tokenHash: string; userId: string; expiresAt: Date };

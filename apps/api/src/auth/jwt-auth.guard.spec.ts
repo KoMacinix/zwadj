@@ -55,6 +55,23 @@ describe("JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6)", () => 
     expect(request.user).toEqual({ userId: "user-123", role: "CLIENT" });
   });
 
+  // Rang 76 (D374, MFA-2) — la claim de la preuve du second facteur passe du jeton à la requête : sans elle, `RolesGuard` ne peut rien comparer (MD-13).
+  it("token d'administrateur vérifié : la claim `mfa` (version, date d'inscription) est attachée à la requête", async () => {
+    const signe = await jwt.signAsync({ sub: "admin-1", role: "ADMIN", mfa: { v: 2, at: 1_799_000_000_123 } });
+    const request: FakeRequest = { headers: { authorization: `Bearer ${signe}` } };
+    await expect(guard.canActivate(contextFor(ProtectedProbe, request))).resolves.toBe(true);
+    expect(request.user).toEqual({ userId: "admin-1", role: "ADMIN", mfa: { v: 2, at: 1_799_000_000_123 } });
+  });
+
+  it("une claim `mfa` mal formée n'est PAS attachée (elle ne peut pas venir de nous ; le garde la tiendra pour absente)", async () => {
+    for (const mfa of [{ v: "2", at: 1 }, { v: 2 }, "2", null]) {
+      const signe = await jwt.signAsync({ sub: "admin-1", role: "ADMIN", mfa });
+      const request: FakeRequest = { headers: { authorization: `Bearer ${signe}` } };
+      await expect(guard.canActivate(contextFor(ProtectedProbe, request))).resolves.toBe(true);
+      expect(request.user, JSON.stringify(mfa)).toEqual({ userId: "admin-1", role: "ADMIN" });
+    }
+  });
+
   it("schéma « bearer » insensible à la casse (RFC 7235)", async () => {
     const request: FakeRequest = { headers: { authorization: `bearer ${await jwt.signAsync(payload)}` } };
     await expect(guard.canActivate(contextFor(ProtectedProbe, request))).resolves.toBe(true);

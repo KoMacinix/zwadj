@@ -31,15 +31,19 @@ export interface TestContext {
  *  vérificateur Google → table locale (Lot 8).
  *  `controllers` (Lot 2) : sondes montées EN PLUS pour prouver les guards
  *  globaux sur des routes qui n'existent pas encore dans le domaine (RBAC). */
-export async function createTestApp(options?: { controllers?: Type<unknown>[] }): Promise<TestContext> {
+export async function createTestApp(options?: { controllers?: Type<unknown>[]; adminMfaEnforced?: boolean }): Promise<TestContext> {
   const emails: SendEmailInput[] = [];
   const whatsapps: SendWhatsAppInput[] = [];
   const senders = { failEmail: false, failWhatsApp: false };
   const googleTokens = new Map<string, GoogleIdTokenPayload>();
-  const moduleRef = await Test.createTestingModule({
+  const builder = Test.createTestingModule({
     imports: [AppModule],
     controllers: options?.controllers ?? []
-  })
+  });
+  // Rang 76 (D374, R-1) — le drapeau de la MFA ADMIN se LÈVE ICI, par l'option de test, jamais par l'environnement (`validateEnv` refuse `ADMIN_MFA_ENFORCED=true` tant que MFA-4 n'existe pas).
+  // Le fournisseur est remplacé par son NOM : sans l'option, rien ne change (le défaut est le drapeau de la configuration, fermé).
+  if (options?.adminMfaEnforced === true) builder.overrideProvider("ADMIN_MFA_ENFORCEMENT").useValue(true);
+  const moduleRef = await builder
     .overrideProvider(EMAIL_SENDER)
     .useValue({
       send: async (input: SendEmailInput) => {

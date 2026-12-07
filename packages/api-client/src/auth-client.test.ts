@@ -2,7 +2,8 @@
 // le SINGLE-FLIGHT du refresh — l'API traite un refresh concurrent du même
 // token comme une réutilisation (D10), le front DOIT donc sérialiser.
 import { describe, expect, it, vi } from "vitest";
-import { ApiError, NetworkError, createAuthClient } from "./auth-client";
+import type { LoginOutcome } from "@zwadj/types";
+import { ApiError, MfaRequiredError, NetworkError, createAuthClient, requireSession, type AuthClient } from "./auth-client";
 
 const BASE = "http://api.test";
 
@@ -336,5 +337,72 @@ describe("createAuthClient — réponse binaire (responseType: blob)", () => {
   it("sans `responseType`, rien ne change : la réponse JSON se parse toujours (aucun appelant existant n'est touché)", async () => {
     const impl = (async () => new Response(JSON.stringify({ ok: 1 }), { status: 200 })) as unknown as typeof fetch;
     await expect(createAuthClient(BASE, impl).authedRequest<{ ok: number }>("/x")).resolves.toEqual({ ok: 1 });
+  });
+});
+
+// ── Rang 76 (D374, MFA-2) — le login devient une UNION : une session, ou le DÉFI d'un administrateur (MD-20) ─────────────────────────────────
+/** Égalité de types portée par `tsc` (pas par vitest) : le retour de `login` EST l'union du contrat. */
+type Identiques<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
+const _loginRendLUnion: Identiques<Awaited<ReturnType<AuthClient["login"]>>, LoginOutcome> = true;
+void _loginRendLUnion;
+
+const DEFI = { mfaRequired: true, purpose: "VERIFY", challengeToken: "C".repeat(43) };
+
+describe("createAuthClient — le défi d'un administrateur (MD-20)", () => {
+  it("un DÉFI au login : le client le rend tel quel et ne garde AUCUN jeton — /me part sans Bearer", async () => {
+    const { impl, calls } = makeFetch({
+      "POST /auth/login": () => ({ status: 200, body: DEFI }),
+      "GET /auth/me": () => ({ status: 401, body: businessError("UNAUTHENTICATED", "auth.errors.unauthenticated") }),
+      "POST /auth/refresh": () => ({ status: 401, body: businessError("UNAUTHENTICATED", "auth.errors.unauthenticated") })
+    });
+    const client = createAuthClient(BASE, impl);
+    expect(await client.login({ email: "a@b.dz", password: "x" })).toEqual(DEFI);
+    expect(client.getAccessToken()).toBeNull();
+    await client.me().catch(() => undefined);
+    const me = calls.find((c) => c.url.endsWith("/auth/me"));
+    expect(new Headers(me?.init?.headers).get("Authorization")).toBeNull();
+  });
+
+  it("verifyMfa : POST /auth/mfa/verify { challengeToken, code } ; la session rendue est gardée comme au login", async () => {
+    const corps: unknown[] = [];
+    const { impl, calls } = makeFetch({
+      "POST /auth/mfa/verify": (init) => {
+        corps.push(JSON.parse(String(init?.body)));
+        return { status: 200, body: { accessToken: "jwt-verifie", user: { ...USER, role: "ADMIN" } } };
+      },
+      "GET /auth/me": () => ({ status: 200, body: USER })
+    });
+    const client = createAuthClient(BASE, impl);
+    const session = await client.verifyMfa({ challengeToken: "C".repeat(43), code: "123456" });
+    expect(session.accessToken).toBe("jwt-verifie");
+    expect(corps).toEqual([{ challengeToken: "C".repeat(43), code: "123456" }]);
+    expect(client.getAccessToken()).toBe("jwt-verifie");
+    await client.me();
+    const me = calls.find((c) => c.url.endsWith("/auth/me"));
+    expect(new Headers(me?.init?.headers).get("Authorization")).toBe("Bearer jwt-verifie");
+    expect(calls.find((c) => c.url.endsWith("/auth/mfa/verify"))?.init?.credentials).toBe("include");
+  });
+
+  it("verifyMfa refusé : ApiError MFA_INVALID, et aucun jeton gardé", async () => {
+    const { impl } = makeFetch({ "POST /auth/mfa/verify": () => ({ status: 401, body: businessError("MFA_INVALID", "auth.errors.mfaInvalid") }) });
+    const client = createAuthClient(BASE, impl);
+    const err = await client.verifyMfa({ challengeToken: "C".repeat(43), code: "000000" }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect((err as ApiError).code).toBe("MFA_INVALID");
+    expect(client.getAccessToken()).toBeNull();
+  });
+
+  it("requireSession : une session passe telle quelle ; un défi LÈVE MfaRequiredError (un consommateur qui ne sait pas le traiter n'ouvre rien)", () => {
+    const session = { accessToken: "jwt", user: USER } as never;
+    expect(requireSession(session)).toBe(session);
+    const leve = (() => {
+      try {
+        requireSession(DEFI as never);
+        return null;
+      } catch (e) {
+        return e;
+      }
+    })();
+    expect(leve).toBeInstanceOf(MfaRequiredError);
   });
 });

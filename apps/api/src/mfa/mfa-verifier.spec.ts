@@ -44,7 +44,7 @@ function magasin(reservation: MfaReserveResult, options: { totpOk?: boolean; bac
 
 function reservee(lastUsedStep: number | null = null, cles = CLES): MfaReserveResult {
   const s = sealSecret(cles, COMPTE, SECRET);
-  return { reserved: true, secretCiphertext: s.ciphertext, secretNonce: s.nonce, keyVersion: s.keyVersion, version: 4, lastUsedStep, failedCount: 1, nowMs: MAINTENANT_BASE };
+  return { reserved: true, secretCiphertext: s.ciphertext, secretNonce: s.nonce, keyVersion: s.keyVersion, version: 4, enrolledAtMs: 1_799_000_000_000, lastUsedStep, failedCount: 1, nowMs: MAINTENANT_BASE };
 }
 
 describe("la réservation refusée : rien d'autre n'est appelé", () => {

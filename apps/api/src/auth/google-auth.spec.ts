@@ -6,6 +6,7 @@ import type { PinoLogger } from "nestjs-pino";
 import { Prisma } from "../generated/prisma/client";
 import type { PrismaService } from "../prisma/prisma.service";
 import { AuthService } from "./auth.service";
+import type { AdminMfaLoginService } from "./admin-mfa-login.service";
 import type { AuthEmailsService } from "./auth-emails.service";
 import { GoogleAuthDisabledError, GoogleTokenInvalidError, type GoogleIdTokenPayload } from "./google.types";
 import type { PasswordService } from "./password.service";
@@ -87,7 +88,9 @@ function makeService() {
     jwt,
     config as unknown as ConfigService,
     logger as unknown as PinoLogger,
-    verifier
+    verifier,
+    // Rang 76 (D374) — la MFA d'un administrateur, drapeau FERMÉ : aucun défi, aucun refus au renouvellement (ce spec mesure la connexion d'avant).
+    { enforced: false, needsChallenge: () => false, refreshVerdict: async () => ({ ok: true, claim: undefined }) } as unknown as AdminMfaLoginService
   );
   return { service, prisma, verifier };
 }
