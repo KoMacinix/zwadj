@@ -1,0 +1,47 @@
+⚠ PREMIÈRE PASSE (même jour, avant la correction de l'outil) : « ✗ elle porte l'arbitrage du rang 75 : 2 (attendu 1) » — défaut de l'EXTRACTEUR (D275) : `grep -c` comptait aussi la ligne annotée qui NOMME le bloc ; sortie brute relue : les deux lignes sont « +⇒ ~~**RANG 75 : EN ATTENTE…~~ ⛔ *(… voir le bloc « ARBITRÉ PAR KO — LE RANG 75 (D373) » …* » et « +⛔ **ARBITRÉ PAR KO — LE RANG 75 (D373)** : … ». Corrigé (lignes ajoutées qui OUVRENT le bloc, plus un bras négatif), contrôle REJOUÉ EN ENTIER ci-dessous (D298).
+
+D373 — contrôle de fin de lot · 07/12/2026 15:58:30 · HEAD 517249b04569537b9aa10d249e721ebcf906e5bf
+== les commits du lot (--first-parent, du plus ancien au plus récent) : 12
+  aa88283 docs(rang-75): D373 - table d'ouverture, SEULE : le cache de contextes_de() dans l'audit de secrets
+  93bfb60 docs(rang-75): D373 - la consigne en piece, la regle des portes (avant toute mesure), la lecture adverse (LA-1 : R-1 et R-2 se contredisent 
+  f506e50 test(rang-75): D373 - le rouge contre 1d96303 AVANT le code (sonde : 2 recherches pour une meme valeur presente deux fois, AssertionError ; 
+  300f871 fix(rang-75): D373 - audit-secrets.py : une seule recherche git grep par valeur (cache en memoire pour une execution), un compteur des reche
+  742f08f test(rang-75): D373 - neutralize-r75.py : trois cibles sur audit-secrets.py (cache retire, recherche court-circuitee, compteur muet), morsur
+  47f7899 docs(rang-75): D373 - extension 1 de la table, SEULE : les journaux de la passe des portes
+  c69e096 docs(rang-75): D373 - pieces d'apres le code, masquees : R-1 (A = B octet pour octet, sceau compris ; C = B + les 3 lignes predites), R-3 (4
+  c56954f docs(rang-75): D373 - premiere ecriture d'autorite, SEULE : l'arbitrage de Ko pour le rang 75 (adoption de la consigne du relecteur ; S-429 
+  1bbbe2e docs(rang-75): D373 - cloture : RANG 75 CLOS SUR LE CODE, RANG 76 EN ATTENTE DE CADRAGE DU RELECTEUR (candidat : MFA-2), copie de la table, 
+  ff07bb4 docs(rang-75): D373 - extension 2 de la table, SEULE : l'outil du controle de fin de lot
+  316b57b docs(rang-75): D373 - l'outil du controle de fin de lot, et la copie de la table alignee sur l'extension 2
+  517249b docs(rang-75): D373 - le controle de fin de lot corrige : l'extracteur comptait la ligne annotee qui nomme le bloc d'arbitrage (2 pour 1) ; 
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de aa88283 : docs/preuves/D373/table-ouverture.md (attendu docs/preuves/D373/table-ouverture.md)
+== 2. tout fichier du diff est déclaré par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non déclarés sur 35 examinés : 0 (attendu 0)
+== 3. l'ordre
+  ✓ lecture adverse (93bfb60) avant le premier .md d'autorité (c56954f) : oui (attendu oui)
+  ✓ règle des portes (93bfb60) avant la première pièce de mesure (f506e50) : oui (attendu oui)
+  ✓ la première écriture d'autorité est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 75 (lignes ajoutées qui ouvrent le bloc) : 1 (attendu 1)
+  ✓ calibration, bras négatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ les pièces du rouge (f506e50) AVANT le code (300f871), D334 : oui (attendu oui)
+  ✓ l'audit (a) (f506e50) commité avec ou avant les pièces qu'il couvre : oui (attendu oui)
+  ✓ l'audit (b) (c69e096) commité avec ou avant les pièces d'après le code (c69e096) : oui (attendu oui)
+  ✓ l'extension 1 (47f7899) est SEULE : docs/preuves/D373/table-ouverture.md (attendu docs/preuves/D373/table-ouverture.md)
+  ✓ l'extension 2 (ff07bb4) est SEULE : docs/preuves/D373/table-ouverture.md (attendu docs/preuves/D373/table-ouverture.md)
+  ✓ l'extension 1 avant les journaux qu'elle déclare : oui (attendu oui)
+== 4. le code
+  ✓ empreinte du fichier commité = la version C jouée par R-1 : abbb1aedcd29f5420f0d651fb0671d6305d2f33ce651e6b854fd8f77118265cf (attendu abbb1aedcd29f5420f0d651fb0671d6305d2f33ce651e6b854fd8f77118265cf)
+  ✓ lignes propres au fichier commité face à la pièce B (le bras) : 15 (attendu 15)
+  ✓ lignes propres à la pièce B : 0 (attendu 0)
+== 5. le périmètre (R-5)
+  ✓ fichiers d'apps/ ou de packages/ : 0 (attendu 0)
+  ✓ fichiers hors neutralisation/, docs/preuves/D373/ et des trois .md : 0 (attendu 0)
+== 6. la copie de la table dans ZWADJ_CONTINUITE.md
+  ✓ copie identique à la table : True (6265 caractères comparés)
+== 7. l'arbre
+  ✓ stash : 0 (attendu 0)
+  ✓ worktrees (celui de R-1 retiré) : 1 (attendu 1)
+  git status --porcelain : 1 ligne(s) — ce contrôle tourne AVANT le commit de sa propre sortie
+  local HEAD : 517249b04569537b9aa10d249e721ebcf906e5bf · origin/main : 1d9630390b798dc558defc2e63a3ef1d5a80d9a5 (avant le push ; l'égalité après push est vérifiée au rapport)
+== BILAN : toutes les conditions tenues
