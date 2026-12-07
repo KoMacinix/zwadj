@@ -1,0 +1,24 @@
+D372 — contrôle de fin de lot. SHA de départ cb1ddb2 ; HEAD examiné 7c425b6.
+commits du lot (--first-parent, ordre chronologique) : 13 ; fusions parmi eux : 0
+[1] premier commit 52dd5d6 : fichiers ['docs/preuves/D372/table-ouverture.md'] -> ✓ (attendu : table-ouverture.md seul)
+[2] fichiers modifiés ou ajoutés depuis le départ : 160 ; chemins complets déclarés par la table (extensions comprises) : 163 ; NON déclarés : 0 (attendu 0) []
+    calibration, bras négatif : un chemin inventé « apps/api/src/mfa/invente.ts » déclaré ? False (attendu False) ; bras positif : « apps/api/src/mfa/totp.ts » déclaré ? True (attendu True)
+[2 bis] déclarés et ABSENTS du diff : 3 (à lire : conditionnels non réalisés, ou la pièce de ce contrôle)
+      · docs/preuves/D372/controle-fin-de-lot.txt
+      · neutralisation/neutralize-adm2.py
+      · neutralisation/neutralize-r29.py
+[3] lecture adverse versée au commit eb9d946 (rang 2) ; premiers commits des trois .md d'autorité : ['45e1370', '8f1216d', '8f1216d'] (rangs [11, 12, 12]) ; la PREMIÈRE écriture d'autorité (45e1370) ne porte que ZWADJ_CONTINUITE.md : True -> ✓
+[4] pièces des rouges (api, int, existants-int) aux commits ['fa18cd0'] (rang max 5) ; premier commit de code e2dc8fc (rang 6), 18 fichier(s) de code ; commits de code ['e2dc8fc'] -> ✓
+[4 bis] 3 pièces de rouge ; empreintes lues : 33 ; conformes au fichier du commit qui les verse (octets ou forme CRLF) : 33 ; écarts : [] (attendu []) -> ✓
+[4 ter] la note des corrections : 4 fichier(s) déclarés (attendu 4) ; empreintes « avant » = commit des rouges fa18cd0 ET « après » = HEAD : 4 sur 4 ; note commitée en 38f4b6a (rang 10) avec le rejeu : True ; ÉCART DE FORME DÉCLARÉ : les tests corrigés sont commités avant la note -> ✓
+[5] extension 1 : 3 fichier(s) dont 3 neuf(s), commit de l'extension 0309578 (rang 3, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 5 ; commités : 3 -> ✓
+[5] extension 2 : 10 fichier(s) dont 10 neuf(s), commit de l'extension e85d30d (rang 4, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 5 ; commités : 10 -> ✓
+[5] extension 3 : 103 fichier(s) dont 103 neuf(s), commit de l'extension 44b4eff (rang 8, SEUL : True) ; premier commit d'un de ses fichiers neufs au rang 9 ; commités : 101 -> ✓
+    extensions lues : 3 (attendu 3) -> ✓
+[6] git status --short : 0 ligne(s) (attendu 0) []
+[7] le périmètre (aucune ligne d'apps/client, apps/pro, packages/, aucun contrôleur ni module ; dans apps/api/src seuls mfa/, config/, admin/, account/ et les deux gardes de l'extension 1) : 160 fichiers examinés, 0 interdits (attendu 0) [] ; calibration 2 bras ✓
+[8] .gitattributes touché par le lot : False (attendu False)
+[9] tests et fichiers e2e EXISTANTS modifiés ou supprimés : 8 ['apps/api/src/account/account-deletion.service.spec.ts', 'apps/api/src/admin/first-admin.spec.ts', 'apps/api/src/auth/admin-routes-source-guard.spec.ts', 'apps/api/src/config/env.spec.ts', 'apps/api/src/staff/staff-source-guards.spec.ts', 'apps/api/test/int/first-admin.int-spec.ts', 'apps/api/test/int/migration-non-empty.int-spec.ts', 'e2e/playwright.config.ts'] (attendu exactement les 8 déclarés par la table § B et l'extension 1) -> ✓
+[10] ordre des audits : « a » au commit fa18cd0 (rang 5) ≤ pièces des rouges (rang 5) ; « b » au commit 38f4b6a (rang 10) ≤ pièces des campagnes et des portes (rangs [10, 10, 10, 10]) -> ✓
+[11] codes et clés dans les pièces versées (.txt, .md, .log de docs/preuves/D372, hors outils) : 0 sur 103 fichier(s) (attendu 0) ; calibration du chercheur : rejouée -> ✓
+VERDICT : ✓ toutes les conditions tenues
