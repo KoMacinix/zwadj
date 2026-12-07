@@ -155,3 +155,22 @@ docs/preuves/D374/outils/controle-fin-de-lot.sh
 ## C. Extensions
 
 *(aucune à l'ouverture)*
+
+**Extension 1** (07/12/2026, à la désignation, AVANT de les jouer — règle de D360, 1 b) — les campagnes que `docs/preuves/D355/neutralisation/lancer-touchees.py 31c8c3d…` désigne (8 sur 89), jouées EN ENTIER avec leurs options (`--int` pour toutes ; `--e2e` pour `r61`, `r71` et `r72`, qui ont des cibles de navigateur), **NON modifiées** tant qu'aucune ancre n'est périmée ; une ancre périmée par ce lot ⇒ une extension de plus, AVANT la modification du harnais concerné :
+
+```
+neutralisation/neutralize-r33.py
+neutralisation/neutralize-r44.py
+neutralisation/neutralize-r58.py
+neutralisation/neutralize-r61.py
+neutralisation/neutralize-r71.py
+neutralisation/neutralize-r72.py
+neutralisation/neutralize-r74.py
+neutralisation/neutralize-r76.py
+```
+
+Et la pièce qui rend leur bilan, à côté de `touchees.txt` :
+
+```
+docs/preuves/D374/neutralisation/bilan-touchees.txt
+```
