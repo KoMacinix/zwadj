@@ -104,3 +104,9 @@ docs/preuves/D373/portes/test-int.txt
 docs/preuves/D373/portes/test-e2e.txt
 docs/preuves/D373/portes/etat-machine-pendant.txt
 ```
+
+**Extension 2** (07/12/2026, à la clôture) — l'outil du contrôle de fin de lot, versé à côté de sa sortie :
+
+```
+docs/preuves/D373/outils/controle-fin-de-lot.sh
+```
