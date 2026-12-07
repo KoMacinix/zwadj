@@ -1,0 +1,401 @@
+# D360 — pièce « journal r74 R-4-int-promotion.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 21 occurrence(s) remplacée(s) sur 401 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 31075 octets, sha256 41e451f3cc93534ec1fbf77e3f76f78a163e73b272ec82175ac804540c504143.
+⛔ PIÈCE MASQUÉE — journal r74 R-4-int-promotion.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 30308 octets, sha256 1b60711e58c844494e2eb8049d38541597fe2f7524776aa841e8367dcfb6dca4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/first-admin.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/first-admin.int-spec.ts (17 tests | 10 failed) 10144ms
+   × un compte vérifié et actif est promu > le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN ; le hachage du mot de passe est INTACT ; UNE ligne de journal sans e-mail 921ms
+     → 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+   × un compte vérifié et actif est promu > l'adresse saisie au terminal est normalisée : majuscules et espaces autour ne font pas échouer 228ms
+     → 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+   ✓ un compte vérifié et actif est promu > --dry-run : dit ce qui SERAIT fait, n'écrit RIEN (ni rôle, ni ligne) 208ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > adresse inconnue : NOT_FOUND 39ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > e-mail NON vérifié : EMAIL_NOT_VERIFIED, le rôle ne bouge pas 200ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > compte suspendu : NOT_ACTIVE 217ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > MD-ADM-3 « le mauvais compte » — un compte PRO : IS_PRO, il garde son rôle et l'accès à ses salles 216ms
+   × tout autre compte est REFUSÉ — et rien n'est écrit > un compte déjà ADMIN : ALREADY_ADMIN, rien n'est écrit — relancer le script est sans danger 223ms
+     → 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+   × atomicité (MD-ADM-6 appliqué au premier admin) > DEUX promotions simultanées : un seul PROMOTED, UNE seule ligne de journal 288ms
+     → 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+   × atomicité (MD-ADM-6 appliqué au premier admin) > un journal qui échoue ANNULE la promotion : le compte reste CLIENT ; sans le déclencheur, le même appel réussit 1016ms
+     → 
+Invalid `prisma.$executeRawUnsafe()` invocation:
+
+
+Raw query failed. Code: `40P01`. Message: `deadlock detected`
+   × Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > PROMU : une ligne vivante dont le haché est celui du code rendu ; échéance ≈ 30 minutes mesurée PAR LA BASE ; le texte du code n'est nulle part en base ; UNE ligne d'émission 267ms
+     → 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+   × Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > relancer sur un admin SANS facteur : un code NEUF remplace l'ancien — toujours UN seul vivant, l'ancien haché a disparu 206ms
+     → 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+   × Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > un admin qui a DÉJÀ un facteur : aucun code, aucune écriture, aucune ligne 187ms
+     → 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+   ✓ Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > --dry-run : aucun code, aucune ligne de code 183ms
+   × Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > la BASE refuse DEUX codes vivants pour un compte (index unique partiel) ; un code CONSOMMÉ ne compte pas 189ms
+     → 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+   × Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > le code est imprimé UNE fois, et c'est celui dont le haché est en base ; la sortie ne porte ni la clé ni l'identifiant de connexion 2599ms
+     → Base visée : localhost:5432/zwadj_test
+
+✗ Échec (rien n'a été écrit si la transaction n'a pas abouti) : 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+: expected 2 to be +0 // Object.is equality
+   ✓ Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > SANS la clé, ou avec une clé mal formée : code 2, et RIEN n'est écrit (ni rôle, ni code, ni ligne) ; la valeur fournie n'est pas recopiée  2292ms
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 7 passed (17)
+   Start at  22:42:38
+   Duration  20.70s (transform 3.03s, setup 60ms, collect 9.13s, tests 10.14s, environment 1ms, prepare 329ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/first-admin.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > un compte vérifié et actif est promu > le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN ; le hachage du mot de passe est INTACT ; UNE ligne de journal sans e-mail
+PrismaClientKnownRequestError: 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ delivrerCodeDInscription src/admin/first-admin.ts:87:3
+     85|   if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select:…
+     86|   const code = generateEnrollmentCode(options.random);
+     87|   await tx.adminMfaEnrollmentCode.deleteMany({ where: { userId: "", co…
+       |   ^
+     88|   await tx.$executeRaw`
+     89|     INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expire…
+ ❯ src/admin/first-admin.ts:112:70
+ ❯ Proxy._transactionWithCallback ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:810:18
+ ❯ test/int/first-admin.int-spec.ts:59:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > un compte vérifié et actif est promu > l'adresse saisie au terminal est normalisée : majuscules et espaces autour ne font pas échouer
+PrismaClientKnownRequestError: 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ delivrerCodeDInscription src/admin/first-admin.ts:87:3
+     85|   if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select:…
+     86|   const code = generateEnrollmentCode(options.random);
+     87|   await tx.adminMfaEnrollmentCode.deleteMany({ where: { userId: "", co…
+       |   ^
+     88|   await tx.$executeRaw`
+     89|     INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expire…
+ ❯ src/admin/first-admin.ts:112:70
+ ❯ Proxy._transactionWithCallback ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:810:18
+ ❯ test/int/first-admin.int-spec.ts:86:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > tout autre compte est REFUSÉ — et rien n'est écrit > un compte déjà ADMIN : ALREADY_ADMIN, rien n'est écrit — relancer le script est sans danger
+PrismaClientKnownRequestError: 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ delivrerCodeDInscription src/admin/first-admin.ts:87:3
+     85|   if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select:…
+     86|   const code = generateEnrollmentCode(options.random);
+     87|   await tx.adminMfaEnrollmentCode.deleteMany({ where: { userId: "", co…
+       |   ^
+     88|   await tx.$executeRaw`
+     89|     INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expire…
+ ❯ src/admin/first-admin.ts:112:70
+ ❯ Proxy._transactionWithCallback ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:810:18
+ ❯ test/int/first-admin.int-spec.ts:126:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > atomicité (MD-ADM-6 appliqué au premier admin) > DEUX promotions simultanées : un seul PROMOTED, UNE seule ligne de journal
+PrismaClientKnownRequestError: 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ delivrerCodeDInscription src/admin/first-admin.ts:87:3
+     85|   if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select:…
+     86|   const code = generateEnrollmentCode(options.random);
+     87|   await tx.adminMfaEnrollmentCode.deleteMany({ where: { userId: "", co…
+       |   ^
+     88|   await tx.$executeRaw`
+     89|     INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expire…
+ ❯ src/admin/first-admin.ts:112:70
+ ❯ Proxy._transactionWithCallback ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:810:18
+ ❯ test/int/first-admin.int-spec.ts:138:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > atomicité (MD-ADM-6 appliqué au premier admin) > un journal qui échoue ANNULE la promotion : le compte reste CLIENT ; sans le déclencheur, le même appel réussit
+PrismaClientKnownRequestError: 
+Invalid `prisma.$executeRawUnsafe()` invocation:
+
+
+Raw query failed. Code: `40P01`. Message: `deadlock detected`
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ truncateAll test/int/helpers.ts:80:3
+     78|   if (rows.length === 0) return;
+     79|   const list = rows.map((r) => `"${r.tablename}"`).join(", ");
+     80|   await prisma.$executeRawUnsafe(`TRUNCATE TABLE ${list} RESTART IDENT…
+       |   ^
+     81| }
+     82| 
+ ❯ test/int/first-admin.int-spec.ts:49:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > PROMU : une ligne vivante dont le haché est celui du code rendu ; échéance ≈ 30 minutes mesurée PAR LA BASE ; le texte du code n'est nulle part en base ; UNE ligne d'émission
+PrismaClientKnownRequestError: 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ delivrerCodeDInscription src/admin/first-admin.ts:87:3
+     85|   if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select:…
+     86|   const code = generateEnrollmentCode(options.random);
+     87|   await tx.adminMfaEnrollmentCode.deleteMany({ where: { userId: "", co…
+       |   ^
+     88|   await tx.$executeRaw`
+     89|     INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expire…
+ ❯ src/admin/first-admin.ts:112:70
+ ❯ Proxy._transactionWithCallback ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:810:18
+ ❯ test/int/first-admin.int-spec.ts:175:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > relancer sur un admin SANS facteur : un code NEUF remplace l'ancien — toujours UN seul vivant, l'ancien haché a disparu
+PrismaClientKnownRequestError: 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ delivrerCodeDInscription src/admin/first-admin.ts:87:3
+     85|   if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select:…
+     86|   const code = generateEnrollmentCode(options.random);
+     87|   await tx.adminMfaEnrollmentCode.deleteMany({ where: { userId: "", co…
+       |   ^
+     88|   await tx.$executeRaw`
+     89|     INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expire…
+ ❯ src/admin/first-admin.ts:112:70
+ ❯ Proxy._transactionWithCallback ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:810:18
+ ❯ test/int/first-admin.int-spec.ts:197:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > un admin qui a DÉJÀ un facteur : aucun code, aucune écriture, aucune ligne
+PrismaClientKnownRequestError: 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ delivrerCodeDInscription src/admin/first-admin.ts:87:3
+     85|   if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select:…
+     86|   const code = generateEnrollmentCode(options.random);
+     87|   await tx.adminMfaEnrollmentCode.deleteMany({ where: { userId: "", co…
+       |   ^
+     88|   await tx.$executeRaw`
+     89|     INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expire…
+ ❯ src/admin/first-admin.ts:112:70
+ ❯ Proxy._transactionWithCallback ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:810:18
+ ❯ test/int/first-admin.int-spec.ts:209:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > la BASE refuse DEUX codes vivants pour un compte (index unique partiel) ; un code CONSOMMÉ ne compte pas
+PrismaClientKnownRequestError: 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+ ❯ zr.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13
+ ❯ zr.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12
+ ❯ zr.request ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24
+ ❯ delivrerCodeDInscription src/admin/first-admin.ts:87:3
+     85|   if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select:…
+     86|   const code = generateEnrollmentCode(options.random);
+     87|   await tx.adminMfaEnrollmentCode.deleteMany({ where: { userId: "", co…
+       |   ^
+     88|   await tx.$executeRaw`
+     89|     INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expire…
+ ❯ src/admin/first-admin.ts:112:70
+ ❯ Proxy._transactionWithCallback ../../node_modules/.pnpm/@prisma+client@7.8.0_prisma_a75360e9172bd2e651a09997de547b1a/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:810:18
+ ❯ test/int/first-admin.int-spec.ts:231:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > le code est imprimé UNE fois, et c'est celui dont le haché est en base ; la sortie ne porte ni la clé ni l'identifiant de connexion
+AssertionError: Base visée : localhost:5432/zwadj_test
+
+✗ Échec (rien n'a été écrit si la transaction n'a pas abouti) : 
+Invalid `tx.adminMfaEnrollmentCode.deleteMany()` invocation in
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api\src\admin\first-admin.ts:87:35
+
+  84 await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+  85 if ((await tx.adminMfaFactor.findUnique({ where: { userId }, select: { userId: true } })) !== null) return null;
+  86 const code = generateEnrollmentCode(options.random);
+→ 87 await tx.adminMfaEnrollmentCode.deleteMany(
+Invalid input value: invalid input syntax for type uuid: ""
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ test/int/first-admin.int-spec.ts:258:32
+    256|     await inscrire(KO);
+    257|     const r = lancer([KO.email]);
+    258|     expect(r.status, r.sortie).toBe(0);
+       |                                ^
+    259|     const codes = r.sortie.match(/[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}…
+    260|     expect(codes.length).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+

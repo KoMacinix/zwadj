@@ -1,0 +1,62 @@
+# D360 — pièce « journal r74 S-2-source.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 62 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4729 octets, sha256 b8d0eb4f1ae1b3e15c1a301823d46b2e65039793236bcd5256246cb8ead40b56.
+⛔ PIÈCE MASQUÉE — journal r74 S-2-source.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3970 octets, sha256 55704b03498358228f3f65c508355b96757c0cb9e6c1b68e3bbddd3d3b2b05ce. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/mfa-source-guard.spec.ts (16 tests | 1 failed) 219ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'horloge : `new Date()` et `Date.now()` sont VUS ; une date construite depuis une valeur reçue et le type `Date` ne le sont pas 4ms
+   ✓ calibration des détecteurs (deux bras chacun) > le journal : `console.`, `logger.`, `new Logger(` sont VUS ; un identifiant qui contient le mot ne l'est pas 4ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'aléa prévisible : `Math.random()` est VU ; `randomInt(` et `randomBytes(` ne le sont pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > Nest : un décorateur de route ou de fournisseur, et un import de `@nestjs/…`, sont VUS ; un nom qui contient « Module » ne l'est pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > les durées SQL en dur : un littéral dans un intervalle est VU ; un paramètre ne l'est pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > les imports : les trois formes sont lues 1ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide) 8ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune horloge de l'API (MD-5 : le temps est celui de la base, passé en paramètre) 5ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun journal (LA-11 : un code, un secret ou une clé ne peuvent pas y passer) 5ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun `Math.random` 4ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun module, fournisseur ni route Nest (LA-12 : MFA-1 n'ouvre AUCUNE route) 8ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune durée en dur dans un intervalle SQL (un seul levier : `MFA_LIMITS`) 3ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > les modules PURS n'importent que `node:crypto`, d'autres modules purs du dossier, et les modules purs extérieurs NOMMÉS (D187) 8ms
+   × la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant 23ms
+     → expected [ 'totp.ts' ] to deeply equal []
+   ✓ hors du dossier : qui touche la MFA > seuls trois fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la configuration) 67ms
+   ✓ hors du dossier : qui touche la MFA > le NOM de la clé n'est lu qu'à deux endroits : la configuration (src) et le script de promotion (prisma) — R-1 72ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  22:41:14
+   Duration  1.61s (transform 113ms, setup 0ms, collect 110ms, tests 219ms, environment 1ms, prepare 407ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-source-guard.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant
+AssertionError: expected [ 'totp.ts' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "totp.ts",
++ ]
+
+ ❯ src/mfa/mfa-source-guard.spec.ts:135:84
+    133|     const egaliteSurUnCode = /\b(code|saisie|recu|attendu)\s*[!=]==|[!…
+    134|     expect(egaliteSurUnCode.test("if (code === x)") && egaliteSurUnCod…
+    135|     expect(sources.filter((s) => egaliteSurUnCode.test(s.code)).map((s…
+       |                                                                                    ^
+    136|   });
+    137| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

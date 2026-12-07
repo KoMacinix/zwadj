@@ -1,0 +1,61 @@
+# D360 — pièce « journal r74 R-3-int-reset.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 61 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4796 octets, sha256 3b75a2e6139fc94926c9cb818de4aa95b8126e39dedf5c09d00dfff0175bf11c.
+⛔ PIÈCE MASQUÉE — journal r74 R-3-int-reset.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4034 octets, sha256 37032253571c677a26790807a8fac1c67db3f0bf79e2ac0ccc3286d489c08868. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/admin-mfa-reset.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/admin-mfa-reset.int-spec.ts (7 tests | 1 failed) 5611ms
+   ✓ la remise à zéro, sur la base réelle > efface les cinq tables DU compte, révoque ses jetons VIVANTS (pas l'ancien révoqué), UNE ligne `mfa.reset` d'acteur SCRIPT qui compte ; un autre administrateur n'est pas touché  403ms
+   ✓ la remise à zéro, sur la base réelle > --dry-run : compte ce qui SERAIT fait, n'écrit RIEN 101ms
+   ✓ la remise à zéro, sur la base réelle > LA-8 — un compte inconnu ou qui n'est pas ADMIN : REFUSÉ, rien n'est écrit (même s'il porte des lignes de MFA) 78ms
+   ✓ la remise à zéro, sur la base réelle > un administrateur SANS aucune ligne de MFA : « rien à faire », AUCUNE écriture, aucune ligne, ses jetons restent vivants 69ms
+   ✓ la remise à zéro, sur la base réelle > ⛔ MD-16 — un journal qui échoue ANNULE TOUT : rien n'est effacé ni révoqué ; sans le déclencheur, le même appel passe 192ms
+   × ⛔ R-5 — l'ENVELOPPE `admin:mfa-reset`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit 2271ms
+     → Base visée : localhost:5432/zwadj_test
+✓ La MFA du compte 01a24e98-69c8-73a4-a6e3-e114112a9b0b a été effacée (facteur : version 3 ; 2 code(s) de secours ; 0 inscription(s) en cours ; 1 défi(s) ; 1 code(s) d'inscription ; 2 session(s) révoquée(s)). Une ligne a été écrite dans le journal (acteur SCRIPT). Délivrez un nouveau code d'inscription par admin:promote.
+
+: expected +0 to be 1 // Object.is equality
+   ✓ ⛔ R-5 — l'ENVELOPPE `admin:mfa-reset`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, la MFA du compte est effacée, UNE ligne `mfa.reset` ; la sortie ne porte ni l'identifiant de connexion ni la clé  1995ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  22:42:08
+   Duration  16.46s (transform 3.14s, setup 83ms, collect 9.23s, tests 5.61s, environment 1ms, prepare 365ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/admin-mfa-reset.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/admin-mfa-reset.int-spec.ts > ⛔ R-5 — l'ENVELOPPE `admin:mfa-reset`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit
+AssertionError: Base visée : localhost:5432/zwadj_test
+✓ La MFA du compte 01a24e98-69c8-73a4-a6e3-e114112a9b0b a été effacée (facteur : version 3 ; 2 code(s) de secours ; 0 inscription(s) en cours ; 1 défi(s) ; 1 code(s) d'inscription ; 2 session(s) révoquée(s)). Une ligne a été écrite dans le journal (acteur SCRIPT). Délivrez un nouveau code d'inscription par admin:promote.
+
+: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/int/admin-mfa-reset.int-spec.ts:147:38
+    145| 
+    146|     const sans = lancer(["ko@example.dz"]);
+    147|     expect(sans.status, sans.sortie).toBe(1);
+       |                                      ^
+    148|     expect(sans.sortie).toContain("Base visée : ");
+    149|     expect(lancer(["--confirmer", "zwadj", "ko@example.dz"]).status).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

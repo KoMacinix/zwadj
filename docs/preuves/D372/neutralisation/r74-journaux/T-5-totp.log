@@ -1,0 +1,149 @@
+# D360 — pièce « journal r74 T-5-totp.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 149 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9290 octets, sha256 adaf2a3806215bd31d67a99c81e68692c0dc16ce6fef7b556875ad98c136ddc6.
+⛔ PIÈCE MASQUÉE — journal r74 T-5-totp.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8533 octets, sha256 40f070fc93895b5b530bf25a36edc90f2d006e931b1fa9302cd9f363813818e1. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 02c3fd4fabe02cd7c30b87eceae1fabf11860ec4c5710bdd817f2574a59fa6a5 ; 2 remplacement(s)
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/totp.spec.ts (36 tests | 4 failed) 16ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 59 s ⇒ 94287082 1ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111109 s ⇒ 07081804 0ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111111 s ⇒ 14050471 0ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1234567890 s ⇒ 89005924 0ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 2000000000 s ⇒ 69279037 0ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 20000000000 s ⇒ 65353130 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > «  » ⇔ «  » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « f » ⇔ « MY====== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « fo » ⇔ « MZXQ==== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « foo » ⇔ « MZXW6=== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « foob » ⇔ « MZXW6YQ= » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « fooba » ⇔ « MZXW6YTB » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « foobar » ⇔ « MZXW6YTBOI====== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > le décodage tolère ce qu'un humain tape : minuscules, espaces, sans bourrage 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > un caractère hors de l'alphabet est REFUSÉ (jamais ignoré en silence) 1ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > un secret de 20 octets s'écrit en 32 caractères, sans bourrage 1ms
+   ✓ le TOTP de Zwadj : 6 chiffres, 30 secondes > les constantes 0ms
+   ✓ le TOTP de Zwadj : 6 chiffres, 30 secondes > totpAt(secret, pas) est le HOTP à six chiffres de ce pas (les six derniers chiffres du vecteur à huit) 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant est accepté, au début comme à la fin du pas courant 1ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas précédent est accepté, au début comme à la fin du pas courant 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas suivant est accepté, au début comme à la fin du pas courant 0ms
+   × MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant -2 est REFUSÉ 6ms
+     → expected { ok: true, step: 58999998 } to deeply equal { ok: false, reason: 'MISMATCH' }
+   × MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant 2 est REFUSÉ 1ms
+     → expected { ok: true, step: 59000002 } to deeply equal { ok: false, reason: 'MISMATCH' }
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant -3 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant 3 est REFUSÉ 0ms
+   × MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > une borne de pas : la dernière milliseconde du pas N accepte N − 1, la première du pas N + 1 ne l'accepte plus 1ms
+     → expected true to be false // Object.is equality
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > le pas déjà utilisé est refusé (REPLAY) 0ms
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > un pas ANTÉRIEUR au dernier utilisé est refusé, même dans la fenêtre 0ms
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > le pas suivant le dernier utilisé est accepté 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > «  » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 12345 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 1234567 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 12a456 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > «  123456 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « １２３４５６ » : FORMAT, jamais une exception 0ms
+   × le format et la comparaison à temps constant (LA-5) > TROIS comparaisons `timingSafeEqual` à chaque appel — bon code, mauvais code, code mal formé : aucune sortie anticipée 0ms
+     → code « ‹totp masqué› »: expected 5 to be 3 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 32 passed (36)
+   Start at  22:39:37
+   Duration  522ms (transform 55ms, setup 0ms, collect 62ms, tests 16ms, environment 0ms, prepare 133ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/totp.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/totp.spec.ts > MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant -2 est REFUSÉ
+AssertionError: expected { ok: true, step: 58999998 } to deeply equal { ok: false, reason: 'MISMATCH' }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "MISMATCH",
++   "ok": true,
++   "step": 58999998,
+  }
+
+ ❯ src/mfa/totp.spec.ts:93:64
+     91|   it.each([-2, 2, -3, 3])("le pas courant %i est REFUSÉ", (decalage) =…
+     92|     const code = totpAt(RFC6238_SECRET, PAS + decalage);
+     93|     expect(verifyTotp(RFC6238_SECRET, code, debutDuPas, null)).toEqual…
+       |                                                                ^
+     94|   });
+     95| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/mfa/totp.spec.ts > MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant 2 est REFUSÉ
+AssertionError: expected { ok: true, step: 59000002 } to deeply equal { ok: false, reason: 'MISMATCH' }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "MISMATCH",
++   "ok": true,
++   "step": 59000002,
+  }
+
+ ❯ src/mfa/totp.spec.ts:93:64
+     91|   it.each([-2, 2, -3, 3])("le pas courant %i est REFUSÉ", (decalage) =…
+     92|     const code = totpAt(RFC6238_SECRET, PAS + decalage);
+     93|     expect(verifyTotp(RFC6238_SECRET, code, debutDuPas, null)).toEqual…
+       |                                                                ^
+     94|   });
+     95| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/mfa/totp.spec.ts > MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > une borne de pas : la dernière milliseconde du pas N accepte N − 1, la première du pas N + 1 ne l'accepte plus
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/mfa/totp.spec.ts:99:69
+     97|     const code = totpAt(RFC6238_SECRET, PAS - 1);
+     98|     expect(verifyTotp(RFC6238_SECRET, code, finDuPas, null).ok).toBe(t…
+     99|     expect(verifyTotp(RFC6238_SECRET, code, finDuPas + 1, null).ok).to…
+       |                                                                     ^
+    100|   });
+    101| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/mfa/totp.spec.ts > le format et la comparaison à temps constant (LA-5) > TROIS comparaisons `timingSafeEqual` à chaque appel — bon code, mauvais code, code mal formé : aucune sortie anticipée
+AssertionError: code « ‹totp masqué› »: expected 5 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 5
+
+ ❯ src/mfa/totp.spec.ts:133:60
+    131|       espion.mockClear();
+    132|       verifyTotp(RFC6238_SECRET, code, maintenant, null);
+    133|       expect(espion.mock.calls.length, `code « ${code} »`).toBe(3);
+       |                                                            ^
+    134|     }
+    135|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

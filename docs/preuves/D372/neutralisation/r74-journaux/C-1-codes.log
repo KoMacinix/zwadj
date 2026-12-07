@@ -1,0 +1,50 @@
+# D360 — pièce « journal r74 C-1-codes.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 50 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4358 octets, sha256 fa92d6ff8a368bfe41796b4877ff892be4b73d7719336b601c4262567975e93e.
+⛔ PIÈCE MASQUÉE — journal r74 C-1-codes.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3600 octets, sha256 a66f4693faa9fe4fb9f0e1dc0768f2c7cf8540ba3d33a19e00ffd7850307165c. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/mfa-codes.spec.ts (13 tests | 1 failed) 41ms
+   ✓ l'alphabet : 31 symboles, aucune confusion > chiffres 2 à 9 et lettres majuscules sans I, L, O 8ms
+   ✓ S-420 — dix codes de secours > dix codes DISTINCTS, de la forme XXXXX-XXXXX, dans l'alphabet 4ms
+   ✓ S-420 — dix codes de secours > le tirage passe par la source fournie, un symbole par appel, borné à la taille de l'alphabet (jamais un modulo) 2ms
+   ✓ S-420 — dix codes de secours > un tirage qui répète un code en tire un autre : jamais deux codes égaux 1ms
+   ✓ Q4 c — le code d'inscription > de la forme XXXX-XXXX-XXXX, dans l'alphabet ; deux tirages diffèrent 1ms
+   ✓ la saisie : un humain tape en minuscules, avec des espaces et sans tirets > normalisée en majuscules, sans espaces ni tirets 1ms
+   ✓ la saisie : un humain tape en minuscules, avec des espaces et sans tirets > un code TOTP : exactement six chiffres ASCII (les espaces autour et au milieu sont tolérés) 1ms
+   ✓ MD-5 — le haché : lié à la clé, au COMPTE et à la FINALITÉ ; insensible à la mise en forme > 64 caractères hexadécimaux ; ne contient pas le code 2ms
+   × MD-5 — le haché : lié à la clé, au COMPTE et à la FINALITÉ ; insensible à la mise en forme > le même code d'un AUTRE compte a un autre haché (un code ne se transplante pas) 14ms
+     → expected '03334c97cbed49a71e2bca0b4c1599e7606b8…' not to be '03334c97cbed49a71e2bca0b4c1599e7606b8…' // Object.is equality
+   ✓ MD-5 — le haché : lié à la clé, au COMPTE et à la FINALITÉ ; insensible à la mise en forme > un code de secours et un code d'inscription de même texte ont deux hachés 1ms
+   ✓ MD-5 — le haché : lié à la clé, au COMPTE et à la FINALITÉ ; insensible à la mise en forme > une autre clé, un autre haché 1ms
+   ✓ MD-5 — le haché : lié à la clé, au COMPTE et à la FINALITÉ ; insensible à la mise en forme > la saisie normalisée donne le MÊME haché 1ms
+   ✓ MD-5 — le haché : lié à la clé, au COMPTE et à la FINALITÉ ; insensible à la mise en forme > une sérialisation, pas une concaténation : (« A », « B-C ») et (« A-B », « C ») ne collisionnent pas 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  22:40:39
+   Duration  1.48s (transform 131ms, setup 0ms, collect 149ms, tests 41ms, environment 0ms, prepare 437ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-codes.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-codes.spec.ts > MD-5 — le haché : lié à la clé, au COMPTE et à la FINALITÉ ; insensible à la mise en forme > le même code d'un AUTRE compte a un autre haché (un code ne se transplante pas)
+AssertionError: expected '03334c97cbed49a71e2bca0b4c1599e7606b8…' not to be '03334c97cbed49a71e2bca0b4c1599e7606b8…' // Object.is equality
+ ❯ src/mfa/mfa-codes.spec.ts:93:60
+     91| 
+     92|   it("le même code d'un AUTRE compte a un autre haché (un code ne se t…
+     93|     expect(hashMfaCode(CLE, COMPTE_A, "BACKUP", code)).not.toBe(hashMf…
+       |                                                            ^
+     94|   });
+     95| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

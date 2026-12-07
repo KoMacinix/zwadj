@@ -1,0 +1,107 @@
+# D360 — pièce « journal r74 R-2-int-promotion.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 107 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8511 octets, sha256 2520a0e70771b4296474104490d186b399198f434c1fe1dcd09b90caaa2cb80c.
+⛔ PIÈCE MASQUÉE — journal r74 R-2-int-promotion.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7745 octets, sha256 bd2a7dfb292cbceddb730b1021c02e08ffe3807cf34186b4ecb6324904274b4b. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 0d5b30e1048b33cdebbbcd344401b96ffb022ed9408e743be979ee95b7abb21b ; 9 remplacement(s)
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/first-admin.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/first-admin.int-spec.ts (17 tests | 3 failed) 10315ms
+   ✓ un compte vérifié et actif est promu > le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN ; le hachage du mot de passe est INTACT ; UNE ligne de journal sans e-mail  1023ms
+   ✓ un compte vérifié et actif est promu > l'adresse saisie au terminal est normalisée : majuscules et espaces autour ne font pas échouer 237ms
+   ✓ un compte vérifié et actif est promu > --dry-run : dit ce qui SERAIT fait, n'écrit RIEN (ni rôle, ni ligne) 207ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > adresse inconnue : NOT_FOUND 38ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > e-mail NON vérifié : EMAIL_NOT_VERIFIED, le rôle ne bouge pas 194ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > compte suspendu : NOT_ACTIVE 183ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > MD-ADM-3 « le mauvais compte » — un compte PRO : IS_PRO, il garde son rôle et l'accès à ses salles 191ms
+   ✓ tout autre compte est REFUSÉ — et rien n'est écrit > un compte déjà ADMIN : ALREADY_ADMIN, rien n'est écrit — relancer le script est sans danger 234ms
+   ✓ atomicité (MD-ADM-6 appliqué au premier admin) > DEUX promotions simultanées : un seul PROMOTED, UNE seule ligne de journal  1083ms
+   ✓ atomicité (MD-ADM-6 appliqué au premier admin) > un journal qui échoue ANNULE la promotion : le compte reste CLIENT ; sans le déclencheur, le même appel réussit 295ms
+   × Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > PROMU : une ligne vivante dont le haché est celui du code rendu ; échéance ≈ 30 minutes mesurée PAR LA BASE ; le texte du code n'est nulle part en base ; UNE ligne d'émission 228ms
+     → expected '‹code masqué›' to be '5319242b15d25977d61b8a0ede303ef5b9076…' // Object.is equality
+   × Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > relancer sur un admin SANS facteur : un code NEUF remplace l'ancien — toujours UN seul vivant, l'ancien haché a disparu 221ms
+     → expected [ '‹code masqué›' ] to deeply equal [ Array(1) ]
+   ✓ Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > un admin qui a DÉJÀ un facteur : aucun code, aucune écriture, aucune ligne 223ms
+   ✓ Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > --dry-run : aucun code, aucune ligne de code 202ms
+   ✓ Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > la BASE refuse DEUX codes vivants pour un compte (index unique partiel) ; un code CONSOMMÉ ne compte pas 218ms
+   × Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > le code est imprimé UNE fois, et c'est celui dont le haché est en base ; la sortie ne porte ni la clé ni l'identifiant de connexion 2626ms
+     → expected [ '‹code masqué›' ] to deeply equal [ Array(1) ]
+   ✓ Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > SANS la clé, ou avec une clé mal formée : code 2, et RIEN n'est écrit (ni rôle, ni code, ni ligne) ; la valeur fournie n'est pas recopiée  2338ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  22:41:43
+   Duration  21.99s (transform 3.05s, setup 77ms, collect 9.55s, tests 10.32s, environment 0ms, prepare 323ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/first-admin.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > PROMU : une ligne vivante dont le haché est celui du code rendu ; échéance ≈ 30 minutes mesurée PAR LA BASE ; le texte du code n'est nulle part en base ; UNE ligne d'émission
+AssertionError: expected '‹code masqué›' to be '5319242b15d25977d61b8a0ede303ef5b9076…' // Object.is equality
+
+Expected: "5319242b15d25977d61b8a0ede303ef5b90763d23665e64e9a6c9c8e74ee9e78"
+Received: "‹code masqué›"
+
+ ❯ test/int/first-admin.int-spec.ts:183:35
+    181|     const vivants = await codesVivants(userId);
+    182|     expect(vivants.length).toBe(1);
+    183|     expect(vivants[0]!.code_hash).toBe(hashMfaCode(CLE_HACHAGE(), user…
+       |                                   ^
+    184|     expect(Number(vivants[0]!.minutes)).toBeGreaterThan(29);
+    185|     expect(Number(vivants[0]!.minutes)).toBeLessThanOrEqual(30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > relancer sur un admin SANS facteur : un code NEUF remplace l'ancien — toujours UN seul vivant, l'ancien haché a disparu
+AssertionError: expected [ '‹code masqué›' ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "5c6c61e6aded2e674756759e1bc0292e24798e150eab991756e5b91252c44d6b",
++   "‹code masqué›",
+  ]
+
+ ❯ test/int/first-admin.int-spec.ts:202:45
+    200|     expect(b.enrollmentCode).not.toBe(a.enrollmentCode);
+    201|     const vivants = await codesVivants(a.userId);
+    202|     expect(vivants.map((v) => v.code_hash)).toEqual([hashMfaCode(CLE_H…
+       |                                             ^
+    203|     expect((await lignesDEmission()).length).toBe(2);
+    204|     expect(await lignesDePromotion()).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/int/first-admin.int-spec.ts > Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > le code est imprimé UNE fois, et c'est celui dont le haché est en base ; la sortie ne porte ni la clé ni l'identifiant de connexion
+AssertionError: expected [ '‹code masqué›' ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "f7975eb348cc93b5786728d701502fc35163e98bc23381f389dac17f91341690",
++   "‹code masqué›",
+  ]
+
+ ❯ test/int/first-admin.int-spec.ts:262:66
+    260|     expect(codes.length).toBe(1);
+    261|     const userId = (await compte(KO.email)).id;
+    262|     expect((await codesVivants(userId)).map((v) => v.code_hash)).toEqu…
+       |                                                                  ^
+    263|     expect(r.sortie.includes(process.env.MFA_ENCRYPTION_KEY ?? "#")).t…
+    264|     expect(r.sortie.includes("zwadj:zwadj")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

@@ -1,0 +1,137 @@
+# D360 — pièce « journal r74 P-3-essais.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 137 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 7476 octets, sha256 11d248beed250d8975c9b1b3b52f84864a7a49eabee325304cf660f149bca511.
+⛔ PIÈCE MASQUÉE — journal r74 P-3-essais.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 6717 octets, sha256 422bcf0bb5ceefa3f3f8e039a0a8a3d0f35eeb27cbdd654cf419bb6d30f9d235. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/mfa-attempts.spec.ts (18 tests | 4 failed) 14ms
+   ✓ les limites (S-417, cadrage § 4 MD-3) > pause de 15 minutes après 5 échecs, verrou dur après 10, défi de 5 minutes et 5 essais, code d'inscription de 30 minutes 2ms
+   ✓ la réservation : compter AVANT de vérifier > compteur 0, ni pause ni verrou : réservée, compteur + 1, aucune pause 0ms
+   ✓ la réservation : compter AVANT de vérifier > compteur 1, ni pause ni verrou : réservée, compteur + 1, aucune pause 0ms
+   ✓ la réservation : compter AVANT de vérifier > compteur 2, ni pause ni verrou : réservée, compteur + 1, aucune pause 0ms
+   ✓ la réservation : compter AVANT de vérifier > compteur 3, ni pause ni verrou : réservée, compteur + 1, aucune pause 0ms
+   ✓ la réservation : compter AVANT de vérifier > ⛔ la réservation qui porte le compteur à CINQ pose la pause de quinze minutes (à l'heure reçue) 0ms
+   × la réservation : compter AVANT de vérifier > pendant la pause : REFUSÉE (PAUSED), rien ne change — la sixième de vingt requêtes parallèles s'arrête ici 7ms
+     → expected { ok: true, failedCount: 6, …(1) } to deeply equal { ok: false, reason: 'PAUSED' }
+   × la réservation : compter AVANT de vérifier > la pause ÉCHUE (à la milliseconde) : réservée de nouveau, la pause passée reste écrite telle quelle 1ms
+     → expected { ok: false, reason: 'PAUSED' } to deeply equal { ok: true, failedCount: 9, …(1) }
+   × la réservation : compter AVANT de vérifier > de 9 à 10 : réservée — le dixième essai se VÉRIFIE (le verrou se pose à l'échec, jamais à la réservation) 1ms
+     → expected { ok: false, reason: 'PAUSED' } to deeply equal { ok: true, failedCount: 10, …(1) }
+   ✓ la réservation : compter AVANT de vérifier > compteur au plafond (10) sans verrou écrit (une requête interrompue) : REFUSÉE, LOCKED 0ms
+   ✓ la réservation : compter AVANT de vérifier > verrouillé : REFUSÉE, quel que soit le compteur 0ms
+   ✓ l'échec enregistré > compteur 1 après réservation : aucun verrou 0ms
+   ✓ l'échec enregistré > compteur 4 après réservation : aucun verrou 0ms
+   ✓ l'échec enregistré > compteur 5 après réservation : aucun verrou 0ms
+   ✓ l'échec enregistré > compteur 9 après réservation : aucun verrou 0ms
+   ✓ l'échec enregistré > ⛔ compteur 10 : VERROU dur 0ms
+   ✓ le succès > remet le compteur, la pause et le verrou à zéro 0ms
+   × le calcul de la consigne : vingt réservations successives sur un compteur neuf ⇒ exactement CINQ > cinq passent, la pause arrête les quinze autres 1ms
+     → expected 10 to be 5 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed (18)
+   Start at  22:40:01
+   Duration  512ms (transform 49ms, setup 0ms, collect 41ms, tests 14ms, environment 0ms, prepare 150ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-attempts.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-attempts.spec.ts > la réservation : compter AVANT de vérifier > pendant la pause : REFUSÉE (PAUSED), rien ne change — la sixième de vingt requêtes parallèles s'arrête ici
+AssertionError: expected { ok: true, failedCount: 6, …(1) } to deeply equal { ok: false, reason: 'PAUSED' }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "PAUSED",
++   "failedCount": 6,
++   "ok": true,
++   "pausedUntil": 2026-12-06T10:15:00.000Z,
+  }
+
+ ❯ src/mfa/mfa-attempts.spec.ts:33:57
+     31| 
+     32|   it("pendant la pause : REFUSÉE (PAUSED), rien ne change — la sixième…
+     33|     expect(decideReservation(etat(5, minutes(15)), T0)).toEqual({ ok: …
+       |                                                         ^
+     34|     expect(decideReservation(etat(5, minutes(15)), minutes(14))).toEqu…
+     35|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/mfa/mfa-attempts.spec.ts > la réservation : compter AVANT de vérifier > la pause ÉCHUE (à la milliseconde) : réservée de nouveau, la pause passée reste écrite telle quelle
+AssertionError: expected { ok: false, reason: 'PAUSED' } to deeply equal { ok: true, failedCount: 9, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "failedCount": 9,
+-   "ok": true,
+-   "pausedUntil": 2026-12-06T10:15:00.000Z,
++   "ok": false,
++   "reason": "PAUSED",
+  }
+
+ ❯ src/mfa/mfa-attempts.spec.ts:39:66
+     37|   it("la pause ÉCHUE (à la milliseconde) : réservée de nouveau, la pau…
+     38|     expect(decideReservation(etat(5, minutes(15)), minutes(15))).toEqu…
+     39|     expect(decideReservation(etat(8, minutes(15)), minutes(20))).toEqu…
+       |                                                                  ^
+     40|   });
+     41| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/mfa/mfa-attempts.spec.ts > la réservation : compter AVANT de vérifier > de 9 à 10 : réservée — le dixième essai se VÉRIFIE (le verrou se pose à l'échec, jamais à la réservation)
+AssertionError: expected { ok: false, reason: 'PAUSED' } to deeply equal { ok: true, failedCount: 10, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "failedCount": 10,
+-   "ok": true,
+-   "pausedUntil": 2026-12-06T09:30:00.000Z,
++   "ok": false,
++   "reason": "PAUSED",
+  }
+
+ ❯ src/mfa/mfa-attempts.spec.ts:43:58
+     41| 
+     42|   it("de 9 à 10 : réservée — le dixième essai se VÉRIFIE (le verrou se…
+     43|     expect(decideReservation(etat(9, minutes(-30)), T0)).toEqual({ ok:…
+       |                                                          ^
+     44|   });
+     45| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/mfa/mfa-attempts.spec.ts > le calcul de la consigne : vingt réservations successives sur un compteur neuf ⇒ exactement CINQ > cinq passent, la pause arrête les quinze autres
+AssertionError: expected 10 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 10
+
+ ❯ src/mfa/mfa-attempts.spec.ts:83:23
+     81|       }
+     82|     }
+     83|     expect(reservees).toBe(5);
+       |                       ^
+     84|     expect(e).toEqual(etat(5, minutes(15)));
+     85|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

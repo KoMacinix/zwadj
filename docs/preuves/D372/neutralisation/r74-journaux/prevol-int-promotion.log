@@ -1,0 +1,26 @@
+# D360 — pièce « journal r74 prevol-int-promotion.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 26 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2260 octets, sha256 b2a6a680bdd1e0d0d1a66f073644bae15a5f41403995f3271ec12cd853c0bf10.
+⛔ PIÈCE MASQUÉE — journal r74 prevol-int-promotion.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1491 octets, sha256 2bf9a13ec282d1b901194ed89e676ee4c1c54c1c307b79ee7a11f4c9a5d2004e. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/first-admin.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ test/int/first-admin.int-spec.ts (17 tests) 5029ms
+   ✓ un compte vérifié et actif est promu > le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN ; le hachage du mot de passe est INTACT ; UNE ligne de journal sans e-mail  429ms
+   ✓ atomicité (MD-ADM-6 appliqué au premier admin) > DEUX promotions simultanées : un seul PROMOTED, UNE seule ligne de journal  728ms
+   ✓ Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > le code est imprimé UNE fois, et c'est celui dont le haché est en base ; la sortie ne porte ni la clé ni l'identifiant de connexion  1037ms
+   ✓ Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > SANS la clé, ou avec une clé mal formée : code 2, et RIEN n'est écrit (ni rôle, ni code, ni ligne) ; la valeur fournie n'est pas recopiée  916ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  22:39:00
+   Duration  8.61s (transform 970ms, setup 27ms, collect 2.88s, tests 5.03s, environment 0ms, prepare 89ms)
+
+

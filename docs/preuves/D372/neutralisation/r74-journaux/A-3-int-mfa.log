@@ -1,0 +1,87 @@
+# D360 — pièce « journal r74 A-3-int-mfa.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 87 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6032 octets, sha256 7b100d212e19e91e6abfa8331db75195622d351e435f913b704933d6d8bf3fd9.
+⛔ PIÈCE MASQUÉE — journal r74 A-3-int-mfa.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5272 octets, sha256 f61c806c4ee4507c5b45ced8f1e6d8cd61c332e7c056e2494d6c3187937329b9. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/admin-mfa.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/admin-mfa.int-spec.ts (15 tests | 2 failed) 1412ms
+   ✓ un code TOTP, sur la base réelle > le bon code passe ; le compteur revient à zéro ; le pas utilisé est écrit 92ms
+   ✓ un code TOTP, sur la base réelle > ⛔ MD-1 — le MÊME code rejoué est refusé ; deux requêtes SIMULTANÉES du même code : UNE seule passe 174ms
+   ✓ un code TOTP, sur la base réelle > ⛔ MD-1 — le check-and-set du succès, FORCÉ : deux succès du MÊME pas (deux lectures concurrentes qui ont vu le même dernier pas) n'en écrivent qu'un ; un pas antérieur est refusé 54ms
+   ✓ un code TOTP, sur la base réelle > un compte sans facteur : NO_FACTOR, rien n'est écrit 36ms
+   ✓ un code TOTP, sur la base réelle > MD-19 — une autre clé : UNREADABLE, le bon code ne passe pas 35ms
+   ✓ ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > VINGT mauvais codes en parallèle : CINQ réservés, quinze refusés en pause ; la pause dure 15 minutes, mesurée PAR LA BASE 100ms
+   ✓ ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > en pause, même le BON code est refusé sans être vérifié (PAUSED), et le compteur ne bouge pas 75ms
+   ✓ ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > la pause ÉCHUE : un essai de plus est réservé ; le bon code passe et remet tout à zéro 77ms
+   ✓ ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > le DIXIÈME échec VERROUILLE (une ligne `mfa.lock`), la pause est effacée ; ensuite rien ne passe, pas même le bon code, et aucun essai n'est compté 49ms
+   × ⛔ MD-5, LA-6 — un code de secours > consommé UNE fois, par sa saisie tolérante ; le compteur revient à zéro ; UNE ligne `mfa.backup_used` qui dit ce qui reste, sans le code 75ms
+     → expected { ok: true, method: 'BACKUP' } to deeply equal { ok: false, reason: 'INVALID' }
+   × ⛔ MD-5, LA-6 — un code de secours > deux consommations SIMULTANÉES du même code : UNE seule passe 97ms
+     → expected 5 to be 1 // Object.is equality
+   ✓ ⛔ MD-5, LA-6 — un code de secours > ⛔ MD-16 — un journal qui échoue ANNULE la consommation (le code reste utilisable) ; immédiat PUIS différé ; sans déclencheur le même appel passe 125ms
+   ✓ ⛔ MD-5, LA-6 — un code de secours > ⛔ MD-16 — une consommation dont le COMMIT échoue ne laisse AUCUNE ligne `mfa.backup_used` (pas de trace sans acte) 61ms
+   ✓ ⛔ MD-5, LA-6 — un code de secours > ⛔ MD-16 — un journal d'échec qui échoue ANNULE l'enregistrement de l'échec : le compteur reste celui de la réservation 54ms
+   ✓ ⛔ limite 12, LA-10 — l'anonymisation d'un compte EFFACE sa MFA, et seulement la sienne > approuver la suppression d'un administrateur efface ses cinq tables dans la transaction ; un autre administrateur garde les siennes 108ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  22:40:15
+   Duration  4.98s (transform 955ms, setup 32ms, collect 2.89s, tests 1.41s, environment 0ms, prepare 90ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/admin-mfa.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-5, LA-6 — un code de secours > consommé UNE fois, par sa saisie tolérante ; le compteur revient à zéro ; UNE ligne `mfa.backup_used` qui dit ce qui reste, sans le code
+AssertionError: expected { ok: true, method: 'BACKUP' } to deeply equal { ok: false, reason: 'INVALID' }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "INVALID",
++   "method": "BACKUP",
++   "ok": true,
+  }
+
+ ❯ test/int/admin-mfa.int-spec.ts:184:43
+    182|     expect(l[0]).toMatchObject({ actorId: id, after: { remainingBackup…
+    183|     expect(JSON.stringify(l[0]).includes("ABCDE")).toBe(false);
+    184|     expect(await verifier(id, CODES[0]!)).toEqual({ ok: false, reason:…
+       |                                           ^
+    185|   });
+    186| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-5, LA-6 — un code de secours > deux consommations SIMULTANÉES du même code : UNE seule passe
+AssertionError: expected 5 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 5
+
+ ❯ test/int/admin-mfa.int-spec.ts:192:42
+    190|     await avecCodes(id, CODES);
+    191|     const r = await Promise.all(Array.from({ length: 6 }, () => verifi…
+    192|     expect(r.filter((x) => x.ok).length).toBe(1);
+       |                                          ^
+    193|   });
+    194| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

@@ -1,0 +1,73 @@
+# D360 — pièce « journal r74 E-1-coffre.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 73 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5537 octets, sha256 afaa12bacad714497195aaec80e3225a48f90faccbd4f067a377c39353784cf5.
+⛔ PIÈCE MASQUÉE — journal r74 E-1-coffre.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4778 octets, sha256 f279245034f03f0afa524dd27f5886858c96b98f977cf5371a65367a840e983b. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/mfa-vault.spec.ts (17 tests | 5 failed) 47ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > 32 octets en base64 : acceptée, rendue telle quelle 4ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > 31 octets : REFUSÉE 3ms
+   × MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > 33 octets : REFUSÉE 17ms
+     → expected [Function] to throw an error
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > vide : REFUSÉE 1ms
+   × MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > base64 non canonique (un caractère parasite) : REFUSÉE 2ms
+     → expected [Function] to throw an error
+   × MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > base64 sans bourrage : REFUSÉE 1ms
+     → expected [Function] to throw an error
+   × MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > espaces autour : REFUSÉE 1ms
+     → expected [Function] to throw an error
+   × MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > le refus ne RÉPÈTE jamais la valeur reçue 3ms
+     → expected '' not to be '' // Object.is equality
+   ✓ les clés dérivées (S-419) > deux clés de 32 octets, DIFFÉRENTES l'une de l'autre et de la maîtresse ; déterministes 3ms
+   ✓ les clés dérivées (S-419) > deux maîtresses différentes ⇒ des clés dérivées différentes 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > aller-retour : le secret ressort intact ; le nonce fait 12 octets ; le chiffré porte l'étiquette de 16 octets 3ms
+   ✓ MD-4 — sceller et ouvrir un secret > deux scellements du même secret : deux nonces, deux chiffrés différents 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > ⛔ un secret TRANSPLANTÉ sur un autre compte ne s'ouvre pas (donnée authentifiée = le compte) 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > une version de clé différente ne s'ouvre pas 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > MD-19 — une MAUVAISE clé ne s'ouvre pas : `null`, jamais une exception 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > un chiffré ALTÉRÉ (un bit), une étiquette tronquée, un nonce faux : `null` 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > la clé de HACHAGE ne déchiffre pas (les deux dérivations ne se confondent pas) 1ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 12 passed (17)
+   Start at  22:40:44
+   Duration  1.49s (transform 148ms, setup 0ms, collect 163ms, tests 47ms, environment 0ms, prepare 444ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-vault.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > 33 octets : REFUSÉE
+ FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > base64 non canonique (un caractère parasite) : REFUSÉE
+ FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > base64 sans bourrage : REFUSÉE
+ FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > espaces autour : REFUSÉE
+AssertionError: expected [Function] to throw an error
+ ❯ src/mfa/mfa-vault.spec.ts:26:45
+     24|     ["espaces autour", ` ${maitresse(1).toString("base64")} `]
+     25|   ])("%s : REFUSÉE", (_nom, valeur) => {
+     26|     expect(() => parseMfaMasterKey(valeur)).toThrow();
+       |                                             ^
+     27|   });
+     28| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > le refus ne RÉPÈTE jamais la valeur reçue
+AssertionError: expected '' not to be '' // Object.is equality
+ ❯ src/mfa/mfa-vault.spec.ts:37:25
+     35|       message = e instanceof Error ? e.message : String(e);
+     36|     }
+     37|     expect(message).not.toBe("");
+       |                         ^
+     38|     expect(message.includes(valeur)).toBe(false);
+     39|     expect(message.includes(maitresse(9).toString("base64"))).toBe(fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+

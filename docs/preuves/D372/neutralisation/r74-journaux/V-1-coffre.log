@@ -1,0 +1,82 @@
+# D360 — pièce « journal r74 V-1-coffre.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 82 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4592 octets, sha256 8f10a605ef2315a22fb08c9e9cfd0bcba9a6ba8077a231fdbc1a4cefda5f63e9.
+⛔ PIÈCE MASQUÉE — journal r74 V-1-coffre.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3833 octets, sha256 a4a9d21d4ed6189517638543f3b35db4d0c782a77df0a078fda0d90bb436d814. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/mfa-vault.spec.ts (17 tests | 1 failed) 52ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > 32 octets en base64 : acceptée, rendue telle quelle 4ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > 31 octets : REFUSÉE 2ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > 33 octets : REFUSÉE 0ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > vide : REFUSÉE 0ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > base64 non canonique (un caractère parasite) : REFUSÉE 0ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > base64 sans bourrage : REFUSÉE 1ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > espaces autour : REFUSÉE 1ms
+   ✓ MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > le refus ne RÉPÈTE jamais la valeur reçue 2ms
+   ✓ les clés dérivées (S-419) > deux clés de 32 octets, DIFFÉRENTES l'une de l'autre et de la maîtresse ; déterministes 7ms
+   ✓ les clés dérivées (S-419) > deux maîtresses différentes ⇒ des clés dérivées différentes 2ms
+   ✓ MD-4 — sceller et ouvrir un secret > aller-retour : le secret ressort intact ; le nonce fait 12 octets ; le chiffré porte l'étiquette de 16 octets 4ms
+   ✓ MD-4 — sceller et ouvrir un secret > deux scellements du même secret : deux nonces, deux chiffrés différents 1ms
+   × MD-4 — sceller et ouvrir un secret > ⛔ un secret TRANSPLANTÉ sur un autre compte ne s'ouvre pas (donnée authentifiée = le compte) 19ms
+     → expected Buffer[ 48, 49, 50, 51, 52, 53, …(-33) ] to be null
+   ✓ MD-4 — sceller et ouvrir un secret > une version de clé différente ne s'ouvre pas 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > MD-19 — une MAUVAISE clé ne s'ouvre pas : `null`, jamais une exception 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > un chiffré ALTÉRÉ (un bit), une étiquette tronquée, un nonce faux : `null` 1ms
+   ✓ MD-4 — sceller et ouvrir un secret > la clé de HACHAGE ne déchiffre pas (les deux dérivations ne se confondent pas) 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  22:40:21
+   Duration  1.41s (transform 150ms, setup 0ms, collect 184ms, tests 52ms, environment 1ms, prepare 452ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-vault.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-vault.spec.ts > MD-4 — sceller et ouvrir un secret > ⛔ un secret TRANSPLANTÉ sur un autre compte ne s'ouvre pas (donnée authentifiée = le compte)
+AssertionError: expected Buffer[ 48, 49, 50, 51, 52, 53, …(-33) ] to be null
+
+- Expected: 
+null
+
++ Received: 
+Buffer [
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+]
+
+ ❯ src/mfa/mfa-vault.spec.ts:82:77
+     80|   it("⛔ un secret TRANSPLANTÉ sur un autre compte ne s'ouvre pas (donn…
+     81|     const s = sealSecret(cles, COMPTE_A, SECRET);
+     82|     expect(openSecret(cles, COMPTE_B, s.keyVersion, s.ciphertext, s.no…
+       |                                                                             ^
+     83|   });
+     84| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

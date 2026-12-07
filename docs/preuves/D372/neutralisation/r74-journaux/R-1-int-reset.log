@@ -1,0 +1,65 @@
+# D360 — pièce « journal r74 R-1-int-reset.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 65 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4379 octets, sha256 b2f0cbbbe39514a2646c80129100ae0538c2ebc29643762fc4452a50d1bb11b1.
+⛔ PIÈCE MASQUÉE — journal r74 R-1-int-reset.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3617 octets, sha256 3eb2ab4aa8be6db1cdc86a88161131f1e9215158ed1a02e6f9e91bcf23d6e2e0. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/admin-mfa-reset.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/admin-mfa-reset.int-spec.ts (7 tests | 1 failed) 3703ms
+   × la remise à zéro, sur la base réelle > efface les cinq tables DU compte, révoque ses jetons VIVANTS (pas l'ancien révoqué), UNE ligne `mfa.reset` d'acteur SCRIPT qui compte ; un autre administrateur n'est pas touché 288ms
+     → expected { outcome: 'RESET', …(2) } to deeply equal { outcome: 'RESET', …(2) }
+   ✓ la remise à zéro, sur la base réelle > --dry-run : compte ce qui SERAIT fait, n'écrit RIEN 103ms
+   ✓ la remise à zéro, sur la base réelle > LA-8 — un compte inconnu ou qui n'est pas ADMIN : REFUSÉ, rien n'est écrit (même s'il porte des lignes de MFA) 88ms
+   ✓ la remise à zéro, sur la base réelle > un administrateur SANS aucune ligne de MFA : « rien à faire », AUCUNE écriture, aucune ligne, ses jetons restent vivants 51ms
+   ✓ la remise à zéro, sur la base réelle > ⛔ MD-16 — un journal qui échoue ANNULE TOUT : rien n'est effacé ni révoqué ; sans le déclencheur, le même appel passe 112ms
+   ✓ ⛔ R-5 — l'ENVELOPPE `admin:mfa-reset`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUTRE base, ou avec une option inconnue : REFUSÉ et RIEN n'est écrit ; `--dry-run` : code 0, rien n'est écrit  1828ms
+   ✓ ⛔ R-5 — l'ENVELOPPE `admin:mfa-reset`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > avec le nom de la base, retapé : code 0, la MFA du compte est effacée, UNE ligne `mfa.reset` ; la sortie ne porte ni l'identifiant de connexion ni la clé  1005ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  22:41:28
+   Duration  10.66s (transform 1.62s, setup 87ms, collect 5.51s, tests 3.70s, environment 1ms, prepare 348ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/admin-mfa-reset.int-spec.ts"`
+Exit status 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/admin-mfa-reset.int-spec.ts > la remise à zéro, sur la base réelle > efface les cinq tables DU compte, révoque ses jetons VIVANTS (pas l'ancien révoqué), UNE ligne `mfa.reset` d'acteur SCRIPT qui compte ; un autre administrateur n'est pas touché
+AssertionError: expected { outcome: 'RESET', …(2) } to deeply equal { outcome: 'RESET', …(2) }
+
+- Expected
++ Received
+
+@@ -3,10 +3,10 @@
+      "backupCodes": 2,
+      "challenges": 1,
+      "enrollmentCodes": 1,
+      "enrollments": 0,
+      "factorVersion": 3,
+-     "refreshTokensRevoked": 2,
++     "refreshTokensRevoked": 0,
+    },
+    "outcome": "RESET",
+    "userId": "01a24e97-b83f-71f8-ac8c-ce7c42d9b154",
+  }
+
+ ❯ test/int/admin-mfa-reset.int-spec.ts:67:15
+     65|     const r = await resetAdminMfa(db(), " KO@example.dz ", { dryRun: f…
+     66|     const attendu = { factorVersion: 3, backupCodes: 2, enrollments: 0…
+     67|     expect(r).toEqual({ outcome: "RESET", userId: ko, counts: attendu …
+       |               ^
+     68| 
+     69|     for (const t of TABLES) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

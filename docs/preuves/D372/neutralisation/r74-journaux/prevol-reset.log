@@ -1,0 +1,18 @@
+# D360 — pièce « journal r74 prevol-reset.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1189 octets, sha256 ea4207f6b94d78f5d25c29b88bc4ec98f88546a8146d086b5d3aaf9c5bfa3f87.
+⛔ PIÈCE MASQUÉE — journal r74 prevol-reset.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 429 octets, sha256 e5633bdd6abe479393711202f4229746e51fc81b401896187da95551407b1094. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/mfa/admin-mfa-reset.spec.ts (14 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  22:39:22
+   Duration  892ms (transform 223ms, setup 0ms, collect 347ms, tests 5ms, environment 0ms, prepare 231ms)
+
+

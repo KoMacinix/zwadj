@@ -1,0 +1,50 @@
+# D360 — pièce « après le code » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 50 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 4144 octets, sha256 1a32b9e180093a76005d7709850f940d4824765ba645a70d7d053c931b4ac0c9.
+⛔ PIÈCE MASQUÉE — après le code. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3397 octets, sha256 1ce48f067a786ac68a8fff191a7018aebdcda08e744829f539c374ee709fcae5. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — apres — famille « api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/mfa/totp.spec.ts src/mfa/mfa-vault.spec.ts src/mfa/mfa-codes.spec.ts src/mfa/mfa-attempts.spec.ts src/mfa/mfa-audit.spec.ts src/mfa/mfa-verifier.spec.ts src/mfa/admin-mfa-reset.spec.ts src/mfa/mfa-source-guard.spec.ts src/config/env.spec.ts src/admin/first-admin.spec.ts src/account/account-deletion.service.spec.ts src/staff/staff-source-guards.spec.ts src/auth/admin-routes-source-guard.spec.ts
+# code de sortie : 0 ; durée : 4 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   1f0b14cbb8800e6d92aaf36a164b30bd0e9a20b60f5a1030151aa26cd17957b8  apps/api/src/account/account-deletion.service.spec.ts
+#   0e3e2d1a8fc53fa3c09445be580d8e939f26faed02c14ab21f8488ba949d490a  apps/api/src/admin/first-admin.spec.ts
+#   fd3a13bef1419512f7a21d5c879f3b8f884ca722ca2efe3dd0be4c88b8297ed5  apps/api/src/auth/admin-routes-source-guard.spec.ts
+#   ab0e9dbeffa54281c0f94956971bc32836a9e3a0d576a80fef71ea9b1f5effc0  apps/api/src/config/env.spec.ts
+#   8b8ae8e6c47757e191f75a3451ba38a3c642326ad6687e0c8c8c8c89ce9c381d  apps/api/src/mfa/admin-mfa-reset.spec.ts
+#   c8f784818575fe7c3b24f9d93f1a46d7207025e380b6c5d70c43afad742ba953  apps/api/src/mfa/mfa-attempts.spec.ts
+#   4a749534277ef7c4790b062594c4f3ca727c9bb9266ce0261dd0565449b53efe  apps/api/src/mfa/mfa-audit.spec.ts
+#   1deb944215c74a6c40a5f759714d4b0d69ae14d69035b2b22f9c65885c0adf6f  apps/api/src/mfa/mfa-codes.spec.ts
+#   6ed2daf22bec1a218f5b9b9843fb78f4dbb86e82312c688cebc9c0580be5f230  apps/api/src/mfa/mfa-source-guard.spec.ts
+#   27d0c2c6668b163606b6dc178a0578aa47daedb4a970aba2b37856d901c36b47  apps/api/src/mfa/mfa-vault.spec.ts
+#   4ab4bb93c0e1a804ad63c58da0e0634c307261a154ca260e27dba8367dd045ef  apps/api/src/mfa/mfa-verifier.spec.ts
+#   792644dc8b1dc4ec4f5214856dbd139fe0923b270749c59dd26f1b2a6f2e4af0  apps/api/src/mfa/totp.spec.ts
+#   7462ad7d7799d51dd6e30e3a1c803283ff07d0cd0c036b433f9fc2f11235d198  apps/api/src/staff/staff-source-guards.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/mfa/mfa-attempts.spec.ts (18 tests) 12ms
+ ✓ src/mfa/mfa-codes.spec.ts (13 tests) 13ms
+ ✓ src/mfa/mfa-audit.spec.ts (15 tests) 15ms
+ ✓ src/mfa/mfa-vault.spec.ts (17 tests) 17ms
+stdout | src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)
+[D370] fichiers de production parcourus : 167
+
+ ✓ src/auth/admin-routes-source-guard.spec.ts (11 tests) 23ms
+ ✓ src/config/env.spec.ts (39 tests) 27ms
+ ✓ src/mfa/mfa-source-guard.spec.ts (16 tests) 114ms
+ ✓ src/mfa/admin-mfa-reset.spec.ts (14 tests) 12ms
+ ✓ src/admin/first-admin.spec.ts (20 tests) 32ms
+ ✓ src/staff/staff-source-guards.spec.ts (37 tests) 64ms
+ ✓ src/mfa/mfa-verifier.spec.ts (11 tests) 15ms
+ ✓ src/mfa/totp.spec.ts (36 tests) 12ms
+ ✓ src/account/account-deletion.service.spec.ts (32 tests) 30ms
+
+ Test Files  13 passed (13)
+      Tests  279 passed (279)
+   Start at  22:25:15
+   Duration  2.25s (transform 1.76s, setup 0ms, collect 5.57s, tests 386ms, environment 3ms, prepare 3.30s)
+

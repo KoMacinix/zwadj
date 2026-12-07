@@ -1,0 +1,128 @@
+# D360 — pièce « journal r74 T-3-totp.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 128 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8687 octets, sha256 5b906423abf979667ac094aae79ff5b361bcc5b165c1d457934750225a1825b3.
+⛔ PIÈCE MASQUÉE — journal r74 T-3-totp.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7930 octets, sha256 26303c77307237277cd493a21385567b654f32da604f8d5eeb557b66c6687e9b. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/totp.spec.ts (36 tests | 4 failed) 17ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 59 s ⇒ 94287082 2ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111109 s ⇒ 07081804 0ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111111 s ⇒ 14050471 0ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1234567890 s ⇒ 89005924 0ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 2000000000 s ⇒ 69279037 0ms
+   ✓ R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 20000000000 s ⇒ 65353130 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > «  » ⇔ «  » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « f » ⇔ « MY====== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « fo » ⇔ « MZXQ==== » 0ms
+   × les vecteurs Base32 de la RFC 4648 (§ 10) > « foo » ⇔ « MZXW6=== » 6ms
+     → expected 'MZXW7===' to be 'MZXW6===' // Object.is equality
+   × les vecteurs Base32 de la RFC 4648 (§ 10) > « foob » ⇔ « MZXW6YQ= » 1ms
+     → expected 'MZXW7YQ=' to be 'MZXW6YQ=' // Object.is equality
+   × les vecteurs Base32 de la RFC 4648 (§ 10) > « fooba » ⇔ « MZXW6YTB » 0ms
+     → expected 'MZXW7YTB' to be 'MZXW6YTB' // Object.is equality
+   × les vecteurs Base32 de la RFC 4648 (§ 10) > « foobar » ⇔ « MZXW6YTBOI====== » 0ms
+     → expected 'MZXW7YTBOI======' to be 'MZXW6YTBOI======' // Object.is equality
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > le décodage tolère ce qu'un humain tape : minuscules, espaces, sans bourrage 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > un caractère hors de l'alphabet est REFUSÉ (jamais ignoré en silence) 1ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > un secret de 20 octets s'écrit en 32 caractères, sans bourrage 1ms
+   ✓ le TOTP de Zwadj : 6 chiffres, 30 secondes > les constantes 0ms
+   ✓ le TOTP de Zwadj : 6 chiffres, 30 secondes > totpAt(secret, pas) est le HOTP à six chiffres de ce pas (les six derniers chiffres du vecteur à huit) 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant est accepté, au début comme à la fin du pas courant 1ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas précédent est accepté, au début comme à la fin du pas courant 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas suivant est accepté, au début comme à la fin du pas courant 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant -2 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant 2 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant -3 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant 3 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > une borne de pas : la dernière milliseconde du pas N accepte N − 1, la première du pas N + 1 ne l'accepte plus 0ms
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > le pas déjà utilisé est refusé (REPLAY) 0ms
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > un pas ANTÉRIEUR au dernier utilisé est refusé, même dans la fenêtre 0ms
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > le pas suivant le dernier utilisé est accepté 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > «  » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 12345 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 1234567 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 12a456 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > «  123456 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « １２３４５６ » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > TROIS comparaisons `timingSafeEqual` à chaque appel — bon code, mauvais code, code mal formé : aucune sortie anticipée 0ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 32 passed (36)
+   Start at  22:39:33
+   Duration  620ms (transform 97ms, setup 0ms, collect 75ms, tests 17ms, environment 0ms, prepare 249ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/totp.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/totp.spec.ts > les vecteurs Base32 de la RFC 4648 (§ 10) > « foo » ⇔ « MZXW6=== »
+AssertionError: expected 'MZXW7===' to be 'MZXW6===' // Object.is equality
+
+Expected: "MZXW6==="
+Received: "MZXW7==="
+
+ ❯ src/mfa/totp.spec.ts:42:55
+     40|   ];
+     41|   it.each(vecteurs)("« %s » ⇔ « %s »", (clair, code) => {
+     42|     expect(base32Encode(Buffer.from(clair, "ascii"))).toBe(code);
+       |                                                       ^
+     43|     expect(base32Decode(code).toString("ascii")).toBe(clair);
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/mfa/totp.spec.ts > les vecteurs Base32 de la RFC 4648 (§ 10) > « foob » ⇔ « MZXW6YQ= »
+AssertionError: expected 'MZXW7YQ=' to be 'MZXW6YQ=' // Object.is equality
+
+Expected: "MZXW6YQ="
+Received: "MZXW7YQ="
+
+ ❯ src/mfa/totp.spec.ts:42:55
+     40|   ];
+     41|   it.each(vecteurs)("« %s » ⇔ « %s »", (clair, code) => {
+     42|     expect(base32Encode(Buffer.from(clair, "ascii"))).toBe(code);
+       |                                                       ^
+     43|     expect(base32Decode(code).toString("ascii")).toBe(clair);
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/mfa/totp.spec.ts > les vecteurs Base32 de la RFC 4648 (§ 10) > « fooba » ⇔ « MZXW6YTB »
+AssertionError: expected 'MZXW7YTB' to be 'MZXW6YTB' // Object.is equality
+
+Expected: "MZXW6YTB"
+Received: "MZXW7YTB"
+
+ ❯ src/mfa/totp.spec.ts:42:55
+     40|   ];
+     41|   it.each(vecteurs)("« %s » ⇔ « %s »", (clair, code) => {
+     42|     expect(base32Encode(Buffer.from(clair, "ascii"))).toBe(code);
+       |                                                       ^
+     43|     expect(base32Decode(code).toString("ascii")).toBe(clair);
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/mfa/totp.spec.ts > les vecteurs Base32 de la RFC 4648 (§ 10) > « foobar » ⇔ « MZXW6YTBOI====== »
+AssertionError: expected 'MZXW7YTBOI======' to be 'MZXW6YTBOI======' // Object.is equality
+
+Expected: "MZXW6YTBOI======"
+Received: "MZXW7YTBOI======"
+
+ ❯ src/mfa/totp.spec.ts:42:55
+     40|   ];
+     41|   it.each(vecteurs)("« %s » ⇔ « %s »", (clair, code) => {
+     42|     expect(base32Encode(Buffer.from(clair, "ascii"))).toBe(code);
+       |                                                       ^
+     43|     expect(base32Decode(code).toString("ascii")).toBe(clair);
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

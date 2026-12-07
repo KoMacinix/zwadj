@@ -1,0 +1,18 @@
+# D360 — pièce « journal r74 prevol-totp.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1177 octets, sha256 f8553ca2d620bd7bec964287763d8669aefb12663d140c96123da3cba58506d0.
+⛔ PIÈCE MASQUÉE — journal r74 prevol-totp.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 418 octets, sha256 c37bae03e5eeaade83d67d1922391d659fece8132683f243715a406fadcd8773. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/mfa/totp.spec.ts (36 tests) 11ms
+
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+   Start at  22:39:26
+   Duration  637ms (transform 71ms, setup 0ms, collect 74ms, tests 11ms, environment 0ms, prepare 192ms)
+
+

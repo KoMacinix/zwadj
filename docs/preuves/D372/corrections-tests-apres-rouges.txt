@@ -1,0 +1,25 @@
+D372 — les corrections de tests APRÈS leurs rouges (déclarées : empreinte sha256 avant et après, motif ; rejouées contre le code d'avant `cb1ddb2`)
+
+Les empreintes « avant » sont celles des fichiers tels que commités à `fa18cd0` (le commit des rouges) ; « après » celles de l'arbre au moment de cette pièce (octets de l'arbre).
+
+apps/api/test/int/first-admin.int-spec.ts
+  avant : aa17878ca553ecb6c4ee2f4c560e29a5ce0738b599cb7afd60da1a94ed8dfe9e
+  après : 7c303e08e4cd713d24fff6ce5866231b7d42c69b886c85ee76e33f5a58e9b5cb
+  motif : le cas « un admin qui a DÉJÀ un facteur : aucun code, aucune écriture » comparait les MINUTES RESTANTES du code vivant (`expires_at - now()`), qui changent entre deux lectures : il a rougi sur un code CORRECT à la première exécution après le code (29,99972 contre 29,99961 minutes). Il compare désormais le haché et l'échéance STOCKÉE (`expires_at::text`). Mesure confondue (D209, n° 1), inatteignable aux rouges (la fonction n'existait pas). Corrigé AVANT le commit de code `e2dc8fc` ; aucune assertion affaiblie : « aucune écriture » exige toujours la même ligne, à l'octet de son échéance.
+
+apps/api/src/mfa/mfa-source-guard.spec.ts
+  avant : 6ed2daf22bec1a218f5b9b9843fb78f4dbb86e82312c688cebc9c0580be5f230
+  après : 2e9f8fbc7c67f35074bd502915e9a842986b00a498c79a91bc27a876c25a4b7a
+  motif : (1) la garde « le chiffrement ne vit que dans le coffre » s'écrivait `/create(De)?cipheriv\s*\(/` : elle ne voyait que `createDecipheriv(` (la casse de « Cipheriv »), et un `createCipheriv(` hors du coffre passait — vu par la cible S-3, MUETTE à la découverte ; l'expression est `/create(Cipheriv|Decipheriv)\s*\(/`, calibrée sur deux bras dans le test. (2) « la comparaison des codes est à temps constant » ne regardait que la PRÉSENCE de `timingSafeEqual(` : un `code === totpAt(…)` ajouté passait — vu par la cible S-2, MUETTE ; une expression calibrée sur deux bras interdit `===` / `!==` dont un opérande est `code`, `saisie`, `recu`, `attendu` ou `totpAt(…)`. Les deux assertions s'ajoutent ; aucune n'est retirée.
+
+apps/api/src/config/env.spec.ts
+  avant : ab0e9dbeffa54281c0f94956971bc32836a9e3a0d576a80fef71ea9b1f5effc0
+  après : 1720b01e6929cc1485bff1730cd3cfe92c855f7c3d6216d140178159ea2ddb00
+  motif : « seule la chaîne exacte « true » ouvre le drapeau » : avec une lecture lâche (cible E-2), la valeur « 1 » devenait `true` et `validateEnv` LEVAIT (LA-3 refuse `true`) — le test rougissait en `Error`, pas en `AssertionError` (R1). Un bras PREMIER dans la boucle lit la même valeur avec l'imposition disponible (`{ mfaEnforcementAvailable: true }`, le paramètre de test déjà employé par le fichier) et exige `false` : la lecture lâche s'y lit en assertion. Le bras d'origine reste.
+
+apps/api/test/int/admin-mfa.int-spec.ts
+  avant : 6e0032cbf97ab57ffa5419d0b9dae9a63c7bac627357bd0f59849f533a933d6c
+  après : fe6d901abc8835d8aefaee5ea4ae2e9fdb604c4cd9d48b7a6355e245561dfdeb
+  motif : deux cas ajoutés, les cibles A-1 et D-1 ayant été MUETTES à la découverte : (1) « le check-and-set du succès, FORCÉ » — la course de huit requêtes ne forçait pas l'entrelacement, et le refus du rejeu par le module pur (T-4) décidait avant le check-and-set ; le cas appelle `recordTotpSuccess` deux fois sur le même pas, puis un pas antérieur, puis le suivant, directement sur l'adaptateur ; (2) « une consommation dont le COMMIT échoue ne laisse AUCUNE ligne » — un déclencheur sur `audit_logs` (immédiat ou différé) ne distingue pas une ligne écrite DANS la transaction d'une ligne écrite à côté (l'échec remonte dans le rappel et annule les deux) ; un refus DIFFÉRÉ posé sur l'ACTE (`admin_mfa_backup_codes`) fait échouer le commit APRÈS la ligne de journal : une ligne écrite hors transaction y survit. Patron de D349 (« un déclencheur DIFFÉRÉ refuse le commit »). Aucun cas existant modifié.
+
+Rejeu CONTRE LE CODE D'AVANT (le code du lot retiré par `git apply -R` d'un correctif tiré de `git diff cb1ddb2 e2dc8fc` sur les seuls fichiers de code, le client Prisma régénéré sur le schéma d'avant ; puis le code rendu par `git checkout e2dc8fc -- <ces fichiers>`, `git status` revérifié, le client régénéré) : unitaire `Tests 16 failed | 119 passed (135)`, intégration `Tests 8 failed | 31 passed (39)` — les MÊMES comptes que les rouges d'origine (`rouges/avant-api.txt`, `rouges/avant-int.txt`) : les cas ajoutés vivent dans des fichiers qui tombent à la collecte sans le code (les modules de `src/mfa/` n'existent pas), et les corrections ne changent AUCUN verdict contre le code d'avant. Contre le code neuf : la campagne `neutralisation/neutralize-r74.py --int`, 30 cibles sur 30 mordues (`neutralisation/campagne-r74.txt`), et les portes (`portes/`).

@@ -1,0 +1,289 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 2712f49e26b7b0a4d84ed67277e1dc49bfb122c82e0ef7fda4f55e24bf197c36 ; 29 remplacement(s)
+empreinte du harnais (sha256) : 5737483d054ce39e12771352c4a1b6d70fec6160504b4eb7c3d85a230a5619cd  (neutralize-r74.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (aucune route, aucun contrôleur ni module, aucune ligne d'`apps/client`, `apps/pro`, `packages/` ; dans `apps/api/src`, la MFA et les fichiers déclarés seuls ; plage close du rang 74) :
+  contrôle de périmètre ✓ 52 fichier(s) du rang 74 (`cb1ddb2..e2dc8fc`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 30 déclarées · 30 jouées · 0 non jouée(s) (sans --e2e) · 13 mesure(s) distincte(s) · 10 fichier(s) muté(s)
+  pré-vol codes : code 0 · passés 13 · en échec 0
+  pré-vol coffre : code 0 · passés 17 · en échec 0
+  pré-vol effacement : code 0 · passés 32 · en échec 0
+  pré-vol env : code 0 · passés 39 · en échec 0
+  pré-vol essais : code 0 · passés 18 · en échec 0
+  pré-vol int-mfa : code 0 · passés 13 · en échec 0
+  pré-vol int-promotion : code 0 · passés 17 · en échec 0
+  pré-vol int-reset : code 0 · passés 7 · en échec 0
+  pré-vol promotion : code 0 · passés 20 · en échec 0
+  pré-vol reset : code 0 · passés 14 · en échec 0
+  pré-vol source : code 0 · passés 16 · en échec 0
+  pré-vol totp : code 0 · passés 36 · en échec 0
+  pré-vol verif : code 0 · passés 11 · en échec 0
+■ T-1. ⛔ le décalage de la troncature dynamique ne lit que trois bits (RFC 4226 : quatre)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · ROUGE — passés 31 · en échec 5
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 59 s ⇒ 94287082
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111111 s ⇒ 14050471
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 2000000000 s ⇒ 69279037
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 20000000000 s ⇒ 65353130
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > le TOTP de Zwadj : 6 chiffres, 30 secondes > totpAt(secret, pas) est le HOTP à six chiffres de ce pas (les six derniers chiffres du vecteur à huit)
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+■ T-2. ⛔ le compteur est écrit petit-boutiste (RFC 4226 : grand-boutiste)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · ROUGE — passés 29 · en échec 7
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 59 s ⇒ 94287082
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111109 s ⇒ 07081804
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111111 s ⇒ 14050471
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1234567890 s ⇒ 89005924
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 2000000000 s ⇒ 69279037
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 20000000000 s ⇒ 65353130
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > le TOTP de Zwadj : 6 chiffres, 30 secondes > totpAt(secret, pas) est le HOTP à six chiffres de ce pas (les six derniers chiffres du vecteur à huit)
+         ↳ AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+■ T-3. ⛔ l'alphabet Base32 a deux symboles intervertis (RFC 4648)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · ROUGE — passés 32 · en échec 4
+      FAIL  src/mfa/totp.spec.ts > les vecteurs Base32 de la RFC 4648 (§ 10) > « foo » ⇔ « MZXW6=== »
+         ↳ AssertionError: expected 'MZXW7===' to be 'MZXW6===' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > les vecteurs Base32 de la RFC 4648 (§ 10) > « foob » ⇔ « MZXW6YQ= »
+         ↳ AssertionError: expected 'MZXW7YQ=' to be 'MZXW6YQ=' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > les vecteurs Base32 de la RFC 4648 (§ 10) > « fooba » ⇔ « MZXW6YTB »
+         ↳ AssertionError: expected 'MZXW7YTB' to be 'MZXW6YTB' // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > les vecteurs Base32 de la RFC 4648 (§ 10) > « foobar » ⇔ « MZXW6YTBOI====== »
+         ↳ AssertionError: expected 'MZXW7YTBOI======' to be 'MZXW6YTBOI======' // Object.is equality
+■ T-4. ⛔ le rejeu du MÊME pas est admis (MD-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 0 · VERT — passés 13 · en échec 0
+   [totp] code 1 · ROUGE — passés 35 · en échec 1
+      FAIL  src/mfa/totp.spec.ts > MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > le pas déjà utilisé est refusé (REPLAY)
+         ↳ AssertionError: expected { ok: true, step: 59000000 } to deeply equal { ok: false, reason: 'REPLAY' }
+■ T-5. ⛔ la fenêtre s'élargit à ±2 pas (MD-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · ROUGE — passés 32 · en échec 4
+      FAIL  src/mfa/totp.spec.ts > MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant -2 est REFUSÉ
+         ↳ AssertionError: expected { ok: true, step: 58999998 } to deeply equal { ok: false, reason: 'MISMATCH' }
+      FAIL  src/mfa/totp.spec.ts > MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant 2 est REFUSÉ
+         ↳ AssertionError: expected { ok: true, step: 59000002 } to deeply equal { ok: false, reason: 'MISMATCH' }
+      FAIL  src/mfa/totp.spec.ts > MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > une borne de pas : la dernière milliseconde du pas N accepte N − 1, la première du pas N + 1 ne l'accepte plus
+         ↳ AssertionError: expected true to be false // Object.is equality
+      FAIL  src/mfa/totp.spec.ts > le format et la comparaison à temps constant (LA-5) > TROIS comparaisons `timingSafeEqual` à chaque appel — bon code, mauvais code, code mal formé : aucune sortie anticipé
+         ↳ AssertionError: code « ‹totp masqué› »: expected 5 to be 3 // Object.is equality
+■ T-6. ⛔ la comparaison s'arrête au premier code trouvé : le nombre de calculs trahit le pas (MD-2b)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [totp] code 1 · ROUGE — passés 35 · en échec 1
+      FAIL  src/mfa/totp.spec.ts > le format et la comparaison à temps constant (LA-5) > TROIS comparaisons `timingSafeEqual` à chaque appel — bon code, mauvais code, code mal formé : aucune sortie anticipé
+         ↳ AssertionError: code « ‹totp masqué› »: expected 1 to be 3 // Object.is equality
+■ P-1. ⛔ la pause tombe au sixième essai au lieu du cinquième
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · ROUGE — passés 11 · en échec 2
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > VINGT mauvais codes en parallèle : CINQ réservés, quinze refusés en pause ; la pause 
+         ↳ AssertionError: expected 6 to be 5 // Object.is equality
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > en pause, même le BON code est refusé sans être vérifié (PAUSED), et le compteur ne b
+         ↳ AssertionError: expected { ok: true, method: 'TOTP' } to deeply equal { ok: false, reason: 'PAUSED' }
+   [essais] code 1 · ROUGE — passés 15 · en échec 3
+      FAIL  src/mfa/mfa-attempts.spec.ts > la réservation : compter AVANT de vérifier > ⛔ la réservation qui porte le compteur à CINQ pose la pause de quinze minutes (à l'heure reçue)
+         ↳ AssertionError: expected { ok: true, failedCount: 5, …(1) } to deeply equal { ok: true, failedCount: 5, …(1) }
+      FAIL  src/mfa/mfa-attempts.spec.ts > la réservation : compter AVANT de vérifier > la pause ÉCHUE (à la milliseconde) : réservée de nouveau, la pause passée reste écrite telle quelle
+         ↳ AssertionError: expected { ok: true, failedCount: 6, …(1) } to deeply equal { ok: true, failedCount: 6, …(1) }
+      FAIL  src/mfa/mfa-attempts.spec.ts > le calcul de la consigne : vingt réservations successives sur un compteur neuf ⇒ exactement CINQ > cinq passent, la pause arrête les quinze autres
+         ↳ AssertionError: expected 6 to be 5 // Object.is equality
+■ P-2. ⛔ le verrou tombe après le dixième échec au lieu du dixième
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · ROUGE — passés 12 · en échec 1
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > le DIXIÈME échec VERROUILLE (une ligne `mfa.lock`), la pause est effacée ; ensuite ri
+         ↳ AssertionError: expected { failed_count: 10, …(3) } to match object { failed_count: 10, …(2) }
+   [essais] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/mfa/mfa-attempts.spec.ts > l'échec enregistré > ⛔ compteur 10 : VERROU dur
+         ↳ AssertionError: expected { lock: false } to deeply equal { lock: true }
+■ P-3. ⛔ une pause EN COURS n'arrête plus rien (la comparaison est inversée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · ROUGE — passés 10 · en échec 3
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > VINGT mauvais codes en parallèle : CINQ réservés, quinze refusés en pause ; la pause 
+         ↳ AssertionError: expected 10 to be 5 // Object.is equality
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > en pause, même le BON code est refusé sans être vérifié (PAUSED), et le compteur ne b
+         ↳ AssertionError: expected { ok: true, method: 'TOTP' } to deeply equal { ok: false, reason: 'PAUSED' }
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > la pause ÉCHUE : un essai de plus est réservé ; le bon code passe et remet tout à zér
+         ↳ AssertionError: expected { ok: false, reason: 'PAUSED' } to deeply equal { ok: true, method: 'TOTP' }
+   [essais] code 1 · ROUGE — passés 14 · en échec 4
+      FAIL  src/mfa/mfa-attempts.spec.ts > la réservation : compter AVANT de vérifier > pendant la pause : REFUSÉE (PAUSED), rien ne change — la sixième de vingt requêtes parallèles s'arrête ici
+         ↳ AssertionError: expected { ok: true, failedCount: 6, …(1) } to deeply equal { ok: false, reason: 'PAUSED' }
+      FAIL  src/mfa/mfa-attempts.spec.ts > la réservation : compter AVANT de vérifier > la pause ÉCHUE (à la milliseconde) : réservée de nouveau, la pause passée reste écrite telle quelle
+         ↳ AssertionError: expected { ok: false, reason: 'PAUSED' } to deeply equal { ok: true, failedCount: 9, …(1) }
+      FAIL  src/mfa/mfa-attempts.spec.ts > la réservation : compter AVANT de vérifier > de 9 à 10 : réservée — le dixième essai se VÉRIFIE (le verrou se pose à l'échec, jamais à la réservation)
+         ↳ AssertionError: expected { ok: false, reason: 'PAUSED' } to deeply equal { ok: true, failedCount: 10, …(1) }
+      FAIL  src/mfa/mfa-attempts.spec.ts > le calcul de la consigne : vingt réservations successives sur un compteur neuf ⇒ exactement CINQ > cinq passent, la pause arrête les quinze autres
+         ↳ AssertionError: expected 10 to be 5 // Object.is equality
+■ A-1. ⛔ le check-and-set du succès TOTP admet le pas DÉJÀ consommé (MD-1, sous course)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 0 · VERT — passés 13 · en échec 0
+■ A-2. ⛔ la réservation d'un essai ne verrouille plus la ligne (`FOR UPDATE` retiré) : vingt essais parallèles en comptent plus de cinq
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · ROUGE — passés 12 · en échec 1
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-3, LA-2 — la tentative se RÉSERVE sous verrou, avant la vérification > VINGT mauvais codes en parallèle : CINQ réservés, quinze refusés en pause ; la pause 
+         ↳ AssertionError: expected 20 to be 5 // Object.is equality
+■ A-3. ⛔ un code de secours DÉJÀ utilisé se consomme de nouveau (MD-5)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · ROUGE — passés 11 · en échec 2
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-5, LA-6 — un code de secours > consommé UNE fois, par sa saisie tolérante ; le compteur revient à zéro ; UNE ligne `mfa.backup_used` qui dit ce qui reste, s
+         ↳ AssertionError: expected { ok: true, method: 'BACKUP' } to deeply equal { ok: false, reason: 'INVALID' }
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-5, LA-6 — un code de secours > deux consommations SIMULTANÉES du même code : UNE seule passe
+         ↳ AssertionError: expected 6 to be 1 // Object.is equality
+■ V-1. ⛔ la donnée authentifiée ne porte plus le compte : un secret se TRANSPLANTE d'un compte à un autre (MD-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [coffre] code 1 · ROUGE — passés 16 · en échec 1
+      FAIL  src/mfa/mfa-vault.spec.ts > MD-4 — sceller et ouvrir un secret > ⛔ un secret TRANSPLANTÉ sur un autre compte ne s'ouvre pas (donnée authentifiée = le compte)
+         ↳ AssertionError: expected Buffer[ 48, 49, 50, 51, 52, 53, …(-33) ] to be null
+■ V-2. ⛔ la clé de HACHAGE des codes est la clé de CHIFFREMENT (S-419 : deux clés dérivées)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [coffre] code 1 · ROUGE — passés 15 · en échec 2
+      FAIL  src/mfa/mfa-vault.spec.ts > les clés dérivées (S-419) > deux clés de 32 octets, DIFFÉRENTES l'une de l'autre et de la maîtresse ; déterministes
+         ↳ AssertionError: expected true to be false // Object.is equality
+      FAIL  src/mfa/mfa-vault.spec.ts > MD-4 — sceller et ouvrir un secret > la clé de HACHAGE ne déchiffre pas (les deux dérivations ne se confondent pas)
+         ↳ AssertionError: expected Buffer[ 48, 49, 50, 51, 52, 53, …(-33) ] to be null
+■ V-3. ⛔ un secret illisible (clé remplacée) se lit « code faux » au lieu d'« illisible » (MD-19)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verif] code 1 · ROUGE — passés 10 · en échec 1
+      FAIL  src/mfa/mfa-verifier.spec.ts > un code TOTP > MD-19 — le secret ne s'ouvre pas (clé remplacée) : UNREADABLE, jamais une exception, aucun succès
+         ↳ AssertionError: expected { ok: false, reason: 'INVALID' } to deeply equal { ok: false, reason: 'UNREADABLE' }
+■ C-1. ⛔ le haché d'un code ne porte plus le compte : le code d'un compte vaut pour un autre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [codes] code 1 · ROUGE — passés 12 · en échec 1
+      FAIL  src/mfa/mfa-codes.spec.ts > MD-5 — le haché : lié à la clé, au COMPTE et à la FINALITÉ ; insensible à la mise en forme > le même code d'un AUTRE compte a un autre haché (un code ne se transplant
+         ↳ AssertionError: expected '03334c97cbed49a71e2bca0b4c1599e7606b8…' not to be '03334c97cbed49a71e2bca0b4c1599e7606b8…' // Object.is equality
+   [int-mfa] code 0 · VERT — passés 13 · en échec 0
+■ E-1. ⛔ une clé de plus de 32 octets, ou non canonique, est acceptée (MD-4b)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · ROUGE — passés 38 · en échec 1
+      FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — 31 et 33 oc
+         ↳ AssertionError: 44: expected [Function] to throw an error
+   [coffre] code 1 · ROUGE — passés 12 · en échec 5
+      FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > 33 octets : REFUSÉE
+         ↳ AssertionError: expected [Function] to throw an error
+      FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > base64 non canonique (un caractère parasite) : REFUSÉE
+         ↳ AssertionError: expected [Function] to throw an error
+      FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > base64 sans bourrage : REFUSÉE
+         ↳ AssertionError: expected [Function] to throw an error
+      FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > espaces autour : REFUSÉE
+         ↳ AssertionError: expected [Function] to throw an error
+      FAIL  src/mfa/mfa-vault.spec.ts > MD-4b — la clé maîtresse : un base64 CANONIQUE de 32 octets exactement > le refus ne RÉPÈTE jamais la valeur reçue
+         ↳ AssertionError: expected '' not to be '' // Object.is equality
+■ E-2. ⛔ le drapeau s'ouvre sur toute valeur qui n'est pas « false » (MD-17)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · ROUGE — passés 38 · en échec 1
+      FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ABSENT ⇒ fermé ; seule la chaîne ex
+         ↳ Error: ADMIN_MFA_ENFORCED vaut true, mais l'imposition de la MFA ADMIN n'est pas encore codée (MFA-2) : la MFA bloque tout déploiement (D-7).
+■ E-3. ⛔ la production démarre sans la MFA imposée (S-418)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · ROUGE — passés 38 · en échec 1
+      FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, S-418) — en pr
+         ↳ AssertionError: expected [Function] to throw an error
+■ E-4. ⛔ « true » est accepté alors que l'imposition n'est pas codée (LA-3 : D-7 n'est plus mécanique)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · ROUGE — passés 37 · en échec 2
+      FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ LA-3 — « true » est REFUSÉ partou
+         ↳ AssertionError: expected [Function] to throw an error
+      FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, D-7, LA-3) — A
+         ↳ AssertionError: expected [Function] to throw an error
+■ S-1. ⛔ une lecture de l'horloge de l'API dans `src/mfa/` (MD-2 : le temps est celui de la base)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · ROUGE — passés 15 · en échec 1
+      FAIL  src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune horloge de l'API (MD-5 : le temps est celui de la base, passé en paramètre)
+         ↳ AssertionError: expected [ 'mfa-verifier.ts' ] to deeply equal []
+■ S-2. ⛔ un code comparé par `===` (MD-2b : à temps constant seulement)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 0 · VERT — passés 16 · en échec 0
+■ S-3. ⛔ le chiffrement hors du coffre (`createCipheriv` dans un autre fichier, MD-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 0 · VERT — passés 16 · en échec 0
+■ S-4. ⛔ le NOM de la clé lu hors de la configuration (R-1)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · ROUGE — passés 15 · en échec 1
+      FAIL  src/mfa/mfa-source-guard.spec.ts > hors du dossier : qui touche la MFA > le NOM de la clé n'est lu qu'à deux endroits : la configuration (src) et le script de promotion (prisma) — R-1
+         ↳ AssertionError: expected [ 'config/env.ts', …(1) ] to deeply equal [ 'config/env.ts' ]
+■ R-1. ⛔ la remise à zéro ne révoque plus les jetons de rafraîchissement du compte
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-reset] code 1 · ROUGE — passés 6 · en échec 1
+      FAIL  test/int/admin-mfa-reset.int-spec.ts > la remise à zéro, sur la base réelle > efface les cinq tables DU compte, révoque ses jetons VIVANTS (pas l'ancien révoqué), UNE ligne `mfa.reset` d'acteur 
+         ↳ AssertionError: expected { outcome: 'RESET', …(2) } to deeply equal { outcome: 'RESET', …(2) }
+■ R-2. ⛔ le code d'inscription EN CLAIR est écrit en base (MD-14)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-promotion] code 1 · ROUGE — passés 14 · en échec 3
+      FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > PROMU : une ligne vivante dont le haché es
+         ↳ AssertionError: expected '‹code masqué›' to be '4107becd87ad7d9a5bff59709cf0c06f2d81c…' // Object.is equality
+      FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > relancer sur un admin SANS facteur : un co
+         ↳ AssertionError: expected [ '‹code masqué›' ] to deeply equal [ Array(1) ]
+      FAIL  test/int/first-admin.int-spec.ts > Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > le code est imprimé UNE fois, et c'es
+         ↳ AssertionError: expected [ '‹code masqué›' ] to deeply equal [ Array(1) ]
+■ R-3. ⛔ la confirmation par le nom de la base est contournée (toute écriture passe)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-reset] code 1 · ROUGE — passés 6 · en échec 1
+      FAIL  test/int/admin-mfa-reset.int-spec.ts > ⛔ R-5 — l'ENVELOPPE `admin:mfa-reset`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > sans confirmation, avec le nom d'une AUT
+         ↳ AssertionError: Base visée : localhost:5432/zwadj_test
+   [reset] code 1 · ROUGE — passés 12 · en échec 2
+      FAIL  src/mfa/admin-mfa-reset.spec.ts > la confirmation : celle de la rotation, la même règle > le module n'en écrit pas une seconde : c'est la MÊME fonction
+         ↳ AssertionError: expected [Function judgeMfaResetConfirmation] to be [Function judgeRotationConfirmation] // Object.is equality
+      FAIL  src/mfa/admin-mfa-reset.spec.ts > la confirmation : celle de la rotation, la même règle > toute écriture exige le NOM de la base retapé ; `--dry-run` n'en exige aucun
+         ↳ AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+■ R-4. ⛔ la délivrance n'efface plus les codes vivants d'avant (MD-R2 : deux vivants, ou un refus de la base)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [promotion] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/admin/first-admin.spec.ts > promoteFirstAdmin — ce que le script écrit > Rang 74 (LA-7) — UN vivant par compte : les codes NON consommés du compte sont effacés AVANT l'insertion, sous le ver
+         ↳ AssertionError: expected [ [ { where: { userId: '', …(1) } } ] ] to deeply equal [ [ { where: { …(2) } } ] ]
+   [int-promotion] code 1 · ROUGE — passés 7 · en échec 10
+      FAIL  test/int/first-admin.int-spec.ts > un compte vérifié et actif est promu > le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN ; le hachage du mot de passe est INTACT ; UNE ligne d
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > un compte vérifié et actif est promu > l'adresse saisie au terminal est normalisée : majuscules et espaces autour ne font pas échouer
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > tout autre compte est REFUSÉ — et rien n'est écrit > un compte déjà ADMIN : ALREADY_ADMIN, rien n'est écrit — relancer le script est sans danger
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > atomicité (MD-ADM-6 appliqué au premier admin) > DEUX promotions simultanées : un seul PROMOTED, UNE seule ligne de journal
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > atomicité (MD-ADM-6 appliqué au premier admin) > un journal qui échoue ANNULE la promotion : le compte reste CLIENT ; sans le déclencheur, le même appel réussi
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > PROMU : une ligne vivante dont le haché es
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > relancer sur un admin SANS facteur : un co
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > un admin qui a DÉJÀ un facteur : aucun cod
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base > la BASE refuse DEUX codes vivants pour un 
+         ↳ PrismaClientKnownRequestError:
+      FAIL  test/int/first-admin.int-spec.ts > Rang 74 (LA-7) — l'ENVELOPPE `admin:promote`, jouée pour de vrai contre la base de TEST (jamais celle de développement) > le code est imprimé UNE fois, et c'es
+         ↳ AssertionError: Base visée : localhost:5432/zwadj_test
+■ D-1. ⛔ la ligne `mfa.backup_used` est écrite HORS de la transaction de la consommation
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 0 · VERT — passés 13 · en échec 0
+■ L-1. ⛔ l'approbation d'une suppression n'efface plus la MFA du compte anonymisé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · ROUGE — passés 12 · en échec 1
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ limite 12, LA-10 — l'anonymisation d'un compte EFFACE sa MFA, et seulement la sienne > approuver la suppression d'un administrateur efface ses cinq tables dans
+         ↳ AssertionError: admin_mfa_factors: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) } ]
+   [effacement] code 1 · ROUGE — passés 31 · en échec 1
+      FAIL  src/account/account-deletion.service.spec.ts > approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : les CINQ tables de la MFA du compte sont effacées, filtrées sur CE compte, d
+         ↳ AssertionError: expected { Object (where) } to deeply equal { Object (where) }
+  empreintes : 10 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 30 cible(s) jouée(s) sur 30, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

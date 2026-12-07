@@ -1,0 +1,80 @@
+# D360 — pièce « journal r74 L-1-effacement.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 80 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8054 octets, sha256 cc1ed88d8cb0acfa35c7aeaa43ff07b7c50f277462133f9c8d1a9f41c352af69.
+⛔ PIÈCE MASQUÉE — journal r74 L-1-effacement.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7291 octets, sha256 4af0b21bb99f12ee8535ad297b263da917767d931e2591eeead0ca20f7bf7ae7. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/account/account-deletion.service.spec.ts (32 tests | 1 failed) 153ms
+   ✓ approve — anonymisation, JAMAIS de suppression > aucun `delete` n'est appelé sur QUOI QUE CE SOIT 13ms
+   × approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : les CINQ tables de la MFA du compte sont effacées, filtrées sur CE compte, dans la transaction, APRÈS l'anonymisation et AVANT la ligne de journal 30ms
+     → expected { Object (where) } to deeply equal { Object (where) }
+   ✓ approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : un REFUS n'efface aucune ligne de MFA 4ms
+   ✓ approve — anonymisation, JAMAIS de suppression > seules les salles VIVANTES sont archivées, et la trace les recense EXACTEMENT 6ms
+   ✓ approve — anonymisation, JAMAIS de suppression > pro sans salle vivante : aucune écriture d'archive (pas de ligne vide) 4ms
+   ✓ approve — anonymisation, JAMAIS de suppression > compte CLIENT (pas de ProProfile) : l'étape salles et l'étape profil pro sont sautées 4ms
+   ✓ approve — anonymisation, JAMAIS de suppression > googleSub remis à null, e-mail non routable, PII effacée 3ms
+   ✓ approve — anonymisation, JAMAIS de suppression > sessions révoquées ET liens encore vivants invalidés (reset, vérification, changement d'e-mail) 3ms
+   ✓ approve — anonymisation, JAMAIS de suppression > businessName CONSERVÉ, coordonnées effacées 5ms
+   ✓ approve — anonymisation, JAMAIS de suppression > l'e-mail de décision part à l'adresse CAPTURÉE, avec le nombre de salles archivées 5ms
+   ✓ approve — anonymisation, JAMAIS de suppression > emailHash = SHA-256 de l'adresse RÉELLEMENT détruite 3ms
+   ✓ approve — anonymisation, JAMAIS de suppression > un e-mail qui échoue ne fait PAS échouer la décision (déjà commitée) 3ms
+   ✓ transitions > demande déjà décidée : 400 DELETION_REQUEST_NOT_PENDING, aucune écriture 3ms
+   ✓ transitions > id inconnu : 404 DELETION_REQUEST_NOT_FOUND 3ms
+   ✓ transitions > reject : AUCUN effet sur le compte, qui reste ACTIVE — et l'utilisateur est notifié 3ms
+   ✓ transitions > cancel sans demande en attente : 404 (check-and-set, 0 ligne touchée) 2ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : UNE ligne `account_deletion.approve`, dans la transaction, APRÈS la clôture de la demande, avec le nombre de salles archivées 3ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : AUCUNE donnée personnelle ni note de décision dans la ligne (ni l'adresse e-mail, ni l'identifiant du compte) 3ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : un compte sans salle vivante écrit `archivedVenues: 0` (le nombre est celui de ce qui a été archivé) 2ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > MD-ADM-6 — approve : un journal qui échoue fait ÉCHOUER la décision ; l'e-mail de décision ne part PAS (il part après le commit) 4ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > reject : UNE ligne `account_deletion.reject`, dans une TRANSACTION (il n'en avait aucune), APRÈS l'écriture de la décision 3ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > MD-ADM-6 — reject : un journal qui échoue fait ÉCHOUER le refus ; l'utilisateur n'est PAS notifié d'une décision qui n'a pas eu lieu 3ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > une demande déjà décidée n'écrit AUCUNE ligne de journal (400 avant toute écriture) 3ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > approve : AUCUNE lecture de la demande avant l'ouverture de la transaction (la lecture d'avant décidait, D117 / D121) 2ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > reject : AUCUNE lecture de la demande avant l'ouverture de la transaction 3ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > approve : le PREMIER geste de la transaction est le check-and-set — `updateMany` conditionné à PENDING, avant toute salle archivée, toute anonymisation, toute révocation 5ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > reject : le PREMIER geste de la transaction est le check-and-set — `updateMany` conditionné à PENDING, avant la décision écrite et la ligne de journal 3ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 parce que l'utilisateur a ANNULÉ entre-temps : 400 DELETION_REQUEST_NOT_PENDING — aucune salle archivée, aucun compte anonymisé, aucune ligne de journal, aucun e-mail 3ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 parce qu'une AUTRE décision est passée avant (rejet, approbation) : 400 pour approve ET pour reject — rien n'est écrit, personne n'est notifié 10ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 sur un id inconnu : 404 DELETION_REQUEST_NOT_FOUND, pour approve et pour reject 2ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 sur une demande que la relecture dit ENCORE en attente : une erreur d'ÉTAT IMPOSSIBLE, jamais un succès silencieux 2ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > l'e-mail de décision n'est lu qu'à l'INTÉRIEUR de la transaction, AVANT l'anonymisation : l'adresse capturée est celle de la ligne lue après le check-and-set 3ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 passed (32)
+   Start at  22:43:19
+   Duration  4.48s (transform 1.05s, setup 0ms, collect 3.02s, tests 153ms, environment 1ms, prepare 455ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/account/account-deletion.service.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : les CINQ tables de la MFA du compte sont effacées, filtrées sur CE compte, dans la transaction, APRÈS l'anonymisation et AVANT la ligne de journal
+AssertionError: expected { Object (where) } to deeply equal { Object (where) }
+
+- Expected
++ Received
+
+  {
+    "where": {
+-     "userId": "00000000-0000-7000-8000-000000000001",
++     "userId": "00000000-0000-0000-0000-000000000000",
+    },
+  }
+
+ ❯ src/account/account-deletion.service.spec.ts:129:42
+    127|     for (const effacer of effaceurs) {
+    128|       expect(effacer.mock.calls.length).toBe(1);
+    129|       expect(effacer.mock.calls[0]?.[0]).toEqual({ where: { userId: US…
+       |                                          ^
+    130|       expect(effacer.mock.invocationCallOrder[0]!).toBeGreaterThan(pri…
+    131|       expect(effacer.mock.invocationCallOrder[0]!).toBeGreaterThan(pri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

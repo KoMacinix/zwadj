@@ -1,0 +1,14 @@
+53 fichier(s) modifié(s) depuis cb1ddb2 → 5 campagne(s) concernée(s) sur 87 ; campagnes sans fichier détecté : 0 []
+  · neutralize-adm1.py  (2 fichier(s) en commun)
+      apps/api/src/account/account-deletion.service.ts
+      apps/api/src/admin/first-admin.ts
+  · neutralize-adm2.py  (1 fichier(s) en commun)
+      apps/api/src/account/account-deletion.service.ts
+  · neutralize-r29.py  (1 fichier(s) en commun)
+      e2e/playwright.config.ts
+  · neutralize-r58.py  (1 fichier(s) en commun)
+      apps/api/src/config/env.ts
+  · neutralize-r74.py  (13 fichier(s) en commun)
+      apps/api/src/account/account-deletion.service.ts
+      apps/api/src/admin/first-admin.ts
+      apps/api/src/auth/admin-routes-source-guard.spec.ts

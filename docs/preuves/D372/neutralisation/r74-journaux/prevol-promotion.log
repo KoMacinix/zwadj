@@ -1,0 +1,18 @@
+# D360 — pièce « journal r74 prevol-promotion.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1193 octets, sha256 65be0963ec48f16dea60ff31c7cfdb50691c8ab345492dfccd322d4b90957d76.
+⛔ PIÈCE MASQUÉE — journal r74 prevol-promotion.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 429 octets, sha256 9aeaad90a2232d78c1eaef650bec645209a5860a148b618f8597d213ab9848c2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ✓ src/admin/first-admin.spec.ts (20 tests) 20ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  22:39:19
+   Duration  1.10s (transform 229ms, setup 0ms, collect 376ms, tests 20ms, environment 0ms, prepare 149ms)
+
+

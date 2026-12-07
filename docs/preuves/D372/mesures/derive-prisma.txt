@@ -1,0 +1,28 @@
+D372 — M-1 : prisma migrate diff, de la base de TEST migrée (zwadj_test, rejouée par test:int sur e2dc8fc) vers schema.prisma.
+Commande (apps/api) : DATABASE_URL=<base de test> npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script
+HEAD : e2dc8fc8446494291a9c868c0e39c7cfbe1e6631 · 2026-12-06T22:29:01-05:00 · la base de développement de Ko n'est ni lue ni écrite.
+--- sortie brute ---
+Loaded Prisma config from prisma.config.ts.
+
+-- DropForeignKey
+ALTER TABLE "pricing_rules" DROP CONSTRAINT "pricing_rules_slot_belongs_to_venue";
+
+-- DropForeignKey
+ALTER TABLE "quotes" DROP CONSTRAINT "quotes_chain_head_fkey";
+
+-- AlterTable
+ALTER TABLE "venues" ALTER COLUMN "number" SET DEFAULT nextval('venue_number_seq'::regclass),
+ALTER COLUMN "number" DROP DEFAULT;
+DROP SEQUENCE "venue_number_seq";
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.8.0 -> 8.0.0-rc.40                  │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+--- code de sortie : 0 ---

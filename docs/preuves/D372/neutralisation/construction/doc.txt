@@ -1,0 +1,30 @@
+"""Campagne de neutralisation — RANG 74 (D372) : MFA-1, le moteur et la base de la MFA des comptes ADMIN (drapeau fermé, AUCUNE route).
+
+Ce que le lot ajoute, et que chaque cible neutralise (`docs/preuves/D372/modes-de-defaillance.md`, colonne « cible ») :
+  · le TOTP de la RFC 6238 sur `node:crypto` : la troncature (T-1), l'ordre du compteur (T-2), l'alphabet Base32 (T-3), le rejeu (T-4), la fenêtre ±1 (T-5), le temps constant (T-6) ;
+  · la pause au cinquième essai et le verrou au dixième échec (P-1 à P-3) ; l'adaptateur sous verrou et en check-and-set (A-1 à A-3) ;
+  · le coffre AES-256-GCM, sa donnée authentifiée et ses deux clés dérivées (V-1, V-2), « illisible » distinct de « faux » (V-3) ; le haché des codes lié au compte (C-1) ;
+  · la clé et le drapeau (E-1 à E-4, dont LA-3 : « true » refusé tant que l'imposition n'est pas codée) ; les gardes de SOURCE (S-1 à S-4) ;
+  · les scripts : la révocation (R-1), le code d'inscription jamais en clair (R-2), la confirmation (R-3), un seul code vivant (R-4) ; l'audit dans la transaction (D-1) ; l'anonymisation qui efface (L-1).
+Usage, depuis la RACINE du monorepo :
+    python3 neutralisation/neutralize-r74.py                  # les cibles unitaires (aucune base) — les autres sont COMPTÉES « non jouées »
+    python3 neutralisation/neutralize-r74.py --int            # + l'intégration (PostgreSQL réel, la base de test)
+    R74_DECOUVERTE=1 python3 neutralisation/neutralize-r74.py --int   # n'écrit AUCUN verdict : liste les tests qui rougissent, par cible
+Codes de sortie : 0 = tout joué, tout a mordu ; 1 = au moins une garde MUETTE ; 2 = pré-vol rouge, ERREUR DE SCRIPT, vitest non attendu, calibration manquée, contrôle de périmètre manqué, ou arbre non conforme.
+
+⛔ L'EMPREINTE DU HARNAIS EN TÊTE DE CHAQUE JOURNAL ; un harnais modifié en cours de campagne ⇒ la campagne rejouée EN ENTIER.
+⛔ UNE MORSURE SE LIT, ELLE NE SE DÉDUIT PAS D'UN CODE DE SORTIE (D304, D305, D312, D316, D352) : au moins un test en échec, le titre attendu marqué en échec ET la PREMIÈRE ligne du bloc « FAIL … > titre » une
+`AssertionError`. Un plantage, un délai, une collecte à zéro, une erreur de requête de Testing Library : jamais une morsure.
+⛔ VITEST 3.2.7 : toute autre version ⇒ refus de juger.
+⛔ LA MUTATION SE PROUVE POSÉE (D286) : substitution = ancre 1 → 0 ET marqueur n → n + 1 ; insertion = ancre 1 → 1 ET marqueur n → n + 1. Un remplacement n'est jamais une sous-chaîne de son ancre (D325).
+⛔ SURVIVRE À UN SIGNAL : sauvegarde sur DISQUE avant toute mutation, restaurée au démarrage suivant.
+⛔ LES TITRES ATTENDUS SE RELÈVENT (`R74_DECOUVERTE=1`), ils ne s'écrivent pas de mémoire.
+⛔ LE CONTRÔLE DE PÉRIMÈTRE n'est pas une mutation : une COMPARAISON sur la plage CLOSE du lot (`cb1ddb2` → le commit de code `e2dc8fc`, S-373) — aucune ligne d'`apps/client`, d'`apps/pro`, de `packages/`,
+aucun contrôleur ni module (R-6 : aucune route, aucun contrat), et dans `apps/api/src` AUCUN fichier hors de `mfa/`, `config/env*`, `admin/first-admin*`, `account/account-deletion.service*` et des deux gardes
+de source déclarées (extension 1 de la table).
+⛔ CE QUE CETTE CAMPAGNE NE MESURE PAS (écrit, pas tu) : (1) la migration elle-même (la base de test est recréée à chaque passe : elle est mesurée par `migration-non-empty.int-spec.ts`, pas mutée) ;
+(2) les enveloppes `admin:promote` et `admin:mfa-reset` hors de leurs sous-processus d'intégration ; (3) MD-13-R (LA-1), ouvert, posé à Ko.
+
+POURQUOI IL EXISTE : CLAUDE.md, « une garde qui ne mord pas n'est pas une garde ». Lecteur, calibration et boucle : COPIÉS de `neutralize-r72.py` par
+`docs/preuves/D372/neutralisation/construction/assembler.py` ; changent le jeu de cibles, la table des mesures et le contrôle de périmètre.
+"""

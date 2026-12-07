@@ -1,0 +1,12 @@
+adm1 --int : code 2 · 23:19:20 → 23:19:22 · 
+adm2 --int --e2e : code 0 · 23:19:24 → 00:04:12 · 84 garde(s) mordue(s) sur 84 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 84 sur 84, 0, 0, 0)
+r29  : code 0 · 00:04:13 → 00:09:16 · 15 garde(s) mordue(s) sur 15 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 15 sur 15)
+r58 --int : code 2 · 00:09:17 → 00:09:18 · 
+empreintes des harnais : IDENTIQUES
+FIN
+adm1 --int : code 0 · 00:12:03 → 00:24:02 · 72 garde(s) mordue(s) sur 72 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 72 sur 72, 0, 0, 0)
+r58 --int : code 0 · 00:24:03 → 00:44:57 · 106 garde(s) mordue(s) sur 106 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 106 sur 106, 0, 0, 0)
+empreintes IDENTIQUES
+ M neutralisation/neutralize-adm1.py
+ M neutralisation/neutralize-r58.py
+?? docs/preuves/D372/neutralisation/

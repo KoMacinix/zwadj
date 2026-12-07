@@ -1,0 +1,2 @@
+debut 23:08:55 ; git status: [] ; secteur: 2 (BatteryStatus relevé juste avant) ; ports 3100 3101 5273 5274 libres
+fin 23:19:00 ; code 0 ; commande : pnpm test:e2e (seule, même arbre que les portes, 4e31166) ; chrome non relevé

@@ -1,0 +1,52 @@
+empreinte du harnais (sha256) : 059a858da2adf1e5ed3a60389e59a23f8ba22a0536384d256c17cb279ee8359e  (neutralize-r74.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (aucune route, aucun contrôleur ni module, aucune ligne d'`apps/client`, `apps/pro`, `packages/` ; dans `apps/api/src`, la MFA et les fichiers déclarés seuls ; plage close du rang 74) :
+  contrôle de périmètre ✓ 52 fichier(s) du rang 74 (`cb1ddb2..e2dc8fc`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 30 déclarées · 5 jouées · 0 non jouée(s) (sans --e2e) · 3 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol env : code 0 · passés 39 · en échec 0
+  pré-vol int-mfa : code 0 · passés 15 · en échec 0
+  pré-vol source : code 0 · passés 16 · en échec 0
+■ A-1. ⛔ le check-and-set du succès TOTP admet le pas DÉJÀ consommé (MD-1, sous course)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  test/int/admin-mfa.int-spec.ts > un code TOTP, sur la base réelle > ⛔ MD-1 — le check-and-set du succès, FORCÉ : deux succès du MÊME pas (deux lectures concurrentes qui ont vu le même dernier pa
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ E-2. ⛔ le drapeau s'ouvre sur toute valeur qui n'est pas « false » (MD-17)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · ROUGE — passés 38 · en échec 1
+      FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ABSENT ⇒ fermé ; seule la chaîne ex
+         ↳ AssertionError: TRUE: expected true to be false // Object.is equality
+■ S-2. ⛔ un code comparé par `===` (MD-2b : à temps constant seulement)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · ROUGE — passés 15 · en échec 1
+      FAIL  src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant
+         ↳ AssertionError: expected [ 'totp.ts' ] to deeply equal []
+■ S-3. ⛔ le chiffrement hors du coffre (`createCipheriv` dans un autre fichier, MD-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · ROUGE — passés 15 · en échec 1
+      FAIL  src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant
+         ↳ AssertionError: expected [ 'mfa-codes.ts', 'mfa-vault.ts' ] to deeply equal [ 'mfa-vault.ts' ]
+■ D-1. ⛔ la ligne `mfa.backup_used` est écrite HORS de la transaction de la consommation
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · ROUGE — passés 14 · en échec 1
+      FAIL  test/int/admin-mfa.int-spec.ts > ⛔ MD-5, LA-6 — un code de secours > ⛔ MD-16 — une consommation dont le COMMIT échoue ne laisse AUCUNE ligne `mfa.backup_used` (pas de trace sans acte)
+         ↳ AssertionError: expected 1 to be +0 // Object.is equality
+  empreintes : 10 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 5 cible(s) jouée(s) sur 30, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.

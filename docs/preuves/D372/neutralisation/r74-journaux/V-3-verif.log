@@ -1,0 +1,58 @@
+# D360 — pièce « journal r74 V-3-verif.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 58 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3579 octets, sha256 7aad390cbffc2ed86d33316b72af9880e117e98251870df2fc402c9a369d125c.
+⛔ PIÈCE MASQUÉE — journal r74 V-3-verif.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2821 octets, sha256 960f4d5d2ea0e70f19269f35bc7eb13056d60e3f69f60a53841ec2535334cbc4. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/mfa-verifier.spec.ts (11 tests | 1 failed) 50ms
+   ✓ la réservation refusée : rien d'autre n'est appelé > NO_FACTOR 7ms
+   ✓ la réservation refusée : rien d'autre n'est appelé > LOCKED 1ms
+   ✓ la réservation refusée : rien d'autre n'est appelé > PAUSED 1ms
+   ✓ un code TOTP > le bon code, à l'heure DE LA BASE : succès écrit avec la version et le pas lus 5ms
+   ✓ un code TOTP > le bon code saisi avec un espace au milieu 2ms
+   ✓ un code TOTP > un mauvais code : l'échec est enregistré, aucun succès écrit 1ms
+   ✓ un code TOTP > MD-1 — le pas déjà utilisé : refusé comme un mauvais code, sans écrire de succès 3ms
+   ✓ un code TOTP > MD-1 — le check-and-set du succès PERD (une autre requête a pris ce pas) : refusé, échec enregistré 1ms
+   × un code TOTP > MD-19 — le secret ne s'ouvre pas (clé remplacée) : UNREADABLE, jamais une exception, aucun succès 21ms
+     → expected { ok: false, reason: 'INVALID' } to deeply equal { ok: false, reason: 'UNREADABLE' }
+   ✓ MD-5 — un code de secours > consommé par son haché (clé de HACHAGE, compte, finalité BACKUP), avec la version lue 1ms
+   ✓ MD-5 — un code de secours > déjà consommé ou inconnu : refusé, échec enregistré 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  22:40:34
+   Duration  1.62s (transform 222ms, setup 0ms, collect 279ms, tests 50ms, environment 1ms, prepare 441ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-verifier.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-verifier.spec.ts > un code TOTP > MD-19 — le secret ne s'ouvre pas (clé remplacée) : UNREADABLE, jamais une exception, aucun succès
+AssertionError: expected { ok: false, reason: 'INVALID' } to deeply equal { ok: false, reason: 'UNREADABLE' }
+
+- Expected
++ Received
+
+  {
+    "ok": false,
+-   "reason": "UNREADABLE",
++   "reason": "INVALID",
+  }
+
+ ❯ src/mfa/mfa-verifier.spec.ts:94:82
+     92|   it("MD-19 — le secret ne s'ouvre pas (clé remplacée) : UNREADABLE, j…
+     93|     const m = magasin(reservee(null, deriveMfaKeys(Buffer.alloc(32, 12…
+     94|     expect(await verifyAdminMfaCode(m.store, CLES, COMPTE, totpAt(SECR…
+       |                                                                                  ^
+     95|     expect(m.succes).toEqual([]);
+     96|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

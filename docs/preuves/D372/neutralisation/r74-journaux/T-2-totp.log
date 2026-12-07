@@ -1,0 +1,180 @@
+# D360 — pièce « journal r74 T-2-totp.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 180 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 11344 octets, sha256 57a5951333203b8853326816ad3319ec3beca135658b675331449a99f1118cfa.
+⛔ PIÈCE MASQUÉE — journal r74 T-2-totp.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 10586 octets, sha256 f65e0f13b37ce4bae661b0c9a5636fbaf68af395a0617f84aaa86501ee4589f7. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 71bbab8553ce17651fba7556badebe8c1c3a1f48bdee89a3a28329289c246801 ; 43 remplacement(s)
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/totp.spec.ts (36 tests | 7 failed) 19ms
+   × R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 59 s ⇒ 94287082 8ms
+     → expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+   × R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111109 s ⇒ 07081804 1ms
+     → expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+   × R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111111 s ⇒ 14050471 1ms
+     → expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+   × R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1234567890 s ⇒ 89005924 1ms
+     → expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+   × R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 2000000000 s ⇒ 69279037 1ms
+     → expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+   × R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 20000000000 s ⇒ 65353130 0ms
+     → expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > «  » ⇔ «  » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « f » ⇔ « MY====== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « fo » ⇔ « MZXQ==== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « foo » ⇔ « MZXW6=== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « foob » ⇔ « MZXW6YQ= » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « fooba » ⇔ « MZXW6YTB » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > « foobar » ⇔ « MZXW6YTBOI====== » 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > le décodage tolère ce qu'un humain tape : minuscules, espaces, sans bourrage 0ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > un caractère hors de l'alphabet est REFUSÉ (jamais ignoré en silence) 1ms
+   ✓ les vecteurs Base32 de la RFC 4648 (§ 10) > un secret de 20 octets s'écrit en 32 caractères, sans bourrage 0ms
+   ✓ le TOTP de Zwadj : 6 chiffres, 30 secondes > les constantes 0ms
+   × le TOTP de Zwadj : 6 chiffres, 30 secondes > totpAt(secret, pas) est le HOTP à six chiffres de ce pas (les six derniers chiffres du vecteur à huit) 0ms
+     → expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant est accepté, au début comme à la fin du pas courant 1ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas précédent est accepté, au début comme à la fin du pas courant 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas suivant est accepté, au début comme à la fin du pas courant 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant -2 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant 2 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant -3 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > le pas courant 3 est REFUSÉ 0ms
+   ✓ MD-2 — la fenêtre de ±1 pas, sur des BORNES DE PAS > une borne de pas : la dernière milliseconde du pas N accepte N − 1, la première du pas N + 1 ne l'accepte plus 0ms
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > le pas déjà utilisé est refusé (REPLAY) 0ms
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > un pas ANTÉRIEUR au dernier utilisé est refusé, même dans la fenêtre 0ms
+   ✓ MD-1 — le rejeu : un pas ne sert qu'une fois, et jamais un pas plus ancien > le pas suivant le dernier utilisé est accepté 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > «  » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 12345 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 1234567 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « 12a456 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > «  123456 » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > « １２３４５６ » : FORMAT, jamais une exception 0ms
+   ✓ le format et la comparaison à temps constant (LA-5) > TROIS comparaisons `timingSafeEqual` à chaque appel — bon code, mauvais code, code mal formé : aucune sortie anticipée 0ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 29 passed (36)
+   Start at  22:39:31
+   Duration  637ms (transform 65ms, setup 0ms, collect 73ms, tests 19ms, environment 0ms, prepare 147ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/totp.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 59 s ⇒ 94287082
+AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+
+Expected: "‹totp masqué›"
+Received: "‹totp masqué›"
+
+ ❯ src/mfa/totp.spec.ts:27:42
+     25|     const pas = totpStep(secondes * 1000);
+     26|     expect(pas).toBe(Math.floor(secondes / 30));
+     27|     expect(hotp(RFC6238_SECRET, pas, 8)).toBe(attendu);
+       |                                          ^
+     28|   });
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111109 s ⇒ 07081804
+AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+
+Expected: "‹totp masqué›"
+Received: "‹totp masqué›"
+
+ ❯ src/mfa/totp.spec.ts:27:42
+     25|     const pas = totpStep(secondes * 1000);
+     26|     expect(pas).toBe(Math.floor(secondes / 30));
+     27|     expect(hotp(RFC6238_SECRET, pas, 8)).toBe(attendu);
+       |                                          ^
+     28|   });
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1111111111 s ⇒ 14050471
+AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+
+Expected: "‹totp masqué›"
+Received: "‹totp masqué›"
+
+ ❯ src/mfa/totp.spec.ts:27:42
+     25|     const pas = totpStep(secondes * 1000);
+     26|     expect(pas).toBe(Math.floor(secondes / 30));
+     27|     expect(hotp(RFC6238_SECRET, pas, 8)).toBe(attendu);
+       |                                          ^
+     28|   });
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 1234567890 s ⇒ 89005924
+AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+
+Expected: "‹totp masqué›"
+Received: "‹totp masqué›"
+
+ ❯ src/mfa/totp.spec.ts:27:42
+     25|     const pas = totpStep(secondes * 1000);
+     26|     expect(pas).toBe(Math.floor(secondes / 30));
+     27|     expect(hotp(RFC6238_SECRET, pas, 8)).toBe(attendu);
+       |                                          ^
+     28|   });
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 2000000000 s ⇒ 69279037
+AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+
+Expected: "‹totp masqué›"
+Received: "‹totp masqué›"
+
+ ❯ src/mfa/totp.spec.ts:27:42
+     25|     const pas = totpStep(secondes * 1000);
+     26|     expect(pas).toBe(Math.floor(secondes / 30));
+     27|     expect(hotp(RFC6238_SECRET, pas, 8)).toBe(attendu);
+       |                                          ^
+     28|   });
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/mfa/totp.spec.ts > R-3 — les six vecteurs publiés de la RFC 6238 (annexe B, SHA-1, 8 chiffres) > T = 20000000000 s ⇒ 65353130
+AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+
+Expected: "‹totp masqué›"
+Received: "‹totp masqué›"
+
+ ❯ src/mfa/totp.spec.ts:27:42
+     25|     const pas = totpStep(secondes * 1000);
+     26|     expect(pas).toBe(Math.floor(secondes / 30));
+     27|     expect(hotp(RFC6238_SECRET, pas, 8)).toBe(attendu);
+       |                                          ^
+     28|   });
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/mfa/totp.spec.ts > le TOTP de Zwadj : 6 chiffres, 30 secondes > totpAt(secret, pas) est le HOTP à six chiffres de ce pas (les six derniers chiffres du vecteur à huit)
+AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+
+Expected: "‹totp masqué›"
+Received: "‹totp masqué›"
+
+ ❯ src/mfa/totp.spec.ts:71:39
+     69| 
+     70|   it("totpAt(secret, pas) est le HOTP à six chiffres de ce pas (les si…
+     71|     expect(totpAt(RFC6238_SECRET, 1)).toBe("‹totp masqué›");
+       |                                       ^
+     72|     expect(totpAt(RFC6238_SECRET, Math.floor(1234567890 / 30))).toBe("…
+     73|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+

@@ -1,0 +1,39 @@
+# ── LE CONTRÔLE DE PÉRIMÈTRE (consigne du rang 74, R-6 : « aucune route, aucune ligne de packages/api-client ni d'apps/pro ») — pas une mutation : une COMPARAISON sur la plage CLOSE (S-373).
+SHA_DEPART = "cb1ddb223cf0be997e8d2deed841c9226314a22d"
+SHA_FIN = "e2dc8fc"
+PERIMETRE_INTERDIT = ("apps/client/", "apps/pro/", "packages/")
+SRC_PERMIS = ("apps/api/src/mfa/", "apps/api/src/config/env", "apps/api/src/admin/first-admin", "apps/api/src/account/account-deletion.service",
+              "apps/api/src/staff/staff-source-guards.spec.ts", "apps/api/src/auth/admin-routes-source-guard.spec.ts")
+
+
+def _interdit(chemin: str) -> bool:
+    c = chemin.replace("\\", "/")
+    return c.startswith(PERIMETRE_INTERDIT) or c.endswith(".controller.ts") or c.endswith(".module.ts") or (c.startswith("apps/api/src/") and not c.startswith(SRC_PERMIS))
+
+
+def controle_r2() -> bool:
+    """Compare la plage CLOSE du rang 74 (`git diff`) : aucun chemin du périmètre interdit. Calibration à deux bras, en mémoire. Le contrôle imprime ce qu'il a COMPARÉ (D290)."""
+    positifs = ["apps/api/src/auth/auth.controller.ts", "apps/api/src/mfa/mfa.controller.ts", "apps/api/src/mfa/mfa.module.ts", "apps/api/src/app.module.ts", "apps/api/src/auth/roles.guard.ts",
+                "apps/client/src/a.ts", "apps/pro/src/admin/a.tsx", "packages/types/src/a.ts", "packages/api-client/src/a.ts"]
+    negatifs = ["apps/api/src/mfa/totp.ts", "apps/api/src/config/env.ts", "apps/api/src/admin/first-admin.ts", "apps/api/src/account/account-deletion.service.ts", "apps/api/prisma/schema.prisma",
+                "apps/api/prisma/migrations/x/migration.sql", "apps/api/test/int/a.int-spec.ts", "e2e/playwright.config.ts", "docs/preuves/D372/a.md"]
+    cal_pos, cal_neg = all(_interdit(p) for p in positifs), not any(_interdit(n) for n in negatifs)
+    if not (cal_pos and cal_neg):
+        print(f"  contrôle de périmètre ✗ calibration manquée (positifs {cal_pos}, négatifs {cal_neg})")
+        return False
+    r = subprocess.run(["git", "diff", "--name-only", SHA_DEPART, SHA_FIN], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        print(f"  contrôle de périmètre ✗ `git` a échoué : {r.stderr.strip()[:200]}")
+        return False
+    fichiers = sorted({l.strip() for l in r.stdout.splitlines() if l.strip()})
+    if not fichiers:
+        print("  contrôle de périmètre ✗ plage vide : 0 fichier examiné — un contrôle qui ne parcourt rien ne dit rien")
+        return False
+    interdits = [f for f in fichiers if _interdit(f)]
+    ok = not interdits
+    print(f"  contrôle de périmètre {'✓' if ok else '✗'} {len(fichiers)} fichier(s) du rang 74 (`{SHA_DEPART[:7]}..{SHA_FIN[:7]}`) examiné(s) · {len(interdits)} dans le périmètre interdit (attendu 0) · calibration 2 bras ✓")
+    for f in interdits[:10]:
+        print(f"      ✗ {f}")
+    return ok
+
+

@@ -1,0 +1,73 @@
+# D360 — pièce « journal r74 R-4-promotion.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 73 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6036 octets, sha256 ef38ed218cf8745c55a28f4c476f3b62bfeb1d8a2110b22c3ed7c57b84d4c545.
+⛔ PIÈCE MASQUÉE — journal r74 R-4-promotion.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5274 octets, sha256 bbedd0b54c0cb21a870496cee1a1fe1414ba8d20394bdace48c3f6329c6a5cfa. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/admin/first-admin.spec.ts (20 tests | 1 failed) 77ms
+   ✓ judgePromotion — qui peut être promu > un compte CLIENT, actif, à l'e-mail vérifié : promu 3ms
+   ✓ judgePromotion — qui peut être promu > aucun compte : refus NOT_FOUND 1ms
+   ✓ judgePromotion — qui peut être promu > un compte suspendu ou anonymisé : refus NOT_ACTIVE — pour CHAQUE statut autre que ACTIVE (dérivé de l'énumération) 1ms
+   ✓ judgePromotion — qui peut être promu > un compte dont l'e-mail n'est pas vérifié : refus EMAIL_NOT_VERIFIED (il ne pourrait de toute façon pas se connecter, D1) 1ms
+   ✓ judgePromotion — qui peut être promu > MD-ADM-3 « le mauvais compte » — un compte PRO est refusé (IS_PRO) : il perdrait l'accès à ses salles 0ms
+   ✓ judgePromotion — qui peut être promu > un compte déjà ADMIN : rien à faire (ALREADY_ADMIN), pas un refus 1ms
+   ✓ judgePromotion — qui peut être promu > l'ordre des refus : un compte suspendu ET non vérifié est refusé pour son statut ; un admin suspendu n'est PAS « déjà admin » 1ms
+   ✓ normalizeAdminEmail — la saisie du terminal > rogne les espaces et passe en minuscules (l'inscription stocke l'e-mail en minuscules) 1ms
+   ✓ promoteFirstAdmin — ce que le script écrit > promeut : UN updateMany conditionné (CLIENT, ACTIF, e-mail vérifié) qui n'écrit QUE le rôle — AUCUN mot de passe n'est lu ni écrit 13ms
+   ✓ promoteFirstAdmin — ce que le script écrit > R-5/D-8 — la ligne de promotion dans la MÊME transaction, après l'écriture, sans e-mail 4ms
+   ✓ promoteFirstAdmin — ce que le script écrit > Rang 74 — PROMU : un code d'inscription est rendu, au format, et SEUL son haché est écrit (jamais le code), avec une échéance de base de 30 minutes 4ms
+   × promoteFirstAdmin — ce que le script écrit > Rang 74 (LA-7) — UN vivant par compte : les codes NON consommés du compte sont effacés AVANT l'insertion, sous le verrou de la ligne du compte 20ms
+     → expected [ [ { where: { userId: '', …(1) } } ] ] to deeply equal [ [ { where: { …(2) } } ] ]
+   ✓ promoteFirstAdmin — ce que le script écrit > Rang 74 (LA-7) — UNE ligne `mfa.enrollment_code_issue` d'acteur SCRIPT, APRÈS l'insertion, qui ne porte ni le code ni son haché 1ms
+   ✓ promoteFirstAdmin — ce que le script écrit > Rang 74 — l'aléa passé en paramètre fait le code (deux tirages identiques ⇒ deux codes identiques) 3ms
+   ✓ promoteFirstAdmin — ce que le script écrit > chaque refus : AUCUNE écriture, AUCUNE ligne de journal, AUCUN code 10ms
+   ✓ promoteFirstAdmin — ce que le script écrit > Rang 74 (R-5) — un compte déjà ADMIN SANS facteur : ALREADY_ADMIN, le rôle n'est pas réécrit, un code NEUF est délivré (UNE ligne : l'émission) 2ms
+   ✓ promoteFirstAdmin — ce que le script écrit > Rang 74 (LA-7) — un compte déjà ADMIN AVEC un facteur : aucun code, aucune écriture, aucune ligne (relancer le script est sans danger) 2ms
+   ✓ promoteFirstAdmin — ce que le script écrit > --dry-run : rend ce qui SERAIT fait, n'écrit RIEN, ne délivre AUCUN code 1ms
+   ✓ promoteFirstAdmin — ce que le script écrit > la course perdue : le compte a changé entre la lecture et l'écriture (compte 0) ⇒ refus CHANGED, AUCUNE ligne de journal, AUCUN code 1ms
+   ✓ promoteFirstAdmin — ce que le script écrit > un journal qui échoue fait ÉCHOUER la promotion (l'erreur remonte : la transaction l'annule) 3ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  22:42:33
+   Duration  2.20s (transform 572ms, setup 0ms, collect 863ms, tests 77ms, environment 0ms, prepare 405ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/admin/first-admin.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin/first-admin.spec.ts > promoteFirstAdmin — ce que le script écrit > Rang 74 (LA-7) — UN vivant par compte : les codes NON consommés du compte sont effacés AVANT l'insertion, sous le verrou de la ligne du compte
+AssertionError: expected [ [ { where: { userId: '', …(1) } } ] ] to deeply equal [ [ { where: { …(2) } } ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      {
+        "where": {
+          "consumedAt": null,
+-         "userId": "018f0000-0000-7000-8000-00000000aaaa",
++         "userId": "",
+        },
+      },
+    ],
+  ]
+
+ ❯ src/admin/first-admin.spec.ts:133:61
+    131|     const { db, tx } = build(compte());
+    132|     await promoteFirstAdmin(db, "ko@example.dz", OPTIONS);
+    133|     expect(tx.adminMfaEnrollmentCode.deleteMany.mock.calls).toEqual([[…
+       |                                                             ^
+    134|     expect(tx.adminMfaEnrollmentCode.deleteMany.mock.invocationCallOrd…
+    135|     expect(sql(tx.$queryRaw.mock.calls[0] as unknown[])).toMatch(/FOR …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

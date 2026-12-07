@@ -1,0 +1,103 @@
+# D360 — pièce « journal r74 E-4-env.log » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 103 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 11983 octets, sha256 c7328f00354796aafad340fe80fb90473c9fbf69994b530b09fdfd858ceeaa2a.
+⛔ PIÈCE MASQUÉE — journal r74 E-4-env.log. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 11226 octets, sha256 c112c06b9d6e29da901585d2bca42d304b45c6965f40bd8d349cf1cc92ec1992. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/config/env.spec.ts (39 tests | 2 failed) 91ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > accepte une config minimale et applique les défauts auth 12ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse un JWT_ACCESS_SECRET trop court (< 32) en nommant la variable 7ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse un JWT_ACCESS_TTL mal formé 2ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse l'absence totale de JWT_ACCESS_SECRET (l'API ne boote pas sans) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > ⛔ MP-12 — ABSENT, même hors production : le boot est REFUSÉ en nommant la variable (aucun défaut : un secret par défaut serait le même chez tous) 2ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > ⛔ trop COURT (31 caractères) : refusé en nommant la variable ; la borne réelle — 32 caractères — est ACCEPTÉE (D55 : la borne se dérive du cas réel) 2ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > la valeur fournie est celle que la config rend (rien ne la transforme, rien ne la remplace par un défaut) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > le message du refus ne recopie PAS la valeur fournie (un secret trop court qu'on a tapé ne se retrouve pas dans un journal de démarrage) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ ABSENTE, même hors production : le boot est REFUSÉ en nommant la variable 2ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — 31 et 33 octets, une chaîne qui n'est pas du base64 canonique : refusés ; 32 octets : acceptés, et la config rend la valeur telle quelle 4ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — le message du refus ne recopie PAS la valeur fournie 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ABSENT ⇒ fermé ; seule la chaîne exacte « true » l'ouvrirait 3ms
+   × validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'est pas codée (MFA-2) : le drapeau ne peut pas mentir 21ms
+     → expected [Function] to throw an error
+   ✓ validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > quand l'imposition EXISTERA (paramètre de test), « true » est accepté et rendu vrai 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > parse CORS_ORIGINS en liste et AUTH_COOKIE_SECURE en booléen 2ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > boote quand les quatre sont fournies (et l'imposition de la MFA existe) 1ms
+   × validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, D-7, LA-3) — AUJOURD'HUI, même tout fourni, la production REFUSE de démarrer en nommant ADMIN_MFA_ENFORCED 2ms
+     → expected [Function] to throw an error
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, S-418) — en production, ADMIN_MFA_ENFORCED est EXPLICITE et doit valoir « true » : absent ou « false », le boot est refusé 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, R-1) — MFA_ENCRYPTION_KEY est EXPLICITE en production, nommée par la LISTE des variables explicites 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans CLIENT_URL en nommant la variable 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans PRO_URL en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans AUTH_COOKIE_SECURE en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans GOOGLE_CLIENT_ID en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse une valeur vide (une chaîne vide n'est pas « définie ») 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > liste TOUTES les manquantes d'un coup (pas une découverte au compte-gouttes) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > hors prod, les défauts dev restent intacts (aucune friction ajoutée) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > GOOGLE_CLIENT_ID hors prod : ABSENTE = toléré (undefined), l'API boote — /auth/google répondra 503 (Lot 8) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ MP-12 — STAFF_PIN_HMAC_SECRET est EXPLICITE en production : l'oublier fait REFUSER le boot par la LISTE des variables explicites (pas seulement par le schéma), en nommant la variable 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > JWT_ACCESS_SECRET : comportement inchangé (déjà requis partout, jamais de défaut) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⚠ PAYMENTS_ENABLED est EXPLICITE en production : l'oublier fait REFUSER le boot 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ ABSENT ⇒ ÉTEINT. Le seul défaut acceptable sur le chemin de l'argent 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ la chaîne "false" vaut FAUX — `Boolean("false")` vaut vrai 2ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ une valeur INATTENDUE n'allume pas — « oui », « yes », « on » restent éteints 2ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ drapeau ALLUMÉ sans clé ⇒ le boot ÉCHOUE, en nommant la variable 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ drapeau ALLUMÉ sans URL ⇒ le boot ÉCHOUE aussi 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > drapeau ÉTEINT ⇒ ni l'une ni l'autre n'est exigée (poste de dev inchangé) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ le contrôle NE DÉPEND PAS de NODE_ENV : une recette allumée sans clé est aussi cassée 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > refuse une URL Chargily qui n'en est pas une 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > délai d'attente : défaut appliqué, bornes tenues 1ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 37 passed (39)
+   Start at  22:41:04
+   Duration  1.64s (transform 191ms, setup 0ms, collect 263ms, tests 91ms, environment 0ms, prepare 443ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/config/env.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'est pas codée (MFA-2) : le drapeau ne peut pas mentir
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:111:77
+    109| 
+    110|     it("⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'e…
+    111|       expect(() => validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "true…
+       |                                                                             ^
+    112|       expect(() => validateEnv({ ...baseEnv, NODE_ENV: "development", …
+    113|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, D-7, LA-3) — AUJOURD'HUI, même tout fourni, la production REFUSE de démarrer en nommant ADMIN_MFA_ENFORCED
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:164:42
+    162| 
+    163|     it("⛔ Rang 74 (D372, D-7, LA-3) — AUJOURD'HUI, même tout fourni, l…
+    164|       expect(() => validateEnv(prodEnv)).toThrow(/ADMIN_MFA_ENFORCED/);
+       |                                          ^
+    165|     });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
