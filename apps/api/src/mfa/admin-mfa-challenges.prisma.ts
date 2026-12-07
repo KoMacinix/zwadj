@@ -63,8 +63,9 @@ export class PrismaAdminMfaChallenges implements AdminMfaChallengeStore {
 
   async consumeAndOpenSession(challengeId: string, session: { userId: string; refreshTokenHash: string; expiresAt: Date; persistent: boolean }): Promise<boolean> {
     return this.db.$transaction(async (tx) => {
+      // L'échéance est jugée UNE fois, à la réservation (une seule autorité par question, D78) ; ici, seul le check-and-set de la consommation (MD-12).
       const consomme = await tx.$executeRaw`
-        UPDATE admin_mfa_challenges SET consumed_at = now() WHERE id = ${challengeId}::uuid AND consumed_at IS NULL AND expires_at > now()`;
+        UPDATE admin_mfa_challenges SET consumed_at = now() WHERE id = ${challengeId}::uuid AND consumed_at IS NULL`;
       if (consomme !== 1) return false;
       await tx.$executeRaw`
         INSERT INTO refresh_tokens (user_id, token_hash, expires_at, persistent, mfa_verified_at)
