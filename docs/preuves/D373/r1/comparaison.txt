@@ -1,0 +1,54 @@
+# D373 — R-1 : comparaison des sorties, sur l'arbre figé (r1/arbre-fige.txt)
+
+| version | outil (sha256) | code | mur | sortie (octets) | sortie (sha256) |
+|---|---|---|---|---|---|
+| A — `1d96303` (l'outil en place) | 73c4caa1… | 1 | **4 363,9 s** | 3 477 455 | 7fbd3a3b04e6be2af8074fbad414c0f98c8bcc9836bfada5ce5cb561505331e0 |
+| B — le cache seul (`r1/audit-secrets-cache-seul.py`) | ff05c464… | 1 | **142,7 s** | 3 477 455 | 7fbd3a3b04e6be2af8074fbad414c0f98c8bcc9836bfada5ce5cb561505331e0 |
+| C — la finale (commitée par `300f871`) | abbb1aed… | 1 | **142,4 s** | 3 477 671 | 0ca7ad0c745007bb9ef1f7d0141f9f4d1899d6f4b4e04b6f3fbc8e6914eaa461 |
+
+## R-1 à la lettre : A contre B
+
+`cmp` : **identiques octet pour octet, sceau compris** (même empreinte). L'outil n'imprime aucun horodatage (lu : ni `time` ni `datetime`) : rien n'est retiré avant la comparaison. **A est l'audit (a)** : `docs/preuves/D373/audit-secrets-d373a.txt` en est la copie octet pour octet. B, identique, n'est pas versé (table : conditionnel).
+
+## S-441 : B contre C — exactement les trois lignes prédites (regle-portes.md § 2)
+
+```
+5a6
+>    ✓ contextes       même valeur deux fois dans une pièce fictive : lignes 2 (attendu 2), formes hors numéro 1 (attendu 1) · recherches lancées 1 (attendu 1) · fichiers suivis hors preuves 76 (attendu ≥ 1)
+7c8
+<    calibration : 5 bras passent sur 5 imprimés, 0 manqué(s) · cas réel : rejoué
+---
+>    calibration : 6 bras passent sur 6 imprimés, 0 manqué(s) · cas réel : rejoué
+27443c27444
+< == SCEAU sha256:34761a8ae61d8ad376c873b8f3ce6442464095fc42d8aba66fa4266ea83172ce — neutralisation/audit-secrets.py : cette sortie s'exclut de l'audit tant que ce sceau couvre ses octets ==
+---
+> == SCEAU sha256:8bde446bd10f9b83a13ba851893d6161db1cc7792b919a7a45842bccf5498e06 — neutralisation/audit-secrets.py : cette sortie s'exclut de l'audit tant que ce sceau couvre ses octets ==
+```
+
+Hors ces trois lignes (le bras ajouté, le bilan de la calibration, le sceau), **B et C sont identiques** : `diff` des deux sorties privées de leur ligne de sceau, de la ligne « ✓ contextes » et du bilan de la calibration — 0 ligne de différence. C n'est pas versé (ses octets sont ceux de B, plus ces trois lignes).
+
+## Les versions jouées
+
+- B = C moins le bloc du bras « contextes » (15 lignes, `diff` ci-dessous) ; le contrôle de fin de lot le revérifie contre le fichier commité.
+```
+315a316,330
+>     # contextes — D373 : la même valeur deux fois, UNE recherche, et la recherche a bien eu lieu
+>     valeur = "pnpm-workspace.yaml"
+>     _RECHERCHES.clear()
+>     lancees = RECHERCHES_LANCEES[0]
+>     ctx = contextes_de(f"{ICI_CALIBRATION}/contextes.txt", "\n".join(["access_" + "tok" + "en = " + valeur] * 2),
+>                        "jeton", MOTIFS["jeton"])
+>     lancees = RECHERCHES_LANCEES[0] - lancees
+>     _RECHERCHES.clear()
+>     # le nombre se LIT dans ce que l'audit imprime, jamais dans le cache : c'est la ligne qu'on croit
+>     lus = [int(n) for c in ctx for n in re.findall(r"presente dans (\d+) fichier", c)]
+>     fichiers = min(lus) if len(lus) == len(ctx) and lus else 0
+>     formes = len({re.sub(r":\d+ : ", ": ", c) for c in ctx})
+>     bras("contextes", len(ctx) == 2 and formes == 1 and lancees == 1 and fichiers >= 1,
+>          f"même valeur deux fois dans une pièce fictive : lignes {len(ctx)} (attendu 2), formes hors numéro {formes}"
+>          f" (attendu 1) · recherches lancées {lancees} (attendu 1) · fichiers suivis hors preuves {fichiers} (attendu ≥ 1)")
+```
+
+## R-3 : la durée, sur secteur, sur le même arbre
+
+Ancienne version **4 363,9 s** (≈ 1 h 13), nouvelle version **142,7 s** (B) et **142,4 s** (C) : environ **30 fois** moins. Les trois mesurées à la suite (14:05:53 → 15:23:25, le 07/12/2026), sur SECTEUR vérifié avant chacune, RAM libre 6 406 à 6 814 Mo, `chrome` 0, `headless_shell` 0 (`r1/jouer-r1-sortie.txt`). ⚠ Une mesure, pas une certification : pendant A, la session écrivait des fichiers hors de l'arbre figé (charge légère, déclarée, LA-9) ; aucune porte ni campagne ne tournait. Le nombre de recherches lancées par B et C n'est pas imprimé par l'outil : il n'est PAS affirmé ici (le compte « 161 valeurs distinctes » de l'entrée du backlog reste une inférence de D372).

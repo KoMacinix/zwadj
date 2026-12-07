@@ -1,0 +1,25 @@
+# D360 — pièce « D373 R-1 journal » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 6 occurrence(s) remplacée(s) sur 25 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2640 octets, sha256 f5e33872769d707ac54f9118f98651ee7b5615af8bf759a5e075f8dc4598910c.
+⛔ PIÈCE MASQUÉE — D373 R-1 journal. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1891 octets, sha256 e70223cf2126102db9a871d73f5895e621aceed929663b35c26265cc222a74ca. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+départ 07/12/2026 14:05:52
+[A-1d96303] état avant : 14:05:53 | SECTEUR | RAM libre 6,814 Mo | chrome 0 | headless_shell 0
+[A-1d96303] outil : C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/s/178117018137/scratchpad/d373/A-1d96303.py sha256 73c4caa19c8d9f408d0a9677a63a4ee63ff3eb9190914d1d91c8013338ecbfc6
+[A-1d96303] python : C:\Users\<utilisateur masqué>\AppData\Local\Python\pythoncore-3.15-64\python.exe 3.15.2
+[A-1d96303] code 1 · mur 4363.9 s · sortie 3477455 o · sha256 7fbd3a3b04e6be2af8074fbad414c0f98c8bcc9836bfada5ce5cb561505331e0
+[A-1d96303] état après : 15:18:37 | SECTEUR | RAM libre 6,406 Mo | chrome 0 | headless_shell 0
+[B-cache-seul] état avant : 15:18:38 | SECTEUR | RAM libre 6,728 Mo | chrome 0 | headless_shell 0
+[B-cache-seul] outil : C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/s/178117018137/scratchpad/d373/B-cache-seul.py sha256 ff05c464e4303e2cab20b0a042a49d1cd5ee0e822e556a36add73728ac59914f
+[B-cache-seul] python : C:\Users\<utilisateur masqué>\AppData\Local\Python\pythoncore-3.15-64\python.exe 3.15.2
+[B-cache-seul] code 1 · mur 142.7 s · sortie 3477455 o · sha256 7fbd3a3b04e6be2af8074fbad414c0f98c8bcc9836bfada5ce5cb561505331e0
+[B-cache-seul] état après : 15:21:01 | SECTEUR | RAM libre 6,772 Mo | chrome 0 | headless_shell 0
+[C-finale] état avant : 15:21:02 | SECTEUR | RAM libre 6,794 Mo | chrome 0 | headless_shell 0
+[C-finale] outil : C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/s/178117018137/scratchpad/d373/C-finale.py sha256 abbb1aedcd29f5420f0d651fb0671d6305d2f33ce651e6b854fd8f77118265cf
+[C-finale] python : C:\Users\<utilisateur masqué>\AppData\Local\Python\pythoncore-3.15-64\python.exe 3.15.2
+[C-finale] code 1 · mur 142.4 s · sortie 3477671 o · sha256 0ca7ad0c745007bb9ef1f7d0141f9f4d1899d6f4b4e04b6f3fbc8e6914eaa461
+[C-finale] état après : 15:23:25 | SECTEUR | RAM libre 6,781 Mo | chrome 0 | headless_shell 0
+fin 07/12/2026 15:23:25
+manifeste après écrit
+TERMINE

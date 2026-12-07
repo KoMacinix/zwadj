@@ -1,0 +1,30 @@
+# D360 — pièce « D373 portes index » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 30 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 2949 octets, sha256 96d83ac0523cc8dc5121362261215c66e026a5b8ae5314dc300226d9afd5d27c.
+⛔ PIÈCE MASQUÉE — D373 portes index. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2199 octets, sha256 3e9faf9d301b898bd603530cfbc0f70697225457cde2b340a724236e8444a7dc. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+D340 — PASSE SUR SECTEUR (R-8) — départ 07/12/2026 15:25:18
+SHA: 742f08fb95d1de0b3548a69a613efa01af4e42c6
+origin/main: 1d9630390b798dc558defc2e63a3ef1d5a80d9a5
+arbre (git status --short): []
+stash: []
+état machine JUSTE AVANT: 15:25:18 | SECTEUR | RAM libre 6,677 Mo | chrome 0 | headless_shell 0 | node 0
+docker: zwadj-db Up 8 days
+ports d'e2e occupés (3100 3101 5273 5274): []
+=== typecheck — départ 15:25:21 — 15:25:22 | SECTEUR | RAM libre 6,616 Mo | chrome 0 | headless_shell 0 | node 0
+    typecheck : code de sortie 0 · durée 15 s · fin 15:25:37 — 15:25:37 | SECTEUR | RAM libre 6,673 Mo | chrome 0 | headless_shell 0 | node 0
+=== lint — départ 15:25:37 — 15:25:38 | SECTEUR | RAM libre 6,670 Mo | chrome 0 | headless_shell 0 | node 0
+    lint : code de sortie 0 · durée 11 s · fin 15:25:49 — 15:25:50 | SECTEUR | RAM libre 6,687 Mo | chrome 0 | headless_shell 0 | node 0
+=== test — départ 15:25:50 — 15:25:50 | SECTEUR | RAM libre 6,689 Mo | chrome 0 | headless_shell 0 | node 0
+    test : code de sortie 0 · durée 110 s · fin 15:27:40 — 15:27:41 | SECTEUR | RAM libre 6,687 Mo | chrome 0 | headless_shell 0 | node 0
+=== build — départ 15:27:41 — 15:27:42 | SECTEUR | RAM libre 6,699 Mo | chrome 0 | headless_shell 0 | node 0
+    build : code de sortie 0 · durée 22 s · fin 15:28:04 — 15:28:05 | SECTEUR | RAM libre 6,612 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-int — départ 15:28:05 — 15:28:05 | SECTEUR | RAM libre 6,603 Mo | chrome 0 | headless_shell 0 | node 0
+    test-int : code de sortie 0 · durée 489 s · fin 15:36:14 — 15:36:14 | SECTEUR | RAM libre 5,878 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-e2e — départ 15:36:14 — 15:36:15 | SECTEUR | RAM libre 5,882 Mo | chrome 0 | headless_shell 0 | node 0
+    test-e2e : code de sortie 0 · durée 366 s · fin 15:42:21 — 15:42:21 | SECTEUR | RAM libre 6,153 Mo | chrome 0 | headless_shell 0 | node 0
+état machine JUSTE APRÈS: 15:42:21 | SECTEUR | RAM libre 6,155 Mo | chrome 0 | headless_shell 0 | node 0
+arbre après la passe (git status --short): []
+fin 07/12/2026 15:42:22
+PASSE TERMINEE — échantillons sur BATTERIE pendant la passe : 0 sur 34

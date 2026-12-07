@@ -1,0 +1,34 @@
+# D360 — pièce « D373 campagne r75 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 0 occurrence(s) remplacée(s) sur 34 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3142 octets, sha256 ba5f98882e8035e4debbddba2bd4b2a71fb3ad2e18f3c0fa92c50ef948e6d1dc.
+⛔ PIÈCE MASQUÉE — D373 campagne r75. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2392 octets, sha256 ca21dd9fcd8286072bb99257541c1124250f674a3987a6a4d5e324dca73cd0b2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+commande : python3 neutralisation/neutralize-r75.py · HEAD 742f08f · 07/12/2026 15:24:19 · empreinte du harnais f7a5c4208f4119d42ad4982410315c86034fc79836643311a33bbdb2e73ad9a6
+  calibration ✓ pré-vol sain : VERT (attendu VERT)
+  calibration ✓ pré-vol sans le bras contextes : ROUGE (attendu ROUGE)
+  calibration ✓ morsure par la cause attendue : MORD (attendu MORD)
+  calibration ✓ bon bras, mauvaise cause : AUTRE-CAUSE (attendu AUTRE-CAUSE)
+  calibration ✓ un autre bras manque aussi : PAS-ABANDON (attendu PAS-ABANDON)
+  calibration ✓ code 0 malgré la ligne : PAS-ABANDON (attendu PAS-ABANDON)
+  calibration ✓ trace Python : PLANTAGE (attendu PLANTAGE)
+  calibration : 7 bras · 0 manqué(s) (attendu 0)
+cibles : 3 déclarées · 3 jouées · 0 hors exécution
+  pré-vol : code 0 · bras manqués 0 · contextes présent
+✓ R75-1. Le CACHE est retiré : chaque occurrence relance sa recherche
+   ancre 1→0 · marqueur 0→1 · code 2 · « … recherches lancées 2 (attendu 1) » · ABANDON (contextes)
+✓ R75-2. La recherche est COURT-CIRCUITÉE : aucune recherche, aucun fichier
+   ancre 1→0 · marqueur 0→1 · code 2 · « … fichiers suivis hors preuves 0 (attendu ≥ 1) » · ABANDON (contextes)
+✓ R75-3. Le COMPTEUR se tait : la recherche a lieu, l'instrument ne la compte plus
+   ancre 1→0 · marqueur 0→1 · code 2 · « … recherches lancées 0 (attendu 1) » · ABANDON (contextes)
+
+3 garde(s) mordue(s) sur 3 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 3 sur 3)
+arbre rendu à son état de départ : vérifié.
+code de sortie : 0
+
+== CIBLE RETIRÉE PAR ÉCRIT (D325) — « R75-x : le cache n'est pas vidé à l'ENTRÉE du bras », jouée une fois sur une COPIE hors dépôt de HEAD 742f08f, même mesure (--calibration-seule) :
+   mutation posée : ancre 0 (attendu 0) · marqueur 1 (attendu 1)
+   ✓ contextes       même valeur deux fois dans une pièce fictive : lignes 2 (attendu 2), formes hors numéro 1 (attendu 1) · recherches lancées 1 (attendu 1) · fichiers suivis hors preuves 77 (attendu ≥ 1)
+   calibration : 6 bras passent sur 6 imprimés, 0 manqué(s) · cas réel : rejoué
+   code de sortie : 0
+   ⇒ MUETTE, comme prédit (regle-portes.md § 4) : sous --calibration-seule, rien n'a cherché la valeur avant le bras — mutation ÉQUIVALENTE, retirée des cibles (en-tête du harnais).

@@ -1,0 +1,18 @@
+# D360 — pièce « D373 sonde apres » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 18 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1566 octets, sha256 f08ac27e4934bcee89f8ef8d212d28b0eba759702b058473cc314ff931a59313.
+⛔ PIÈCE MASQUÉE — D373 sonde apres. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 818 octets, sha256 d1c359d907c6bccd95b0b4f65114b1dd332d582dced4066e6114770d1f39d8ce. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+commande : python3 docs/preuves/D373/outils/sonde-cache.py neutralisation/audit-secrets.py · HEAD 742f08f · 07/12/2026 15:49:06 · outil sha256 abbb1aedcd29f5420f0d651fb0671d6305d2f33ce651e6b854fd8f77118265cf
+version chargée : neutralisation/audit-secrets.py
+python : C:\Users\<utilisateur masqué>\AppData\Local\Python\pythoncore-3.15-64\python.exe 3.15.2
+lignes de contexte : 2 · recherches git grep lancées : 1
+    [jeton] docs/preuves/D000-sonde/piece.txt:1 : access_token = <19 car. masques>
+        -> valeur deja presente dans 77 fichier(s) suivi(s) hors preuves
+    [jeton] docs/preuves/D000-sonde/piece.txt:2 : access_token = <19 car. masques>
+        -> valeur deja presente dans 77 fichier(s) suivi(s) hors preuves
+bras 1 : VERT
+bras 2 : VERT (77 fichier(s))
+bilan : 0 bras rouge(s) sur 2
+code de sortie : 0

@@ -1,0 +1,14 @@
+# D373 — les campagnes que le lot TOUCHE
+
+## 1. lancer-touchees.py (D355), depuis 1d96303, HEAD 742f08f
+12 fichier(s) modifié(s) depuis 1d96303 → 0 campagne(s) concernée(s) sur 88 ; campagnes sans fichier détecté : 1 ['neutralize-r75.py']
+
+## 2. Contrôle indépendant (D275 : un zéro se confronte) — le détecteur de lancer-campagnes.py ne reconnaît que les chaînes en .ts|.tsx|.css|.json|.sql|.mjs (neutralisation/lancer-campagnes.py, ligne 79) : il est AVEUGLE à un .py, d'où « neutralize-r75.py : sans fichier détecté ».
+fichiers .py touchés depuis 1d96303 :
+docs/preuves/D373/outils/jouer-r1.py
+docs/preuves/D373/outils/sonde-cache.py
+neutralisation/audit-secrets.py
+neutralisation/neutralize-r75.py
+harnais de neutralisation/ (hors le fichier lui-même) qui nomment « audit-secrets » : 1 (parcourus : 88 harnais + lancer-campagnes.py)
+harnais de neutralisation/ (hors le fichier lui-même) qui nomment « neutralize-r75 » : 0 (parcourus : 88 harnais + lancer-campagnes.py)
+⇒ le seul harnais qui nomme « audit-secrets » est neutralisation/neutralize-r75.py (relevé ci-dessus par grep -l) : aucune autre campagne ne lit un fichier de ce lot ; la seule campagne concernée est neutralize-r75.py, jouée (campagne-r75.txt).

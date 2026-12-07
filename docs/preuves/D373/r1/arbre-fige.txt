@@ -1,0 +1,9 @@
+# D373 — R-1 : l'arbre figé
+
+- **Commit** : `93bfb6093b634a8636235620683c45b8d688069b` (c2 du lot : la consigne, la règle des portes, la lecture adverse, les outils), extrait par `git worktree add --detach` HORS du dépôt de travail.
+- **Plus** les deux pièces des rouges, copiées NON suivies : `docs/preuves/D373/rouges/sonde-1d96303.txt` (sha256 ed0100f844234a129b2a3fb610efcf54d09bc2de712492d2d653f021a59c33a3) et `docs/preuves/D373/rouges/empreintes.txt` — les mêmes octets que ceux commités ensuite par `f506e50`.
+- **Arbre git** de cet état (`git write-tree` sur un index TEMPORAIRE, `GIT_INDEX_FILE` ; ni l'index du worktree ni celui du dépôt n'ont bougé) : `9e6da3d94070429fce0ba90eba2c029c9830ebdb`.
+- `git status --porcelain` du worktree : `?? docs/preuves/D373/rouges/` (les deux pièces seules).
+- **Empreintes de `docs/preuves/` et de `.gitattributes`** (`jouer-r1.py manifeste`) : AVANT la première exécution et APRÈS la dernière, **8 559 fichiers, empreinte de la liste `1c41f92c2bc2678086bf262c2a90e4120c3a6b0dc340adbb8549a048bd26ade6` les deux fois** — l'arbre n'a pas bougé pendant R-1.
+- Le cas réel (journal e2e du rang 15, hors dépôt) est passé par `--cas-reel` (chemin absolu) : le bras est rejoué par les trois versions (« cas réel : rejoué »).
+- Le worktree est retiré à la fin du lot (`git worktree remove`).
