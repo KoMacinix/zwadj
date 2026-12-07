@@ -90,3 +90,17 @@ AGENTS.md
 docs/preuves/D373/passe-d277.txt
 docs/preuves/D373/controle-fin-de-lot.txt
 ```
+
+## C. Extensions
+
+**Extension 1** (07/12/2026, après la passe des portes) — les journaux que `passe-secteur.sh` a produits, versés masqués à côté de `passe-1.txt` (qui est son `_index.txt`) ; les journaux de la campagne `r75` ne sont PAS versés (leur lecture est dans `campagne-r75.txt`) :
+
+```
+docs/preuves/D373/portes/typecheck.txt
+docs/preuves/D373/portes/lint.txt
+docs/preuves/D373/portes/test.txt
+docs/preuves/D373/portes/build.txt
+docs/preuves/D373/portes/test-int.txt
+docs/preuves/D373/portes/test-e2e.txt
+docs/preuves/D373/portes/etat-machine-pendant.txt
+```
