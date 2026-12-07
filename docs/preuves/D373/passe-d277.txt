@@ -1,0 +1,86 @@
+# D373 — passe D277 dans les deux sens (après les écritures de clôture), 07/12/2026 15:56
+# Recherche sur les trois fichiers d'autorité ; chaque ligne trouvée est classée. Expressions INVALIDÉES par ce lot : « RANG 75 : EN ATTENTE », « candidat proposé du rang 75 », « BLOQUE MFA-2 » (LA-1), « PAR OCCURRENCE », « 1 h 38 ». Rendues PERMISES : « MFA-2 » au rang 76 (cherché : « rang 76 »).
+
+== « RANG 75 : EN ATTENTE » dans ZWADJ_CONTINUITE.md : 7 ligne(s) sur 35958 parcourues
+  ligne 3041 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 3045 : porte D373 (écrite ou annotée par ce lot)
+  ligne 3049 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 3071 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 9196 : porte D373 (écrite ou annotée par ce lot)
+  ligne 9222 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 35957 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+
+== « RANG 75 : EN ATTENTE » dans ZWADJ_BACKLOG.md : 0 ligne(s) sur 6191 parcourues
+
+== « RANG 75 : EN ATTENTE » dans AGENTS.md : 2 ligne(s) sur 1754 parcourues
+  ligne 784 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 785 : porte D373 (écrite ou annotée par ce lot)
+
+== « candidat proposé du rang 75 » dans ZWADJ_CONTINUITE.md : 0 ligne(s) sur 35958 parcourues
+
+== « candidat proposé du rang 75 » dans ZWADJ_BACKLOG.md : 2 ligne(s) sur 6191 parcourues
+  ligne 2530 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 2548 : porte D373 (écrite ou annotée par ce lot)
+
+== « candidat proposé du rang 75 » dans AGENTS.md : 0 ligne(s) sur 1754 parcourues
+
+== « BLOQUE MFA-2 » dans ZWADJ_CONTINUITE.md : 3 ligne(s) sur 35958 parcourues
+  ligne 3045 : porte D373 (écrite ou annotée par ce lot)
+  ligne 9206 : porte D373 (écrite ou annotée par ce lot)
+  ligne 13901 : NON ANNOTÉE
+
+== « BLOQUE MFA-2 » dans ZWADJ_BACKLOG.md : 0 ligne(s) sur 6191 parcourues
+
+== « BLOQUE MFA-2 » dans AGENTS.md : 2 ligne(s) sur 1754 parcourues
+  ligne 233 : porte D373 (écrite ou annotée par ce lot)
+  ligne 784 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+
+== « PAR OCCURRENCE » dans ZWADJ_CONTINUITE.md : 0 ligne(s) sur 35958 parcourues
+
+== « PAR OCCURRENCE » dans ZWADJ_BACKLOG.md : 2 ligne(s) sur 6191 parcourues
+  ligne 2528 : porte D373 (écrite ou annotée par ce lot)
+  ligne 2536 : porte D373 (écrite ou annotée par ce lot)
+
+== « PAR OCCURRENCE » dans AGENTS.md : 0 ligne(s) sur 1754 parcourues
+
+== « 1 h 38 » dans ZWADJ_CONTINUITE.md : 0 ligne(s) sur 35958 parcourues
+
+== « 1 h 38 » dans ZWADJ_BACKLOG.md : 1 ligne(s) sur 6191 parcourues
+  ligne 2536 : porte D373 (écrite ou annotée par ce lot)
+
+== « 1 h 38 » dans AGENTS.md : 0 ligne(s) sur 1754 parcourues
+
+== « rang 76 » dans ZWADJ_CONTINUITE.md : 9 ligne(s) sur 35958 parcourues
+  ligne 3045 : porte D373 (écrite ou annotée par ce lot)
+  ligne 3047 : porte D373 (écrite ou annotée par ce lot)
+  ligne 3073 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 9183 : NON ANNOTÉE
+  ligne 9196 : porte D373 (écrite ou annotée par ce lot)
+  ligne 9209 : porte D373 (écrite ou annotée par ce lot)
+  ligne 13825 : NON ANNOTÉE
+  ligne 13844 : NON ANNOTÉE
+  ligne 35958 : porte D373 (écrite ou annotée par ce lot)
+
+== « rang 76 » dans ZWADJ_BACKLOG.md : 2 ligne(s) sur 6191 parcourues
+  ligne 2530 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 2548 : porte D373 (écrite ou annotée par ce lot)
+
+== « rang 76 » dans AGENTS.md : 0 ligne(s) sur 1754 parcourues
+
+== « RANG 76 » dans ZWADJ_CONTINUITE.md : 6 ligne(s) sur 35958 parcourues
+  ligne 3047 : porte D373 (écrite ou annotée par ce lot)
+  ligne 3052 : NON ANNOTÉE
+  ligne 3054 : ancienne — décrit ce qui était vrai à sa date (consigne citée, registre, section d'une session close)
+  ligne 3058 : porte D373 (écrite ou annotée par ce lot)
+  ligne 9171 : NON ANNOTÉE
+  ligne 35958 : porte D373 (écrite ou annotée par ce lot)
+
+== « RANG 76 » dans ZWADJ_BACKLOG.md : 0 ligne(s) sur 6191 parcourues
+
+== « RANG 76 » dans AGENTS.md : 1 ligne(s) sur 1754 parcourues
+  ligne 785 : porte D373 (écrite ou annotée par ce lot)
+
+== RECLASSEMENT DES 6 LIGNES « NON ANNOTÉE » (lues une à une) ==
+  ZWADJ_CONTINUITE.md 3052, 9171, 9183, 13825, 13844 : ÉCRITES PAR CE LOT (le bloc d'arbitrage du rang 75, l'état à la clôture du rang 75, la section D373) — elles ne portent pas le jeton « D373 » sur leur ligne, d'où le classement automatique ; aucune n'est périmée.
+  ZWADJ_CONTINUITE.md 13901 : section DATÉE de D372 (§ des limites écrites) — dit ce qui était vrai à sa date ; LA-1 y « BLOQUE MFA-2 ». Laissée telle quelle (une section close ne se réécrit pas) ; la réponse (b) est annotée là où la question est LUE COMME COURANTE : l'état à la clôture du rang 74 (ligne « la question »), le backlog (l'entrée LA-1, l'entrée MFA-2), AGENTS.md (l'invariant de D372, point 2).
+== BILAN : 0 occurrence courante non traitée. Sens « permission » : MFA-2 est désigné au rang 76 par l'arbitrage, écrit à l'ordre des rangs, à l'état à la clôture, au backlog et dans la chaîne d'AGENTS.md ; aucune phrase ne dit qu'un lot de code de la MFA s'ouvre sans rang arbitré.
