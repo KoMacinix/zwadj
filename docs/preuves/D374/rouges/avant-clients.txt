@@ -1,0 +1,204 @@
+# D360 — pièce « D374 rouges clients » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 6 occurrence(s) remplacée(s) sur 204 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 13231 octets, sha256 dabbac0b9e2debd0ae44ec4e41c0149336d43cd86bfe28e29fe9f9a670262438.
+⛔ PIÈCE MASQUÉE — D374 rouges clients. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 12478 octets, sha256 d36c058f00f7e2343c470e6aad9afe770eae78db4b54d8a6b6358ed839413ffc. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 ca449efff36de1534b5ec6b3adbff94aad4d85e8802eb0700598b26c78116c56 ; 0 remplacement(s)
+# D374 — avant — famille « clients » — 3 commande(s)
+# commande : pnpm --filter @zwadj/api-client exec vitest run src/auth-client.test.ts
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   b41dd0f6bfff425426949bf1377816a770ee86b229bc3e263a34e12b2b18b6cf  packages/api-client/src/auth-client.test.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-client
+
+ ❯ src/auth-client.test.ts (21 tests | 4 failed) 112ms
+   ✓ createAuthClient — enveloppe d'erreur > erreur métier : ApiError { status, code, messageKey } 3ms
+   ✓ createAuthClient — enveloppe d'erreur > erreur de validation : issues [{path, message}] exposées 1ms
+   ✓ createAuthClient — enveloppe d'erreur > 429 sans code : normalisé en RATE_LIMITED ; API injoignable : NetworkError 1ms
+   ✓ createAuthClient — session & refresh > googleAuth (Lot 9) : POST du body { idToken, locale } tel quel, token stocké comme login() 1ms
+   ✓ createAuthClient — session & refresh > login stocke l'access token en mémoire ; /me part avec le Bearer et credentials include 1ms
+   ✓ createAuthClient — session & refresh > 401 UNAUTHENTICATED sur /me : UN refresh puis UN rejeu — et pas de boucle si le refresh échoue 2ms
+   ✓ createAuthClient — session & refresh > SINGLE-FLIGHT : trois requêtes expirées en parallèle = UN SEUL POST /auth/refresh 26ms
+   ✓ createAuthClient — session & refresh > D115 — deux bootstrap() concurrents (double montage StrictMode) = UN SEUL POST /auth/refresh 31ms
+   ✓ createAuthClient — session & refresh > D115 — bootstrap() et un rejeu 401 concurrents partagent LE MÊME refresh 32ms
+   ✓ createAuthClient — session & refresh > D115 — le mutex se REND : deux bootstrap SÉQUENTIELS refont bien un refresh chacun 1ms
+   ✓ createAuthClient — session & refresh > D115 — un bootstrap qui ÉCHOUE ne colle pas le mutex : le login suivant repart proprement 1ms
+   ✓ createAuthClient — session & refresh > bootstrap : cookie valide → user + token ; sinon null sans lever 1ms
+   ✓ createAuthClient — session & refresh > logout : vide le token local MÊME si l'API est injoignable (état cohérent) 1ms
+   ✓ createAuthClient — réponse binaire (responseType: blob) > un succès rend un Blob aux MÊMES octets ; la requête est un GET authentifié, sans corps ni Content-Type 1ms
+   ✓ createAuthClient — réponse binaire (responseType: blob) > une ERREUR reste du JSON : 409 QUOTE_VERSION_NOT_ACTIVE se lit en ApiError avec son code, même quand on attendait un fichier 0ms
+   ✓ createAuthClient — réponse binaire (responseType: blob) > le rejeu après 401 GARDE le type de réponse : UN refresh, UN rejeu, et le second succès est bien un Blob 0ms
+   ✓ createAuthClient — réponse binaire (responseType: blob) > sans `responseType`, rien ne change : la réponse JSON se parse toujours (aucun appelant existant n'est touché) 0ms
+   × createAuthClient — le défi d'un administrateur (MD-20) > un DÉFI au login : le client le rend tel quel et ne garde AUCUN jeton — /me part sans Bearer 5ms
+     → expected undefined to be null
+   × createAuthClient — le défi d'un administrateur (MD-20) > verifyMfa : POST /auth/mfa/verify { challengeToken, code } ; la session rendue est gardée comme au login 1ms
+     → client.verifyMfa is not a function
+   × createAuthClient — le défi d'un administrateur (MD-20) > verifyMfa refusé : ApiError MFA_INVALID, et aucun jeton gardé 0ms
+     → client.verifyMfa is not a function
+   × createAuthClient — le défi d'un administrateur (MD-20) > requireSession : une session passe telle quelle ; un défi LÈVE MfaRequiredError (un consommateur qui ne sait pas le traiter n'ouvre rien) 1ms
+     → (0 , requireSession) is not a function
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 17 passed (21)
+   Start at  16:51:31
+   Duration  659ms (transform 65ms, setup 0ms, collect 67ms, tests 112ms, environment 0ms, prepare 141ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\packages\api-client:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth-client.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth-client.test.ts > createAuthClient — le défi d'un administrateur (MD-20) > un DÉFI au login : le client le rend tel quel et ne garde AUCUN jeton — /me part sans Bearer
+AssertionError: expected undefined to be null
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/auth-client.test.ts:360:37
+    358|     const client = createAuthClient(BASE, impl);
+    359|     expect(await client.login({ email: "a@b.dz", password: "x" })).toE…
+    360|     expect(client.getAccessToken()).toBeNull();
+       |                                     ^
+    361|     await client.me().catch(() => undefined);
+    362|     const me = calls.find((c) => c.url.endsWith("/auth/me"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/auth-client.test.ts > createAuthClient — le défi d'un administrateur (MD-20) > verifyMfa : POST /auth/mfa/verify { challengeToken, code } ; la session rendue est gardée comme au login
+TypeError: client.verifyMfa is not a function
+ ❯ src/auth-client.test.ts:376:34
+    374|     });
+    375|     const client = createAuthClient(BASE, impl);
+    376|     const session = await client.verifyMfa({ challengeToken: "C".repea…
+       |                                  ^
+    377|     expect(session.accessToken).toBe("jwt-verifie");
+    378|     expect(corps).toEqual([{ challengeToken: "C".repeat(43), code: "12…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/auth-client.test.ts > createAuthClient — le défi d'un administrateur (MD-20) > verifyMfa refusé : ApiError MFA_INVALID, et aucun jeton gardé
+TypeError: client.verifyMfa is not a function
+ ❯ src/auth-client.test.ts:389:30
+    387|     const { impl } = makeFetch({ "POST /auth/mfa/verify": () => ({ sta…
+    388|     const client = createAuthClient(BASE, impl);
+    389|     const err = await client.verifyMfa({ challengeToken: "C".repeat(43…
+       |                              ^
+    390|     expect(err).toBeInstanceOf(ApiError);
+    391|     expect((err as ApiError).code).toBe("MFA_INVALID");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/auth-client.test.ts > createAuthClient — le défi d'un administrateur (MD-20) > requireSession : une session passe telle quelle ; un défi LÈVE MfaRequiredError (un consommateur qui ne sait pas le traiter n'ouvre rien)
+TypeError: (0 , requireSession) is not a function
+ ❯ src/auth-client.test.ts:397:12
+    395|   it("requireSession : une session passe telle quelle ; un défi LÈVE M…
+    396|     const session = { accessToken: "jwt", user: USER } as never;
+    397|     expect(requireSession(session)).toBe(session);
+       |            ^
+    398|     const leve = (() => {
+    399|       try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+# commande : pnpm --filter @zwadj/pro exec vitest run src/auth/auth-context-mfa.test.tsx
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   f9de5c0aaacd3f9472fcf2ee65333f10270c6ea5b7b6e3cb3cd5b4469a046e63  apps/pro/src/auth/auth-context-mfa.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   95c59d24d7640b7fff28e3ba665c13223082bddcb1112e904b53222974d887f7  apps/pro/src/test-support/staff-capability-harness.tsx
+#   5f42cf8e4bebe4d19830ee2b9fcfb4b3d7541e318f0213571584ef33e4e40a96  apps/pro/src/test-support/staff-doubles.ts
+#   c675c0461d2eb7db05c2f4da460f02c48e140fc1ad5d940cecc1696218a34774  apps/pro/src/test-support/staff-harness.tsx
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/auth/auth-context-mfa.test.tsx (2 tests | 1 failed) 67ms
+   × Pro — un défi au login n'ouvre aucune session (MD-20) > un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'appelant reçoit MfaRequiredError 40ms
+     → expected 'authenticated' to be 'anonymous' // Object.is equality
+   ✓ Pro — un défi au login n'ouvre aucune session (MD-20) > une SESSION (drapeau fermé, ou tout autre rôle) : connecté, comme aujourd'hui 26ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  16:51:33
+   Duration  1.35s (transform 214ms, setup 118ms, collect 441ms, tests 67ms, environment 456ms, prepare 82ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/auth-context-mfa.test.tsx
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — un défi au login n'ouvre aucune session (MD-20) > un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'appelant reçoit MfaRequiredError
+AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+
+Expected: "anonymous"
+Received: "authenticated"
+
+ ❯ src/auth/auth-context-mfa.test.tsx:55:22
+     53|   it("un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'a…
+     54|     const r = await jouer(DEFI);
+     55|     expect(r.statut).toBe("anonymous");
+       |                      ^
+     56|     expect(r.utilisateur).toBe("aucun");
+     57|     expect(r.erreur).toBe("MfaRequiredError");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+# commande : pnpm --filter @zwadj/client exec vitest run src/lib/auth/auth-context-mfa.test.tsx
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   4d06bd44a9915d378bfcb7489b90b272998e7791dfe244b46c71a0058d9ade80  apps/client/src/lib/auth/auth-context-mfa.test.tsx
+#   a1f90960cbaa0f6d016bb456760474bed8ca9c26e6eac53d7fc2734b519c93c0  apps/client/src/test-setup.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/client
+
+ ❯ src/lib/auth/auth-context-mfa.test.tsx (2 tests | 1 failed) 64ms
+   × Client — un défi au login n'ouvre aucune session (MD-20) > un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'appelant reçoit MfaRequiredError 54ms
+     → expected 'authenticated' to be 'anonymous' // Object.is equality
+   ✓ Client — un défi au login n'ouvre aucune session (MD-20) > une SESSION (un CLIENT) : connecté, comme aujourd'hui 9ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  16:51:35
+   Duration  1.32s (transform 114ms, setup 103ms, collect 266ms, tests 64ms, environment 460ms, prepare 153ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\client:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/lib/auth/auth-context-mfa.test.tsx
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/auth/auth-context-mfa.test.tsx > Client — un défi au login n'ouvre aucune session (MD-20) > un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'appelant reçoit MfaRequiredError
+AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+
+Expected: "anonymous"
+Received: "authenticated"
+
+ ❯ src/lib/auth/auth-context-mfa.test.tsx:55:22
+     53|   it("un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'a…
+     54|     const r = await jouer(DEFI);
+     55|     expect(r.statut).toBe("anonymous");
+       |                      ^
+     56|     expect(r.utilisateur).toBe("aucun");
+     57|     expect(r.erreur).toBe("MfaRequiredError");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

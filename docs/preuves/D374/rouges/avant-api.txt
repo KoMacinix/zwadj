@@ -1,0 +1,341 @@
+# D360 — pièce « D374 rouges api » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 4 occurrence(s) remplacée(s) sur 341 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 22590 octets, sha256 c8464f5f1dedbbc8a2710f9f998656a60d49319326c484b0eca1232af002f6a2.
+⛔ PIÈCE MASQUÉE — D374 rouges api. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 21841 octets, sha256 3ee86aede5dc3bb6cf92176156075dd815714b55432014fce4a6402bf59f2b3f. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 49bc9251601248a12fe20578dccefe72b2004bc18f8bccb4e13293d730921ba9 ; 0 remplacement(s)
+# D374 — avant — famille « api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/mfa/mfa-session.spec.ts src/auth/admin-access-mfa.spec.ts src/mfa/mfa-verifier.spec.ts src/mfa/mfa-source-guard.spec.ts src/auth/admin-routes-source-guard.spec.ts src/auth/roles.guard.spec.ts src/auth/auth.service.spec.ts src/auth/google-auth.spec.ts src/auth/jwt-auth.guard.spec.ts
+# code de sortie : 1 ; durée : 4 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   21ef6625368a93c273de4b8ac8b3a37eb4278740a0a4c3832961d87ee298f864  apps/api/src/auth/admin-access-mfa.spec.ts
+#   5b36414a3b5345d387be9f7e40e4342a8cb790f56401174639974a1af1a2cc96  apps/api/src/auth/admin-routes-source-guard.spec.ts
+#   33c17cdcdaa939ad6e3eaa04916013d45d1e1bac6af914041957de4490498c63  apps/api/src/auth/auth.service.spec.ts
+#   eef84a63395a2572d910e51fb5a33819b00a6092a8694518872878deff458367  apps/api/src/auth/google-auth.spec.ts
+#   a45b83add643b674830d62bd6304c40804c04447c982057afb7663924dfaed75  apps/api/src/auth/jwt-auth.guard.spec.ts
+#   794cf597fe7cdd77f613bded4e0d7c9a6523f6df65673aebc1658ac337ffdf7d  apps/api/src/auth/roles.guard.spec.ts
+#   930f083d86564783822135b98f99a8b140eafad02409a4eeceb903614ca46ba8  apps/api/src/mfa/mfa-session.spec.ts
+#   d9d08cf9d6711ded865035176864577062c8a220eebb6649fe24d9f5c11c71e0  apps/api/src/mfa/mfa-source-guard.spec.ts
+#   325aabb336120075ecc4d55998a42341723470fccb0e151e49c8be230419df28  apps/api/src/mfa/mfa-verifier.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/auth/admin-access-mfa.spec.ts (9 tests | 5 failed) 46ms
+   ✓ drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > la claim correspond (version ET date d'inscription) : admis 4ms
+   × drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > un jeton SANS claim (émis drapeau fermé, ou sans preuve) : refusé 23ms
+     → expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+   × drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > une version DIFFÉRENTE (remise à zéro puis réinscription) : refusé 4ms
+     → expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+   × drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > la MÊME version, une date d'inscription DIFFÉRENTE (la renaissance de LA-1, réponse (b)) : refusé 3ms
+     → expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+   × drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > aucun facteur lu (supprimé, jamais inscrit) : refusé, même avec une claim 2ms
+     → expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+   ✓ drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > le reste du verdict de D370 tient : un compte suspendu reste refusé, même avec la bonne claim 1ms
+   × drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > une route « ADMIN ou PRO » (S-454) : un PRO LU n'a pas besoin de claim ; un ADMIN LU, si 3ms
+     → expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+   ✓ drapeau FERMÉ — rien ne change (le verdict de D370) > un ADMIN actif sans claim est admis, avec ou sans facteur 1ms
+   ✓ drapeau FERMÉ — rien ne change (le verdict de D370) > sans troisième argument, le verdict est celui du drapeau fermé (les appels de D370 ne changent pas) 1ms
+stdout | src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)
+[D370] fichiers de production parcourus : 167
+
+ ✓ src/mfa/mfa-verifier.spec.ts (11 tests) 24ms
+ ❯ src/auth/admin-routes-source-guard.spec.ts (11 tests | 2 failed) 58ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > ADMIN_VALEUR : voit le littéral et le membre de l'énumération ; ne voit ni CLIENT, ni PRO, ni un mot qui contient « ADMIN » 5ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > LECTURE_DU_COMPTE : voit le jeton du port et le verdict ; ne voit pas un nom voisin 1ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > ESSAI_CAPTURE : voit try, catch et .catch( ; ne voit pas « retry » ni un identifiant voisin 5ms
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien) 4ms
+   × D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit 27ms
+     → entrées autorisées qui ne nomment plus ADMIN :
+mfa/mfa-session.ts: expected [ 'mfa/mfa-session.ts' ] to deeply equal []
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > les deux contrôleurs ADMIN portent l'exigence au niveau de la CLASSE (la relecture lit `@Roles` : une route de plus en hérite) 2ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > seuls le module pur, le garde et la déclaration du fournisseur nomment le port ou le verdict ; l'adaptateur nomme la classe, pas le jeton 2ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde appelle `.read(` EXACTEMENT une fois et le verdict EXACTEMENT une fois : une seule lecture par appel 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde ne CAPTURE aucune erreur (MD-6) et ne connaît pas Prisma (D187) 2ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le module pur ne dépend de rien (aucun import de framework, de base ni d'horloge) 2ms
+   × D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire : le rôle, le statut et le facteur, par UNE jointure — l'adaptateur ne rend rien d'autre 3ms
+     → expected +0 to be 1 // Object.is equality
+ ❯ src/mfa/mfa-source-guard.spec.ts (16 tests | 2 failed) 314ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'horloge : `new Date()` et `Date.now()` sont VUS ; une date construite depuis une valeur reçue et le type `Date` ne le sont pas 4ms
+   ✓ calibration des détecteurs (deux bras chacun) > le journal : `console.`, `logger.`, `new Logger(` sont VUS ; un identifiant qui contient le mot ne l'est pas 2ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'aléa prévisible : `Math.random()` est VU ; `randomInt(` et `randomBytes(` ne le sont pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > Nest : un décorateur de route ou de fournisseur, et un import de `@nestjs/…`, sont VUS ; un nom qui contient « Module » ne l'est pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > les durées SQL en dur : un littéral dans un intervalle est VU ; un paramètre ne l'est pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > les imports : les trois formes sont lues 2ms
+   × la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide) 27ms
+     → zéro fichier parcouru ne prouve rien (D290): expected 9 to be greater than or equal to 10
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune horloge de l'API (MD-5 : le temps est celui de la base, passé en paramètre) 8ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun journal (LA-11 : un code, un secret ou une clé ne peuvent pas y passer) 37ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun `Math.random` 6ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun module, fournisseur ni route Nest (LA-12 : MFA-1 n'ouvre AUCUNE route) 6ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune durée en dur dans un intervalle SQL (un seul levier : `MFA_LIMITS`) 9ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > les modules PURS n'importent que `node:crypto`, d'autres modules purs du dossier, et les modules purs extérieurs NOMMÉS (D187) 6ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant 10ms
+   × hors du dossier : qui touche la MFA > seuls cinq fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la configuration, et depuis MFA-2 le service et le module de la connexion) 110ms
+     → expected [ …(3) ] to deeply equal [ …(5) ]
+   ✓ hors du dossier : qui touche la MFA > le NOM de la clé n'est lu qu'à deux endroits : la configuration (src) et le script de promotion (prisma) — R-1 77ms
+ ✓ src/auth/roles.guard.spec.ts (19 tests) 23ms
+ ❯ src/auth/jwt-auth.guard.spec.ts (14 tests | 1 failed) 38ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > laisse passer une route @Public (méthode) sans regarder l'Authorization 3ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > laisse passer un contrôleur @Public (classe) — motif /health 0ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > token valide : passe et attache { userId, role } à la requête 7ms
+   × JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > token d'administrateur vérifié : la claim `mfa` (version, date d'inscription) est attachée à la requête 15ms
+     → expected { userId: 'admin-1', role: 'ADMIN' } to deeply equal { userId: 'admin-1', …(2) }
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > une claim `mfa` mal formée n'est PAS attachée (elle ne peut pas venir de nous ; le garde la tiendra pour absente) 5ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > schéma « bearer » insensible à la casse (RFC 7235) 1ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > sans header Authorization : 401 UNAUTHENTICATED 2ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > header malformé (schéma inconnu) : 401 UNAUTHENTICATED 0ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > header malformé (Bearer sans token) : 401 UNAUTHENTICATED 0ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > header malformé (Bearer avec espaces surnuméraires) : 401 UNAUTHENTICATED 0ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > header malformé (token nu sans schéma) : 401 UNAUTHENTICATED 0ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > signature invalide (autre secret) : 401 — même code, pas de détail exploitable 1ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > token expiré : 401 — même code que les autres échecs (pas d'oracle) 1ms
+   ✓ JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > token forgé « alg: none » : rejeté (la vérification exige la signature HS256) 0ms
+ ✓ src/auth/google-auth.spec.ts (12 tests) 25ms
+ ✓ src/auth/auth.service.spec.ts (34 tests) 71ms
+
+ Test Files  5 failed | 4 passed (9)
+      Tests  10 failed | 116 passed (126)
+   Start at  16:51:18
+   Duration  2.76s (transform 1.27s, setup 0ms, collect 7.89s, tests 599ms, environment 4ms, prepare 3.39s)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-session.spec.ts src/auth/admin-access-mfa.spec.ts src/mfa/mfa-verifier.spec.ts src/mfa/mfa-source-guard.spec.ts src/auth/admin-routes-source-guard.spec.ts src/auth/roles.guard.spec.ts src/auth/auth.service.spec.ts src/auth/google-auth.spec.ts src/auth/jwt-auth.guard.spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-session.spec.ts [ src/mfa/mfa-session.spec.ts ]
+Error: Cannot find module './mfa-session' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-session.spec.ts'
+ ❯ src/mfa/mfa-session.spec.ts:4:1
+      2| // renouvellement. Joué en millisecondes, sans base (D187) : c'est ce …
+      3| import { describe, expect, it, vi } from "vitest";
+      4| import {
+       | ^
+      5|   challengePurpose,
+      6|   loginNeedsMfa,
+
+Caused by: Error: Failed to load url ./mfa-session (resolved id: ./mfa-session) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-session.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > un jeton SANS claim (émis drapeau fermé, ou sans preuve) : refusé
+AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
++   "role": "ADMIN",
+  }
+
+ ❯ src/auth/admin-access-mfa.spec.ts:18:60
+     16| 
+     17|   it("un jeton SANS claim (émis drapeau fermé, ou sans preuve) : refus…
+     18|     expect(adminAccessVerdict(ADMIN, LU, LEVE(undefined))).toEqual({ o…
+       |                                                            ^
+     19|   });
+     20| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > une version DIFFÉRENTE (remise à zéro puis réinscription) : refusé
+AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
++   "role": "ADMIN",
+  }
+
+ ❯ src/auth/admin-access-mfa.spec.ts:22:72
+     20| 
+     21|   it("une version DIFFÉRENTE (remise à zéro puis réinscription) : refu…
+     22|     expect(adminAccessVerdict(ADMIN, LU, LEVE({ v: 1, at: INSCRIT })))…
+       |                                                                        ^
+     23|   });
+     24| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > la MÊME version, une date d'inscription DIFFÉRENTE (la renaissance de LA-1, réponse (b)) : refusé
+AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
++   "role": "ADMIN",
+  }
+
+ ❯ src/auth/admin-access-mfa.spec.ts:26:79
+     24| 
+     25|   it("la MÊME version, une date d'inscription DIFFÉRENTE (la renaissan…
+     26|     expect(adminAccessVerdict(ADMIN, LU, LEVE({ v: 2, at: INSCRIT - 10…
+       |                                                                               ^
+     27|   });
+     28| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > aucun facteur lu (supprimé, jamais inscrit) : refusé, même avec une claim
+AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
++   "role": "ADMIN",
+  }
+
+ ❯ src/auth/admin-access-mfa.spec.ts:30:146
+     28| 
+     29|   it("aucun facteur lu (supprimé, jamais inscrit) : refusé, même avec …
+     30|     expect(adminAccessVerdict(ADMIN, { role: "ADMIN", status: "ACTIVE"…
+       |                                                                                                                                                  ^
+     31|     expect(adminAccessVerdict(ADMIN, { role: "ADMIN", status: "ACTIVE"…
+     32|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > une route « ADMIN ou PRO » (S-454) : un PRO LU n'a pas besoin de claim ; un ADMIN LU, si
+AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
++   "role": "ADMIN",
+  }
+
+ ❯ src/auth/admin-access-mfa.spec.ts:40:71
+     38|   it("une route « ADMIN ou PRO » (S-454) : un PRO LU n'a pas besoin de…
+     39|     expect(adminAccessVerdict(["ADMIN", "PRO"], { role: "PRO", status:…
+     40|     expect(adminAccessVerdict(["ADMIN", "PRO"], LU, LEVE(undefined))).…
+       |                                                                       ^
+     41|   });
+     42| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit
+AssertionError: entrées autorisées qui ne nomment plus ADMIN :
+mfa/mfa-session.ts: expected [ 'mfa/mfa-session.ts' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "mfa/mfa-session.ts",
++ ]
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:105:96
+    103|     // Et la liste n'est pas périmée : chacun des fichiers autorisés n…
+    104|     const inutiles = Object.keys(ADMIN_AUTORISE).filter((c) => !nomman…
+    105|     expect(inutiles, `entrées autorisées qui ne nomment plus ADMIN :\n…
+       |                                                                                                ^
+    106|   });
+    107| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire : le rôle, le statut et le facteur, par UNE jointure — l'adaptateur ne rend rien d'autre
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:152:54
+    150|     const { existe, code } = lire("auth/admin-account.prisma.ts");
+    151|     expect(existe).toBe(true);
+    152|     expect(code.match(/\$queryRaw\b/g)?.length ?? 0).toBe(1);
+       |                                                      ^
+    153|     expect(code).toMatch(/FROM users u LEFT JOIN admin_mfa_factors f O…
+    154|     expect(/\bfindUnique\(|\bfindMany\(|\bfindFirst\(|\bcount\(|\$quer…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/auth/jwt-auth.guard.spec.ts > JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > token d'administrateur vérifié : la claim `mfa` (version, date d'inscription) est attachée à la requête
+AssertionError: expected { userId: 'admin-1', role: 'ADMIN' } to deeply equal { userId: 'admin-1', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "mfa": {
+-     "at": 1799000000123,
+-     "v": 2,
+-   },
+    "role": "ADMIN",
+    "userId": "admin-1",
+  }
+
+ ❯ src/auth/jwt-auth.guard.spec.ts:63:26
+     61|     const request: FakeRequest = { headers: { authorization: `Bearer $…
+     62|     await expect(guard.canActivate(contextFor(ProtectedProbe, request)…
+     63|     expect(request.user).toEqual({ userId: "admin-1", role: "ADMIN", m…
+       |                          ^
+     64|   });
+     65| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide)
+AssertionError: zéro fichier parcouru ne prouve rien (D290): expected 9 to be greater than or equal to 10
+ ❯ src/mfa/mfa-source-guard.spec.ts:93:72
+     91|   it("le dossier existe et porte ses modules purs (le parcours n'est p…
+     92|     const noms = sourcesMfa().map((s) => s.nom);
+     93|     expect(noms.length, "zéro fichier parcouru ne prouve rien (D290)")…
+       |                                                                        ^
+     94|     for (const pur of MODULES_PURS) expect(noms, pur).toContain(pur);
+     95|     expect(noms).toContain("admin-mfa-store.prisma.ts");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/mfa/mfa-source-guard.spec.ts > hors du dossier : qui touche la MFA > seuls cinq fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la configuration, et depuis MFA-2 le service et le module de la connexion)
+AssertionError: expected [ …(3) ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+    "account/account-deletion.service.ts",
+    "admin/first-admin.ts",
+-   "auth/admin-mfa-login.service.ts",
+-   "auth/auth.module.ts",
+    "config/env.ts",
+  ]
+
+ ❯ src/mfa/mfa-source-guard.spec.ts:152:24
+    150|       .map((c) => rel(SRC, c))
+    151|       .sort();
+    152|     expect(importeurs).toEqual(IMPORTEURS_AUTORISES);
+       |                        ^
+    153|   });
+    154| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+

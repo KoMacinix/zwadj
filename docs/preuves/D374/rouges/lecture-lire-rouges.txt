@@ -1,0 +1,68 @@
+calibration du lecteur (dix bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « expect non web-first » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect avec message » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect en diff » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D374/rouges/avant-api.txt — 341 lignes parcourues, 11 échec(s) lu(s)
+  résumé de l'outil : Test Files  5 failed | 4 passed (9)
+  résumé de l'outil : Tests  10 failed | 116 passed (126)
+  [collecte (fichier tombé)] src/mfa/mfa-session.spec.ts [ src/mfa/mfa-session.spec.ts ]
+  [AssertionError] src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > un jeton SANS claim (émis drapeau fermé, ou sans preuve) : 
+  [AssertionError] src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > une version DIFFÉRENTE (remise à zéro puis réinscription) :
+  [AssertionError] src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > la MÊME version, une date d'inscription DIFFÉRENTE (la rena
+  [AssertionError] src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > aucun facteur lu (supprimé, jamais inscrit) : refusé, même 
+  [AssertionError] src/auth/admin-access-mfa.spec.ts > drapeau levé — la claim est EXIGÉE d'un ADMIN, et comparée au facteur lu > une route « ADMIN ou PRO » (S-454) : un PRO LU n'a pas beso
+  [AssertionError] src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur 
+  [AssertionError] src/auth/admin-routes-source-guard.spec.ts > D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par cl
+  [AssertionError] src/auth/jwt-auth.guard.spec.ts > JwtAuthGuard (fermé par défaut, @Public pour ouvrir — D6) > token d'administrateur vérifié : la claim `mfa` (version, date d'inscription
+  [AssertionError] src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide)
+  [AssertionError] src/mfa/mfa-source-guard.spec.ts > hors du dossier : qui touche la MFA > seuls cinq fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la conf
+  ventilation : {'collecte (fichier tombé)': 1, 'AssertionError': 10}
+
+docs/preuves/D374/rouges/avant-int.txt — 473 lignes parcourues, 20 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  20 failed | 2 passed (22)
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > un ADMIN qui donne son seul mot de passe ne r
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > sans facteur, le défi est d'INSCRIPTION (ENRO
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > « se souvenir de moi » décoché est porté par 
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > le bon code ouvre la session : un jeton à cla
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > le MÊME 401 MFA_INVALID, à l'octet, pour un défi inconnu, expiré
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > un code rejoué dans la même fenêtre est refusé (deux défis, le m
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > le budget du défi : la tentative se réserve AVANT la vérificatio
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > un compte rétrogradé entre le login et la vérification n'obtient
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > VINGT vérifications parallèles du même défi et du même code : UN
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > une panne à l'ouverture de la session : 500, AUCUNE ligne refres
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > un CLIENT connecté puis PROMU ADMIN 
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > un ADMIN vérifié renouvelle : la pre
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > une ligne d'administrateur SANS preu
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > une ligne dont la preuve PRÉCÈDE l'i
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > un jeton ADMIN SANS claim est refusé sur une route ADMIN (403), un jet
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > remise à zéro puis réinscription, version DIFFÉRENTE : le jeton d'avan
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > remise à zéro puis réinscription, MÊME version, date d'inscription DIF
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > un facteur SUPPRIMÉ (remise à zéro sans réinscription) : 403
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > R-4 : la relecture du garde est UNE requête SQL (journal des requêtes)
+  [AssertionError] test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau FERMÉ — la connexion d'aujourd'hui, à l'identique > drapeau fermé : un ADMIN se connecte comme aujourd'hui (jeton sa
+  ventilation : {'AssertionError': 20}
+
+docs/preuves/D374/rouges/avant-clients.txt — 204 lignes parcourues, 6 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  4 failed | 17 passed (21)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  1 failed | 1 passed (2)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  1 failed | 1 passed (2)
+  [AssertionError] src/auth-client.test.ts > createAuthClient — le défi d'un administrateur (MD-20) > un DÉFI au login : le client le rend tel quel et ne garde AUCUN jeton — /me part sans B
+  [autre : TypeError: client.verifyMfa is not a function] src/auth-client.test.ts > createAuthClient — le défi d'un administrateur (MD-20) > verifyMfa : POST /auth/mfa/verify { challengeToken, code } ; la session rendue est gard
+  [autre : TypeError: client.verifyMfa is not a function] src/auth-client.test.ts > createAuthClient — le défi d'un administrateur (MD-20) > verifyMfa refusé : ApiError MFA_INVALID, et aucun jeton gardé
+  [autre : TypeError: (0 , requireSession) is not a function] src/auth-client.test.ts > createAuthClient — le défi d'un administrateur (MD-20) > requireSession : une session passe telle quelle ; un défi LÈVE MfaRequiredError (un con
+  [AssertionError] src/auth/auth-context-mfa.test.tsx > Pro — un défi au login n'ouvre aucune session (MD-20) > un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'appelant reçoi
+  [AssertionError] src/lib/auth/auth-context-mfa.test.tsx > Client — un défi au login n'ouvre aucune session (MD-20) > un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'appelan
+  ventilation : {'AssertionError': 3, 'autre : TypeError: client.verifyMfa is not a function': 2, 'autre : TypeError: (0 , requireSession) is not a function': 1}

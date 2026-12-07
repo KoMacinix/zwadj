@@ -1,0 +1,473 @@
+# D360 — pièce « D374 rouges int » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 473 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 25029 octets, sha256 0d67c9dab5ce5853a7452e9319d2d4ac2ea6cb8d0b6292aa0537d65fae8c6509.
+⛔ PIÈCE MASQUÉE — D374 rouges int. La sortie brute porte 1 occurrence(s) de 1 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 24295 octets, sha256 f0bc1118157b32e1896d724e4b154058c4325aceaf10c8c05a41a80e457f3548. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 76b92060eb439294d190453822e1462d9f6f75e1de28b6861631fd99469ee38d ; 0 remplacement(s)
+# D374 — avant — famille « int » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api run test:int test/int/admin-mfa-login.int-spec.ts
+# code de sortie : 1 ; durée : 9 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   0979e75429c05a233e7d31fe914440ce4663c9d766e4e48a8d25249c070f461b  apps/api/test/int/admin-mfa-login.int-spec.ts
+#   fc28563a0e75601748ea75787b96eaa6367c59482d1b64e8626d4f9c34780e91  apps/api/test/int/db-url.ts
+#   552f77880945e83d0c08c185c676593926893e608cd2fb4bc06b27af2112c461  apps/api/test/int/helpers.ts
+#   3cd94eab9fc3bd60ed17b490f9b177430a8434c916d27f7c82912a3c570d0478  apps/api/test/int/setup-env.ts
+#   074e69eb25db7c5148f81a18186f276856fe6341d7e83e5fe087aa2b1f687ccb  apps/api/test/int/setup-global.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/admin-mfa-login.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/admin-mfa-login.int-spec.ts (22 tests | 20 failed) 3890ms
+   × MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > un ADMIN qui donne son seul mot de passe ne reçoit ni jeton ni cookie : un défi, dont seul le haché est en base 343ms
+     → expected 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…' to be undefined
+   × MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > sans facteur, le défi est d'INSCRIPTION (ENROLL) — et il n'ouvre aucune session à la vérification 163ms
+     → expected undefined to be 'ENROLL' // Object.is equality
+   × MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > « se souvenir de moi » décoché est porté par le défi, puis par le cookie (sans échéance) 160ms
+     → expected undefined to be true // Object.is equality
+   ✓ MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > un CLIENT et un PRO ne voient JAMAIS de défi : la session d'aujourd'hui 294ms
+   × MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > le bon code ouvre la session : un jeton à claim (version, date d'inscription), un cookie, la preuve posée, le défi consommé 156ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > le MÊME 401 MFA_INVALID, à l'octet, pour un défi inconnu, expiré, consommé, d'inscription, d'un autre compte, ou un code faux 157ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > un code rejoué dans la même fenêtre est refusé (deux défis, le même code) 227ms
+     → expected 404 to be 200 // Object.is equality
+   × MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > le budget du défi : la tentative se réserve AVANT la vérification ; au sixième essai, même le bon code est refusé 149ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > un compte rétrogradé entre le login et la vérification n'obtient pas de session 156ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > VINGT vérifications parallèles du même défi et du même code : UNE seule session 162ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > une panne à l'ouverture de la session : 500, AUCUNE ligne refresh_tokens, le défi NON consommé 153ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > un CLIENT connecté puis PROMU ADMIN n'obtient pas de jeton ADMIN au renouvellement 159ms
+     → expected 200 to be 401 // Object.is equality
+   × MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > un ADMIN vérifié renouvelle : la preuve est COPIÉE sur la ligne neuve, et le jeton porte la claim 150ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > une ligne d'administrateur SANS preuve est refusée — à la rotation ET au renouvellement GRACIÉ 104ms
+     → expected 200 to be 401 // Object.is equality
+   × MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > une ligne dont la preuve PRÉCÈDE l'inscription du facteur courant est refusée (MD-6 e) 104ms
+     → expected 200 to be 401 // Object.is equality
+   ✓ MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > Google : un ADMIN reste refusé (GOOGLE_ACCOUNT_NOT_CLIENT), drapeau levé 101ms
+   × MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > un jeton ADMIN SANS claim est refusé sur une route ADMIN (403), un jeton vérifié passe 148ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > remise à zéro puis réinscription, version DIFFÉRENTE : le jeton d'avant reçoit 403 au geste suivant 152ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > remise à zéro puis réinscription, MÊME version, date d'inscription DIFFÉRENTE (LA-1 b) : 403 148ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > un facteur SUPPRIMÉ (remise à zéro sans réinscription) : 403 146ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > R-4 : la relecture du garde est UNE requête SQL (journal des requêtes) ; la route sans ADMIN n'en lit aucune 166ms
+     → expected undefined to be true // Object.is equality
+   × MFA-2, drapeau FERMÉ — la connexion d'aujourd'hui, à l'identique > drapeau fermé : un ADMIN se connecte comme aujourd'hui (jeton sans claim, cookie, aucun défi) ; le garde n'exige aucune claim ; verify refuse 196ms
+     → expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  20 failed | 2 passed (22)
+   Start at  16:51:23
+   Duration  7.76s (transform 898ms, setup 36ms, collect 2.76s, tests 3.89s, environment 0ms, prepare 102ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/admin-mfa-login.int-spec.ts"`
+Exit status 1
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > un ADMIN qui donne son seul mot de passe ne reçoit ni jeton ni cookie : un défi, dont seul le haché est en base
+AssertionError: expected 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…' to be undefined
+
+- Expected: 
+undefined
+
++ Received: 
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMWEyNTI3ZC04NDk5LTdkNjItYTg2MS0xOTVkZTMwMzFlNDQiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTY2ODAyODcsImV4cCI6MTc5NjY4MTE4N30.<jeton masqué #1 (43 car.)>"
+
+ ❯ test/int/admin-mfa-login.int-spec.ts:140:31
+    138|     expect(res.status).toBe(200);
+    139|     const corps = res.body as Record<string, unknown>;
+    140|     expect(corps.accessToken).toBeUndefined();
+       |                               ^
+    141|     expect(refreshCookieOf(res)).toBeUndefined();
+    142|     expect(corps.mfaRequired).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > sans facteur, le défi est d'INSCRIPTION (ENROLL) — et il n'ouvre aucune session à la vérification
+AssertionError: expected undefined to be 'ENROLL' // Object.is equality
+
+- Expected: 
+"ENROLL"
+
++ Received: 
+undefined
+
+ ❯ test/int/admin-mfa-login.int-spec.ts:162:57
+    160|     const res = await login(a.email);
+    161|     expect(res.status).toBe(200);
+    162|     expect((res.body as { purpose?: unknown }).purpose).toBe("ENROLL");
+       |                                                         ^
+    163|     const v = await verifier(String((res.body as { challengeToken: str…
+    164|     expect(contrat(v)).toBe(MFA_INVALID);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > « se souvenir de moi » décoché est porté par le défi, puis par le cookie (sans échéance)
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ test/int/admin-mfa-login.int-spec.ts:169:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau LEVÉ — le login d'un administrateur rend un défi, jamais une session > le bon code ouvre la session : un jeton à claim (version, date d'inscription), un cookie, la preuve posée, le défi consommé
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ test/int/admin-mfa-login.int-spec.ts:191:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > le MÊME 401 MFA_INVALID, à l'octet, pour un défi inconnu, expiré, consommé, d'inscription, d'un autre compte, ou un code faux
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ test/int/admin-mfa-login.int-spec.ts:217:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > un code rejoué dans la même fenêtre est refusé (deux défis, le même code)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/int/admin-mfa-login.int-spec.ts:252:47
+    250|     const d2 = String((await login(a.email)).body.challengeToken);
+    251|     const code = await bonCode();
+    252|     expect((await verifier(d1, code)).status).toBe(200);
+       |                                               ^
+    253|     expect(contrat(await verifier(d2, code))).toBe(MFA_INVALID);
+    254|     expect((await lignesRefresh(ctx, a.id)).length).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > le budget du défi : la tentative se réserve AVANT la vérification ; au sixième essai, même le bon code est refusé
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ test/int/admin-mfa-login.int-spec.ts:258:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > un compte rétrogradé entre le login et la vérification n'obtient pas de session
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ test/int/admin-mfa-login.int-spec.ts:266:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > VINGT vérifications parallèles du même défi et du même code : UNE seule session
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ test/int/admin-mfa-login.int-spec.ts:277:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11) > une panne à l'ouverture de la session : 500, AUCUNE ligne refresh_tokens, le défi NON consommé
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ test/int/admin-mfa-login.int-spec.ts:286:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > un CLIENT connecté puis PROMU ADMIN n'obtient pas de jeton ADMIN au renouvellement
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ test/int/admin-mfa-login.int-spec.ts:306:22
+    304|     await ctx.prisma.user.update({ where: { id: c.id }, data: { role: …
+    305|     const r = await renouveler(raw);
+    306|     expect(r.status).toBe(401);
+       |                      ^
+    307|     expect((r.body as { accessToken?: unknown }).accessToken).toBeUnde…
+    308|     expect(refreshCookieOf(r)).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > un ADMIN vérifié renouvelle : la preuve est COPIÉE sur la ligne neuve, et le jeton porte la claim
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ adminConnecte test/int/admin-mfa-login.int-spec.ts:125:13
+ ❯ test/int/admin-mfa-login.int-spec.ts:313:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > une ligne d'administrateur SANS preuve est refusée — à la rotation ET au renouvellement GRACIÉ
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ test/int/admin-mfa-login.int-spec.ts:332:23
+    330|     await ctx.prisma.$executeRaw`INSERT INTO refresh_tokens (user_id, …
+    331|     const r1 = await renouveler(vivant);
+    332|     expect(r1.status).toBe(401);
+       |                       ^
+    333|     expect(refreshCookieOf(r1)).toBeUndefined();
+    334|     // Grâce : une ligne ROTÉE à l'instant, et son héritier vivant — l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le renouvellement ne contourne pas le second facteur (MD-6, le trou du § 1.2 C et D) > une ligne dont la preuve PRÉCÈDE l'inscription du facteur courant est refusée (MD-6 e)
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ test/int/admin-mfa-login.int-spec.ts:349:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > un jeton ADMIN SANS claim est refusé sur une route ADMIN (403), un jeton vérifié passe
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ adminConnecte test/int/admin-mfa-login.int-spec.ts:125:13
+ ❯ test/int/admin-mfa-login.int-spec.ts:364:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > remise à zéro puis réinscription, version DIFFÉRENTE : le jeton d'avant reçoit 403 au geste suivant
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ adminConnecte test/int/admin-mfa-login.int-spec.ts:125:13
+ ❯ test/int/admin-mfa-login.int-spec.ts:373:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > remise à zéro puis réinscription, MÊME version, date d'inscription DIFFÉRENTE (LA-1 b) : 403
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ adminConnecte test/int/admin-mfa-login.int-spec.ts:125:13
+ ❯ test/int/admin-mfa-login.int-spec.ts:381:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > un facteur SUPPRIMÉ (remise à zéro sans réinscription) : 403
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ adminConnecte test/int/admin-mfa-login.int-spec.ts:125:13
+ ❯ test/int/admin-mfa-login.int-spec.ts:391:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2 — le garde compare la claim au facteur (MD-13, MD-I) > R-4 : la relecture du garde est UNE requête SQL (journal des requêtes) ; la route sans ADMIN n'en lit aucune
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ adminAvecDefi test/int/admin-mfa-login.int-spec.ts:119:29
+    117|   expect(res.status).toBe(200);
+    118|   const corps = res.body as { mfaRequired?: unknown; challengeToken?: …
+    119|   expect(corps.mfaRequired).toBe(true);
+       |                             ^
+    120|   return { ...a, challengeToken: String(corps.challengeToken) };
+    121| }
+ ❯ adminConnecte test/int/admin-mfa-login.int-spec.ts:125:13
+ ❯ test/int/admin-mfa-login.int-spec.ts:398:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+ FAIL  test/int/admin-mfa-login.int-spec.ts > MFA-2, drapeau FERMÉ — la connexion d'aujourd'hui, à l'identique > drapeau fermé : un ADMIN se connecte comme aujourd'hui (jeton sans claim, cookie, aucun défi) ; le garde n'exige aucune claim ; verify refuse
+AssertionError: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-login.int-spec.ts:451:82
+    449|     expect((await renouveler(refreshCookieOf(res)?.raw ?? "", ferme)).…
+    450|     // La route neuve existe et refuse : aucun défi ne peut exister dr…
+    451|     expect(contrat(await verifier("A".repeat(43), await bonCode(ferme)…
+       |                                                                                  ^
+    452|   });
+    453| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯
+
