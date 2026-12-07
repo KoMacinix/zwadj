@@ -4,6 +4,7 @@
 // le parcours post-inscription est « vérifiez votre email » (D21).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { AuthUserDTO, LoginInput } from "@zwadj/types";
+import { requireSession } from "@zwadj/api-client";
 import { createAuthClient, type AuthClient } from "../lib/auth-client";
 import { observeStaffRefusals } from "../staff/staff-refusal";
 
@@ -77,7 +78,8 @@ export function AuthProvider({
 
   const login = useCallback(
     async (input: LoginInput) => {
-      const session = await api.login(input);
+      // Rang 76 (D374, MD-20) — un DÉFI d'administrateur n'est pas une session : `requireSession` LÈVE `MfaRequiredError`, rien n'est ouvert (l'écran du code est MFA-4).
+      const session = requireSession(await api.login(input));
       setUser(session.user);
       setStatus("authenticated");
       return session.user;

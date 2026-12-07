@@ -9,6 +9,7 @@ import {
 import { Reflector } from "@nestjs/core";
 import { AuthErrorCode, type UserRole } from "@zwadj/types";
 import { ADMIN_ACCOUNT_READER, adminAccessVerdict, requiresAdmin, type AdminAccountReader } from "./admin-access";
+import { ADMIN_MFA_ENFORCEMENT } from "./admin-mfa-login.service";
 import { ROLES_KEY } from "./auth.decorators";
 import type { AuthenticatedUser } from "./auth.types";
 
@@ -25,12 +26,16 @@ import type { AuthenticatedUser } from "./auth.types";
  * `adminAccessVerdict` : compte absent, rétrogradé, suspendu ou anonymisé ⇒ le MÊME 403 FORBIDDEN que le refus de rôle (aucune cause ne fuit). Sur un verdict favorable,
  * `request.user.role` devient le rôle LU. ⛔ Aucun `try/catch` ici : une panne de la base REMONTE, la requête n'est jamais admise (MD-6). ⛔ Aucun cache (MD-12).
  * Une route SANS ADMIN dans sa liste de rôles ne gagne aucune lecture (D-9 : « sur les routes ADMIN »).
+ *
+ * ⛔ RANG 76 (D374, MFA-2) — DRAPEAU LEVÉ, un ADMIN LU doit porter la claim du facteur ACTUEL (version ET date d'inscription, lus dans la MÊME requête : R-4). Absente ou
+ * différente (jeton émis drapeau fermé, facteur remis à zéro ou réinscrit) ⇒ le MÊME 403. Le drapeau est UN fournisseur (`ADMIN_MFA_ENFORCEMENT`), le même que la connexion lit.
  */
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
-    @Inject(ADMIN_ACCOUNT_READER) private readonly accounts: AdminAccountReader
+    @Inject(ADMIN_ACCOUNT_READER) private readonly accounts: AdminAccountReader,
+    @Inject(ADMIN_MFA_ENFORCEMENT) private readonly mfaEnforced: boolean
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -56,7 +61,7 @@ export class RolesGuard implements CanActivate {
     if (!requiredRoles.includes(user.role)) throw this.forbidden();
     if (!requiresAdmin(requiredRoles)) return true;
 
-    const verdict = adminAccessVerdict(requiredRoles, await this.accounts.read(user.userId));
+    const verdict = adminAccessVerdict(requiredRoles, await this.accounts.read(user.userId), { enforced: this.mfaEnforced, claim: user.mfa });
     if (!verdict.ok) throw this.forbidden();
     user.role = verdict.role;
     return true;

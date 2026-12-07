@@ -18,6 +18,8 @@ import {
   type LoginInput,
   type LoginResponse,
   type MeResponse,
+  type MfaChallengeResponse,
+  type MfaVerifyInput,
   type RegisterInput,
   type RegisterResponse,
   type ResendVerificationResponse,
@@ -26,6 +28,8 @@ import {
 } from "@zwadj/types";
 import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
+import type { MfaClaim } from "./admin-access";
+import { AdminMfaLoginService } from "./admin-mfa-login.service";
 import { AUTH } from "./auth.constants";
 import { AuthEmailsService } from "./auth-emails.service";
 import type { AccessTokenPayload } from "./auth.types";
@@ -89,6 +93,12 @@ export interface LoginResult {
 }
 
 /**
+ * Rang 76 (D374, MFA-2) — sortie de login() : une SESSION (`LoginResult`), ou le DÉFI d'un administrateur, MFA imposée — sans aucun cookie (S-415). Le contrôleur ne pose
+ * le cookie que s'il existe : un défi n'est pas une session.
+ */
+export type LoginOutcomeResult = LoginResult | { response: MfaChallengeResponse; refreshCookie?: undefined };
+
+/**
  * Sortie de refresh() — D116. Type DISTINCT de `LoginResult`, et pas un
  * `LoginResult` au cookie rendu optionnel : `login()` et `googleAuth()` posent
  * TOUJOURS un cookie, et relâcher leur contrat ferait porter à tous leurs
@@ -123,7 +133,9 @@ export class AuthService {
     private readonly logger: PinoLogger,
     // Lot 8 : port de vérification d'ID token Google (Symbol — l'interface TS
     // n'existe pas à l'exécution, patron EMAIL_SENDER).
-    @Inject(GOOGLE_TOKEN_VERIFIER) private readonly googleVerifier: GoogleTokenVerifier
+    @Inject(GOOGLE_TOKEN_VERIFIER) private readonly googleVerifier: GoogleTokenVerifier,
+    // Rang 76 (D374, MFA-2) — la connexion à deux temps d'un administrateur : le défi, la vérification, le verdict du renouvellement (un seul paramètre de plus, LA-14).
+    private readonly adminMfa: AdminMfaLoginService
   ) {
     this.logger.setContext("Auth");
   }
@@ -242,7 +254,7 @@ export class AuthService {
   }
 
   // ── Login (D1 par rôle, D5 anti-énumération, D7 refresh émis + persisté) ──
-  async login(input: LoginInput): Promise<LoginResult> {
+  async login(input: LoginInput): Promise<LoginOutcomeResult> {
     const user = await this.prisma.user.findUnique({
       where: { email: input.email },
       select: AUTH_USER_SELECT
@@ -286,7 +298,54 @@ export class AuthService {
     // ValidationPipe applique le default(true) à l'exécution, mais on le
     // re-matérialise ici pour rester correct même si un appelant interne passe
     // un input non parsé (D27).
+    // ⛔ Rang 76 (D374, MFA-2, S-415, MD-A) — MFA imposée, un ADMIN ne reçoit JAMAIS une session du seul mot de passe : ni jeton, ni cookie, pas même restreint. Un DÉFI, après
+    // les MÊMES contrôles qu'avant (D5, §2.0, D1) — le défi ne révèle donc rien qu'un mot de passe juste n'ait déjà prouvé. Drapeau fermé : la session d'aujourd'hui.
+    if (this.adminMfa.needsChallenge(user.role)) {
+      return { response: await this.adminMfa.openChallenge(user.id, input.rememberMe ?? true) };
+    }
     return this.issueSession(user, input.rememberMe ?? true);
+  }
+
+  /**
+   * Rang 76 (D374, MFA-2) — POST /auth/mfa/verify : la seconde étape de la connexion d'un administrateur. ⛔ CHEMIN CRITIQUE (auth, concurrence) — revue humaine requise.
+   * Le défi se réserve (une tentative de plus) AVANT la vérification ; le compte est relu ; le code est vérifié par le vérificateur de MFA-1 ; la consommation du défi et la ligne
+   * de rafraîchissement (avec sa preuve, `mfa_verified_at`) sont UNE transaction (MD-12, MD-15) ; le jeton porte la claim du facteur qui a vérifié (LA-1). Tout refus : le MÊME
+   * 401 `MFA_INVALID` (MD-10, MD-11). Aucun `try/catch` : une panne de la base remonte, aucune session n'est ouverte.
+   */
+  async verifyMfa(input: MfaVerifyInput): Promise<LoginResult> {
+    const verdict = await this.adminMfa.verify(input.challengeToken, input.code);
+    if (!verdict.ok) throw this.mfaInvalid();
+    const user = await this.prisma.user.findUnique({ where: { id: verdict.userId }, select: AUTH_USER_SELECT });
+    if (!user) throw this.mfaInvalid();
+
+    const refreshRaw = this.tokens.generate();
+    const ttlDays = this.config.getOrThrow<number>("REFRESH_TOKEN_TTL_DAYS");
+    const expiresAt = new Date(Date.now() + ttlDays * 86_400_000);
+    const ouverte = await this.adminMfa.consumeAndOpenSession(verdict.challengeId, {
+      userId: user.id,
+      refreshTokenHash: this.tokens.hash(refreshRaw),
+      expiresAt,
+      persistent: verdict.persistent
+    });
+    if (!ouverte) throw this.mfaInvalid();
+
+    return {
+      response: { accessToken: await this.jwt.signAsync(this.accessPayload(user, verdict.claim)), user: this.toAuthUserDTO(user) },
+      refreshCookie: { value: refreshRaw, expiresAt, persistent: verdict.persistent }
+    };
+  }
+
+  /** Les claims du jeton d'accès (D4) : `{ sub, role }`, et la preuve du second facteur SEULEMENT quand elle existe (S-450). */
+  private accessPayload(user: AuthUserRow, mfa: MfaClaim | undefined): AccessTokenPayload {
+    return mfa === undefined ? { sub: user.id, role: user.role } : { sub: user.id, role: user.role, mfa };
+  }
+
+  /** 401 unique de la vérification du second facteur — corps identique pour toutes les causes (MD-11). */
+  private mfaInvalid(): UnauthorizedException {
+    return new UnauthorizedException({
+      code: AuthErrorCode.MFA_INVALID,
+      message: "auth.errors.mfaInvalid"
+    });
   }
 
   /** Émission de session (login + Google, Lot 8) : access JWT (D4 — claims
@@ -295,8 +354,8 @@ export class AuthService {
    *  refresh() garde sa PROPRE émission : elle est transactionnelle avec la
    *  rotation D9, ce helper ne l'est pas. */
   private async issueSession(user: AuthUserRow, persistent: boolean): Promise<LoginResult> {
-    const payload: AccessTokenPayload = { sub: user.id, role: user.role };
-    const accessToken = await this.jwt.signAsync(payload);
+    // Rang 76 (D374) — jamais de claim ici : `issueSession` n'ouvre que les sessions SANS second facteur (le mot de passe drapeau fermé, Google qui refuse tout non-CLIENT).
+    const accessToken = await this.jwt.signAsync(this.accessPayload(user, undefined));
 
     const refreshRaw = this.tokens.generate();
     const ttlDays = this.config.getOrThrow<number>("REFRESH_TOKEN_TTL_DAYS");
@@ -537,9 +596,15 @@ export class AuthService {
     // pas parce qu'il rejoue un token de moins de 30 secondes.
     if (!user || user.status !== "ACTIVE") throw this.unauthenticated();
 
+    // ⛔ Rang 76 (D374, MFA-2, MD-6, le trou du cadrage § 1.2 C et D) — MFA imposée, une ligne d'ADMIN doit porter sa PREUVE (`mfa_verified_at`), postérieure à l'inscription du
+    // facteur courant (LA-4). Sinon : le MÊME 401, aucun cookie, aucune révocation en masse (S-451) — le compte promu après sa connexion, ou l'administrateur d'avant la levée,
+    // se reconnecte. Jugé UNE fois, AVANT les deux sorties (la grâce ci-dessous, la rotation plus bas : LA-3) ; la claim signée aux trois sites est celle de ce verdict.
+    const mfa = await this.adminMfa.refreshVerdict(user.role, user.id, row.mfaVerifiedAt);
+    if (!mfa.ok) throw this.unauthenticated();
+
     // Rejeu gracié détecté AVANT la transaction : la ligne était déjà rotée à
     // la lecture. Rien à écrire — on ne consomme rien, on ne crée rien.
-    if (row.revokedAt) return this.graceResult(row, user);
+    if (row.revokedAt) return this.graceResult(row, user, mfa.claim);
 
     // D9 — rotation : consommer l'ancien ET créer le neuf atomiquement.
     // Le updateMany conditionné à revokedAt IS NULL est un check-and-set : si
@@ -563,8 +628,9 @@ export class AuthService {
         return current && this.withinRotationGrace(current) ? "graced" : "reuse";
       }
       // D27 — la rotation PRÉSERVE le mode de persistance choisi au login.
+      // Rang 76 (D374, MD-6 b) — et la PREUVE du second facteur : copiée telle quelle, jamais recalculée (la ligne neuve hérite de la vérification qui a ouvert la lignée).
       await tx.refreshToken.create({
-        data: { userId: row.userId, tokenHash: this.tokens.hash(refreshRaw), expiresAt, persistent: row.persistent }
+        data: { userId: row.userId, tokenHash: this.tokens.hash(refreshRaw), expiresAt, persistent: row.persistent, mfaVerifiedAt: row.mfaVerifiedAt }
       });
       return "rotated";
     });
@@ -575,11 +641,10 @@ export class AuthService {
     }
     // Le perdant de la course repart SANS cookie : le gagnant vient de poser
     // le sien, l'écraser reviendrait à jeter le seul jeton encore porté.
-    if (outcome === "graced") return this.graceResult(row, user);
+    if (outcome === "graced") return this.graceResult(row, user, mfa.claim);
 
-    const payload: AccessTokenPayload = { sub: user.id, role: user.role };
     return {
-      response: { accessToken: await this.jwt.signAsync(payload), user: this.toAuthUserDTO(user) },
+      response: { accessToken: await this.jwt.signAsync(this.accessPayload(user, mfa.claim)), user: this.toAuthUserDTO(user) },
       refreshCookie: { value: refreshRaw, expiresAt, persistent: row.persistent }
     };
   }
@@ -609,7 +674,7 @@ export class AuthService {
    * demanderait une colonne `replaced_by_id` ; le gain ne vaut pas la colonne
    * tant que la déconnexion mono-appareil est nette — et elle l'est (test).
    */
-  private async graceResult(row: { userId: string; createdAt: Date }, user: AuthUserRow): Promise<RefreshResult> {
+  private async graceResult(row: { userId: string; createdAt: Date }, user: AuthUserRow, mfa: MfaClaim | undefined): Promise<RefreshResult> {
     const heir = await this.prisma.refreshToken.count({
       where: { userId: row.userId, revokedAt: null, createdAt: { gt: row.createdAt } }
     });
@@ -618,9 +683,8 @@ export class AuthService {
     // et il ne reste de toute façon rien à révoquer.
     if (heir === 0) throw this.unauthenticated();
 
-    const payload: AccessTokenPayload = { sub: user.id, role: user.role };
     return {
-      response: { accessToken: await this.jwt.signAsync(payload), user: this.toAuthUserDTO(user) }
+      response: { accessToken: await this.jwt.signAsync(this.accessPayload(user, mfa)), user: this.toAuthUserDTO(user) }
       // `refreshCookie` ABSENT — volontairement. C'est toute la différence.
     };
   }

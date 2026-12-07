@@ -149,7 +149,9 @@ export const AuthErrorCode = {
   GOOGLE_EMAIL_NOT_VERIFIED: "GOOGLE_EMAIL_NOT_VERIFIED", // email_verified=false côté Google : jamais de compte sur un email non prouvé
   GOOGLE_ACCOUNT_NOT_CLIENT: "GOOGLE_ACCOUNT_NOT_CLIENT", // email lié à un compte PRO/ADMIN → « connectez-vous via l'espace Pro » (Lot 9)
   GOOGLE_ACCOUNT_CONFLICT: "GOOGLE_ACCOUNT_CONFLICT", // identité Google déjà liée ailleurs / différente — cas limite, pas d'auto-réparation
-  GOOGLE_AUTH_DISABLED: "GOOGLE_AUTH_DISABLED" // GOOGLE_CLIENT_ID absent de l'env (503) — dev sans projet Google Cloud
+  GOOGLE_AUTH_DISABLED: "GOOGLE_AUTH_DISABLED", // GOOGLE_CLIENT_ID absent de l'env (503) — dev sans projet Google Cloud
+  // ── MFA des administrateurs (rang 76, D374, MFA-2) ────────────────────────
+  MFA_INVALID: "MFA_INVALID" // POST /auth/mfa/verify : défi inconnu, expiré, consommé, d'une autre finalité, ou code faux — UN seul refus (MD-11)
 } as const;
 export type AuthErrorCode = (typeof AuthErrorCode)[keyof typeof AuthErrorCode];
 
@@ -225,6 +227,26 @@ export interface LoginResponse {
   accessToken: string;
   user: AuthUserDTO;
 }
+/**
+ * Rang 76 (D374, MFA-2, cadrage D371 § 5) — POST /auth/login rend une UNION : la session d'aujourd'hui (`LoginResponse`), ou, pour un ADMIN quand la MFA est
+ * imposée, un DÉFI — ni jeton ni cookie (S-415). `challengeToken` est opaque (43 caractères base64url, 5 minutes, usage unique) ; seul son haché est en base.
+ * `purpose` : `VERIFY` (le compte a un facteur : `POST /auth/mfa/verify`) ou `ENROLL` (pas de facteur : l'inscription, MFA-3). Un CLIENT ou un PRO ne reçoit JAMAIS de défi.
+ */
+export type MfaChallengePurpose = "VERIFY" | "ENROLL";
+export interface MfaChallengeResponse {
+  mfaRequired: true;
+  purpose: MfaChallengePurpose;
+  challengeToken: string;
+}
+/** Le discriminant de l'union est `mfaRequired === true` (une session n'a pas ce champ) ; sa fonction vit dans `@zwadj/api-client` (`isMfaChallenge`), son seul consommateur d'exécution. */
+export type LoginOutcome = LoginResponse | MfaChallengeResponse;
+/** POST /auth/mfa/verify — le défi et un code : un TOTP à six chiffres ou un code de secours (le serveur les distingue). Réponse : la session (`LoginResponse`) et le cookie. */
+export const mfaVerifySchema = z.object({
+  challengeToken: opaqueTokenSchema,
+  code: z.string({ required_error: "auth.validation.mfaCodeRequired" }).trim().min(1, "auth.validation.mfaCodeRequired").max(32, "auth.validation.mfaCodeInvalid")
+});
+export type MfaVerifyInput = z.infer<typeof mfaVerifySchema>;
+export type MfaVerifyResponse = LoginResponse;
 /** GET /auth/me — lecture BDD fraîche, pas un décodage du JWT. */
 export type MeResponse = AuthUserDTO;
 /** POST /auth/refresh (D12) — même forme que le login : le front n'a qu'UN

@@ -1,8 +1,13 @@
 import { Module } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { JwtModule, type JwtSignOptions } from "@nestjs/jwt";
+import { readMfaKeys } from "../config/env";
+import { PrismaAdminMfaChallenges } from "../mfa/admin-mfa-challenges.prisma";
+import { PrismaAdminMfaStore } from "../mfa/admin-mfa-store.prisma";
+import { PrismaService } from "../prisma/prisma.service";
 import { PrismaAdminAccountReader } from "./admin-account.prisma";
 import { ADMIN_ACCOUNT_READER } from "./admin-access";
+import { ADMIN_MFA_CHALLENGES, ADMIN_MFA_ENFORCEMENT, ADMIN_MFA_KEYS, ADMIN_MFA_STORE, AdminMfaLoginService } from "./admin-mfa-login.service";
 import { AuthController } from "./auth.controller";
 import { AuthEmailsService } from "./auth-emails.service";
 import { AuthService } from "./auth.service";
@@ -49,13 +54,21 @@ import { TokenService } from "./token.service";
     { provide: STAFF_ACCOUNT_LOGOUT, useClass: PrismaStaffStore },
     // ⛔ Rang 72 (D370, e3-c, D-9) — le port de LECTURE DU COMPTE que `RolesGuard` (APP_GUARD d'`AppModule`) appelle sur toute route qui exige ADMIN. Déclaré ICI et EXPORTÉ : une seule
     // instance, résolue par l'import (le patron de `JwtModule`) — le déclarer aussi dans `AppModule` en aurait fait deux, et `RolesGuard` listé plus haut aurait reçu la sienne.
-    { provide: ADMIN_ACCOUNT_READER, useClass: PrismaAdminAccountReader }
+    { provide: ADMIN_ACCOUNT_READER, useClass: PrismaAdminAccountReader },
+    // ⛔ Rang 76 (D374, MFA-2) — la connexion à deux temps d'un administrateur. Le DRAPEAU est UN fournisseur (LA-10), lu par `AdminMfaLoginService` ET par `RolesGuard` (APP_GUARD
+    // d'`AppModule` : il est donc EXPORTÉ, comme le lecteur du compte). Sa valeur vient de la configuration validée (fermé : `validateEnv` refuse `true`, R-1) ; SEULE l'option de
+    // `createTestApp` le lève, en le remplaçant par son nom. Les adaptateurs de `src/mfa/` ne sont pas des fournisseurs Nest : ils sont construits ICI.
+    AdminMfaLoginService,
+    { provide: ADMIN_MFA_ENFORCEMENT, inject: [ConfigService], useFactory: (config: ConfigService): boolean => config.getOrThrow<boolean>("ADMIN_MFA_ENFORCED") },
+    { provide: ADMIN_MFA_KEYS, inject: [ConfigService], useFactory: (config: ConfigService) => readMfaKeys(config) },
+    { provide: ADMIN_MFA_STORE, inject: [PrismaService], useFactory: (prisma: PrismaService) => new PrismaAdminMfaStore(prisma) },
+    { provide: ADMIN_MFA_CHALLENGES, inject: [PrismaService], useFactory: (prisma: PrismaService) => new PrismaAdminMfaChallenges(prisma) }
   ],
   // JwtModule exporté : les APP_GUARD déclarés dans app.module (contexte racine)
   // doivent pouvoir résoudre JwtService ; ADMIN_ACCOUNT_READER, de même (rang 72).
   // AuthService exporté (A10) : AccountModule répond aux mutations de profil
   // avec un AuthUserDTO relu par me(), pour que le front n'ait qu'UN format de
   // session à connaître (D12) plutôt qu'un DTO de profil parallèle.
-  exports: [AuthService, PasswordService, TokenService, JwtModule, ADMIN_ACCOUNT_READER]
+  exports: [AuthService, PasswordService, TokenService, JwtModule, ADMIN_ACCOUNT_READER, ADMIN_MFA_ENFORCEMENT]
 })
 export class AuthModule {}

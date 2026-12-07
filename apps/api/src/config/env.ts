@@ -1,10 +1,12 @@
 import { z } from "zod";
-import { parseMfaMasterKey } from "../mfa/mfa-vault";
+import { deriveMfaKeys, parseMfaMasterKey, type MfaKeys } from "../mfa/mfa-vault";
 
 /**
  * ⛔ Rang 74 (D372, MFA-1, LA-3) — l'IMPOSITION de la MFA ADMIN n'est PAS codée (MFA-2) : tant que cette constante vaut `false`, `ADMIN_MFA_ENFORCED=true` est REFUSÉ partout (le drapeau ne peut pas
  * dire « imposée » d'une MFA qui ne l'est pas), et la production — qui EXIGE `true` (S-418) — ne démarre pas : « la MFA BLOQUE tout déploiement » (D-7) devient MÉCANIQUE. Le lot qui codera
  * l'imposition passera cette constante à `true`, et rien d'autre ne l'allume.
+ * ⛔ Rang 76 (D374, R-1, décision du relecteur déléguée par Ko) — MFA-2 code l'imposition côté serveur, mais la constante RESTE `false` jusqu'à MFA-4 (les écrans) : levé sans l'écran du code,
+ * le drapeau fermerait `/admin` à tout administrateur (« la porte s'ouvre en dernier », S-424). Seuls les tests le lèvent, par l'option de `createTestApp`, jamais par l'environnement.
  */
 export const ADMIN_MFA_ENFORCEMENT_AVAILABLE = false;
 
@@ -201,6 +203,14 @@ const PROD_REQUIRED_EXPLICIT = [
   "ADMIN_MFA_ENFORCED"
 ] as const;
 
+/**
+ * Rang 76 (D374, LA-11) — les deux clés DÉRIVÉES de la MFA ADMIN, depuis la configuration VALIDÉE. Le NOM de la variable n'est lu qu'ICI dans `src` (garde de source de D372) :
+ * le module d'authentification appelle cette fonction, il ne nomme pas la variable.
+ */
+export function readMfaKeys(config: { getOrThrow<T>(name: string): T }): MfaKeys {
+  return deriveMfaKeys(parseMfaMasterKey(config.getOrThrow<string>("MFA_ENCRYPTION_KEY")));
+}
+
 export function validateEnv(config: Record<string, unknown>, options: { mfaEnforcementAvailable: boolean } = { mfaEnforcementAvailable: ADMIN_MFA_ENFORCEMENT_AVAILABLE }): Env {
   if (config.NODE_ENV === "production") {
     const missing = PROD_REQUIRED_EXPLICIT.filter((key) => {
@@ -222,7 +232,7 @@ export function validateEnv(config: Record<string, unknown>, options: { mfaEnfor
   }
   // Rang 74 (D372, LA-3) — un drapeau qui dirait « imposée » d'une MFA qui ne l'est pas est refusé, partout.
   if (parsed.data.ADMIN_MFA_ENFORCED && !options.mfaEnforcementAvailable) {
-    throw new Error("ADMIN_MFA_ENFORCED vaut true, mais l'imposition de la MFA ADMIN n'est pas encore codée (MFA-2) : la MFA bloque tout déploiement (D-7).");
+    throw new Error("ADMIN_MFA_ENFORCED vaut true, mais la MFA ADMIN n'est pas encore utilisable (aucun écran du code avant MFA-4, R-1 de D374) : la MFA bloque tout déploiement (D-7).");
   }
   // Rang 74 (D372, S-418) — la production EXIGE la MFA ADMIN imposée.
   if (parsed.data.NODE_ENV === "production" && !parsed.data.ADMIN_MFA_ENFORCED) {

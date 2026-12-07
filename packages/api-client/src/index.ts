@@ -1,8 +1,12 @@
 export {
   ApiError,
+  MfaRequiredError,
   NetworkError,
   createAuthClient,
+  isMfaChallenge,
+  requireSession,
   toApiError,
+  type AdminMfaAuthClient,
   type ApiIssue,
   type AuthClient
 } from "./auth-client";

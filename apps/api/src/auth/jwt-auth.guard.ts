@@ -4,6 +4,7 @@ import { JwtService } from "@nestjs/jwt";
 import { AuthErrorCode } from "@zwadj/types";
 import type { Request } from "express";
 import { IS_PUBLIC_KEY } from "./auth.decorators";
+import type { MfaClaim } from "./admin-access";
 import type { AccessTokenPayload, AuthenticatedUser } from "./auth.types";
 
 /**
@@ -16,6 +17,13 @@ import type { AccessTokenPayload, AuthenticatedUser } from "./auth.types";
  * le détail est sans valeur pour un client légitime (réponse identique :
  * se reconnecter) et ne ferait qu'aider un attaquant à calibrer ses essais.
  */
+/** Rang 76 (D374) — la claim `mfa` d'un jeton vérifié, ou `undefined` si elle manque ou n'a pas la forme `{ v: nombre, at: nombre }`. */
+function claimMfa(valeur: unknown): MfaClaim | undefined {
+  if (typeof valeur !== "object" || valeur === null) return undefined;
+  const { v, at } = valeur as { v?: unknown; at?: unknown };
+  return typeof v === "number" && typeof at === "number" ? { v, at } : undefined;
+}
+
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
   constructor(
@@ -42,7 +50,9 @@ export class JwtAuthGuard implements CanActivate {
       throw this.unauthenticated();
     }
 
-    request.user = { userId: payload.sub, role: payload.role };
+    // Rang 76 (D374, MFA-2) — la claim de la preuve passe à la requête, SEULEMENT si elle a la forme que nous signons (deux nombres) ; sinon elle est tenue pour absente (le garde refusera).
+    const mfa = claimMfa(payload.mfa);
+    request.user = mfa === undefined ? { userId: payload.sub, role: payload.role } : { userId: payload.sub, role: payload.role, mfa };
     return true;
   }
 

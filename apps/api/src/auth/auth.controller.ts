@@ -16,6 +16,7 @@ import {
   forgotPasswordSchema,
   googleAuthSchema,
   loginSchema,
+  mfaVerifySchema,
   registerSchema,
   resendVerificationSchema,
   resetPasswordSchema,
@@ -25,9 +26,11 @@ import {
   type GoogleAuthInput,
   type GoogleAuthResponse,
   type LoginInput,
-  type LoginResponse,
+  type LoginOutcome,
   type LogoutResponse,
   type MeResponse,
+  type MfaVerifyInput,
+  type MfaVerifyResponse,
   type RefreshResponse,
   type RegisterInput,
   type RegisterResponse,
@@ -99,14 +102,35 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @Throttle({ default: AUTH_THROTTLE.login })
   @ApiOperation({ summary: "Connexion (D1 par rôle) — access token dans le corps, refresh en cookie httpOnly" })
-  @ApiOkResponse({ description: "{ accessToken, user } + Set-Cookie zwadj_rt (httpOnly, path /api/v1/auth)" })
+  @ApiOkResponse({
+    description: "{ accessToken, user } + Set-Cookie zwadj_rt (httpOnly, path /api/v1/auth) — OU, pour un ADMIN quand la MFA est imposée (rang 76, D374) : { mfaRequired: true, purpose, challengeToken }, SANS cookie"
+  })
   @ApiUnauthorizedResponse({ description: "INVALID_CREDENTIALS (email inconnu OU mauvais mot de passe — indistincts)" })
   @ApiForbiddenResponse({ description: "EMAIL_NOT_VERIFIED (PRO/ADMIN non vérifié — D1)" })
   async login(
     @Body(new ZodValidationPipe(loginSchema)) body: LoginInput,
     @Res({ passthrough: true }) res: Response
-  ): Promise<LoginResponse> {
+  ): Promise<LoginOutcome> {
     const { response, refreshCookie } = await this.auth.login(body);
+    // Rang 76 (D374, S-415) — un DÉFI n'a pas de cookie : seule une session en pose un.
+    if (refreshCookie) res.cookie(AUTH.REFRESH_COOKIE_NAME, refreshCookie.value, this.refreshCookieOptions(refreshCookie));
+    return response;
+  }
+
+  // ⛔ Rang 76 (D374, MFA-2) — la seconde étape de la connexion d'un administrateur. `@Public()` : à cet instant il n'y a AUCUN jeton (S-415) ; l'authentification EST le défi
+  // (opaque, haché en base, 5 minutes, usage unique) plus le code. Tout refus : le MÊME 401 `MFA_INVALID` (MD-11). Sa limite par IP a sa clé, sur le MÊME levier de test (D128, S-453).
+  @Public()
+  @Post("mfa/verify")
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: AUTH_THROTTLE.mfaVerify })
+  @ApiOperation({ summary: "Second facteur d'un administrateur (MFA-2) — le défi du login et un code TOTP ou de secours ; rend la session au format login" })
+  @ApiOkResponse({ description: "{ accessToken, user } + Set-Cookie zwadj_rt — le jeton porte la preuve du second facteur" })
+  @ApiUnauthorizedResponse({ description: "MFA_INVALID (défi inconnu, expiré, consommé, d'une autre finalité, ou code faux — indistincts)" })
+  async verifyMfa(
+    @Body(new ZodValidationPipe(mfaVerifySchema)) body: MfaVerifyInput,
+    @Res({ passthrough: true }) res: Response
+  ): Promise<MfaVerifyResponse> {
+    const { response, refreshCookie } = await this.auth.verifyMfa(body);
     res.cookie(AUTH.REFRESH_COOKIE_NAME, refreshCookie.value, this.refreshCookieOptions(refreshCookie));
     return response;
   }

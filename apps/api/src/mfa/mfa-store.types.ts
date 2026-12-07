@@ -10,6 +10,8 @@ export type MfaReserveResult =
       keyVersion: number;
       /** La version du facteur LUE à la réservation : le succès et la consommation d'un code de secours sont conditionnés à elle (un facteur remplacé entre-temps ne passe pas). */
       version: number;
+      /** Rang 76 (D374, LA-1 b) — la date d'inscription du facteur LUE à la réservation, en millisecondes : avec `version`, c'est la claim du jeton de la session ouverte. */
+      enrolledAtMs: number;
       lastUsedStep: number | null;
       /** Le compteur APRÈS la réservation. */
       failedCount: number;

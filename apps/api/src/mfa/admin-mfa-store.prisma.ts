@@ -43,6 +43,7 @@ interface LigneFacteur {
   secret_nonce: Uint8Array;
   key_version: number;
   version: number;
+  enrolled_at: Date;
   last_used_step: bigint | null;
   failed_count: number;
   paused_until: Date | null;
@@ -61,7 +62,7 @@ export class PrismaAdminMfaStore implements AdminMfaStore {
   reserveAttempt(userId: string): Promise<MfaReserveResult> {
     return this.db.$transaction(async (tx): Promise<MfaReserveResult> => {
       const lignes = await tx.$queryRaw<LigneFacteur[]>`
-        SELECT secret_ciphertext, secret_nonce, key_version, version, last_used_step, failed_count, paused_until, locked_at, now() AS maintenant
+        SELECT secret_ciphertext, secret_nonce, key_version, version, enrolled_at, last_used_step, failed_count, paused_until, locked_at, now() AS maintenant
         FROM admin_mfa_factors WHERE user_id = ${userId}::uuid FOR UPDATE`;
       const f = lignes[0];
       if (f === undefined) return { reserved: false, reason: "NO_FACTOR" };
@@ -74,6 +75,7 @@ export class PrismaAdminMfaStore implements AdminMfaStore {
         secretNonce: Buffer.from(f.secret_nonce),
         keyVersion: f.key_version,
         version: f.version,
+        enrolledAtMs: f.enrolled_at.getTime(),
         lastUsedStep: f.last_used_step === null ? null : Number(f.last_used_step),
         failedCount: d.failedCount,
         nowMs: f.maintenant.getTime()

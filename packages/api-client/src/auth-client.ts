@@ -12,9 +12,13 @@ import type {
   GoogleAuthInput,
   GoogleAuthResponse,
   LoginInput,
+  LoginOutcome,
   LoginResponse,
+  MfaChallengeResponse,
   LogoutResponse,
   MeResponse,
+  MfaVerifyInput,
+  MfaVerifyResponse,
   RegisterInput,
   RegisterResponse,
   ResendVerificationResponse,
@@ -49,6 +53,31 @@ export class NetworkError extends Error {
     super("network");
     this.name = "NetworkError";
   }
+}
+
+/**
+ * Rang 76 (D374, MFA-2, MD-20) — le login a rendu le DÉFI d'un administrateur, et l'appelant ne sait pas le traiter (aucun écran du code avant MFA-4 ; le site client
+ * ne sert jamais un administrateur). Lever plutôt qu'ouvrir : un défi n'est pas une session.
+ */
+export class MfaRequiredError extends Error {
+  constructor() {
+    super("mfa-required");
+    this.name = "MfaRequiredError";
+  }
+}
+
+/**
+ * Rang 76 (D374, S-455) — LE discriminant de l'union du login : `mfaRequired === true`. Il vit ICI et nulle part ailleurs : ce paquet n'importe de `@zwadj/types` que des TYPES
+ * (aucune dépendance d'exécution : ses tests ne lisent jamais un `dist` périmé).
+ */
+export function isMfaChallenge(outcome: LoginOutcome): outcome is MfaChallengeResponse {
+  return (outcome as Partial<MfaChallengeResponse>).mfaRequired === true;
+}
+
+/** Rang 76 (D374) — LA règle des consommateurs du login qui n'ont pas l'écran du code : une session passe telle quelle, un défi LÈVE `MfaRequiredError`. Une fonction, pas une copie par application. */
+export function requireSession(outcome: LoginOutcome): LoginResponse {
+  if (isMfaChallenge(outcome)) throw new MfaRequiredError();
+  return outcome;
 }
 
 interface ErrorEnvelope {
@@ -91,7 +120,8 @@ export interface AuthedRequestInit {
 
 export interface AuthClient {
   bootstrap(): Promise<AuthUserDTO | null>;
-  login(input: LoginInput): Promise<LoginResponse>;
+  /** Rang 76 (D374) — une UNION : la session, ou le DÉFI d'un administrateur (MFA imposée). Sur un défi, AUCUN jeton n'est gardé. */
+  login(input: LoginInput): Promise<LoginOutcome>;
   /** Lot 9 — POST /auth/google (ID token GIS + locale courante du front).
    *  Consommé par le Client UNIQUEMENT (cadrage OAuth : bouton absent du Pro) ;
    *  vit ici pour partager le stockage mémoire du token (D2) avec login(). */
@@ -115,6 +145,16 @@ export interface AuthClient {
 }
 
 /**
+ * Rang 76 (D374, MFA-2, S-449) — la seconde étape de la connexion d'un administrateur. Elle vit À CÔTÉ d'`AuthClient`, pas dedans : une méthode de plus à
+ * l'interface casserait les doubles littéraux des deux applications (le piège que `auth-context.tsx` du Pro nomme, « déjà payé deux fois »). La fabrique rend les DEUX ;
+ * l'écran du code (MFA-4) lira ce type.
+ */
+export interface AdminMfaAuthClient {
+  /** POST /auth/mfa/verify — la session rendue est gardée EXACTEMENT comme au login (le jeton en mémoire, le cookie posé par le serveur). */
+  verifyMfa(input: MfaVerifyInput): Promise<MfaVerifyResponse>;
+}
+
+/**
  * Fabrique du client. `fetchImpl` est injectable pour les tests ; en prod
  * c'est le fetch du navigateur, TOUJOURS avec credentials: "include" pour que
  * le cookie httpOnly `zwadj_rt` circule (D2).
@@ -122,7 +162,7 @@ export interface AuthClient {
 export function createAuthClient(
   baseUrl: string,
   fetchImpl: typeof fetch = (...args) => fetch(...args)
-): AuthClient {
+): AuthClient & AdminMfaAuthClient {
   let accessToken: string | null = null;
   /** Promesse du refresh EN COURS, partagée par TOUS les appelants (D115) :
    *  le boot d'app comme le rejeu après 401. Remise à `null` au règlement. */
@@ -228,7 +268,14 @@ export function createAuthClient(
     },
 
     async login(input) {
-      const session = await raw<LoginResponse>("/auth/login", { method: "POST", body: input });
+      const outcome = await raw<LoginOutcome>("/auth/login", { method: "POST", body: input });
+      // Rang 76 (D374) — un DÉFI n'a pas de jeton : rien n'est gardé, et l'éventuel jeton d'une session précédente est OUBLIÉ (le compte qui se connecte n'est plus celui-là).
+      accessToken = isMfaChallenge(outcome) ? null : outcome.accessToken;
+      return outcome;
+    },
+
+    async verifyMfa(input) {
+      const session = await raw<MfaVerifyResponse>("/auth/mfa/verify", { method: "POST", body: input });
       accessToken = session.accessToken;
       return session;
     },

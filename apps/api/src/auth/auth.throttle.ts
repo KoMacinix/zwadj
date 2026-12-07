@@ -77,5 +77,8 @@ export const AUTH_THROTTLE = {
   staffLogin: { limit: num("THROTTLE_STAFF_LOGIN_LIMIT", 10), ttl: TTL },
   /** Connexion du personnel PAR PIN (rang 58, D356, MP-36, cadrage § 9 limite 7) : 60 / 15 min / IP — un budget LARGE, parce qu'une limite par IP pénalise les foyers et les CGNAT qui partagent une adresse (un poste de salle
    *  déverrouillé six fois par heure par huit personnes) ; la protection du PIN est le compteur PAR MEMBRE (trois essais, atomique), pas l'IP. Le MÊME levier de test que les autres (D128). */
-  staffPin: { limit: num("THROTTLE_STAFF_PIN_LIMIT", 60), ttl: TTL }
+  staffPin: { limit: num("THROTTLE_STAFF_PIN_LIMIT", 60), ttl: TTL },
+  /** Second facteur d'un administrateur (rang 76, D374, S-453) : 10 / 15 min / IP — budget `login` (chaque login rend UN défi ; le défi a son propre budget de cinq essais et le
+   *  facteur sa pause et son verrou, MFA-1). Le MÊME levier de test que les autres (D128). */
+  mfaVerify: { limit: num("THROTTLE_MFA_VERIFY_LIMIT", 10), ttl: TTL }
 } as const;
