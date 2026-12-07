@@ -174,3 +174,9 @@ Et la pièce qui rend leur bilan, à côté de `touchees.txt` :
 ```
 docs/preuves/D374/neutralisation/bilan-touchees.txt
 ```
+
+**Extension 2** (07/12/2026, AVANT la modification) — `neutralisation/neutralize-r72.py` (D370) refuse de jouer : trois ancres périmées PAR CE LOT (G-5 : l'appel du verdict dans `roles.guard.ts` porte maintenant l'état de la MFA ; A-1 et A-3 : `admin-account.prisma.ts` est une requête SQL avec jointure, plus un `findUnique`). Les trois cibles sont REPORTÉES sur le code neuf, la faute mutée inchangée ; A-1 perd sa mesure « source » (la garde de source lit la forme de la jointure, plus les colonnes). Rien d'autre ne change dans ce harnais :
+
+```
+neutralisation/neutralize-r72.py
+```
