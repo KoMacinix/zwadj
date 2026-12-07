@@ -344,7 +344,7 @@ cible("F-5. ⛔ D-3 — le script écrit aussi un mot de passe (« aucun mot de 
       {"premier-admin": "promeut : UN updateMany conditionné (CLIENT, ACTIF, e-mail vérifié)", "int-premier-admin": "le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN"})
 cible("F-6. ⛔ la promotion n'écrit plus de ligne de journal", PREMIER_ADMIN,
       "    await tx.auditLog.create({ data: promoteAdminEntry(compte.id, compte.role) });\n", "    void promoteAdminEntry(compte.id, compte.role);\n",
-      {"premier-admin": "UNE ligne de journal dans la MÊME transaction, après l'écriture, sans e-mail", "int-premier-admin": "le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN"})
+      {"premier-admin": "la ligne de promotion dans la MÊME transaction, après l'écriture, sans e-mail", "int-premier-admin": "le rôle devient ADMIN ; une connexion NEUVE ouvre les routes ADMIN"})  # ⛔ rang 74 (D372) : le titre a changé avec le test
 cible("F-7. ⛔ un compte qui a changé entre la lecture et l'écriture est tout de même journalisé (compte 0 non refusé)", PREMIER_ADMIN,
       "    if (count !== 1) return", "    if (count > 1) return",
       {"premier-admin": "la course perdue : le compte a changé entre la lecture et l'écriture"})
@@ -355,8 +355,8 @@ cible("F-9. ⛔ l'adresse saisie n'est plus abaissée en minuscules (l'inscripti
       "  return raw.trim().toLowerCase();", "  return raw.trim();",
       {"premier-admin": "rogne les espaces et passe en minuscules", "int-premier-admin": "l'adresse saisie au terminal est normalisée"})
 cible("F-10. ⛔ deux promotions simultanées écrivent deux lignes (le compte conditionné ne protège plus)", PREMIER_ADMIN,
-      "    if (verdict.action === \"ALREADY_ADMIN\") return { outcome: \"ALREADY_ADMIN\", userId: compte.id };", "    if (false) return { outcome: \"ALREADY_ADMIN\", userId: compte.id };",
-      {"premier-admin": "un compte déjà ADMIN : ALREADY_ADMIN, aucune écriture", "int-premier-admin": "un compte déjà ADMIN : ALREADY_ADMIN"})
+      "    if (verdict.action === \"ALREADY_ADMIN\") return { outcome: \"ALREADY_ADMIN\", userId: compte.id, enrollmentCode: await delivrerCodeDInscription(tx, compte.id, options) };", "    if (false) return { outcome: \"ALREADY_ADMIN\", userId: compte.id, enrollmentCode: await delivrerCodeDInscription(tx, compte.id, options) };",  # ⛔ rang 74 (D372) : ancre reportée, même défaut
+      {"premier-admin": "un compte déjà ADMIN SANS facteur : ALREADY_ADMIN, le rôle n'est pas réécrit", "int-premier-admin": "un compte déjà ADMIN : ALREADY_ADMIN"})  # ⛔ rang 74 (D372) : le titre a changé avec le test
 
 # ── K — les CLIENTS d'API.
 cible("K-1. ⛔ le rejet envoie le motif sous une autre clé (le serveur répondrait 400)", CLIENT_ADMIN,

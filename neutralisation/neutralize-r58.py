@@ -218,9 +218,7 @@ cible("V-2. ⛔ MP-12 — le secret reçoit une valeur PAR DÉFAUT (l'API démar
       r'''  STAFF_PIN_HMAC_SECRET: z.string().min(32, "STAFF_PIN_HMAC_SECRET doit faire au moins 32 caractères"),''',
       r'''  STAFF_PIN_HMAC_SECRET: z.string().min(32, "STAFF_PIN_HMAC_SECRET doit faire au moins 32 caractères").default("d".repeat(40)),''', ["env"])
 cible("V-3. ⛔ MP-12 — la production n'EXIGE plus la variable explicitement (la liste `PROD_REQUIRED_EXPLICIT` ne la nomme plus)", ENV,
-      r'''  "STAFF_PIN_HMAC_SECRET"
-] as const;''', r'''  "PAYMENTS_ENABLED"
-] as const;''', ["env"])
+      r'''  "STAFF_PIN_HMAC_SECRET",''', r'''  "PAYMENTS_ENABLED",''', ["env"])  # ⛔ rang 74 (D372) : la liste ne finit plus par le secret (la clé MFA suit) ; ancre reportée, même défaut
 
 # ── T — le LEVIER de limite de débit (D128) pour la connexion par PIN.
 cible("T-1. ⛔ D128 — la connexion par PIN lit un SECOND levier (`THROTTLE_STAFF_LOGIN_LIMIT` au lieu de `THROTTLE_STAFF_PIN_LIMIT`)", THROTTLE,
