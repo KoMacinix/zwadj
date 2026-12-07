@@ -1,0 +1,4 @@
+D373 — empreintes sha256 des fichiers joués par le rouge (07/12/2026)
+73c4caa19c8d9f408d0a9677a63a4ee63ff3eb9190914d1d91c8013338ecbfc6  neutralisation/audit-secrets.py @ 1d96303 (git show ; identique octet pour octet à l'outil en place à 93bfb60)
+ad976ceae8343f4513ec8ebb5c8401bb5617ffddb326e4180a97be364cd59239  docs/preuves/D373/outils/sonde-cache.py
+f79e38e85e6e4721aa6bc88fa89002d6bd42285572d4233750b3fd3316486c8b  sortie brute de la sonde (hors dépôt), avant masquage du nom d'utilisateur

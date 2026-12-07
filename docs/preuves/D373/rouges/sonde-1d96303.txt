@@ -1,0 +1,20 @@
+# D360 — pièce « D373 rouge, sonde contre 1d96303 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 20 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1707 octets, sha256 f5b0b89da5c2dc86eaaa33480016dd3cac998dc320b117694aa393fa4f5edbd8.
+⛔ PIÈCE MASQUÉE — D373 rouge, sonde contre 1d96303. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 943 octets, sha256 f79e38e85e6e4721aa6bc88fa89002d6bd42285572d4233750b3fd3316486c8b. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+commande : python3 docs/preuves/D373/outils/sonde-cache.py <hors depot>/audit-1d96303.py   (git show 1d96303:neutralisation/audit-secrets.py)
+date : 07/12/2026 14:01:27 · HEAD 93bfb60
+version chargée : C:/Users/<utilisateur masqué>/AppData/Local/Temp/claude/s/178117018137/scratchpad/d373/audit-1d96303.py
+python : C:\Users\<utilisateur masqué>\AppData\Local\Python\pythoncore-3.15-64\python.exe 3.15.2
+lignes de contexte : 2 · recherches git grep lancées : 2
+    [jeton] docs/preuves/D000-sonde/piece.txt:1 : access_token = <19 car. masques>
+        -> valeur deja presente dans 76 fichier(s) suivi(s) hors preuves
+    [jeton] docs/preuves/D000-sonde/piece.txt:2 : access_token = <19 car. masques>
+        -> valeur deja presente dans 76 fichier(s) suivi(s) hors preuves
+bras 1 : ROUGE
+AssertionError: 2 recherches lancées pour une même valeur présente deux fois (attendu 1)
+bras 2 : VERT (76 fichier(s))
+bilan : 1 bras rouge(s) sur 2
+code de sortie : 1
