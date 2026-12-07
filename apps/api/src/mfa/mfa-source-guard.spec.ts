@@ -123,9 +123,16 @@ describe("la MFA (MFA-1) : ce qu'elle ne contient PAS", () => {
 
   it("le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant", () => {
     const sources = sourcesMfa();
-    expect(sources.filter((s) => /\bcreate(De)?cipheriv\s*\(/.test(s.code)).map((s) => s.nom)).toEqual(["mfa-vault.ts"]);
+    // ⚠ Corrigé APRÈS les rouges (D372, déclaré) : l'expression d'avant, `create(De)?cipheriv`, ne voyait que `createDecipheriv(` (la casse de « Cipheriv ») — un `createCipheriv(` hors du coffre passait.
+    const chiffre = /\bcreate(Cipheriv|Decipheriv)\s*\(/;
+    expect(chiffre.test("createCipheriv(") && chiffre.test("createDecipheriv(") && !chiffre.test("createHmac("), "calibration : les deux appels VUS, un autre non").toBe(true);
+    expect(sources.filter((s) => chiffre.test(s.code)).map((s) => s.nom)).toEqual(["mfa-vault.ts"]);
     const totp = sources.find((s) => s.nom === "totp.ts");
     expect(totp?.code.includes("timingSafeEqual(")).toBe(true);
+    // MD-2b : aucun code, saisi ou attendu, n'est comparé par `===` / `!==` (ajouté APRÈS les rouges, déclaré : la garde ne regardait que la PRÉSENCE de `timingSafeEqual`).
+    const egaliteSurUnCode = /\b(code|saisie|recu|attendu)\s*[!=]==|[!=]==\s*(code|saisie|recu|attendu)\b|[!=]==\s*totpAt\(|totpAt\([^)]*\)\s*[!=]==/;
+    expect(egaliteSurUnCode.test("if (code === x)") && egaliteSurUnCode.test("x !== totpAt(s, 1)") && !egaliteSurUnCode.test("const codes = 1; a === b"), "calibration : deux bras").toBe(true);
+    expect(sources.filter((s) => egaliteSurUnCode.test(s.code)).map((s) => s.nom)).toEqual([]);
   });
 });
 

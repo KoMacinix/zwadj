@@ -101,6 +101,8 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
       expect(validateEnv(baseEnv).ADMIN_MFA_ENFORCED).toBe(false);
       expect(validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "false" }).ADMIN_MFA_ENFORCED).toBe(false);
       for (const valeur of ["TRUE", "1", "oui", " true "]) {
+        // Même quand l'imposition EXISTERA : la lecture du drapeau ne s'ouvre que sur « true » (ajouté APRÈS les rouges, déclaré — EN PREMIER : sans ce bras, une lecture lâche se lisait en exception, pas en assertion).
+        expect(validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: valeur }, { mfaEnforcementAvailable: true }).ADMIN_MFA_ENFORCED, valeur).toBe(false);
         expect(validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: valeur }).ADMIN_MFA_ENFORCED, valeur).toBe(false);
       }
     });

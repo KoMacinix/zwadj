@@ -92,6 +92,17 @@ describe("un code TOTP, sur la base réelle", () => {
     expect(r.filter((x) => x.ok).length).toBe(1);
   });
 
+  it("⛔ MD-1 — le check-and-set du succès, FORCÉ : deux succès du MÊME pas (deux lectures concurrentes qui ont vu le même dernier pas) n'en écrivent qu'un ; un pas antérieur est refusé", async () => {
+    // Ajouté APRÈS les rouges (D372, déclaré) : la course de vingt requêtes ne FORÇAIT pas l'entrelacement, et la condition du check-and-set n'était jamais seule à décider.
+    const id = await admin();
+    await inscrire(id);
+    const pas = totpStep(await maintenantBase());
+    expect(await store().recordTotpSuccess(id, 1, pas)).toBe(true);
+    expect(await store().recordTotpSuccess(id, 1, pas)).toBe(false);
+    expect(await store().recordTotpSuccess(id, 1, pas - 1)).toBe(false);
+    expect(await store().recordTotpSuccess(id, 1, pas + 1)).toBe(true);
+  });
+
   it("un compte sans facteur : NO_FACTOR, rien n'est écrit", async () => {
     const id = await admin();
     expect(await verifier(id, "123456")).toEqual({ ok: false, reason: "NO_FACTOR" });
@@ -203,6 +214,24 @@ describe("⛔ MD-5, LA-6 — un code de secours", () => {
     expect((await lignes(MFA_AUDIT_ACTION.BACKUP_USED)).length).toBe(0);
 
     expect(await verifier(id, CODES[2]!)).toEqual({ ok: true, method: "BACKUP" });
+  });
+
+  it("⛔ MD-16 — une consommation dont le COMMIT échoue ne laisse AUCUNE ligne `mfa.backup_used` (pas de trace sans acte)", async () => {
+    // Ajouté APRÈS les rouges (D372, déclaré) : un déclencheur sur `audit_logs` ne distingue pas une ligne écrite DANS la transaction d'une ligne écrite à côté ; un refus DIFFÉRÉ sur l'acte lui-même, si.
+    const id = await admin();
+    await inscrire(id);
+    await avecCodes(id, CODES);
+    await ctx.prisma.$executeRawUnsafe("CREATE OR REPLACE FUNCTION mfa1_fail_backup_deferred() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'échec forcé différé de l''acte (MFA-1)'; END; $$");
+    await ctx.prisma.$executeRawUnsafe(
+      "CREATE CONSTRAINT TRIGGER mfa1_fail_backup_deferred AFTER UPDATE ON admin_mfa_backup_codes DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION mfa1_fail_backup_deferred()"
+    );
+    try {
+      await expect(verifier(id, CODES[0]!)).rejects.toThrow();
+    } finally {
+      await ctx.prisma.$executeRawUnsafe("DROP TRIGGER IF EXISTS mfa1_fail_backup_deferred ON admin_mfa_backup_codes");
+    }
+    expect(await ctx.prisma.$queryRaw<{ n: bigint }[]>`SELECT count(*) AS n FROM admin_mfa_backup_codes WHERE used_at IS NOT NULL`).toEqual([{ n: 0n }]);
+    expect((await lignes(MFA_AUDIT_ACTION.BACKUP_USED)).length).toBe(0);
   });
 
   it("⛔ MD-16 — un journal d'échec qui échoue ANNULE l'enregistrement de l'échec : le compteur reste celui de la réservation", async () => {
