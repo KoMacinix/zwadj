@@ -145,3 +145,15 @@ AGENTS.md
 ## Extensions de la table
 
 (Aucune à l'ouverture. Chaque extension s'ajoute ici, en commit propre, AVANT les fichiers qu'elle couvre.)
+
+**Extension 1** (06/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre : **trois tests EXISTANTS que le code du lot rendrait faux**, découverts en lisant les gardes de source qui balaient tout `apps/api/src` (condition du § C : « tout autre test existant que le code rendrait faux ») ; chacun avec son motif. Aucun n'est affaibli au-delà de ce que la décision de Ko exige ; chacun garde sa règle pour tout ce qui n'est pas la MFA.
+
+```
+apps/api/src/staff/staff-source-guards.spec.ts
+apps/api/src/auth/admin-routes-source-guard.spec.ts
+apps/api/src/account/account-deletion.service.spec.ts
+```
+
+- `staff-source-guards.spec.ts` (MP-11) : « `createHmac` n'est appelé que dans le hacheur du PIN » balaie TOUT `src`. Le TOTP (HMAC-SHA-1, RFC 4226, S-414) et le haché des codes de secours et d'inscription (HMAC-SHA-256 de la clé DÉRIVÉE, S-419) en appellent un. La liste fermée gagne DEUX fichiers nommés (`mfa/totp.ts`, `mfa/mfa-codes.ts`) ; tout autre site reste rouge (patron de D357 : « un site » devient « des sites NOMMÉS »).
+- `admin-routes-source-guard.spec.ts` (MD-11 de D370) : la liste fermée des fichiers qui nomment ADMIN comme valeur. Deux fichiers neufs le nomment SANS ouvrir aucune route : `mfa/mfa-audit.ts` (le rôle de l'ACTEUR écrit dans une ligne de journal — le patron de `common/admin-audit.ts`, déjà autorisé) et `mfa/admin-mfa-reset.ts` (le script refuse un compte qui n'est pas ADMIN : LA-8). Chacun reçoit sa raison écrite.
+- `account-deletion.service.spec.ts` (« aucun `delete` n'est appelé sur QUOI QUE CE SOIT », règle 1 du service) : **Ko a décidé (1 e) que l'approbation EFFACE les lignes de MFA** du compte anonymisé. Le double expose `deleteMany` sur les CINQ modèles de la MFA, et SEULEMENT eux ; l'assertion devient « aucun `delete` hors des cinq modèles NOMMÉS de la MFA » ; un cas neuf exige les cinq effacements par compte, dans la transaction, avant la ligne de journal.
