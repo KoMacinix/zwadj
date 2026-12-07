@@ -76,6 +76,31 @@ ABANDON si un seul bras manque son verdict (D286). Aucune valeur n'est imprimée
                   EU LIEU (empreinte épinglée, 24 jetons comptés par une autre expression).
                   Absent (clone, autre poste) ⇒ bras NON REJOUÉ, dit en tête et au bilan ; les
                   bras construits se rejouent partout.
+  contextes       (D373, R-2) une pièce FICTIVE, en mémoire, porte DEUX fois la même valeur
+                  (`pnpm-workspace.yaml`, que cet outil et chaque harnais portent hors preuves) :
+                  `contextes_de()` — la fonction de l'audit, pas une copie — rend 2 lignes,
+                  identiques au numéro de ligne près, pour UNE recherche lancée (comptée par
+                  RECHERCHES_LANCEES, à l'endroit même de l'appel, jamais supposée), et la
+                  valeur rend ≥ 1 fichier suivi hors preuves (la recherche a bien EU LIEU : un
+                  cache qui ne chercherait plus rien rendrait 0 partout, et rien d'autre ne le
+                  verrait). Le cache est vidé avant et après le bras : l'audit part à froid.
+
+LE CACHE DES RECHERCHES (D373). `contextes_de()` dit, pour chaque alerte, combien de fichiers
+suivis HORS preuves portent déjà sa valeur (`git grep -l -F`). Une recherche par OCCURRENCE
+coûtait : 11 013 recherches dans la sortie de D371 (b), environ +400 par lot, sur un arbre qui
+grossit aussi — l'audit (a) de D372 a duré environ 1 h 38 (entrée du backlog du 06/12/2026).
+La réponse ne dépend que de la valeur et de l'arbre : elle est gardée en mémoire, valeur →
+fichiers, pour UNE exécution. Sortie identique par construction tant que l'arbre ne bouge pas
+pendant l'audit, ce que D270 exige déjà (le cache en fait un instantané). Preuve : l'ancienne
+version et la version au cache seul, sur le même arbre figé, rendent les mêmes octets, sceau
+compris (`docs/preuves/D373/r1/`).
+ÉCARTÉES, et pourquoi (D286, entrée du backlog ; R-4 de la consigne du rang 75) :
+  · charger en mémoire tous les fichiers suivis (`git ls-files`, puis recherche d'octets) : il
+    faudrait reproduire `git grep` sur les binaires, la casse, les attributs, les fichiers suivis
+    absents du disque et l'encodage des valeurs remplacées par U+FFFD — beaucoup d'écarts
+    possibles pour un gain marginal sur le cache ;
+  · `':(exclude)docs/preuves'` dans la recherche : équivalent sur le papier (ces chemins sont
+    filtrés ensuite), mais c'est un second changement de sens, à prouver séparément s'il est voulu.
 
 SORTIE : calibration ; exclusions ; fichiers audités avec leurs marques ; bilan — fichiers et
 octets PARCOURUS, AUDITÉS, EXCLUS, alertes et attendu (D290), ventilation PAR MOTIF et motifs
@@ -288,6 +313,22 @@ def calibrer(cas_reel: str) -> tuple:
          f"jeton ajouté (a) à une sortie épinglée, (b) après / (c) avant un sceau, (d) dans une pièce nommée comme"
          f" une sortie d'audit : vu {vus} sur {len(cas)} (attendu {len(cas)}), un de plus chaque fois")
 
+    # contextes — D373 : la même valeur deux fois, UNE recherche, et la recherche a bien eu lieu
+    valeur = "pnpm-workspace.yaml"
+    _RECHERCHES.clear()
+    lancees = RECHERCHES_LANCEES[0]
+    ctx = contextes_de(f"{ICI_CALIBRATION}/contextes.txt", "\n".join(["access_" + "tok" + "en = " + valeur] * 2),
+                       "jeton", MOTIFS["jeton"])
+    lancees = RECHERCHES_LANCEES[0] - lancees
+    _RECHERCHES.clear()
+    # le nombre se LIT dans ce que l'audit imprime, jamais dans le cache : c'est la ligne qu'on croit
+    lus = [int(n) for c in ctx for n in re.findall(r"presente dans (\d+) fichier", c)]
+    fichiers = min(lus) if len(lus) == len(ctx) and lus else 0
+    formes = len({re.sub(r":\d+ : ", ": ", c) for c in ctx})
+    bras("contextes", len(ctx) == 2 and formes == 1 and lancees == 1 and fichiers >= 1,
+         f"même valeur deux fois dans une pièce fictive : lignes {len(ctx)} (attendu 2), formes hors numéro {formes}"
+         f" (attendu 1) · recherches lancées {lancees} (attendu 1) · fichiers suivis hors preuves {fichiers} (attendu ≥ 1)")
+
     # cas réel — hors dépôt : il doit d'abord avoir EU LIEU
     if not os.path.isfile(cas_reel):
         etat = f"NON REJOUÉ — {cas_reel} absent (hors dépôt) ; les bras construits font foi"
@@ -309,6 +350,19 @@ def calibrer(cas_reel: str) -> tuple:
     return lignes, manques, "rejoué" if ok else "MANQUÉ"
 
 
+_RECHERCHES = {}  # valeur → fichiers suivis hors preuves qui la portent, pour UNE exécution (D373)
+RECHERCHES_LANCEES = [0]  # recherches `git grep` réellement lancées : ce que le bras « contextes » compte
+
+
+def suivis_hors_preuves(valeur: str) -> list:
+    """Les fichiers suivis hors `docs/preuves/` qui portent la valeur — cherchés UNE fois par valeur (D373)."""
+    if valeur not in _RECHERCHES:
+        RECHERCHES_LANCEES[0] += 1
+        r = subprocess.run(["git", "grep", "-l", "-F", "--", valeur], capture_output=True, text=True, encoding="utf-8")
+        _RECHERCHES[valeur] = [x for x in r.stdout.splitlines() if not x.startswith("docs/preuves/")]
+    return _RECHERCHES[valeur]
+
+
 def contextes_de(chemin: str, texte: str, cle: str, motif: str) -> list:
     """Même lecture que D293 : valeur masquée, et combien de fichiers suivis hors preuves la portent déjà."""
     sortie = []
@@ -322,8 +376,7 @@ def contextes_de(chemin: str, texte: str, cle: str, motif: str) -> list:
             masque = ligne[:debut] + f"<{len(valeur)} car. masques>" + ligne[debut + len(valeur):]
             suivis = "valeur trop courte pour une recherche"
             if len(valeur) >= 3:
-                r = subprocess.run(["git", "grep", "-l", "-F", "--", valeur], capture_output=True, text=True, encoding="utf-8")
-                hors = [x for x in r.stdout.splitlines() if not x.startswith("docs/preuves/")]
+                hors = suivis_hors_preuves(valeur)
                 suivis = f"valeur deja presente dans {len(hors)} fichier(s) suivi(s) hors preuves"
             sortie.append(f"  [{cle}] {chemin}:{no} : {masque.strip()[:200]}\n      -> {suivis}")
     return sortie
