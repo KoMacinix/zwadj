@@ -175,3 +175,128 @@ docs/preuves/D372/tri-audit-d372a.txt
 
 - `jouer-rouges.py` et `lire-rouges.py` : COPIES de ceux de D370 (pièces, jamais promues en instrument, D291) ; seules les listes de fichiers et l'étiquette du lot changent dans le premier, seule la phrase d'en-tête dans le second.
 - `verser.py` : COPIE de celui de D370, logique inchangée (masque les jetons puis le nom d'utilisateur du poste ; le brut reste hors dépôt).
+
+**Extension 3** (07/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre : **les harnais EXISTANTS désignés et rejoués**, **les pièces des campagnes, des portes, des mesures et des corrections de tests**, **l'audit de secrets « b » avec son tri** (consigne, § 3 : l'audit AVANT de commiter les pièces), et **une entrée du backlog écrite par une AUTRE session**. Conditions du § C : la désignation a eu lieu, les mesures aussi.
+
+**(a) Les harnais existants**, désignés par `docs/preuves/D355/neutralisation/lancer-touchees.py cb1ddb223cf0be997e8d2deed841c9226314a22d … --liste` (53 fichiers modifiés depuis `cb1ddb2` → 5 campagnes sur 87, `neutralize-r74.py` compris ; **exactement la prédiction de la règle des portes**, § 4.3, plus `r29` qu'elle n'avait pas nommée : elle lit `e2e/playwright.config.ts`, où le lot ajoute la valeur d'essai de la clé MFA), déclarés par leur chemin complet dès leur désignation (règle de Ko, rang 62, 1 b), chacun rejoué EN ENTIER :
+
+```
+neutralisation/neutralize-adm1.py
+neutralisation/neutralize-adm2.py
+neutralisation/neutralize-r29.py
+neutralisation/neutralize-r58.py
+```
+
+- `neutralize-adm2.py --int --e2e` (84 sur 84) et `neutralize-r29.py` (15 sur 15) : **joués, non modifiés**.
+- `neutralize-adm1.py` et `neutralize-r58.py` : **MODIFIÉS — un REPORT**. Joués une première fois, tous deux se sont ARRÊTÉS AU DÉPART (code 2, « ARBRE NON CONFORME AU DÉPART », aucune cible jouée) : une ancre périmée par un changement VOULU du lot. `neutralisation/verifier-mutations.py` en a trouvé UNE par harnais (adm1 : 71 posées sur 72, F-10 non posée ; r58 : 105 sur 106, V-3), et la confrontation des titres attendus aux tests (`construction/titres.py`, calibré sur `cb1ddb2`) deux titres absents sur 18 pour adm1, aucun sur 3 pour r58. **MÊME DÉFAUT, ancre et titre reportés** (patron de D369, extension 6 ; module : `construction/reporter-adm1-r58.py`) : adm1 F-10 — la ligne `ALREADY_ADMIN` délivre maintenant un code d'inscription (R-5), le titre unitaire suit le test renommé ; adm1 F-6 — le titre unitaire suit le test renommé ; r58 V-3 — `PROD_REQUIRED_EXPLICIT` ne finit plus par le secret du PIN (la clé MFA le suit, R-1). Après le report : 72 sur 72 et 106 sur 106 posées ; rejoués EN ENTIER : `adm1 --int` **72 sur 72**, `r58 --int` **106 sur 106**, 0 muette, 0 non mesurée.
+
+**(b) Les pièces** (`docs/preuves/D372/`, exemptées du compteur par D292), versées MASQUÉES :
+
+```
+docs/preuves/D372/neutralisation/campagne-r74.txt
+docs/preuves/D372/neutralisation/decouverte-r74.txt
+docs/preuves/D372/neutralisation/decouverte-r74-bis.txt
+docs/preuves/D372/neutralisation/designation.txt
+docs/preuves/D372/neutralisation/empreintes-harnais-avant.txt
+docs/preuves/D372/neutralisation/empreintes-harnais-apres.txt
+docs/preuves/D372/neutralisation/empreintes-harnais-reprise-avant.txt
+docs/preuves/D372/neutralisation/empreintes-harnais-reprise-apres.txt
+docs/preuves/D372/neutralisation/bilan-touchees.txt
+docs/preuves/D372/neutralisation/adm1-int.txt
+docs/preuves/D372/neutralisation/adm1-int-reprise.txt
+docs/preuves/D372/neutralisation/adm2-int-e2e.txt
+docs/preuves/D372/neutralisation/r29.txt
+docs/preuves/D372/neutralisation/r58-int.txt
+docs/preuves/D372/neutralisation/r58-int-reprise.txt
+docs/preuves/D372/neutralisation/verifier-mutations-avant-report.txt
+docs/preuves/D372/neutralisation/verifier-mutations-apres-report.txt
+docs/preuves/D372/neutralisation/r74-journaux/A-1-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/A-2-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/A-3-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/C-1-codes.log
+docs/preuves/D372/neutralisation/r74-journaux/D-1-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/E-1-coffre.log
+docs/preuves/D372/neutralisation/r74-journaux/E-1-env.log
+docs/preuves/D372/neutralisation/r74-journaux/E-2-env.log
+docs/preuves/D372/neutralisation/r74-journaux/E-3-env.log
+docs/preuves/D372/neutralisation/r74-journaux/E-4-env.log
+docs/preuves/D372/neutralisation/r74-journaux/L-1-effacement.log
+docs/preuves/D372/neutralisation/r74-journaux/L-1-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/P-1-essais.log
+docs/preuves/D372/neutralisation/r74-journaux/P-1-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/P-2-essais.log
+docs/preuves/D372/neutralisation/r74-journaux/P-2-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/P-3-essais.log
+docs/preuves/D372/neutralisation/r74-journaux/P-3-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/R-1-int-reset.log
+docs/preuves/D372/neutralisation/r74-journaux/R-2-int-promotion.log
+docs/preuves/D372/neutralisation/r74-journaux/R-3-int-reset.log
+docs/preuves/D372/neutralisation/r74-journaux/R-3-reset.log
+docs/preuves/D372/neutralisation/r74-journaux/R-4-int-promotion.log
+docs/preuves/D372/neutralisation/r74-journaux/R-4-promotion.log
+docs/preuves/D372/neutralisation/r74-journaux/S-1-source.log
+docs/preuves/D372/neutralisation/r74-journaux/S-2-source.log
+docs/preuves/D372/neutralisation/r74-journaux/S-3-source.log
+docs/preuves/D372/neutralisation/r74-journaux/S-4-source.log
+docs/preuves/D372/neutralisation/r74-journaux/T-1-totp.log
+docs/preuves/D372/neutralisation/r74-journaux/T-2-totp.log
+docs/preuves/D372/neutralisation/r74-journaux/T-3-totp.log
+docs/preuves/D372/neutralisation/r74-journaux/T-4-totp.log
+docs/preuves/D372/neutralisation/r74-journaux/T-5-totp.log
+docs/preuves/D372/neutralisation/r74-journaux/T-6-totp.log
+docs/preuves/D372/neutralisation/r74-journaux/V-1-coffre.log
+docs/preuves/D372/neutralisation/r74-journaux/V-2-coffre.log
+docs/preuves/D372/neutralisation/r74-journaux/V-3-verif.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-codes.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-coffre.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-effacement.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-env.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-essais.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-int-mfa.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-int-promotion.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-int-reset.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-promotion.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-reset.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-source.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-totp.log
+docs/preuves/D372/neutralisation/r74-journaux/prevol-verif.log
+docs/preuves/D372/neutralisation/construction/assembler.py
+docs/preuves/D372/neutralisation/construction/cibles.py
+docs/preuves/D372/neutralisation/construction/doc.txt
+docs/preuves/D372/neutralisation/construction/perim.txt
+docs/preuves/D372/neutralisation/construction/titres.py
+docs/preuves/D372/neutralisation/construction/jouer-campagnes.sh
+docs/preuves/D372/neutralisation/construction/reporter-adm1-r58.py
+docs/preuves/D372/portes/FIN
+docs/preuves/D372/portes/_index.txt
+docs/preuves/D372/portes/build.txt
+docs/preuves/D372/portes/etat-machine-pendant.txt
+docs/preuves/D372/portes/lint.txt
+docs/preuves/D372/portes/test-e2e.txt
+docs/preuves/D372/portes/test-int.txt
+docs/preuves/D372/portes/test.txt
+docs/preuves/D372/portes/typecheck.txt
+docs/preuves/D372/portes/test-e2e-passe-2.txt
+docs/preuves/D372/portes/test-e2e-passe-2-etat.txt
+docs/preuves/D372/rouges/apres-api.txt
+docs/preuves/D372/rouges/apres-int.txt
+docs/preuves/D372/rouges/apres-existants-int.txt
+docs/preuves/D372/rejeu/avant-api.txt
+docs/preuves/D372/rejeu/avant-int.txt
+docs/preuves/D372/outils/chercher-codes.py
+docs/preuves/D372/outils/masquer-codes.py
+docs/preuves/D372/outils/controle-fin-de-lot.py
+docs/preuves/D372/outils/passe-d277.py
+docs/preuves/D372/outils/classer-d277.py
+docs/preuves/D372/mesures/derive-prisma.txt
+docs/preuves/D372/corrections-tests-apres-rouges.txt
+docs/preuves/D372/audit-secrets-d372b.txt
+docs/preuves/D372/tri-audit-d372b.txt
+```
+
+- **Le masquage des codes** (consigne, § 3 et R-1) : `verser.py` (copie de D370) ne masque que les jetons de 43 caractères et le nom d'utilisateur ; or les journaux de la campagne r74 CITENT des codes d'inscription tirés sur la base jetable et des codes TOTP (dont les vecteurs de la RFC 6238). `outils/chercher-codes.py` (calibré sur ses deux bras à chaque lancement) les cherche dans les BRUTS ; `outils/masquer-codes.py` les remplace dans une copie, qui passe ENSUITE par `verser.py`. Sept bruts concernés (la campagne, la découverte, cinq journaux), tous les autres à 0. ⚠ Le chercheur a été corrigé DEUX fois avant tout versement, chaque fois par la confrontation à la sortie brute (D275, D295) : un code cité `expected '…'` lui échappait ; puis, élargi sans borne, il comptait 2 404 « codes » dans le journal e2e — des compteurs de limite de débit — et il est borné aux citations d'une assertion.
+- **Les journaux de la campagne r74** : 50 sur les 52 de `.neutralisation-journaux/r74/`. `T-4-int-mfa.log` et `C-1-int-mfa.log` NE SONT PAS versés : ils datent de la découverte (22:33 et 22:34) et la campagne finale (22:38 → 22:43) ne mesure T-4 et C-1 que par `[totp]` et `[codes]` — ce ne sont pas ses pièces.
+- **Les portes** : la passe `passe-secteur.sh` sur `4e31166` (six portes à 0, 0 échantillon sur batterie sur 40) et la seconde passe e2e seule sur le même arbre (code 0). **`rouges/apres-*.txt`** : les commandes des rouges rejouées contre le CODE, avant les corrections de tests ; **`rejeu/avant-*.txt`** : le rejeu des tests corrigés contre le code d'avant (`corrections-tests-apres-rouges.txt`).
+- **`outils/controle-fin-de-lot.py`, `outils/passe-d277.py`, `outils/classer-d277.py`** : copies des outils de D370 (pièces, D291), adaptées au lot ; le rapport dit lesquels existent.
+
+**(c) `ZWADJ_BACKLOG.md` reçoit une entrée qu'une AUTRE session a écrite** pendant ce lot (session de diagnostic, lecture seule de ce dépôt hors cette écriture) : « Report du 06/12/2026 — l'audit de secrets, constaté pendant le rang 74 (D372) » (onze lignes : `audit-secrets.py` lance un `git grep` par alerte ; la correction proposée est une mémoire en processus). **Elle n'est pas de cette session** ; elle est gardée telle quelle et commitée avec les écritures d'autorité, et ce lot la déclare.
