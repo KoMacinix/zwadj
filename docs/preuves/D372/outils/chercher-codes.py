@@ -16,7 +16,8 @@ MOTIFS = {
     "secours": re.compile(r"(?<![A-Za-z0-9-])" + C + "{5}-" + C + r"{5}(?![A-Za-z0-9-])"),
     "inscription": re.compile(r"(?<![A-Za-z0-9-])" + C + "{4}-" + C + "{4}-" + C + r"{4}(?![A-Za-z0-9-])"),
     "cle-base64": re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{43}=(?![A-Za-z0-9+/=])"),
-    "totp-nomme": re.compile(r"(?i)(code|totp|otp|saisie)[^0-9\n]{0,12}(?<![0-9])[0-9]{6}(?![0-9])"),
+    # sans point entre le mot et les chiffres : « …-apres-code.txt   102347 o » (un NOM DE FICHIER et sa TAILLE, dans une sortie d'audit) était lu comme un code — vu au contrôle de fin de lot, D298
+    "totp-nomme": re.compile(r"(?i)(code|totp|otp|saisie)[^0-9\n.]{0,12}(?<![0-9])[0-9]{6}(?![0-9])"),
     # borné aux citations d'une ASSERTION : sans cette borne, 2 404 « codes » dans le journal e2e — des compteurs `x-ratelimit-remaining`, des prix, une `content-length` (vu, D295 : un compte
     # invraisemblablement haut se confronte à la sortie brute avant d'être cru).
     "totp-cite": re.compile(r"(?i)(?:expected|to be|tobe\(|equal\(?|received:|expected:)\s*\[?\s*['\"](?:[0-9]{8}|[0-9]{6})(?=['\"])"),  # huit chiffres : les vecteurs de la RFC 6238
@@ -34,7 +35,7 @@ def compter(texte):
 
 # calibration : bras positifs (chaque motif présent une fois) et bras négatif (formes voisines qui ne sont PAS un code, gabarits compris)
 pos = "x " + "AB3CD" + "-" + "EF4GH" + " y " + "JK5M" + "-" + "NP6Q" + "-" + "RS7T" + " z " + ("Q" * 43) + "=" + " code: " + "48" + "3921" + " expected '" + "71" + "5523" + "'"
-neg = "ab3cd-ef4gh 0O1I-L0O1-I0O1 " + ("Q" * 42) + "= " + "durée 123456 ms 2026-12-06T22:47:48 " + '"x-ratelimit-remaining":"' + "999" + '999" ' + "X" * 5 + "-" + "X" * 5 + " " + "XXXX-XXXX-XXXX"
+neg = "ab3cd-ef4gh 0O1I-L0O1-I0O1 " + ("Q" * 42) + "= " + "durée 123456 ms 2026-12-06T22:47:48 " + '"x-ratelimit-remaining":"' + "999" + '999" ' + "suite-apres-code.txt   " + "102" + "347 o " + "X" * 5 + "-" + "X" * 5 + " " + "XXXX-XXXX-XXXX"
 cp, cn = compter(pos), compter(neg)
 manques = [k for k in MOTIFS if cp[k] != 1] + [k for k in MOTIFS if cn[k] != 0]
 # un bras de plus : le code à HUIT chiffres cité par une assertion, et sa forme voisine (neuf chiffres) qui n'en est pas un
