@@ -34,7 +34,10 @@ PO=$(premier_touchant docs/preuves/D373/portes/passe-1.txt)
 ok "$([ $(pos $LA) -lt $(pos $MD) ] && echo oui || echo non)" "oui" "lecture adverse (${LA:0:7}) avant le premier .md d'autorité (${MD:0:7})"
 ok "$([ $(pos $RG) -lt $(pos $ROUGE) ] && echo oui || echo non)" "oui" "règle des portes (${RG:0:7}) avant la première pièce de mesure (${ROUGE:0:7})"
 ok "$(git show --name-only --format= $MD | tr '\n' ' ' | sed 's/ $//')" "ZWADJ_CONTINUITE.md" "la première écriture d'autorité est SEULE"
-ok "$(git show $MD | grep -c 'ARBITRÉ PAR KO — LE RANG 75')" "1" "elle porte l'arbitrage du rang 75"
+# Première passe : `grep -c 'ARBITRÉ PAR KO — LE RANG 75'` rendait 2 — la ligne annotée qui NOMME le bloc comptait aussi (défaut
+# de l'extracteur, D275 ; écrit dans la sortie). On compte les lignes AJOUTÉES qui OUVRENT le bloc.
+ok "$(git show $MD | grep -c '^+⛔ \*\*ARBITRÉ PAR KO — LE RANG 75 (D373)\*\*')" "1" "elle porte l'arbitrage du rang 75 (lignes ajoutées qui ouvrent le bloc)"
+ok "$(git show $(git rev-parse $MD~1) | grep -c '^+⛔ \*\*ARBITRÉ PAR KO — LE RANG 75 (D373)\*\*')" "0" "calibration, bras négatif : le commit d'avant ne l'ouvre pas"
 ok "$([ $(pos $ROUGE) -lt $(pos $CODE) ] && echo oui || echo non)" "oui" "les pièces du rouge (${ROUGE:0:7}) AVANT le code (${CODE:0:7}), D334"
 ok "$([ $(pos $AA) -le $(pos $ROUGE) ] && echo oui || echo non)" "oui" "l'audit (a) (${AA:0:7}) commité avec ou avant les pièces qu'il couvre"
 ok "$([ $(pos $AB) -le $(pos $PO) ] && echo oui || echo non)" "oui" "l'audit (b) (${AB:0:7}) commité avec ou avant les pièces d'après le code (${PO:0:7})"
