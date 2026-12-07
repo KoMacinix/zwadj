@@ -1,0 +1,157 @@
+# D374 — rang 76 — table d'ouverture
+
+Lot : **MFA-2, la connexion à deux temps d'un administrateur (drapeau FERMÉ)** — le défi ; `POST /auth/login` en union ; `POST /auth/mfa/verify` ; `mfa_verified_at` copié à chaque rotation ; `refresh()` et `graceResult` qui refusent une ligne d'administrateur sans preuve ; la claim, qui porte la version du facteur ET sa date d'inscription (LA-1 (b), D373) ; `RolesGuard` qui les compare ; les types et le client d'API. Aucun écran (MFA-4). Cadrage : `docs/preuves/D371/cadrage.md` (§ 1.2, § 2.1-2.3, § 4, § 5, § 6.2, § 9).
+
+## A. Le départ
+
+- **SHA de départ** : `31c8c3d08ef43e9d87716ecfb711e57960ec1800` (clôture de D373). `HEAD` = `origin/main` après `git fetch` (les deux sur ce SHA), arbre propre (`git status --porcelain` : 0 ligne), 0 stash, branche `main`.
+- **Numéro** : D374, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (dernière ligne `^| D[0-9]+ |` : D373).
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 75 CLOS SUR LE CODE (D373) ; compteur POUR MÉMOIRE CINQUANTE-TROIS ; « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat MFA-2) ; LA-1 répondue (b) ; `origin/main` = `31c8c3d` ; aucun écart.
+- **Poste à l'ouverture** (07/12/2026) : sur secteur (`Win32_Battery.BatteryStatus` = 2, `PowerOnline` vrai), RAM libre 6 218 Mo, `chrome` 0, `headless_shell` 0, `zwadj-db` « Up 8 days », Node 22.23.5, pnpm 10.34.4.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 76 = MFA-2 tel que le cadrage § 6.2 le délimite, lot de code, il compte (D283) : CINQUANTE-TROIS → CINQUANTE-QUATRE ; **1 b** — S-441 à S-448 (D373) ratifiées ; **1 c** — drapeau fermé, rien de visible ; **R-1 à R-7**.
+- **Aucune migration** : les cinq tables et `refresh_tokens.mfa_verified_at` existent depuis D372 (`apps/api/prisma/migrations/20261206120000_admin_mfa/migration.sql`, lue). Une migration nécessaire ⇒ ARRÊT (R-5).
+- **Contrats** : ceux du cadrage § 5 et RIEN de plus (R-5) — la réponse du login devient une union, `POST /auth/mfa/verify` naît, la claim `mfa` s'ajoute au jeton (interne à l'API). Tout autre contrat ⇒ ARRÊT.
+- **Base de développement de Ko** : aucune lecture, aucune écriture. Aucun `.env` lu ni écrit.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt (aucun) ; une migration, un contrat hors § 5 ⇒ arrêt ; poste sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée AVANT le fichier.
+- **Ordre des commits de ce lot** (D328, D334) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (commitée AVANT toute passe), la lecture adverse, les modes de défaillance ; (3) les tests ; (4) les pièces des rouges contre `31c8c3d`, **AVANT le code**, avec l'audit de secrets (a) et son tri ; (5) le code ; (6) le harnais `neutralize-r76.py` ; (7) les pièces de la campagne, des campagnes touchées, des mesures et des portes, **l'audit (b) AVANT de les commiter** ; (8) la première écriture d'autorité, SEULE : l'arbitrage de Ko ; (9) les écritures de clôture, la passe D277, le contrôle de fin de lot. Toute extension de cette table : un commit propre, AVANT le fichier qu'elle couvre. Une commande qui commite s'enchaîne par `&&`, jamais par `;`.
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le code de production — l'API** :
+
+```
+apps/api/src/auth/auth.service.ts
+apps/api/src/auth/auth.controller.ts
+apps/api/src/auth/auth.module.ts
+apps/api/src/auth/auth.types.ts
+apps/api/src/auth/auth.throttle.ts
+apps/api/src/auth/jwt-auth.guard.ts
+apps/api/src/auth/roles.guard.ts
+apps/api/src/auth/admin-access.ts
+apps/api/src/auth/admin-account.prisma.ts
+apps/api/src/auth/admin-mfa-login.service.ts
+apps/api/src/config/env.ts
+apps/api/src/mfa/mfa-store.types.ts
+apps/api/src/mfa/admin-mfa-store.prisma.ts
+apps/api/src/mfa/mfa-session.ts
+apps/api/src/mfa/admin-mfa-challenges.prisma.ts
+```
+
+- `admin-mfa-login.service.ts` (neuf) : le service Nest qui câble les ports de la MFA pour `AuthService` (un seul paramètre de plus à son constructeur) ; `mfa-session.ts` (neuf) : le module PUR des décisions de la session d'un administrateur (le défi au login, la vérification, le verdict du renouvellement) ; `admin-mfa-challenges.prisma.ts` (neuf) : l'adaptateur des défis. `env.ts` : la constante `ADMIN_MFA_ENFORCEMENT_AVAILABLE` **reste `false`** (R-1) ; seule s'y ajoute la lecture des clés (le nom de la variable reste lu à UN endroit).
+
+**Le code de production — les types, le client d'API, les deux consommateurs du login** :
+
+```
+packages/types/src/auth.ts
+packages/api-client/src/auth-client.ts
+packages/api-client/src/index.ts
+apps/pro/src/auth/auth-context.tsx
+apps/client/src/lib/auth/auth-context.tsx
+```
+
+- Les deux `auth-context` ne gagnent qu'un refus : un défi reçu n'ouvre aucune session (aucun écran, MFA-4).
+
+**Les tests — neufs** :
+
+```
+apps/api/src/mfa/mfa-session.spec.ts
+apps/api/src/auth/admin-access-mfa.spec.ts
+apps/api/test/int/admin-mfa-login.int-spec.ts
+apps/pro/src/auth/auth-context-mfa.test.tsx
+apps/client/src/lib/auth/auth-context-mfa.test.tsx
+```
+
+**Les tests — existants, modifiés (déclarés)** :
+
+```
+apps/api/src/mfa/mfa-verifier.spec.ts
+apps/api/src/mfa/mfa-source-guard.spec.ts
+apps/api/src/auth/admin-routes-source-guard.spec.ts
+apps/api/src/auth/roles.guard.spec.ts
+apps/api/src/auth/auth.service.spec.ts
+apps/api/src/auth/google-auth.spec.ts
+apps/api/src/auth/jwt-auth.guard.spec.ts
+apps/api/test/int/helpers.ts
+apps/api/test/int/setup-env.ts
+packages/api-client/src/auth-client.test.ts
+```
+
+- Les gardes de SOURCE de D370 et D372 écrivent des interdits PROPRES À MFA-1 (« aucune route », « deux colonnes », « trois importeurs ») que MFA-2 change par construction : chaque changement est nommé dans la section D374.
+- Les constructions directes de `AuthService` et de `RolesGuard` dans les specs unitaires gagnent leur paramètre neuf (mécanique) ; `mfa-verifier.spec.ts` : la réservation porte un champ de plus (`enrolledAtMs`).
+- `helpers.ts` : l'option `adminMfaEnforced` de `createTestApp` (R-1 : le drapeau levé par l'option de test, jamais par l'environnement). `setup-env.ts` : le levier de limite de la route neuve (D128).
+- ⚠ **Les intégrations et l'e2e EXISTANTES ne sont PAS modifiées** (R-3) — `helpers.ts` et `setup-env.ts` sont leurs aides, modifiées sans changer leur comportement par défaut.
+
+**Le harnais** :
+
+```
+neutralisation/neutralize-r76.py
+```
+
+**Les pièces d'ouverture** :
+
+```
+docs/preuves/D374/table-ouverture.md
+docs/preuves/D374/consigne.md
+docs/preuves/D374/regle-portes.md
+docs/preuves/D374/lecture-adverse/lecture-adverse.md
+docs/preuves/D374/modes-de-defaillance.md
+```
+
+**Les rouges contre `31c8c3d`** (D334, 5) :
+
+```
+docs/preuves/D374/rouges/jouer-rouges.py
+docs/preuves/D374/rouges/lire-rouges.py
+docs/preuves/D374/rouges/avant-api.txt
+docs/preuves/D374/rouges/avant-int.txt
+docs/preuves/D374/rouges/avant-clients.txt
+docs/preuves/D374/rouges/lecture-lire-rouges.txt
+docs/preuves/D374/rouges/lecture-des-rouges.md
+```
+
+**Les audits de secrets (D298)** :
+
+```
+docs/preuves/D374/audit-secrets-d374a.txt
+docs/preuves/D374/tri-audit-d374a.txt
+docs/preuves/D374/audit-secrets-d374b.txt
+docs/preuves/D374/tri-audit-d374b.txt
+```
+
+**Les mesures** (R-4 : la relecture du garde est UNE requête ; R-5 : les consommateurs du login drapeau fermé, cadrage M31 ; R-6 : la couverture des `.py` par l'outil des campagnes touchées) :
+
+```
+docs/preuves/D374/mesures/requetes-garde.txt
+docs/preuves/D374/mesures/consommateurs-login.txt
+docs/preuves/D374/neutralisation/campagne-r76.txt
+docs/preuves/D374/neutralisation/touchees.txt
+docs/preuves/D374/neutralisation/couverture-py.txt
+```
+
+- Les journaux des campagnes (`.neutralisation-journaux/`) : **CONDITIONNELS**, chemins complets déclarés par extension s'ils sont versés.
+
+**Les portes** :
+
+```
+docs/preuves/D374/portes/passe-1.txt
+docs/preuves/D374/portes/e2e-passe-2.txt
+```
+
+- Les journaux de chaque porte produits par `passe-secteur.sh` : déclarés par extension, chemins complets, dès qu'ils existent.
+
+**Les écritures d'autorité et la clôture** :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+docs/preuves/D374/scenarios-ko.md
+docs/preuves/D374/passe-d277.txt
+docs/preuves/D374/controle-fin-de-lot.txt
+docs/preuves/D374/outils/controle-fin-de-lot.sh
+```
+
+## C. Extensions
+
+*(aucune à l'ouverture)*
