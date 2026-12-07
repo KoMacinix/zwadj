@@ -54,6 +54,9 @@ const ADMIN_AUTORISE: Record<string, string> = {
   "account/account-deletion.service.ts": "le rôle de l'ACTEUR écrit dans la ligne de journal (`deletionDecisionEntry`) — une valeur, pas une condition d'accès",
   "common/admin-audit.ts": "les lignes de journal des actions ADMIN : le rôle de l'acteur est une valeur écrite",
   "admin/first-admin.ts": "le script de promotion : il LIT la base et écrit le rôle, il n'ouvre aucune route",
+  // Rang 74 (D372, MFA-1) — deux fichiers de la MFA nomment ADMIN SANS ouvrir aucune route (aucune route en MFA-1) :
+  "mfa/mfa-audit.ts": "les lignes de journal de la MFA : le rôle de l'acteur est une valeur écrite (patron de common/admin-audit.ts)",
+  "mfa/admin-mfa-reset.ts": "le script de remise à zéro refuse un compte qui n'est pas ADMIN (LA-8) : il LIT la base, il n'ouvre aucune route",
   "account/account-emails.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)",
   "auth/auth-emails.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)",
   "auth/auth.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)"

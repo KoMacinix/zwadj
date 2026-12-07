@@ -1,0 +1,624 @@
+# D360 — pièce « rouges api » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 18 occurrence(s) remplacée(s) sur 624 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 53955 octets, sha256 cc22a87bbbfb650c65ab58fde273c7e1b5a831e55379df5836a24fd79be2553f.
+⛔ PIÈCE MASQUÉE — rouges api. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 53211 octets, sha256 b41ddb088c932872f5a68fa97560a43131682754c167330ce236229af2aadcca. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — avant — famille « api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/mfa/totp.spec.ts src/mfa/mfa-vault.spec.ts src/mfa/mfa-codes.spec.ts src/mfa/mfa-attempts.spec.ts src/mfa/mfa-audit.spec.ts src/mfa/mfa-verifier.spec.ts src/mfa/admin-mfa-reset.spec.ts src/mfa/mfa-source-guard.spec.ts src/config/env.spec.ts src/admin/first-admin.spec.ts src/account/account-deletion.service.spec.ts src/staff/staff-source-guards.spec.ts src/auth/admin-routes-source-guard.spec.ts
+# code de sortie : 1 ; durée : 4 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   1f0b14cbb8800e6d92aaf36a164b30bd0e9a20b60f5a1030151aa26cd17957b8  apps/api/src/account/account-deletion.service.spec.ts
+#   0e3e2d1a8fc53fa3c09445be580d8e939f26faed02c14ab21f8488ba949d490a  apps/api/src/admin/first-admin.spec.ts
+#   fd3a13bef1419512f7a21d5c879f3b8f884ca722ca2efe3dd0be4c88b8297ed5  apps/api/src/auth/admin-routes-source-guard.spec.ts
+#   ab0e9dbeffa54281c0f94956971bc32836a9e3a0d576a80fef71ea9b1f5effc0  apps/api/src/config/env.spec.ts
+#   8b8ae8e6c47757e191f75a3451ba38a3c642326ad6687e0c8c8c8c89ce9c381d  apps/api/src/mfa/admin-mfa-reset.spec.ts
+#   c8f784818575fe7c3b24f9d93f1a46d7207025e380b6c5d70c43afad742ba953  apps/api/src/mfa/mfa-attempts.spec.ts
+#   4a749534277ef7c4790b062594c4f3ca727c9bb9266ce0261dd0565449b53efe  apps/api/src/mfa/mfa-audit.spec.ts
+#   1deb944215c74a6c40a5f759714d4b0d69ae14d69035b2b22f9c65885c0adf6f  apps/api/src/mfa/mfa-codes.spec.ts
+#   6ed2daf22bec1a218f5b9b9843fb78f4dbb86e82312c688cebc9c0580be5f230  apps/api/src/mfa/mfa-source-guard.spec.ts
+#   27d0c2c6668b163606b6dc178a0578aa47daedb4a970aba2b37856d901c36b47  apps/api/src/mfa/mfa-vault.spec.ts
+#   4ab4bb93c0e1a804ad63c58da0e0634c307261a154ca260e27dba8367dd045ef  apps/api/src/mfa/mfa-verifier.spec.ts
+#   792644dc8b1dc4ec4f5214856dbd139fe0923b270749c59dd26f1b2a6f2e4af0  apps/api/src/mfa/totp.spec.ts
+#   7462ad7d7799d51dd6e30e3a1c803283ff07d0cd0c036b433f9fc2f11235d198  apps/api/src/staff/staff-source-guards.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/config/env.spec.ts (39 tests | 9 failed) 83ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > accepte une config minimale et applique les défauts auth 8ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse un JWT_ACCESS_SECRET trop court (< 32) en nommant la variable 3ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse un JWT_ACCESS_TTL mal formé 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse l'absence totale de JWT_ACCESS_SECRET (l'API ne boote pas sans) 4ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > ⛔ MP-12 — ABSENT, même hors production : le boot est REFUSÉ en nommant la variable (aucun défaut : un secret par défaut serait le même chez tous) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > ⛔ trop COURT (31 caractères) : refusé en nommant la variable ; la borne réelle — 32 caractères — est ACCEPTÉE (D55 : la borne se dérive du cas réel) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > la valeur fournie est celle que la config rend (rien ne la transforme, rien ne la remplace par un défaut) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > le message du refus ne recopie PAS la valeur fournie (un secret trop court qu'on a tapé ne se retrouve pas dans un journal de démarrage) 1ms
+   × validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ ABSENTE, même hors production : le boot est REFUSÉ en nommant la variable 19ms
+     → expected [Function] to throw an error
+   × validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — 31 et 33 octets, une chaîne qui n'est pas du base64 canonique : refusés ; 32 octets : acceptés, et la config rend la valeur telle quelle 2ms
+     → 44: expected [Function] to throw an error
+   × validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — le message du refus ne recopie PAS la valeur fournie 3ms
+     → expected '' to match /MFA_ENCRYPTION_KEY/
+   × validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ABSENT ⇒ fermé ; seule la chaîne exacte « true » l'ouvrirait 4ms
+     → expected undefined to be false // Object.is equality
+   × validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'est pas codée (MFA-2) : le drapeau ne peut pas mentir 2ms
+     → expected [Function] to throw an error
+   × validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > quand l'imposition EXISTERA (paramètre de test), « true » est accepté et rendu vrai 2ms
+     → expected undefined to be true // Object.is equality
+   ✓ validateEnv (schéma Zod des variables d'environnement) > parse CORS_ORIGINS en liste et AUTH_COOKIE_SECURE en booléen 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > boote quand les quatre sont fournies (et l'imposition de la MFA existe) 1ms
+   × validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, D-7, LA-3) — AUJOURD'HUI, même tout fourni, la production REFUSE de démarrer en nommant ADMIN_MFA_ENFORCED 2ms
+     → expected [Function] to throw an error
+   × validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, S-418) — en production, ADMIN_MFA_ENFORCED est EXPLICITE et doit valoir « true » : absent ou « false », le boot est refusé 2ms
+     → expected [Function] to throw an error
+   × validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, R-1) — MFA_ENCRYPTION_KEY est EXPLICITE en production, nommée par la LISTE des variables explicites 2ms
+     → expected [Function] to throw an error
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans CLIENT_URL en nommant la variable 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans PRO_URL en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans AUTH_COOKIE_SECURE en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans GOOGLE_CLIENT_ID en nommant la variable 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse une valeur vide (une chaîne vide n'est pas « définie ») 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > liste TOUTES les manquantes d'un coup (pas une découverte au compte-gouttes) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > hors prod, les défauts dev restent intacts (aucune friction ajoutée) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > GOOGLE_CLIENT_ID hors prod : ABSENTE = toléré (undefined), l'API boote — /auth/google répondra 503 (Lot 8) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ MP-12 — STAFF_PIN_HMAC_SECRET est EXPLICITE en production : l'oublier fait REFUSER le boot par la LISTE des variables explicites (pas seulement par le schéma), en nommant la variable 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > JWT_ACCESS_SECRET : comportement inchangé (déjà requis partout, jamais de défaut) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⚠ PAYMENTS_ENABLED est EXPLICITE en production : l'oublier fait REFUSER le boot 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ ABSENT ⇒ ÉTEINT. Le seul défaut acceptable sur le chemin de l'argent 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ la chaîne "false" vaut FAUX — `Boolean("false")` vaut vrai 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ une valeur INATTENDUE n'allume pas — « oui », « yes », « on » restent éteints 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ drapeau ALLUMÉ sans clé ⇒ le boot ÉCHOUE, en nommant la variable 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ drapeau ALLUMÉ sans URL ⇒ le boot ÉCHOUE aussi 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > drapeau ÉTEINT ⇒ ni l'une ni l'autre n'est exigée (poste de dev inchangé) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ le contrôle NE DÉPEND PAS de NODE_ENV : une recette allumée sans clé est aussi cassée 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > refuse une URL Chargily qui n'en est pas une 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > délai d'attente : défaut appliqué, bornes tenues 1ms
+stdout | src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)
+[D370] fichiers de production parcourus : 158
+
+ ❯ src/mfa/mfa-source-guard.spec.ts (16 tests | 4 failed) 196ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'horloge : `new Date()` et `Date.now()` sont VUS ; une date construite depuis une valeur reçue et le type `Date` ne le sont pas 4ms
+   ✓ calibration des détecteurs (deux bras chacun) > le journal : `console.`, `logger.`, `new Logger(` sont VUS ; un identifiant qui contient le mot ne l'est pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'aléa prévisible : `Math.random()` est VU ; `randomInt(` et `randomBytes(` ne le sont pas 0ms
+   ✓ calibration des détecteurs (deux bras chacun) > Nest : un décorateur de route ou de fournisseur, et un import de `@nestjs/…`, sont VUS ; un nom qui contient « Module » ne l'est pas 0ms
+   ✓ calibration des détecteurs (deux bras chacun) > les durées SQL en dur : un littéral dans un intervalle est VU ; un paramètre ne l'est pas 0ms
+   ✓ calibration des détecteurs (deux bras chacun) > les imports : les trois formes sont lues 1ms
+   × la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide) 9ms
+     → zéro fichier parcouru ne prouve rien (D290): expected 0 to be greater than or equal to 9
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune horloge de l'API (MD-5 : le temps est celui de la base, passé en paramètre) 2ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun journal (LA-11 : un code, un secret ou une clé ne peuvent pas y passer) 1ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun `Math.random` 3ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun module, fournisseur ni route Nest (LA-12 : MFA-1 n'ouvre AUCUNE route) 1ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune durée en dur dans un intervalle SQL (un seul levier : `MFA_LIMITS`) 1ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > les modules PURS n'importent que `node:crypto`, d'autres modules purs du dossier, et les modules purs extérieurs NOMMÉS (D187) 2ms
+   × la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant 11ms
+     → expected [] to deeply equal [ 'mfa-vault.ts' ]
+   × hors du dossier : qui touche la MFA > seuls trois fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la configuration) 94ms
+     → expected [] to deeply equal [ …(3) ]
+   × hors du dossier : qui touche la MFA > le NOM de la clé n'est lu qu'à deux endroits : la configuration (src) et le script de promotion (prisma) — R-1 59ms
+     → expected [] to deeply equal [ 'config/env.ts' ]
+ ❯ src/auth/admin-routes-source-guard.spec.ts (11 tests | 1 failed) 41ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > ADMIN_VALEUR : voit le littéral et le membre de l'énumération ; ne voit ni CLIENT, ni PRO, ni un mot qui contient « ADMIN » 4ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > LECTURE_DU_COMPTE : voit le jeton du port et le verdict ; ne voit pas un nom voisin 1ms
+   ✓ D370 — calibration des détecteurs (deux bras chacun, D286) > ESSAI_CAPTURE : voit try, catch et .catch( ; ne voit pas « retry » ni un identifiant voisin 1ms
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > le parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien) 2ms
+   × D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit 20ms
+     → entrées autorisées qui ne nomment plus ADMIN :
+mfa/mfa-audit.ts
+mfa/admin-mfa-reset.ts: expected [ 'mfa/mfa-audit.ts', …(1) ] to deeply equal []
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > les deux contrôleurs ADMIN portent l'exigence au niveau de la CLASSE (la relecture lit `@Roles` : une route de plus en hérite) 2ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > seuls le module pur, le garde et la déclaration du fournisseur nomment le port ou le verdict ; l'adaptateur nomme la classe, pas le jeton 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde appelle `.read(` EXACTEMENT une fois et le verdict EXACTEMENT une fois : une seule lecture par appel 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde ne CAPTURE aucune erreur (MD-6) et ne connaît pas Prisma (D187) 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le module pur ne dépend de rien (aucun import de framework, de base ni d'horloge) 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire, bornée à deux colonnes (rôle, statut) — l'adaptateur ne rend rien d'autre 1ms
+ ❯ src/staff/staff-source-guards.spec.ts (37 tests | 1 failed) 139ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'horloge : `new Date()`, `Date.now()` et leurs voisins sont VUS ; `Date` comme type et `date.toISOString()` ne le sont pas 6ms
+   ✓ calibration des détecteurs (deux bras chacun) > les durées en dur : un littéral dans un intervalle SQL, un produit « 15 * 60_000 », une valeur dérivée (900) sont VUS ; un paramètre, une constante et un facteur de conversion ne le sont pas 4ms
+   ✓ calibration des détecteurs (deux bras chacun) > le journal : un appel à `logger.`, `console.` ou `new Logger(` est VU ; un identifiant qui contient seulement le mot ne l'est pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'aléa : `Math.random()` (et ses variantes d'espacement) est VU ; `randomBytes`, `generate()` et `random` comme simple mot ne le sont pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > le retrait des commentaires ne mange pas du code : une URL dans une chaîne reste, un commentaire de fin de ligne part 1ms
+   ✓ les sources du personnel > le détecteur a parcouru les fichiers attendus (un zéro sur zéro fichier ne prouve rien, D290) — au moins neuf sources hors specs et hors liste générée 6ms
+   ✓ les sources du personnel > ⛔ MP-41 — AUCUNE horloge côté API dans les sources du personnel : tout ce qui se décide dans le temps se décide dans la base (`now()`) 3ms
+   ✓ les sources du personnel > ⛔ MP-43 — AUCUNE durée en dur dans les sources du personnel : toutes viennent de `STAFF_LIMITS` (un levier ; changer 10 minutes en 11 se fait à UN endroit) 2ms
+   ✓ les sources du personnel > ⛔ MP-11 — le module du personnel NE JOURNALISE RIEN (ni `console`, ni `Logger`) : un journal qui ne reçoit aucun appel ne peut recevoir aucun secret (mot de passe, jeton, PIN) 2ms
+   ✓ les sources du personnel > ⛔ S-109 (D354) — AUCUN `Math.random` dans les sources du personnel : le mot de passe temporaire se tire d'un jeton cryptographique (`TokenService`) et l'aléa se PASSE en paramètre aux modules purs 1ms
+   ✓ les sources du personnel > ⛔ R-5 (D354) — le MAGASIN ne voit JAMAIS le mot de passe temporaire en clair : ni `staff-store.types.ts` ni `staff-store.prisma.ts` ne nomment `temporaryPassword` (il ne reçoit que le hachage) 1ms
+   ✓ les sources du personnel > ⛔ MP-33 — l'audit n'a que DEUX sites d'écriture dans le module, NOMMÉS : `auditLog.create` apparaît UNE fois dans l'adaptateur (les actions du personnel) et UNE fois dans le module de rotation du secret du PIN (rang 59, D357, R-2 : la ligne d'acteur `SCRIPT` que la consigne demande) ; aucune autre source du module ne touche `audit_logs` 2ms
+   ✓ les sources du personnel > ⛔ D187 — les trois modules PURS n'importent ni Nest, ni Prisma, ni le système de fichiers : un module sans dépendance se rejoue en millisecondes et se neutralise à chaque passage 3ms
+   ✓ le câblage > ⛔ S-98 — le garde du personnel est le QUATRIÈME garde global, après `ThrottlerGuard`, `JwtAuthGuard` et `RolesGuard` (l'ordre d'enregistrement EST l'ordre d'exécution, D6) 1ms
+   ✓ le câblage > l'application importe le module du personnel (leçon R1 : un contrôleur écrit mais non enregistré ne répond à rien, et les portes passent quand même) 1ms
+   ✓ le câblage > ⛔ MP-37 — `Secure` des cookies du personnel suit le levier EXISTANT `AUTH_COOKIE_SECURE`, lu par le contrôleur : ni littéral `secure = true|false`, ni second levier (aucun test d'intégration ne démarre l'application avec ce levier allumé) 2ms
+   ✓ le câblage > ⛔ R-7 (D341) / SIG-1 — le journal des requêtes masque le `Set-Cookie` de RÉPONSE, en plus de l'`Authorization` et du `Cookie` entrants (la garde qui lit la sortie réelle est `test/int/log-set-cookie.int-spec.ts`) 1ms
+   ✓ le câblage > ⛔ la liste blanche des routes EXEMPTÉES du garde est FERMÉE : `@StaffExempt()` apparaît sur exactement CINQ handlers dans tout `apps/api/src` (GET /auth/me, activer, se connecter, lire l'état, et — rang 58 — `pin-login`, la cinquième) 49ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ R-2 — le NOM du secret n'est écrit que dans `config/env.ts` (le schéma) et `staff/staff.module.ts` (le fournisseur qui le lit) : aucun service, aucun contrôleur ne lit la variable 1ms
+   × rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-11 — `createHmac` n'est appelé que dans le hacheur du PIN : un HMAC calculé ailleurs serait un second endroit où se tromper de secret 22ms
+     → expected [ 'staff/staff-pin-hasher.ts' ] to deeply equal [ 'mfa/mfa-codes.ts', …(2) ]
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-1 — l'entrée du HMAC LIE le membre : le PIN SEUL n'est JAMAIS passé à `update`, et `digest` reçoit l'identifiant (calibré : un échantillon fautif est VU, un sain ne l'est pas) 1ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ rang 59, R-2 — le module de rotation ne NOMME aucun appareil ; ⛔ rang 71 (D369, (B)) — il termine les sessions, par la raison NEUVE `PIN_SECRET_ROTATED` du type partagé, jamais par une raison existante — calibré sur deux bras 2ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ la comparaison des hachés est À TEMPS CONSTANT : `timingSafeEqual` est employé, et aucun haché n'est comparé par `===` ou `==` (calibré : un échantillon fautif est VU, un sain ne l'est pas) 2ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-11 — le MAGASIN ne voit JAMAIS le PIN en clair : ni `staff-store.types.ts` ni `staff-store.prisma.ts` ne nomment `pin` comme mot entier (ils ne connaissent que `pinHash`, `newPinHash`, `expectedPinHash`, `pin_…`) — calibré sur deux bras 2ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ D200 — `apps/api/.env.example` porte le NOM du secret du PIN, SANS valeur : une ligne `STAFF_PIN_HMAC_SECRET=` et rien après le signe égal (un fichier d'exemple est suivi, poussé et recopié par chaque poste) 1ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-10 — l'aléa du PIN vient du système (`randomInt`), jamais de `Math.random` : le hacheur tire par `node:crypto` 1ms
+   ✓ rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ R-5 — l'union fermée des lignes d'audit nomme les QUATRE actions du PIN, et rien de plus qu'elles : `staff.pin_login`, `staff.pin_login_failed`, `staff.pin_lock`, `staff.pin_unlock` (la réponse de Ko, 1 d : aucune action n'est ajoutée au-delà de la liste de DR5) 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ — calibration (deux bras) > un contrôleur `@Roles(UserRole.PRO)` est VU, un `@Roles(UserRole.CLIENT)` ou un commentaire ne l'est pas ; une déclaration est lue, une déclaration COMMENTÉE ne l'est pas 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > le détecteur a parcouru les contrôleurs de l'application (un zéro sur zéro fichier ne prouve rien, D290) : au moins 25, dont les seize de la table 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ TOUT contrôleur `@Roles(UserRole.PRO)` de l'application figure dans la table : un contrôleur Pro NEUF ne passe pas sans qu'on décide ce qu'il déclare 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ chaque contrôleur de la table déclare EXACTEMENT ce que la table écrit, UNE fois, et la valeur est une capacité de la TABLE DES CAPACITÉS (jamais une faute de frappe que le garde refuserait pour tout le monde) 3ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ aucun contrôleur HORS de la table ne déclare une capacité (une déclaration orpheline serait une décision que personne n'a écrite ici) 0ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > `availability.controller.ts` porte DEUX classes : la déclaration `agenda` est sur celle de `pro/venues` (la publique, `@Public()`, n'a rien à déclarer) — elle précède immédiatement son `@Controller` 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ la route du MEMBRE sur sa propre session est une liste FERMÉE : `@StaffAnyMember()` n'apparaît que dans `staff-session.controller.ts`, sur exactement DEUX handlers (se déconnecter, changer son mot de passe) 1ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > ⛔ K-20 et K-21 (R-5) — `Cache-Control: no-store` est posé sur EXACTEMENT deux handlers du contrôleur du personnel : ceux qui rendent le mot de passe temporaire 0ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > les deux routes à `:id` du contrôleur du personnel valident l'identifiant (`ParseUUIDPipe`) : un identifiant qui n'est pas un UUID est refusé en 400, jamais transmis au SQL (`::uuid` lèverait une 500) 0ms
+   ✓ les DÉCLARATIONS DE CAPACITÉ des contrôleurs (R-2, D354) — chaque contrôleur Pro dit ce qu'il déclare > le contrôleur du personnel est sous `@Roles(UserRole.PRO)` ET sous `@Controller("pro/staff/members")` : le chemin des quatre routes est celui du contrat (K-19 à K-22) 0ms
+ ❯ src/account/account-deletion.service.spec.ts (32 tests | 1 failed) 32ms
+   ✓ approve — anonymisation, JAMAIS de suppression > aucun `delete` n'est appelé sur QUOI QUE CE SOIT 4ms
+   × approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : les CINQ tables de la MFA du compte sont effacées, filtrées sur CE compte, dans la transaction, APRÈS l'anonymisation et AVANT la ligne de journal 7ms
+     → expected +0 to be 1 // Object.is equality
+   ✓ approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : un REFUS n'efface aucune ligne de MFA 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > seules les salles VIVANTES sont archivées, et la trace les recense EXACTEMENT 2ms
+   ✓ approve — anonymisation, JAMAIS de suppression > pro sans salle vivante : aucune écriture d'archive (pas de ligne vide) 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > compte CLIENT (pas de ProProfile) : l'étape salles et l'étape profil pro sont sautées 0ms
+   ✓ approve — anonymisation, JAMAIS de suppression > googleSub remis à null, e-mail non routable, PII effacée 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > sessions révoquées ET liens encore vivants invalidés (reset, vérification, changement d'e-mail) 0ms
+   ✓ approve — anonymisation, JAMAIS de suppression > businessName CONSERVÉ, coordonnées effacées 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > l'e-mail de décision part à l'adresse CAPTURÉE, avec le nombre de salles archivées 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > emailHash = SHA-256 de l'adresse RÉELLEMENT détruite 0ms
+   ✓ approve — anonymisation, JAMAIS de suppression > un e-mail qui échoue ne fait PAS échouer la décision (déjà commitée) 0ms
+   ✓ transitions > demande déjà décidée : 400 DELETION_REQUEST_NOT_PENDING, aucune écriture 1ms
+   ✓ transitions > id inconnu : 404 DELETION_REQUEST_NOT_FOUND 0ms
+   ✓ transitions > reject : AUCUN effet sur le compte, qui reste ACTIVE — et l'utilisateur est notifié 1ms
+   ✓ transitions > cancel sans demande en attente : 404 (check-and-set, 0 ligne touchée) 0ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : UNE ligne `account_deletion.approve`, dans la transaction, APRÈS la clôture de la demande, avec le nombre de salles archivées 1ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : AUCUNE donnée personnelle ni note de décision dans la ligne (ni l'adresse e-mail, ni l'identifiant du compte) 1ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : un compte sans salle vivante écrit `archivedVenues: 0` (le nombre est celui de ce qui a été archivé) 1ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > MD-ADM-6 — approve : un journal qui échoue fait ÉCHOUER la décision ; l'e-mail de décision ne part PAS (il part après le commit) 1ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > reject : UNE ligne `account_deletion.reject`, dans une TRANSACTION (il n'en avait aucune), APRÈS l'écriture de la décision 1ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > MD-ADM-6 — reject : un journal qui échoue fait ÉCHOUER le refus ; l'utilisateur n'est PAS notifié d'une décision qui n'a pas eu lieu 0ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > une demande déjà décidée n'écrit AUCUNE ligne de journal (400 avant toute écriture) 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > approve : AUCUNE lecture de la demande avant l'ouverture de la transaction (la lecture d'avant décidait, D117 / D121) 0ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > reject : AUCUNE lecture de la demande avant l'ouverture de la transaction 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > approve : le PREMIER geste de la transaction est le check-and-set — `updateMany` conditionné à PENDING, avant toute salle archivée, toute anonymisation, toute révocation 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > reject : le PREMIER geste de la transaction est le check-and-set — `updateMany` conditionné à PENDING, avant la décision écrite et la ligne de journal 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 parce que l'utilisateur a ANNULÉ entre-temps : 400 DELETION_REQUEST_NOT_PENDING — aucune salle archivée, aucun compte anonymisé, aucune ligne de journal, aucun e-mail 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 parce qu'une AUTRE décision est passée avant (rejet, approbation) : 400 pour approve ET pour reject — rien n'est écrit, personne n'est notifié 2ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 sur un id inconnu : 404 DELETION_REQUEST_NOT_FOUND, pour approve et pour reject 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 sur une demande que la relecture dit ENCORE en attente : une erreur d'ÉTAT IMPOSSIBLE, jamais un succès silencieux 0ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > l'e-mail de décision n'est lu qu'à l'INTÉRIEUR de la transaction, AVANT l'anonymisation : l'adresse capturée est celle de la ligne lue après le check-and-set 1ms
+
+ Test Files  13 failed (13)
+      Tests  16 failed | 119 passed (135)
+   Start at  20:43:23
+   Duration  3.02s (transform 2.06s, setup 0ms, collect 3.52s, tests 491ms, environment 6ms, prepare 5.94s)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/totp.spec.ts src/mfa/mfa-vault.spec.ts src/mfa/mfa-codes.spec.ts src/mfa/mfa-attempts.spec.ts src/mfa/mfa-audit.spec.ts src/mfa/mfa-verifier.spec.ts src/mfa/admin-mfa-reset.spec.ts src/mfa/mfa-source-guard.spec.ts src/config/env.spec.ts src/admin/first-admin.spec.ts src/account/account-deletion.service.spec.ts src/staff/staff-source-guards.spec.ts src/auth/admin-routes-source-guard.spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin/first-admin.spec.ts [ src/admin/first-admin.spec.ts ]
+Error: Cannot find module '../mfa/mfa-attempts' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/admin/first-admin.spec.ts'
+ ❯ src/admin/first-admin.spec.ts:8:1
+      6| import { AdminAuditAction, UserRole, UserStatus } from "@zwadj/types";
+      7| import { promoteAdminEntry } from "../common/admin-audit";
+      8| import { MFA_LIMITS } from "../mfa/mfa-attempts";
+       | ^
+      9| import { mfaEnrollmentCodeIssueEntry } from "../mfa/mfa-audit";
+     10| import { hashMfaCode } from "../mfa/mfa-codes";
+
+Caused by: Error: Failed to load url ../mfa/mfa-attempts (resolved id: ../mfa/mfa-attempts) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/admin/first-admin.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  src/mfa/admin-mfa-reset.spec.ts [ src/mfa/admin-mfa-reset.spec.ts ]
+Error: Cannot find module './admin-mfa-reset' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/admin-mfa-reset.spec.ts'
+ ❯ src/mfa/admin-mfa-reset.spec.ts:5:1
+      3| import { describe, expect, it } from "vitest";
+      4| import { judgeRotationConfirmation } from "../staff/staff-pin-rotation…
+      5| import { judgeMfaResetConfirmation, parseMfaResetArgs } from "./admin-…
+       | ^
+      6| 
+      7| describe("les arguments", () => {
+
+Caused by: Error: Failed to load url ./admin-mfa-reset (resolved id: ./admin-mfa-reset) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/admin-mfa-reset.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  src/mfa/mfa-attempts.spec.ts [ src/mfa/mfa-attempts.spec.ts ]
+Error: Cannot find module './mfa-attempts' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-attempts.spec.ts'
+ ❯ src/mfa/mfa-attempts.spec.ts:4:1
+
+
+Caused by: Error: Failed to load url ./mfa-attempts (resolved id: ./mfa-attempts) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-attempts.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  src/mfa/mfa-audit.spec.ts [ src/mfa/mfa-audit.spec.ts ]
+Error: Cannot find module './mfa-audit' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-audit.spec.ts'
+ ❯ src/mfa/mfa-audit.spec.ts:4:1
+
+
+Caused by: Error: Failed to load url ./mfa-audit (resolved id: ./mfa-audit) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-audit.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  src/mfa/mfa-codes.spec.ts [ src/mfa/mfa-codes.spec.ts ]
+Error: Cannot find module './mfa-codes' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-codes.spec.ts'
+ ❯ src/mfa/mfa-codes.spec.ts:5:1
+      3| // code d'inscription). La base n'en voit que le haché.
+      4| import { describe, expect, it } from "vitest";
+      5| import {
+       | ^
+      6|   MFA_BACKUP_CODE_COUNT,
+      7|   MFA_CODE_ALPHABET,
+
+Caused by: Error: Failed to load url ./mfa-codes (resolved id: ./mfa-codes) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-codes.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  src/mfa/mfa-vault.spec.ts [ src/mfa/mfa-vault.spec.ts ]
+Error: Cannot find module './mfa-vault' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-vault.spec.ts'
+ ❯ src/mfa/mfa-vault.spec.ts:5:1
+      3| // ⚠ Les clés de ce fichier sont des valeurs JETABLES fabriquées à l'e…
+      4| import { describe, expect, it } from "vitest";
+      5| import { MFA_KEY_VERSION, MFA_NONCE_BYTES, MFA_TAG_BYTES, deriveMfaKey…
+       | ^
+      6| 
+      7| const maitresse = (octet: number) => Buffer.alloc(32, octet);
+
+Caused by: Error: Failed to load url ./mfa-vault (resolved id: ./mfa-vault) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-vault.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  src/mfa/mfa-verifier.spec.ts [ src/mfa/mfa-verifier.spec.ts ]
+Error: Cannot find module './mfa-codes' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-verifier.spec.ts'
+ ❯ src/mfa/mfa-verifier.spec.ts:5:1
+      3| // qu'on lui a donné et note chaque appel ; il ne fabrique aucun effet.
+      4| import { describe, expect, it } from "vitest";
+      5| import { hashMfaCode } from "./mfa-codes";
+       | ^
+      6| import type { AdminMfaStore, MfaReserveResult } from "./mfa-store.type…
+      7| import { deriveMfaKeys, sealSecret } from "./mfa-vault";
+
+Caused by: Error: Failed to load url ./mfa-codes (resolved id: ./mfa-codes) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-codes.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  src/mfa/totp.spec.ts [ src/mfa/totp.spec.ts ]
+Error: Cannot find module './totp' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/totp.spec.ts'
+ ❯ src/mfa/totp.spec.ts:6:1
+      4| import * as nodeCrypto from "node:crypto";
+      5| import { describe, expect, it, vi } from "vitest";
+      6| import { TOTP_DIGITS, TOTP_PERIOD_SECONDS, base32Decode, base32Encode,…
+       | ^
+      7| 
+      8| vi.mock("node:crypto", async (importOriginal) => {
+
+Caused by: Error: Failed to load url ./totp (resolved id: ./totp) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/totp.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : les CINQ tables de la MFA du compte sont effacées, filtrées sur CE compte, dans la transaction, APRÈS l'anonymisation et AVANT la ligne de journal
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/account/account-deletion.service.spec.ts:128:41
+    126|     ];
+    127|     for (const effacer of effaceurs) {
+    128|       expect(effacer.mock.calls.length).toBe(1);
+       |                                         ^
+    129|       expect(effacer.mock.calls[0]?.[0]).toEqual({ where: { userId: US…
+    130|       expect(effacer.mock.invocationCallOrder[0]!).toBeGreaterThan(pri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit
+AssertionError: entrées autorisées qui ne nomment plus ADMIN :
+mfa/mfa-audit.ts
+mfa/admin-mfa-reset.ts: expected [ 'mfa/mfa-audit.ts', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "mfa/mfa-audit.ts",
++   "mfa/admin-mfa-reset.ts",
++ ]
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:103:96
+    101|     // Et la liste n'est pas périmée : chacun des fichiers autorisés n…
+    102|     const inutiles = Object.keys(ADMIN_AUTORISE).filter((c) => !nomman…
+    103|     expect(inutiles, `entrées autorisées qui ne nomment plus ADMIN :\n…
+       |                                                                                                ^
+    104|   });
+    105| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ ABSENTE, même hors production : le boot est REFUSÉ en nommant la variable
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:76:42
+     74|       const { MFA_ENCRYPTION_KEY: _retiree, ...sansCle } = baseEnv;
+     75|       void _retiree;
+     76|       expect(() => validateEnv(sansCle)).toThrow(/MFA_ENCRYPTION_KEY/);
+       |                                          ^
+     77|     });
+     78| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — 31 et 33 octets, une chaîne qui n'est pas du base64 canonique : refusés ; 32 octets : acceptés, et la config rend la valeur telle quelle
+AssertionError: 44: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:81:109
+     79|     it("⛔ LA-4 — 31 et 33 octets, une chaîne qui n'est pas du base64 c…
+     80|       for (const mauvaise of [Buffer.alloc(31, 1).toString("base64"), …
+     81|         expect(() => validateEnv({ ...baseEnv, MFA_ENCRYPTION_KEY: mau…
+       |                                                                                                             ^
+     82|       }
+     83|       expect(validateEnv(baseEnv).MFA_ENCRYPTION_KEY).toBe(baseEnv.MFA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — le message du refus ne recopie PAS la valeur fournie
+AssertionError: expected '' to match /MFA_ENCRYPTION_KEY/
+
+- Expected: 
+/MFA_ENCRYPTION_KEY/
+
++ Received: 
+""
+
+ ❯ src/config/env.spec.ts:94:23
+     92|         message = (e as Error).message;
+     93|       }
+     94|       expect(message).toMatch(/MFA_ENCRYPTION_KEY/);
+       |                       ^
+     95|       expect(message.includes(fournie)).toBe(false);
+     96|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ABSENT ⇒ fermé ; seule la chaîne exacte « true » l'ouvrirait
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected: 
+false
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:101:55
+     99|   describe("ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN —…
+    100|     it("ABSENT ⇒ fermé ; seule la chaîne exacte « true » l'ouvrirait",…
+    101|       expect(validateEnv(baseEnv).ADMIN_MFA_ENFORCED).toBe(false);
+       |                                                       ^
+    102|       expect(validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "false" }).…
+    103|       for (const valeur of ["TRUE", "1", "oui", " true "]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'est pas codée (MFA-2) : le drapeau ne peut pas mentir
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:109:77
+    107| 
+    108|     it("⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'e…
+    109|       expect(() => validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "true…
+       |                                                                             ^
+    110|       expect(() => validateEnv({ ...baseEnv, NODE_ENV: "development", …
+    111|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > quand l'imposition EXISTERA (paramètre de test), « true » est accepté et rendu vrai
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:114:125
+    112| 
+    113|     it("quand l'imposition EXISTERA (paramètre de test), « true » est …
+    114|       expect(validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "true" }, {…
+       |                                                                                                                             ^
+    115|     });
+    116|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, D-7, LA-3) — AUJOURD'HUI, même tout fourni, la production REFUSE de démarrer en nommant ADMIN_MFA_ENFORCED
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:162:42
+    160| 
+    161|     it("⛔ Rang 74 (D372, D-7, LA-3) — AUJOURD'HUI, même tout fourni, l…
+    162|       expect(() => validateEnv(prodEnv)).toThrow(/ADMIN_MFA_ENFORCED/);
+       |                                          ^
+    163|     });
+    164| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, S-418) — en production, ADMIN_MFA_ENFORCED est EXPLICITE et doit valoir « true » : absent ou « false », le boot est refusé
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:166:80
+    164| 
+    165|     it("⛔ Rang 74 (D372, S-418) — en production, ADMIN_MFA_ENFORCED es…
+    166|       expect(() => validateEnv(omit(prodEnv, "ADMIN_MFA_ENFORCED"), pl…
+       |                                                                                ^
+    167|       expect(() => validateEnv({ ...prodEnv, ADMIN_MFA_ENFORCED: "fals…
+    168|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, R-1) — MFA_ENCRYPTION_KEY est EXPLICITE en production, nommée par la LISTE des variables explicites
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/config/env.spec.ts:171:80
+    169| 
+    170|     it("⛔ Rang 74 (D372, R-1) — MFA_ENCRYPTION_KEY est EXPLICITE en pr…
+    171|       expect(() => validateEnv(omit(prodEnv, "MFA_ENCRYPTION_KEY"), pl…
+       |                                                                                ^
+    172|     });
+    173| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide)
+AssertionError: zéro fichier parcouru ne prouve rien (D290): expected 0 to be greater than or equal to 9
+ ❯ src/mfa/mfa-source-guard.spec.ts:89:72
+     87|   it("le dossier existe et porte ses modules purs (le parcours n'est p…
+     88|     const noms = sourcesMfa().map((s) => s.nom);
+     89|     expect(noms.length, "zéro fichier parcouru ne prouve rien (D290)")…
+       |                                                                        ^
+     90|     for (const pur of MODULES_PURS) expect(noms, pur).toContain(pur);
+     91|     expect(noms).toContain("admin-mfa-store.prisma.ts");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant
+AssertionError: expected [] to deeply equal [ 'mfa-vault.ts' ]
+
+- Expected
++ Received
+
+- [
+-   "mfa-vault.ts",
+- ]
++ []
+
+ ❯ src/mfa/mfa-source-guard.spec.ts:126:96
+    124|   it("le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparai…
+    125|     const sources = sourcesMfa();
+    126|     expect(sources.filter((s) => /\bcreate(De)?cipheriv\s*\(/.test(s.c…
+       |                                                                                                ^
+    127|     const totp = sources.find((s) => s.nom === "totp.ts");
+    128|     expect(totp?.code.includes("timingSafeEqual(")).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+ FAIL  src/mfa/mfa-source-guard.spec.ts > hors du dossier : qui touche la MFA > seuls trois fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la configuration)
+AssertionError: expected [] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+- [
+-   "account/account-deletion.service.ts",
+-   "admin/first-admin.ts",
+-   "config/env.ts",
+- ]
++ []
+
+ ❯ src/mfa/mfa-source-guard.spec.ts:140:24
+    138|       .map((c) => rel(SRC, c))
+    139|       .sort();
+    140|     expect(importeurs).toEqual(IMPORTEURS_AUTORISES);
+       |                        ^
+    141|   });
+    142| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/24]⎯
+
+ FAIL  src/mfa/mfa-source-guard.spec.ts > hors du dossier : qui touche la MFA > le NOM de la clé n'est lu qu'à deux endroits : la configuration (src) et le script de promotion (prisma) — R-1
+AssertionError: expected [] to deeply equal [ 'config/env.ts' ]
+
+- Expected
++ Received
+
+- [
+-   "config/env.ts",
+- ]
++ []
+
+ ❯ src/mfa/mfa-source-guard.spec.ts:147:25
+    145|       .filter((c) => sansCommentaires(readFileSync(c, "utf8")).include…
+    146|       .map((c) => rel(SRC, c));
+    147|     expect(porteursSrc).toEqual(["config/env.ts"]);
+       |                         ^
+    148|     const porteursPrisma = readdirSync(PRISMA)
+    149|       .filter((n) => n.endsWith(".ts"))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
+
+ FAIL  src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-11 — `createHmac` n'est appelé que dans le hacheur du PIN : un HMAC calculé ailleurs serait un second endroit où se tromper de secret
+AssertionError: expected [ 'staff/staff-pin-hasher.ts' ] to deeply equal [ 'mfa/mfa-codes.ts', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "mfa/mfa-codes.ts",
+-   "mfa/totp.ts",
+    "staff/staff-pin-hasher.ts",
+  ]
+
+ ❯ src/staff/staff-source-guards.spec.ts:215:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/24]⎯
+

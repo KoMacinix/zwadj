@@ -209,8 +209,10 @@ describe("rang 58 — le PIN et son secret : les gardes de SOURCE", () => {
   });
 
   it("⛔ MP-11 — `createHmac` n'est appelé que dans le hacheur du PIN : un HMAC calculé ailleurs serait un second endroit où se tromper de secret", () => {
-    const calculs = sources.filter((s) => /\bcreateHmac\s*\(/.test(s.code)).map((s) => s.chemin);
-    expect(calculs).toEqual(["staff/staff-pin-hasher.ts"]);
+    const calculs = sources.filter((s) => /\bcreateHmac\s*\(/.test(s.code)).map((s) => s.chemin).sort();
+    // Rang 74 (D372, MFA-1) — DEUX sites de plus, NOMMÉS, d'un AUTRE secret (la MFA des administrateurs) : le TOTP (HMAC-SHA-1 de la RFC 4226, S-414) et le haché des codes de secours et d'inscription (clé DÉRIVÉE de
+    // `MFA_ENCRYPTION_KEY`, S-419). Le secret du PIN reste calculé à UN seul endroit ; tout autre site rougit.
+    expect(calculs).toEqual(["mfa/mfa-codes.ts", "mfa/totp.ts", "staff/staff-pin-hasher.ts"]);
   });
 
   it("⛔ rang 59, R-1 — l'entrée du HMAC LIE le membre : le PIN SEUL n'est JAMAIS passé à `update`, et `digest` reçoit l'identifiant (calibré : un échantillon fautif est VU, un sain ne l'est pas)", () => {

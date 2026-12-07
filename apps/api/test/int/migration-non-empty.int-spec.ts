@@ -724,7 +724,7 @@ describe("L35-3 — la numérotation des salles et des devis sur une base NON VI
     // ⛔ Rang 41 (D336) : la migration de L35-4 (`pro_client_records`) SUIT celles de L35-3 — elle est mesurée par son propre bloc, en bas de ce fichier ; ce bloc-ci n'applique que `suite[0]` et `suite[1]`.
     // ⚠ `expect.soft` : le test ROUGIT si un lot de plus arrive, mais la préparation CONTINUE — sinon M-A et M-B, dont le comportement ne change pas, tomberaient en cascade.
     // ⛔ Rang 71 (D369) : la migration de L36-3c (`staff_session_pin_secret_rotated`) SUIT celle de L36-3a-1 ; elle est mesurée par son propre bloc, en bas de ce fichier — et ce bloc-ci n'en applique aucune.
-    expect.soft(suite.map((n) => n.replace(/^\d+_/u, "")), "les migrations qui SUIVENT D282 sont celles de L35-3, de L35-4, de L36-1, de L36-2, de L36-3a-1 puis de L36-3c : un lot de plus doit re-pointer ce bloc").toEqual(["venue_number", "quote_reference", "pro_client_records", "booking_contact_phone_optional", "quote_unofficial_draft", "staff_layer", "staff_session_pin_secret_rotated"]);
+    expect.soft(suite.map((n) => n.replace(/^\d+_/u, "")), "les migrations qui SUIVENT D282 sont celles de L35-3, de L35-4, de L36-1, de L36-2, de L36-3a-1, de L36-3c puis de MFA-1 : un lot de plus doit re-pointer ce bloc").toEqual(["venue_number", "quote_reference", "pro_client_records", "booking_contact_phone_optional", "quote_unofficial_draft", "staff_layer", "staff_session_pin_secret_rotated", "admin_mfa"]);
 
     // D282 refusait l'agrégat faux (test précédent) : on rend les deux lignes cohérentes, puis on l'applique — le chemin FAVORABLE, que ce fichier n'avait jamais joué.
     await sql(`UPDATE bookings SET total_cents = base_price_cents + services_total_cents WHERE total_cents <> base_price_cents + services_total_cents`);
@@ -1268,7 +1268,7 @@ describe("⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, t
     expect(rang, "la migration du lot L36-3a-1 existe").toBeGreaterThanOrEqual(0);
     derniere = toutes[rang]!;
     // ⛔ Rang 71 (D369) — RE-POINTÉ : la migration de L36-3c la SUIT (son propre bloc, en bas de ce fichier) ; `expect.soft` : la préparation continue si un lot de plus arrive.
-    expect.soft(toutes.slice(rang + 1).map((n) => n.replace(/^\d+_/u, "")), "la migration de L36-3a-1 est suivie de celle de L36-3c, et d'aucune autre : un lot de plus doit re-pointer ce bloc").toEqual(["staff_session_pin_secret_rotated"]);
+    expect.soft(toutes.slice(rang + 1).map((n) => n.replace(/^\d+_/u, "")), "la migration de L36-3a-1 est suivie de celle de L36-3c puis de celle de MFA-1 (rang 74), et d'aucune autre : un lot de plus doit re-pointer ce bloc").toEqual(["staff_session_pin_secret_rotated", "admin_mfa"]);
     await appliquerMigrations(toutes.slice(0, rang));
 
     for (const [n, profil, courriel] of [[1, PROFIL_A, "a@example.dz"], [2, PROFIL_B, "b@example.dz"]] as const) {
@@ -1376,7 +1376,8 @@ describe("⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTA
     const rang = toutes.findIndex((m) => m.replace(/^\d+_/u, "") === NOM_L36_3C);
     expect(rang, "la migration du lot L36-3c existe").toBeGreaterThanOrEqual(0);
     derniere = toutes[rang]!;
-    expect(rang, "c'est la DERNIÈRE migration au moment du lot : un lot de plus doit re-pointer ce bloc").toBe(toutes.length - 1);
+    // ⛔ Rang 74 (D372) : la migration de MFA-1 (`admin_mfa`) SUIT celle-ci ; elle est mesurée par son propre bloc, en bas de ce fichier — et ce bloc-ci n'en applique aucune.
+    expect.soft(toutes.slice(rang + 1).map((n) => n.replace(/^\d+_/u, "")), "la migration de L36-3c est suivie de celle de MFA-1, et d'aucune autre : un lot de plus doit re-pointer ce bloc").toEqual(["admin_mfa"]);
     await appliquerMigrations(toutes.slice(0, rang));
 
     await sql(
@@ -1419,5 +1420,97 @@ describe("⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTA
     await sql(`UPDATE pro_staff_sessions SET ended_at = now(), end_reason = 'PIN_SECRET_ROTATED' WHERE id = $1::uuid`, [SESSION_OUVERTE]);
     expect(await sql(`SELECT end_reason::text AS r FROM pro_staff_sessions WHERE id = $1::uuid`, [SESSION_OUVERTE])).toEqual([{ r: "PIN_SECRET_ROTATED" }]);
     await expect(sql(`UPDATE pro_staff_sessions SET end_reason = 'SECRET_ROTATED' WHERE id = $1::uuid`, [SESSION_OUVERTE])).rejects.toThrow(/invalid input value for enum/);
+  });
+});
+
+// ⛔ Rang 74 (D372, MFA-1, R-4, D123) — cinq tables NEUVES et UNE colonne nullable (`refresh_tokens.mfa_verified_at`), sur une base qui porte DÉJÀ un administrateur et ses jetons de
+// rafraîchissement : la migration ne réécrit AUCUNE donnée (DR8 : autorisé tel quel). Les garanties que Prisma ne voit pas (CHECK, index unique PARTIEL) se mesurent ici, en base.
+describe("⛔ MFA-1 (D372, R-4) — les tables de la MFA ADMIN et `refresh_tokens.mfa_verified_at`, sur une base NON VIDE", () => {
+  const NOM_MFA1 = "admin_mfa";
+  let derniere = "";
+  const ADMIN = "018f0000-0000-7000-8000-000000007401";
+  const CLIENT = "018f0000-0000-7000-8000-000000007402";
+  /** Les jetons, ligne ENTIÈRE, SANS la colonne neuve : la migration ne doit pas en bouger un octet. */
+  const jetons = `SELECT to_jsonb(r) - 'mfa_verified_at' AS ligne FROM refresh_tokens r ORDER BY id`;
+  const tables = ["admin_mfa_backup_codes", "admin_mfa_challenges", "admin_mfa_enrollment_codes", "admin_mfa_enrollments", "admin_mfa_factors"];
+  const facteur = (champs: Record<string, string> = {}) => {
+    const c = { secret_ciphertext: "decode(repeat('ab', 36), 'hex')", secret_nonce: "decode(repeat('cd', 12), 'hex')", key_version: "1", failed_count: "0", paused_until: "NULL", locked_at: "NULL", ...champs };
+    return `INSERT INTO admin_mfa_factors (user_id, secret_ciphertext, secret_nonce, key_version, failed_count, paused_until, locked_at)
+            VALUES ('${ADMIN}'::uuid, ${c.secret_ciphertext}, ${c.secret_nonce}, ${c.key_version}, ${c.failed_count}, ${c.paused_until}, ${c.locked_at})`;
+  };
+
+  it("prépare : une base RECRÉÉE, migrée jusqu'à AVANT la migration du lot, semée d'un ADMIN, d'un CLIENT et de quatre jetons de rafraîchissement (vivant, révoqué, tourné, de session)", async () => {
+    await recreerBase();
+    const toutes = migrationsOrdonnees();
+    const rang = toutes.findIndex((m) => m.replace(/^\d+_/u, "") === NOM_MFA1);
+    expect(rang, "la migration du lot MFA-1 existe").toBeGreaterThanOrEqual(0);
+    derniere = toutes[rang]!;
+    expect(rang, "c'est la DERNIÈRE migration au moment du lot : un lot de plus doit re-pointer ce bloc").toBe(toutes.length - 1);
+    await appliquerMigrations(toutes.slice(0, rang));
+
+    for (const [id, email, role] of [[ADMIN, "mfa1-admin@example.dz", "ADMIN"], [CLIENT, "mfa1-client@example.dz", "CLIENT"]] as const) {
+      await sql(
+        `INSERT INTO users (id, email, password_hash, role, status, email_verified_at, locale, created_at, updated_at)
+         VALUES ($1::uuid, $2, '$argon2id$fake', $3::"UserRole", 'ACTIVE', now(), 'fr', now(), now())`,
+        [id, email, role]
+      );
+    }
+    await sql(`INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1::uuid, 'mfa1-vivant', now() + interval '30 days')`, [ADMIN]);
+    await sql(`INSERT INTO refresh_tokens (user_id, token_hash, expires_at, revoked_at) VALUES ($1::uuid, 'mfa1-revoque', now() + interval '30 days', now())`, [ADMIN]);
+    await sql(`INSERT INTO refresh_tokens (user_id, token_hash, expires_at, revoked_at, rotated_at) VALUES ($1::uuid, 'mfa1-tourne', now() + interval '30 days', now(), now())`, [ADMIN]);
+    await sql(`INSERT INTO refresh_tokens (user_id, token_hash, expires_at, persistent) VALUES ($1::uuid, 'mfa1-session', now() + interval '1 day', false)`, [CLIENT]);
+    expect(await sql<{ n: string }>(`SELECT count(*)::text AS n FROM refresh_tokens`), "sans jetons semés, la migration s'appliquerait sur du vide").toEqual([{ n: "4" }]);
+    // Garde-fou : la migration du lot N'EST PAS encore appliquée.
+    expect(await sql(`SELECT 1 FROM information_schema.columns WHERE table_name = 'refresh_tokens' AND column_name = 'mfa_verified_at'`), "la colonne existe déjà").toEqual([]);
+  });
+
+  it("⛔ la migration passe sur la base NON VIDE : les quatre jetons la traversent INTACTS, ligne à ligne ; la colonne neuve est NULLABLE et NULLE partout ; les cinq tables existent, VIDES", async () => {
+    expect(derniere, "la préparation a trouvé la migration du lot").not.toBe("");
+    const avant = await sql(jetons);
+    expect(avant, "le semis du test précédent a disparu").toHaveLength(4);
+    await appliquerMigrations([derniere]);
+    expect(await sql(jetons), "des jetons ont bougé").toEqual(avant);
+    expect(await sql(`SELECT count(*)::text AS n FROM refresh_tokens WHERE mfa_verified_at IS NOT NULL`)).toEqual([{ n: "0" }]);
+    expect(
+      await sql(`SELECT is_nullable, data_type FROM information_schema.columns WHERE table_name = 'refresh_tokens' AND column_name = 'mfa_verified_at'`)
+    ).toEqual([{ is_nullable: "YES", data_type: "timestamp with time zone" }]);
+    for (const t of tables) expect(await sql(`SELECT count(*)::text AS n FROM ${t}`), t).toEqual([{ n: "0" }]);
+    const presentes = await sql<{ table_name: string }>(`SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name LIKE 'admin_mfa%' ORDER BY table_name`);
+    expect(presentes.map((r) => r.table_name)).toEqual(tables);
+  });
+
+  it("⛔ les CHECK du facteur tiennent en base : nonce de 12 octets, compteur dans [0, 10], pas « verrouillé ET en pause », chiffré plus long que l'étiquette, version de clé ≥ 1", async () => {
+    expect(derniere, "la préparation a trouvé la migration du lot").not.toBe("");
+    await expect(sql(facteur({ secret_nonce: "decode(repeat('cd', 11), 'hex')" }))).rejects.toThrow(/check/i);
+    await expect(sql(facteur({ failed_count: "11" }))).rejects.toThrow(/check/i);
+    await expect(sql(facteur({ failed_count: "-1" }))).rejects.toThrow(/check/i);
+    await expect(sql(facteur({ paused_until: "now()", locked_at: "now()" }))).rejects.toThrow(/check/i);
+    await expect(sql(facteur({ secret_ciphertext: "decode(repeat('ab', 16), 'hex')" }))).rejects.toThrow(/check/i);
+    await expect(sql(facteur({ key_version: "0" }))).rejects.toThrow(/check/i);
+    await sql(facteur());
+    expect(await sql(`SELECT version, failed_count, last_used_step FROM admin_mfa_factors`)).toEqual([{ version: 1, failed_count: 0, last_used_step: null }]);
+  });
+
+  it("⛔ un défi ne compte pas plus de cinq essais ; une inscription porte un nonce de 12 octets", async () => {
+    expect(derniere, "la préparation a trouvé la migration du lot").not.toBe("");
+    const defi = (n: number) =>
+      `INSERT INTO admin_mfa_challenges (user_id, token_hash, purpose, persistent, expires_at, attempts) VALUES ('${ADMIN}'::uuid, 'defi-${n}', 'VERIFY', true, now(), ${n})`;
+    await expect(sql(defi(6))).rejects.toThrow(/check/i);
+    await sql(defi(5));
+    await expect(
+      sql(`INSERT INTO admin_mfa_enrollments (user_id, secret_ciphertext, secret_nonce, key_version, expires_at) VALUES ('${ADMIN}'::uuid, decode(repeat('ab', 36), 'hex'), decode(repeat('cd', 13), 'hex'), 1, now())`)
+    ).rejects.toThrow(/check/i);
+  });
+
+  it("⛔ l'index unique PARTIEL : UN seul code d'inscription vivant par compte ; un code consommé ne compte pas ; un même code de secours ne s'écrit pas deux fois pour un compte", async () => {
+    expect(derniere, "la préparation a trouvé la migration du lot").not.toBe("");
+    await sql(`INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expires_at) VALUES ($1::uuid, 'vivant-1', now())`, [CLIENT]);
+    await expect(sql(`INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expires_at) VALUES ($1::uuid, 'vivant-2', now())`, [CLIENT])).rejects.toThrow(/unique|duplicate/i);
+    await sql(`INSERT INTO admin_mfa_enrollment_codes (user_id, code_hash, expires_at, consumed_at) VALUES ($1::uuid, 'consomme-1', now(), now())`, [CLIENT]);
+    const partiel = await sql<{ indexdef: string }>(`SELECT indexdef FROM pg_indexes WHERE tablename = 'admin_mfa_enrollment_codes' AND indexdef ILIKE '%WHERE%'`);
+    expect(partiel.length, "l'unicité est PARTIELLE (WHERE consumed_at IS NULL)").toBe(1);
+    expect(partiel[0]!.indexdef).toMatch(/consumed_at IS NULL/);
+    await sql(`INSERT INTO admin_mfa_backup_codes (user_id, code_hash) VALUES ($1::uuid, 'secours-1')`, [ADMIN]);
+    await expect(sql(`INSERT INTO admin_mfa_backup_codes (user_id, code_hash) VALUES ($1::uuid, 'secours-1')`, [ADMIN])).rejects.toThrow(/unique|duplicate/i);
   });
 });

@@ -4,7 +4,9 @@ const baseEnv = {
   DATABASE_URL: "postgresql://u:p@localhost:5432/db",
   JWT_ACCESS_SECRET: "s".repeat(40),
   // Rang 58 (D356, R-2, MP-12) : le secret du HMAC du PIN suit le précédent du secret JWT — OBLIGATOIRE partout, ≥ 32 caractères, SANS défaut. Une valeur JETABLE de test : jamais une valeur réelle.
-  STAFF_PIN_HMAC_SECRET: "p".repeat(40)
+  STAFF_PIN_HMAC_SECRET: "p".repeat(40),
+  // Rang 74 (D372, R-1) : la clé maîtresse de la MFA des administrateurs — OBLIGATOIRE partout, 32 octets en base64 canonique, SANS défaut. Valeur JETABLE de test (32 octets identiques) : jamais une valeur réelle.
+  MFA_ENCRYPTION_KEY: Buffer.alloc(32, 0x6b).toString("base64")
 };
 
 // ⚠ E3b : allumer les paiements EXIGE désormais une configuration Chargily.
@@ -66,6 +68,53 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
     });
   });
 
+  // ── Rang 74 (D372, R-1, LA-3, LA-4) — la clé de la MFA et le drapeau qui l'imposera ──
+  describe("MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA)", () => {
+    it("⛔ ABSENTE, même hors production : le boot est REFUSÉ en nommant la variable", () => {
+      const { MFA_ENCRYPTION_KEY: _retiree, ...sansCle } = baseEnv;
+      void _retiree;
+      expect(() => validateEnv(sansCle)).toThrow(/MFA_ENCRYPTION_KEY/);
+    });
+
+    it("⛔ LA-4 — 31 et 33 octets, une chaîne qui n'est pas du base64 canonique : refusés ; 32 octets : acceptés, et la config rend la valeur telle quelle", () => {
+      for (const mauvaise of [Buffer.alloc(31, 1).toString("base64"), Buffer.alloc(33, 1).toString("base64"), "pas-du-base64!", Buffer.alloc(32, 1).toString("base64").replace(/=+$/, "")]) {
+        expect(() => validateEnv({ ...baseEnv, MFA_ENCRYPTION_KEY: mauvaise }), mauvaise.length.toString()).toThrow(/MFA_ENCRYPTION_KEY/);
+      }
+      expect(validateEnv(baseEnv).MFA_ENCRYPTION_KEY).toBe(baseEnv.MFA_ENCRYPTION_KEY);
+    });
+
+    it("⛔ LA-4 — le message du refus ne recopie PAS la valeur fournie", () => {
+      const fournie = Buffer.alloc(31, 0x33).toString("base64");
+      let message = "";
+      try {
+        validateEnv({ ...baseEnv, MFA_ENCRYPTION_KEY: fournie });
+      } catch (e) {
+        message = (e as Error).message;
+      }
+      expect(message).toMatch(/MFA_ENCRYPTION_KEY/);
+      expect(message.includes(fournie)).toBe(false);
+    });
+  });
+
+  describe("ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1)", () => {
+    it("ABSENT ⇒ fermé ; seule la chaîne exacte « true » l'ouvrirait", () => {
+      expect(validateEnv(baseEnv).ADMIN_MFA_ENFORCED).toBe(false);
+      expect(validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "false" }).ADMIN_MFA_ENFORCED).toBe(false);
+      for (const valeur of ["TRUE", "1", "oui", " true "]) {
+        expect(validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: valeur }).ADMIN_MFA_ENFORCED, valeur).toBe(false);
+      }
+    });
+
+    it("⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'est pas codée (MFA-2) : le drapeau ne peut pas mentir", () => {
+      expect(() => validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "true" })).toThrow(/ADMIN_MFA_ENFORCED/);
+      expect(() => validateEnv({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "true" })).toThrow(/ADMIN_MFA_ENFORCED/);
+    });
+
+    it("quand l'imposition EXISTERA (paramètre de test), « true » est accepté et rendu vrai", () => {
+      expect(validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "true" }, { mfaEnforcementAvailable: true }).ADMIN_MFA_ENFORCED).toBe(true);
+    });
+  });
+
   it("parse CORS_ORIGINS en liste et AUTH_COOKIE_SECURE en booléen", () => {
     const env = validateEnv({ ...baseEnv, CORS_ORIGINS: "https://a.dz, https://b.dz", AUTH_COOKIE_SECURE: "true" });
     expect(env.CORS_ORIGINS).toEqual(["https://a.dz", "https://b.dz"]);
@@ -92,16 +141,34 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
       // jamais avant — une fixture rafistolée sans lire ce qu'elle dit masque
       // précisément le changement qu'elle aurait dû signaler.
       PAYMENTS_ENABLED: "true",
-      ...chargilyEnv
+      ...chargilyEnv,
+      // Rang 74 (D372, S-418) — la production EXIGE la MFA ADMIN imposée.
+      ADMIN_MFA_ENFORCED: "true"
     };
+    // ⛔ Rang 74 (D372, LA-3) : AUJOURD'HUI aucune production ne démarre (l'imposition n'est pas codée — D-7 BLOQUE tout déploiement, mécaniquement). Les tests
+    // qui exigent un démarrage RÉUSSI en production passent donc le paramètre du monde d'après ; ceux qui exigent un REFUS restent sur le défaut.
+    const plusTard = { mfaEnforcementAvailable: true } as const;
     const omit = (obj: Record<string, unknown>, key: string): Record<string, unknown> => {
       const copy = { ...obj };
       delete copy[key];
       return copy;
     };
 
-    it("boote quand les quatre sont fournies", () => {
-      expect(validateEnv(prodEnv).AUTH_COOKIE_SECURE).toBe(true);
+    it("boote quand les quatre sont fournies (et l'imposition de la MFA existe)", () => {
+      expect(validateEnv(prodEnv, plusTard).AUTH_COOKIE_SECURE).toBe(true);
+    });
+
+    it("⛔ Rang 74 (D372, D-7, LA-3) — AUJOURD'HUI, même tout fourni, la production REFUSE de démarrer en nommant ADMIN_MFA_ENFORCED", () => {
+      expect(() => validateEnv(prodEnv)).toThrow(/ADMIN_MFA_ENFORCED/);
+    });
+
+    it("⛔ Rang 74 (D372, S-418) — en production, ADMIN_MFA_ENFORCED est EXPLICITE et doit valoir « true » : absent ou « false », le boot est refusé", () => {
+      expect(() => validateEnv(omit(prodEnv, "ADMIN_MFA_ENFORCED"), plusTard)).toThrow(/EXPLICITEMENT[\s\S]*ADMIN_MFA_ENFORCED/);
+      expect(() => validateEnv({ ...prodEnv, ADMIN_MFA_ENFORCED: "false" }, plusTard)).toThrow(/ADMIN_MFA_ENFORCED/);
+    });
+
+    it("⛔ Rang 74 (D372, R-1) — MFA_ENCRYPTION_KEY est EXPLICITE en production, nommée par la LISTE des variables explicites", () => {
+      expect(() => validateEnv(omit(prodEnv, "MFA_ENCRYPTION_KEY"), plusTard)).toThrow(/EXPLICITEMENT[\s\S]*MFA_ENCRYPTION_KEY/);
     });
 
     it.each(["CLIENT_URL", "PRO_URL", "AUTH_COOKIE_SECURE", "GOOGLE_CLIENT_ID"] as const)(

@@ -12,6 +12,8 @@ process.env.LOG_LEVEL = "silent";
 // Rang 58 (D356, R-2) — le secret du HMAC du PIN : une valeur JETABLE de TEST, posée par la configuration des tests elle-même (jamais lue d'un `.env`, jamais la valeur d'un poste) : l'API refuse de démarrer sans elle.
 // ⛔ Elle est posée SANS CONDITION, après `dotenv/config` : un secret posé dans le `.env` de Ko ne change rien aux tests, et un test ne dépend pas de la présence du NOM dans ce fichier.
 process.env.STAFF_PIN_HMAC_SECRET = "secret-jetable-des-tests-dintegration-sans-valeur-0123456789";
+// Rang 74 (D372, R-1) — la clé maîtresse de la MFA ADMIN : même règle que le secret du PIN — une valeur JETABLE (32 octets identiques), CALCULÉE ici, posée sans condition après `dotenv/config`.
+process.env.MFA_ENCRYPTION_KEY = Buffer.alloc(32, 0x74).toString("base64");
 process.env.DATABASE_URL = withDatabase(process.env.DATABASE_URL ?? "", TEST_DB);
 
 // Lot A4 : les uploads d'intégration écrivent de VRAIS objets via le port —

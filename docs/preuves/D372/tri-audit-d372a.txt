@@ -1,0 +1,12 @@
+D372 — tri de l'audit de secrets « a » (D298, D299), joué sur l'arbre des TESTS et des pièces des ROUGES, AVANT leur commit et avant toute ligne de code. Sortie scellée : `docs/preuves/D372/audit-secrets-d372a.txt` (exit 1 = alertes ; sceau vérifié à la relecture).
+Procédure : `docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D371/audit-secrets-d371b.txt docs/preuves/D372/audit-secrets-d372a.txt` (calibrée à ses deux bras : 0 nouvelle contre elle-même, attendu 0 ; 2 nouvelles D298 contre D297, attendu 2). Résultat : **19 alertes absentes de la précédente** : mot-de-passe 1, valeur-nommee-secrete 15, jeton 3 ; contextes 11 896 → 11 915.
+
+TRI — **les 19 sont lues au contexte** (lignes 26306 à 26345 de la sortie scellée) ; aucune n'est une valeur réelle :
+- 5 sur `docs/preuves/D371/tri-audit-d371b.txt` : le tri précédent qui RÉCITE les motifs qu'il a triés (écho d'une pièce déjà triée, D299) ;
+- 1 sur `docs/preuves/D372/outils/verser.py` : le motif « token= » que l'outil CHERCHE pour masquer (copie de celui de D370, déjà trié alors) ;
+- 13 sur `docs/preuves/D372/rouges/avant-api.txt` et `lecture-lire-rouges.txt` : des TITRES de tests (« JWT_ACCESS_SECRET : comportement inchangé », « le PIN et son secret : les gardes de SOURCE », « `STAFF_PIN_HMAC_SECRET=` et rien après ») — des noms de variables, aucune valeur.
+Une vingtième ligne du contexte, `docs/preuves/front-client/FC-1/campagnes.txt:3`, accompagne ces lignes : pièce ancienne déjà triée.
+**Aucune valeur de secret du projet. Aucune clé, aucun code TOTP, de secours ou d'inscription dans les pièces** (vérifié aussi par recherche des formes de clé base64 et de code dans `rouges/avant-*.txt` : seuls des chemins sortent).
+
+LE CONTRÔLE DÉDIÉ « 0 VALEUR RÉELLE SUR N FICHIERS » : sans objet — aucun journal à valeurs réelles dans cette session (aucun `.env` de Ko n'a été lu, R-1).
+⚠ Pièces qui n'ont PAS été auditées par « a » : ce fichier, écrit après l'audit ; il ne cite aucune valeur.

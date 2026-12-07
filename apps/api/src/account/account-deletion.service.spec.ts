@@ -61,6 +61,13 @@ function build(opts: { pro?: boolean; livingVenues?: string[]; status?: string }
     emailChangeToken: { updateMany: vi.fn().mockResolvedValue({}) },
     // ADM-1 (D349, R-5) — le journal des décisions admin s'écrit DANS la transaction, sur le même double.
     auditLog: { create: vi.fn().mockResolvedValue({}) },
+    // Rang 74 (D372, MFA-1, limite 12 et LA-10) — l'anonymisation d'un compte EFFACE ses lignes de MFA, dans la même transaction. Ce sont les SEULS
+    // `deleteMany` du double : la règle « aucun delete » reste vraie de tout le reste (commissions, réservations, salles).
+    adminMfaFactor: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
+    adminMfaEnrollment: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
+    adminMfaBackupCode: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
+    adminMfaChallenge: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
+    adminMfaEnrollmentCode: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
     $transaction: vi.fn(async (fn: (tx: unknown) => unknown) => fn(prisma))
   };
   const account = { requireActiveActor: vi.fn().mockResolvedValue({ id: USER_ID }) };
@@ -94,10 +101,43 @@ describe("approve — anonymisation, JAMAIS de suppression", () => {
     const { service, prisma } = build();
     await expect(service.approve(REQUEST_ID, ADMIN_ID, undefined)).resolves.toBeDefined();
 
-    const exposed = Object.values(prisma)
-      .filter((m) => typeof m === "object" && m !== null)
-      .flatMap((m) => Object.keys(m as object));
+    // Rang 74 (D372, LA-10) — EXCEPTION ÉCRITE : seuls les cinq modèles de la MFA exposent `deleteMany` (l'effacement de la limite 12).
+    const MFA_MODELS = ["adminMfaBackupCode", "adminMfaChallenge", "adminMfaEnrollment", "adminMfaEnrollmentCode", "adminMfaFactor"];
+    const exposed = Object.entries(prisma)
+      .filter(([nom, m]) => typeof m === "object" && m !== null && !MFA_MODELS.includes(nom))
+      .flatMap(([, m]) => Object.keys(m as object));
     expect(exposed.filter((k) => k === "delete" || k === "deleteMany")).toEqual([]);
+    const effaceurs = Object.entries(prisma)
+      .filter(([, m]) => typeof m === "object" && m !== null && Object.keys(m as object).some((k) => k === "delete" || k === "deleteMany"))
+      .map(([nom]) => nom)
+      .sort();
+    expect(effaceurs).toEqual(MFA_MODELS);
+  });
+
+  it("Rang 74 (limite 12) : les CINQ tables de la MFA du compte sont effacées, filtrées sur CE compte, dans la transaction, APRÈS l'anonymisation et AVANT la ligne de journal", async () => {
+    const { service, prisma } = build();
+    await service.approve(REQUEST_ID, ADMIN_ID, undefined);
+    const effaceurs = [
+      prisma.adminMfaFactor.deleteMany,
+      prisma.adminMfaEnrollment.deleteMany,
+      prisma.adminMfaBackupCode.deleteMany,
+      prisma.adminMfaChallenge.deleteMany,
+      prisma.adminMfaEnrollmentCode.deleteMany
+    ];
+    for (const effacer of effaceurs) {
+      expect(effacer.mock.calls.length).toBe(1);
+      expect(effacer.mock.calls[0]?.[0]).toEqual({ where: { userId: USER_ID } });
+      expect(effacer.mock.invocationCallOrder[0]!).toBeGreaterThan(prisma.$transaction.mock.invocationCallOrder[0]!);
+      expect(effacer.mock.invocationCallOrder[0]!).toBeGreaterThan(prisma.user.update.mock.invocationCallOrder[0]!);
+      expect(effacer.mock.invocationCallOrder[0]!).toBeLessThan(prisma.auditLog.create.mock.invocationCallOrder[0]!);
+    }
+  });
+
+  it("Rang 74 (limite 12) : un REFUS n'efface aucune ligne de MFA", async () => {
+    const { service, prisma } = build();
+    await service.reject(REQUEST_ID, ADMIN_ID, "Pas maintenant");
+    expect(prisma.adminMfaFactor.deleteMany.mock.calls.length).toBe(0);
+    expect(prisma.adminMfaEnrollmentCode.deleteMany.mock.calls.length).toBe(0);
   });
 
   it("seules les salles VIVANTES sont archivées, et la trace les recense EXACTEMENT", async () => {

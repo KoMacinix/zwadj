@@ -1,0 +1,57 @@
+calibration du lecteur (dix bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « expect non web-first » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect avec message » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect en diff » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D372/rouges/avant-api.txt — 624 lignes parcourues, 24 échec(s) lu(s)
+  résumé de l'outil : Test Files  13 failed (13)
+  résumé de l'outil : Tests  16 failed | 119 passed (135)
+  [collecte (fichier tombé)] src/admin/first-admin.spec.ts [ src/admin/first-admin.spec.ts ]
+  [collecte (fichier tombé)] src/mfa/admin-mfa-reset.spec.ts [ src/mfa/admin-mfa-reset.spec.ts ]
+  [collecte (fichier tombé)] src/mfa/mfa-attempts.spec.ts [ src/mfa/mfa-attempts.spec.ts ]
+  [collecte (fichier tombé)] src/mfa/mfa-audit.spec.ts [ src/mfa/mfa-audit.spec.ts ]
+  [collecte (fichier tombé)] src/mfa/mfa-codes.spec.ts [ src/mfa/mfa-codes.spec.ts ]
+  [collecte (fichier tombé)] src/mfa/mfa-vault.spec.ts [ src/mfa/mfa-vault.spec.ts ]
+  [collecte (fichier tombé)] src/mfa/mfa-verifier.spec.ts [ src/mfa/mfa-verifier.spec.ts ]
+  [collecte (fichier tombé)] src/mfa/totp.spec.ts [ src/mfa/totp.spec.ts ]
+  [AssertionError] src/account/account-deletion.service.spec.ts > approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : les CINQ tables de la MFA du compte sont effacées, f
+  [AssertionError] src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur 
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ABSENT ⇒ fe
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ LA-3 — « 
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > quand l'imp
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 
+  [AssertionError] src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide)
+  [AssertionError] src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps
+  [AssertionError] src/mfa/mfa-source-guard.spec.ts > hors du dossier : qui touche la MFA > seuls trois fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la con
+  [AssertionError] src/mfa/mfa-source-guard.spec.ts > hors du dossier : qui touche la MFA > le NOM de la clé n'est lu qu'à deux endroits : la configuration (src) et le script de promotion (
+  [AssertionError] src/staff/staff-source-guards.spec.ts > rang 58 — le PIN et son secret : les gardes de SOURCE > ⛔ MP-11 — `createHmac` n'est appelé que dans le hacheur du PIN : un HMAC c
+  ventilation : {'collecte (fichier tombé)': 8, 'AssertionError': 16}
+
+docs/preuves/D372/rouges/avant-int.txt — 244 lignes parcourues, 11 échec(s) lu(s)
+  résumé de l'outil : Test Files  4 failed (4)
+  résumé de l'outil : Tests  8 failed | 31 passed (39)
+  [collecte (fichier tombé)] test/int/admin-mfa-reset.int-spec.ts [ test/int/admin-mfa-reset.int-spec.ts ]
+  [collecte (fichier tombé)] test/int/admin-mfa.int-spec.ts [ test/int/admin-mfa.int-spec.ts ]
+  [collecte (fichier tombé)] test/int/first-admin.int-spec.ts [ test/int/first-admin.int-spec.ts ]
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > L35-3 — la numérotation des salles et des devis sur une base NON VIDE > prépare : rend cohérentes les deux lignes fautives de D
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ L36-3a-1 (D341, MP-38) — la couche du personnel (trois tables, trois énumérations, deux colonnes) sur une base NON VIDE > pré
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ L36-3c (D369, MD-B13, MD-B14) — la valeur NEUVE `PIN_SECRET_ROTATED` de `StaffSessionEndReason`, sur une base NON VIDE > prép
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ MFA-1 (D372, R-4) — les tables de la MFA ADMIN et `refresh_tokens.mfa_verified_at`, sur une base NON VIDE > prépare : une bas
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ MFA-1 (D372, R-4) — les tables de la MFA ADMIN et `refresh_tokens.mfa_verified_at`, sur une base NON VIDE > ⛔ la migration pa
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ MFA-1 (D372, R-4) — les tables de la MFA ADMIN et `refresh_tokens.mfa_verified_at`, sur une base NON VIDE > ⛔ les CHECK du fa
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ MFA-1 (D372, R-4) — les tables de la MFA ADMIN et `refresh_tokens.mfa_verified_at`, sur une base NON VIDE > ⛔ un défi ne comp
+  [AssertionError] test/int/migration-non-empty.int-spec.ts > ⛔ MFA-1 (D372, R-4) — les tables de la MFA ADMIN et `refresh_tokens.mfa_verified_at`, sur une base NON VIDE > ⛔ l'index unique 
+  ventilation : {'collecte (fichier tombé)': 3, 'AssertionError': 8}
