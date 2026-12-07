@@ -11,6 +11,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { Roles } from "../../src/auth/auth.decorators";
 import { PrismaAdminAccountReader } from "../../src/auth/admin-account.prisma";
 import { PrismaClient } from "../../src/generated/prisma/client";
+import { hashMfaCode } from "../../src/mfa/mfa-codes";
 import { deriveMfaKeys, parseMfaMasterKey, sealSecret } from "../../src/mfa/mfa-vault";
 import { totpAt, totpStep } from "../../src/mfa/totp";
 import type { PrismaService } from "../../src/prisma/prisma.service";
@@ -279,6 +280,18 @@ describe("MFA-2 — le MÊME refus, quelle qu'en soit la cause (MD-10, MD-11)", 
     const reponses = await Promise.all(Array.from({ length: 20 }, () => verifier(a.challengeToken, code)));
     expect(reponses.filter((r) => r.status === 200).length).toBe(1);
     expect(reponses.filter((r) => contrat(r) === MFA_INVALID).length).toBe(19);
+    expect((await lignesRefresh(ctx, a.id)).length).toBe(1);
+  });
+
+  it("DEUX codes de secours valides, en parallèle, sur le même défi : UNE seule session (la consommation du défi, pas le pas TOTP, tranche)", async () => {
+    const a = await adminAvecDefi();
+    const codes = ["AAAAA-BBBBB", "CCCCC-DDDDD"];
+    for (const code of codes) {
+      await ctx.prisma.$executeRaw`INSERT INTO admin_mfa_backup_codes (user_id, code_hash) VALUES (${a.id}::uuid, ${hashMfaCode(CLES().hashing, a.id, "BACKUP", code)})`;
+    }
+    const reponses = await Promise.all(codes.map((code) => verifier(a.challengeToken, code)));
+    expect(reponses.filter((r) => r.status === 200).length).toBe(1);
+    expect(reponses.filter((r) => contrat(r) === MFA_INVALID).length).toBe(1);
     expect((await lignesRefresh(ctx, a.id)).length).toBe(1);
   });
 
