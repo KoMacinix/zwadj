@@ -157,3 +157,21 @@ apps/api/src/account/account-deletion.service.spec.ts
 - `staff-source-guards.spec.ts` (MP-11) : « `createHmac` n'est appelé que dans le hacheur du PIN » balaie TOUT `src`. Le TOTP (HMAC-SHA-1, RFC 4226, S-414) et le haché des codes de secours et d'inscription (HMAC-SHA-256 de la clé DÉRIVÉE, S-419) en appellent un. La liste fermée gagne DEUX fichiers nommés (`mfa/totp.ts`, `mfa/mfa-codes.ts`) ; tout autre site reste rouge (patron de D357 : « un site » devient « des sites NOMMÉS »).
 - `admin-routes-source-guard.spec.ts` (MD-11 de D370) : la liste fermée des fichiers qui nomment ADMIN comme valeur. Deux fichiers neufs le nomment SANS ouvrir aucune route : `mfa/mfa-audit.ts` (le rôle de l'ACTEUR écrit dans une ligne de journal — le patron de `common/admin-audit.ts`, déjà autorisé) et `mfa/admin-mfa-reset.ts` (le script refuse un compte qui n'est pas ADMIN : LA-8). Chacun reçoit sa raison écrite.
 - `account-deletion.service.spec.ts` (« aucun `delete` n'est appelé sur QUOI QUE CE SOIT », règle 1 du service) : **Ko a décidé (1 e) que l'approbation EFFACE les lignes de MFA** du compte anonymisé. Le double expose `deleteMany` sur les CINQ modèles de la MFA, et SEULEMENT eux ; l'assertion devient « aucun `delete` hors des cinq modèles NOMMÉS de la MFA » ; un cas neuf exige les cinq effacements par compte, dans la transaction, avant la ligne de journal.
+
+**Extension 2** (06/12/2026) — commitée SEULE, avant les fichiers qu'elle couvre : **les pièces des ROUGES et leurs outils**, et **l'audit de secrets « a » avec son tri** (consigne, § 3 : l'audit AVANT de commiter les pièces). Condition du § C : la mesure a eu lieu (les rouges, contre le code de `cb1ddb2`, sur secteur).
+
+```
+docs/preuves/D372/rouges/jouer-rouges.py
+docs/preuves/D372/rouges/lire-rouges.py
+docs/preuves/D372/rouges/avant-api.txt
+docs/preuves/D372/rouges/avant-int.txt
+docs/preuves/D372/rouges/avant-existants-int.txt
+docs/preuves/D372/rouges/lecture-lire-rouges.txt
+docs/preuves/D372/rouges/lecture-des-rouges.md
+docs/preuves/D372/outils/verser.py
+docs/preuves/D372/audit-secrets-d372a.txt
+docs/preuves/D372/tri-audit-d372a.txt
+```
+
+- `jouer-rouges.py` et `lire-rouges.py` : COPIES de ceux de D370 (pièces, jamais promues en instrument, D291) ; seules les listes de fichiers et l'étiquette du lot changent dans le premier, seule la phrase d'en-tête dans le second.
+- `verser.py` : COPIE de celui de D370, logique inchangée (masque les jetons puis le nom d'utilisateur du poste ; le brut reste hors dépôt).
