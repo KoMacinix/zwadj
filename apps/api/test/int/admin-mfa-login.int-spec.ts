@@ -103,7 +103,7 @@ const lignesRefresh = (c: TestContext, userId: string) =>
   c.prisma.$queryRaw<{ token_hash: string; mfa_verified_at: Date | null; revoked_at: Date | null }[]>`SELECT token_hash, mfa_verified_at, revoked_at FROM refresh_tokens WHERE user_id = ${userId}::uuid ORDER BY created_at`;
 const defis = (userId: string) =>
   ctx.prisma.$queryRaw<{ token_hash: string; purpose: string; persistent: boolean; consumed: boolean; attempts: number; ttl_min: number }[]>`
-    SELECT token_hash, purpose::text AS purpose, persistent, consumed_at IS NOT NULL AS consumed, attempts, EXTRACT(EPOCH FROM (expires_at - now())) / 60 AS ttl_min
+    SELECT token_hash, purpose::text AS purpose, persistent, consumed_at IS NOT NULL AS consumed, attempts, (EXTRACT(EPOCH FROM (expires_at - now())) / 60)::float8 AS ttl_min
     FROM admin_mfa_challenges WHERE user_id = ${userId}::uuid ORDER BY id`;
 /** Le contrat d'un refus, sans `path` ni `timestamp` (qui varient par appel). */
 const contrat = (res: Response): string => JSON.stringify({ status: res.status, statusCode: (res.body as { statusCode?: unknown }).statusCode, message: (res.body as { message?: unknown }).message });
