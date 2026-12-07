@@ -3057,7 +3057,7 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ **RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **désigné par l'arbitrage du rang 75 (1 c)** : **MFA-2, la connexion à deux temps**, avec le texte de `claude/rang75-message.md` (la réponse **LA-1 → (b)** comprise), numéros décalés (D374, compteur CINQUANTE-TROIS → CINQUANTE-QUATRE) — **le relecteur le redonnera à jour** : ce texte n'est pas au dépôt, la session ne l'a pas. **Ce qui attend Ko avant** : son geste 0 du rang 74 (la clé dans son `.env`, la migration de D372 — et celle de D369 si elle n'y est pas — sur sa base) ; la ratification de **S-441 à S-448** (D373) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ la MFA (D-7) **bloque toujours tout déploiement**.
 
-⛔ **TABLE D'OUVERTURE DU RANG 75 (D373), recopiée à l'IDENTIQUE de `docs/preuves/D373/table-ouverture.md`** (premier commit du lot, `aa88283`, SEUL ; extension 1 `47f7899`, SEULE) :
+⛔ **TABLE D'OUVERTURE DU RANG 75 (D373), recopiée à l'IDENTIQUE de `docs/preuves/D373/table-ouverture.md`** (premier commit du lot, `aa88283`, SEUL ; extension 1 `47f7899`, extension 2 `ff07bb4`, chacune SEULE) :
 
 ~~~~markdown
 # D373 — rang 75 — table d'ouverture
@@ -3165,6 +3165,12 @@ docs/preuves/D373/portes/build.txt
 docs/preuves/D373/portes/test-int.txt
 docs/preuves/D373/portes/test-e2e.txt
 docs/preuves/D373/portes/etat-machine-pendant.txt
+```
+
+**Extension 2** (07/12/2026, à la clôture) — l'outil du contrôle de fin de lot, versé à côté de sa sortie :
+
+```
+docs/preuves/D373/outils/controle-fin-de-lot.sh
 ```
 ~~~~
 
