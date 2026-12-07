@@ -160,7 +160,8 @@ PORTE_JETON = "if (!requiredRoles.includes(user.role)) throw this.forbidden();"
 PORTE_ADMIN = "if (!requiresAdmin(requiredRoles)) return true;"
 ROLE_LU = "user.role = verdict.role;"
 CORPS_DU_REFUS = 'message: "auth.errors.forbidden"'
-VERDICT_LECTURE = "const verdict = adminAccessVerdict(requiredRoles, await this.accounts.read(user.userId));"
+# ⚠ D374 (rang 76) — ANCRE REPORTÉE : l'appel porte maintenant l'état de la MFA (troisième argument) ; la faute mutée (G-5) est inchangée.
+VERDICT_LECTURE = "const verdict = adminAccessVerdict(requiredRoles, await this.accounts.read(user.userId), { enforced: this.mfaEnforced, claim: user.mfa });"
 
 # ── G — le garde.
 cible("G-1. ⛔ la lecture du compte est supprimée : le jeton est cru de nouveau (le défaut d'origine, D-9)", GARDE,
@@ -173,7 +174,7 @@ cible("G-4. ⛔ le rôle LU n'est plus posé sur la requête : le handler voit c
       ROLE_LU, "user.role = user.role;", {"garde": T("G-4:garde"), "int": T("G-4:int")})
 cible("G-5. ⛔ une panne de la base est AVALÉE et se lit « ADMIN actif » : la requête passe sur une panne (MD-6)", GARDE,
       VERDICT_LECTURE,
-      "const verdict = adminAccessVerdict(requiredRoles, await this.accounts.read(user.userId).catch(() => ({ role: \"ADMIN\", status: \"ACTIVE\" })));",
+      "const verdict = adminAccessVerdict(requiredRoles, await this.accounts.read(user.userId).catch(() => ({ role: \"ADMIN\", status: \"ACTIVE\" })), { enforced: this.mfaEnforced, claim: user.mfa });",
       {"garde": T("G-5:garde"), "int": T("G-5:int"), "source": T("G-5:source")})
 cible("G-6. ⛔ le refus du compte n'a plus le corps du refus de rôle (une clé i18n différente)", GARDE,
       CORPS_DU_REFUS, 'message: "auth.errors.forbidden.admin"', {"garde": T("G-6:garde")})
@@ -196,9 +197,11 @@ cible("V-5. ⛔ le verdict rend le premier rôle de la LISTE au lieu du rôle LU
 
 # ── A — l'adaptateur.
 cible("A-1. ⛔ la lecture ne rend plus le statut : tout compte se lit « non actif » (aucun ADMIN n'entre)", ADAPTATEUR,
-      "select: { role: true, status: true }", "select: { role: true }", {"int": T("A-1:int"), "source": T("A-1:source")})
+      # ⚠ D374 — ANCRE REPORTÉE sur la jointure écrite à la main ; la mesure « source » est RETIRÉE : la garde de source lit la forme de la jointure, plus les colonnes (le statut perdu se mesure par l'intégration).
+      "u.role::text AS role, u.status::text AS status", "u.role::text AS role, NULL::text AS status", {"int": T("A-1:int")})
 cible("A-3. ⛔ la lecture n'est plus par clé primaire (`findFirst` au lieu de `findUnique`)", ADAPTATEUR,
-      "this.prisma.user.findUnique(", "this.prisma.user.findFirst(", {"source": T("A-3:source")})
+      # ⚠ D374 — ANCRE REPORTÉE : la clé primaire est maintenant `WHERE u.id = …::uuid` dans la requête SQL ; la faute mutée (une lecture qui n'est plus par clé primaire) est inchangée.
+      "WHERE u.id = ${userId}::uuid`", "WHERE u.id::text = ${userId}`", {"source": T("A-3:source")})
 
 # ── S — les gardes de SOURCE.
 cible("S-1. ⛔ un contrôleur qui n'est pas dans la liste fermée nomme ADMIN comme valeur (une route « marquée autrement »)", CONTROLEUR_AUTH,
