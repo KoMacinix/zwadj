@@ -11,6 +11,7 @@ import {
 import { TokenService } from "../auth/token.service";
 import { deletionDecisionEntry } from "../common/admin-audit";
 import { Prisma } from "../generated/prisma/client";
+import { eraseAdminMfa } from "../mfa/admin-mfa-store.prisma";
 import { PrismaService } from "../prisma/prisma.service";
 import { AccountEmailsService } from "./account-emails.service";
 import { AccountService } from "./account.service";
@@ -269,6 +270,9 @@ export class AccountDeletionService {
         where: { userId: pending.userId, usedAt: null },
         data: { usedAt: now }
       });
+      // 3 bis. Rang 74 (D372, MFA-1, limite 12, LA-10) — la MFA du compte (facteur, inscription, codes de secours, défis, codes d'inscription) est EFFACÉE, dans cette transaction, avant la ligne de
+      //    journal. ⛔ C'est l'UNIQUE exception écrite à la règle « aucun delete » de ce service (Ko, 1 e) : un secret chiffré et des hachés de codes ne sont ni une commission ni un historique.
+      await eraseAdminMfa(tx, pending.userId);
 
       // 4. ProProfile : coordonnées effacées, `businessName` CONSERVÉ — ce
       //    n'est pas une donnée personnelle, et c'est ce qui permettra

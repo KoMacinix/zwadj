@@ -165,8 +165,8 @@ describe("atomicité (MD-ADM-6 appliqué au premier admin)", () => {
 
 // ── Rang 74 (D372, MFA-1, Q4 c, LA-7) — le code d'inscription à la MFA, délivré par la promotion ──────────────────────────────────────────────
 const codesVivants = (userId: string) =>
-  ctx.prisma.$queryRaw<{ code_hash: string; minutes: number }[]>`
-    SELECT code_hash, EXTRACT(EPOCH FROM (expires_at - now())) / 60 AS minutes FROM admin_mfa_enrollment_codes WHERE user_id = ${userId}::uuid AND consumed_at IS NULL`;
+  ctx.prisma.$queryRaw<{ code_hash: string; minutes: number; expires_at: string }[]>`
+    SELECT code_hash, EXTRACT(EPOCH FROM (expires_at - now())) / 60 AS minutes, expires_at::text AS expires_at FROM admin_mfa_enrollment_codes WHERE user_id = ${userId}::uuid AND consumed_at IS NULL`;
 const lignesDEmission = () => ctx.prisma.auditLog.findMany({ where: { action: MFA_AUDIT_ACTION.ENROLLMENT_CODE_ISSUE } });
 
 describe("Rang 74 — la promotion délivre UN code d'inscription : seul son haché est en base, l'échéance est celle de la base", () => {
@@ -213,7 +213,9 @@ describe("Rang 74 — la promotion délivre UN code d'inscription : seul son hac
     const avant = await codesVivants(a.userId);
     const r = await promoteFirstAdmin(db(), KO.email, OPT());
     expect(r).toEqual({ outcome: "ALREADY_ADMIN", userId: a.userId, enrollmentCode: null });
-    expect(await codesVivants(a.userId)).toEqual(avant);
+    // L'échéance STOCKÉE se compare, jamais les minutes RESTANTES (elles bougent avec now()).
+    const sansRestant = (l: { code_hash: string; expires_at: string }[]) => l.map((x) => ({ code_hash: x.code_hash, expires_at: x.expires_at }));
+    expect(sansRestant(await codesVivants(a.userId))).toEqual(sansRestant(avant));
     expect((await lignesDEmission()).length).toBe(1);
   });
 

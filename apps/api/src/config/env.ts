@@ -1,4 +1,12 @@
 import { z } from "zod";
+import { parseMfaMasterKey } from "../mfa/mfa-vault";
+
+/**
+ * ⛔ Rang 74 (D372, MFA-1, LA-3) — l'IMPOSITION de la MFA ADMIN n'est PAS codée (MFA-2) : tant que cette constante vaut `false`, `ADMIN_MFA_ENFORCED=true` est REFUSÉ partout (le drapeau ne peut pas
+ * dire « imposée » d'une MFA qui ne l'est pas), et la production — qui EXIGE `true` (S-418) — ne démarre pas : « la MFA BLOQUE tout déploiement » (D-7) devient MÉCANIQUE. Le lot qui codera
+ * l'imposition passera cette constante à `true`, et rien d'autre ne l'allume.
+ */
+export const ADMIN_MFA_ENFORCEMENT_AVAILABLE = false;
 
 // Schéma Zod des variables d'environnement — validées au démarrage :
 // l'API refuse de booter avec une config invalide (invariant : entrées validées).
@@ -25,6 +33,27 @@ export const envSchema = z.object({
    * écrite dans le dépôt, dans un fichier d'exemple ni dans un rapport. ⛔ FAIRE TOURNER ce secret (rang 59, D357, R-2) : les PIN stockés ne se vérifient plus (leur haché dépend du secret) et on ne peut pas les RÉÉMETTRE (un PIN n'est rendu qu'UNE fois) — la rotation se fait par EFFACEMENT : `pnpm --filter @zwadj/api run staff:rotate-pins` efface les cinq colonnes du PIN de TOUS les membres (`--dry-run` pour compter, `--confirmer <nom de la base>` pour écrire) ; chaque membre se reconnecte ensuite UNE fois par nom de compte et mot de passe et reçoit un PIN neuf (la connexion par mot de passe en émet un quand celui du membre est absent, expiré ou verrouillé). ⚠ Arrêter l'API AVANT de changer la variable, la relancer APRÈS le script. ⛔ Rang 71 (D369, L36-3c) : le script FERME AUSSI toutes les sessions ouvertes du personnel (raison `PIN_SECRET_ROTATED`) ; il ne révoque aucun appareil. Procédure pas à pas pour Ko : `docs/preuves/D369/rotation-secret-pin-ko.md` (celle de D357 est périmée sur les sessions).
    */
   STAFF_PIN_HMAC_SECRET: z.string().min(32, "STAFF_PIN_HMAC_SECRET doit faire au moins 32 caractères"),
+  /**
+   * Rang 74 (D372, MFA-1, R-1, S-419, LA-4) — la clé maîtresse de la MFA des comptes ADMIN : le base64 CANONIQUE de 32 octets exactement. Deux clés en sont dérivées (chiffrer le secret TOTP, hacher les codes).
+   * OBLIGATOIRE PARTOUT (le schéma refuse de démarrer sans elle), SANS défaut, ET dans `PROD_REQUIRED_EXPLICIT`. Générer : la commande PowerShell de `docs/preuves/D372/cle-mfa-ko.md` — JAMAIS une valeur
+   * écrite dans le dépôt, un fichier d'exemple ni un rapport. Le refus ne répète jamais la valeur reçue. ⚠ La CHANGER rend illisibles les secrets scellés (aucune rotation n'est codée en MFA-1).
+   */
+  MFA_ENCRYPTION_KEY: z.string().refine(
+    (v) => {
+      try {
+        parseMfaMasterKey(v);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    { message: "MFA_ENCRYPTION_KEY doit être le base64 canonique de 32 octets exactement" }
+  ),
+  /** Rang 74 (D372, S-418, LA-3) — le drapeau qui IMPOSERA la MFA aux comptes ADMIN. Seule la chaîne exacte « true » l'ouvrirait ; aujourd'hui « true » est refusé (voir `ADMIN_MFA_ENFORCEMENT_AVAILABLE`). */
+  ADMIN_MFA_ENFORCED: z
+    .string()
+    .optional()
+    .transform((v) => v === "true"),
   /** Durée de vie du JWT d'accès (format @nestjs/jwt : 900s, 15m, 1h…) */
   JWT_ACCESS_TTL: z
     .string()
@@ -166,10 +195,13 @@ const PROD_REQUIRED_EXPLICIT = [
   "PAYMENTS_ENABLED",
   // Rang 58 (D356, R-2, MP-12) — le secret du HMAC du PIN : le schéma l'exige déjà partout (`min(32)`, sans défaut) ; cette liste fait NOMMER la variable par le refus de démarrage de la PRODUCTION comme les
   // autres variables explicites, avec toutes les manquantes d'un coup.
-  "STAFF_PIN_HMAC_SECRET"
+  "STAFF_PIN_HMAC_SECRET",
+  // Rang 74 (D372, R-1, S-418) — la clé de la MFA ADMIN (déjà exigée partout par le schéma) et le drapeau qui l'impose : la production les NOMME au refus avec les autres.
+  "MFA_ENCRYPTION_KEY",
+  "ADMIN_MFA_ENFORCED"
 ] as const;
 
-export function validateEnv(config: Record<string, unknown>): Env {
+export function validateEnv(config: Record<string, unknown>, options: { mfaEnforcementAvailable: boolean } = { mfaEnforcementAvailable: ADMIN_MFA_ENFORCEMENT_AVAILABLE }): Env {
   if (config.NODE_ENV === "production") {
     const missing = PROD_REQUIRED_EXPLICIT.filter((key) => {
       const value = config[key];
@@ -187,6 +219,14 @@ export function validateEnv(config: Record<string, unknown>): Env {
   if (!parsed.success) {
     const details = parsed.error.issues.map((i) => `  - ${i.path.join(".")}: ${i.message}`).join("\n");
     throw new Error(`Variables d'environnement invalides :\n${details}`);
+  }
+  // Rang 74 (D372, LA-3) — un drapeau qui dirait « imposée » d'une MFA qui ne l'est pas est refusé, partout.
+  if (parsed.data.ADMIN_MFA_ENFORCED && !options.mfaEnforcementAvailable) {
+    throw new Error("ADMIN_MFA_ENFORCED vaut true, mais l'imposition de la MFA ADMIN n'est pas encore codée (MFA-2) : la MFA bloque tout déploiement (D-7).");
+  }
+  // Rang 74 (D372, S-418) — la production EXIGE la MFA ADMIN imposée.
+  if (parsed.data.NODE_ENV === "production" && !parsed.data.ADMIN_MFA_ENFORCED) {
+    throw new Error("ADMIN_MFA_ENFORCED doit valoir true en production (S-418) : la MFA des comptes ADMIN est exigée.");
   }
   return parsed.data;
 }

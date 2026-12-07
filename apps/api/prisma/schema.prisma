@@ -254,6 +254,12 @@ model User {
 
   proProfile              ProProfile?
   refreshTokens           RefreshToken[]
+  /// Rang 74 (D372, MFA-1) — la MFA des comptes ADMIN (cinq tables ; la migration `20261206120000_admin_mfa` fait foi, D186).
+  adminMfaFactor          AdminMfaFactor?
+  adminMfaEnrollment      AdminMfaEnrollment?
+  adminMfaBackupCodes     AdminMfaBackupCode[]
+  adminMfaChallenges      AdminMfaChallenge[]
+  adminMfaEnrollmentCodes AdminMfaEnrollmentCode[]
   emailVerificationTokens EmailVerificationToken[]
   passwordResetTokens     PasswordResetToken[]
   bookings                Booking[]
@@ -301,11 +307,91 @@ model RefreshToken {
   /// serveur re-pose le même mode. La révocation globale l'IGNORE (voulu).
   persistent Boolean  @default(true)
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// Rang 74 (D372, MFA-1) — l'instant où le second facteur a été vérifié pour CETTE chaîne de session (MFA-2 l'écrira ; NULL pour toute ligne existante).
+  mfaVerifiedAt DateTime? @map("mfa_verified_at") @db.Timestamptz(6)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("refresh_tokens")
+}
+
+// ── Rang 74 (D372, MFA-1) — la MFA des comptes ADMIN ──────────────────────────────────────────────────────────────────
+// ⚠ L'autorité est la migration `20261206120000_admin_mfa` (D186) : ses CHECK (nonce de 12 octets, compteur dans [0, 10], pas « verrouillé ET en pause », essais d'un défi ≤ 5…) et l'index unique PARTIEL
+// `admin_mfa_enrollment_codes_one_live` (UN code d'inscription vivant par compte) sont invisibles ici. Ne PAS ajouter de `@@unique([userId])` à `AdminMfaEnrollmentCode` : ce serait un second index, complet.
+
+enum AdminMfaChallengePurpose {
+  VERIFY
+  ENROLL
+}
+
+model AdminMfaFactor {
+  userId           String    @id @map("user_id") @db.Uuid
+  secretCiphertext Bytes     @map("secret_ciphertext")
+  secretNonce      Bytes     @map("secret_nonce")
+  keyVersion       Int       @map("key_version") @db.SmallInt
+  version          Int       @default(1)
+  enrolledAt       DateTime  @default(now()) @map("enrolled_at") @db.Timestamptz(6)
+  lastUsedStep     BigInt?   @map("last_used_step")
+  failedCount      Int       @default(0) @map("failed_count") @db.SmallInt
+  pausedUntil      DateTime? @map("paused_until") @db.Timestamptz(6)
+  lockedAt         DateTime? @map("locked_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admin_mfa_factors")
+}
+
+model AdminMfaEnrollment {
+  userId           String   @id @map("user_id") @db.Uuid
+  secretCiphertext Bytes    @map("secret_ciphertext")
+  secretNonce      Bytes    @map("secret_nonce")
+  keyVersion       Int      @map("key_version") @db.SmallInt
+  expiresAt        DateTime @map("expires_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admin_mfa_enrollments")
+}
+
+model AdminMfaBackupCode {
+  id       String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userId   String    @map("user_id") @db.Uuid
+  codeHash String    @map("code_hash")
+  usedAt   DateTime? @map("used_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, codeHash])
+  @@map("admin_mfa_backup_codes")
+}
+
+model AdminMfaChallenge {
+  id         String                   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userId     String                   @map("user_id") @db.Uuid
+  tokenHash  String                   @unique @map("token_hash")
+  purpose    AdminMfaChallengePurpose
+  persistent Boolean
+  expiresAt  DateTime                 @map("expires_at") @db.Timestamptz(6)
+  consumedAt DateTime?                @map("consumed_at") @db.Timestamptz(6)
+  attempts   Int                      @default(0) @db.SmallInt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("admin_mfa_challenges")
+}
+
+model AdminMfaEnrollmentCode {
+  userId     String    @map("user_id") @db.Uuid
+  codeHash   String    @map("code_hash")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  consumedAt DateTime? @map("consumed_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, codeHash])
+  @@map("admin_mfa_enrollment_codes")
 }
 
 // backlog 3.2 — EmailVerificationToken (usage unique, hashé)

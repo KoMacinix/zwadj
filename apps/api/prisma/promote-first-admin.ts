@@ -7,11 +7,15 @@
 //   pnpm --filter @zwadj/api run admin:promote -- --dry-run adresse@exemple.dz     (dit ce qui SERAIT fait, n'écrit RIEN)
 //   pnpm --filter @zwadj/api run admin:promote -- adresse@exemple.dz               (promeut)
 //
+// ⛔ Rang 74 (D372, MFA-1, Q4 c) : la promotion DÉLIVRE le code d'inscription à la MFA — imprimé UNE fois ici, jamais écrit ailleurs (seul son haché est en base), valable 30 minutes, à usage unique. Un compte
+// déjà ADMIN sans facteur reçoit un code neuf (l'ancien est effacé) ; un compte qui a déjà un facteur n'en reçoit aucun. Le script exige `MFA_ENCRYPTION_KEY` (la clé de hachage en est dérivée) : sans elle, ou
+// mal formée, il refuse AVANT toute connexion (code 2), sans jamais répéter la valeur. C'est, avec `src/config/env.ts`, le SEUL lecteur du nom de cette clé (R-1, garde de source).
 // Codes de sortie : 0 = promu, déjà admin, ou (--dry-run) promouvable ; 1 = refusé (rien n'a été écrit) ; 2 = mauvais appel ou base injoignable.
 import "dotenv/config"; // no-op si l'environnement est déjà posé (dotenv n'écrase jamais)
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { promoteFirstAdmin, type PromotionDb, type PromotionResult } from "../src/admin/first-admin";
+import { deriveMfaKeys, parseMfaMasterKey } from "../src/mfa/mfa-vault";
 
 const USAGE = "usage : admin:promote [--dry-run] <adresse e-mail du compte à promouvoir>";
 
@@ -33,13 +37,25 @@ function cible(url: string): string {
   }
 }
 
+/** Le code d'inscription, imprimé UNE fois ; rien si aucun code n'a été délivré. */
+function direLeCode(code: string | null): void {
+  if (code === null) return;
+  console.log(`  Code d'inscription à la MFA (usage unique, valable 30 minutes, il ne sera PLUS JAMAIS affiché) : ${code}`);
+  console.log("  Donnez-le à la personne, de vive voix ou par écrit, jamais par e-mail.");
+}
+
 function dire(r: PromotionResult, dryRun: boolean): number {
+  if (r.outcome !== "REFUSED") direLeCode(r.enrollmentCode);
   switch (r.outcome) {
     case "PROMOTED":
       console.log(`✓ Compte promu ADMIN (identifiant ${r.userId}). Une ligne a été écrite dans le journal. Le rôle prend effet à la PROCHAINE connexion de la personne.`);
       return 0;
     case "ALREADY_ADMIN":
-      console.log(`✓ Ce compte est déjà ADMIN (identifiant ${r.userId}). Rien n'a été écrit.`);
+      console.log(
+        r.enrollmentCode === null
+          ? `✓ Ce compte est déjà ADMIN (identifiant ${r.userId})${dryRun ? " (--dry-run)" : " et a déjà un facteur de MFA"}. Rien n'a été écrit.`
+          : `✓ Ce compte est déjà ADMIN (identifiant ${r.userId}) : un code d'inscription NEUF a été délivré (ci-dessus) ; tout code précédent non utilisé est effacé. Une ligne a été écrite dans le journal.`
+      );
       return 0;
     case "WOULD_PROMOTE":
       console.log(`✓ (--dry-run) Ce compte SERAIT promu ADMIN (identifiant ${r.userId}). Rien n'a été écrit.`);
@@ -65,12 +81,19 @@ async function main(): Promise<number> {
     return 2;
   }
   const dryRun = options.includes("--dry-run");
+  let hashingKey: Buffer;
+  try {
+    hashingKey = deriveMfaKeys(parseMfaMasterKey(process.env.MFA_ENCRYPTION_KEY ?? "")).hashing;
+  } catch {
+    console.error("MFA_ENCRYPTION_KEY absente ou mal formée (apps/api/.env : le base64 de 32 octets) — rien n'a été tenté.");
+    return 2;
+  }
   console.log(`Base visée : ${cible(url)}${dryRun ? "  (--dry-run : aucune écriture)" : ""}`);
 
   const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
   try {
     // ⚠ Le client Prisma n'est pas assignable à l'interface minimale du module (ses délégués sont des génériques surchargés) : le cast est à la FRONTIÈRE, ici, une seule fois.
-    return dire(await promoteFirstAdmin(prisma as unknown as PromotionDb, positionnels[0] as string, { dryRun }), dryRun);
+    return dire(await promoteFirstAdmin(prisma as unknown as PromotionDb, positionnels[0] as string, { dryRun, hashingKey }), dryRun);
   } finally {
     await prisma.$disconnect();
   }
