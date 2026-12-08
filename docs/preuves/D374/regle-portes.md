@@ -47,3 +47,16 @@ Toute pièce versée passe par `docs/preuves/D372/outils/masquer-codes.py` (code
 ## 7. Ce que ce lot écrit sur la machine de Ko (règle de D337)
 
 Aucune lecture ni écriture de la base de développement ; aucun `.env` ; les bases jetables de `test:int` et de l'e2e.
+
+## 8. Les deux échecs de la porte `test` de ce lot, et ce qu'ils sont devenus (08/12/2026) — écrit APRÈS la mesure, pas avant
+
+| Passe | Pièce | Fichier de test | Test | Message exact |
+|---|---|---|---|---|
+| passe du 07/12 (sur `c577cf5`) | `portes/test.txt` | `apps/pro/src/staff/staff-lock.test.tsx` (ligne 268) | « S-297, S-323 — l'interrogation de K-17 … > ⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là » | `AssertionError: expected 1 to be 2 // Object.is equality` |
+| rejeu unique du 07/12 | `portes/test-rejeu.txt` | `apps/client/src/components/account/account-settings-view.test.tsx` | « profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement > ⚠ un premier chiffre refusé reste SEUL avec son message — un fixe ne se tape pas » | `AssertionError: 5 avertissement(s) de console dans un fichier NON exempté.` (`src/test-setup.ts:168:5`, `An update to BookingsSection inside a test was not wrapped in act(...)`) |
+| rejeu 2 du 08/12 (arrêt de la session, avant la mesure) | `portes/frequence/avant/test-rejeu-2.txt` | `apps/pro/src/staff/staff-lock.test.tsx` (ligne 268) | le MÊME test que la passe | `AssertionError: expected 1 to be 2 // Object.is equality` |
+
+**Ce qu'ils sont — MESURÉ** (`portes/frequence/`, `staff-lock/mesure-et-conclusion.md`) :
+- `staff-lock.test.tsx` : l'intermittence existe sur `31c8c3d`, le commit d'AVANT le lot (suite Pro seule : S-297 rouge, 1 sur 3 ; sous charge CPU : 1 sur 12 ; la porte complète : 0 sur 5), et sur `66e07f2` (la porte complète : 2 sur 5 ; sous charge CPU : 5 sur 12). **Cause MESURÉE** par une sonde : à la sortie de `monteActif`, les effets passifs de la garde (minuterie d'interrogation, écouteur `focusin`) n'avaient pas tourné dans 11 montages sur 1 000, et dans aucun sur 1 000 avec un vidage explicite. **Corrigée** (`813a753`, synchronisation seule, `staff-lock/modification.md`) : 24 exécutions sous charge vertes sur 24 (12 sur chaque commit), puis CINQ portes `test` consécutives vertes sur 5 (`portes/cinq/`).
+- `account-settings-view.test.tsx` (client) : la garde des sorties console, famille connue du backlog (D338, D340, D348) ; **non touchée** (consigne du relecteur, point 4) ; une occurrence sur 66e07f2 ; et `account-settings-page.test.tsx` (Pro, même famille) a rougi UNE fois sur 5 sur `31c8c3d` (`portes/frequence/passe-03-test.txt`). Entrée du backlog : « LA PORTE `test` ROUGE À LA PASSE ET AU REJEU UNIQUE DE D374 », annotée.
+- ⚠ **Écrit pour ne pas se lire comme tenu** : la modification supprime une cause MESURÉE ; **elle ne prouve pas une fréquence nulle**, et la fréquence plus élevée observée sur `66e07f2` (7 sur 20 contre 2 sur 20, p ≈ 0,13) n'est ni expliquée ni exclue.

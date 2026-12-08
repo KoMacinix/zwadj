@@ -1,0 +1,19 @@
+# D360 — pièce « D374 staff-lock modifie sous charge, 31c8c3d, rep 12 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 19 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1838 octets, sha256 4bb0f5282f6a99d686b77eeb696b4804e7e8bc93f8aa38008b493ff03eee0f99.
+⛔ PIÈCE MASQUÉE — D374 staff-lock modifie sous charge, 31c8c3d, rep 12. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1053 octets, sha256 dd638df9883a6c0da002c85725ff45d127a5a3947f53a4ce269eda572c90ba08. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro[39m
+
+[90mstdout[2m | src/staff/staff-lock.test.tsx[2m > [22m[2m⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22m[2mle conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-lock.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 1707[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 14:02:15
+[2m   Duration [22m 11.34s[2m (transform 6.18s, setup 266ms, collect 7.50s, tests 1.71s, environment 948ms, prepare 223ms)[22m
+

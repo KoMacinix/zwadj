@@ -1,0 +1,65 @@
+# D360 — pièce « D374 neutralize-r62.py essai avorte (Docker arrete) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 5 occurrence(s) remplacée(s) sur 65 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6084 octets, sha256 427c5fca52ae4e8e6e63345253333ee22a4bf957e808a5db0f53572ca37ed89e.
+⛔ PIÈCE MASQUÉE — D374 neutralize-r62.py essai avorte (Docker arrete). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5300 octets, sha256 2ddc09432c33b2d6878b4bbca2566e43a8784a5bd3130700ba64a95be4fba3cf. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+empreinte du harnais (sha256) : 507046248153fd33597ef65a5bb586641188bf651972aa53d88f0a38007c2979  (neutralize-r62.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `56f9f2e..588dfeb` du rang 62) :
+  contrôle R-2 ✓ 198 fichier(s) du rang 62 (`56f9f2e..588dfeb`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 69 déclarées · 69 jouées · 0 non jouée(s) (sans --int) · 9 mesure(s) distincte(s) · 8 fichier(s) muté(s)
+  pré-vol catalogue : code 0 · passés 8 · en échec 0
+  pré-vol contexte : code 0 · passés 28 · en échec 0
+✗ PRÉ-VOL e2e-r62 : code 1, NON-DÉMARRÉE — aucune ligne de test [chromium] (serveurs ? base ?)
+ver]     err: {
+[WebServer]       "type": "Error",
+[WebServer]       "message": "failed with status code 500",
+[WebServer]       "stack":
+[WebServer]           Error: failed with status code 500
+[WebServer]               at onResFinished (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:115:39)
+[WebServer]               at ServerResponse.onResponseComplete (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:178:14)
+[WebServer]               at ServerResponse.emit (node:events:531:35)
+[WebServer]               at onFinish (node:_http_outgoing:1084:10)
+[WebServer]               at callback (node:internal/streams/writable:766:21)
+[WebServer]               at afterWrite (node:internal/streams/writable:710:5)
+[WebServer]               at afterWriteTick (node:internal/streams/writable:696:10)
+[WebServer]               at process.processTicksAndRejections (node:internal/process/task_queues:88:21)
+[WebServer]     }
+[WebServer] [14:03:19.836] INFO (17764): request errored {"req":{"id":4,"method":"GET","url":"/api/v1/wilayas","query":{},"params":{"path":["wilayas"]},"headers":{"host":"localhost:3101","connection":"keep-alive","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"},"remoteAddress":"::1","remotePort":51159},"res":{"statusCode":500,"headers":{"x-powered-by":"Express","vary":"Origin","access-control-allow-credentials":"true","x-ratelimit-limit":"1000000","x-ratelimit-remaining":"999999","x-ratelimit-reset":"60","content-type":"application/json; charset=utf-8","content-length":"116","etag":"W/\"74-rhLEhxInoG8NO3xK+xlbsRty/4w\""}},"responseTime":5}
+[WebServer]     err: {
+[WebServer]       "type": "Error",
+[WebServer]       "message": "failed with status code 500",
+[WebServer]       "stack":
+[WebServer]           Error: failed with status code 500
+[WebServer]               at onResFinished (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:115:39)
+[WebServer]               at ServerResponse.onResponseComplete (C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\node_modules\.pnpm\pino-http@10.5.0\node_modules\pino-http\logger.js:178:14)
+[WebServer]               at ServerResponse.emit (node:events:531:35)
+[WebServer]               at onFinish (node:_http_outgoing:1084:10)
+[WebServer]               at callback (node:internal/streams/writable:766:21)
+[WebServer]               at afterWrite (node:internal/streams/writable:710:5)
+[WebServer]               at afterWriteTick (node:internal/streams/writable:696:10)
+[WebServer]               at process.processTicksAndRejections (node:internal/process/task_queues:88:21)
+[WebServer]     }
+AggregateError: 
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\e2e:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test specs/r62-pin-verrouillage.e2e.ts --reporter=list
+
+

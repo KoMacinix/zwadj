@@ -1,0 +1,14 @@
+D374 — tri de l'audit de secrets (d), AVANT le commit des pièces d'après la modification de `staff-lock.test.tsx` (D298, D299)
+
+Audit : python3 neutralisation/audit-secrets.py --sortie docs/preuves/D374/audit-secrets-d374d.txt (08/12/2026, 13 548 contextes lus ; sortie scellée, relue identique : True, sceau vérifié à la relecture : True).
+Tri : python3 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D374/audit-secrets-d374c.txt docs/preuves/D374/audit-secrets-d374d.txt
+  calibration : deux bras ✓ ; alertes ABSENTES de la précédente : 389 (ventilation : jeton 384 · mot-de-passe 5) sur 13 548 contextes, contre 13 159 pour (c).
+
+Lues au contexte de la sortie scellée — AUCUNE valeur réelle :
+- 384 [jeton] `portes/final/test-e2e.txt` (192) et `portes/final/test-e2e-passe-2.txt` (192) — les liens de vérification d'e-mail que le serveur de développement imprime pendant l'e2e (`[WebServer] http://localhost:5273/auth/verification-email?token=<…>`) : **déjà MASQUÉS** par `verser.py` (« token=<6 car. masques> masqué #N (43 car.)> », N de 1 à 192 dans chaque fichier) — des jetons d'une base jetable (`zwadj_e2e`, recréée à chaque lancement). Même nature, même nombre (2 × 192) que (b).
+- 3 [mot-de-passe] `portes/final/test-int.txt` — des TITRES de tests d'intégration (`un membre dont le mot de passe est À CHANGER`, `forgot-password … CONSTANTE`, `un temporaire VALABLE : … mustChangePassword`), imprimés par le rapporteur de vitest (lignes 136, 449, 533).
+- 1 [mot-de-passe] `staff-lock/modification.md:18` — une ligne de CODE de test reproduite dans le diff (`mustChangePassword: over.mustChange ?? false`), un nom de champ, aucune valeur.
+- 1 [mot-de-passe] `tri-audit-d374c.txt:8` — le texte du tri précédent, qui cite un titre de test (`hasPassword=…`) : un écho de ma propre pièce, par construction.
+Rien d'autre.
+
+Contrôle « 0 valeur réelle sur N fichiers » : non rejoué, pour la raison écrite à (c) (aucun journal à valeurs réelles dans cette session ; aucune base de développement ni `.env` lus ; les bases sont jetables).

@@ -1,0 +1,14 @@
+HEAD 813a753e9ef191de868578e8f7cd21a435da8d52 | arbre [] | 14:39:00 | SECTEUR | RAM libre 6,074 Mo | chrome 0 | headless_shell 0 | node 0
+=== typecheck départ 14:39:00 | SECTEUR | RAM libre 6,094 Mo | chrome 0 | headless_shell 0 | node 0
+    typecheck : code 0 durée 18 s fin 14:39:19 | SECTEUR | RAM libre 6,089 Mo | chrome 0 | headless_shell 0 | node 0
+=== lint départ 14:39:19 | SECTEUR | RAM libre 6,093 Mo | chrome 0 | headless_shell 0 | node 0
+    lint : code 0 durée 13 s fin 14:39:32 | SECTEUR | RAM libre 6,109 Mo | chrome 0 | headless_shell 0 | node 0
+=== build départ 14:39:33 | SECTEUR | RAM libre 6,114 Mo | chrome 0 | headless_shell 0 | node 0
+    build : code 0 durée 22 s fin 14:39:56 | SECTEUR | RAM libre 6,058 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-int départ 14:39:56 | SECTEUR | RAM libre 6,023 Mo | chrome 0 | headless_shell 0 | node 0
+    test-int : code 0 durée 511 s fin 14:48:28 | SECTEUR | RAM libre 5,291 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-e2e départ 14:48:29 | SECTEUR | RAM libre 5,298 Mo | chrome 0 | headless_shell 0 | node 0
+    test-e2e : code 0 durée 378 s fin 14:54:48 | SECTEUR | RAM libre 5,530 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-e2e-passe-2 départ 14:54:48 | SECTEUR | RAM libre 5,546 Mo | chrome 0 | headless_shell 0 | node 0
+    test-e2e-passe-2 : code 0 durée 354 s fin 15:00:42 | SECTEUR | RAM libre 6,058 Mo | chrome 0 | headless_shell 0 | node 0
+arbre après [] | 15:00:43 | SECTEUR | RAM libre 6,059 Mo | chrome 0 | headless_shell 0 | node 0

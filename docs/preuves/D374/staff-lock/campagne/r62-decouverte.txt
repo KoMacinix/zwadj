@@ -1,0 +1,624 @@
+empreinte du harnais (sha256) : 507046248153fd33597ef65a5bb586641188bf651972aa53d88f0a38007c2979  (neutralize-r62.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle R-2 (aucune ligne d'`apps/api`, de `packages/api-client`, de `packages/types`, de `packages/ui`, aucune migration, dans la plage `56f9f2e..588dfeb` du rang 62) :
+  contrôle R-2 ✓ 198 fichier(s) du rang 62 (`56f9f2e..588dfeb`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 69 déclarées · 63 jouées · 6 non jouée(s) (sans --int) · 8 mesure(s) distincte(s) · 8 fichier(s) muté(s)
+  pré-vol catalogue : code 0 · passés 8 · en échec 0
+  pré-vol contexte : code 0 · passés 28 · en échec 0
+  pré-vol entree : code 0 · passés 14 · en échec 0
+  pré-vol etat : code 0 · passés 54 · en échec 0
+  pré-vol pin : code 0 · passés 20 · en échec 0
+  pré-vol regle : code 0 · passés 9 · en échec 0
+  pré-vol sources : code 0 · passés 43 · en échec 0
+  pré-vol verrou : code 0 · passés 18 · en échec 0
+■ I-1. ⛔ S-301 — les chiffres ARABO-INDIENS ne sont plus convertis (un PIN juste est refusé sans raison visible)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 6 · en échec 3
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ les chiffres ARABO-INDIENS sont convertis vers l'ASCII (sans quoi un PIN juste est refusé 
+         ↳ AssertionError: expected '' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > un mélange des trois alphabets de chiffres est converti chiffre par chiffre
+         ↳ AssertionError: expected '827' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ la longueur est celle de `STAFF_LIMITS.PIN_LENGTH` : un collage plus long est COUPÉ APRÈS 
+         ↳ AssertionError: expected '' to be '3333' // Object.is equality
+■ I-2. ⛔ S-301 — les chiffres arabo-indiens ÉTENDUS ne sont plus convertis
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 7 · en échec 2
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > les chiffres arabo-indiens ÉTENDUS (clavier persan, ourdou) sont convertis de même
+         ↳ AssertionError: expected '' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > un mélange des trois alphabets de chiffres est converti chiffre par chiffre
+         ↳ AssertionError: expected '487' to be '4827' // Object.is equality
+■ I-3. ⛔ S-301 — ce qui n'est pas un chiffre est GARDÉ (espaces, lettres, signes)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 7 · en échec 2
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > tout ce qui n'est pas un chiffre est écarté (espaces, tirets, lettres, signes, retours à la 
+         ↳ AssertionError: expected '4 8-' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ la longueur est celle de `STAFF_LIMITS.PIN_LENGTH` : un collage plus long est COUPÉ APRÈS 
+         ↳ AssertionError: expected 'ab33' to be '3333' // Object.is equality
+■ I-4. ⛔ S-301 — la saisie n'est plus coupée à la longueur du PIN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 8 · en échec 1
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ la longueur est celle de `STAFF_LIMITS.PIN_LENGTH` : un collage plus long est COUPÉ APRÈS 
+         ↳ AssertionError: expected 7 to be 4 // Object.is equality
+■ I-5. ⛔ S-301 — la saisie est coupée UN chiffre trop tôt
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 2 · en échec 7
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > des chiffres ASCII sont gardés tels quels, jusqu'à la longueur du PIN
+         ↳ AssertionError: expected '482' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ les chiffres ARABO-INDIENS sont convertis vers l'ASCII (sans quoi un PIN juste est refusé 
+         ↳ AssertionError: expected '482' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > les chiffres arabo-indiens ÉTENDUS (clavier persan, ourdou) sont convertis de même
+         ↳ AssertionError: expected '482' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > un mélange des trois alphabets de chiffres est converti chiffre par chiffre
+         ↳ AssertionError: expected '482' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > tout ce qui n'est pas un chiffre est écarté (espaces, tirets, lettres, signes, retours à la 
+         ↳ AssertionError: expected '482' to be '4827' // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > applyPinInput — ce que le champ garde de ce qu'on tape ou colle > ⛔ la longueur est celle de `STAFF_LIMITS.PIN_LENGTH` : un collage plus long est COUPÉ APRÈS 
+         ↳ AssertionError: expected 3 to be 4 // Object.is equality
+      FAIL  src/staff/staff-pin-input.test.ts > isPinComplete > vrai à `PIN_LENGTH` chiffres, faux avant
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ I-6. ⛔ S-301 — une saisie « complète » n'est plus jugée sur ses chiffres ASCII
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [regle] code 1 · ROUGE — passés 8 · en échec 1
+      FAIL  src/staff/staff-pin-input.test.ts > isPinComplete > faux pour une chaîne de la bonne longueur qui n'est pas faite de chiffres ASCII (la règle de saisie ne l'a pas produite)
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ I-7. ⛔ D325 — la longueur du PIN est écrite en dur (un 4), plus lue de `@zwadj/types`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > la longueur du PIN vient de `@zwadj/types` : aucun 4 écrit dans la règle de saisie
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ N-1. ⛔ ME-9 — le champ du PIN montre les chiffres (`type="text"` au lieu de `password`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, av
+         ↳ AssertionError: expected 'text' to be 'password' // Object.is equality
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > le champ est un `password` NUMÉRIQUE, `autoComplete="off"`, de nom `staff-pin`, de gauche à droite
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-2. ⛔ ME-9 — le champ du PIN n'est plus numérique
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, av
+         ↳ AssertionError: expected 'text' to be 'numeric' // Object.is equality
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > le champ est un `password` NUMÉRIQUE, `autoComplete="off"`, de nom `staff-pin`, de gauche à droite
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-3. ⛔ ME-9 — le champ du PIN autorise la saisie semi-automatique du navigateur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, av
+         ↳ AssertionError: expected 'on' to be 'off' // Object.is equality
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > le champ est un `password` NUMÉRIQUE, `autoComplete="off"`, de nom `staff-pin`, de gauche à droite
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-4. ⛔ ME-9 — le champ du PIN porte le nom du champ « mot de passe »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, av
+         ↳ AssertionError: expected 'password' to be 'staff-pin' // Object.is equality
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > le champ est un `password` NUMÉRIQUE, `autoComplete="off"`, de nom `staff-pin`, de gauche à droite
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-5. ⛔ ME-8 — le champ du PIN n'est plus de gauche à droite (les chiffres s'inversent en page arabe)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, av
+         ↳ AssertionError: expected 'rtl' to be 'ltr' // Object.is equality
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > le champ est un `password` NUMÉRIQUE, `autoComplete="off"`, de nom `staff-pin`, de gauche à droite
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-6. ⛔ D325 — le champ du PIN reçoit un `maxLength` (un collage long est rogné AVANT la règle de saisie)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, av
+         ↳ AssertionError: expected true to be false // Object.is equality
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ aucun `maxLength` : un collage long ne doit pas être rogné par le navigateur AVANT la règle de saisie (D
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ N-7. ⛔ ME-10 — l'envoi n'est plus à vol unique (deux déclenchements = deux essais consommés)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est 
+         ↳ AssertionError: expected 2 to be 1 // Object.is equality
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ l'envoi est à VOL UNIQUE : un drapeau de référence lu avant tout appel
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-8. ⛔ R-4, LB-19 — la saisie n'est plus vidée AVANT l'attente (le PIN tapé reste lisible dans le document)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 18 · en échec 2
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recop
+         ↳ AssertionError: expected '2468' to be '' // Object.is equality
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document
+         ↳ AssertionError: expected '0000' to be '' // Object.is equality
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > ⛔ l'écran VIDE sa saisie AVANT d'attendre la réponse (le champ contrôlé de React recopie sa valeur dans l'
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-9. ⛔ S-301 — l'envoi part à CHAQUE frappe (jamais attendre la dernière)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l
+         ↳ AssertionError: expected 1 to be +0 // Object.is equality
+■ N-10. ⛔ S-301 — la règle de saisie est ignorée (le champ envoie ce qu'on a tapé, chiffres arabo-indiens compris)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 »
+         ↳ AssertionError: expected null not to be null
+■ N-11. ⛔ ME-6 — un PIN refusé, une limite de débit et une panne se lisent comme la même panne
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 18 · en échec 2
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'oct
+         ↳ AssertionError: expected 'Service momentanément indisponible. R…' to be 'Ce PIN n\'est pas accepté.' // Object.is equality
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : 
+         ↳ AssertionError: expected 'Service momentanément indisponible. R…' to be 'Ce PIN n\'est pas accepté.' // Object.is equality
+■ N-12. ⛔ S-302 — le PIN refusé prend le message GÉNÉRIQUE d'un refus (ni le sien, ni l'aide)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 18 · en échec 2
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'oct
+         ↳ AssertionError: expected 'Cette demande a été refusée.' to be 'Ce PIN n\'est pas accepté.' // Object.is equality
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : 
+         ↳ AssertionError: expected 'Cette demande a été refusée.' to be 'Ce PIN n\'est pas accepté.' // Object.is equality
+■ N-13. ⛔ S-302 — l'aide « trois essais » n'apparaît qu'APRÈS un refus (elle devient un oracle)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ l'aide « trois essais au plus » est là AVANT toute saisie, ap
+         ↳ AssertionError: expected +0 to be 1 // Object.is equality
+■ N-14. ⛔ P5 — « Me connecter avec mon mot de passe » ne mène plus nulle part (le déblocage est impossible)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 18 · en échec 2
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE f
+         ↳ AssertionError: expected null not to be null
+■ N-15. ⛔ DR5 — plusieurs membres reconnus : le premier est choisi d'office (la liste n'est plus offerte)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 3 · en échec 17
+      FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > deux membres reconnus : « Choisir un autre membre » ramène à la liste
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, av
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > le focus entre DANS le champ (ME-17), et le membre choisi est nommé
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 »
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recop
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ l'aide « trois essais au plus » est là AVANT toute saisie, ap
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'oct
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE f
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une 
+         ↳ AssertionError: expected null not to be null
+■ N-16. ⛔ ME-17 — l'écran de verrouillage n'est plus une boîte de dialogue
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 8 · en échec 10
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `h
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'a
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE n
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membr
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus rev
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'auc
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifi
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a
+         ↳ AssertionError: expected null not to be null
+■ N-17. ⛔ ME-17 — l'écran de verrouillage n'est plus modal
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE n
+         ↳ AssertionError: expected 'false' to be 'true' // Object.is equality
+■ N-18. ⛔ P6 — l'écran de verrouillage ne dit plus QUI était connecté
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 16 · en échec 2
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE n
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a
+         ↳ AssertionError: expected null not to be null
+■ N-19. ⛔ S-326 — le membre qui était connecté n'est plus choisi d'office au verrou
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 14 · en échec 4
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membr
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus rev
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'
+         ↳ AssertionError: expected null not to be null
+■ N-20. ⛔ ME-17 — le focus n'entre plus dans le champ du PIN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membr
+         ↳ AssertionError: expected false to be true // Object.is equality
+   [pin] code 1 · ROUGE — passés 18 · en échec 2
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > le focus entre DANS le champ (ME-17), et le membre choisi est nommé
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable 
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-21. ⛔ ME-10 — l'écran ne dit plus qu'il vérifie pendant l'envoi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable 
+         ↳ AssertionError: expected null not to be null
+■ N-22. ⛔ ME-10 — le champ reste saisissable pendant l'envoi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable 
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ N-23. ⛔ DR5 — « Choisir un autre membre » est offert à un membre seul
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un seul membre reconnu : il est choisi d'office, le champ est là, « Choisir un autre
+         ↳ AssertionError: expected <button type="button" …(1)></button> to be null
+■ N-24. ⛔ ME-6 — l'erreur de l'écran du PIN n'est plus affichée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 15 · en échec 5
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'oct
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une 
+         ↳ AssertionError: expected null not to be null
+■ N-25. ⛔ K-23 — l'écran envoie un autre PIN que celui qui a été tapé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 15 · en échec 5
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 »
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recop
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN
+         ↳ AssertionError: expected null not to be null
+■ N-26. ⛔ R-4 — le PIN tapé est écrit dans un stockage du navigateur
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > R-3, ME-1 — aucun secret ne s'écrit nulle part > staff/staff-pin-screen.tsx n'écrit dans aucun stockage, aucune adresse, aucun historique, ni le presse-pap
+         ↳ AssertionError: staff/staff-pin-screen.tsx : /\bsessionStorage\b/: expected true to be false // Object.is equality
+■ N-27. ⛔ R-4 — l'écran lit un PIN dans la réponse de K-23 (qui n'en rend jamais)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · ROUGE — passés 42 · en échec 1
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), R-4, S-301 — le champ du PIN > l'écran du PIN ne lit pas `.pin` d'une réponse : K-23 n'en rend jamais
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ W-1. ⛔ P4 — un poste reconnu voit TOUJOURS le formulaire du mot de passe (le choix du membre n'est jamais offert)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [entree] code 1 · ROUGE — passés 13 · en échec 1
+      FAIL  src/staff/staff-entry-screen.test.tsx > l'écran « Profil du personnel » > ⛔ rang 62 (D360, L36-4b) — un poste RECONNU (des membres déjà vus) voit le CHOIX DU MEMBRE et son PIN, PAS le formulaire
+         ↳ AssertionError: expected null not to be null
+   [pin] code 1 · ROUGE — passés 0 · en échec 20
+      FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > ⛔ la liste ne porte rien d'autre que le nom et le rôle : ni identifiant, ni PIN, ni 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > un seul membre reconnu : il est choisi d'office, le champ est là, « Choisir un autre
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5) > deux membres reconnus : « Choisir un autre membre » ramène à la liste
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > un champ `password` NUMÉRIQUE, sans saisie semi-automatique, de nom distinct, de gauche à droite, SANS `maxlength`, av
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-9, ME-8, ME-17 — le champ du PIN > le focus entre DANS le champ (ME-17), et le membre choisi est nommé
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 »
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > pendant l'envoi le champ est désactivé et dit qu'il vérifie ; il est de nouveau saisissable 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recop
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un refus : le champ est vide, le PIN n'est pas dans le document
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ l'aide « trois essais au plus » est là AVANT toute saisie, ap
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ trois PIN faux, puis le BON : refusé du MÊME message, à l'oct
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > ⛔ le déblocage : le mot de passe rend un PIN NEUF, montré UNE f
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > PIN refusé : le message du PIN ; 429 : 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > « Quitter ce poste » reste offert sur l'écran du PIN (P8) > K-16 est tenté, puis le compte commun est déconnecté
+         ↳ AssertionError: expected null not to be null
+■ W-2. ⛔ P5 — le formulaire du mot de passe n'offre plus le retour au choix du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > P5, S-302 — trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe > « Me connecter avec mon mot de passe » est TOUJOURS visible (la
+         ↳ AssertionError: expected null not to be null
+■ F-1. ⛔ K-23 — la connexion par PIN n'adopte pas le membre (la garde reste fermée sur un PIN juste)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 15 · en échec 5
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > avant la dernière frappe rien ne part ; à la dernière, K-23 reçoit le membre et le PIN, et l
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ des chiffres ARABO-INDIENS sont convertis AVANT l'envoi : K-23 reçoit « 2468 »
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > S-301, ME-10 — l'envoi : à la dernière frappe, UNE seule fois > ⛔ ME-10 : deux déclenchements dans le même tour, la réponse retenue : UN seul appel — c'est 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > ⛔ PENDANT l'envoi (réponse retenue) : le champ est vide et le PIN n'est pas dans le document (React recop
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > R-4 — le PIN tapé n'est nulle part après l'envoi > après un succès : ni le document, ni l'adresse, ni l'historique, ni un stockage ne portent le PIN
+         ↳ AssertionError: expected null not to be null
+   [contexte] code 1 · ROUGE — passés 27 · en échec 1
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > un PIN juste : K-23 reçoit le membre et le PIN, le
+         ↳ AssertionError: expected 'entry' to be 'active' // Object.is equality
+■ F-2. ⛔ D120 — une réponse de K-23 sans membre ouvre quand même
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pin] code 1 · ROUGE — passés 19 · en échec 1
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une 
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-pin-screen.test.tsx > ME-6 — un refus, une limite de débit et une panne se lisent trois fois différemment, et jamais comme la même chose > une réponse de K-23 mal formée est une 
+         ↳ Error: 2 avertissement(s) de console dans un fichier NON exempté.
+■ F-3. ⛔ R-1, S-323 — K-17 est interrogé aussi COUCHE ÉTEINTE (une minuterie pour tout pro)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 16 · en échec 2
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ R-1, S-323 : COUCHE ÉTEINTE — a
+         ↳ AssertionError: expected 1 to be +0 // Object.is equality
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifi
+         ↳ AssertionError: expected 1 to be +0 // Object.is equality
+■ F-4. ⛔ S-297 — la période de l'interrogation double
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 15 · en échec 3
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ rien avant 30 secondes, une lec
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'auc
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+■ F-5. ⛔ S-297 — un onglet MASQUÉ est interrogé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > onglet MASQUÉ : aucune lecture ; 
+         ↳ AssertionError: expected 2 to be 1 // Object.is equality
+■ F-6. ⛔ ME-4 — le retour de focus de la fenêtre n'interroge plus K-17
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 8 · en échec 10
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `h
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'a
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus rev
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE n
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membr
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > le retour de focus de la fenêtre 
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifi
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+■ F-7. ⛔ S-297 — le retour de visibilité de l'onglet n'interroge plus K-17
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > onglet MASQUÉ : aucune lecture ; 
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+■ F-8. ⛔ S-322 — une lecture silencieuse qui lève met la personne dehors (« indisponible »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE
+         ↳ AssertionError: expected null not to be null
+■ F-9. ⛔ S-322 — une réponse mal formée à une lecture silencieuse met la personne dehors
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE
+         ↳ AssertionError: expected null not to be null
+■ F-10. ⛔ ME-12 — une lecture silencieuse plus ANCIENNE que la dernière opération est appliquée
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse
+         ↳ AssertionError: expected <h1></h1> to be null
+■ F-11. ⛔ LB-15 — le retour de visibilité et le retour de focus font DEUX requêtes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ le retour de visibilité ET le r
+         ↳ AssertionError: expected 3 to be 2 // Object.is equality
+■ F-12. ⛔ P6 — le membre qui était connecté n'est plus nommé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 12 · en échec 6
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE n
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membr
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus rev
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a
+         ↳ AssertionError: expected null not to be null
+   [contexte] code 1 · ROUGE — passés 27 · en échec 1
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > `locked` et `lastMember` : verrouillé APRÈS avoir 
+         ↳ AssertionError: expected undefined to be '33333333-3333-4333-8333-000000000015' // Object.is equality
+■ F-13. ⛔ P6 — l'écran n'est jamais « verrouillé »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 8 · en échec 10
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le conteneur est masqué (`display: none` ET `h
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > ⛔ l'écran de verrouillage ne porte RIEN de l'a
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > l'écran de verrouillage est une BOÎTE MODALE n
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié > le focus entre dans le champ du PIN : le membr
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus rev
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > un AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'auc
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifi
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office > après « Verrouiller », l'écran de verrouillage nomme le membre qui l'a
+         ↳ AssertionError: expected null not to be null
+   [contexte] code 1 · ROUGE — passés 27 · en échec 1
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > `locked` et `lastMember` : verrouillé APRÈS avoir 
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ F-14. ⛔ S-297 — la période est écrite en dur dans le fournisseur (plus lue de LA constante)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [sources] code 1 · ROUGE — passés 41 · en échec 2
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > le fournisseur arme UN `setI
+         ↳ AssertionError: expected false to be true // Object.is equality
+      FAIL  src/staff/staff-source-guard.test.ts > ⛔ rang 62 (D360), S-297, S-323 — UNE seule minuterie : celle du fournisseur, de période LA constante, jamais un nombre écrit > aucun fichier du personnel n
+         ↳ AssertionError: staff/staff-layer-context.tsx: expected true to be false // Object.is equality
+■ T-1. ⛔ ME-4 — une lecture qui rend un AUTRE membre n'efface plus le brouillon du premier (l'époque n'avance pas)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface > le serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'
+         ↳ AssertionError: expected 'Dupont-Secret' to be '' // Object.is equality
+   [etat] code 1 · ROUGE — passés 52 · en échec 2
+      FAIL  src/staff/staff-layer-state.test.ts > ⛔ ME-4 — une lecture qui rend un AUTRE membre alors que l'application a été montrée efface le brouillon du premier (LB-14) > l'époque AVANCE, donc le propri
+         ↳ AssertionError: expected +0 to be 1 // Object.is equality
+      FAIL  src/staff/staff-layer-state.test.ts > ⛔ ME-4 — une lecture qui rend un AUTRE membre alors que l'application a été montrée efface le brouillon du premier (LB-14) > ⛔ après quoi A qui revient par 
+         ↳ AssertionError: expected 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' not to be 'compte-1|aaaaaaaa-aaaa-4aaa-8aaa-aaaa…' // Object.is equality
+■ T-2. ⛔ LB-15 — une lecture qui n'apporte rien rend un état NEUF (la coquille se re-rend toutes les 30 s)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · ROUGE — passés 53 · en échec 1
+      FAIL  src/staff/staff-layer-state.test.ts > ⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15) > même membre, mêmes membres reconnu
+         ↳ AssertionError: expected { ownerId: 'compte-1', …(10) } to be { ownerId: 'compte-1', …(10) } // Object.is equality
+■ T-3. ⛔ LB-15 — deux états qui diffèrent par le MEMBRE sont jugés identiques
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · ROUGE — passés 53 · en échec 1
+      FAIL  src/staff/staff-layer-state.test.ts > ⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15) > le rôle ou le nom du membre change
+         ↳ AssertionError: expected { ownerId: 'compte-1', …(10) } not to be { ownerId: 'compte-1', …(10) } // Object.is equality
+■ T-4. ⛔ LB-15 — deux états qui diffèrent par les membres RECONNUS sont jugés identiques
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · ROUGE — passés 52 · en échec 2
+      FAIL  src/staff/staff-layer-state.test.ts > une lecture qui arrive pendant qu'un secret est à l'écran n'adopte PAS le membre (ME-1, LA-19) > « retenir » : le membre rendu par K-17 ne rouvre pas la gar
+         ↳ AssertionError: expected [] to deeply equal [ Array(1) ]
+      FAIL  src/staff/staff-layer-state.test.ts > ⛔ une lecture qui n'apporte rien rend le MÊME état — l'interrogation toutes les 30 s ne re-rend pas la coquille (LB-15) > un membre reconnu de plus : un éta
+         ↳ AssertionError: expected { ownerId: 'compte-1', …(10) } not to be { ownerId: 'compte-1', …(10) } // Object.is equality
+■ T-5. ⛔ S-323 — l'interrogation tourne aussi à l'entrée (un écran verrouillé interroge)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > une minuterie par membre identifi
+         ↳ AssertionError: expected 1 to be +0 // Object.is equality
+   [etat] code 1 · ROUGE — passés 53 · en échec 1
+      FAIL  src/staff/staff-layer-state.test.ts > S-297, S-323 — qui interroge K-17, et à quelle période > ⛔ seuls les états où UN MEMBRE est identifié interrogent : actif et changement obligatoire ; ni l'i
+         ↳ AssertionError: entrée: expected true to be false // Object.is equality
+■ T-6. ⛔ S-323 — l'interrogation ne tourne pas pendant le changement obligatoire
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ ME-12 : une lecture silencieuse
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+   [etat] code 1 · ROUGE — passés 53 · en échec 1
+      FAIL  src/staff/staff-layer-state.test.ts > S-297, S-323 — qui interroge K-17, et à quelle période > ⛔ seuls les états où UN MEMBRE est identifié interrogent : actif et changement obligatoire ; ni l'i
+         ↳ AssertionError: changement obligatoire: expected false to be true // Object.is equality
+■ T-7. ⛔ P6 — une entrée à froid est jugée « verrouillée »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [etat] code 1 · ROUGE — passés 53 · en échec 1
+      FAIL  src/staff/staff-layer-state.test.ts > S-297, S-323 — qui interroge K-17, et à quelle période > « verrouillé » = l'application a été montrée, et l'on est à l'entrée ; une entrée à froid n'est pas
+         ↳ AssertionError: expected true to be false // Object.is equality
+   [contexte] code 1 · ROUGE — passés 27 · en échec 1
+      FAIL  src/staff/staff-layer-context.test.tsx > rang 62 — `pinLogin` : K-23, le membre est adopté, aucun PIN n'entre dans le fournisseur (ME-1, R-4) > `locked` et `lastMember` : verrouillé APRÈS avoir 
+         ↳ AssertionError: expected true to be false // Object.is equality
+■ T-8. ⛔ S-297 — la période de l'interrogation n'est plus de 30 secondes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 15 · en échec 3
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ rien avant 30 secondes, une lec
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ la session a expiré sans qu'auc
+         ↳ AssertionError: expected null not to be null
+      FAIL  src/staff/staff-lock.test.tsx > S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte > ⛔ S-322 : une lecture SILENCIEUSE
+         ↳ AssertionError: expected 1 to be 2 // Object.is equality
+   [etat] code 1 · ROUGE — passés 53 · en échec 1
+      FAIL  src/staff/staff-layer-state.test.ts > S-297, S-323 — qui interroge K-17, et à quelle période > la période est de 30 secondes (cadrage D358, S-297) — UNE constante, que la garde de source confron
+         ↳ AssertionError: expected 60000 to be 30000 // Object.is equality
+■ Y-1. ⛔ ME-17 — le focus ne revient plus à l'élément d'où l'on venait quand l'application se rouvre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus rev
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ Y-2. ⛔ ME-17 — la garde ne retient plus le dernier élément qui a pris le focus
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · ROUGE — passés 17 · en échec 1
+      FAIL  src/staff/staff-lock.test.tsx > ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide > le même membre : sa saisie est là, son brouillon aussi, et le focus rev
+         ↳ AssertionError: expected false to be true // Object.is equality
+■ C-1. ⛔ R-5 — un texte arabe du PIN est la copie du français (non traduit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · ROUGE — passés 6 · en échec 2
+      FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+         ↳ AssertionError: expected 'Vérification…' not to be 'Vérification…' // Object.is equality
+      FAIL  src/staff/staff-catalog.test.ts > la forme des textes > chaque texte arabe est écrit en lettres arabes
+         ↳ AssertionError: staff.ui.pin.checking: expected false to be true // Object.is equality
+■ C-2. ⛔ R-5 — une clé du PIN est renommée dans le catalogue français (la source écrit une clé qui n'existe plus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · ROUGE — passés 4 · en échec 4
+      FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > chaque clé écrite dans une source existe en FRANÇAIS et en ARABE
+         ↳ AssertionError: expected [ 'staff.ui.pin.usePassword' ] to deeply equal []
+      FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > ⛔ chaque clé du catalogue est UTILISÉE par une source (aucune clé morte)
+         ↳ AssertionError: expected [ 'staff.ui.pin.utiliseMotDePasse' ] to deeply equal []
+      FAIL  src/staff/staff-catalog.test.ts > les clés du portillon, dérivées des sources > les deux catalogues portent EXACTEMENT les mêmes clés (parité)
+         ↳ AssertionError: expected [ 'staff.ui.denied.back', …(97) ] to deeply equal [ 'staff.ui.denied.back', …(97) ]
+      FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte vide ; aucun texte arabe identique au français (une copie non traduite)
+         ↳ AssertionError: expected 0 to be greater than 0
+■ C-3. ⛔ S-302 — l'aide du PIN annonce un nombre d'essais restants
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [catalogue] code 1 · ROUGE — passés 7 · en échec 1
+      FAIL  src/staff/staff-catalog.test.ts > la forme des textes > aucun texte du portillon ne dit la longueur du PIN ni un nombre d'essais restants (l'écran ne peut pas les connaître, S-302)
+         ↳ AssertionError: expected true to be false // Object.is equality
+  empreintes : 8 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+DÉCOUVERTE : 63 cible(s) jouée(s) sur 69, aucun verdict écrit.
+arbre rendu à son état de départ : vérifié.
+code 0

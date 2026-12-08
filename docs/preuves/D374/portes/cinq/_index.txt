@@ -1,0 +1,17 @@
+HEAD 813a753e9ef191de868578e8f7cd21a435da8d52 | arbre [] | 14:30:01 | SECTEUR | RAM libre 6,175 Mo | chrome 0 | headless_shell 0 | node 0
+=== passe 01 départ 14:30:01 | SECTEUR | RAM libre 6,177 Mo | chrome 0 | headless_shell 0 | node 0
+    code 0 durée 102 s fin 14:31:44 | SECTEUR | RAM libre 6,135 Mo | chrome 0 | headless_shell 0 | node 0
+    VERTE (1 sur 5)
+=== passe 02 départ 14:31:45 | SECTEUR | RAM libre 6,129 Mo | chrome 0 | headless_shell 0 | node 0
+    code 0 durée 103 s fin 14:33:29 | SECTEUR | RAM libre 6,154 Mo | chrome 0 | headless_shell 0 | node 0
+    VERTE (2 sur 5)
+=== passe 03 départ 14:33:29 | SECTEUR | RAM libre 6,145 Mo | chrome 0 | headless_shell 0 | node 0
+    code 0 durée 112 s fin 14:35:22 | SECTEUR | RAM libre 6,137 Mo | chrome 0 | headless_shell 0 | node 0
+    VERTE (3 sur 5)
+=== passe 04 départ 14:35:22 | SECTEUR | RAM libre 6,118 Mo | chrome 0 | headless_shell 0 | node 0
+    code 0 durée 103 s fin 14:37:05 | SECTEUR | RAM libre 6,133 Mo | chrome 0 | headless_shell 0 | node 0
+    VERTE (4 sur 5)
+=== passe 05 départ 14:37:06 | SECTEUR | RAM libre 6,092 Mo | chrome 0 | headless_shell 0 | node 0
+    code 0 durée 103 s fin 14:38:50 | SECTEUR | RAM libre 6,130 Mo | chrome 0 | headless_shell 0 | node 0
+    VERTE (5 sur 5)
+bilan: 5 vertes en 5 passes
