@@ -180,3 +180,16 @@ docs/preuves/D374/neutralisation/bilan-touchees.txt
 ```
 neutralisation/neutralize-r72.py
 ```
+
+**Extension 3** (07/12/2026, après la passe des portes) — les journaux que `passe-secteur.sh` a produits, versés masqués à côté de `passe-1.txt` (qui est son `_index.txt`), et le REJEU unique de la porte `test` (règle de D340) :
+
+```
+docs/preuves/D374/portes/typecheck.txt
+docs/preuves/D374/portes/lint.txt
+docs/preuves/D374/portes/test.txt
+docs/preuves/D374/portes/build.txt
+docs/preuves/D374/portes/test-int.txt
+docs/preuves/D374/portes/test-e2e.txt
+docs/preuves/D374/portes/etat-machine-pendant.txt
+docs/preuves/D374/portes/test-rejeu.txt
+```
