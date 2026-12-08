@@ -1,0 +1,55 @@
+D374 — contrôle de fin de lot · 08/12/2026 09:25:51 · HEAD 44d4cabbb421eb5ca6da4413bf895087a7b9bf68
+== les commits du lot (--first-parent, du plus ancien au plus récent) : 17
+  fef0087 docs(rang-76): D374 - table d'ouverture, SEULE (MFA-2, la connexion a deux temps d'un administrateur, drapeau ferme)
+  7e6ee93 docs(rang-76): D374 - la consigne versee, la regle des portes (avant toute mesure), la lecture adverse et les modes de defaillance (avant le
+  3fc8fbe test(rang-76): D374 - les tests de MFA-2, AVANT le code : la connexion a deux temps (integration, drapeau leve par l'option de test), la ses
+  9c9552c docs(rang-76): D374 - les rouges LUS contre 31c8c3d, AVANT le premier commit de code (api 10 AssertionError + 1 collecte ; int 20 AssertionE
+  d08be63 test(rang-76): D374 - correction d'un test APRES ses rouges (declaree) : l'echeance du defi se lit en float8 (EXTRACT/60 rendait un numeric,
+  4300ed8 feat(rang-76): D374 - MFA-2, la connexion a deux temps d'un administrateur (drapeau ferme) : le defi au login, POST /auth/mfa/verify, la pre
+  85af72e test(rang-76): D374 - un test AJOUTE apres les rouges (declare) : deux codes de secours valides en parallele sur le meme defi ouvrent UNE se
+  3c1eabf fix(rang-76): D374 - l'echeance du defi n'est jugee qu'a la reservation (une seule autorite par question, D78) ; la consommation ne garde qu
+  7bb98cd test(rang-76): D374 - le harnais neutralize-r76.py : 37 cibles (le defi au login, la verification, le renouvellement, le garde, la claim, le
+  504c413 docs(rang-76): D374 - extension 1 de la table, SEULE : les huit campagnes designees par lancer-touchees.py, declarees par chemin complet ava
+  539f3d2 docs(rang-76): D374 - extension 2 de la table, SEULE : le report des trois ancres de neutralize-r72.py perimees par ce lot
+  c577cf5 test(rang-76): D374 - neutralize-r72.py : trois ancres reportees sur le code de MFA-2 (G-5, A-1, A-3), la faute mutee inchangee ; A-1 perd s
+  1e5568d docs(rang-76): D374 - extension 3 de la table, SEULE : les journaux de la passe des portes et le rejeu unique de la porte test
+  031a477 docs(rang-76): D374 - les pieces d'apres le code, avec l'audit de secrets (b) et son tri : la campagne r76 (37 sur 37), les huit campagnes t
+  e4af35b docs(rang-76): D374 - premiere ecriture d'autorite, SEULE : l'arbitrage de Ko du rang 76 dans l'ordre des rangs (MFA-2 ; S-441 a S-448 ratif
+  097afb2 docs(rang-76): D374 - extension 4 de la table, SEULE : la liste de cloture est complete (aucun fichier neuf)
+  44d4cab docs(rang-76): D374 - cloture : RANG 76 CLOS SUR LE CODE, NON POUSSE (porte test rouge hors lot, decision de Ko), RANG 77 EN ATTENTE DE CADR
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de fef0087 : docs/preuves/D374/table-ouverture.md (attendu docs/preuves/D374/table-ouverture.md)
+== 2. tout fichier du diff est déclaré par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non déclarés sur 74 examinés : 0 (attendu 0)
+== 3. l'ordre
+  ✓ lecture adverse (7e6ee93) avant le premier .md d'autorité (e4af35b) : oui (attendu oui)
+  ✓ modes de défaillance (7e6ee93) avant les rouges (9c9552c), R-2 : oui (attendu oui)
+  ✓ règle des portes (7e6ee93) avant la première pièce de mesure (9c9552c) : oui (attendu oui)
+  ✓ les tests (3fc8fbe) commités avant leurs rouges : oui (attendu oui)
+  ✓ le commit des tests ne porte aucun fichier de production : 0 (attendu 0)
+  ✓ les pièces des rouges (9c9552c) AVANT le premier code (4300ed8), D334 : oui (attendu oui)
+  ✓ la première écriture d'autorité est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 76 (lignes ajoutées qui ouvrent le bloc) : 1 (attendu 1)
+  ✓ calibration, bras négatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ l'audit (a) (9c9552c) commité avec ou avant les pièces des rouges : oui (attendu oui)
+  ✓ l'audit (b) (031a477) commité avec ou avant les pièces d'après le code (031a477) : oui (attendu oui)
+  ✓ l'extension 1 (504c413) est SEULE : docs/preuves/D374/table-ouverture.md (attendu docs/preuves/D374/table-ouverture.md)
+  ✓ l'extension 2 (539f3d2) est SEULE : docs/preuves/D374/table-ouverture.md (attendu docs/preuves/D374/table-ouverture.md)
+  ✓ l'extension 3 (1e5568d) est SEULE : docs/preuves/D374/table-ouverture.md (attendu docs/preuves/D374/table-ouverture.md)
+  ✓ l'extension 4 (097afb2) est SEULE : docs/preuves/D374/table-ouverture.md (attendu docs/preuves/D374/table-ouverture.md)
+  ✓ l'extension 1 avant le bilan des campagnes qu'elle déclare : oui (attendu oui)
+  ✓ l'extension 2 avant la modification de neutralize-r72.py : oui (attendu oui)
+  ✓ l'extension 3 avant les journaux des portes : oui (attendu oui)
+== 4. le périmètre (R-5, R-1)
+  ✓ fichiers de apps/api/prisma/ (aucune migration, aucun schéma) : 0 (attendu 0)
+  ✓ fichiers de packages/i18n/ (aucun écran) : 0 (attendu 0)
+  ✓ la constante reste false (R-1) : 1 (attendu 1)
+== 5. la copie de la table dans ZWADJ_CONTINUITE.md
+  ✓ copie identique à la table : True (10759 caractères comparés)
+== 6. l'arbre
+  ✓ stash : 0 (attendu 0)
+  ✓ worktrees : 1 (attendu 1)
+  git status --porcelain : 1 ligne(s) — ce contrôle tourne AVANT le commit de sa propre sortie
+  local HEAD : 44d4cabbb421eb5ca6da4413bf895087a7b9bf68 · origin/main : 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+  ⛔ NON POUSSÉ : la porte test est rouge (passe et rejeu unique, hors lot) ; D270 ; la poussée attend la décision de Ko.
+== BILAN : toutes les conditions tenues
