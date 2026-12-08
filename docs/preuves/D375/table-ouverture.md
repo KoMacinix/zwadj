@@ -142,3 +142,14 @@ docs/preuves/D375/outils/controle-fin-de-lot.sh
 ```
 apps/api/test/int/log-capture.ts
 ```
+
+**Extension 2** (08/12/2026, AVANT la correction du test et AVANT les pièces des rouges) — la PREMIÈRE passe des rouges a trouvé un défaut de mes tests (14 rouges par `TypeError`, illisibles comme morsures : `rouges/premiere-passe/lecture.md`). Sont déclarés : la première passe, gardée telle quelle à côté de la passe qui la remplace, et les deux outils de versement masqué de ce lot (le versement des pièces passe par eux ; le second cherche les formes du secret TOTP, que le masquage de D372 ne connaît pas). La correction du test elle-même touche un fichier DÉJÀ déclaré (`apps/api/test/int/admin-mfa-enroll.int-spec.ts`).
+
+```
+docs/preuves/D375/rouges/premiere-passe/lecture.md
+docs/preuves/D375/rouges/premiere-passe/avant-api.txt
+docs/preuves/D375/rouges/premiere-passe/avant-int.txt
+docs/preuves/D375/rouges/premiere-passe/avant-clients.txt
+docs/preuves/D375/outils/chercher-secrets.py
+docs/preuves/D375/outils/verser-masque.sh
+```
