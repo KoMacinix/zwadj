@@ -193,3 +193,5 @@ docs/preuves/D374/portes/test-e2e.txt
 docs/preuves/D374/portes/etat-machine-pendant.txt
 docs/preuves/D374/portes/test-rejeu.txt
 ```
+
+**Extension 4** (07/12/2026, à la clôture) — l'outil du contrôle de fin de lot est déjà déclaré en B ; s'ajoute la copie de la sortie de l'audit qui le précède, rien d'autre. *(Aucun fichier neuf : cette extension constate que la liste B « écritures d'autorité et clôture » est complète.)*
