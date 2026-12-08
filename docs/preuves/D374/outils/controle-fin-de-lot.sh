@@ -47,7 +47,7 @@ ok "$(git show $MD | grep -c '^+⛔ \*\*ARBITRÉ PAR KO — LE RANG 76 (D374)\*\
 ok "$(git show $(git rev-parse $MD~1) | grep -c '^+⛔ \*\*ARBITRÉ PAR KO — LE RANG 76 (D374)\*\*')" "0" "calibration, bras négatif : le commit d'avant ne l'ouvre pas"
 ok "$([ $(pos $AA) -le $(pos $ROUGE) ] && echo oui || echo non)" "oui" "l'audit (a) (${AA:0:7}) commité avec ou avant les pièces des rouges"
 ok "$([ $(pos $AB) -le $(pos $PO) ] && echo oui || echo non)" "oui" "l'audit (b) (${AB:0:7}) commité avec ou avant les pièces d'après le code (${PO:0:7})"
-for e in 1 2 3 4; do
+for e in 1 2 3 4 5 6 7; do
   EXT=$(git log --first-parent --format=%H --grep="extension $e de la table" $DEP..HEAD)
   ok "$(git show --name-only --format= $EXT | tr '\n' ' ' | sed 's/ $//')" "$T" "l'extension $e (${EXT:0:7}) est SEULE"
 done
@@ -57,6 +57,27 @@ E3=$(git log --first-parent --format=%H --grep='extension 3 de la table' $DEP..H
 ok "$([ $(pos $E1) -lt $(pos $BT) ] && echo oui || echo non)" "oui" "l'extension 1 avant le bilan des campagnes qu'elle déclare"
 ok "$([ $(pos $E2) -lt $(pos $R72) ] && echo oui || echo non)" "oui" "l'extension 2 avant la modification de neutralize-r72.py"
 ok "$([ $(pos $E3) -lt $(pos $PO) ] && echo oui || echo non)" "oui" "l'extension 3 avant les journaux des portes"
+# ── 08/12/2026 : la porte test instruite (réponses du relecteur) — extensions 5, 6, 7 ; D334, 5 pour la modification de staff-lock.test.tsx
+E5=$(git log --first-parent --format=%H --grep='extension 5 de la table' $DEP..HEAD)
+E6=$(git log --first-parent --format=%H --grep='extension 6 de la table' $DEP..HEAD)
+E7=$(git log --first-parent --format=%H --grep='extension 7 de la table' $DEP..HEAD)
+FQ=$(premier_touchant docs/preuves/D374/portes/frequence/_index.txt)
+SO=$(premier_touchant docs/preuves/D374/staff-lock/sonde/sonde-avant.txt)
+SL=$(premier_touchant apps/pro/src/staff/staff-lock.test.tsx)
+AC=$(premier_touchant docs/preuves/D374/audit-secrets-d374c.txt)
+AD=$(premier_touchant docs/preuves/D374/audit-secrets-d374d.txt)
+CQ=$(premier_touchant docs/preuves/D374/portes/cinq/_index.txt)
+ok "$([ $(pos $E5) -lt $(pos $FQ) ] && echo oui || echo non)" "oui" "l'extension 5 (${E5:0:7}) avant les pièces de la mesure de fréquence (${FQ:0:7})"
+ok "$([ $(pos $E6) -lt $(pos $SO) ] && echo oui || echo non)" "oui" "l'extension 6 (${E6:0:7}) avant les pièces de la sonde (${SO:0:7})"
+ok "$([ $(pos $E6) -lt $(pos $SL) ] && echo oui || echo non)" "oui" "l'extension 6 avant la modification de staff-lock.test.tsx (${SL:0:7})"
+ok "$([ $(pos $SO) -lt $(pos $SL) ] && echo oui || echo non)" "oui" "les pièces des rouges de la sonde (${SO:0:7}) AVANT la modification du test (${SL:0:7}), D334"
+ok "$([ $(pos $AC) -le $(pos $SO) ] && echo oui || echo non)" "oui" "l'audit (c) (${AC:0:7}) commité avec ou avant les pièces de la sonde"
+ok "$(git show --name-only --format= $SL | tr '
+' ' ' | sed 's/ $//')" "apps/pro/src/staff/staff-lock.test.tsx" "le commit de la modification (${SL:0:7}) ne porte QUE staff-lock.test.tsx"
+ok "$([ $(pos $E7) -lt $(pos $CQ) ] && echo oui || echo non)" "oui" "l'extension 7 (${E7:0:7}) avant les pièces des cinq portes (${CQ:0:7})"
+ok "$([ $(pos $AD) -le $(pos $CQ) ] && echo oui || echo non)" "oui" "l'audit (d) (${AD:0:7}) commité avec ou avant les pièces des cinq portes"
+ok "$(git diff --name-only 9b4d5ff..HEAD -- apps packages | tr '
+' ' ' | sed 's/ $//')" "apps/pro/src/staff/staff-lock.test.tsx" "depuis les pièces de la sonde, le seul fichier d'apps/ ou de packages/ touché est staff-lock.test.tsx"
 
 echo "== 4. le périmètre (R-5, R-1)"
 ok "$(git diff --name-only $DEP..HEAD | grep -c '^apps/api/prisma/')" "0" "fichiers de apps/api/prisma/ (aucune migration, aucun schéma)"
@@ -76,5 +97,5 @@ ok "$(git stash list | wc -l | tr -d ' ')" "0" "stash"
 ok "$(git worktree list | wc -l | tr -d ' ')" "1" "worktrees"
 echo "  git status --porcelain : $(git status --porcelain | wc -l | tr -d ' ') ligne(s) — ce contrôle tourne AVANT le commit de sa propre sortie"
 echo "  local HEAD : $(git rev-parse HEAD) · origin/main : $(git rev-parse origin/main)"
-echo "  ⛔ NON POUSSÉ : la porte test est rouge (passe et rejeu unique, hors lot) ; D270 ; la poussée attend la décision de Ko."
+if [ "${1:-avant}" = "apres" ]; then ok "$(git rev-parse HEAD)" "$(git rev-parse origin/main)" "APRÈS la poussée : local = origin/main (git fetch fait avant)"; else echo "  (mode « avant » : la poussée suit ce contrôle ; relancer avec l'argument « apres » après git push et git fetch)"; fi
 echo "== BILAN : $([ $KO = 0 ] && echo 'toutes les conditions tenues' || echo 'AU MOINS UNE CONDITION MANQUE')"
