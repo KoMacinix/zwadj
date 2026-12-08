@@ -3,11 +3,12 @@ import { ConfigService } from "@nestjs/config";
 import { JwtModule, type JwtSignOptions } from "@nestjs/jwt";
 import { readMfaKeys } from "../config/env";
 import { PrismaAdminMfaChallenges } from "../mfa/admin-mfa-challenges.prisma";
+import { PrismaAdminMfaEnrollment } from "../mfa/admin-mfa-enrollment.prisma";
 import { PrismaAdminMfaStore } from "../mfa/admin-mfa-store.prisma";
 import { PrismaService } from "../prisma/prisma.service";
 import { PrismaAdminAccountReader } from "./admin-account.prisma";
 import { ADMIN_ACCOUNT_READER } from "./admin-access";
-import { ADMIN_MFA_CHALLENGES, ADMIN_MFA_ENFORCEMENT, ADMIN_MFA_KEYS, ADMIN_MFA_STORE, AdminMfaLoginService } from "./admin-mfa-login.service";
+import { ADMIN_MFA_CHALLENGES, ADMIN_MFA_ENFORCEMENT, ADMIN_MFA_ENROLLMENT, ADMIN_MFA_KEYS, ADMIN_MFA_STORE, AdminMfaLoginService } from "./admin-mfa-login.service";
 import { AuthController } from "./auth.controller";
 import { AuthEmailsService } from "./auth-emails.service";
 import { AuthService } from "./auth.service";
@@ -62,7 +63,9 @@ import { TokenService } from "./token.service";
     { provide: ADMIN_MFA_ENFORCEMENT, inject: [ConfigService], useFactory: (config: ConfigService): boolean => config.getOrThrow<boolean>("ADMIN_MFA_ENFORCED") },
     { provide: ADMIN_MFA_KEYS, inject: [ConfigService], useFactory: (config: ConfigService) => readMfaKeys(config) },
     { provide: ADMIN_MFA_STORE, inject: [PrismaService], useFactory: (prisma: PrismaService) => new PrismaAdminMfaStore(prisma) },
-    { provide: ADMIN_MFA_CHALLENGES, inject: [PrismaService], useFactory: (prisma: PrismaService) => new PrismaAdminMfaChallenges(prisma) }
+    { provide: ADMIN_MFA_CHALLENGES, inject: [PrismaService], useFactory: (prisma: PrismaService) => new PrismaAdminMfaChallenges(prisma) },
+    // Rang 77 (D375, MFA-3) — l'adaptateur de l'inscription, construit ICI comme les deux autres (une classe nue : la garde de source de `src/mfa/` interdit tout décorateur Nest).
+    { provide: ADMIN_MFA_ENROLLMENT, inject: [PrismaService], useFactory: (prisma: PrismaService) => new PrismaAdminMfaEnrollment(prisma) }
   ],
   // JwtModule exporté : les APP_GUARD déclarés dans app.module (contexte racine)
   // doivent pouvoir résoudre JwtService ; ADMIN_ACCOUNT_READER, de même (rang 72).

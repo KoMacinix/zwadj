@@ -19,6 +19,10 @@ import {
   type LoginResponse,
   type MeResponse,
   type MfaChallengeResponse,
+  type MfaEnrollConfirmInput,
+  type MfaEnrollConfirmResponse,
+  type MfaEnrollStartInput,
+  type MfaEnrollStartResponse,
   type MfaVerifyInput,
   type RegisterInput,
   type RegisterResponse,
@@ -97,6 +101,12 @@ export interface LoginResult {
  * le cookie que s'il existe : un défi n'est pas une session.
  */
 export type LoginOutcomeResult = LoginResult | { response: MfaChallengeResponse; refreshCookie?: undefined };
+
+/** Rang 77 (D375) — sortie de `enrollConfirm()` : la session ouverte à l'inscription ET les dix codes de secours. */
+export interface EnrollConfirmResult {
+  response: MfaEnrollConfirmResponse;
+  refreshCookie: { value: string; expiresAt: Date; persistent: boolean };
+}
 
 /**
  * Sortie de refresh() — D116. Type DISTINCT de `LoginResult`, et pas un
@@ -331,6 +341,35 @@ export class AuthService {
 
     return {
       response: { accessToken: await this.jwt.signAsync(this.accessPayload(user, verdict.claim)), user: this.toAuthUserDTO(user) },
+      refreshCookie: { value: refreshRaw, expiresAt, persistent: verdict.persistent }
+    };
+  }
+
+  /**
+   * Rang 77 (D375, MFA-3) — POST /auth/mfa/enroll/start : le secret en attente d'un administrateur sans facteur, rendu UNE fois. ⛔ CHEMIN CRITIQUE (auth, identité) — revue humaine requise.
+   * Tout refus : le MÊME 401 `MFA_INVALID`. Aucun jeton, aucun cookie : un secret n'est pas une session.
+   */
+  async enrollStart(input: MfaEnrollStartInput): Promise<MfaEnrollStartResponse> {
+    const r = await this.adminMfa.enrollStart(input.challengeToken, input.enrollmentCode);
+    if (!r.ok) throw this.mfaInvalid();
+    return { secret: r.secret, otpauthUrl: r.otpauthUrl };
+  }
+
+  /**
+   * Rang 77 (D375, MFA-3) — POST /auth/mfa/enroll/confirm : le premier code valide inscrit le facteur ; la session s'ouvre avec sa preuve et les dix codes de secours sont rendus UNE fois.
+   * ⛔ CHEMIN CRITIQUE (auth, identité, concurrence) — revue humaine requise. Le facteur, les codes, la consommation du code d'inscription et du défi, la ligne de rafraîchissement et la ligne de
+   * journal sont UNE transaction de l'adaptateur ; le jeton d'accès se signe APRÈS le commit. Aucun `try/catch` : une panne remonte, rien n'est écrit.
+   */
+  async enrollConfirm(input: MfaEnrollConfirmInput): Promise<EnrollConfirmResult> {
+    const refreshRaw = this.tokens.generate();
+    const ttlDays = this.config.getOrThrow<number>("REFRESH_TOKEN_TTL_DAYS");
+    const expiresAt = new Date(Date.now() + ttlDays * 86_400_000);
+    const verdict = await this.adminMfa.enrollConfirm(input.challengeToken, input.code, { refreshTokenHash: this.tokens.hash(refreshRaw), expiresAt });
+    if (!verdict.ok) throw this.mfaInvalid();
+    const user = await this.prisma.user.findUnique({ where: { id: verdict.userId }, select: AUTH_USER_SELECT });
+    if (!user) throw this.mfaInvalid();
+    return {
+      response: { accessToken: await this.jwt.signAsync(this.accessPayload(user, verdict.claim)), user: this.toAuthUserDTO(user), backupCodes: verdict.backupCodes },
       refreshCookie: { value: refreshRaw, expiresAt, persistent: verdict.persistent }
     };
   }

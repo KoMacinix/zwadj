@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Req, Res } from "@nestjs/common";
+import { Body, Controller, Get, Header, HttpCode, HttpStatus, Inject, Param, Post, Req, Res } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import {
   ApiBearerAuth,
@@ -16,6 +16,8 @@ import {
   forgotPasswordSchema,
   googleAuthSchema,
   loginSchema,
+  mfaEnrollConfirmSchema,
+  mfaEnrollStartSchema,
   mfaVerifySchema,
   registerSchema,
   resendVerificationSchema,
@@ -29,6 +31,10 @@ import {
   type LoginOutcome,
   type LogoutResponse,
   type MeResponse,
+  type MfaEnrollConfirmInput,
+  type MfaEnrollConfirmResponse,
+  type MfaEnrollStartInput,
+  type MfaEnrollStartResponse,
   type MfaVerifyInput,
   type MfaVerifyResponse,
   type RefreshResponse,
@@ -131,6 +137,37 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response
   ): Promise<MfaVerifyResponse> {
     const { response, refreshCookie } = await this.auth.verifyMfa(body);
+    res.cookie(AUTH.REFRESH_COOKIE_NAME, refreshCookie.value, this.refreshCookieOptions(refreshCookie));
+    return response;
+  }
+
+  // ⛔ Rang 77 (D375, MFA-3) — l'INSCRIPTION d'un administrateur, en deux routes `@Public()` (aucun jeton à cet instant : le défi `ENROLL` EST l'authentification). Tout refus : le MÊME 401 `MFA_INVALID`.
+  // `Cache-Control: no-store` : la réponse porte un SECRET (start) ou les dix codes de secours (confirm), rendus UNE fois (R-4) — aucun cache, aucun intermédiaire ne doit les garder. Limite par IP sur le MÊME levier de test (D128).
+  @Public()
+  @Post("mfa/enroll/start")
+  @HttpCode(HttpStatus.OK)
+  @Header("Cache-Control", "no-store")
+  @Throttle({ default: AUTH_THROTTLE.mfaEnroll })
+  @ApiOperation({ summary: "Inscription à la MFA, 1/2 (MFA-3) — le défi ENROLL et le code d'inscription ; rend le SECRET UNE fois (Base32 groupé et lien otpauth://)" })
+  @ApiOkResponse({ description: "{ secret, otpauthUrl } — jamais relisible ; Cache-Control: no-store ; AUCUN cookie" })
+  @ApiUnauthorizedResponse({ description: "MFA_INVALID (défi inconnu/expiré/consommé/d'une autre finalité, code d'inscription refusé, compte inéligible — indistincts)" })
+  enrollStart(@Body(new ZodValidationPipe(mfaEnrollStartSchema)) body: MfaEnrollStartInput): Promise<MfaEnrollStartResponse> {
+    return this.auth.enrollStart(body);
+  }
+
+  @Public()
+  @Post("mfa/enroll/confirm")
+  @HttpCode(HttpStatus.OK)
+  @Header("Cache-Control", "no-store")
+  @Throttle({ default: AUTH_THROTTLE.mfaEnroll })
+  @ApiOperation({ summary: "Inscription à la MFA, 2/2 (MFA-3) — le premier code valide inscrit le facteur ; rend la session ET les dix codes de secours, UNE fois" })
+  @ApiOkResponse({ description: "{ accessToken, user, backupCodes } + Set-Cookie zwadj_rt — le jeton porte la preuve du facteur neuf ; Cache-Control: no-store" })
+  @ApiUnauthorizedResponse({ description: "MFA_INVALID (indistinct : sans start, code faux, défi d'un autre secret, compte rétrogradé…)" })
+  async enrollConfirm(
+    @Body(new ZodValidationPipe(mfaEnrollConfirmSchema)) body: MfaEnrollConfirmInput,
+    @Res({ passthrough: true }) res: Response
+  ): Promise<MfaEnrollConfirmResponse> {
+    const { response, refreshCookie } = await this.auth.enrollConfirm(body);
     res.cookie(AUTH.REFRESH_COOKIE_NAME, refreshCookie.value, this.refreshCookieOptions(refreshCookie));
     return response;
   }

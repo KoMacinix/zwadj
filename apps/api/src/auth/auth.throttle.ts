@@ -80,5 +80,8 @@ export const AUTH_THROTTLE = {
   staffPin: { limit: num("THROTTLE_STAFF_PIN_LIMIT", 60), ttl: TTL },
   /** Second facteur d'un administrateur (rang 76, D374, S-453) : 10 / 15 min / IP — budget `login` (chaque login rend UN défi ; le défi a son propre budget de cinq essais et le
    *  facteur sa pause et son verrou, MFA-1). Le MÊME levier de test que les autres (D128). */
-  mfaVerify: { limit: num("THROTTLE_MFA_VERIFY_LIMIT", 10), ttl: TTL }
+  mfaVerify: { limit: num("THROTTLE_MFA_VERIFY_LIMIT", 10), ttl: TTL },
+  /** Inscription d'un administrateur à la MFA (rang 77, D375, LA-17) : 10 / 15 min / IP, pour CHACUNE des deux routes — le budget du login (un parcours légitime : un login, un `start`, un à quatre `confirm`).
+   *  Le défi a son propre budget de cinq essais (MFA-2), le code d'inscription pèse 31¹². Le MÊME levier de test que les autres (D128). */
+  mfaEnroll: { limit: num("THROTTLE_MFA_ENROLL_LIMIT", 10), ttl: TTL }
 } as const;

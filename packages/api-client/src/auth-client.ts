@@ -15,6 +15,10 @@ import type {
   LoginOutcome,
   LoginResponse,
   MfaChallengeResponse,
+  MfaEnrollConfirmInput,
+  MfaEnrollConfirmResponse,
+  MfaEnrollStartInput,
+  MfaEnrollStartResponse,
   LogoutResponse,
   MeResponse,
   MfaVerifyInput,
@@ -152,6 +156,13 @@ export interface AuthClient {
 export interface AdminMfaAuthClient {
   /** POST /auth/mfa/verify — la session rendue est gardée EXACTEMENT comme au login (le jeton en mémoire, le cookie posé par le serveur). */
   verifyMfa(input: MfaVerifyInput): Promise<MfaVerifyResponse>;
+  /**
+   * Rang 77 (D375, MFA-3) — POST /auth/mfa/enroll/start : le défi `ENROLL` du login et le code d'inscription ; rend le SECRET, UNE fois (Base32 groupé et lien `otpauth://`). ⛔ Aucun jeton n'est gardé NI effacé :
+   * un secret n'est pas une session. L'appelant ne le garde nulle part que dans l'état de SON écran.
+   */
+  enrollStart(input: MfaEnrollStartInput): Promise<MfaEnrollStartResponse>;
+  /** POST /auth/mfa/enroll/confirm — le premier code du secret : la session rendue est gardée EXACTEMENT comme au login ; les dix codes de secours (UNE fois) sont rendus à l'appelant et ne sont gardés par personne. */
+  enrollConfirm(input: MfaEnrollConfirmInput): Promise<MfaEnrollConfirmResponse>;
 }
 
 /**
@@ -276,6 +287,16 @@ export function createAuthClient(
 
     async verifyMfa(input) {
       const session = await raw<MfaVerifyResponse>("/auth/mfa/verify", { method: "POST", body: input });
+      accessToken = session.accessToken;
+      return session;
+    },
+
+    async enrollStart(input) {
+      return raw<MfaEnrollStartResponse>("/auth/mfa/enroll/start", { method: "POST", body: input });
+    },
+
+    async enrollConfirm(input) {
+      const session = await raw<MfaEnrollConfirmResponse>("/auth/mfa/enroll/confirm", { method: "POST", body: input });
       accessToken = session.accessToken;
       return session;
     },

@@ -6,6 +6,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { MfaChallengeResponse } from "@zwadj/types";
 import type { AdminMfaChallengeStore } from "../mfa/admin-mfa-challenges.prisma";
+import { confirmMfaEnrollment, startMfaEnrollment, type AdminMfaEnrollmentStore } from "../mfa/mfa-enroll";
 import { MFA_LIMITS } from "../mfa/mfa-attempts";
 import { challengePurpose, loginNeedsMfa, payMfaDummyCost, refreshMfaVerdict, verifyCodeWithClaim, verifyMfaChallenge, type MfaVerifyOutcome, type RefreshMfaVerdict } from "../mfa/mfa-session";
 import type { AdminMfaStore } from "../mfa/mfa-store.types";
@@ -17,6 +18,8 @@ export const ADMIN_MFA_ENFORCEMENT = "ADMIN_MFA_ENFORCEMENT";
 export const ADMIN_MFA_KEYS = "ADMIN_MFA_KEYS";
 export const ADMIN_MFA_STORE = "ADMIN_MFA_STORE";
 export const ADMIN_MFA_CHALLENGES = "ADMIN_MFA_CHALLENGES";
+// Rang 77 (D375, MFA-3) — l'adaptateur de l'inscription (une classe nue construite par `AuthModule`).
+export const ADMIN_MFA_ENROLLMENT = "ADMIN_MFA_ENROLLMENT";
 
 @Injectable()
 export class AdminMfaLoginService {
@@ -25,6 +28,7 @@ export class AdminMfaLoginService {
     @Inject(ADMIN_MFA_CHALLENGES) private readonly challenges: AdminMfaChallengeStore,
     @Inject(ADMIN_MFA_STORE) private readonly store: AdminMfaStore,
     @Inject(ADMIN_MFA_KEYS) private readonly keys: MfaKeys,
+    @Inject(ADMIN_MFA_ENROLLMENT) private readonly enrollment: AdminMfaEnrollmentStore,
     private readonly tokens: TokenService
   ) {}
 
@@ -60,6 +64,37 @@ export class AdminMfaLoginService {
   /** Consomme le défi ET écrit la ligne de rafraîchissement avec sa preuve, en UNE transaction (MD-12, MD-15). `false` : une autre requête l'a consommé. */
   consumeAndOpenSession(challengeId: string, session: { userId: string; refreshTokenHash: string; expiresAt: Date; persistent: boolean }): Promise<boolean> {
     return this.challenges.consumeAndOpenSession(challengeId, session);
+  }
+
+  /** Rang 77 (D375, MFA-3) — `start` : le secret en attente, rendu UNE fois. Le même refus pour toutes les causes ; le drapeau fermé refuse tout. */
+  enrollStart(challengeToken: string, enrollmentCode: string) {
+    return startMfaEnrollment(
+      this.enforced,
+      {
+        reserveChallenge: (tokenHash) => this.challenges.reserve(tokenHash, MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS),
+        start: (input) => this.enrollment.start(input),
+        payDummyCost: (saisie) => payMfaDummyCost(this.keys, saisie)
+      },
+      this.keys,
+      this.tokens.hash(challengeToken),
+      enrollmentCode
+    );
+  }
+
+  /** Rang 77 (D375, MFA-3) — `confirm` : le premier code inscrit le facteur, tire les codes de secours et ouvre la session, dans UNE transaction. */
+  enrollConfirm(challengeToken: string, code: string, session: { refreshTokenHash: string; expiresAt: Date }) {
+    return confirmMfaEnrollment(
+      this.enforced,
+      {
+        reserveChallenge: (tokenHash) => this.challenges.reserve(tokenHash, MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS),
+        confirm: (input) => this.enrollment.confirm(input),
+        payDummyCost: (saisie) => payMfaDummyCost(this.keys, saisie)
+      },
+      this.keys,
+      this.tokens.hash(challengeToken),
+      code,
+      session
+    );
   }
 
   /** Le verdict du renouvellement (MD-6) : le facteur n'est lu que pour un ADMIN, drapeau levé. */

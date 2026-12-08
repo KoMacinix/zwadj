@@ -247,6 +247,32 @@ export const mfaVerifySchema = z.object({
 });
 export type MfaVerifyInput = z.infer<typeof mfaVerifySchema>;
 export type MfaVerifyResponse = LoginResponse;
+/**
+ * Rang 77 (D375, MFA-3, cadrage D371 § 2.4 et § 5) — l'INSCRIPTION d'un administrateur à la MFA, en deux routes. Le défi est celui du login (`purpose: "ENROLL"`, MFA-2).
+ * `POST /auth/mfa/enroll/start` : le défi et le code d'inscription délivré par `admin:promote` ; la réponse porte le SECRET, rendu UNE fois (Base32 groupé par quatre, et le lien
+ * `otpauth://` pour une application d'authentification) — jamais relisible, `Cache-Control: no-store`. `POST /auth/mfa/enroll/confirm` : le défi et le premier code TOTP du secret ;
+ * la réponse est la SESSION (comme au login) PLUS les dix codes de secours, rendus UNE fois. Tout refus des deux routes : le MÊME 401 `MFA_INVALID` (aucune cause ne fuit).
+ */
+export const mfaEnrollStartSchema = z.object({
+  challengeToken: opaqueTokenSchema,
+  enrollmentCode: z.string({ required_error: "auth.validation.mfaCodeRequired" }).trim().min(1, "auth.validation.mfaCodeRequired").max(32, "auth.validation.mfaCodeInvalid")
+});
+export type MfaEnrollStartInput = z.infer<typeof mfaEnrollStartSchema>;
+export interface MfaEnrollStartResponse {
+  /** Le secret TOTP en Base32, par groupes de quatre séparés par une espace (32 caractères). */
+  secret: string;
+  /** Le lien `otpauth://totp/…` : le même secret, pour une application d'authentification. */
+  otpauthUrl: string;
+}
+export const mfaEnrollConfirmSchema = z.object({
+  challengeToken: opaqueTokenSchema,
+  code: z.string({ required_error: "auth.validation.mfaCodeRequired" }).trim().min(1, "auth.validation.mfaCodeRequired").max(32, "auth.validation.mfaCodeInvalid")
+});
+export type MfaEnrollConfirmInput = z.infer<typeof mfaEnrollConfirmSchema>;
+export interface MfaEnrollConfirmResponse extends LoginResponse {
+  /** Les dix codes de secours, à usage unique, rendus UNE fois : la base n'en garde que le haché. */
+  backupCodes: string[];
+}
 /** GET /auth/me — lecture BDD fraîche, pas un décodage du JWT. */
 export type MeResponse = AuthUserDTO;
 /** POST /auth/refresh (D12) — même forme que le login : le front n'a qu'UN
