@@ -1,0 +1,752 @@
+# D360 — pièce « D375 première passe int » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 3 occurrence(s) remplacée(s) sur 752 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 52099 octets, sha256 c2a1b4cf19174876e8a60135f4c8be851657e4596f13f65066f416b24e4450d2.
+⛔ PIÈCE MASQUÉE — D375 première passe int. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 51341 octets, sha256 3ff2800fce552e366b6ca59cad8dbe2c91ac35c3eb131e21d68de698ed3258fe. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 3aaedab2be611b0893cc1c52ed311d3467fb6c0e3fb97d8d70db067c5a0a5c06 ; 0 remplacement(s)
+# D375 — avant — famille « int » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api run test:int test/int/admin-mfa-enroll.int-spec.ts
+# code de sortie : 1 ; durée : 73 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   e2d36e76bb0e5ae9cd8dcf542aca4d4042e6bf4eed846966ab72909eb1201b7e  apps/api/test/int/admin-mfa-enroll.int-spec.ts
+#   fc28563a0e75601748ea75787b96eaa6367c59482d1b64e8626d4f9c34780e91  apps/api/test/int/db-url.ts
+#   552f77880945e83d0c08c185c676593926893e608cd2fb4bc06b27af2112c461  apps/api/test/int/helpers.ts
+#   300143b819f4a7e193c7889d92dbca0904a027af75a658127204bd40ac199771  apps/api/test/int/log-capture.ts
+#   ad1b3d4429cfa1b78b6ab72bbf7909a2de027736eea9564598e99906cd445114  apps/api/test/int/row-lock.ts
+#   3181ee082f92afe8bae419b34179f1381a5645ae4880cd7613d0d09e3324ac56  apps/api/test/int/setup-env.ts
+#   074e69eb25db7c5148f81a18186f276856fe6341d7e83e5fe087aa2b1f687ccb  apps/api/test/int/setup-global.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+> @zwadj/api@0.0.0 test:int C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run -c vitest.config.int.ts "test/int/admin-mfa-enroll.int-spec.ts"
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts (40 tests | 39 failed) 68354ms
+   × start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > 200 : le secret en Base32 groupé et le lien otpauth ; en base, SEUL le chiffré ; il est lié au défi ; rien n'est consommé ni journalisé ; aucun cookie, aucun jeton 360ms
+     → expected 404 to be 200 // Object.is equality
+   × start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > MD-4E — `SELECT *` des tables de la MFA ne contient NI le Base32 (groupé ou non), NI les octets du secret, NI le code d'inscription en clair 190ms
+     → Cannot read properties of undefined (reading 'replace')
+   × start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > ⛔ MD-14a — la réponse porte `Cache-Control: no-store` (mesuré) 182ms
+     → expected 404 to be 200 // Object.is equality
+   × start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > le code d'inscription se tape comme un humain le tape : minuscules, sans tirets, espaces autour (la saisie est normalisée AVANT le hachage) 164ms
+     → expected 404 to be 200 // Object.is equality
+   × start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > de bout en bout avec `admin:promote` (la VRAIE fonction) : le compte promu reçoit un défi ENROLL, et le code qu'elle délivre ouvre `start` 174ms
+     → expected 404 to be 200 // Object.is equality
+   × start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > cinq bras — inconnu (faux), expiré, consommé, d'un AUTRE compte, et défi inconnu : corps identiques à l'octet 537ms
+     → faux: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > ⛔ MD-9a — le budget du défi (5) : au sixième essai, même le BON code est refusé ; la tentative se compte avant d'être vérifiée 168ms
+     → expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > ⛔ MD-9a — un code dont l'échéance est PASSÉE est refusé même s'il n'est pas consommé (`expires_at > now()`, à l'heure de la base) 163ms
+     → expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-9g — un défi VERIFY à `start` et à `confirm` : le même refus, aucune écriture ; un défi ENROLL à `verify` : refusé (le contrôle d'aujourd'hui, inchangé) 221ms
+     → expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-9h — un administrateur DÉJÀ inscrit (un facteur est né après le défi) : `start` refusé, le facteur n'est ni remplacé ni modifié, aucune inscription n'est écrite 162ms
+     → expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-7 — rétrogradé (CLIENT) ou suspendu ENTRE le login et `start` : le même refus, aucune inscription 157ms
+     → role: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-7 — la rétrogradation écrite NON validée pendant que `start` attend le verrou du compte : `start` relit le rôle SOUS le verrou, refus, rien d'écrit (entrelacement FORCÉ) 10185ms
+     → requêtes bloquées sur le verrou de la ligne (attendu au moins 1): expected 0 to be greater than or equal to 1
+   × start — deux `start` du même compte : UN seul secret non confirmé vivant (MD-9b, S-466) > en séquence : le second REMPLACE le premier ; le secret du premier ne confirme plus, celui du second, si 50192ms
+     → Cannot read properties of undefined (reading 'replace')
+   × start — deux `start` du même compte : UN seul secret non confirmé vivant (MD-9b, S-466) > en PARALLÈLE : une seule ligne ; EXACTEMENT un des deux secrets rendus est celui qui est gardé (celui-là confirme) 195ms
+     → expected [ 404, 404 ] to deeply equal [ 200, 200 ]
+   × confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > 200 : jeton + cookie + dix codes ; UN facteur (version 1), l'inscription en attente supprimée, le code d'inscription et le défi consommés, UNE ligne `mfa.enroll` 188ms
+     → expected 404 to be 200 // Object.is equality
+   × confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-R — le jeton porte la claim `{ v, at }` du facteur NEUF ; une route ADMIN s'ouvre ; la ligne de rafraîchissement porte une preuve ≥ la date d'inscription ; un renouvellement IMMÉDIAT est accepté 196ms
+     → expected 404 to be 200 // Object.is equality
+   × confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-1E — le pas du code qui confirme est INSCRIT : le MÊME code refusé à `verify`, le code SUIVANT accepté 187ms
+     → expected 404 to be 200 // Object.is equality
+   × confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-14b — les dix codes ne sont en base que HACHÉS (liés au compte) ; aucune autre réponse ne les rend ; chacun vaut UNE fois à `verify` 190ms
+     → expected 404 to be 200 // Object.is equality
+   × confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-14b — `Cache-Control: no-store` sur la réponse de `confirm` (mesuré) 200ms
+     → expected 404 to be 200 // Object.is equality
+   × confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-S — d'ANCIENS codes de secours d'un compte sans facteur (base restaurée, SQL à la main) sont EFFACÉS : seuls les dix neufs valent 240ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9c — `confirm` SANS `start` : le même refus ; rien d'écrit ; le défi n'est pas consommé ; le code d'inscription reste vivant 189ms
+     → expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > MD-11E — un code FAUX, mal formé ou d'un pas lointain : le même refus ; l'inscription en attente reste là ; le BON code passe ensuite 195ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9d — `confirm` REJOUÉ (même défi, même code) : le second refusé ; UN facteur, UN jeu de dix codes, UNE session, UNE ligne de journal 217ms
+     → expected 404 to be 200 // Object.is equality
+   × confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9d — un défi NEUF (désormais VERIFY) à `confirm` : refusé, quel que soit le code 188ms
+     → expected 404 to be 200 // Object.is equality
+   × confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9f — UN AUTRE DÉFI du même compte (un second login) ne confirme PAS le secret en attente, même avec le BON code ; l'inscription légitime reste confirmable 194ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — les courses (MD-9e) > ⛔ MD-9e — vingt `confirm` du MÊME défi et du MÊME code, en parallèle : EXACTEMENT une session, UN facteur, UN jeu de codes 189ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — les courses (MD-9e) > ⛔ MD-9e — DEUX confirm du même défi qui arrivent ensemble sur le verrou du compte (entrelacement FORCÉ) : une session, l'autre refusée 188ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — les courses (MD-9e) > ⛔ MD-9e — DEUX DÉFIS du même compte, chacun a fait `start` : le dernier gagne ; les deux `confirm` partent ensemble, UN seul aboutit — celui du secret gardé 256ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — le compte entre `start` et `confirm` (MD-7) > rétrogradé (CLIENT) ou suspendu : le même refus, AUCUN facteur, le code d'inscription et le défi intacts, aucune session 188ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-7 — la rétrogradation (ou la suspension) écrite NON validée pendant que `confirm` attend le verrou du compte : `confirm` relit SOUS le verrou, refus, rien d'écrit (entrelacement FORCÉ) 200ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-9h — un facteur né ENTRE `start` et `confirm` : `confirm` refusé, le facteur existant n'est pas touché 195ms
+     → Cannot read properties of undefined (reading 'replace')
+   × confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-9a — un code d'inscription qui n'est plus vivant au `confirm` (consommé ou effacé entre-temps) : refus, aucun facteur 186ms
+     → Cannot read properties of undefined (reading 'replace')
+   × l'atomicité de `confirm` : un journal qui échoue, ou un commit qui échoue, n'écrit RIEN (MD-15E, MD-A1) > ⛔ MD-15E — un déclencheur qui refuse la ligne `mfa.enroll` (immédiat PUIS différé) : 500, AUCUN facteur, AUCUN code de secours, AUCUNE session ; le code d'inscription et le défi intacts ; sans déclencheur, le MÊME appel passe 208ms
+     → Cannot read properties of undefined (reading 'replace')
+   × l'atomicité de `confirm` : un journal qui échoue, ou un commit qui échoue, n'écrit RIEN (MD-15E, MD-A1) > ⛔ MD-A1 — un commit qui échoue à l'INSERTION de la ligne de rafraîchissement (déclencheur DIFFÉRÉ) annule AUSSI le facteur, les codes et la consommation : une écriture hors de la transaction y survivrait 186ms
+     → Cannot read properties of undefined (reading 'replace')
+   × drapeau FERMÉ — les deux routes refusent, rien ne s'écrit, le login est celui d'aujourd'hui (MD-B2) > avec un défi ENROLL et un code d'inscription semés à la main : le MÊME 401 pour `start` et `confirm`, aucune ligne écrite, le défi n'est même pas réservé 149ms
+     → expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   ✓ drapeau FERMÉ — les deux routes refusent, rien ne s'écrit, le login est celui d'aujourd'hui (MD-B2) > le login d'un administrateur sans facteur, drapeau fermé : une SESSION (jeton et cookie), jamais un défi — inchangé 188ms
+   × l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > tous les refus de `start` et de `confirm` — causes différentes — rendent le MÊME corps ; un 400 de validation ne répète pas la valeur reçue 213ms
+     → expected [ Array(1) ] to deeply equal [ Array(1) ]
+   × l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > MD-14d — la ligne `mfa.enroll` ne porte que des booléens : ni adresse, ni code, ni secret, ni jeton, ni code de secours 187ms
+     → expected 404 to be 200 // Object.is equality
+   × l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > MD-L — la route neuve a sa limite sur le MÊME levier de test (D128) 38ms
+     → expected { …(15) } to have property "mfaEnroll"
+   × le journal RÉEL de l'application pendant une inscription complète (MD-14c) > ⛔ ni le secret (Base32 groupé, compact, lien otpauth), ni un code TOTP, ni un code de secours, ni le code d'inscription, ni un jeton de défi, ni un cookie, ni un jeton d'accès, ni la clé ne sont dans la sortie de pino — calibré sur un bras positif 280ms
+     → expected 404 to be 200 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  39 failed | 1 passed (40)
+   Start at  17:28:37
+   Duration  71.99s (transform 943ms, setup 25ms, collect 2.73s, tests 68.35s, environment 0ms, prepare 79ms)
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/api@0.0.0 test:int: `vitest run -c vitest.config.int.ts "test/int/admin-mfa-enroll.int-spec.ts"`
+Exit status 1
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 39 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > 200 : le secret en Base32 groupé et le lien otpauth ; en base, SEUL le chiffré ; il est lié au défi ; rien n'est consommé ni journalisé ; aucun cookie, aucun jeton
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:176:24
+    174|     const a = await adminAvecDefiEnroll();
+    175|     const res = await demarrer(a.challengeToken, a.code);
+    176|     expect(res.status).toBe(200);
+       |                        ^
+    177|     const corps = res.body as Demarrage;
+    178|     expect(Object.keys(corps).sort()).toEqual(["otpauthUrl", "secret"]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > MD-4E — `SELECT *` des tables de la MFA ne contient NI le Base32 (groupé ou non), NI les octets du secret, NI le code d'inscription en clair
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:207:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > ⛔ MD-14a — la réponse porte `Cache-Control: no-store` (mesuré)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:230:24
+    228|     const a = await adminAvecDefiEnroll();
+    229|     const res = await demarrer(a.challengeToken, a.code);
+    230|     expect(res.status).toBe(200);
+       |                        ^
+    231|     expect(res.headers["cache-control"]).toBe("no-store");
+    232|     process.stdout.write(`MESURE cache-control start : ${String(res.he…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > le code d'inscription se tape comme un humain le tape : minuscules, sans tirets, espaces autour (la saisie est normalisée AVANT le hachage)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:238:24
+    236|     const a = await adminAvecDefiEnroll();
+    237|     const res = await demarrer(a.challengeToken, `  ${a.code.replace(/…
+    238|     expect(res.status).toBe(200);
+       |                        ^
+    239|   });
+    240| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > de bout en bout avec `admin:promote` (la VRAIE fonction) : le compte promu reçoit un défi ENROLL, et le code qu'elle délivre ouvre `start`
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:249:121
+    247|     const defi = await login(c.email);
+    248|     expect((defi.body as { purpose?: unknown }).purpose).toBe("ENROLL"…
+    249|     expect((await demarrer(String((defi.body as { challengeToken?: unk…
+       |                                                                                                                         ^
+    250|   });
+    251| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > cinq bras — inconnu (faux), expiré, consommé, d'un AUTRE compte, et défi inconnu : corps identiques à l'octet
+AssertionError: faux: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:269:33
+    267|     ];
+    268|     for (const [nom, res] of refus) {
+    269|       expect(contrat(res), nom).toBe(MFA_INVALID);
+       |                                 ^
+    270|       expect(refreshCookieOf(res), nom).toBeUndefined();
+    271|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > ⛔ MD-9a — le budget du défi (5) : au sixième essai, même le BON code est refusé ; la tentative se compte avant d'être vérifiée
+AssertionError: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:284:144
+    282|   it("⛔ MD-9a — le budget du défi (5) : au sixième essai, même le BON …
+    283|     const a = await adminAvecDefiEnroll();
+    284|     for (let i = 0; i < MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS; i += 1) exp…
+       |                                                                                                                                                ^
+    285|     expect((await defiLigne(a.challengeToken)).attempts).toBe(MFA_LIMI…
+    286|     expect(contrat(await demarrer(a.challengeToken, a.code))).toBe(MFA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > ⛔ MD-9a — un code dont l'échéance est PASSÉE est refusé même s'il n'est pas consommé (`expires_at > now()`, à l'heure de la base)
+AssertionError: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:295:52
+    293|     const res = await login(a.email);
+    294|     const jeton = String((res.body as { challengeToken?: unknown }).ch…
+    295|     expect(contrat(await demarrer(jeton, expire))).toBe(MFA_INVALID);
+       |                                                    ^
+    296|     expect((await etat(a.id)).inscriptions).toBe(0);
+    297|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-9g — un défi VERIFY à `start` et à `confirm` : le même refus, aucune écriture ; un défi ENROLL à `verify` : refusé (le contrôle d'aujourd'hui, inchangé)
+AssertionError: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:307:54
+    305|     const verifier1 = String(((await login(a.email)).body as { challen…
+    306|     expect(((await login(a.email)).body as { purpose?: unknown }).purp…
+    307|     expect(contrat(await demarrer(verifier1, code))).toBe(MFA_INVALID);
+       |                                                      ^
+    308|     expect(contrat(await confirmer(verifier1, "123456"))).toBe(MFA_INV…
+    309|     expect((await etat(a.id)).inscriptions).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-9h — un administrateur DÉJÀ inscrit (un facteur est né après le défi) : `start` refusé, le facteur n'est ni remplacé ni modifié, aucune inscription n'est écrite
+AssertionError: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:320:63
+    318|     await inscrireDirect(ctx, a.id, Buffer.alloc(20, 0x21));
+    319|     const avant = JSON.stringify(await ctx.prisma.$queryRaw`SELECT use…
+    320|     expect(contrat(await demarrer(a.challengeToken, a.code))).toBe(MFA…
+       |                                                               ^
+    321|     expect(JSON.stringify(await ctx.prisma.$queryRaw`SELECT user_id, s…
+    322|     expect((await etat(a.id)).inscriptions).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-7 — rétrogradé (CLIENT) ou suspendu ENTRE le login et `start` : le même refus, aucune inscription
+AssertionError: role: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:330:77
+    328|       if (changement === "role") await ctx.prisma.user.update({ where:…
+    329|       else await ctx.prisma.user.update({ where: { id: a.id }, data: {…
+    330|       expect(contrat(await demarrer(a.challengeToken, a.code)), change…
+       |                                                                             ^
+    331|       expect((await etat(a.id)).inscriptions, changement).toBe(0);
+    332|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-7 — la rétrogradation écrite NON validée pendant que `start` attend le verrou du compte : `start` relit le rôle SOUS le verrou, refus, rien d'écrit (entrelacement FORCÉ)
+AssertionError: requêtes bloquées sur le verrou de la ligne (attendu au moins 1): expected 0 to be greater than or equal to 1
+ ❯ waitBlocked test/int/row-lock.ts:68:91
+     66|     await new Promise<void>((resolve) => setTimeout(resolve, 25));
+     67|   }
+     68|   expect(bloquees, `requêtes bloquées sur le verrou de la ligne (atten…
+       |                                                                                           ^
+     69| }
+     70| 
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:343:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — deux `start` du même compte : UN seul secret non confirmé vivant (MD-9b, S-466) > en séquence : le second REMPLACE le premier ; le secret du premier ne confirme plus, celui du second, si
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:354:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > start — deux `start` du même compte : UN seul secret non confirmé vivant (MD-9b, S-466) > en PARALLÈLE : une seule ligne ; EXACTEMENT un des deux secrets rendus est celui qui est gardé (celui-là confirme)
+AssertionError: expected [ 404, 404 ] to deeply equal [ 200, 200 ]
+
+- Expected
++ Received
+
+  [
+-   200,
+-   200,
++   404,
++   404,
+  ]
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:365:36
+    363|     const a = await adminAvecDefiEnroll();
+    364|     const [r1, r2] = await Promise.all([demarrer(a.challengeToken, a.c…
+    365|     expect([r1.status, r2.status]).toEqual([200, 200]);
+       |                                    ^
+    366|     expect((await etat(a.id)).inscriptions).toBe(1);
+    367|     const secrets = [r1, r2].map((r) => base32Decode((r.body as Demarr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > 200 : jeton + cookie + dix codes ; UN facteur (version 1), l'inscription en attente supprimée, le code d'inscription et le défi consommés, UNE ligne `mfa.enroll`
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ inscrireParLaVoie test/int/admin-mfa-enroll.int-spec.ts:145:20
+    143|   const a = await adminAvecDefiEnroll();
+    144|   const d = await demarrer(a.challengeToken, a.code);
+    145|   expect(d.status).toBe(200);
+       |                    ^
+    146|   const groupe = (d.body as Demarrage).secret;
+    147|   const secret = base32Decode(groupe);
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:377:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-R — le jeton porte la claim `{ v, at }` du facteur NEUF ; une route ADMIN s'ouvre ; la ligne de rafraîchissement porte une preuve ≥ la date d'inscription ; un renouvellement IMMÉDIAT est accepté
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ inscrireParLaVoie test/int/admin-mfa-enroll.int-spec.ts:145:20
+    143|   const a = await adminAvecDefiEnroll();
+    144|   const d = await demarrer(a.challengeToken, a.code);
+    145|   expect(d.status).toBe(200);
+       |                    ^
+    146|   const groupe = (d.body as Demarrage).secret;
+    147|   const secret = base32Decode(groupe);
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:391:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-1E — le pas du code qui confirme est INSCRIT : le MÊME code refusé à `verify`, le code SUIVANT accepté
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ inscrireParLaVoie test/int/admin-mfa-enroll.int-spec.ts:145:20
+    143|   const a = await adminAvecDefiEnroll();
+    144|   const d = await demarrer(a.challengeToken, a.code);
+    145|   expect(d.status).toBe(200);
+       |                    ^
+    146|   const groupe = (d.body as Demarrage).secret;
+    147|   const secret = base32Decode(groupe);
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:405:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-14b — les dix codes ne sont en base que HACHÉS (liés au compte) ; aucune autre réponse ne les rend ; chacun vaut UNE fois à `verify`
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ inscrireParLaVoie test/int/admin-mfa-enroll.int-spec.ts:145:20
+    143|   const a = await adminAvecDefiEnroll();
+    144|   const d = await demarrer(a.challengeToken, a.code);
+    145|   expect(d.status).toBe(200);
+       |                    ^
+    146|   const groupe = (d.body as Demarrage).secret;
+    147|   const secret = base32Decode(groupe);
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:416:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-14b — `Cache-Control: no-store` sur la réponse de `confirm` (mesuré)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ inscrireParLaVoie test/int/admin-mfa-enroll.int-spec.ts:145:20
+    143|   const a = await adminAvecDefiEnroll();
+    144|   const d = await demarrer(a.challengeToken, a.code);
+    145|   expect(d.status).toBe(200);
+       |                    ^
+    146|   const groupe = (d.body as Demarrage).secret;
+    147|   const secret = base32Decode(groupe);
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:434:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ MD-S — d'ANCIENS codes de secours d'un compte sans facteur (base restaurée, SQL à la main) sont EFFACÉS : seuls les dix neufs valent
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:443:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9c — `confirm` SANS `start` : le même refus ; rien d'écrit ; le défi n'est pas consommé ; le code d'inscription reste vivant
+AssertionError: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:455:66
+    453|   it("⛔ MD-9c — `confirm` SANS `start` : le même refus ; rien d'écrit …
+    454|     const a = await adminAvecDefiEnroll();
+    455|     expect(contrat(await confirmer(a.challengeToken, "123456"))).toBe(…
+       |                                                                  ^
+    456|     expect(await etat(a.id)).toEqual(RIEN_ECRIT(1));
+    457|     expect((await defiLigne(a.challengeToken)).consumed).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > MD-11E — un code FAUX, mal formé ou d'un pas lointain : le même refus ; l'inscription en attente reste là ; le BON code passe ensuite
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:462:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9d — `confirm` REJOUÉ (même défi, même code) : le second refusé ; UN facteur, UN jeu de dix codes, UNE session, UNE ligne de journal
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ inscrireParLaVoie test/int/admin-mfa-enroll.int-spec.ts:145:20
+    143|   const a = await adminAvecDefiEnroll();
+    144|   const d = await demarrer(a.challengeToken, a.code);
+    145|   expect(d.status).toBe(200);
+       |                    ^
+    146|   const groupe = (d.body as Demarrage).secret;
+    147|   const secret = base32Decode(groupe);
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:469:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9d — un défi NEUF (désormais VERIFY) à `confirm` : refusé, quel que soit le code
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ inscrireParLaVoie test/int/admin-mfa-enroll.int-spec.ts:145:20
+    143|   const a = await adminAvecDefiEnroll();
+    144|   const d = await demarrer(a.challengeToken, a.code);
+    145|   expect(d.status).toBe(200);
+       |                    ^
+    146|   const groupe = (d.body as Demarrage).secret;
+    147|   const secret = base32Decode(groupe);
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:477:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9f — UN AUTRE DÉFI du même compte (un second login) ne confirme PAS le secret en attente, même avec le BON code ; l'inscription légitime reste confirmable
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:485:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — les courses (MD-9e) > ⛔ MD-9e — vingt `confirm` du MÊME défi et du MÊME code, en parallèle : EXACTEMENT une session, UN facteur, UN jeu de codes
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:499:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — les courses (MD-9e) > ⛔ MD-9e — DEUX confirm du même défi qui arrivent ensemble sur le verrou du compte (entrelacement FORCÉ) : une session, l'autre refusée
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:509:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — les courses (MD-9e) > ⛔ MD-9e — DEUX DÉFIS du même compte, chacun a fait `start` : le dernier gagne ; les deux `confirm` partent ensemble, UN seul aboutit — celui du secret gardé
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:526:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le compte entre `start` et `confirm` (MD-7) > rétrogradé (CLIENT) ou suspendu : le même refus, AUCUN facteur, le code d'inscription et le défi intacts, aucune session
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:541:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-7 — la rétrogradation (ou la suspension) écrite NON validée pendant que `confirm` attend le verrou du compte : `confirm` relit SOUS le verrou, refus, rien d'écrit (entrelacement FORCÉ)
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:555:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-9h — un facteur né ENTRE `start` et `confirm` : `confirm` refusé, le facteur existant n'est pas touché
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:574:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-9a — un code d'inscription qui n'est plus vivant au `confirm` (consommé ou effacé entre-temps) : refus, aucun facteur
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:584:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > l'atomicité de `confirm` : un journal qui échoue, ou un commit qui échoue, n'écrit RIEN (MD-15E, MD-A1) > ⛔ MD-15E — un déclencheur qui refuse la ligne `mfa.enroll` (immédiat PUIS différé) : 500, AUCUN facteur, AUCUN code de secours, AUCUNE session ; le code d'inscription et le défi intacts ; sans déclencheur, le MÊME appel passe
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ inscriptionEnAttente test/int/admin-mfa-enroll.int-spec.ts:594:20
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:599:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > l'atomicité de `confirm` : un journal qui échoue, ou un commit qui échoue, n'écrit RIEN (MD-15E, MD-A1) > ⛔ MD-A1 — un commit qui échoue à l'INSERTION de la ligne de rafraîchissement (déclencheur DIFFÉRÉ) annule AUSSI le facteur, les codes et la consommation : une écriture hors de la transaction y survivrait
+TypeError: Cannot read properties of undefined (reading 'replace')
+ ❯ base32Decode src/mfa/totp.ts:37:24
+     35| /** Décode ce qu'un humain tape : minuscules, espaces et bourrage tolé…
+     36| export function base32Decode(texte: string): Buffer {
+     37|   const propre = texte.replace(/\s+/gu, "").replace(/=+$/u, "").toUppe…
+       |                        ^
+     38|   const octets: number[] = [];
+     39|   let tampon = 0;
+ ❯ inscriptionEnAttente test/int/admin-mfa-enroll.int-spec.ts:594:20
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:621:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > drapeau FERMÉ — les deux routes refusent, rien ne s'écrit, le login est celui d'aujourd'hui (MD-B2) > avec un défi ENROLL et un code d'inscription semés à la main : le MÊME 401 pour `start` et `confirm`, aucune ligne écrite, le défi n'est même pas réservé
+AssertionError: expected '{"status":404,"statusCode":404,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":404,"statusCode":404,"message":{"code":"ROUTE_NOT_FOUND","message":"common.errors.routeNotFound"}}"
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:640:57
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > tous les refus de `start` et de `confirm` — causes différentes — rendent le MÊME corps ; un 400 de validation ne répète pas la valeur reçue
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "{\"status\":401,\"statusCode\":401,\"message\":{\"code\":\"MFA_INVALID\",\"message\":\"auth.errors.mfaInvalid\"}}",
++   "{\"status\":404,\"statusCode\":404,\"message\":{\"code\":\"ROUTE_NOT_FOUND\",\"message\":\"common.errors.routeNotFound\"}}",
+  ]
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:664:24
+    662|     corps.add(contrat(await confirmer("Z".repeat(43), "123456")));
+    663|     corps.add(contrat(await confirmer(a.challengeToken, "123456")));
+    664|     expect([...corps]).toEqual([MFA_INVALID]);
+       |                        ^
+    665|     const valeur = "SECRETSECRETSECRETSECRETSECRETSECRET";
+    666|     const v = await demarrer(a.challengeToken, valeur);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > MD-14d — la ligne `mfa.enroll` ne porte que des booléens : ni adresse, ni code, ni secret, ni jeton, ni code de secours
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ inscrireParLaVoie test/int/admin-mfa-enroll.int-spec.ts:145:20
+    143|   const a = await adminAvecDefiEnroll();
+    144|   const d = await demarrer(a.challengeToken, a.code);
+    145|   expect(d.status).toBe(200);
+       |                    ^
+    146|   const groupe = (d.body as Demarrage).secret;
+    147|   const secret = base32Decode(groupe);
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:675:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > MD-L — la route neuve a sa limite sur le MÊME levier de test (D128)
+AssertionError: expected { …(15) } to have property "mfaEnroll"
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:684:27
+    682| 
+    683|   it("MD-L — la route neuve a sa limite sur le MÊME levier de test (D1…
+    684|     expect(AUTH_THROTTLE).toHaveProperty("mfaEnroll");
+       |                           ^
+    685|     expect((AUTH_THROTTLE as unknown as { mfaEnroll: { limit: number }…
+    686|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/39]⎯
+
+ FAIL  test/int/admin-mfa-enroll.int-spec.ts > le journal RÉEL de l'application pendant une inscription complète (MD-14c) > ⛔ ni le secret (Base32 groupé, compact, lien otpauth), ni un code TOTP, ni un code de secours, ni le code d'inscription, ni un jeton de défi, ni un cookie, ni un jeton d'accès, ni la clé ne sont dans la sortie de pino — calibré sur un bras positif
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/int/admin-mfa-enroll.int-spec.ts:707:22
+    705|     const defi = String(((await login(a.email, journalise)).body as { …
+    706|     const d = await demarrer(defi, code, journalise);
+    707|     expect(d.status).toBe(200);
+       |                      ^
+    708|     const demarrage = d.body as Demarrage;
+    709|     const secret = base32Decode(demarrage.secret);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/39]⎯
+

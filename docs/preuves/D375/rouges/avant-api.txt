@@ -1,0 +1,80 @@
+# D360 — pièce « D375 rouges api » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 4 occurrence(s) remplacée(s) sur 80 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6415 octets, sha256 9a6b559a9c7d3c27198259927c94736f40e822182d843c5953c4afdee43fada9.
+⛔ PIÈCE MASQUÉE — D375 rouges api. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5667 octets, sha256 ab1860718ae5c6cf791af10eaf30b160659fdff408b6445ae5903d9f87533105. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 6961fbcc6dcde8365a45b0cb21633213b9410be828380b7991d909bb66adc7c6 ; 0 remplacement(s)
+# D375 — avant — famille « api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/mfa/mfa-enroll.spec.ts src/mfa/mfa-source-guard.spec.ts
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   62a30957537ccec300942017fd38dbedb0515325cbc2b558f65c7b0a8f1912d2  apps/api/src/mfa/mfa-enroll.spec.ts
+#   9901931b612e639c0481fd31009980b2afb844aaa6418244a416a6cb0af3fd04  apps/api/src/mfa/mfa-source-guard.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/mfa/mfa-source-guard.spec.ts (16 tests | 1 failed) 84ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'horloge : `new Date()` et `Date.now()` sont VUS ; une date construite depuis une valeur reçue et le type `Date` ne le sont pas 2ms
+   ✓ calibration des détecteurs (deux bras chacun) > le journal : `console.`, `logger.`, `new Logger(` sont VUS ; un identifiant qui contient le mot ne l'est pas 1ms
+   ✓ calibration des détecteurs (deux bras chacun) > l'aléa prévisible : `Math.random()` est VU ; `randomInt(` et `randomBytes(` ne le sont pas 0ms
+   ✓ calibration des détecteurs (deux bras chacun) > Nest : un décorateur de route ou de fournisseur, et un import de `@nestjs/…`, sont VUS ; un nom qui contient « Module » ne l'est pas 0ms
+   ✓ calibration des détecteurs (deux bras chacun) > les durées SQL en dur : un littéral dans un intervalle est VU ; un paramètre ne l'est pas 0ms
+   ✓ calibration des détecteurs (deux bras chacun) > les imports : les trois formes sont lues 1ms
+   × la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide) 14ms
+     → mfa-enroll.ts: expected [ …(11) ] to include 'mfa-enroll.ts'
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune horloge de l'API (MD-5 : le temps est celui de la base, passé en paramètre) 3ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun journal (LA-11 : un code, un secret ou une clé ne peuvent pas y passer) 2ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun `Math.random` 2ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucun module, fournisseur ni route Nest (LA-12 : MFA-1 n'ouvre AUCUNE route) 3ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > aucune durée en dur dans un intervalle SQL (un seul levier : `MFA_LIMITS`) 2ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > les modules PURS n'importent que `node:crypto`, d'autres modules purs du dossier, et les modules purs extérieurs NOMMÉS (D187) 2ms
+   ✓ la MFA (MFA-1) : ce qu'elle ne contient PAS > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant 2ms
+   ✓ hors du dossier : qui touche la MFA > seuls cinq fichiers de `src` importent la MFA (liste fermée : l'effacement, la promotion, la configuration, et depuis MFA-2 le service et le module de la connexion) 26ms
+   ✓ hors du dossier : qui touche la MFA > le NOM de la clé n'est lu qu'à deux endroits : la configuration (src) et le script de promotion (prisma) — R-1 21ms
+
+ Test Files  2 failed (2)
+      Tests  1 failed | 15 passed (16)
+   Start at  17:31:23
+   Duration  757ms (transform 91ms, setup 0ms, collect 60ms, tests 84ms, environment 0ms, prepare 360ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-enroll.spec.ts src/mfa/mfa-source-guard.spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-enroll.spec.ts [ src/mfa/mfa-enroll.spec.ts ]
+Error: Cannot find module './mfa-enroll' imported from 'C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-enroll.spec.ts'
+ ❯ src/mfa/mfa-enroll.spec.ts:7:1
+      5| import { describe, expect, it } from "vitest";
+      6| import { MFA_BACKUP_CODE_COUNT, hashMfaCode } from "./mfa-codes";
+      7| import {
+       | ^
+      8|   MFA_TOTP_SECRET_BYTES,
+      9|   OTPAUTH_ISSUER,
+
+Caused by: Error: Failed to load url ./mfa-enroll (resolved id: ./mfa-enroll) in C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api/src/mfa/mfa-enroll.spec.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35835:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide)
+AssertionError: mfa-enroll.ts: expected [ …(11) ] to include 'mfa-enroll.ts'
+ ❯ src/mfa/mfa-source-guard.spec.ts:95:55
+     93|     const noms = sourcesMfa().map((s) => s.nom);
+     94|     expect(noms.length, "zéro fichier parcouru ne prouve rien (D290)")…
+     95|     for (const pur of MODULES_PURS) expect(noms, pur).toContain(pur);
+       |                                                       ^
+     96|     expect(noms).toContain("admin-mfa-store.prisma.ts");
+     97|     expect(noms).toContain("admin-mfa-challenges.prisma.ts");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

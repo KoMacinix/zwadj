@@ -1,0 +1,72 @@
+calibration du lecteur (dix bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « expect non web-first » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect avec message » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect en diff » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D375/rouges/avant-api.txt — 80 lignes parcourues, 2 échec(s) lu(s)
+  résumé de l'outil : Test Files  2 failed (2)
+  résumé de l'outil : Tests  1 failed | 15 passed (16)
+  [collecte (fichier tombé)] src/mfa/mfa-enroll.spec.ts [ src/mfa/mfa-enroll.spec.ts ]
+  [AssertionError] src/mfa/mfa-source-guard.spec.ts > la MFA (MFA-1) : ce qu'elle ne contient PAS > le dossier existe et porte ses modules purs (le parcours n'est pas vide)
+  ventilation : {'collecte (fichier tombé)': 1, 'AssertionError': 1}
+
+docs/preuves/D375/rouges/avant-int.txt — 850 lignes parcourues, 39 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  39 failed | 1 passed (40)
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > 200 : le secret en Base3
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > MD-4E — `SELECT *` des t
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > ⛔ MD-14a — la réponse po
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > le code d'inscription se
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — le secret est tiré, scellé, gardé NON confirmé, et rendu UNE fois (MD-14a, MD-4E, S-465, S-471) > de bout en bout avec `ad
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > cinq bras — inconnu (faux), expiré, c
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > ⛔ MD-9a — le budget du défi (5) : au 
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — un code d'inscription refusé : le MÊME 401, rien d'écrit, rien de consommé (MD-9a) > ⛔ MD-9a — un code dont l'échéance est
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-9g — un défi VERIFY à `start` et à `confirm` : le même ref
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-9h — un administrateur DÉJÀ inscrit (un facteur est né apr
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-7 — rétrogradé (CLIENT) ou suspendu ENTRE le login et `sta
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7) > ⛔ MD-7 — la rétrogradation écrite NON validée pendant que `star
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — deux `start` du même compte : UN seul secret non confirmé vivant (MD-9b, S-466) > en séquence : le second REMPLACE le prem
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > start — deux `start` du même compte : UN seul secret non confirmé vivant (MD-9b, S-466) > en PARALLÈLE : une seule ligne ; EXACTEM
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > 200
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ M
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ M
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ M
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ M
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le premier code valide inscrit : facteur, dix codes de secours, session avec sa preuve (MD-R, MD-1E, MD-14b, MD-S) > ⛔ M
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9c — `confirm` SAN
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > MD-11E — un code FAUX, 
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9d — `confirm` REJ
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9d — un défi NEUF 
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — refus : sans `start`, rejoué, mauvais code, finalité, autre défi (MD-9c, MD-9d, MD-9f, MD-11E) > ⛔ MD-9f — UN AUTRE DÉFI
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — les courses (MD-9e) > ⛔ MD-9e — vingt `confirm` du MÊME défi et du MÊME code, en parallèle : EXACTEMENT une session, UN 
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — les courses (MD-9e) > ⛔ MD-9e — DEUX confirm du même défi qui arrivent ensemble sur le verrou du compte (entrelacement F
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — les courses (MD-9e) > ⛔ MD-9e — DEUX DÉFIS du même compte, chacun a fait `start` : le dernier gagne ; les deux `confirm`
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le compte entre `start` et `confirm` (MD-7) > rétrogradé (CLIENT) ou suspendu : le même refus, AUCUN facteur, le code d'
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-7 — la rétrogradation (ou la suspension) écrite NON validée pendant q
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-9h — un facteur né ENTRE `start` et `confirm` : `confirm` refusé, le 
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > confirm — le compte entre `start` et `confirm` (MD-7) > ⛔ MD-9a — un code d'inscription qui n'est plus vivant au `confirm` (consom
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > l'atomicité de `confirm` : un journal qui échoue, ou un commit qui échoue, n'écrit RIEN (MD-15E, MD-A1) > ⛔ MD-15E — un déclencheu
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > l'atomicité de `confirm` : un journal qui échoue, ou un commit qui échoue, n'écrit RIEN (MD-15E, MD-A1) > ⛔ MD-A1 — un commit qui 
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > drapeau FERMÉ — les deux routes refusent, rien ne s'écrit, le login est celui d'aujourd'hui (MD-B2) > avec un défi ENROLL et un co
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > tous les refus de `start` et de `confirm` — causes 
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > MD-14d — la ligne `mfa.enroll` ne porte que des boo
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > l'oracle : corps identiques à l'octet, aucune cause ne fuit (MD-11E, MD-14d) > MD-L — la route neuve a sa limite sur le MÊME levie
+  [AssertionError] test/int/admin-mfa-enroll.int-spec.ts > le journal RÉEL de l'application pendant une inscription complète (MD-14c) > ⛔ ni le secret (Base32 groupé, compact, lien otpauth)
+  ventilation : {'AssertionError': 39}
+
+docs/preuves/D375/rouges/avant-clients.txt — 109 lignes parcourues, 4 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  4 failed | 21 passed (25)
+  [autre : TypeError: client.enrollStart is not a function] src/auth-client.test.ts > createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollStart : POST /auth/mfa/enroll/start { challengeTok
+  [autre : TypeError: client.enrollStart is not a function] src/auth-client.test.ts > createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollStart sur un défi (aucun jeton) : le client reste 
+  [autre : TypeError: client.enrollConfirm is not a function] src/auth-client.test.ts > createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollConfirm : POST /auth/mfa/enroll/confirm { challeng
+  [autre : TypeError: client.enrollConfirm is not a function] src/auth-client.test.ts > createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollConfirm refusé : ApiError MFA_INVALID, aucun jeton
+  ventilation : {'autre : TypeError: client.enrollStart is not a function': 2, 'autre : TypeError: client.enrollConfirm is not a function': 2}

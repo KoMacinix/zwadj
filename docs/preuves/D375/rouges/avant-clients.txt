@@ -1,0 +1,109 @@
+# D360 — pièce « D375 rouges clients » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 109 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 9411 octets, sha256 7edc2b55c8f0615ba3bc7da469ed5fd7c31e5a78e52f5c168c02e776b1c9dd17.
+⛔ PIÈCE MASQUÉE — D375 rouges clients. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 8659 octets, sha256 67a52475945bf47224494fb780eb12aeb090483bbacde87d4a8342c81b7fc819. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 06e3d986629afbf7d91c5e440a46f0165990095fb5c6866b622fda34b0450fd4 ; 0 remplacement(s)
+# D375 — avant — famille « clients » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api-client exec vitest run src/auth-client.test.ts
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   ae1d63ec1aea495ddaa2153b752fe2e4a4af36dc0635b36a9bdfc714e0ebf753  packages/api-client/src/auth-client.test.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-client
+
+ ❯ src/auth-client.test.ts (25 tests | 4 failed) 116ms
+   ✓ createAuthClient — enveloppe d'erreur > erreur métier : ApiError { status, code, messageKey } 4ms
+   ✓ createAuthClient — enveloppe d'erreur > erreur de validation : issues [{path, message}] exposées 1ms
+   ✓ createAuthClient — enveloppe d'erreur > 429 sans code : normalisé en RATE_LIMITED ; API injoignable : NetworkError 1ms
+   ✓ createAuthClient — session & refresh > googleAuth (Lot 9) : POST du body { idToken, locale } tel quel, token stocké comme login() 1ms
+   ✓ createAuthClient — session & refresh > login stocke l'access token en mémoire ; /me part avec le Bearer et credentials include 1ms
+   ✓ createAuthClient — session & refresh > 401 UNAUTHENTICATED sur /me : UN refresh puis UN rejeu — et pas de boucle si le refresh échoue 2ms
+   ✓ createAuthClient — session & refresh > SINGLE-FLIGHT : trois requêtes expirées en parallèle = UN SEUL POST /auth/refresh 25ms
+   ✓ createAuthClient — session & refresh > D115 — deux bootstrap() concurrents (double montage StrictMode) = UN SEUL POST /auth/refresh 34ms
+   ✓ createAuthClient — session & refresh > D115 — bootstrap() et un rejeu 401 concurrents partagent LE MÊME refresh 33ms
+   ✓ createAuthClient — session & refresh > D115 — le mutex se REND : deux bootstrap SÉQUENTIELS refont bien un refresh chacun 1ms
+   ✓ createAuthClient — session & refresh > D115 — un bootstrap qui ÉCHOUE ne colle pas le mutex : le login suivant repart proprement 1ms
+   ✓ createAuthClient — session & refresh > bootstrap : cookie valide → user + token ; sinon null sans lever 0ms
+   ✓ createAuthClient — session & refresh > logout : vide le token local MÊME si l'API est injoignable (état cohérent) 0ms
+   ✓ createAuthClient — réponse binaire (responseType: blob) > un succès rend un Blob aux MÊMES octets ; la requête est un GET authentifié, sans corps ni Content-Type 2ms
+   ✓ createAuthClient — réponse binaire (responseType: blob) > une ERREUR reste du JSON : 409 QUOTE_VERSION_NOT_ACTIVE se lit en ApiError avec son code, même quand on attendait un fichier 0ms
+   ✓ createAuthClient — réponse binaire (responseType: blob) > le rejeu après 401 GARDE le type de réponse : UN refresh, UN rejeu, et le second succès est bien un Blob 1ms
+   ✓ createAuthClient — réponse binaire (responseType: blob) > sans `responseType`, rien ne change : la réponse JSON se parse toujours (aucun appelant existant n'est touché) 0ms
+   ✓ createAuthClient — le défi d'un administrateur (MD-20) > un DÉFI au login : le client le rend tel quel et ne garde AUCUN jeton — /me part sans Bearer 1ms
+   ✓ createAuthClient — le défi d'un administrateur (MD-20) > verifyMfa : POST /auth/mfa/verify { challengeToken, code } ; la session rendue est gardée comme au login 0ms
+   ✓ createAuthClient — le défi d'un administrateur (MD-20) > verifyMfa refusé : ApiError MFA_INVALID, et aucun jeton gardé 0ms
+   ✓ createAuthClient — le défi d'un administrateur (MD-20) > requireSession : une session passe telle quelle ; un défi LÈVE MfaRequiredError (un consommateur qui ne sait pas le traiter n'ouvre rien) 0ms
+   × createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollStart : POST /auth/mfa/enroll/start { challengeToken, enrollmentCode } avec les cookies ; la réponse est rendue TELLE QUELLE et AUCUN jeton n'est gardé ni effacé 5ms
+     → client.enrollStart is not a function
+   × createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollStart sur un défi (aucun jeton) : le client reste SANS jeton — un secret n'est pas une session 0ms
+     → client.enrollStart is not a function
+   × createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollConfirm : POST /auth/mfa/enroll/confirm { challengeToken, code } ; la SESSION rendue est gardée comme au login, les dix codes de secours sont rendus à l'appelant 0ms
+     → client.enrollConfirm is not a function
+   × createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollConfirm refusé : ApiError MFA_INVALID, aucun jeton gardé ; enrollStart refusé : la même erreur 0ms
+     → client.enrollConfirm is not a function
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 21 passed (25)
+   Start at  17:32:37
+   Duration  675ms (transform 80ms, setup 0ms, collect 86ms, tests 116ms, environment 0ms, prepare 118ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\packages\api-client:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth-client.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth-client.test.ts > createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollStart : POST /auth/mfa/enroll/start { challengeToken, enrollmentCode } avec les cookies ; la réponse est rendue TELLE QUELLE et AUCUN jeton n'est gardé ni effacé
+TypeError: client.enrollStart is not a function
+ ❯ src/auth-client.test.ts:425:28
+    423|     await client.login({ email: "a@b.dz", password: "x" });
+    424|     expect(client.getAccessToken()).toBe("jwt-avant");
+    425|     const r = await client.enrollStart({ challengeToken: "C".repeat(43…
+       |                            ^
+    426|     expect(r).toEqual(SECRET);
+    427|     expect(corps).toEqual([{ challengeToken: "C".repeat(43), enrollmen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/auth-client.test.ts > createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollStart sur un défi (aucun jeton) : le client reste SANS jeton — un secret n'est pas une session
+TypeError: client.enrollStart is not a function
+ ❯ src/auth-client.test.ts:439:18
+    437|     const client = createAuthClient(BASE, impl);
+    438|     await client.login({ email: "a@b.dz", password: "x" });
+    439|     await client.enrollStart({ challengeToken: "C".repeat(43), enrollm…
+       |                  ^
+    440|     expect(client.getAccessToken()).toBeNull();
+    441|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/auth-client.test.ts > createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollConfirm : POST /auth/mfa/enroll/confirm { challengeToken, code } ; la SESSION rendue est gardée comme au login, les dix codes de secours sont rendus à l'appelant
+TypeError: client.enrollConfirm is not a function
+ ❯ src/auth-client.test.ts:454:34
+    452|     });
+    453|     const client = createAuthClient(BASE, impl);
+    454|     const session = await client.enrollConfirm({ challengeToken: "C".r…
+       |                                  ^
+    455|     expect(session.backupCodes).toEqual(codes);
+    456|     expect(corps).toEqual([{ challengeToken: "C".repeat(43), code: "12…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/auth-client.test.ts > createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375) > enrollConfirm refusé : ApiError MFA_INVALID, aucun jeton gardé ; enrollStart refusé : la même erreur
+TypeError: client.enrollConfirm is not a function
+ ❯ src/auth-client.test.ts:468:39
+    466|     const { impl } = makeFetch({ "POST /auth/mfa/enroll/confirm": refu…
+    467|     const client = createAuthClient(BASE, impl);
+    468|     for (const appel of [() => client.enrollConfirm({ challengeToken: …
+       |                                       ^
+    469|       const err = await appel().catch((e: unknown) => e);
+    470|       expect(err).toBeInstanceOf(ApiError);
+ ❯ src/auth-client.test.ts:469:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
