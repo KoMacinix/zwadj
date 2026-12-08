@@ -59,6 +59,8 @@ const ADMIN_AUTORISE: Record<string, string> = {
   "mfa/admin-mfa-reset.ts": "le script de remise à zéro refuse un compte qui n'est pas ADMIN (LA-8) : il LIT la base, il n'ouvre aucune route",
   // Rang 76 (D374, MFA-2) — la session d'un administrateur : « ce rôle passe par un défi », « ce compte peut vérifier », « cette ligne doit porter une preuve ». Une décision sur la CONNEXION, pas une route.
   "mfa/mfa-session.ts": "le module pur de la session d'un administrateur : le défi au login, la relecture du compte à la vérification, le verdict du renouvellement",
+  // Rang 77 (D375, MFA-3) — l'inscription : « ce compte est-il encore un ADMIN ? » relu SOUS le verrou du compte, à `start` et à `confirm`. Une décision d'ÉLIGIBILITÉ à s'inscrire, pas une route.
+  "mfa/admin-mfa-enrollment.prisma.ts": "l'adaptateur de l'inscription relit le rôle du compte sous verrou (MD-7) : il LIT la base, il n'ouvre aucune route (patron de mfa/mfa-session.ts)",
   "account/account-emails.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)",
   "auth/auth-emails.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)",
   "auth/auth.service.ts": "le type du rôle du DESTINATAIRE d'un e-mail (union de libellés)"
