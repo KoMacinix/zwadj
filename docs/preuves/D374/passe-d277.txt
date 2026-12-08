@@ -1,0 +1,81 @@
+D374 — passe D277 (D287 : les DEUX sens), sur le texte APLATI des trois fichiers d'autorité, 07-08/12/2026
+Motifs : ce que le lot rend FAUX (MFA-2 inexistant, « aucune route », « RANG 76 : EN ATTENTE », S-441 à S-448 à ratifier) ET ce qui AUTORISE sous une condition changée (« tant que MFA-2 n'existe pas » : la permission de lever le drapeau glisse à MFA-4).
+
+== AGENTS.md : 372420 caractères aplatis parcourus
+  [3] tant que MFA-2 n'existe pas
+      ANNOTÉE (D374 ≤700 car.) … ue : la production exige `ADMIN_MFA_ENFORCED=true`, et `true` est refusé tant que MFA-2 n'existe pas — **aucune production ne démarre** ; « ⚠ *Proposé, non adopté* (S-418) » ci-dessus est **PÉRIMÉ**. MFA-2 à MFA-5 restent à faire ; **la MFA BLOQUE toujours tou
+      À LIRE …  MFA-5 restent à faire » est **PÉRIMÉ pour MFA-2** ; « `true` est refusé tant que MFA-2 n'existe pas » se lit désormais « … tant que MFA-4 n'existe pas » (R-1) ; **la MFA BLOQUE toujours tout déploiement**. Annoté, pas réécrit.)* - Aucun secret dans le code. E
+      À LIRE … TION_KEY` exigée partout, le drapeau `ADMIN_MFA_ENFORCED` (`true` refusé tant que MFA-2 n'existe pas, exigé en production : aucune production ne démarre), `admin:mfa-reset`, `admin:promote` qui délivre le code d'inscription, l'effacement à l'anonymisation ; au
+  [1] MFA-2 n'a pas passé cette constante
+      ANNOTÉE (D374 ≤700 car.) … exige `true` (S-418) : **aucune production ne démarre** tant que MFA-2 n'a pas passé cette constante à `true` (D-7 rendu mécanique). ⛔ *(D374, 07/12/2026 : **PÉRIMÉ pour « MFA-2 »** — MFA-2 a codé l'imposition côté serveur, mais la constante RESTE `false` jusq
+  [1] aucune route ne lit ces tables
+      ANNOTÉE (D374 ≤700 car.) … té, pas réécrit.)* ⚠ **Écrit pour ne pas se lire comme tenu** : (1) **aucune route ne lit ces tables** : un administrateur se connecte encore SANS second facteur (drapeau fermé, voulu, MFA-2) ⛔ *(D374 : **PÉRIMÉ pour « aucune route »** — `POST /auth/login` et 
+  [2] RANG 76 : EN ATTENTE
+      À LIRE … ng 75 est arbitré par Ko par adoption de la consigne du relecteur et clos ; **« RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR »** (candidat désigné par l'arbitrage du rang 75 : **MFA-2**) ; **S-429 à S-440 (D372) ratifiées par adoption ; S-441 à S-448 sont à ra
+      À LIRE … de cinq reste SUSPENDUE par Ko ; **aucune certification, aucune marque**) ; ⚠ « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ci-dessus est **PÉRIMÉ** : le rang 76 est arbitré par Ko par adoption de la consigne du relecteur et clos ; **« RA
+  [1] S-441 à S-448 sont à ratifier
+      À LIRE … rang 75 : **MFA-2**) ; **S-429 à S-440 (D372) ratifiées par adoption ; S-441 à S-448 sont à ratifier** ; **LA-1 est RÉPONDUE par Ko : (b)** (la claim porte aussi `enrolled_at`) ; **R-1 tenu** : sur le même arbre figé, l'ancienne version et la version au cache 
+  [0] S-441 à S-448**, à ratifier
+  [0] ratification de **S-441 à S-448**
+  [2] MFA-2 à MFA-5 restent à faire
+      ANNOTÉE (D374 ≤700 car.) … arre** ; « ⚠ *Proposé, non adopté* (S-418) » ci-dessus est **PÉRIMÉ**. MFA-2 à MFA-5 restent à faire ; **la MFA BLOQUE toujours tout déploiement**. Annoté, pas réécrit.)* ⛔ *(D374, 07/12/2026 : **MFA-2 EST CODÉ** — rang 76, la connexion à deux temps côté serve
+      À LIRE … iant « DRAPEAU LEVÉ, UN ADMINISTRATEUR NE REÇOIT JAMAIS… (D374) ») ; « MFA-2 à MFA-5 restent à faire » est **PÉRIMÉ pour MFA-2** ; « `true` est refusé tant que MFA-2 n'existe pas » se lit désormais « … tant que MFA-4 n'existe pas » (R-1) ; **la MFA BLOQUE touj
+  [0] pas encore codée (MFA-2)
+  [0] le rang 76 (MFA-2)
+  [1] candidat : MFA-2
+      À LIRE … rtification, aucune marque**) ; ⚠ « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ci-dessus est **PÉRIMÉ** : le rang 76 est arbitré par Ko par adoption de la consigne du relecteur et clos ; **« RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR »
+  [2] un administrateur se connecte encore SANS second facteur
+      ANNOTÉE (D374 ≤700 car.) …  : (1) **aucune route ne lit ces tables** : un administrateur se connecte encore SANS second facteur (drapeau fermé, voulu, MFA-2) ⛔ *(D374 : **PÉRIMÉ pour « aucune route »** — `POST /auth/login` et `POST /auth/mfa/verify` les lisent drapeau levé (rang 76, inv
+      À LIRE … apeau levé (rang 76, invariant suivant) ; « un administrateur se connecte encore SANS second facteur » reste vrai, drapeau FERMÉ. Annoté, pas réécrit.)* ; (2) **LA-1** : `admin:mfa-reset` supprime le facteur, donc sa version — une réinscription la fait renaîtr
+== ZWADJ_CONTINUITE.md : 4628091 caractères aplatis parcourus
+  [4] tant que MFA-2 n'existe pas
+      À LIRE … Y` est exigée PARTOUT** ; **`ADMIN_MFA_ENFORCED=true` est refusé partout tant que MFA-2 n'existe pas, et la production exige `true`** : aucune production ne démarre (D-7 rendu mécanique, S-418). **Aucune route, aucun contrat d'API, aucune ligne d'`apps/pro`, d
+      À LIRE … rre** (le drapeau doit valoir `true` en production, et `true` est refusé tant que MFA-2 n'existe pas) : D-7 est mécanique. ⛔ **La MFA bloque toujours tout déploiement.** | question | réponse | lue où | |---|---|---| | rang | **74 : CLOS SUR LE CODE** — MFA-1 ;
+      À LIRE … e jamais un compte pour toujours avant le dixième.* - **S-431** (LA-3) — tant que MFA-2 n'existe pas, `ADMIN_MFA_ENFORCED=true` est refusé au démarrage partout ; la production exige `true` : **aucune production ne démarre**. *Pour Ko : D-7 n'est plus une phras
+      À LIRE … ; `MFA_ENCRYPTION_KEY` exigée partout ; `ADMIN_MFA_ENFORCED=true` refusé tant que MFA-2 n'existe pas et exigé en production : **aucune production ne démarre** (D-7 mécanique) ; **aucune route, aucun contrat, aucune ligne d'`apps/pro`, `apps/client`, `packages/
+  [0] MFA-2 n'a pas passé cette constante
+  [0] aucune route ne lit ces tables
+  [6] RANG 76 : EN ATTENTE
+      À LIRE … e fin de lot (D288, D328, `--first-parent`) ; push ; « RANG 75 : CLOS », puis « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; **aucun geste de Ko**. ⇒ **RANG 75 : CLOS SUR LE CODE (D373, 07/12/2026) — l'audit de secrets ne relance plus un
+      ANNOTÉE (D374 ≤700 car.) … e vertes. Détail : bloc « ÉTAT À LA CLÔTURE DU RANG 75 » et section D373. ⇒ ~~**RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D374, 07/12/2026 : **PÉRIMÉ** — le rang 76 est arbitré par Ko, voir le bloc « ARBITRÉ PAR KO — LE RANG 76 (D374) » juste desso
+      ANNOTÉE (D374 ≤700 car.) … * : rapportée, aucun écart (rang 75 CLOS SUR LE CODE (D373), CINQUANTE-TROIS, « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat MFA-2), LA-1 répondue (b), `origin/main` = `31c8c3d`, arbre propre, sans stash, sur `main`) ; poste sur secteur. - **[1 a] 
+      À LIRE … * : rang 75 CLOS SUR LE CODE (D373) ; compteur POUR MÉMOIRE CINQUANTE-TROIS ; « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat MFA-2) ; LA-1 répondue (b) ; `origin/main` = `31c8c3d` ; aucun écart. - **Poste à l'ouverture** (07/12/2026) : sur secteur 
+      À LIRE … ne ligne d'`apps/` ni de `packages/`** | ordre des rangs | | rang suivant | **« RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat désigné par l'arbitrage du rang 75 : **MFA-2, la connexion à deux temps** (LA-1 → (b)) ; le relecteur en redonne le text
+      ANNOTÉE (D374 ≤700 car.) … `packages/` ; aucun geste de Ko ; ⛔ la MFA bloque toujours tout déploiement ; « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; pièces : `docs/preuves/D373/` ; section D373. | | D374 | A | D374 — rang 76 ARBITRÉ PAR KO (adoption de la consi
+  [0] S-441 à S-448 sont à ratifier
+  [3] S-441 à S-448**, à ratifier
+      À LIRE … tre** ; dernier numéro attribué : **D373** ; décisions de la session : **S-441 à S-448**, à ratifier. Un numéro se prend en LISANT le registre | registre | | compteur | POUR MÉMOIRE **CINQUANTE-TROIS** (CINQUANTE-DEUX + ce lot de code) ; limite de cinq SUSPEND
+      À LIRE … i-audit-d373a.txt`, `tri-audit-d373b.txt` | | décisions prises seule | **S-441 à S-448**, à ratifier | section D373, § 4 | | écritures sur la machine de Ko | **aucune** : ni sa base, ni un `.env` ; un worktree temporaire hors du dépôt de travail, retiré à la f
+      ANNOTÉE (D374 ≤700 car.) … ) et (b) avant leurs pièces, 0 valeur réelle ; décisions de la session **S-441 à S-448**, à ratifier ; aucune ligne d'`apps/` ni de `packages/` ; aucun geste de Ko ; ⛔ la MFA bloque toujours tout déploiement ; « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (
+  [1] ratification de **S-441 à S-448**
+      ANNOTÉE (D374 ≤700 car.) … de D372 — et celle de D369 si elle n'y est pas — sur sa base) ; la ratification de **S-441 à S-448** (D373) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔
+  [0] MFA-2 à MFA-5 restent à faire
+  [0] pas encore codée (MFA-2)
+  [1] le rang 76 (MFA-2)
+      À LIRE … ion D373, § 5 | | gestes de Ko | **aucun** pour ce lot | — | | ce qui RESTE | (1) le rang 76 (MFA-2) ; (2) **le geste 0 de Ko du rang 74** ; (3) la ratification de S-441 à S-448 ; (4) **la MFA : BLOQUE TOUT DÉPLOIEMENT** ; (5) le fournisseur des fonds de carte
+  [3] candidat : MFA-2
+      À LIRE … ; push ; « RANG 75 : CLOS », puis « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; **aucun geste de Ko**. ⇒ **RANG 75 : CLOS SUR LE CODE (D373, 07/12/2026) — l'audit de secrets ne relance plus une recherche par alerte : lot de CODE (un ins
+      À LIRE … loque toujours tout déploiement ; « RANG 75 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; pièces : `docs/preuves/D372/` ; section D372. | | D373 | A | D373 — rang 75 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 75 — OUTILLAGE : L'A
+      ANNOTÉE (D374 ≤700 car.) … loque toujours tout déploiement ; « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; pièces : `docs/preuves/D373/` ; section D373. | | D374 | A | D374 — rang 76 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 76 — MFA-2 : LA CONN
+  [0] un administrateur se connecte encore SANS second facteur
+== ZWADJ_BACKLOG.md : 870892 caractères aplatis parcourus
+  [1] tant que MFA-2 n'existe pas
+      À LIRE … lit ces tables ; la production exige le drapeau et le drapeau est refusé tant que MFA-2 n'existe pas — **aucune production ne démarre**. **La MFA BLOQUE toujours tout déploiement.** Annoté, pas réécrit.)* - [x] **[SEC]** **Relire rôle et statut EN BASE sur les
+  [0] MFA-2 n'a pas passé cette constante
+  [1] aucune route ne lit ces tables
+      À LIRE … ) : aucune dépendance) — le moteur et la base, **pas l'imposition** : aucune route ne lit ces tables ; la production exige le drapeau et le drapeau est refusé tant que MFA-2 n'existe pas — **aucune production ne démarre**. **La MFA BLOQUE toujours tout déploie
+  [0] RANG 76 : EN ATTENTE
+  [0] S-441 à S-448 sont à ratifier
+  [0] S-441 à S-448**, à ratifier
+  [0] ratification de **S-441 à S-448**
+  [0] MFA-2 à MFA-5 restent à faire
+  [0] pas encore codée (MFA-2)
+  [0] le rang 76 (MFA-2)
+  [0] candidat : MFA-2
+  [0] un administrateur se connecte encore SANS second facteur
+
+LECTURE (22 occurrences sans annotation D374 dans les 700 caractères qui suivent) :
+- 21 vivent dans du texte DATÉ : la section D372 (dont S-431), son état à la clôture déjà barré par D373, le bloc d'état du rang 75 (son titre « PROCHAIN LOT — rang 75 » est barré avec renvoi au bloc du rang 76), les lignes du registre D372 et D373, l'arbitrage et la clôture du rang 75 dans l'ordre des rangs (« RANG 76 : EN ATTENTE » y est BARRÉ), la table d'ouverture recopiée, la chaîne des rangs d'AGENTS.md (annotations datées) — et mes propres annotations D374 qui CITENT la phrase périmée.
+- 1 est lue comme COURANTE : l'entrée OUVERTE « [SEC] Second facteur (MFA) pour les comptes ADMIN » de ZWADJ_BACKLOG.md (« le drapeau est refusé tant que MFA-2 n'existe pas ») — ANNOTÉE D374 (MFA-4 au lieu de MFA-2, MFA-3 à MFA-5 restent, entrée ouverte).
+- Sens PERMISSION : aucune phrase n'ouvre un lot dont la condition vient de changer ; le rang suivant est écrit « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR ».
+⇒ 0 occurrence courante non traitée (attendu 0).
