@@ -90,7 +90,10 @@ t=open("ZWADJ_CONTINUITE.md",encoding="utf-8",newline="").read().replace("\r\n",
 i=t.index("⛔ **TABLE D'OUVERTURE DU RANG 76 (D374)"); a=t.index("~~~~markdown\n",i)+len("~~~~markdown\n"); b=t.index("\n~~~~",a)
 src=open("docs/preuves/D374/table-ouverture.md",encoding="utf-8",newline="").read().replace("\r\n","\n").rstrip("\n")
 print(f"  {'✓' if t[a:b]==src else '✗'} copie identique à la table : {t[a:b]==src} ({len(src)} caractères comparés)")
+import sys
+sys.exit(0 if t[a:b]==src else 1)
 PY
+[ $? -eq 0 ] || KO=1
 
 echo "== 6. l'arbre"
 ok "$(git stash list | wc -l | tr -d ' ')" "0" "stash"

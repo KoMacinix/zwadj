@@ -3271,6 +3271,7 @@ docs/preuves/D374/portes/test-rejeu.txt
 
 **Extension 4** (07/12/2026, à la clôture) — l'outil du contrôle de fin de lot est déjà déclaré en B ; s'ajoute la copie de la sortie de l'audit qui le précède, rien d'autre. *(Aucun fichier neuf : cette extension constate que la liste B « écritures d'autorité et clôture » est complète.)*
 
+
 **Extension 5** (08/12/2026, AVANT les pièces et AVANT la modification — réponse du relecteur du 08/12/2026 à l'arrêt de la porte `test`, branche 2 de `regle-comparaison.md`) — la mesure de fréquence de la porte `test` (dix passes alternées 31c8c3d / 66e07f2), la lecture et la mesure de `staff-lock.test.tsx` (points 1 a, 1 b, 1 c), et le fichier de test dont les attentes seront rendues déterministes SI 1 c conclut « cadence » (point 2) : `apps/pro/src/staff/staff-lock.test.tsx`, **la seule modification de fichier existant de cette extension**. Les pièces d'après la modification (campagne, cinq portes, e2e, sonde) feront l'objet d'une **extension 6, commitée avant elles**.
 
 ```
