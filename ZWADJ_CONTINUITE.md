@@ -3066,9 +3066,9 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 - **[R-1 à R-7] Décisions du relecteur (chat), déléguées par Ko** : **R-1** le drapeau reste INUTILISABLE hors des tests jusqu'à MFA-4 (`mfaEnforcementAvailable` ne passe PAS à vrai, ni dans ce lot ni au suivant ; les tests le lèvent par l'option de test, jamais par l'environnement) ; **R-2** méthode RENFORCÉE (chemin d'identité, DR1), lecture adverse des modes MD-6, MD-10 à MD-13, MD-15, MD-20 et du trou du renouvellement, modes écrits avant les rouges ; ni session B ni certification ; **R-3** rouges d'abord, LUS contre `31c8c3d` (la liste de la consigne) ; **R-4** la relecture du garde reste UNE requête, mesurée au journal des requêtes ; aucune lecture neuve sur les routes sans ADMIN ; **R-5** le contrat du cadrage § 5 et rien de plus (autorisé par l'adoption) ; les consommateurs du login mesurés drapeau fermé (M31) ; tout autre contrat, une migration = ARRÊT ; **R-6** S-448 ouvert : la couverture des `.py` vérifiée à la main ; **R-7** HORS lot : MFA-3 à MFA-6, les écrans, le plafond de session d'administrateur, la fenêtre « pendant une action », les jetons client et pro d'un compte suspendu, le PIN du changement obligatoire, le motif `jeton`, l'outil aveugle aux `.py`, l'écho du nom d'utilisateur, la montée de Node.
 - **[3, 4] La forme et la fin** : comme D373 ; `neutralisation/neutralize-r76.py` (périmètre sur la plage CLOSE) ; `lancer-touchees.py` sur le même arbre que les portes ; journaux masqués ; audits de secrets AVANT de commiter les pièces ; six portes après la dernière modification, deux passes e2e vertes de suite ; contrôle de fin de lot ; « RANG 76 : CLOS », puis « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat proposé : MFA-3, l'inscription) ; gestes de Ko dans `docs/preuves/D374/scenarios-ko.md`.
 
-⇒ **RANG 76 : CLOS SUR LE CODE (D374, 07/12/2026) — ⛔ COMMITÉ EN LOCAL, NON POUSSÉ : la porte `test` est ROUGE à la passe et à son rejeu unique (deux tests différents, hors du lot, chacun vert seul ; D270, précédent de D348) — la poussée attend la décision de Ko. MFA-2, la connexion à deux temps d'un administrateur (drapeau FERMÉ) : lot de CODE à méthode RENFORCÉE, compteur POUR MÉMOIRE CINQUANTE-TROIS → CINQUANTE-QUATRE (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Drapeau levé (par l'option de test SEULE, R-1), un ADMIN qui donne son mot de passe reçoit un DÉFI — ni jeton ni cookie ; `POST /auth/mfa/verify` (défi + code TOTP ou de secours) ouvre la session, et le jeton porte la claim `mfa: { v, at }` du facteur qui a vérifié ; le renouvellement refuse une ligne d'ADMIN sans preuve (rotation ET grâce : MD-6 (a), le trou du cadrage, JOUÉ rouge contre `31c8c3d`) ; `RolesGuard` compare la claim au facteur lu en UNE requête (mesuré : 1). Drapeau fermé : rien ne change (les intégrations existantes et l'e2e, non modifiées, vertes). Rien d'écran, aucune migration, aucun contrat hors du cadrage § 5. `neutralize-r76.py` 37 sur 37 ; huit campagnes touchées, toutes mordent (`r72` après le report de trois ancres). Détail : bloc « ÉTAT À LA CLÔTURE DU RANG 76 » et section D374.
+⇒ **RANG 76 : CLOS SUR LE CODE (D374, 07/12/2026) — ⛔ COMMITÉ EN LOCAL, NON POUSSÉ : la porte `test` est ROUGE à la passe et à son rejeu unique (deux tests différents, hors du lot, chacun vert seul ; D270, précédent de D348) — la poussée attend la décision de Ko. MFA-2, la connexion à deux temps d'un administrateur (drapeau FERMÉ) : lot de CODE à méthode RENFORCÉE, compteur POUR MÉMOIRE CINQUANTE-TROIS → CINQUANTE-QUATRE (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Drapeau levé (par l'option de test SEULE, R-1), un ADMIN qui donne son mot de passe reçoit un DÉFI — ni jeton ni cookie ; `POST /auth/mfa/verify` (défi + code TOTP ou de secours) ouvre la session, et le jeton porte la claim `mfa: { v, at }` du facteur qui a vérifié ; le renouvellement refuse une ligne d'ADMIN sans preuve (rotation ET grâce : MD-6 (a), le trou du cadrage, JOUÉ rouge contre `31c8c3d`) ; `RolesGuard` compare la claim au facteur lu en UNE requête (mesuré : 1). Drapeau fermé : rien ne change (les intégrations existantes et l'e2e, non modifiées, vertes). Rien d'écran, aucune migration, aucun contrat hors du cadrage § 5. `neutralize-r76.py` 37 sur 37 ; huit campagnes touchées, toutes mordent (`r72` après le report de trois ancres). Détail : bloc « ÉTAT À LA CLÔTURE DU RANG 76 » et section D374. ⛔ *(D374, 08/12/2026 : **PÉRIMÉ — POUSSÉ**, après la mesure de fréquence de la porte `test`, la correction de `staff-lock.test.tsx` (`813a753`) et cinq portes `test` vertes sur cinq ; le SHA poussé est rapporté en fin de session et vérifié par le contrôle de fin de lot rejoué (`docs/preuves/D374/controle-fin-de-lot.txt`). Annoté, pas réécrit.)*
 
-⇒ **RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 76 (§ 4)** : **MFA-3, l'inscription** (`enroll/start`, `enroll/confirm`, les codes de secours rendus une fois, la relecture du rôle sous verrou — cadrage D371 § 2.4, § 6.2) — **pas arbitré**. **Ce qui attend Ko avant** : **la décision de pousser ce lot** (la porte `test`, question du rapport) ; son geste 0 des rangs 71 et 74 (les migrations, la clé) et le geste 1 de `docs/preuves/D374/scenarios-ko.md` ; la ratification de **S-449 à S-459** (D374) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ la MFA (D-7) **bloque toujours tout déploiement** — et le drapeau ne peut pas être levé avant MFA-4 (R-1).
+⇒ **RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 76 (§ 4)** : **MFA-3, l'inscription** (`enroll/start`, `enroll/confirm`, les codes de secours rendus une fois, la relecture du rôle sous verrou — cadrage D371 § 2.4, § 6.2) — **pas arbitré**. **Ce qui attend Ko avant** : **la décision de pousser ce lot** (la porte `test`, question du rapport) ; son geste 0 des rangs 71 et 74 (les migrations, la clé) et le geste 1 de `docs/preuves/D374/scenarios-ko.md` ; la ratification de **S-449 à S-459** (D374) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ la MFA (D-7) **bloque toujours tout déploiement** — et le drapeau ne peut pas être levé avant MFA-4 (R-1). ⛔ *(D374, 08/12/2026 : « la décision de pousser ce lot (la porte `test`, question du rapport) » est une PERMISSION PÉRIMÉE — la question est RÉPONDUE par la règle du relecteur du 08/12/2026 (mesure de fréquence, puis déterminisme, puis cinq portes vertes) et le lot est POUSSÉ ; reste à Ko : ses gestes 0 et 1, S-449 à S-464, les autres items de cette ligne. Annoté, pas réécrit.)*
 
 ⛔ **TABLE D'OUVERTURE DU RANG 76 (D374), recopiée à l'IDENTIQUE de `docs/preuves/D374/table-ouverture.md`** (premier commit du lot, `fef0087`, SEUL ; extension 1 `504c413`, extension 2 `539f3d2`, extension 3 `1e5568d`, chacune SEULE ; l'extension 4, l'outil du contrôle de fin de lot, est ajoutée au fichier à la clôture et recopiée ici) :
 
@@ -3270,6 +3270,131 @@ docs/preuves/D374/portes/test-rejeu.txt
 ```
 
 **Extension 4** (07/12/2026, à la clôture) — l'outil du contrôle de fin de lot est déjà déclaré en B ; s'ajoute la copie de la sortie de l'audit qui le précède, rien d'autre. *(Aucun fichier neuf : cette extension constate que la liste B « écritures d'autorité et clôture » est complète.)*
+
+**Extension 5** (08/12/2026, AVANT les pièces et AVANT la modification — réponse du relecteur du 08/12/2026 à l'arrêt de la porte `test`, branche 2 de `regle-comparaison.md`) — la mesure de fréquence de la porte `test` (dix passes alternées 31c8c3d / 66e07f2), la lecture et la mesure de `staff-lock.test.tsx` (points 1 a, 1 b, 1 c), et le fichier de test dont les attentes seront rendues déterministes SI 1 c conclut « cadence » (point 2) : `apps/pro/src/staff/staff-lock.test.tsx`, **la seule modification de fichier existant de cette extension**. Les pièces d'après la modification (campagne, cinq portes, e2e, sonde) feront l'objet d'une **extension 6, commitée avant elles**.
+
+```
+docs/preuves/D374/portes/regle-comparaison.md
+docs/preuves/D374/portes/frequence/_index.txt
+docs/preuves/D374/portes/frequence/pilote.sh
+docs/preuves/D374/portes/frequence/tableau.md
+docs/preuves/D374/portes/frequence/passe-01-test.txt
+docs/preuves/D374/portes/frequence/passe-02-test.txt
+docs/preuves/D374/portes/frequence/passe-03-test.txt
+docs/preuves/D374/portes/frequence/passe-04-test.txt
+docs/preuves/D374/portes/frequence/passe-05-test.txt
+docs/preuves/D374/portes/frequence/passe-06-test.txt
+docs/preuves/D374/portes/frequence/passe-07-test.txt
+docs/preuves/D374/portes/frequence/passe-08-test.txt
+docs/preuves/D374/portes/frequence/passe-09-test.txt
+docs/preuves/D374/portes/frequence/passe-10-test.txt
+docs/preuves/D374/portes/frequence/avant/pro-suite.txt
+docs/preuves/D374/portes/frequence/avant/client-suite.txt
+docs/preuves/D374/portes/frequence/avant/test-rejeu-2.txt
+docs/preuves/D374/staff-lock/lecture-attentes.md
+docs/preuves/D374/staff-lock/mesure-et-conclusion.md
+docs/preuves/D374/staff-lock/mesures/_index.txt
+docs/preuves/D374/staff-lock/mesures/pilote-1b.sh
+docs/preuves/D374/staff-lock/mesures/reporter-temps.mjs
+docs/preuves/D374/staff-lock/mesures/temps-suite.jsonl
+docs/preuves/D374/staff-lock/mesures/A1-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/A2-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/A3-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/A4-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/A5-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/A6-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B1-1-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B1-2-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B1-3-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B1-4-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B2-1-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B2-2-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B2-3-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B2-4-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B3-1-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B3-2-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B3-3-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B3-4-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B4-1-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B4-2-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B4-3-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B4-4-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B5-1-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B5-2-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B5-3-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B5-4-31c8c3d.txt
+docs/preuves/D374/staff-lock/mesures/B6-1-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B6-2-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B6-3-66e07f2.txt
+docs/preuves/D374/staff-lock/mesures/B6-4-66e07f2.txt
+apps/pro/src/staff/staff-lock.test.tsx
+```
+
+
+**Extension 6** (08/12/2026, AVANT le commit des pièces de la sonde et AVANT la modification de `staff-lock.test.tsx` — D334, 5 : les pièces des rouges précèdent le premier commit de code) — la SONDE de l'étape 2 (fichier de test temporaire, jamais commité ; sa copie en `.txt`), ses sorties brutes MASQUÉES avant toute modification, les empreintes sha256 de la sonde et de `staff-lock.test.tsx` avant elle, et l'audit de secrets (c) qui précède ce commit avec son tri :
+
+```
+docs/preuves/D374/staff-lock/sonde/sonde-effets.test.tsx.txt
+docs/preuves/D374/staff-lock/sonde/sonde-avant.txt
+docs/preuves/D374/staff-lock/sonde/empreintes-avant.txt
+docs/preuves/D374/audit-secrets-d374c.txt
+docs/preuves/D374/tri-audit-d374c.txt
+```
+
+
+**Extension 7** (08/12/2026, AVANT les pièces d'après la modification de `staff-lock.test.tsx` — point 2 de la réponse du relecteur) — la preuve de la modification (`modification.md`), le fichier modifié rejoué SEUL sous charge sur `main` et sur 31c8c3d (`apres/`), la campagne `neutralize-r62.py` jouée EN ENTIER (`--int --e2e`, 69 sur 69) avec sa découverte et son essai avorté (Docker arrêté), la désignation de `lancer-touchees.py`, les CINQ portes `test` consécutives, les autres portes sur le commit final et leurs deux passes e2e, l'audit de secrets (d) avec son tri, et la sortie rejouée du contrôle de fin de lot (déjà déclarée en B ; **fichier existant, rejoué**) :
+
+```
+docs/preuves/D374/staff-lock/modification.md
+docs/preuves/D374/staff-lock/apres/_index.txt
+docs/preuves/D374/staff-lock/apres/apres.sh
+docs/preuves/D374/staff-lock/apres/main-1.txt
+docs/preuves/D374/staff-lock/apres/main-2.txt
+docs/preuves/D374/staff-lock/apres/main-3.txt
+docs/preuves/D374/staff-lock/apres/main-4.txt
+docs/preuves/D374/staff-lock/apres/main-5.txt
+docs/preuves/D374/staff-lock/apres/main-6.txt
+docs/preuves/D374/staff-lock/apres/main-7.txt
+docs/preuves/D374/staff-lock/apres/main-8.txt
+docs/preuves/D374/staff-lock/apres/main-9.txt
+docs/preuves/D374/staff-lock/apres/main-10.txt
+docs/preuves/D374/staff-lock/apres/main-11.txt
+docs/preuves/D374/staff-lock/apres/main-12.txt
+docs/preuves/D374/staff-lock/apres/pre-1.txt
+docs/preuves/D374/staff-lock/apres/pre-2.txt
+docs/preuves/D374/staff-lock/apres/pre-3.txt
+docs/preuves/D374/staff-lock/apres/pre-4.txt
+docs/preuves/D374/staff-lock/apres/pre-5.txt
+docs/preuves/D374/staff-lock/apres/pre-6.txt
+docs/preuves/D374/staff-lock/apres/pre-7.txt
+docs/preuves/D374/staff-lock/apres/pre-8.txt
+docs/preuves/D374/staff-lock/apres/pre-9.txt
+docs/preuves/D374/staff-lock/apres/pre-10.txt
+docs/preuves/D374/staff-lock/apres/pre-11.txt
+docs/preuves/D374/staff-lock/apres/pre-12.txt
+docs/preuves/D374/staff-lock/campagne/r62.txt
+docs/preuves/D374/staff-lock/campagne/r62-decouverte.txt
+docs/preuves/D374/staff-lock/campagne/r62-essai-sans-docker.txt
+docs/preuves/D374/staff-lock/campagne/touchees-apres.txt
+docs/preuves/D374/portes/cinq/_index.txt
+docs/preuves/D374/portes/cinq/cinq.sh
+docs/preuves/D374/portes/cinq/passe-01-test.txt
+docs/preuves/D374/portes/cinq/passe-02-test.txt
+docs/preuves/D374/portes/cinq/passe-03-test.txt
+docs/preuves/D374/portes/cinq/passe-04-test.txt
+docs/preuves/D374/portes/cinq/passe-05-test.txt
+docs/preuves/D374/portes/final/_index.txt
+docs/preuves/D374/portes/final/autres.sh
+docs/preuves/D374/portes/final/typecheck.txt
+docs/preuves/D374/portes/final/lint.txt
+docs/preuves/D374/portes/final/build.txt
+docs/preuves/D374/portes/final/test-int.txt
+docs/preuves/D374/portes/final/test-e2e.txt
+docs/preuves/D374/portes/final/test-e2e-passe-2.txt
+docs/preuves/D374/audit-secrets-d374d.txt
+docs/preuves/D374/tri-audit-d374d.txt
+docs/preuves/D374/controle-fin-de-lot.txt
+```
 ~~~~
 
 ⛔ **TABLE D'OUVERTURE DU RANG 75 (D373), recopiée à l'IDENTIQUE de `docs/preuves/D373/table-ouverture.md`** (premier commit du lot, `aa88283`, SEUL ; extension 1 `47f7899`, extension 2 `ff07bb4`, chacune SEULE) :
@@ -9378,24 +9503,24 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 76 · `[CODE]` **MFA-2, la connexion à deux temps d'un administrateur (drapeau FERMÉ)** ⛔ **CLOS SUR LE CODE LE 07/12/2026 (D374) — COMMITÉ EN LOCAL, NON POUSSÉ (la porte `test`, décision de Ko)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis le harnais)*
+## PROCHAIN LOT — rang 76 · `[CODE]` **MFA-2, la connexion à deux temps d'un administrateur (drapeau FERMÉ)** ⛔ **CLOS SUR LE CODE LE 07/12/2026 (D374) — COMMITÉ EN LOCAL, NON POUSSÉ (la porte `test`, décision de Ko)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis le harnais)* ⛔ *(D374, 08/12/2026 : **PÉRIMÉ — POUSSÉ**, après la mesure de fréquence de la porte `test`, la correction de `staff-lock.test.tsx` (`813a753`) et cinq portes `test` vertes sur cinq ; le SHA poussé est rapporté en fin de session et vérifié par le contrôle de fin de lot rejoué (`docs/preuves/D374/controle-fin-de-lot.txt`). Annoté, pas réécrit.)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 76 (D374, 07/12/2026) — À LIRE EN PREMIER
 
 ⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
 
-⛔ **CE QU'IL FAUT SAVOIR : la connexion à deux temps d'un administrateur EXISTE côté serveur, et PERSONNE ne la voit** : le drapeau est fermé et ne peut pas être levé avant MFA-4 (R-1). ⛔ **Le lot n'est PAS poussé** : la porte `test` est rouge à la passe (`apps/pro/src/staff/staff-lock.test.tsx`) et à son rejeu unique (`apps/client/src/components/account/account-settings-view.test.tsx`, la garde des sorties console) — deux tests DIFFÉRENTS, hors du lot, chacun vert seul (5 sur 5 et 3 sur 3) ; D270 interdit de pousser sous une porte rouge ; **la décision est à Ko** (rejouer la porte une fois de plus et pousser si elle est verte — précédent de D348).
+⛔ **CE QU'IL FAUT SAVOIR : la connexion à deux temps d'un administrateur EXISTE côté serveur, et PERSONNE ne la voit** : le drapeau est fermé et ne peut pas être levé avant MFA-4 (R-1). ⛔ **Le lot n'est PAS poussé** : la porte `test` est rouge à la passe (`apps/pro/src/staff/staff-lock.test.tsx`) et à son rejeu unique (`apps/client/src/components/account/account-settings-view.test.tsx`, la garde des sorties console) — deux tests DIFFÉRENTS, hors du lot, chacun vert seul (5 sur 5 et 3 sur 3) ; D270 interdit de pousser sous une porte rouge ; **la décision est à Ko** (rejouer la porte une fois de plus et pousser si elle est verte — précédent de D348). ⛔ *(D374, 08/12/2026 : **PÉRIMÉ — POUSSÉ**, après la mesure de fréquence de la porte `test`, la correction de `staff-lock.test.tsx` (`813a753`) et cinq portes `test` vertes sur cinq ; le SHA poussé est rapporté en fin de session et vérifié par le contrôle de fin de lot rejoué (`docs/preuves/D374/controle-fin-de-lot.txt`). Annoté, pas réécrit.)*
 
 | question | réponse | lue où |
 |---|---|---|
-| rang | **76 : CLOS SUR LE CODE, NON POUSSÉ** — MFA-2 : le défi au login, `POST /auth/mfa/verify`, la preuve copiée à la rotation, le refus au renouvellement (rotation et grâce), la claim (version ET date d'inscription) comparée par `RolesGuard` en UNE requête ; l'union du login dans `@zwadj/types`, `@zwadj/api-client` et ses deux consommateurs ; **aucune migration, aucun écran** | ordre des rangs |
+| rang | **76 : CLOS SUR LE CODE, NON POUSSÉ** — MFA-2 : le défi au login, `POST /auth/mfa/verify`, la preuve copiée à la rotation, le refus au renouvellement (rotation et grâce), la claim (version ET date d'inscription) comparée par `RolesGuard` en UNE requête ; l'union du login dans `@zwadj/types`, `@zwadj/api-client` et ses deux consommateurs ; **aucune migration, aucun écran** | ordre des rangs | ⛔ *(D374, 08/12/2026 : POUSSÉ — voir ci-dessus et la section D374, § 7)*
 | rang suivant | **« RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **MFA-3, l'inscription** (pas arbitré) | ordre des rangs |
-| numéros | **D374 est au registre** ; dernier numéro attribué : **D374** ; décisions de la session : **S-449 à S-459**, à ratifier | registre |
+| numéros | **D374 est au registre** ; dernier numéro attribué : **D374** ; décisions de la session : **S-449 à S-459**, à ratifier | registre | ⛔ *(D374, 08/12/2026 : s'ajoutent **S-460 à S-464**, à ratifier — section D374, § 8. Annoté, pas réécrit.)*
 | compteur | POUR MÉMOIRE **CINQUANTE-QUATRE** (CINQUANTE-TROIS + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** ; ⚠ un lot de chemin d'identité (DR1) : la certification immédiate de D332 reste due **à la reprise des certifications** | `AGENTS.md` |
 | rouges | contre `31c8c3d`, commit `9c9552c` AVANT le code `4300ed8` : api 10 `AssertionError` + 1 collecte ; intégration **20 `AssertionError`** — dont **l'ADMIN qui reçoit un jeton du seul mot de passe** et **MD-6 (a) JOUÉ** (le compte promu reçoit un jeton au renouvellement) ; clients 3 `AssertionError` + 3 `TypeError` (pas des morsures) | `docs/preuves/D374/rouges/` |
 | campagnes | `neutralize-r76.py` **37 sur 37 mordues**, toutes lues en `AssertionError`, 0 muette, 0 non mesurée ; touchées (8 sur 89) : r33 95/95, r44 236/236, r58 106/106, r74 30/30, r61 99/99 (navigateur), r71 45/45 (navigateur), **r72 19/19 après le report de trois ancres** (extension 2), r76 ; empreintes des harnais identiques avant et après ; R-6 : 0 harnais ne lit les `.py` du lot | `docs/preuves/D374/neutralisation/` |
 | mesures | **R-4 : une relecture du garde = 1 requête SQL** (journal des requêtes, calibration `SELECT 1` = 1) ; **0 lecture sur une route sans ADMIN** ; M31 : 4 sites du login hors tests avant et après, les deux du compte passent par `requireSession` | `docs/preuves/D374/mesures/` |
-| portes | sur `c577cf5`, sur secteur (0 échantillon sur batterie sur 34) : typecheck 0 · lint 0 · **test 1** (api 112 / 2 034, client 48 / 585, api-client 9 / 86 ; **pro 1 465 sur 1 466 : `staff-lock.test.tsx`**) ; **rejeu unique : 1** (pro 1 466 / 1 466 ; **client 584 sur 585 : `account-settings-view.test.tsx`, la garde des sorties console**) · build 0 · test:int 0 (**72 / 1 145**) · test:e2e 0 (143 passés + 1 ignoré, **INCHANGÉ**) ; **deux passes e2e vertes** | `docs/preuves/D374/portes/` |
+| portes | sur `c577cf5`, sur secteur (0 échantillon sur batterie sur 34) : typecheck 0 · lint 0 · **test 1** (api 112 / 2 034, client 48 / 585, api-client 9 / 86 ; **pro 1 465 sur 1 466 : `staff-lock.test.tsx`**) ; **rejeu unique : 1** (pro 1 466 / 1 466 ; **client 584 sur 585 : `account-settings-view.test.tsx`, la garde des sorties console**) · build 0 · test:int 0 (**72 / 1 145**) · test:e2e 0 (143 passés + 1 ignoré, **INCHANGÉ**) ; **deux passes e2e vertes** | `docs/preuves/D374/portes/` | ⛔ *(D374, 08/12/2026 : les deux rouges sont INSTRUITS (section D374, § 7) ; la porte `test` complète est VERTE cinq fois de suite sur `813a753` (102 à 112 s), les autres portes à 0 (test:int 72 / 1 145, e2e 143 + 1 ×2). Annoté, pas réécrit.)*
 | audits de secrets | (a) avant les rouges : 20 nouvelles, 0 valeur réelle ; (b) avant les pièces d'après le code : 391 nouvelles (384 liens de l'e2e déjà masqués), 0 valeur réelle | `tri-audit-d374a.txt`, `tri-audit-d374b.txt` |
 | décisions prises seule | **S-449 à S-459**, à ratifier | section D374, § 4 |
 | écritures sur la machine de Ko | **aucune** : ni sa base, ni un `.env` | section D374, § 6 |
@@ -14073,7 +14198,7 @@ le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c 
 6. **Trois mutations du harnais n'étaient pas prouvables** (V-4, V-6, K-2 : le remplacement était une sous-chaîne de l'ancre, D325) : le harnais les a REFUSÉES (« MUTATION NON POSÉE ») ; réécrites.
 7. **S-2 a d'abord été MUETTE** : la garde de source de D372 (`mfa-source-guard.spec.ts`) ne voit pas un import « nu » (`import "…";`, sans `from`) — son expression ne lit que trois formes. **Défaut croisé d'une garde existante, RAPPORTÉ au backlog, non corrigé** ; la cible S-2 emploie la forme que la garde lit.
 8. **`neutralize-r72.py` (D370) refusait de jouer** : trois ancres périmées par ce lot (G-5, A-1, A-3) ; reportées sur le code neuf, la faute mutée inchangée, A-1 perd sa mesure « source » (extension 2) ; 19 sur 19 ensuite.
-9. ⛔ **La porte `test` est ROUGE** à la passe (`apps/pro/src/staff/staff-lock.test.tsx`, « une lecture silencieuse qui échoue ne met personne dehors ») et à son REJEU UNIQUE (`apps/client/src/components/account/account-settings-view.test.tsx` : 5 avertissements `act(...)` de `BookingsSection` — la garde des sorties console). **Instruit** : deux tests DIFFÉRENTS, dans des fichiers que ce lot ne modifie pas et qui n'appellent pas le login ; `staff-lock` est une intermittence nommée par la règle des portes, la garde console une famille connue du backlog (D338, D340) ; chacun passe SEUL à chaque fois (5 sur 5, 3 sur 3). **Ce n'est pas une porte verte** : la clôture est commitée en LOCAL et **NON POUSSÉE** (D270) ; la décision est à Ko.
+9. ⛔ **La porte `test` est ROUGE** à la passe (`apps/pro/src/staff/staff-lock.test.tsx`, « une lecture silencieuse qui échoue ne met personne dehors ») et à son REJEU UNIQUE (`apps/client/src/components/account/account-settings-view.test.tsx` : 5 avertissements `act(...)` de `BookingsSection` — la garde des sorties console). **Instruit** : deux tests DIFFÉRENTS, dans des fichiers que ce lot ne modifie pas et qui n'appellent pas le login ; `staff-lock` est une intermittence nommée par la règle des portes, la garde console une famille connue du backlog (D338, D340) ; chacun passe SEUL à chaque fois (5 sur 5, 3 sur 3). **Ce n'est pas une porte verte** : la clôture est commitée en LOCAL et **NON POUSSÉE** (D270) ; la décision est à Ko. ⛔ *(D374, 08/12/2026 : **INSTRUIT, MESURÉ, CORRIGÉ** — « hors du lot » devient : l'intermittence de `staff-lock` est ANTÉRIEURE au lot (mesurée sur `31c8c3d`), sa cause est MESURÉE (§ 7) et la correction `813a753` est faite ; « chacun passe SEUL à chaque fois » reste vrai mais explique pourquoi : la cause n'apparaît qu'à la charge de la suite. « La décision est à Ko » est PÉRIMÉ : la règle du relecteur du 08/12/2026 l'a tranchée (branche 2, puis lecture et mesure, puis déterminisme). Annoté, pas réécrit.)*
 10. **L'e2e ne joue pas le chemin levé** (LA-18, imposé par R-1 : le drapeau ne se lève pas par l'environnement, et l'e2e démarre l'API par l'environnement) — écart au cadrage § 6.4 (« l'e2e est exigée pour MFA-2 ») ; le chemin levé est mesuré sur PostgreSQL réel par l'intégration.
 
 ### 4. Décisions de la session (S-449 à S-459), à ratifier
@@ -14092,7 +14217,7 @@ le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c 
 
 ### 5. Limites — écrites pour ne pas se lire comme tenues
 
-1. ⛔ **Le lot n'est pas poussé** (la porte `test`, écart 9) ; `origin/main` reste `31c8c3d`.
+1. ⛔ **Le lot n'est pas poussé** (la porte `test`, écart 9) ; `origin/main` reste `31c8c3d`. ⛔ *(D374, 08/12/2026 : **PÉRIMÉ — POUSSÉ**, après la mesure de fréquence de la porte `test`, la correction de `staff-lock.test.tsx` (`813a753`) et cinq portes `test` vertes sur cinq ; le SHA poussé est rapporté en fin de session et vérifié par le contrôle de fin de lot rejoué (`docs/preuves/D374/controle-fin-de-lot.txt`). Annoté, pas réécrit.)*
 2. **Personne ne voit ce lot** : le drapeau est fermé et ne peut pas être levé avant MFA-4 (R-1) ; ⛔ **la MFA bloque toujours tout déploiement** (D-7).
 3. Un défi `ENROLL` (administrateur sans facteur) n'ouvre RIEN : l'inscription est MFA-3. Drapeau levé aujourd'hui, un administrateur sans facteur n'entrerait plus.
 4. **Un jeton émis drapeau fermé** ouvre encore, drapeau levé, les routes SANS `@Roles` (`/auth/me`, `/me`…) jusqu'à son expiration (15 minutes au plus) ; sa ligne de rafraîchissement est refusée (LA-16).
@@ -14106,6 +14231,26 @@ le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c 
 ### 6. Ce que ce lot a écrit sur la machine de Ko (règle de D337)
 
 **Rien** : ni sa base de développement (aucune lecture, aucune écriture), ni un `.env`. Les bases jetables de `test:int` et de l'e2e seules.
+
+### 7. Suite du 08/12/2026 — la porte `test` : mesure de fréquence, lecture, mesure du mécanisme, déterminisme (réponses du relecteur du 08/12/2026, adoptées par la session)
+
+⛔ **Pièces** : `docs/preuves/D374/portes/regle-comparaison.md` (écrite AVANT toute passe), `portes/frequence/` (dix passes alternées), `staff-lock/` (lecture 1 a, mesures 1 b, conclusion 1 c, sonde, modification, campagne), `portes/cinq/`, `portes/final/` ; extensions 5, 6 et 7 de la table, chacune commitée SEULE avant ce qu'elle couvre.
+
+1. **La mesure de fréquence — branche 2 de la règle** : `31c8c3d` 0 échec de `staff-lock` sur 5, `66e07f2` 2 sur 5 (S-297 « la session a expiré » l. 242 ; S-299/ME-17 l. 146), plus un échec d'`account-settings-page` (garde console) sur `31c8c3d` : ARRÊT, rien n'est poussé — à cette date. Tableau : `portes/frequence/tableau.md`.
+2. **Lecture et mesure (1 a, 1 b)** : les trois tests lisent un compteur ou un état IMMÉDIATEMENT après une attente qui n'est ni un événement ni un compte de tours (`lecture-attentes.md`) ; temps de collecte identique entre les deux commits ; `staff-lock` seul sous charge CPU : 1 sur 12 (`31c8c3d`), 5 sur 12 (`66e07f2`) ; la suite Pro seule a échoué sur `31c8c3d` (S-297, même assertion).
+3. **Conclusion 1 c — « cadence »** : **MESURÉ** l'intermittence est antérieure au lot ; **MESURÉ** la sonde : à la sortie de `monteActif`, minuterie et écouteur `focusin` absents dans 11 montages sur 1 000 (≈ 1,1 %), 0 sur 1 000 avec `act(async () => {})` ; **INFÉRÉ** qu'aucun comportement lu par ces tests n'est changé par le lot ; **NON ÉTABLI** : la fréquence plus haute vue sur `66e07f2` (7 sur 20 contre 2 sur 20, p ≈ 0,13).
+4. **La modification (`813a753`)** : `staff-lock.test.tsx` seul, 9 lignes ajoutées et 1 retirée — `viderLesEffets`, appelé à la fin de `monteActif` et de `verrouillePar`, et la boîte du test « la session a expiré » ATTENDUE au lieu d'être lue ; aucune valeur attendue, aucune assertion retirée, aucun délai allongé. **Preuves** : 24 exécutions sous charge vertes sur 24 (12 sur chaque commit, le MÊME fichier sur `31c8c3d` : les tests modifiés ne dépendent pas du lot) ; `neutralize-r62.py --int --e2e` jouée EN ENTIER : **69 sur 69 mordues**, toutes lues en `AssertionError`, dont les cibles qui font rougir les trois tests ; **CINQ portes `test` consécutives vertes sur cinq** (102 à 112 s) ; typecheck 0 · lint 0 · build 0 · test:int 0 (72 / 1 145) · test:e2e 0 ×2 (143 + 1).
+5. **Écrit pour ne pas se lire comme tenu** : la modification supprime une cause MESURÉE, elle ne prouve pas une fréquence nulle (cinq passes vertes ne la bornent pas) ; `expected 1 to be +0` est couvert par la même correction mais NON mesuré par la sonde ; les attentes réelles de 25 ms qui attendent un NON-événement restent ; **`lancer-touchees.py` n'a PAS désigné `neutralize-r62.py`** (backlog) ; la colonne « code » de la partie B de `staff-lock/mesures/_index.txt` est FAUSSE (`$?` lu après une substitution) — pièce gardée telle quelle (D295) ; `account-settings-page` et `account-settings-view` (garde console) non touchés (backlog).
+6. **Docker Desktop était arrêté** au moment de la campagne `r62` (le conteneur `zwadj-db` sorti en code 255) : le pré-vol e2e a refusé de démarrer (`campagne/r62-essai-sans-docker.txt`) ; la session a redémarré Docker Desktop et `docker compose up -d`, puis rejoué la campagne EN ENTIER. **Aucune base de développement n'a été lue ni écrite.** Les cinq portes `test` et les portes suivantes ont tourné avec Docker démarré (RAM libre ≈ 6,1 Go contre ≈ 7,8 Go pendant la mesure de fréquence).
+7. **Poussée** : après le contrôle de fin de lot rejoué (`controle-fin-de-lot.txt`) ; local et `origin/main` sur le MÊME SHA, rapportés en fin de session.
+
+### 8. Décisions prises SEULE par la session sur ce complément (S-460 à S-464) — à ratifier ; aucune n'est une parole de Ko
+
+- **S-460** — la correction de `staff-lock.test.tsx` est une **extension du rang 76**, pas un rang neuf : le compteur POUR MÉMOIRE reste CINQUANTE-QUATRE. *Pour Ko* : rien de visible.
+- **S-461** — la sonde est un fichier de test TEMPORAIRE, non suivi, posé sous `apps/pro/src/staff/` le temps de la mesure et supprimé avant tout commit (sa copie est la pièce) ; je l'ai rangée dans le point 2 du relecteur (« tu rends ces attentes déterministes ») plutôt que dans le point 1, qui disait « sans rien modifier ». *Pour Ko* : si cette lecture est trop large, la sonde se rejoue en retirant ce fichier.
+- **S-462** — le reporter de mesure des temps est copié dans `apps/pro/node_modules/` (ignoré par git, supprimé) parce que vitest ne charge pas un reporter hors du dossier du paquet.
+- **S-463** — `neutralize-r62.py` a été jouée À LA MAIN (`--int --e2e`), l'outil de désignation ne la voyant pas (backlog).
+- **S-464** — `Docker Desktop` démarré par la session (point 6) ; si Ko préfère le démarrer lui-même, la session s'arrête et le dit.
 
 ## Session du 07/12/2026 — D373 · rang 75 CLOS SUR LE CODE, lot de CODE : l'audit de secrets ne relance plus une recherche par alerte (cache dans `contextes_de()`)
 
@@ -36269,4 +36414,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D371 | A | D371 — rang 73 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 73 — LE CADRAGE DE LA MFA DES COMPTES ADMIN (D-7), LOT DOCUMENTAIRE », verbatim : `docs/preuves/D371/consigne.md`) et **CLOS (CADRAGE) le 06/12/2026**, lot **DOCUMENTAIRE** (il ne compte pas, D283 : compteur POUR MÉMOIRE CINQUANTE ET UN, inchangé ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **le cadrage de la MFA des comptes ADMIN (D-7)**, `docs/preuves/D371/cadrage.md` — le résumé pour Ko ; l'état des lieux MESURÉ (`mesures-cadrage.sh`, sortie brute `mesures-cadrage.txt`, M00 à M72) ; le dessin proposé (un ADMIN ne reçoit jamais une session du seul mot de passe : un défi, puis la session ; la preuve attachée à la ligne de rafraîchissement et à une claim portant la version du facteur ; un code d'inscription à usage unique ; des codes de secours et un script de remise à zéro ; un drapeau fermé par défaut que la production refuse de laisser fermé) ; la migration DÉCRITE et non écrite (DR8) ; vingt modes de défaillance (MD-1 à MD-20), chacun avec le test qui le prouvera ; les contrats ; le découpage MFA-1 à MFA-5 (≈ 2,4 à 3,3 × ADM-2, estimé) ; décisions de la session **S-414 à S-428**, à ratifier ; cinq questions à Ko **Q1 à Q5** ; lecture adverse LA-1 à LA-22 (10 corrigés, 11 tenus, 1 ouvert), versée avant toute écriture d'autorité. **Trois constats** : le renouvellement de session contournerait un second facteur posé seulement à la connexion (`auth.service.ts:580` et `:621`, **lu, non rejoué**) ; « à chaque connexion » veut dire en pratique une fois par navigateur et par mois (session de 30 jours glissants) ; entre la promotion et l'inscription, celui qui connaît le mot de passe s'inscrirait le premier. **Mesuré** : un TOTP se calcule avec `node:crypto` seul et reproduit les six vecteurs publiés de la RFC 6238 ; l'e-mail réel n'existe pas (un seul adaptateur, un logueur ; aucune dépendance d'envoi ; SPF/DKIM/DMARC ouverts) ; aucun code ni dépendance MFA dans le dépôt (0 sur 10 `package.json`, 0 sur 807 fichiers). S-404 à S-413 (D370) ratifiées par adoption ; la question de D370 répondue **NON** (pas de lot pour la fenêtre « rétrogradé pendant une action »). **Aucun code, aucune migration, aucun contrat écrit, aucune ligne hors `docs/` et des trois `.md` d'autorité** ; aucune porte jouée ; base de Ko non lue ; ⛔ la MFA (D-7) bloque toujours tout déploiement ; le rang 74 : « EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-1, après les réponses de Ko à Q1 à Q5) ; pièces : `docs/preuves/D371/` ; section D371. |
 | D372 | A | D372 — rang 74 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 74 — MFA-1 : LE MOTEUR ET LA BASE DE LA MFA ADMIN (DRAPEAU FERMÉ, AUCUNE ROUTE) », verbatim : `docs/preuves/D372/consigne.md` ; Q1 (a), Q2 (a) + (c), Q3 (c), Q4 (c), Q5 (a) ; S-414 à S-428 ratifiées, S-421 confirmée ; la migration autorisée, DR8 ; la limite 12 : l'anonymisation efface les lignes de MFA) et **CLOS SUR LE CODE le 07/12/2026**, lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE ET UN → CINQUANTE-DEUX ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **MFA-1, le moteur et la base de la MFA des comptes ADMIN** — les modules purs de `apps/api/src/mfa/` (TOTP et Base32 sur `node:crypto`, les six vecteurs de la RFC 6238 ; le coffre AES-256-GCM, deux clés dérivées de `MFA_ENCRYPTION_KEY` ; les codes de secours et d'inscription hachés par compte et par usage ; la pause à 5, le verrou à 10 ; les lignes de journal), le port et l'adaptateur (temps de la base, réservation sous verrou, check-and-set du pas, l'acte et sa trace dans la même transaction), la migration `20261206120000_admin_mfa` (cinq tables, une colonne nulle, l'index partiel `admin_mfa_enrollment_codes_one_live`, onze `CHECK`), `admin:mfa-reset`, `admin:promote` qui délivre le code d'inscription une fois, l'effacement à l'anonymisation ; `MFA_ENCRYPTION_KEY` exigée partout ; `ADMIN_MFA_ENFORCED=true` refusé tant que MFA-2 n'existe pas et exigé en production : **aucune production ne démarre** (D-7 mécanique) ; **aucune route, aucun contrat, aucune ligne d'`apps/pro`, `apps/client`, `packages/`** ; rouges avant le code (`fa18cd0` avant `e2dc8fc`) ; quatre tests corrigés après leurs rouges, rejoués contre le code d'avant ; `neutralize-r74.py` 30 sur 30 ; campagnes touchées 5 sur 87, `adm1` et `r58` reportées puis 72 et 106 sur leurs totaux ; six portes à 0 sur secteur (api 110 / 2 002, intégration 71 / 1 122, e2e 143 + 1, deux passes de suite) ; audits « a » et « b » avant leurs pièces ; décisions de la session **S-429 à S-440**, à ratifier ; **une question à Ko : LA-1** (la version d'un facteur renaît à 1 après remise à zéro et réinscription — elle bloque MFA-2) ; la base de Ko non lue, la migration et la clé sont son geste 0 ; ⛔ la MFA bloque toujours tout déploiement ; « RANG 75 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; pièces : `docs/preuves/D372/` ; section D372. |
 | D373 | A | D373 — rang 75 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 75 — OUTILLAGE : L'AUDIT DE SECRETS NE RELANCE PLUS UNE RECHERCHE PAR ALERTE (cache dans `contextes_de()`) ; MFA-2 PASSE AU RANG 76 », verbatim : `docs/preuves/D373/consigne.md` ; S-429 à S-440 ratifiées ; MFA-2 devient le rang 76, LA-1 → (b)) et **CLOS SUR LE CODE le 07/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-DEUX → CINQUANTE-TROIS ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **`neutralisation/audit-secrets.py` ne lance plus qu'UNE recherche `git grep` par valeur** (cache en mémoire pour une exécution, compteur des recherches, bras de calibration « contextes ») ; `neutralize-r75.py` 3 sur 3 ; rouge contre `1d96303` (`f506e50`) avant le code (`300f871`) ; **R-1 : l'ancienne version et la version au cache seul rendent les mêmes octets, sceau compris, sur le même arbre figé ; la finale n'en diffère que par les trois lignes du bras (S-441)** ; **R-3 : 4 363,9 s → 142,7 s** ; six portes à 0, comptes inchangés, deux passes e2e vertes ; audits (a) et (b) avant leurs pièces, 0 valeur réelle ; décisions de la session **S-441 à S-448**, à ratifier ; aucune ligne d'`apps/` ni de `packages/` ; aucun geste de Ko ; ⛔ la MFA bloque toujours tout déploiement ; « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; pièces : `docs/preuves/D373/` ; section D373. |
-| D374 | A | D374 — rang 76 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 76 — MFA-2 : LA CONNEXION À DEUX TEMPS D'UN ADMINISTRATEUR (DRAPEAU FERMÉ) », verbatim : `docs/preuves/D374/consigne.md` ; S-441 à S-448 ratifiées) et **CLOS SUR LE CODE le 07/12/2026, COMMITÉ EN LOCAL, NON POUSSÉ** (la porte `test` rouge à la passe et au rejeu unique, deux tests hors du lot ; décision de Ko), lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-TROIS → CINQUANTE-QUATRE ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-2** — drapeau levé (par l'option de test seule, R-1), le login d'un ADMIN rend un DÉFI (haché, 5 min, ni jeton ni cookie) ; `POST /auth/mfa/verify` ouvre la session avec la claim `mfa: { v, at }` ; le renouvellement refuse une ligne d'ADMIN sans preuve (MD-6 (a) JOUÉ rouge contre `31c8c3d`) ; `RolesGuard` compare la claim au facteur lu en UNE requête (mesuré) ; l'union du login dans les types, le client d'API et ses deux consommateurs ; aucune migration, aucun écran ; rouges `9c9552c` avant le code `4300ed8` ; `neutralize-r76.py` 37 sur 37 ; huit campagnes touchées toutes mordues (`r72` après report) ; intégration 72 / 1 145 ; e2e 143 + 1 ignoré deux fois ; décisions **S-449 à S-459**, à ratifier ; « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-3) ; pièces : `docs/preuves/D374/` ; section D374. |
+| D374 | A | D374 — rang 76 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 76 — MFA-2 : LA CONNEXION À DEUX TEMPS D'UN ADMINISTRATEUR (DRAPEAU FERMÉ) », verbatim : `docs/preuves/D374/consigne.md` ; S-441 à S-448 ratifiées) et **CLOS SUR LE CODE le 07/12/2026, COMMITÉ EN LOCAL, NON POUSSÉ** (la porte `test` rouge à la passe et au rejeu unique, deux tests hors du lot ; décision de Ko), lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-TROIS → CINQUANTE-QUATRE ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-2** — drapeau levé (par l'option de test seule, R-1), le login d'un ADMIN rend un DÉFI (haché, 5 min, ni jeton ni cookie) ; `POST /auth/mfa/verify` ouvre la session avec la claim `mfa: { v, at }` ; le renouvellement refuse une ligne d'ADMIN sans preuve (MD-6 (a) JOUÉ rouge contre `31c8c3d`) ; `RolesGuard` compare la claim au facteur lu en UNE requête (mesuré) ; l'union du login dans les types, le client d'API et ses deux consommateurs ; aucune migration, aucun écran ; rouges `9c9552c` avant le code `4300ed8` ; `neutralize-r76.py` 37 sur 37 ; huit campagnes touchées toutes mordues (`r72` après report) ; intégration 72 / 1 145 ; e2e 143 + 1 ignoré deux fois ; décisions **S-449 à S-459**, à ratifier ; « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-3) ; pièces : `docs/preuves/D374/` ; section D374. | ⛔ *(D374, 08/12/2026 : « COMMITÉ EN LOCAL, NON POUSSÉ » est PÉRIMÉ — POUSSÉ après la correction de `staff-lock.test.tsx` ; section D374, § 7. Annoté, pas réécrit.)*
