@@ -36,7 +36,8 @@ export interface ContexteJournalise extends TestContext {
   attendreRequete: (methode: string, chemin: string) => Promise<Record<string, unknown>>;
 }
 
-export async function creerApplicationJournalisee(): Promise<ContexteJournalise> {
+// Rang 77 (D375, extension 1, MD-14c) — `adminMfaEnforced` lève le drapeau par le MÊME mécanisme que `createTestApp` (le fournisseur remplacé par son NOM, R-1) ; sans option, rien ne change.
+export async function creerApplicationJournalisee(options?: { adminMfaEnforced?: boolean }): Promise<ContexteJournalise> {
   const emails: SendEmailInput[] = [];
   let tampon = "";
   const flux = { write: (morceau: string) => { tampon += morceau; } };
@@ -46,7 +47,7 @@ export async function creerApplicationJournalisee(): Promise<ContexteJournalise>
   if (optionsReelles === undefined || !Array.isArray(optionsReelles.redact)) throw new Error("l'AppModule ne déclare plus de liste `redact` : la garde n'a plus rien à mesurer");
   const optionsDeLaGarde = { ...optionsReelles, level: "info", transport: undefined };
 
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+  const constructeur = Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(EMAIL_SENDER)
     .useValue({ send: async (input: SendEmailInput) => { emails.push(input); } })
     .overrideProvider(WHATSAPP_SENDER)
@@ -54,8 +55,9 @@ export async function creerApplicationJournalisee(): Promise<ContexteJournalise>
     .overrideProvider(GOOGLE_TOKEN_VERIFIER)
     .useValue({ verify: async () => { throw new GoogleTokenInvalidError(); } })
     .overrideProvider(PARAMS_PROVIDER_TOKEN)
-    .useValue({ ...reels, pinoHttp: [optionsDeLaGarde, flux] })
-    .compile();
+    .useValue({ ...reels, pinoHttp: [optionsDeLaGarde, flux] });
+  if (options?.adminMfaEnforced === true) constructeur.overrideProvider("ADMIN_MFA_ENFORCEMENT").useValue(true);
+  const moduleRef = await constructeur.compile();
 
   const app = moduleRef.createNestApplication({ logger: false });
   configureApp(app);

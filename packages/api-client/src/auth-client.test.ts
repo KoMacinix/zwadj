@@ -406,3 +406,70 @@ describe("createAuthClient — le défi d'un administrateur (MD-20)", () => {
     expect(leve).toBeInstanceOf(MfaRequiredError);
   });
 });
+
+describe("createAuthClient — l'inscription d'un administrateur à la MFA (MD-20E, rang 77, D375)", () => {
+  const SECRET = { secret: "ABCD EFGH IJKL MNOP QRST UVWX YZ23 4567", otpauthUrl: "otpauth://totp/Zwadj:a%40b.dz?secret=ABCDEFGHIJKLMNOPQRSTUVWXYZ234567&issuer=Zwadj" };
+
+  it("enrollStart : POST /auth/mfa/enroll/start { challengeToken, enrollmentCode } avec les cookies ; la réponse est rendue TELLE QUELLE et AUCUN jeton n'est gardé ni effacé", async () => {
+    const corps: unknown[] = [];
+    const { impl, calls } = makeFetch({
+      "POST /auth/login": () => ({ status: 200, body: { accessToken: "jwt-avant", user: USER } }),
+      "POST /auth/mfa/enroll/start": (init) => {
+        corps.push(JSON.parse(String(init?.body)));
+        return { status: 200, body: SECRET };
+      }
+    });
+    const client = createAuthClient(BASE, impl);
+    await client.login({ email: "a@b.dz", password: "x" });
+    expect(client.getAccessToken()).toBe("jwt-avant");
+    const r = await client.enrollStart({ challengeToken: "C".repeat(43), enrollmentCode: "ABCD-EFGH-JKMN" });
+    expect(r).toEqual(SECRET);
+    expect(corps).toEqual([{ challengeToken: "C".repeat(43), enrollmentCode: "ABCD-EFGH-JKMN" }]);
+    expect(client.getAccessToken()).toBe("jwt-avant");
+    expect(calls.find((c) => c.url.endsWith("/auth/mfa/enroll/start"))?.init?.credentials).toBe("include");
+  });
+
+  it("enrollStart sur un défi (aucun jeton) : le client reste SANS jeton — un secret n'est pas une session", async () => {
+    const { impl } = makeFetch({
+      "POST /auth/login": () => ({ status: 200, body: DEFI }),
+      "POST /auth/mfa/enroll/start": () => ({ status: 200, body: SECRET })
+    });
+    const client = createAuthClient(BASE, impl);
+    await client.login({ email: "a@b.dz", password: "x" });
+    await client.enrollStart({ challengeToken: "C".repeat(43), enrollmentCode: "ABCD-EFGH-JKMN" });
+    expect(client.getAccessToken()).toBeNull();
+  });
+
+  it("enrollConfirm : POST /auth/mfa/enroll/confirm { challengeToken, code } ; la SESSION rendue est gardée comme au login, les dix codes de secours sont rendus à l'appelant", async () => {
+    const corps: unknown[] = [];
+    const codes = Array.from({ length: 10 }, (_, i) => `CODE${i}-ABCDE`);
+    const { impl, calls } = makeFetch({
+      "POST /auth/mfa/enroll/confirm": (init) => {
+        corps.push(JSON.parse(String(init?.body)));
+        return { status: 200, body: { accessToken: "jwt-inscrit", user: { ...USER, role: "ADMIN" }, backupCodes: codes } };
+      },
+      "GET /auth/me": () => ({ status: 200, body: USER })
+    });
+    const client = createAuthClient(BASE, impl);
+    const session = await client.enrollConfirm({ challengeToken: "C".repeat(43), code: "123456" });
+    expect(session.backupCodes).toEqual(codes);
+    expect(corps).toEqual([{ challengeToken: "C".repeat(43), code: "123456" }]);
+    expect(client.getAccessToken()).toBe("jwt-inscrit");
+    await client.me();
+    const me = calls.find((c) => c.url.endsWith("/auth/me"));
+    expect(new Headers(me?.init?.headers).get("Authorization")).toBe("Bearer jwt-inscrit");
+    expect(calls.find((c) => c.url.endsWith("/auth/mfa/enroll/confirm"))?.init?.credentials).toBe("include");
+  });
+
+  it("enrollConfirm refusé : ApiError MFA_INVALID, aucun jeton gardé ; enrollStart refusé : la même erreur", async () => {
+    const refus = () => ({ status: 401, body: businessError("MFA_INVALID", "auth.errors.mfaInvalid") });
+    const { impl } = makeFetch({ "POST /auth/mfa/enroll/confirm": refus, "POST /auth/mfa/enroll/start": refus });
+    const client = createAuthClient(BASE, impl);
+    for (const appel of [() => client.enrollConfirm({ challengeToken: "C".repeat(43), code: "000000" }), () => client.enrollStart({ challengeToken: "C".repeat(43), enrollmentCode: "XXXX" })]) {
+      const err = await appel().catch((e: unknown) => e);
+      expect(err).toBeInstanceOf(ApiError);
+      expect((err as ApiError).code).toBe("MFA_INVALID");
+    }
+    expect(client.getAccessToken()).toBeNull();
+  });
+});

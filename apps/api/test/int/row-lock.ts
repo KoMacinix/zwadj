@@ -13,7 +13,9 @@ import type { PrismaService } from "../../src/prisma/prisma.service";
 // validé, il fait ATTENDRE l'ouverture d'une session à l'endroit exact où elle doit relire la ligne : un contrôle fait AVANT la transaction la laisserait passer, celui qui est DANS le CAS la refuse.
 // D356 (rang 58, R-3) : `pro_staff_devices` — le verrou L3 de « PIN ‖ appareil révoqué ». Tenu hors du service avec la révocation écrite mais NON validée, il fait ATTENDRE l'ouverture d'une session par PIN à l'endroit exact
 // où elle re-vérifie l'appareil (après le CAS du membre) : le refus doit ANNULER toute la transaction, pas seulement ne pas écrire la session.
-type LockableTable = "account_deletion_requests" | "pro_profiles" | "pro_staff_devices" | "pro_staff_members" | "venues";
+// D375 (rang 77, MD-7) : `users` — le verrou du COMPTE de « rétrogradé entre `start` et `confirm` ». Tenu hors du service avec le changement de rôle écrit mais NON validé, il fait ATTENDRE `confirm` à l'endroit exact
+// où il relit le rôle et le statut : une relecture faite AVANT ce verrou lirait l'ancien rôle et laisserait l'inscription aboutir.
+type LockableTable = "account_deletion_requests" | "pro_profiles" | "pro_staff_devices" | "pro_staff_members" | "users" | "venues";
 type Tx = Parameters<Parameters<PrismaService["$transaction"]>[0]>[0];
 
 export interface RowLock {

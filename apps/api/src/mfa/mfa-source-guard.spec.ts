@@ -35,7 +35,8 @@ const sourcesMfa = () => fichiersTs(MFA).map((c) => ({ nom: rel(MFA, c), code: s
 
 /** Les modules PURS de la MFA (D187) : aucune dépendance hors `node:crypto` et d'autres modules purs du même dossier. Liste FERMÉE. */
 // Rang 76 (D374, MFA-2) : + `mfa-session.ts`, le module pur des décisions de la session d'un administrateur.
-const MODULES_PURS = ["admin-mfa-reset.ts", "mfa-attempts.ts", "mfa-audit.ts", "mfa-codes.ts", "mfa-session.ts", "mfa-store.types.ts", "mfa-vault.ts", "mfa-verifier.ts", "totp.ts"];
+// Rang 77 (D375, MFA-3) : + `mfa-enroll.ts`, le module pur des décisions de l'inscription (le secret, sa mise en forme, `start` et `confirm` sur des ports).
+const MODULES_PURS = ["admin-mfa-reset.ts", "mfa-attempts.ts", "mfa-audit.ts", "mfa-codes.ts", "mfa-enroll.ts", "mfa-session.ts", "mfa-store.types.ts", "mfa-vault.ts", "mfa-verifier.ts", "totp.ts"];
 /** Les SEULS fichiers de `src` hors du dossier qui importent la MFA (LA-12 : aucun module, aucun fournisseur, aucune route). Liste FERMÉE. */
 /** Les modules purs HORS du dossier qu'un module pur de la MFA peut importer, NOMMÉS : la remise à zéro reprend la confirmation de la rotation (R-5 : une règle, pas une copie). */
 // Rang 76 (D374) : la session lit le TYPE de la claim dans le verdict pur du garde (`auth/admin-access.ts`, sans dépendance) — une forme, pas une copie.
@@ -94,6 +95,7 @@ describe("la MFA (MFA-1) : ce qu'elle ne contient PAS", () => {
     for (const pur of MODULES_PURS) expect(noms, pur).toContain(pur);
     expect(noms).toContain("admin-mfa-store.prisma.ts");
     expect(noms).toContain("admin-mfa-challenges.prisma.ts");
+    expect(noms).toContain("admin-mfa-enrollment.prisma.ts");
   });
 
   it("aucune horloge de l'API (MD-5 : le temps est celui de la base, passé en paramètre)", () => {
