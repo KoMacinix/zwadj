@@ -1,0 +1,16 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 addfd7fbf83b06a6fbd62966e041fa724cd3c18eda7fe7d525e49b0782e8a27b ; 0 remplacement(s)
+SHA 504c41321b1c76e4dc06fa251c6abd6831b84756 · secteur 2
+r33 --int : code 0 · 17:26:20 → 17:44:38 · 95 garde(s) mordue(s) sur 95 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 95 sur 95, 0, 0, 0)
+r44 --int : code 0 · 17:44:38 → 17:59:11 · 236 garde(s) mordue(s) sur 236 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 236 sur 236, 0, 0, 0)
+r58 --int : code 0 · 17:59:11 → 18:16:43 · 106 garde(s) mordue(s) sur 106 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 106 sur 106, 0, 0, 0)
+r74 --int : code 0 · 18:16:43 → 18:19:11 · 30 garde(s) mordue(s) sur 30 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 30 sur 30, 0, 0, 0)
+r61 --int --e2e : code 0 · 18:19:11 → 18:35:05 · 99 garde(s) mordue(s) sur 99 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 99 sur 99, 0, 0, 0)
+r71 --int --e2e : code 0 · 18:35:05 → 18:51:25 · 45 garde(s) mordue(s) sur 45 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 45 sur 45, 0, 0, 0)
+r72 --int --e2e : code 2 · 18:51:25 → 18:51:25 · 
+empreintes des harnais : IDENTIQUES
+arbre : []
+FIN
+
+REPRISE après le report des ancres de r72 (extension 2, commit c577cf5) :
+r72 --int --e2e : code 0 · 19 garde(s) mordue(s) sur 19 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 19 sur 19, 0, 0, 0)
+r76 --int (campagne du lot, sur 7bb98cd) : 37 garde(s) mordue(s) sur 37 — voir campagne-r76.txt

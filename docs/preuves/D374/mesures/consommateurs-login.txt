@@ -1,0 +1,20 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 bfb04d56c40b6ff307348fdab239393b60470c0f12550c0bc9d5274c6ffda48a ; 0 remplacement(s)
+D374 — R-5 / M31 : les consommateurs du login, hors tests (lecture seule, 07/12/2026 17:26)
+Motif : git grep -n -E '(api|staff)\.login\(|async login\(' sur apps/pro/src, apps/client/src, packages/api-client/src, fichiers *.test.* exclus.
+
+== 31c8c3d
+apps/client/src/lib/auth/auth-context.tsx:72:      const session = await api.login(input);
+apps/pro/src/auth/auth-context.tsx:80:      const session = await api.login(input);
+apps/pro/src/staff/staff-layer-context.tsx:202:        return await staff.login(input);
+packages/api-client/src/auth-client.ts:230:    async login(input) {
+   → 4 site(s)
+
+== HEAD
+apps/client/src/lib/auth/auth-context.tsx:74:      const session = requireSession(await api.login(input));
+apps/pro/src/auth/auth-context.tsx:82:      const session = requireSession(await api.login(input));
+apps/pro/src/staff/staff-layer-context.tsx:202:        return await staff.login(input);
+packages/api-client/src/auth-client.ts:270:    async login(input) {
+   → 4 site(s)
+
+Lecture : le login du COMPTE (auth-client.ts, et ses deux appelants auth-context.tsx du Pro et du client) ; staff.login / layer.login sont la connexion d'un MEMBRE du personnel (une autre route, K-15) et ne sont pas touchés.
+Drapeau fermé, le comportement des deux consommateurs est mesuré par leurs suites (portes « test ») et par l'e2e INCHANGÉE (deux passes) ; un défi est refusé par requireSession (tests auth-context-mfa, cibles K-3 à K-6).

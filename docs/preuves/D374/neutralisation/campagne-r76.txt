@@ -1,0 +1,158 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 61df645ae9b9fd5ffc1b9986f6ff1df60a09d51b1e182b88c3224bbe850be4b1 ; 0 remplacement(s)
+empreinte du harnais (sha256) : 93763efcfdf2a6c4091af849369be1e4500fe7fc8644c760a54b00eaf5d1878b  (neutralize-r76.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (chaque fichier de la plage close du rang 76 est dans la table d’ouverture, ou une pièce de docs/preuves/D374/) :
+  contrôle de périmètre ✓ 49 fichier(s) du rang 76 (`31c8c3d..3c1eabf`) examiné(s) · 0 hors de la table (attendu 0) · calibration 2 bras ✓
+cibles : 37 déclarées · 37 jouées · 0 non jouée(s) (sans --e2e) · 8 mesure(s) distincte(s) · 12 fichier(s) muté(s)
+  pré-vol acces : code 0 · passés 9 · en échec 0
+  pré-vol client : code 0 · passés 2 · en échec 0
+  pré-vol client-api : code 0 · passés 21 · en échec 0
+  pré-vol int-login : code 0 · passés 23 · en échec 0
+  pré-vol jwt : code 0 · passés 14 · en échec 0
+  pré-vol pro : code 0 · passés 2 · en échec 0
+  pré-vol session : code 0 · passés 21 · en échec 0
+  pré-vol source-mfa : code 0 · passés 16 · en échec 0
+✓ L-1. ⛔ le login d'un ADMIN rend une SESSION au lieu d'un défi (S-415)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 6 · en échec 17 · AssertionError: expected 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…' to be undefined
+✓ L-2. ⛔ un CLIENT et un PRO reçoivent aussi un défi (MD-A2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 19 · en échec 2 · AssertionError: expected true to be false // Object.is equality
+   [int-login] code 1 · passés 21 · en échec 2 · AssertionError: CLIENT: expected 'undefined' to be 'string' // Object.is equality
+✓ L-3. ⛔ un compte SANS facteur reçoit un défi de vérification au lieu d'inscription
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 20 · en échec 1 · AssertionError: expected 'VERIFY' to be 'ENROLL' // Object.is equality
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected 'VERIFY' to be 'ENROLL' // Object.is equality
+✓ L-4. ⛔ le jeton de défi est écrit EN CLAIR en base (MD-J)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 8 · en échec 15 · AssertionError: expected '‹début de jeton tronqué, masqué›' to be '‹début de jeton tronqué, masqué›' // Object.is equality
+✓ L-5. ⛔ « se souvenir de moi » n'est plus porté par le défi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ L-6. ⛔ le défi vit plus de cinq minutes
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected 59.99988571666667 to be less than or equal to 5
+✓ L-7. ⛔ le contrôleur pose un cookie sur un défi (S-415)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected { raw: 'defi', …(1) } to be undefined
+✓ V-1. ⛔ drapeau fermé, la vérification réserve et vérifie quand même
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 20 · en échec 1 · AssertionError: expected { ok: true, challengeId: 'd1', …(3) } to deeply equal { ok: false }
+✓ V-2. ⛔ un défi d'INSCRIPTION ouvre une session à la vérification (MD-10)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 20 · en échec 1 · AssertionError: expected { ok: true, challengeId: 'd1', …(3) } to deeply equal { ok: false }
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: inscription: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ V-3. ⛔ le compte n'est plus relu : un ADMIN rétrogradé entre le login et la vérification obtient une session (MD-F)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 20 · en échec 1 · AssertionError: {"role":"CLIENT","status":"ACTIVE"}: expected { ok: true, challengeId: 'd1', …(3) } to deeply equal { ok: false }
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ V-4. ⛔ un défi inconnu ne paie plus de calcul (MD-11 : le nombre de calculs trahit la cause)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 18 · en échec 3 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+✓ V-5. ⛔ la claim ne porte plus la date d'inscription du facteur qui a vérifié (LA-1 b)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 20 · en échec 1 · AssertionError: expected { ok: true, claim: { v: 2, at: +0 } } to deeply equal { ok: true, claim: { v: 2, …(1) } }
+   [int-login] code 1 · passés 16 · en échec 7 · AssertionError: expected { v: 1, at: +0 } to deeply equal { v: 1, at: 1796682156240 }
+✓ V-6. ⛔ une réservation de facteur refusée ne paie plus de calcul factice (MD-11)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 20 · en échec 1 · AssertionError: NO_FACTOR: expected "spy" to be called 1 times, but got 0 times
+✓ V-7. ⛔ un défi EXPIRÉ se réserve encore (MD-10)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expire: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ V-8. ⛔ le budget du défi passe de cinq à six essais (MD-G)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 21 · en échec 2 · AssertionError: expected '{"status":500,"statusCode":500,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ V-9. ⛔ la consommation du défi n'est plus un check-and-set : deux vérifications simultanées ouvrent deux sessions (MD-12)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ R-1. ⛔ le renouvellement ne refuse plus une ligne d'ADMIN sans preuve (MD-6 a, c)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 20 · en échec 3 · AssertionError: expected 200 to be 401 // Object.is equality
+✓ R-2. ⛔ la GRÂCE est jugée avant la preuve : une ligne rotée d'ADMIN sans preuve rend un jeton (LA-3)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected 200 to be 401 // Object.is equality
+✓ R-3. ⛔ la rotation ne copie plus la preuve sur la ligne neuve (MD-6 b)
+   ancre 1→0 · marqueur 1→2 · genre substitution
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected undefined to be 1796682216881 // Object.is equality
+✓ R-4. ⛔ une preuve ANTÉRIEURE au facteur courant est acceptée (MD-6 e, LA-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 20 · en échec 1 · AssertionError: expected { ok: true, claim: { v: 2, …(1) } } to deeply equal { ok: false }
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected 200 to be 401 // Object.is equality
+✓ R-5. ⛔ une ligne SANS preuve est acceptée quand le facteur existe (MD-6 a)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 20 · en échec 1 · AssertionError: expected { ok: true, claim: { v: 2, …(1) } } to deeply equal { ok: false }
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected 200 to be 401 // Object.is equality
+✓ G-1. ⛔ drapeau levé, le garde n'exige plus la claim d'un ADMIN (MD-I)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [acces] code 1 · passés 4 · en échec 5 · AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+   [int-login] code 1 · passés 19 · en échec 4 · AssertionError: expected 200 to be 403 // Object.is equality
+✓ G-2. ⛔ la claim n'est plus comparée à la VERSION du facteur (MD-13)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [acces] code 1 · passés 8 · en échec 1 · AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+✓ G-3. ⛔ la claim n'est plus comparée à la DATE d'inscription : un facteur réinscrit avec la même version garde les jetons d'avant (LA-1 b)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [acces] code 1 · passés 8 · en échec 1 · AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: expected 200 to be 403 // Object.is equality
+✓ G-4. ⛔ le garde ignore le drapeau (il passe « fermé » au verdict)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 19 · en échec 4 · AssertionError: expected 200 to be 403 // Object.is equality
+✓ G-5. ⛔ la relecture ne lit plus le facteur : un administrateur vérifié est refusé partout
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-login] code 1 · passés 16 · en échec 7 · AssertionError: expected 403 to be 200 // Object.is equality
+✓ G-6. ⛔ la relecture émet DEUX requêtes (R-4)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [int-login] code 1 · passés 22 · en échec 1 · AssertionError: requêtes émises par la relecture : 2: expected 2 to be 1 // Object.is equality
+✓ J-1. ⛔ la claim ne passe plus du jeton à la requête
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [jwt] code 1 · passés 13 · en échec 1 · AssertionError: expected { userId: 'admin-1', role: 'ADMIN' } to deeply equal { userId: 'admin-1', …(2) }
+   [int-login] code 1 · passés 16 · en échec 7 · AssertionError: expected 403 to be 200 // Object.is equality
+✓ J-2. ⛔ une claim mal formée est attachée telle quelle
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [jwt] code 1 · passés 13 · en échec 1 · AssertionError: {"v":"2","at":1}: expected { userId: 'admin-1', …(2) } to deeply equal { userId: 'admin-1', role: 'ADMIN' }
+✓ K-1. ⛔ le client garde le « jeton » d'un défi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client-api] code 1 · passés 20 · en échec 1 · AssertionError: expected undefined to be null
+✓ K-2. ⛔ verifyMfa ne garde pas le jeton de la session
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client-api] code 1 · passés 20 · en échec 1 · AssertionError: expected null to be 'jwt-verifie' // Object.is equality
+✓ K-3. ⛔ requireSession laisse passer un défi (code PARTAGÉ : les deux consommateurs doivent rougir)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client-api] code 1 · passés 20 · en échec 1 · AssertionError: expected null to be an instance of MfaRequiredError
+   [pro] code 1 · passés 1 · en échec 1 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+   [client] code 1 · passés 1 · en échec 1 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+✓ K-4. ⛔ le discriminant de l'union est inversé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client-api] code 1 · passés 16 · en échec 5 · AssertionError: expected undefined to be 'Bearer jwt-1' // Object.is equality
+   [pro] code 1 · passés 0 · en échec 2 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+   [client] code 1 · passés 0 · en échec 2 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+✓ K-5. ⛔ le Pro ouvre une session sur un défi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [pro] code 1 · passés 1 · en échec 1 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+✓ K-6. ⛔ le site client ouvre une session sur un défi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client] code 1 · passés 1 · en échec 1 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+✓ S-1. ⛔ une horloge de l'API dans le module pur de la session (MD-5)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source-mfa] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'mfa-session.ts' ] to deeply equal []
+✓ S-2. ⛔ le module pur de la session importe la base (D187)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source-mfa] code 1 · passés 15 · en échec 1 · AssertionError: expected [ Array(1) ] to deeply equal []
+  empreintes : 12 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+37 garde(s) mordue(s) sur 37 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 37 sur 37, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

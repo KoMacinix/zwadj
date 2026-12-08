@@ -1,0 +1,7 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 6a9cf21d3216882b2eb9da98663b7b40c48c7c743a17f0e31a5e43834a532586 ; 0 remplacement(s)
+D374 — R-4 : la relecture du garde, au journal des requêtes (extrait de la porte test:int de la passe 1, docs/preuves/D374/portes/test-int.txt)
+[D374 R-4] requêtes émises par une relecture du garde : 1 (attendu 1)
+[D374 R-4] lectures du port sur une route sans ADMIN : 0 (attendu 0)
+Calibration : dans le même test, `SELECT 1` sur le même client journalisé rend UN événement « query » (assertion du test, verte).
+Méthode : un client Prisma dédié, `log: [{ emit: 'event', level: 'query' }]`, passé à `PrismaAdminAccountReader` ; puis, dans l'application de test, le port du garde ENVELOPPÉ (compteur) : une route ADMIN = 1 lecture, une route sans ADMIN = 0.
+Le select imbriqué de Prisma (LA-13) n'a PAS été mesuré : la jointure est écrite à la main d'emblée.

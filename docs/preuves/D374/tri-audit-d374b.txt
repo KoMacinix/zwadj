@@ -1,0 +1,13 @@
+D374 — tri de l'audit de secrets (b), AVANT le commit des pièces d'après le code (D298, D299)
+
+Audit : python3 neutralisation/audit-secrets.py --sortie docs/preuves/D374/audit-secrets-d374b.txt (07/12/2026, code 1 : des alertes, connues ou triées ici ; sortie scellée, sceau vérifié à la relecture).
+Tri : python3 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D374/audit-secrets-d374a.txt docs/preuves/D374/audit-secrets-d374b.txt
+  calibration : deux bras ✓ ; alertes ABSENTES de la précédente : 391 (ventilation : jeton 388 · mot-de-passe 3).
+
+Lues au contexte :
+- 384 [jeton] portes/test-e2e.txt (192) et portes/e2e-passe-2.txt (192) — les liens de vérification d'e-mail que le serveur de développement imprime pendant l'e2e (`/auth/verification-email?token=…`), **déjà masqués** par verser.py (« jeton masqué #n (43 car.) ») ; même profil que D373 (384 liens de l'e2e).
+- 1 [mot-de-passe] portes/test-int.txt:68 — un TITRE de test (« un membre dont le mot de passe est À CHANGER … »).
+- 1 [mot-de-passe] portes/test-rejeu.txt:258 — un TITRE de test (`hasPassword=false`, D42).
+- 5 [jeton] et [mot-de-passe] tri-audit-d374a.txt — le tri (a) lui-même, qui CITE les expressions de test qu'il a triées (`"x"`, `"C".repeat(43)`, `"jwt"`, `String(corps.challengeToken)`).
+
+⇒ 0 valeur réelle. Les pièces de campagne ont été passées par un masquage de plus (début de jeton TRONQUÉ par vitest, 37 caractères suivis de « … », que le masqueur de 43 caractères ne reconnaît pas) : 2 remplacés dans campagne-r76.txt (le jeton de défi et un haché imprimés par la cible L-4), 0 ailleurs sur 18 fichiers parcourus.

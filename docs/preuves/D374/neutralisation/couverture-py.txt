@@ -1,0 +1,18 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 e8bf497306b4a9d3dbc5bc592e68868692773702ab0fbae4a32ca41029046266 ; 0 remplacement(s)
+D374 — R-6 (S-448 ouvert) : l'outil des campagnes touchées ignore les fichiers .py ; vérification à la main, en lecture seule, le 07/12/2026 17:26
+
+1. Les .py touchés par le lot (git diff --name-only 31c8c3d..HEAD, filtre \.py$) :
+   docs/preuves/D374/rouges/jouer-rouges.py
+   docs/preuves/D374/rouges/lire-rouges.py
+   neutralisation/neutralize-r76.py
+   → 3 fichier(s) parcouru(s)
+
+2. Pour chacun, les harnais de neutralisation/ qui le NOMMENT (son chemin ou son nom de fichier), hors lui-même :
+   docs/preuves/D374/rouges/jouer-rouges.py : 0 harnais 
+   docs/preuves/D374/rouges/lire-rouges.py : 0 harnais 
+   neutralisation/neutralize-r76.py : 0 harnais 
+   → total : 0 (attendu 0) · harnais parcourus : 89
+
+3. Calibration du détecteur (deux bras) : un nom connu pour être cité — « audit-secrets.py » — puis un nom inventé :
+   audit-secrets.py : 1 harnais (attendu ≥ 1 : neutralize-r75.py)
+   nom-invente-d374.py : 0 harnais (attendu 0)
