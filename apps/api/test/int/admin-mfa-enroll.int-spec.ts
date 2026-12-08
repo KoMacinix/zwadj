@@ -138,6 +138,13 @@ async function nouveauDefi(a: { email: string }): Promise<string> {
 interface Demarrage { secret: string; otpauthUrl: string }
 interface Confirmation { accessToken: string; user: { id: string; role: string }; backupCodes: string[] }
 
+/** Le secret rendu par `start`, décodé. Le STATUT est asserté d'abord : une route qui échoue se lit en `AssertionError` (D304, R1), jamais en `TypeError` d'un décodage de `undefined`. */
+function secretDe(res: Response): { corps: Demarrage; secret: Buffer } {
+  expect(res.status, "`start` doit rendre 200").toBe(200);
+  const corps = res.body as Demarrage;
+  return { corps, secret: base32Decode(corps.secret) };
+}
+
 /** Le parcours complet réussi : `start` puis `confirm`. */
 async function inscrireParLaVoie(): Promise<Defi & { secret: Buffer; groupe: string; res: Response; confirmation: Confirmation; raw: string }> {
   const a = await adminAvecDefiEnroll();
@@ -203,8 +210,7 @@ describe("start — le secret est tiré, scellé, gardé NON confirmé, et rendu
 
   it("MD-4E — `SELECT *` des tables de la MFA ne contient NI le Base32 (groupé ou non), NI les octets du secret, NI le code d'inscription en clair", async () => {
     const a = await adminAvecDefiEnroll();
-    const corps = (await demarrer(a.challengeToken, a.code)).body as Demarrage;
-    const secret = base32Decode(corps.secret);
+    const { corps, secret } = secretDe(await demarrer(a.challengeToken, a.code));
     // Les octets sont rendus en hexadécimal ET en base64 : sinon un secret écrit en clair dans une colonne `bytea` ne s'y reconnaîtrait pas (`JSON.stringify` d'un tableau d'octets donne des nombres).
     const vue = (_k: string, v: unknown): unknown => (v instanceof Uint8Array ? `${Buffer.from(v).toString("hex")}|${Buffer.from(v).toString("base64")}` : v);
     const tout = JSON.stringify(
@@ -351,8 +357,8 @@ describe("start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7)", 
 describe("start — deux `start` du même compte : UN seul secret non confirmé vivant (MD-9b, S-466)", () => {
   it("en séquence : le second REMPLACE le premier ; le secret du premier ne confirme plus, celui du second, si", async () => {
     const a = await adminAvecDefiEnroll();
-    const un = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
-    const deux = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const un = secretDe(await demarrer(a.challengeToken, a.code)).secret;
+    const deux = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     expect(un.equals(deux)).toBe(false);
     expect((await etat(a.id)).inscriptions).toBe(1);
     expect(contrat(await confirmer(a.challengeToken, await codeDe(un)))).toBe(MFA_INVALID);
@@ -440,7 +446,7 @@ describe("confirm — le premier code valide inscrit : facteur, dix codes de sec
     const a = await adminAvecDefiEnroll();
     const anciens = ["AAAAA-BBBBB", "CCCCC-DDDDD", "EEEEE-FFFFF"];
     for (const c of anciens) await ctx.prisma.$executeRaw`INSERT INTO admin_mfa_backup_codes (user_id, code_hash) VALUES (${a.id}::uuid, ${hashMfaCode(CLES().hashing, a.id, "BACKUP", c)})`;
-    const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     const res = await confirmer(a.challengeToken, await codeDe(secret));
     expect(res.status).toBe(200);
     expect((await etat(a.id)).codesDeSecours).toBe(10);
@@ -459,7 +465,7 @@ describe("confirm — refus : sans `start`, rejoué, mauvais code, finalité, au
 
   it("MD-11E — un code FAUX, mal formé ou d'un pas lointain : le même refus ; l'inscription en attente reste là ; le BON code passe ensuite", async () => {
     const a = await adminAvecDefiEnroll();
-    const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     for (const faux of [await codeDe(secret, 50), "12ab56", "000000000", "abc"]) expect(contrat(await confirmer(a.challengeToken, faux)), faux.length.toString()).toBe(MFA_INVALID);
     expect((await etat(a.id)).facteurs).toBe(0);
     expect((await confirmer(a.challengeToken, await codeDe(secret))).status).toBe(200);
@@ -482,7 +488,7 @@ describe("confirm — refus : sans `start`, rejoué, mauvais code, finalité, au
 
   it("⛔ MD-9f — UN AUTRE DÉFI du même compte (un second login) ne confirme PAS le secret en attente, même avec le BON code ; l'inscription légitime reste confirmable", async () => {
     const a = await adminAvecDefiEnroll();
-    const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     const intrus = await nouveauDefi(a);
     const bonCode = await codeDe(secret);
     const refus = await confirmer(intrus, bonCode);
@@ -496,7 +502,7 @@ describe("confirm — refus : sans `start`, rejoué, mauvais code, finalité, au
 describe("confirm — les courses (MD-9e)", () => {
   it("⛔ MD-9e — vingt `confirm` du MÊME défi et du MÊME code, en parallèle : EXACTEMENT une session, UN facteur, UN jeu de codes", async () => {
     const a = await adminAvecDefiEnroll();
-    const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     const code = await codeDe(secret);
     const reponses = await Promise.all(Array.from({ length: 20 }, () => confirmer(a.challengeToken, code)));
     expect(reponses.filter((r) => r.status === 200)).toHaveLength(1);
@@ -506,7 +512,7 @@ describe("confirm — les courses (MD-9e)", () => {
 
   it("⛔ MD-9e — DEUX confirm du même défi qui arrivent ensemble sur le verrou du compte (entrelacement FORCÉ) : une session, l'autre refusée", async () => {
     const a = await adminAvecDefiEnroll();
-    const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     const code = await codeDe(secret);
     const verrou = holdRow(ctx.prisma, "users", a.id);
     await verrou.ready;
@@ -523,8 +529,8 @@ describe("confirm — les courses (MD-9e)", () => {
   it("⛔ MD-9e — DEUX DÉFIS du même compte, chacun a fait `start` : le dernier gagne ; les deux `confirm` partent ensemble, UN seul aboutit — celui du secret gardé", async () => {
     const a = await adminAvecDefiEnroll();
     const second = await nouveauDefi(a);
-    const secretA = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
-    const secretB = base32Decode(((await demarrer(second, a.code)).body as Demarrage).secret);
+    const secretA = secretDe(await demarrer(a.challengeToken, a.code)).secret;
+    const secretB = secretDe(await demarrer(second, a.code)).secret;
     const [rA, rB] = await Promise.all([confirmer(a.challengeToken, await codeDe(secretA)), confirmer(second, await codeDe(secretB))]);
     expect([rA.status, rB.status]).toEqual([401, 200]);
     expect(contrat(rA)).toBe(MFA_INVALID);
@@ -538,7 +544,7 @@ describe("confirm — le compte entre `start` et `confirm` (MD-7)", () => {
   it("rétrogradé (CLIENT) ou suspendu : le même refus, AUCUN facteur, le code d'inscription et le défi intacts, aucune session", async () => {
     for (const changement of ["role", "statut"] as const) {
       const a = await adminAvecDefiEnroll();
-      const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+      const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
       if (changement === "role") await ctx.prisma.user.update({ where: { id: a.id }, data: { role: "CLIENT" } });
       else await ctx.prisma.user.update({ where: { id: a.id }, data: { status: "SUSPENDED" } });
       const res = await confirmer(a.challengeToken, await codeDe(secret));
@@ -552,7 +558,7 @@ describe("confirm — le compte entre `start` et `confirm` (MD-7)", () => {
   it("⛔ MD-7 — la rétrogradation (ou la suspension) écrite NON validée pendant que `confirm` attend le verrou du compte : `confirm` relit SOUS le verrou, refus, rien d'écrit (entrelacement FORCÉ)", async () => {
     for (const ecriture of ["role", "statut"] as const) {
       const a = await adminAvecDefiEnroll();
-      const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+      const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
       const code = await codeDe(secret);
       const verrou = holdRow(ctx.prisma, "users", a.id, async (tx) => {
         if (ecriture === "role") await tx.$executeRaw`UPDATE users SET role = 'CLIENT' WHERE id = ${a.id}::uuid`;
@@ -571,7 +577,7 @@ describe("confirm — le compte entre `start` et `confirm` (MD-7)", () => {
 
   it("⛔ MD-9h — un facteur né ENTRE `start` et `confirm` : `confirm` refusé, le facteur existant n'est pas touché", async () => {
     const a = await adminAvecDefiEnroll();
-    const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     await inscrireDirect(ctx, a.id, Buffer.alloc(20, 0x21));
     const avant = JSON.stringify(await ctx.prisma.$queryRaw`SELECT secret_ciphertext, secret_nonce, version, enrolled_at FROM admin_mfa_factors`);
     expect(contrat(await confirmer(a.challengeToken, await codeDe(secret)))).toBe(MFA_INVALID);
@@ -581,7 +587,7 @@ describe("confirm — le compte entre `start` et `confirm` (MD-7)", () => {
 
   it("⛔ MD-9a — un code d'inscription qui n'est plus vivant au `confirm` (consommé ou effacé entre-temps) : refus, aucun facteur", async () => {
     const a = await adminAvecDefiEnroll();
-    const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     await ctx.prisma.$executeRaw`UPDATE admin_mfa_enrollment_codes SET consumed_at = now() WHERE user_id = ${a.id}::uuid`;
     expect(contrat(await confirmer(a.challengeToken, await codeDe(secret)))).toBe(MFA_INVALID);
     expect((await etat(a.id)).facteurs).toBe(0);
@@ -591,7 +597,7 @@ describe("confirm — le compte entre `start` et `confirm` (MD-7)", () => {
 describe("l'atomicité de `confirm` : un journal qui échoue, ou un commit qui échoue, n'écrit RIEN (MD-15E, MD-A1)", () => {
   async function inscriptionEnAttente(): Promise<{ a: Defi; secret: Buffer }> {
     const a = await adminAvecDefiEnroll();
-    const secret = base32Decode(((await demarrer(a.challengeToken, a.code)).body as Demarrage).secret);
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
     return { a, secret };
   }
 
