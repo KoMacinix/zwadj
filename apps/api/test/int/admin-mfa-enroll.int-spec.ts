@@ -320,6 +320,32 @@ describe("start — finalités, facteur existant, compte (MD-9g, MD-9h, MD-7)", 
     expect(contrat(await verifier(e.challengeToken, "123456"))).toBe(MFA_INVALID);
   });
 
+  it("⛔ MD-9g — un défi VERIFY reste refusé à `start` MÊME si le compte n'a plus de facteur (remise à zéro pendant la vie du défi) : la finalité du DÉFI décide, jamais l'état du compte", async () => {
+    // Ajouté APRÈS les rouges (D375, déclaré) : le bras « VERIFY à start » du test précédent portait un administrateur AVEC facteur, que le refus « facteur existant » écarte de toute façon — la vérification de la finalité y était muette.
+    const a = await compte(ctx, "ADMIN");
+    await inscrireDirect(ctx, a.id);
+    const code = await donnerCode(ctx, a.id);
+    const defi = String(((await login(a.email)).body as { challengeToken?: unknown }).challengeToken);
+    await ctx.prisma.$executeRaw`DELETE FROM admin_mfa_factors WHERE user_id = ${a.id}::uuid`;
+    expect(contrat(await demarrer(defi, code))).toBe(MFA_INVALID);
+    expect((await etat(a.id)).inscriptions).toBe(0);
+  });
+
+  it("⛔ MD-9g — un défi VERIFY à `confirm` est refusé MÊME si une inscription en attente lui est liée et que le compte n'a plus de facteur : la finalité du DÉFI décide", async () => {
+    const a = await compte(ctx, "ADMIN");
+    await inscrireDirect(ctx, a.id);
+    await donnerCode(ctx, a.id);
+    const defi = String(((await login(a.email)).body as { challengeToken?: unknown }).challengeToken);
+    await ctx.prisma.$executeRaw`DELETE FROM admin_mfa_factors WHERE user_id = ${a.id}::uuid`;
+    const secret = Buffer.alloc(20, 0x44);
+    const s = sealSecret(CLES(), a.id, secret);
+    await ctx.prisma.$executeRaw`
+      INSERT INTO admin_mfa_enrollments (user_id, secret_ciphertext, secret_nonce, key_version, expires_at)
+      SELECT ${a.id}::uuid, ${s.ciphertext}::bytea, ${s.nonce}::bytea, ${s.keyVersion}::smallint, c.expires_at FROM admin_mfa_challenges c WHERE c.token_hash = ${sha256(defi)}`;
+    expect(contrat(await confirmer(defi, await codeDe(secret)))).toBe(MFA_INVALID);
+    expect((await etat(a.id)).facteurs).toBe(0);
+  });
+
   it("⛔ MD-9h — un administrateur DÉJÀ inscrit (un facteur est né après le défi) : `start` refusé, le facteur n'est ni remplacé ni modifié, aucune inscription n'est écrite", async () => {
     const a = await adminAvecDefiEnroll();
     await inscrireDirect(ctx, a.id, Buffer.alloc(20, 0x21));
@@ -397,9 +423,10 @@ describe("confirm — le premier code valide inscrit : facteur, dix codes de sec
   it("⛔ MD-R — le jeton porte la claim `{ v, at }` du facteur NEUF ; une route ADMIN s'ouvre ; la ligne de rafraîchissement porte une preuve ≥ la date d'inscription ; un renouvellement IMMÉDIAT est accepté", async () => {
     const p = await inscrireParLaVoie();
     const f = (await ctx.prisma.$queryRaw<{ version: number; at: number }[]>`SELECT version, (extract(epoch FROM enrolled_at) * 1000)::float8 AS at FROM admin_mfa_factors WHERE user_id = ${p.id}::uuid`)[0]!;
-    const claim = claimDe(p.confirmation.accessToken).mfa as { v: number; at: number };
-    expect(claim.v).toBe(f.version);
-    expect(Math.abs(claim.at - f.at)).toBeLessThan(1);
+    const claim = claimDe(p.confirmation.accessToken).mfa as { v: number; at: number } | undefined;
+    expect(claim, "le jeton de la session d'inscription porte la claim du facteur").toBeDefined();
+    expect(claim?.v).toBe(f.version);
+    expect(Math.abs((claim?.at ?? Number.NaN) - f.at)).toBeLessThan(1);
     expect((await adminOnly(p.confirmation.accessToken)).status).toBe(200);
     const preuve = (await ctx.prisma.$queryRaw<{ ok: boolean }[]>`SELECT (r.mfa_verified_at >= f.enrolled_at) AS ok FROM refresh_tokens r JOIN admin_mfa_factors f ON f.user_id = r.user_id WHERE r.user_id = ${p.id}::uuid`)[0]!;
     expect(preuve.ok).toBe(true);
@@ -585,6 +612,15 @@ describe("confirm — le compte entre `start` et `confirm` (MD-7)", () => {
     expect(contrat(await confirmer(a.challengeToken, await codeDe(secret)))).toBe(MFA_INVALID);
     expect(JSON.stringify(await ctx.prisma.$queryRaw`SELECT secret_ciphertext, secret_nonce, version, enrolled_at FROM admin_mfa_factors`)).toBe(avant);
     expect((await etat(a.id)).rafraichissements).toBe(0);
+  });
+
+  it("⛔ MD-9a — un code d'inscription devenu PÉRIMÉ entre `start` et `confirm` : refus, aucun facteur", async () => {
+    // Ajouté APRÈS les rouges (D375, déclaré) : la découverte du harnais (A-15) a montré que l'échéance du code n'était mesurée qu'à `start`.
+    const a = await adminAvecDefiEnroll();
+    const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
+    await ctx.prisma.$executeRaw`UPDATE admin_mfa_enrollment_codes SET expires_at = now() - make_interval(secs => 60) WHERE user_id = ${a.id}::uuid`;
+    expect(contrat(await confirmer(a.challengeToken, await codeDe(secret)))).toBe(MFA_INVALID);
+    expect((await etat(a.id)).facteurs).toBe(0);
   });
 
   it("⛔ MD-9a — un code d'inscription qui n'est plus vivant au `confirm` (consommé ou effacé entre-temps) : refus, aucun facteur", async () => {
