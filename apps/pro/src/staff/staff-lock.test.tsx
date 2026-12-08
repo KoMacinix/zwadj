@@ -68,12 +68,19 @@ afterEach(() => {
   delete (document as unknown as { visibilityState?: unknown }).visibilityState;
 });
 
+/**
+ * ⛔ D374 — SYNCHRONISATION, rien d'autre : `elementAttendu(…)` rend la main sur la MUTATION DU DOM d'un commit, pas sur ses EFFETS PASSIFS (la minuterie d'interrogation, les écouteurs `focus`, `visibilitychange` et `focusin`). Un test
+ * qui agit tout de suite agit alors, de temps en temps, sur une garde qui n'écoute pas encore. MESURÉ : à la sortie de `monteActif`, ni la minuterie ni l'écouteur `focusin` n'étaient posés dans 11 montages sur 1 000, et dans aucun
+ * des 1 000 avec ce vidage (`docs/preuves/D374/staff-lock/`). Ce vidage ne change aucune valeur attendue : il attend l'ÉVÉNEMENT « les effets ont tourné » au lieu de parier sur l'ordre des tours de la boucle.
+ */
+const viderLesEffets = () => act(async () => {});
 async function monteActif(over: { enabled?: boolean; mustChange?: boolean } = {}) {
   const a = aMember({ hasPin: true, pin: "2468", accountName: "Karima caisse", mustChangePassword: over.mustChange ?? false });
   const b = aMember({ hasPin: true, pin: "1357", role: "EMPLOYEE", accountName: "Yacine salle" });
   const staff = makeStaffServerDouble({ enabled: over.enabled ?? true, members: [a, b], knownIds: [a.id, b.id], sessionMemberId: over.enabled === false ? null : a.id });
   const rendu = renderStaffApp({ staff, app: <App /> });
   await elementAttendu(over.enabled === false || over.mustChange ? () => screen.queryByTestId(APP_TESTID) ?? screen.queryByText(T.password.title) : app);
+  await viderLesEffets();
   return { a, b, ...rendu };
 }
 /** La session du serveur s'arrête (dix minutes sans appel, ou le plafond) puis l'onglet revient : la lecture de K-17 ne rend plus personne. */
@@ -81,6 +88,7 @@ async function verrouillePar(staff: StaffServerDouble) {
   staff.actElsewhere((s) => (s.sessionMemberId = null));
   retourFocus();
   await elementAttendu(boite);
+  await viderLesEffets();
 }
 const sansApplication = (): string => {
   const copie = document.body.cloneNode(true) as HTMLElement;
@@ -239,7 +247,7 @@ describe("S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, ong
     staff.actElsewhere((s) => (s.sessionMemberId = null));
     expect(boite()).toBeNull();
     await avance(30_000);
-    expect(boite()).not.toBeNull();
+    await elementAttendu(boite);
     expect(saisieAccessible()).toBeNull();
   });
   it("⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus", async () => {
