@@ -153,3 +153,9 @@ docs/preuves/D375/rouges/premiere-passe/avant-clients.txt
 docs/preuves/D375/outils/chercher-secrets.py
 docs/preuves/D375/outils/verser-masque.sh
 ```
+
+**Extension 3** (08/12/2026, AVANT la modification) — `neutralisation/neutralize-r76.py` (D374) REFUSE de jouer (code 2, 0 s : « ARBRE NON CONFORME AU DÉPART : V-8 : ancre ×3 ») : l'ancre de sa cible V-8 (`this.challenges.reserve(tokenHash, MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS)`, dans `admin-mfa-login.service.ts`) était unique ; le service de ce lot porte deux appels identiques de plus (`enrollStart`, `enrollConfirm`). Le harnais est REPORTÉ sur une ancre qui inclut la ligne suivante (`readAccount:`), propre à la vérification ; la faute mutée (le budget du défi passe de cinq à six) est INCHANGÉE. Condition déclarée à la table : « ancre introuvable ou multiple à son lancement » — remplie.
+
+```
+neutralisation/neutralize-r76.py
+```
