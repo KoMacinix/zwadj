@@ -255,3 +255,14 @@ docs/preuves/D374/staff-lock/mesures/B6-3-66e07f2.txt
 docs/preuves/D374/staff-lock/mesures/B6-4-66e07f2.txt
 apps/pro/src/staff/staff-lock.test.tsx
 ```
+
+
+**Extension 6** (08/12/2026, AVANT le commit des pièces de la sonde et AVANT la modification de `staff-lock.test.tsx` — D334, 5 : les pièces des rouges précèdent le premier commit de code) — la SONDE de l'étape 2 (fichier de test temporaire, jamais commité ; sa copie en `.txt`), ses sorties brutes MASQUÉES avant toute modification, les empreintes sha256 de la sonde et de `staff-lock.test.tsx` avant elle, et l'audit de secrets (c) qui précède ce commit avec son tri :
+
+```
+docs/preuves/D374/staff-lock/sonde/sonde-effets.test.tsx.txt
+docs/preuves/D374/staff-lock/sonde/sonde-avant.txt
+docs/preuves/D374/staff-lock/sonde/empreintes-avant.txt
+docs/preuves/D374/audit-secrets-d374c.txt
+docs/preuves/D374/tri-audit-d374c.txt
+```
