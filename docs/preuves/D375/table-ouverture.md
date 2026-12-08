@@ -1,0 +1,138 @@
+# D375 — rang 77 — table d'ouverture
+
+Lot : **MFA-3, l'inscription d'un administrateur à la MFA (drapeau FERMÉ)** — `POST /auth/mfa/enroll/start { challengeToken, enrollmentCode }` (le secret tiré, chiffré, gardé NON confirmé, rendu UNE fois en Base32 groupé et en lien `otpauth://`) ; `POST /auth/mfa/enroll/confirm { challengeToken, code }` (le premier code valide confirme : sous le verrou du compte, rôle et statut relus, la ligne du facteur naît, dix codes de secours tirés et rendus UNE fois, le code d'inscription consommé, la session s'ouvre avec sa preuve) ; les types et le client d'API. Aucun écran (MFA-4). Cadrage : `docs/preuves/D371/cadrage.md` (§ 2.4, § 4 MD-7, MD-9, MD-14, § 5, § 6.2).
+
+## A. Le départ
+
+- **SHA de départ** : `c87e19ee3828c76b7b91d5beedb803bb197e02ac` (clôture de D374), relevé par `git rev-parse HEAD` et `git rev-parse origin/main` (les deux identiques, après `git fetch`), arbre propre à l'ouverture (`git status --porcelain` : 0 ligne avant la création de CE fichier), 0 stash, branche `main`.
+- **Numéro** : D375, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (dernière ligne `^| D[0-9]+ |` : D374).
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 76 CLOS SUR LE CODE (D374), POUSSÉ ; compteur POUR MÉMOIRE CINQUANTE-QUATRE ; « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat MFA-3) ; `origin/main` = `c87e19e` ; aucun écart.
+- **Poste à l'ouverture** (08/12/2026) : sur secteur (`Win32_Battery.BatteryStatus` = 2, charge 100 %), RAM libre 5 938 Mo, `chrome` 0, `headless_shell` 0, Docker Desktop lancé et `zwadj-db` « Up 3 hours » (constatés à l'ouverture : la session ne les a pas démarrés), Node 22.23.5, pnpm 10.34.4.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 77 = MFA-3 tel que le cadrage § 2.4 et § 6.2 le délimitent, lot de code, il compte (D283) : CINQUANTE-QUATRE → CINQUANTE-CINQ ; **1 b** — S-449 à S-464 (D374) ratifiées par adoption ; **1 c** — la correction de `staff-lock.test.tsx` acceptée ; **1 d** — les deux routes de l'inscription, et rien de plus, autorisées ; **1 e** — Ko ne verra rien ; **R-1 à R-7**.
+- **Aucune migration** (R-5) : les tables `admin_mfa_enrollments`, `admin_mfa_enrollment_codes`, `admin_mfa_factors`, `admin_mfa_backup_codes`, `admin_mfa_challenges` et `refresh_tokens.mfa_verified_at` existent depuis D372 (`apps/api/prisma/migrations/20261206120000_admin_mfa/migration.sql`, lue). Un besoin de colonne ⇒ ARRÊT, rapport (DR8).
+- **Contrats** : ceux du cadrage § 5 et RIEN de plus (1 d) — deux routes neuves, leurs types, leur client. `AdminMfaAuthClient` reçoit deux méthodes ; `AuthClient` ne change pas (le piège des doubles littéraux, S-449). Tout autre contrat ⇒ ARRÊT.
+- **Base de développement de Ko** : aucune lecture, aucune écriture. Aucun `.env` lu ni écrit.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt (aucun) ; une migration, un contrat hors § 5 ⇒ arrêt ; poste sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée AVANT le fichier.
+- **Ordre des commits de ce lot** (D328, D334) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (commitée AVANT toute passe), la lecture adverse, les modes de défaillance ; (3) les tests ; (4) les pièces des rouges contre `c87e19e`, **AVANT le code**, avec l'audit de secrets (a) et son tri ; (5) le code ; (6) le harnais `neutralize-r77.py` ; (7) les pièces de la campagne, des campagnes touchées, des mesures et des portes, **l'audit (b) AVANT de les commiter** ; (8) la première écriture d'autorité, SEULE : l'arbitrage de Ko ; (9) les écritures de clôture, la passe D277, le contrôle de fin de lot. Toute extension de cette table : un commit propre, AVANT le fichier qu'elle couvre. Une commande qui commite s'enchaîne par `&&`, jamais par `;`.
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le code de production — l'API** :
+
+```
+apps/api/src/mfa/mfa-enroll.ts
+apps/api/src/mfa/admin-mfa-enrollment.prisma.ts
+apps/api/src/auth/admin-mfa-login.service.ts
+apps/api/src/auth/auth.service.ts
+apps/api/src/auth/auth.controller.ts
+apps/api/src/auth/auth.module.ts
+apps/api/src/auth/auth.throttle.ts
+```
+
+- `mfa-enroll.ts` (neuf) : le module PUR des décisions de l'inscription (le tirage du secret, sa mise en forme Base32 groupée et `otpauth://`, l'orchestration de `start` et de `confirm` sur des ports, le compte du calcul payé par issue). `admin-mfa-enrollment.prisma.ts` (neuf) : l'ADAPTATEUR — une classe nue, construite par `AuthModule` (comme `admin-mfa-challenges.prisma.ts`), qui lit et écrit sous le verrou du compte ; il ne décide rien. `admin-mfa-login.service.ts` : deux méthodes de plus et un fournisseur injecté (`ADMIN_MFA_ENROLLMENT`) — aucune construction directe n'existe (relevé : 0). `auth.service.ts` : `enrollStart` et `enrollConfirm`, sur le patron de `verifyMfa` (son constructeur ne change pas). `auth.controller.ts` : les deux routes, `@Public()`, `Cache-Control: no-store`. `auth.throttle.ts` : la clé `mfaEnroll`, sur le MÊME levier de test (D128).
+- `env.ts` n'est PAS touché : `ADMIN_MFA_ENFORCEMENT_AVAILABLE` reste `false` (R-1).
+
+**Le code de production — les types et le client d'API** :
+
+```
+packages/types/src/auth.ts
+packages/api-client/src/auth-client.ts
+```
+
+- `packages/api-client/src/index.ts` n'est pas touché : `AdminMfaAuthClient` y est déjà exporté.
+- `@zwadj/types` se lit COMPILÉ (note de D369) : une construction avant l'API et les scripts.
+
+**Les tests — neufs** :
+
+```
+apps/api/src/mfa/mfa-enroll.spec.ts
+apps/api/test/int/admin-mfa-enroll.int-spec.ts
+```
+
+**Les tests — existants, modifiés (déclarés)** :
+
+```
+apps/api/src/mfa/mfa-source-guard.spec.ts
+apps/api/test/int/setup-env.ts
+apps/api/test/int/row-lock.ts
+packages/api-client/src/auth-client.test.ts
+```
+
+- `mfa-source-guard.spec.ts` : la liste FERMÉE des modules purs gagne `mfa-enroll.ts` ; rien d'autre ne change de nature. `setup-env.ts` : le levier de limite de la route neuve (D128). `row-lock.ts` : la table `users` entre dans la liste FERMÉE des tables dont on tient une ligne (le verrou du compte de la course « rétrogradé entre `start` et `confirm` »). `auth-client.test.ts` : les tests des deux méthodes neuves.
+- ⚠ **Les intégrations et l'e2e EXISTANTES ne sont PAS modifiées** (R-3) : drapeau fermé, la connexion est identique.
+
+**Le harnais** :
+
+```
+neutralisation/neutralize-r77.py
+```
+
+**Les pièces d'ouverture** :
+
+```
+docs/preuves/D375/table-ouverture.md
+docs/preuves/D375/consigne.md
+docs/preuves/D375/regle-portes.md
+docs/preuves/D375/lecture-adverse/lecture-adverse.md
+docs/preuves/D375/modes-de-defaillance.md
+```
+
+**Les rouges contre `c87e19e`** (D334, 5) :
+
+```
+docs/preuves/D375/rouges/jouer-rouges.py
+docs/preuves/D375/rouges/lire-rouges.py
+docs/preuves/D375/rouges/avant-api.txt
+docs/preuves/D375/rouges/avant-int.txt
+docs/preuves/D375/rouges/avant-clients.txt
+docs/preuves/D375/rouges/lecture-lire-rouges.txt
+docs/preuves/D375/rouges/lecture-des-rouges.md
+```
+
+**Les audits de secrets (D298)** :
+
+```
+docs/preuves/D375/audit-secrets-d375a.txt
+docs/preuves/D375/tri-audit-d375a.txt
+docs/preuves/D375/audit-secrets-d375b.txt
+docs/preuves/D375/tri-audit-d375b.txt
+```
+
+**Les mesures** (R-4 : en-têtes `no-store` ; MD-14 : le journal RÉEL ; R-6 : la couverture des `.py` par l'outil des campagnes touchées) :
+
+```
+docs/preuves/D375/mesures/cache-control.txt
+docs/preuves/D375/mesures/journal-reel.txt
+docs/preuves/D375/neutralisation/campagne-r77.txt
+docs/preuves/D375/neutralisation/touchees.txt
+docs/preuves/D375/neutralisation/couverture-py.txt
+```
+
+- Les journaux des campagnes (`.neutralisation-journaux/`) : **CONDITIONNELS**, chemins complets déclarés par extension s'ils sont versés.
+- **Les campagnes touchées** : leur liste n'existe qu'après la désignation (`lancer-touchees.py`, aveugle aux `.py`, S-448) ; **`neutralisation/neutralize-r62.py`, `neutralisation/neutralize-r72.py`, `neutralisation/neutralize-r74.py` et `neutralisation/neutralize-r76.py`** sont désignées À LA MAIN par R-6 (jouées EN ENTIER) ; leurs fichiers ne sont **CONDITIONNELS** à modification que si une ancre est périmée par ce lot (condition : « MUTATION NON POSÉE » ou « ancre introuvable » à leur lancement) — l'extension, AVANT la modification, dit laquelle. Le bilan de ces campagnes entre par extension, chemin complet.
+
+**Les portes** :
+
+```
+docs/preuves/D375/portes/passe-1.txt
+docs/preuves/D375/portes/e2e-passe-2.txt
+```
+
+- Les journaux de chaque porte produits par `passe-secteur.sh` : déclarés par extension, chemins complets, dès qu'ils existent.
+
+**Les écritures d'autorité et la clôture** :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+docs/preuves/D375/scenarios-ko.md
+docs/preuves/D375/passe-d277.txt
+docs/preuves/D375/controle-fin-de-lot.txt
+docs/preuves/D375/outils/controle-fin-de-lot.sh
+```
+
+## C. Extensions
+
+*(aucune à l'ouverture)*
