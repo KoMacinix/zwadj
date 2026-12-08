@@ -281,7 +281,8 @@ describe("start — un code d'inscription refusé : le MÊME 401, rien d'écrit,
     // aucun code n'a été consommé par un refus : celui de `a`, celui de l'autre compte
     expect(e.codesVivants).toBe(1);
     expect(await etat(autre.id)).toEqual(RIEN_ECRIT(1));
-    expect(await etat(expire.id)).toEqual(RIEN_ECRIT(0));
+    // un code EXPIRÉ n'est pas CONSOMMÉ : `etat()` compte les codes non consommés (l'index partiel « un vivant par compte » aussi) — le refus n'y a rien changé.
+    expect(await etat(expire.id)).toEqual(RIEN_ECRIT(1));
     expect((await etat(consomme.id)).codesVivants).toBe(0);
   });
 
@@ -466,7 +467,8 @@ describe("confirm — refus : sans `start`, rejoué, mauvais code, finalité, au
   it("MD-11E — un code FAUX, mal formé ou d'un pas lointain : le même refus ; l'inscription en attente reste là ; le BON code passe ensuite", async () => {
     const a = await adminAvecDefiEnroll();
     const secret = secretDe(await demarrer(a.challengeToken, a.code)).secret;
-    for (const faux of [await codeDe(secret, 50), "12ab56", "000000000", "abc"]) expect(contrat(await confirmer(a.challengeToken, faux)), faux.length.toString()).toBe(MFA_INVALID);
+    // ⚠ le budget du défi est de CINQ tentatives, `start` en a pris une : trois mauvais codes, puis le bon (la cinquième).
+    for (const faux of [await codeDe(secret, 50), "12ab56", "abc"]) expect(contrat(await confirmer(a.challengeToken, faux)), faux.length.toString()).toBe(MFA_INVALID);
     expect((await etat(a.id)).facteurs).toBe(0);
     expect((await confirmer(a.challengeToken, await codeDe(secret))).status).toBe(200);
   });
