@@ -159,3 +159,9 @@ docs/preuves/D375/outils/verser-masque.sh
 ```
 neutralisation/neutralize-r76.py
 ```
+
+**Extension 4** (08/12/2026, AVANT la modification) — `apps/api/src/auth/admin-routes-source-guard.spec.ts` (garde de D370, liste FERMÉE des fichiers qui nomment `ADMIN` comme valeur) est ROUGE à cause de ce lot : l'adaptateur de l'inscription (`apps/api/src/mfa/admin-mfa-enrollment.prisma.ts`) relit le rôle du compte sous verrou (« ce compte est-il encore un ADMIN ? ») et n'y figure pas. **Trouvé par le pré-vol de la campagne `r72`, PAS par une porte** : ce lot n'avait joué que ses propres tests unitaires, pas toute la suite de l'API — défaut de la session, déclaré. L'entrée porte sa raison écrite, comme les autres : une décision d'ÉLIGIBILITÉ à s'inscrire, aucune route ouverte (patron de `mfa/mfa-session.ts`). Aucune autre garde n'est touchée.
+
+```
+apps/api/src/auth/admin-routes-source-guard.spec.ts
+```
