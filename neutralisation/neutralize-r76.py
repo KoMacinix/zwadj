@@ -213,7 +213,7 @@ cible("V-6. ⛔ une réservation de facteur refusée ne paie plus de calcul fact
 cible("V-7. ⛔ un défi EXPIRÉ se réserve encore (MD-10)", DEFIS,
       "consumed_at IS NULL AND expires_at > now() AND attempts <", "consumed_at IS NULL AND attempts <", {"int-login": T("V-7:int-login")})
 cible("V-8. ⛔ le budget du défi passe de cinq à six essais (MD-G)", SERVICE_MFA,
-      "this.challenges.reserve(tokenHash, MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS)", "this.challenges.reserve(tokenHash, MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS + 1)", {"int-login": T("V-8:int-login")})
+      "this.challenges.reserve(tokenHash, MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS),\n        readAccount:", "this.challenges.reserve(tokenHash, MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS + 1),\n        readAccount:", {"int-login": T("V-8:int-login")})
 cible("V-9. ⛔ la consommation du défi n'est plus un check-and-set : deux vérifications simultanées ouvrent deux sessions (MD-12)", DEFIS,
       "WHERE id = ${challengeId}::uuid AND consumed_at IS NULL`;", "WHERE id = ${challengeId}::uuid`;", {"int-login": T("V-9:int-login")})
 
