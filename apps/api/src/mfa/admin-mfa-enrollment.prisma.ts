@@ -1,6 +1,6 @@
 // Rang 77 (D375, MFA-3) — l'ADAPTATEUR de l'inscription d'un administrateur à la MFA (port : `AdminMfaEnrollmentStore`, `mfa-enroll.ts`). Il lit et écrit ; il ne DÉCIDE rien — le secret, les codes et le verdict
 // du code sont décidés par `mfa-enroll.ts` (pur), qu'il appelle (le juge) SOUS le verrou du compte.
-// ⛔ ORDRE FIXE DES VERROUS (compte → défi → inscription → code d'inscription), le MÊME pour `start` et `confirm` : aucune paire de requêtes ne se bloque en croix. Le premier verrou est celui de la ligne du COMPTE
+// ⛔ ORDRE FIXE DES VERROUS (compte → inscription → code d'inscription), le MÊME pour `start` et `confirm` : aucune paire de requêtes ne se bloque en croix. Le premier verrou est celui de la ligne du COMPTE
 // (`users … FOR UPDATE`) : le rôle et le statut sont RELUS dessous (MD-7) — une relecture faite avant lui laisserait une rétrogradation écrite non validée passer.
 // ⛔ LE SECRET EN ATTENTE EST LIÉ AU DÉFI QUI L'A FAIT NAÎTRE (lecture adverse LA-1, S-465) : `admin_mfa_enrollments.expires_at` est posée ÉGALE à l'`expires_at` du défi de `start`, et `confirm` exige cette égalité.
 // Sans elle, un second login (un nouveau défi `ENROLL`) pourrait deviner le premier code TOTP et obtenir une session avec le seul mot de passe. Aucune colonne neuve (R-5).
@@ -51,12 +51,12 @@ export class PrismaAdminMfaEnrollment implements AdminMfaEnrollmentStore {
         SELECT 1 AS un FROM admin_mfa_enrollment_codes
         WHERE user_id = ${input.userId}::uuid AND code_hash = ${input.codeHash} AND consumed_at IS NULL AND expires_at > now()`;
       if (code.length === 0) return { ok: false };
-      // 4. le secret en attente, scellé, lié au défi (même échéance). Un second `start` du même compte REMPLACE le premier (la clé primaire : un seul vivant). `0` ligne : le défi n'est plus vivant.
+      // 4. le secret en attente, scellé, lié au défi (même échéance : celle du défi, LUE, jamais recalculée). Un second `start` du même compte REMPLACE le premier (la clé primaire : un seul vivant). `0` ligne : le défi n'existe plus.
       const ecrites = await tx.$executeRaw`
         INSERT INTO admin_mfa_enrollments (user_id, secret_ciphertext, secret_nonce, key_version, expires_at)
         SELECT ${input.userId}::uuid, ${input.sealed.ciphertext}::bytea, ${input.sealed.nonce}::bytea, ${input.sealed.keyVersion}::smallint, c.expires_at
         FROM admin_mfa_challenges c
-        WHERE c.id = ${input.challengeId}::uuid AND c.user_id = ${input.userId}::uuid AND c.purpose = 'ENROLL'::"AdminMfaChallengePurpose" AND c.consumed_at IS NULL AND c.expires_at > now()
+        WHERE c.id = ${input.challengeId}::uuid
         ON CONFLICT (user_id) DO UPDATE SET secret_ciphertext = EXCLUDED.secret_ciphertext, secret_nonce = EXCLUDED.secret_nonce, key_version = EXCLUDED.key_version, expires_at = EXCLUDED.expires_at`;
       if (ecrites !== 1) return { ok: false };
       return { ok: true, label: compte.email };
@@ -73,25 +73,20 @@ export class PrismaAdminMfaEnrollment implements AdminMfaEnrollmentStore {
       // 2. pas de facteur (un facteur né entre `start` et `confirm` ferme la route).
       const facteur = await tx.$queryRaw<{ un: number }[]>`SELECT 1 AS un FROM admin_mfa_factors WHERE user_id = ${input.userId}::uuid`;
       if (facteur.length > 0) return { ok: false };
-      // 3. le DÉFI, verrouillé : vivant, de finalité `ENROLL`, de ce compte.
-      const defi = await tx.$queryRaw<{ un: number }[]>`
-        SELECT 1 AS un FROM admin_mfa_challenges
-        WHERE id = ${input.challengeId}::uuid AND user_id = ${input.userId}::uuid AND purpose = 'ENROLL'::"AdminMfaChallengePurpose" AND consumed_at IS NULL AND expires_at > now()
-        FOR UPDATE`;
-      if (defi.length === 0) return { ok: false };
-      // 4. l'inscription en attente, verrouillée, LIÉE À CE DÉFI (même échéance) et non périmée.
+      // 3. l'inscription en attente, verrouillée, LIÉE À CE DÉFI (même échéance). Le défi lui-même (finalité, propriétaire, échéance, consommation) a été jugé UNE fois, à sa réservation : ni la finalité ni le propriétaire ne
+      // changent, et sa consommation est un check-and-set plus bas dont le compte = 1 est exigé (D117, D121, S-456).
       const attente = await tx.$queryRaw<LigneInscription[]>`
         SELECT e.secret_ciphertext, e.secret_nonce, e.key_version
         FROM admin_mfa_enrollments e JOIN admin_mfa_challenges c ON c.id = ${input.challengeId}::uuid
-        WHERE e.user_id = ${input.userId}::uuid AND e.expires_at = c.expires_at AND e.expires_at > now()
+        WHERE e.user_id = ${input.userId}::uuid AND e.expires_at = c.expires_at
         FOR UPDATE OF e`;
       const inscription = attente[0];
       if (inscription === undefined) return { ok: false };
-      // 5. un code d'inscription VIVANT, verrouillé.
+      // 4. un code d'inscription VIVANT, verrouillé.
       const code = await tx.$queryRaw<{ un: number }[]>`
         SELECT 1 AS un FROM admin_mfa_enrollment_codes WHERE user_id = ${input.userId}::uuid AND consumed_at IS NULL AND expires_at > now() FOR UPDATE`;
       if (code.length === 0) return { ok: false };
-      // 6. le JUGE (le premier code TOTP du secret en attente, les dix codes de secours) — calcul pur, à l'instant de la base.
+      // 5. le JUGE (le premier code TOTP du secret en attente, les dix codes de secours) — calcul pur, à l'instant de la base.
       const verdict = input.judge({
         secretCiphertext: Buffer.from(inscription.secret_ciphertext),
         secretNonce: Buffer.from(inscription.secret_nonce),
@@ -99,7 +94,7 @@ export class PrismaAdminMfaEnrollment implements AdminMfaEnrollmentStore {
         nowMs: Number(compte.now_ms)
       });
       if (!verdict.ok) return { ok: false };
-      // 7. les écritures, solidaires.
+      // 6. les écritures, solidaires.
       const codeConsomme = await tx.$executeRaw`UPDATE admin_mfa_enrollment_codes SET consumed_at = now() WHERE user_id = ${input.userId}::uuid AND consumed_at IS NULL`;
       const defiConsomme = await tx.$executeRaw`UPDATE admin_mfa_challenges SET consumed_at = now() WHERE id = ${input.challengeId}::uuid AND consumed_at IS NULL`;
       if (codeConsomme !== 1 || defiConsomme !== 1) throw new Error("mfa-enroll : la consommation du code ou du défi n'a pas touché exactement une ligne");
