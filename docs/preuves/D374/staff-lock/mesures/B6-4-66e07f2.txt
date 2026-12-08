@@ -1,0 +1,60 @@
+# D360 — pièce « D374 mesure 1b B6.4 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 60 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 8455 octets, sha256 8c02953151065b87bbb97189a79a4e9f0d0819ef442d06cba015b48d27e1f32c.
+⛔ PIÈCE MASQUÉE — D374 mesure 1b B6.4. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 7703 octets, sha256 27335d3bf3ea8a6faa93b21c611720e8ed8bddf0dfebbc1e70f3360e17a038ea. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro[39m
+
+[90mstdout[2m | src/staff/staff-lock.test.tsx[2m > [22m[2m⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22m[2mle conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [31m❯[39m src/staff/staff-lock.test.tsx [2m([22m[2m18 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1848[2mms[22m[39m
+   [32m✓[39m ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22mle conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne[32m 243[2mms[22m[39m
+   [32m✓[39m ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22m⛔ l'écran de verrouillage ne porte RIEN de l'application : ni la saisie, ni le libellé du champ, ni le brouillon, ni son texte[32m 69[2mms[22m[39m
+   [32m✓[39m ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22ml'écran de verrouillage est une BOÎTE MODALE nommée, qui dit QUI était connecté — et rien d'autre (ME-17)[32m 58[2mms[22m[39m
+   [32m✓[39m ⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22mle focus entre dans le champ du PIN : le membre qui était connecté est choisi d'office (S-326)[32m 101[2mms[22m[39m
+   [32m✓[39m ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide[2m > [22mle même membre : sa saisie est là, son brouillon aussi, et le focus revient à l'élément d'où l'on venait (ME-17)[32m 76[2mms[22m[39m
+   [32m✓[39m ⛔ S-299, DR5 — le MÊME membre qui déverrouille retrouve tout ; un AUTRE trouve tout vide[2m > [22mun AUTRE membre : sa saisie est VIDE et le brouillon n'est PAS celui de A — le parcours remonté pour B ne voit rien à son premier rendu[32m 154[2mms[22m[39m
+   [32m✓[39m ⛔ ME-4 — un onglet qui voit un AUTRE membre sur ce poste se couvre ET efface[2m > [22mle serveur a maintenant la session de B : le retour de focus couvre l'onglet, il N'ADOPTE PAS B ; A qui revient par son PIN trouve une saisie et un brouillon VIDES[32m 65[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ rien avant 30 secondes, une lecture à 30 secondes, une de plus à 60 — et la période est LA constante, pas un chiffre recopié[32m 186[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22monglet MASQUÉ : aucune lecture ; au retour de visibilité : une lecture[32m 121[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22mle retour de focus de la fenêtre : une lecture[32m 53[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ le retour de visibilité ET le retour de focus arrivent ENSEMBLE : UNE seule lecture (jamais deux requêtes pour un même retour sur l'onglet)[32m 45[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ la session a expiré sans qu'aucun appel de l'application ne le dise : la lecture périodique COUVRE l'écran toute seule[32m 68[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ R-1, S-323 : COUCHE ÉTEINTE — aucune minuterie armée, aucune lecture de plus, ni à 30 s, ni à dix minutes, ni au retour de focus[32m 100[2mms[22m[39m
+[31m   [31m×[31m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22mune minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert[39m[32m 66[2mms[22m[39m
+[31m     → expected 1 to be +0 // Object.is equality[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse mal formée) ne met PERSONNE dehors — l'application reste là[32m 143[2mms[22m[39m
+   [32m✓[39m S-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22m⛔ ME-12 : une lecture silencieuse plus ANCIENNE que la dernière opération est jetée — le changement de mot de passe adopté ne se voit pas repris par un état d'avant[32m 193[2mms[22m[39m
+   [32m✓[39m « Verrouiller » — le geste voulu mène au même écran, le même membre y est choisi d'office[2m > [22maprès « Verrouiller », l'écran de verrouillage nomme le membre qui l'a demandé[32m 71[2mms[22m[39m
+   [32m✓[39m une garde posée, pas un rouge — la couche éteinte reste l'application d'hier[2m > [22maucun élément de l'écran du personnel, aucun conteneur : l'application seule[32m 32[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/staff/staff-lock.test.tsx[2m > [22mS-297, S-323 — l'interrogation de K-17 : toutes les 30 secondes, onglet visible, au retour de focus — et jamais couche éteinte[2m > [22mune minuterie par membre identifié : armée quand il est actif, désarmée quand l'écran est couvert
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m src/staff/staff-lock.test.tsx:[2m260:32[22m[39m
+    [90m258| [39m    [34mexpect[39m(vi[33m.[39m[34mgetTimerCount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m259| [39m    [35mawait[39m [34mverrouillePar[39m(staff)[33m;[39m
+    [90m260| [39m    [34mexpect[39m(vi[33m.[39m[34mgetTimerCount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   | [39m                               [31m^[39m
+    [90m261| [39m  })[33m;[39m
+    [90m262| [39m  it("⛔ S-322 : une lecture SILENCIEUSE qui échoue (réseau, réponse ma…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m17 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 13:39:15
+[2m   Duration [22m 12.32s[2m (transform 6.89s, setup 356ms, collect 8.02s, tests 1.85s, environment 996ms, prepare 180ms)[22m
+

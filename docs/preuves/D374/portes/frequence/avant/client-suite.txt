@@ -1,0 +1,105 @@
+# D360 — pièce « D374 suite apps/client seule (avant la mesure de frequence) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 105 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 14545 octets, sha256 e105928cf0910ac3fb76209b55ee8cae0b1813a01a84661c33d0b1cdd3708a95.
+⛔ PIÈCE MASQUÉE — D374 suite apps/client seule (avant la mesure de frequence). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 13752 octets, sha256 b6fd4a215618be7b4b0c4315889848df14f15c948d31407ecec752ab6dae894a. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+
+> @zwadj/client@0.0.0 test C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\client
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/client[39m
+
+ [32m✓[39m src/lib/intl-locale-guard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 835[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-6 — la langue de la page passe à chaque formateur de date et de nombre[2m > [22maucun formateur de date ou de nombre ne choisit sa langue — ni son fuseau — tout seul [33m 819[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-request-panel-montants.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1296[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-6 — page ARABE : les montants du serveur, en ar-DZ[2m > [22mle prix du créneau [33m 466[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-6 — page ARABE : les montants du serveur, en ar-DZ[2m > [22mle prix d'une prestation, à côté de sa case [33m 412[2mms[22m[39m
+ [32m✓[39m src/components/filter-wizard.test.tsx [2m([22m[2m34 tests[22m[2m)[22m[33m 1668[2mms[22m[39m
+ [32m✓[39m src/components/venue/availability-calendar.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1749[2mms[22m[39m
+ [32m✓[39m src/lib/leaflet-import-guard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2694[2mms[22m[39m
+   [33m[2m✓[22m[39m La bibliothèque de carte ne s'importe qu'à un endroit, chargé à la demande[2m > [22m⛔ UN SEUL fichier importe Leaflet, et il existe (la garde a PARCOURU de vrais fichiers) [33m 683[2mms[22m[39m
+   [33m[2m✓[22m[39m La bibliothèque de carte ne s'importe qu'à un endroit, chargé à la demande[2m > [22m⛔ le canevas n'est chargé que par `import()`, et seulement depuis le cadre ; ailleurs, au plus ses TYPES [33m 1995[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-request-panel-demande.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1955[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-4 — le JOUR seulement demandé se choisit, et son nom le dit[2m > [22mle 16 (un créneau demandé, un fermé) : choisissable, nommé « demandes en attente » [33m 380[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-4 — le CRÉNEAU demandé se choisit (il suit le jour), avec un avis[2m > [22mle créneau demandé est actif, et son libellé dit « demandes en attente » [33m 317[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-4 — le CRÉNEAU demandé se choisit (il suit le jour), avec un avis[2m > [22mle créneau FERMÉ du même jour reste inactif [33m 305[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-4 — le CRÉNEAU demandé se choisit (il suit le jour), avec un avis[2m > [22mle choisir fait paraître l'AVIS : d'autres demandes sont en attente [33m 422[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-request-panel-langue.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 2390[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-3 — en arabe, les noms viennent des champs ARABES[2m > [22mle créneau : « سهرة », jamais « Soirée » [33m 562[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-3 — en arabe, les noms viennent des champs ARABES[2m > [22mle palier d'une prestation « par palier » : son nom ARABE dans la liste [33m 350[2mms[22m[39m
+ [32m✓[39m src/app/[locale]/page.test.tsx [2m([22m[2m29 tests[22m[2m)[22m[33m 2408[2mms[22m[39m
+ [32m✓[39m src/components/search/search-view.test.tsx [2m([22m[2m58 tests[22m[2m)[22m[33m 3954[2mms[22m[39m
+   [33m[2m✓[22m[39m Recherche — filtres sans JavaScript[2m > [22mles contrôles sont RÉALIMENTÉS depuis l'URL — un lien partagé rouvre la même recherche [33m 350[2mms[22m[39m
+ [32m✓[39m src/components/venue/venue-detail-view.test.tsx [2m([22m[2m32 tests[22m[2m)[22m[33m 4542[2mms[22m[39m
+   [33m[2m✓[22m[39m Détail salle — contenu[2m > [22mnom, commune, accroche, prix formaté et capacité [33m 393[2mms[22m[39m
+ [32m✓[39m src/lib/contact-channel-guard.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1520[2mms[22m[39m
+   [33m[2m✓[22m[39m ML-6 — aucun geste d'appel ni de SMS n'existe : rien ne suppose un numéro[2m > [22m⚠ AUCUNE source de l'application Client, de l'application Pro ni de `@zwadj/ui` n'écrit un lien d'appel, de SMS ou de conversation (et la garde a PARCOURU de vrais fichiers) [33m 1396[2mms[22m[39m
+ [32m✓[39m src/components/auth/register-form.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 831[2mms[22m[39m
+ [32m✓[39m src/components/auth/google-signin.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 667[2mms[22m[39m
+ [32m✓[39m src/components/map/venue-points-map.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 742[2mms[22m[39m
+ [32m✓[39m src/components/venue/visit-booking-panel.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 595[2mms[22m[39m
+ [32m✓[39m src/components/auth/login-form.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 480[2mms[22m[39m
+ [32m✓[39m src/lib/phone-literal-guard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1663[2mms[22m[39m
+   [33m[2m✓[22m[39m L'indicatif d'un pays n'est écrit que dans le modèle de pays — jamais dans un composant[2m > [22m⚠ AUCUNE source de l'application Client, de l'application Pro ni de `@zwadj/ui` n'écrit un indicatif en dur (et la garde a PARCOURU de vrais fichiers) [33m 1608[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-date-picker.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 723[2mms[22m[39m
+   [33m[2m✓[22m[39m Calendrier du panneau — les noms dans la LANGUE DE LA PAGE (rang 30, D322, N-a à N-d)[2m > [22mfr : le mois, les sept en-têtes et le nom d'un jour sortent dans la langue de la page [33m 326[2mms[22m[39m
+ [32m✓[39m src/components/account/bookings-section.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 392[2mms[22m[39m
+ [32m✓[39m src/components/map/near-viewport-map.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 406[2mms[22m[39m
+ [32m✓[39m src/components/account/visit-bookings-section.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 402[2mms[22m[39m
+ [32m✓[39m src/components/lost-word-cloud.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 436[2mms[22m[39m
+ [32m✓[39m src/components/map/venue-map-loader.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 453[2mms[22m[39m
+ [32m✓[39m src/components/site-nav.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 330[2mms[22m[39m
+ [32m✓[39m src/components/venue/venue-location-map.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 329[2mms[22m[39m
+ [32m✓[39m src/components/ui-phone-field.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 326[2mms[22m[39m
+ [32m✓[39m src/app/[locale]/not-found.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 304[2mms[22m[39m
+ [32m✓[39m src/components/theme-toggle.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 256[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-request-panel.test.tsx [2m([22m[2m32 tests[22m[2m)[22m[33m 11407[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — les dates[2m > [22mune date PRISE reste affichée, désactivée : ça aide à en choisir une autre [33m 383[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — un calendrier, pas une liste (rang 29, D321)[2m > [22mC-c : la navigation parcourt la fenêtre de six mois, et n'en sort pas [33m 422[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — un calendrier, pas une liste (rang 29, D321)[2m > [22mC-d : le jour REGARDÉ est celui qu'on envoie, au créneau cliqué — et un créneau pris de ce jour reste affiché, inactif [33m 846[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — D135 : l'e-mail est facultatif quand il y a un numéro (L36-1 : l'un OU l'autre)[2m > [22m⚠ sans e-mail, la demande PART et la clé est ABSENTE du corps [33m 611[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — D135 : l'e-mail est facultatif quand il y a un numéro (L36-1 : l'un OU l'autre)[2m > [22mavec un e-mail, il est transmis tel quel [33m 590[2mms[22m[39m
+   [33m[2m✓[22m[39m Prestations — E2d[2m > [22mPER_GUEST : le total suit le nombre d'INVITÉS, pas une quantité saisie [33m 343[2mms[22m[39m
+   [33m[2m✓[22m[39m Prestations — E2d[2m > [22ml'ACOMPTE suit le total prestations comprises [33m 311[2mms[22m[39m
+   [33m[2m✓[22m[39m Prestations — E2d[2m > [22mdécocher retire la prestation du total [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — le téléphone est le champ partagé (rang 32)[2m > [22ml'indicatif et le drapeau sont devant ; le gabarit d'exemple n'est pas un numéro [33m 418[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — le téléphone est le champ partagé (rang 32)[2m > [22m⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : un numéro collé à la locale part en forme canonique [33m 510[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — le téléphone est le champ partagé (rang 32)[2m > [22m⚠ un numéro INCOMPLET laisse « Envoyer » inerte — « non vide » ne suffit plus [33m 811[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — le téléphone est le champ partagé (rang 32)[2m > [22m⚠ un fixe ne se tape pas : le premier chiffre refusé reste seul, avec son message [33m 516[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-2 — l'e-mail SEUL suffit : « Envoyer » s'active, et le corps NE PORTE PAS `contactPhone` (clé absente, ni "" ni null) [33m 602[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-1 — NI numéro NI e-mail : « Envoyer » reste inerte, et un texte VISIBLE dit « l'un des deux » [33m 449[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-19 (D32) — ni l'un ni l'autre ne porte `required` ni astérisque, et les DEUX champs sont reliés au texte par `aria-describedby` [33m 417[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-8 — un e-mail SAISI et invalide retient, même avec un numéro valide : message d'erreur visible, bouton inerte [33m 563[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-8 — un numéro SAISI et incomplet retient, même avec un e-mail valide [33m 608[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mle numéro seul part toujours (le parcours d'avant), et la clé de l'e-mail est absente [33m 520[2mms[22m[39m
+ [32m✓[39m src/components/locale-switch.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 192[2mms[22m[39m
+ [32m✓[39m src/components/account/account-settings-view.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 1019[2mms[22m[39m
+ [32m✓[39m src/lib/auth/auth-context-mfa.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [32m✓[39m src/lib/calendar.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m src/lib/semaine-source-unique.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m src/lib/search-query.test.ts [2m([22m[2m42 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/lib/intl-locale.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/lib/api.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/lib/booking-calendar.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m src/lib/routes.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/app/theme-contrast.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/lib/availability-windows.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/lib/seo.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/lib/nom-localise.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/structured-data.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+[90mstderr[2m | src/test-setup-calibration.test.ts[2m > [22m[2métalon du plafond de console (`test-setup.ts`)[2m > [22m[2mémet exactement DEUX lignes de console — le compte sous lequel ce fichier est exempté
+[22m[39métalon du plafond de console (FC-9) — ligne 1 sur 2, émise exprès
+étalon du plafond de console (FC-9) — ligne 2 sur 2, émise exprès
+
+ [32m✓[39m src/test-setup-calibration.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/components/ui-map-tiles.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/adresses-guard.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/lib/login-path-guard.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m48 passed[39m[22m[90m (48)[39m
+[2m      Tests [22m [1m[32m585 passed[39m[22m[90m (585)[39m
+[2m   Start at [22m 10:18:01
+[2m   Duration [22m 19.69s[2m (transform 3.04s, setup 12.46s, collect 38.90s, tests 47.57s, environment 70.68s, prepare 13.72s)[22m
+

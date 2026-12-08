@@ -1,0 +1,2 @@
+0c0f84329fd43a403bc955b2f134e715e504d498aa5cc92ae024dc14ee52b46e *apps/pro/src/staff/zz-sonde-effets.test.tsx
+7bd8fc9247a80f08a7f06b978be3493e8a2e03e9d48c3a3634bce00658e2d440 *apps/pro/src/staff/staff-lock.test.tsx

@@ -1,0 +1,12 @@
+D374 — tri de l'audit de secrets (c), AVANT le commit des pièces de la mesure de fréquence, de la lecture de `staff-lock` et de la sonde (D298, D299)
+
+Audit : python3 neutralisation/audit-secrets.py --sortie docs/preuves/D374/audit-secrets-d374c.txt (08/12/2026, code 0 ; 13 159 contextes lus ; sortie scellée, relue identique : True, sceau vérifié à la relecture : True).
+Tri : python3 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D374/audit-secrets-d374b.txt docs/preuves/D374/audit-secrets-d374c.txt
+  calibration : deux bras ✓ (négatif : 0 nouvelle sur 92 contextes ; positif : 2 nouvelles sur 244 et 92) ; alertes ABSENTES de la précédente : 4 (ventilation : mot-de-passe 3 · jeton 1) sur 13 159 contextes, contre 13 155 pour (b).
+
+Les quatre, lues au contexte de la sortie scellée (`audit-secrets-d374c.txt`) — AUCUNE valeur réelle :
+- 2 [mot-de-passe] `portes/frequence/passe-03-test.txt:493` et `:494` — des TITRES de tests de `apps/pro` (« écran mot de passe — D42, deux modes > hasPassword=… : trois champs… » / « AUCUN champ « actuel » »), imprimés par le rapporteur de vitest. Même nature que l'alerte déjà triée au contexte pour (b) (`portes/test-rejeu.txt:258`).
+- 2 [mot-de-passe] et [jeton] `tri-audit-d374b.txt:10` et `:8` — le TEXTE DU TRI PRÉCÉDENT (il cite le titre ci-dessus et décrit les liens de vérification d'e-mail de l'e2e) : un écho de ma propre pièce, par construction.
+Rien d'autre : les pièces de cette passe (sorties de `pnpm test` et de `vitest`, scripts de pilote, reporter) ne portent aucun jeton de forme réelle (le masquage de `verser.py` a compté « il en reste 0 (attendu 0) » à chaque pièce à nom d'utilisateur ; aucun jeton de 43 caractères mêlant minuscules, majuscules et chiffres n'a été relevé par lui).
+
+Contrôle « 0 valeur réelle sur N fichiers » (`docs/preuves/D299/outils/aucune-valeur-reelle.py`) : non rejoué — il cherche les valeurs d'un journal à valeurs réelles qu'on lui nomme, et cette passe n'en a aucun (aucune base de développement, aucun `.env` lu ; les bases sont jetables). Écrit pour ne pas se lire comme fait.

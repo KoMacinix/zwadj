@@ -1,0 +1,41 @@
+// SONDE TEMPORAIRE (D374, etape 2) — NON COMMITEE, supprimee apres la mesure ; sa copie est versee comme piece (.txt).
+// Mesure : a la sortie de `monteActif` (render + `elementAttendu(app)`), les EFFETS PASSIFS de la garde et du fournisseur ont-ils DEJA tourne ?
+//   - la minuterie d'interrogation est-elle armee (`vi.getTimerCount() === 1`) ?
+//   - l'ecouteur `focusin` de la garde est-il pose ?
+// Mode (SONDE_MODE) : "avant" = la sortie de `monteActif` actuelle ; "act" = + `await act(async () => {})` ; "act-timer" = + `await act(async () => { await vi.advanceTimersByTimeAsync(0) })`.
+import { act, cleanup, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, it, vi } from "vitest";
+import { elementAttendu } from "../test-support/native-presence";
+import { aMember, makeStaffServerDouble } from "../test-support/staff-doubles";
+import { APP_TESTID, renderStaffApp } from "../test-support/staff-harness";
+
+const N = Number(process.env.SONDE_N ?? 100);
+const MODE = process.env.SONDE_MODE ?? "avant";
+describe("sonde", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+  });
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+  it("effets passifs vides a la sortie de monteActif ?", async () => {
+    let minuterieAbsente = 0;
+    let sansFocusin = 0;
+    for (let i = 0; i < N; i++) {
+      const a = aMember({ hasPin: true, pin: "2468", accountName: "Karima caisse" });
+      const b = aMember({ hasPin: true, pin: "1357", role: "EMPLOYEE", accountName: "Yacine salle" });
+      const staff = makeStaffServerDouble({ enabled: true, members: [a, b], knownIds: [a.id, b.id], sessionMemberId: a.id });
+      const espion = vi.spyOn(document, "addEventListener");
+      renderStaffApp({ staff, app: <div data-testid={APP_TESTID} /> });
+      await elementAttendu(() => screen.queryByTestId(APP_TESTID));
+      if (MODE === "act") await act(async () => {});
+      if (MODE === "act-timer") await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+      if (vi.getTimerCount() !== 1) minuterieAbsente += 1;
+      if (espion.mock.calls.filter((c) => c[0] === "focusin").length === 0) sansFocusin += 1;
+      espion.mockRestore();
+      cleanup();
+    }
+    console.log("SONDE " + JSON.stringify({ mode: MODE, iterations: N, minuterieAbsente, sansFocusin }));
+  }, 300000);
+});

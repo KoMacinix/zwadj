@@ -1,0 +1,50 @@
+# D360 — pièce « D374 sonde etape 2 - sorties brutes avant » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 50 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3807 octets, sha256 0f4ae4aa19283d3a65b5fff200565906656e6078b94a33c30870e626d5afcb58.
+⛔ PIÈCE MASQUÉE — D374 sonde etape 2 - sorties brutes avant. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 3033 octets, sha256 cf663a1f97ace3375cc003093cb2809c6370986825e7cee50b7d1b72ef1a1585. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D374 — la SONDE de l'étape 2, sorties BRUTES (08/12/2026, poste sur secteur, avant toute modification de staff-lock.test.tsx)
+# Mode « avant » = la sortie de monteActif TELLE QU'ELLE EST (render + elementAttendu(app)) ; « act » = + await act(async () => {}) ; « act-timer » = + await act(async () => { await vi.advanceTimersByTimeAsync(0) }).
+# minuterieAbsente = itérations où vi.getTimerCount() !== 1 à la sortie ; sansFocusin = itérations où l'écouteur focusin de la garde n'était pas posé. Charge = 12 boucles node occupées.
+# ⚠ « charge pass 2 mode act-timer » : NON-MESURE (Timeout calling fetch du worker vitest, Tests no tests) — la machine chargée n'a pas démarré le fichier ; ne compte pour rien.
+
+## repos N=100 (avant le lot de determinisme) 13:49:35
+SONDE {"mode":"avant","iterations":100,"minuterieAbsente":1,"sansFocusin":1}
+      Tests  1 passed (1)
+SONDE {"mode":"act","iterations":100,"minuterieAbsente":0,"sansFocusin":0}
+      Tests  1 passed (1)
+SONDE {"mode":"act-timer","iterations":100,"minuterieAbsente":0,"sansFocusin":0}
+      Tests  1 passed (1)
+
+## charge pass 1 mode avant 13:44:05
+SONDE {"mode":"avant","iterations":300,"minuterieAbsente":4,"sansFocusin":4}
+      Tests  1 passed (1)
+   Duration  18.85s (transform 5.73s, setup 238ms, collect 6.91s, tests 9.94s, environment 927ms, prepare 181ms)
+## charge pass 1 mode act 13:44:31
+SONDE {"mode":"act","iterations":300,"minuterieAbsente":0,"sansFocusin":0}
+      Tests  1 passed (1)
+   Duration  21.17s (transform 8.83s, setup 264ms, collect 9.91s, tests 9.03s, environment 1.09s, prepare 207ms)
+## charge pass 1 mode act-timer 13:45:00
+SONDE {"mode":"act-timer","iterations":300,"minuterieAbsente":0,"sansFocusin":0}
+      Tests  1 passed (1)
+   Duration  19.10s (transform 5.54s, setup 258ms, collect 6.68s, tests 10.09s, environment 1.01s, prepare 202ms)
+## charge pass 2 mode avant 13:45:27
+SONDE {"mode":"avant","iterations":300,"minuterieAbsente":4,"sansFocusin":4}
+      Tests  1 passed (1)
+   Duration  33.37s (transform 12.30s, setup 279ms, collect 13.53s, tests 17.18s, environment 1.25s, prepare 385ms)
+## charge pass 2 mode act 13:46:11
+SONDE {"mode":"act","iterations":300,"minuterieAbsente":0,"sansFocusin":0}
+      Tests  1 passed (1)
+   Duration  41.48s (transform 12.77s, setup 297ms, collect 13.83s, tests 25.42s, environment 1.11s, prepare 193ms)
+## charge pass 2 mode act-timer 13:47:00
+Error: [vitest-worker]: Timeout calling "fetch" with "["/@fs/C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/ui/src/section-error-boundary.tsx","web"]"
+      Tests  no tests
+   Duration  67.92s (transform 4.26s, setup 372ms, collect 0ms, tests 0ms, environment 1.54s, prepare 292ms)
+## repos (sans charge)
+SONDE {"mode":"avant","iterations":300,"minuterieAbsente":2,"sansFocusin":2}
+      Tests  1 passed (1)
+SONDE {"mode":"act","iterations":300,"minuterieAbsente":0,"sansFocusin":0}
+      Tests  1 passed (1)
+SONDE {"mode":"act-timer","iterations":300,"minuterieAbsente":0,"sansFocusin":0}
+      Tests  1 passed (1)

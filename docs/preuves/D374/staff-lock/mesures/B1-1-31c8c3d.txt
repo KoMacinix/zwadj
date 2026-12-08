@@ -1,0 +1,19 @@
+# D360 — pièce « D374 mesure 1b B1.1 » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 19 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1805 octets, sha256 ae83e54da075eecf77af132defa48c44a247c05afd9ed8fbf572a777c6a44b13.
+⛔ PIÈCE MASQUÉE — D374 mesure 1b B1.1. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 1053 octets, sha256 62bb68abab0ff2a014d673abc30aad559b3e8365a22d2ce78bd828884d2d7bed. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro[39m
+
+[90mstdout[2m | src/staff/staff-lock.test.tsx[2m > [22m[2m⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22m[2mle conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-lock.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 1701[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 13:30:46
+[2m   Duration [22m 12.61s[2m (transform 7.37s, setup 724ms, collect 8.19s, tests 1.70s, environment 950ms, prepare 173ms)[22m
+

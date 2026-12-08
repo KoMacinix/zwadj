@@ -1,0 +1,71 @@
+=== passe 01 — 08/12/2026 12:11:12 — cible 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+etat avant bascule: 12:11:13 | SECTEUR | RAM libre 7,989 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+build: code 0 — fin 12:11:39
+etat au depart de la porte: 12:11:39 | SECTEUR | RAM libre 7,749 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 31c8c3d code 0 duree 108 s — fin 12:13:27 — 12:13:27 | SECTEUR | RAM libre 7,855 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 02 — 08/12/2026 12:13:28 — cible 66e07f210a86dc6f1366c7102360de7a67bb9c00
+etat avant bascule: 12:13:28 | SECTEUR | RAM libre 7,853 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 66e07f210a86dc6f1366c7102360de7a67bb9c00
+build: code 0 — fin 12:13:51
+etat au depart de la porte: 12:13:52 | SECTEUR | RAM libre 7,793 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 66e07f2 code 0 duree 105 s — fin 12:15:38 — 12:15:38 | SECTEUR | RAM libre 7,838 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 03 — 08/12/2026 12:15:38 — cible 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+etat avant bascule: 12:15:38 | SECTEUR | RAM libre 7,850 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+build: code 0 — fin 12:16:03
+etat au depart de la porte: 12:16:04 | SECTEUR | RAM libre 7,708 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 31c8c3d code 1 duree 108 s — fin 12:17:52 — 12:17:52 | SECTEUR | RAM libre 7,802 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 04 — 08/12/2026 12:17:53 — cible 66e07f210a86dc6f1366c7102360de7a67bb9c00
+etat avant bascule: 12:17:53 | SECTEUR | RAM libre 7,808 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 66e07f210a86dc6f1366c7102360de7a67bb9c00
+build: code 0 — fin 12:18:16
+etat au depart de la porte: 12:18:17 | SECTEUR | RAM libre 7,855 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 66e07f2 code 1 duree 100 s — fin 12:19:58 — 12:19:58 | SECTEUR | RAM libre 7,967 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 05 — 08/12/2026 12:19:58 — cible 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+etat avant bascule: 12:19:59 | SECTEUR | RAM libre 7,970 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+build: code 0 — fin 12:20:22
+etat au depart de la porte: 12:20:22 | SECTEUR | RAM libre 7,848 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 31c8c3d code 0 duree 100 s — fin 12:22:02 — 12:22:03 | SECTEUR | RAM libre 7,949 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 06 — 08/12/2026 12:22:03 — cible 66e07f210a86dc6f1366c7102360de7a67bb9c00
+etat avant bascule: 12:22:04 | SECTEUR | RAM libre 7,944 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 66e07f210a86dc6f1366c7102360de7a67bb9c00
+build: code 0 — fin 12:22:27
+etat au depart de la porte: 12:22:27 | SECTEUR | RAM libre 7,857 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 66e07f2 code 0 duree 101 s — fin 12:24:09 — 12:24:09 | SECTEUR | RAM libre 7,920 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 07 — 08/12/2026 12:24:09 — cible 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+etat avant bascule: 12:24:09 | SECTEUR | RAM libre 7,921 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+build: code 0 — fin 12:24:33
+etat au depart de la porte: 12:24:33 | SECTEUR | RAM libre 7,853 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 31c8c3d code 0 duree 101 s — fin 12:26:14 — 12:26:14 | SECTEUR | RAM libre 7,928 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 08 — 08/12/2026 12:26:14 — cible 66e07f210a86dc6f1366c7102360de7a67bb9c00
+etat avant bascule: 12:26:15 | SECTEUR | RAM libre 7,927 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 66e07f210a86dc6f1366c7102360de7a67bb9c00
+build: code 0 — fin 12:26:38
+etat au depart de la porte: 12:26:38 | SECTEUR | RAM libre 7,833 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 66e07f2 code 0 duree 102 s — fin 12:28:20 — 12:28:20 | SECTEUR | RAM libre 7,912 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 09 — 08/12/2026 12:28:21 — cible 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+etat avant bascule: 12:28:21 | SECTEUR | RAM libre 7,908 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 31c8c3d08ef43e9d87716ecfb711e57960ec1800
+build: code 0 — fin 12:28:44
+etat au depart de la porte: 12:28:44 | SECTEUR | RAM libre 7,847 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 31c8c3d code 0 duree 100 s — fin 12:30:24 — 12:30:25 | SECTEUR | RAM libre 7,928 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+=== passe 10 — 08/12/2026 12:30:25 — cible 66e07f210a86dc6f1366c7102360de7a67bb9c00
+etat avant bascule: 12:30:25 | SECTEUR | RAM libre 7,931 Mo | chrome 0 | headless_shell 0 | node 0
+HEAD apres bascule: 66e07f210a86dc6f1366c7102360de7a67bb9c00
+build: code 0 — fin 12:30:49
+etat au depart de la porte: 12:30:49 | SECTEUR | RAM libre 7,811 Mo | chrome 0 | headless_shell 0 | node 0
+test: SHA 66e07f2 code 1 duree 101 s — fin 12:32:30 — 12:32:31 | SECTEUR | RAM libre 7,854 Mo | chrome 0 | headless_shell 0 | node 0
+arbre suivi apres: []
+retour: HEAD 66e07f210a86dc6f1366c7102360de7a67bb9c00 branche main build code 0 arbre suivi [] — 12:32:56 | SECTEUR | RAM libre 7,788 Mo | chrome 0 | headless_shell 0 | node 0
