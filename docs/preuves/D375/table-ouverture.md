@@ -136,3 +136,9 @@ docs/preuves/D375/outils/controle-fin-de-lot.sh
 ## C. Extensions
 
 *(aucune à l'ouverture)*
+
+**Extension 1** (08/12/2026, AVANT le commit des tests qui l'emploient) — `apps/api/test/int/log-capture.ts` : l'application dont le journal est capturé gagne une option `adminMfaEnforced` (le MÊME mécanisme que `createTestApp`, R-1 : le fournisseur `ADMIN_MFA_ENFORCEMENT` remplacé par son nom, jamais l'environnement). Sans option, le comportement est EXACTEMENT celui d'aujourd'hui (les cinq intégrations qui l'appellent ne sont pas modifiées). Raison : MD-14c mesure le journal RÉEL pendant un parcours d'inscription, qui exige le drapeau levé ; sans cette option la mesure ne verrait que des refus.
+
+```
+apps/api/test/int/log-capture.ts
+```
