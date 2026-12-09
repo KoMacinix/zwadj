@@ -93,6 +93,33 @@ describe("le client admin — la file des suppressions de compte (routes qui exi
   });
 });
 
+describe("Rang 79 (D377, MFA-5, U5-5) — le code de la MFA au corps d'`approve`", () => {
+  it("SANS code, le corps est CELUI D'AUJOURD'HUI ; avec un code, `{ mfaCode }` ; avec une note et un code, les deux", async () => {
+    const { request, appels } = double();
+    const client = createAdminClient(request);
+    await client.approveDeletion(ID);
+    await client.approveDeletion(ID, undefined, "123456");
+    await client.approveDeletion(ID, "Vérifié avec la personne", "AAAAA-BBBBB");
+    expect(appels).toEqual([
+      { path: `/admin/deletion-requests/${ID}/approve`, init: { method: "POST", body: {} } },
+      { path: `/admin/deletion-requests/${ID}/approve`, init: { method: "POST", body: { mfaCode: "123456" } } },
+      { path: `/admin/deletion-requests/${ID}/approve`, init: { method: "POST", body: { decisionNote: "Vérifié avec la personne", mfaCode: "AAAAA-BBBBB" } } }
+    ]);
+  });
+
+  it("⛔ le REJET ne porte JAMAIS de code : la SOURCE de `rejectDeletion` ne nomme pas `mfaCode`, et son corps ne change pas", async () => {
+    const src = readFileSync(join(__dirname, "admin-client.ts"), "utf8").replace(/
+/g, "
+");
+    const rejet = src.slice(src.indexOf("rejectDeletion: (requestId, decisionNote) =>"));
+    expect(rejet.length).toBeGreaterThan(50);
+    expect(rejet).not.toMatch(/mfaCode/);
+    const { request, appels } = double();
+    await createAdminClient(request).rejectDeletion(ID, "Commissions en cours");
+    expect(appels).toEqual([{ path: `/admin/deletion-requests/${ID}/reject`, init: { method: "POST", body: { decisionNote: "Commissions en cours" } } }]);
+  });
+});
+
 describe("MD-ADM-7 (R-1) — aucune méthode du client n'écrit un taux", () => {
   it("la SOURCE du client admin ne nomme ni `commission-rate`, ni `commissionRateBps`, ni `cashbackRateBps`", () => {
     const src = readFileSync(join(__dirname, "admin-client.ts"), "utf8")

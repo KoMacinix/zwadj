@@ -165,3 +165,32 @@ describe("Rang 78 — les textes de la MFA", () => {
     for (const [chemin, valeur] of toutes) expect(/copier|imprimer/i.test(valeur as string), chemin).toBe(false);
   });
 });
+
+describe("Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code", () => {
+  const D = ADMIN_TEXTS.deletions.approveDialog;
+
+  it("la boîte porte le libellé du champ, la phrase qui l'explique et le libellé de l'attente : des CHAÎNES non vides, françaises, pas des clés de catalogue", () => {
+    for (const [nom, texte] of Object.entries({ intro: D.code.intro, label: D.code.label, confirming: D.confirming })) {
+      expect(typeof texte, nom).toBe("string");
+      expect(texte.trim().length, nom).toBeGreaterThan(0);
+      expect(/^[a-z]+(\.[A-Za-z]+){1,}$/.test(texte), nom).toBe(false);
+      expect(texte.includes("{"), nom).toBe(false);
+    }
+  });
+
+  it("la phrase d'explication dit qu'un CODE est demandé, et qu'un code de secours convient ; elle n'interpole ni saisie ni secret", () => {
+    expect(D.code.intro).toMatch(/code/);
+    expect(D.code.intro).toMatch(/secours/);
+  });
+
+  it("le titre, la description de l'irréversible et le bouton de confirmation d'avant sont CONSERVÉS (D350)", () => {
+    expect(D.title).toBe("Approuver la suppression de ce compte ?");
+    expect(D.description(2)).toMatch(/IRRÉVERSIBLE/);
+    expect(D.confirm).toBe("Approuver la suppression");
+  });
+
+  it("D217 — l'attente, le refus d'un code et la limite de débit ont des textes DIFFÉRENTS (la boîte réutilise ceux de l'étape du code de MFA-4, jamais un texte de panne ni de session expirée)", () => {
+    const textes = [D.confirming, ADMIN_TEXTS.mfa.verify.refused, ADMIN_TEXTS.mfa.rateLimited, ADMIN_TEXTS.errors.rights, ADMIN_TEXTS.errors.unknownOutcome];
+    expect(new Set(textes).size).toBe(textes.length);
+  });
+});

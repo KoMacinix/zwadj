@@ -3,11 +3,13 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   challengePurpose,
+  decideStepUp,
   loginNeedsMfa,
   payMfaDummyCost,
   refreshMfaVerdict,
   verifyCodeWithClaim,
   verifyMfaChallenge,
+  type MfaStepUpPorts,
   type MfaVerifyPorts
 } from "./mfa-session";
 import type { AdminMfaStore, MfaReserveResult } from "./mfa-store.types";
@@ -180,5 +182,57 @@ describe("le verdict du renouvellement (MD-6, LA-3, LA-4)", () => {
 
   it("drapeau FERMÉ : un ADMIN sans preuve est accepté sans claim (rien ne change)", () => {
     expect(refreshMfaVerdict({ enforced: false, role: "ADMIN", mfaVerifiedAtMs: null, factor: null })).toEqual({ ok: true, claim: undefined });
+  });
+});
+
+// ── Rang 79 (D377, MFA-5) — l'ÉTAPE SUPPLÉMENTAIRE avant l'approbation irréversible d'une suppression de compte ───────────────────────────────────────────────────────────
+function portsStepUp(over: Partial<{ code: boolean }> = {}) {
+  const verifyCode = vi.fn(async (_userId: string, _code: string) => (over.code === false ? ({ ok: false } as const) : ({ ok: true, claim: { v: 3, at: INSCRIT } } as const)));
+  const payDummyCost = vi.fn((_code: string) => undefined);
+  return { verifyCode, payDummyCost } satisfies MfaStepUpPorts;
+}
+
+describe("l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2)", () => {
+  it("drapeau FERMÉ : aucun code demandé, aucun code LU, aucun vérificateur appelé, aucun calcul payé — avec ou sans code fourni", async () => {
+    for (const code of [undefined, "123456", "AAAAA-BBBBB", ""]) {
+      const p = portsStepUp();
+      expect(await decideStepUp(false, p, COMPTE, code), String(code)).toEqual({ ok: true, verified: false });
+      expect(p.verifyCode, String(code)).not.toHaveBeenCalled();
+      expect(p.payDummyCost, String(code)).not.toHaveBeenCalled();
+    }
+  });
+
+  it("⛔ drapeau LEVÉ, code ABSENT : refusé, AUCUN vérificateur appelé (un code absent n'est pas une tentative : la réservation n'a pas lieu), UN calcul factice payé", async () => {
+    const p = portsStepUp();
+    expect(await decideStepUp(true, p, COMPTE, undefined)).toEqual({ ok: false });
+    expect(p.verifyCode).not.toHaveBeenCalled();
+    expect(p.payDummyCost).toHaveBeenCalledTimes(1);
+  });
+
+  it("drapeau levé, code présent et JUSTE : accepté, `verified: true`, le vérificateur est appelé avec l'ADMIN et la saisie, tels quels ; ce niveau ne paie aucun calcul factice", async () => {
+    const p = portsStepUp();
+    expect(await decideStepUp(true, p, COMPTE, "123456")).toEqual({ ok: true, verified: true });
+    expect(p.verifyCode).toHaveBeenCalledTimes(1);
+    expect(p.verifyCode).toHaveBeenCalledWith(COMPTE, "123456");
+    expect(p.payDummyCost).not.toHaveBeenCalled();
+  });
+
+  it("⛔ drapeau levé, code présent et FAUX : refusé, rien n'est dit de la cause", async () => {
+    const p = portsStepUp({ code: false });
+    expect(await decideStepUp(true, p, COMPTE, "000000")).toEqual({ ok: false });
+    expect(p.verifyCode).toHaveBeenCalledTimes(1);
+  });
+
+  it("un code de SECOURS passe par le même vérificateur que le code de l'application (la saisie n'est pas interprétée ici)", async () => {
+    const p = portsStepUp();
+    expect(await decideStepUp(true, p, COMPTE, "AAAAA-BBBBB")).toEqual({ ok: true, verified: true });
+    expect(p.verifyCode).toHaveBeenCalledWith(COMPTE, "AAAAA-BBBBB");
+  });
+
+  it("le verdict est le MÊME objet de refus pour toutes les causes (code absent, faux), et ne se partage pas : muter l'un ne change pas l'autre", async () => {
+    const absent = await decideStepUp(true, portsStepUp(), COMPTE, undefined);
+    const faux = await decideStepUp(true, portsStepUp({ code: false }), COMPTE, "000000");
+    expect(JSON.stringify(absent)).toBe(JSON.stringify(faux));
+    expect(absent).not.toBe(faux);
   });
 });

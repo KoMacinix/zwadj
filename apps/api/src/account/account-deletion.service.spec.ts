@@ -8,10 +8,11 @@
 //  - l'adresse est capturée AVANT l'anonymisation, sinon l'e-mail de décision
 //    n'aurait plus de destinataire ;
 //  - un refus ne touche PAS le compte.
-import { BadRequestException, NotFoundException } from "@nestjs/common";
+import { BadRequestException, NotFoundException, UnauthorizedException } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
-import { UserRole } from "@zwadj/types";
+import { AuthErrorCode, UserRole, deletionApproveSchema, deletionDecisionSchema, mfaVerifySchema } from "@zwadj/types";
 import { deletionDecisionEntry } from "../common/admin-audit";
+import { mfaStepUpEntry } from "../mfa/mfa-audit";
 import { AccountDeletionService } from "./account-deletion.service";
 
 const USER_ID = "00000000-0000-7000-8000-000000000001";
@@ -27,7 +28,10 @@ const REQUEST_ROW = {
   decisionNote: null
 };
 
-function build(opts: { pro?: boolean; livingVenues?: string[]; status?: string } = {}) {
+/** Rang 79 (D377, MFA-5) — le résultat de l'étape supplémentaire, que le double du second facteur rend. Par défaut : le DRAPEAU FERMÉ (aucun code demandé, rien de vérifié) — les cas d'avant sont inchangés. */
+type StepUpOutcome = { ok: true; verified: boolean } | { ok: false };
+
+function build(opts: { pro?: boolean; livingVenues?: string[]; status?: string; stepUp?: StepUpOutcome } = {}) {
   const pending = {
     id: REQUEST_ID,
     userId: USER_ID,
@@ -77,15 +81,17 @@ function build(opts: { pro?: boolean; livingVenues?: string[]; status?: string }
     sendDeletionRejected: vi.fn().mockResolvedValue(undefined)
   };
   const logger = { setContext: vi.fn(), warn: vi.fn(), error: vi.fn(), info: vi.fn() };
+  const mfa = { stepUp: vi.fn(async (_userId: string, _code: string | undefined): Promise<StepUpOutcome> => opts.stepUp ?? { ok: true, verified: false }) };
 
   const service = new AccountDeletionService(
     prisma as never,
     account as never,
     tokens as never,
     emails as never,
-    logger as never
+    logger as never,
+    mfa as never
   );
-  return { service, prisma, emails };
+  return { service, prisma, emails, mfa };
 }
 
 describe("approve — anonymisation, JAMAIS de suppression", () => {
@@ -436,5 +442,97 @@ describe("R-2 (D350) — le statut se décide DANS la transaction, en check-and-
     await service.approve(REQUEST_ID, ADMIN_ID, undefined);
     expect(ordre(prisma.accountDeletionRequest.findUnique)).toBeLessThan(ordre(prisma.user.update));
     expect(emails.sendDeletionApproved).toHaveBeenCalledWith({ email: "pro@example.dz", role: "PRO", locale: "fr" }, 2);
+  });
+});
+
+// ── Rang 79 (D377, MFA-5) — LE CODE AVANT L'APPROBATION : aucune anonymisation sans un code vérifié dans la MÊME requête (R-2) ──────────────────────────────────────────────
+const CODE = "123456";
+
+describe("MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3)", () => {
+  it("⛔ un code REFUSÉ : 401 `MFA_INVALID`, `$transaction` n'est JAMAIS appelée, rien n'est écrit, aucun e-mail", async () => {
+    const { service, prisma, emails } = build({ stepUp: { ok: false } });
+    const erreur = await service.approve(REQUEST_ID, ADMIN_ID, undefined, CODE).catch((e: unknown) => e);
+    expect(erreur).toBeInstanceOf(UnauthorizedException);
+    expect((erreur as UnauthorizedException).getResponse()).toEqual({ code: AuthErrorCode.MFA_INVALID, message: "auth.errors.mfaInvalid" });
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+    expect(prisma.accountDeletionRequest.updateMany).not.toHaveBeenCalled();
+    expect(prisma.user.update).not.toHaveBeenCalled();
+    expect(prisma.auditLog.create).not.toHaveBeenCalled();
+    expect(emails.sendDeletionApproved).not.toHaveBeenCalled();
+  });
+
+  it("le vérificateur est appelé avec l'ADMIN qui agit (jamais le sujet de la demande) et avec le code reçu, TEL QUEL — et AVANT l'ouverture de la transaction", async () => {
+    const { service, prisma, mfa } = build({ stepUp: { ok: true, verified: true } });
+    await service.approve(REQUEST_ID, ADMIN_ID, undefined, CODE);
+    expect(mfa.stepUp).toHaveBeenCalledTimes(1);
+    expect(mfa.stepUp).toHaveBeenCalledWith(ADMIN_ID, CODE);
+    expect(mfa.stepUp.mock.calls[0]?.[0]).not.toBe(USER_ID);
+    expect(mfa.stepUp.mock.invocationCallOrder[0]!).toBeLessThan(prisma.$transaction.mock.invocationCallOrder[0]!);
+  });
+
+  it("⛔ un code VÉRIFIÉ : la ligne `mfa.stepup` s'écrit DANS la transaction, APRÈS la ligne d'approbation, avec l'ADMIN et la demande — jamais le code", async () => {
+    const { service, prisma } = build({ stepUp: { ok: true, verified: true } });
+    await service.approve(REQUEST_ID, ADMIN_ID, undefined, CODE);
+    const creations = prisma.auditLog.create.mock.calls.map((c) => c[0]);
+    expect(creations).toHaveLength(2);
+    expect(creations[0]).toEqual({ data: deletionDecisionEntry({ userId: ADMIN_ID, role: UserRole.ADMIN }, REQUEST_ID, "APPROVED", 2) });
+    expect(creations[1]).toEqual({ data: mfaStepUpEntry(ADMIN_ID, REQUEST_ID) });
+    expect(JSON.stringify(creations)).not.toContain(CODE);
+    const ordre = prisma.auditLog.create.mock.invocationCallOrder;
+    expect(ordre[1]!).toBeGreaterThan(ordre[0]!);
+    expect(ordre[1]!).toBeGreaterThan(prisma.$transaction.mock.invocationCallOrder[0]!);
+    expect(ordre[1]!).toBeGreaterThan(prisma.accountDeletionRequest.update.mock.invocationCallOrder[0]!);
+  });
+
+  it("DRAPEAU FERMÉ (rien de vérifié) : UNE seule ligne de journal, celle de l'approbation — aucune ligne `mfa.stepup`", async () => {
+    const { service, prisma } = build({ stepUp: { ok: true, verified: false } });
+    await service.approve(REQUEST_ID, ADMIN_ID, undefined);
+    expect(prisma.auditLog.create).toHaveBeenCalledTimes(1);
+    expect(prisma.auditLog.create.mock.calls[0]?.[0]).toEqual({ data: deletionDecisionEntry({ userId: ADMIN_ID, role: UserRole.ADMIN }, REQUEST_ID, "APPROVED", 2) });
+  });
+
+  it("⛔ un code vérifié mais une demande qui n'est PLUS en attente : 400, AUCUNE ligne `mfa.stepup`, aucune anonymisation (le code, lui, est déjà consommé — S5-9)", async () => {
+    const { service, prisma, mfa } = build({ status: "APPROVED", stepUp: { ok: true, verified: true } });
+    await expect(service.approve(REQUEST_ID, ADMIN_ID, undefined, CODE)).rejects.toBeInstanceOf(BadRequestException);
+    expect(mfa.stepUp).toHaveBeenCalledTimes(1);
+    expect(prisma.auditLog.create).not.toHaveBeenCalled();
+    expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+
+  it("le REJET ne demande jamais de code : le second facteur n'est pas appelé", async () => {
+    const { service, mfa } = build();
+    await service.reject(REQUEST_ID, ADMIN_ID, "Pas maintenant");
+    expect(mfa.stepUp).not.toHaveBeenCalled();
+  });
+});
+
+describe("MFA-5 — le corps d'`approve` (U5-4)", () => {
+  it("`{}` et `{ decisionNote }` restent valides (drapeau fermé : l'approbation est identique) ; `{ mfaCode }` et les deux ensemble aussi", () => {
+    expect(deletionApproveSchema.safeParse({}).success).toBe(true);
+    expect(deletionApproveSchema.safeParse({ decisionNote: "Vérifié" }).success).toBe(true);
+    expect(deletionApproveSchema.safeParse({ mfaCode: CODE }).success).toBe(true);
+    expect(deletionApproveSchema.safeParse({ decisionNote: "Vérifié", mfaCode: "AAAAA-BBBBB" }).success).toBe(true);
+  });
+
+  it("une clé inconnue, un code de mauvais type, vide ou trop long sont REFUSÉS ; le code est rendu tel quel (rogné aux bords, comme à la connexion)", () => {
+    expect(deletionApproveSchema.safeParse({ nimporte: 1 }).success).toBe(false);
+    expect(deletionApproveSchema.safeParse({ mfaCode: 123456 }).success).toBe(false);
+    expect(deletionApproveSchema.safeParse({ mfaCode: "" }).success).toBe(false);
+    expect(deletionApproveSchema.safeParse({ mfaCode: "x".repeat(40) }).success).toBe(false);
+    const lu = deletionApproveSchema.safeParse({ mfaCode: "  123456 " });
+    expect(lu.success && lu.data.mfaCode).toBe("123456");
+  });
+
+  it("la borne du code est celle du schéma de la CONNEXION (importée, jamais recopiée) : la longueur maximale acceptée par l'un l'est par l'autre, une de plus ne l'est par aucun", () => {
+    const limite = "x".repeat(32);
+    expect(mfaVerifySchema.shape.code.safeParse(limite).success).toBe(true);
+    expect(deletionApproveSchema.safeParse({ mfaCode: limite }).success).toBe(true);
+    expect(mfaVerifySchema.shape.code.safeParse(`${limite}x`).success).toBe(false);
+    expect(deletionApproveSchema.safeParse({ mfaCode: `${limite}x` }).success).toBe(false);
+  });
+
+  it("le schéma du REJET ne change pas : une clé `mfaCode` y reste refusée (S5-15)", () => {
+    expect(deletionDecisionSchema.safeParse({ decisionNote: "Pas maintenant", mfaCode: CODE }).success).toBe(false);
+    expect(deletionDecisionSchema.safeParse({ decisionNote: "Pas maintenant" }).success).toBe(true);
   });
 });

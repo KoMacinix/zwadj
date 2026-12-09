@@ -1,4 +1,4 @@
-import { validateEnv } from "./env";
+import { ADMIN_MFA_ENFORCEMENT_AVAILABLE, ADMIN_MFA_STEPUP_AVAILABLE, validateEnv } from "./env";
 
 const baseEnv = {
   DATABASE_URL: "postgresql://u:p@localhost:5432/db",
@@ -177,16 +177,10 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
       expect(validateEnv(prodEnv, plusTard).AUTH_COOKIE_SECURE).toBe(true);
     });
 
-    it("⛔ Rang 78 (D376, R-1, MF-19) — AUJOURD'HUI, même tout fourni ET le drapeau levé, la production REFUSE de démarrer : le refus nomme MFA-5 et D-7 (le code avant l'approbation irréversible n'existe pas encore)", () => {
-      let message = "";
-      try {
-        validateEnv(prodEnv);
-      } catch (e) {
-        message = (e as Error).message;
-      }
-      expect(message).toMatch(/MFA-5/);
-      expect(message).toMatch(/D-7/);
-      expect(message).toMatch(/ADMIN_MFA_STEPUP_AVAILABLE/);
+    it("⛔ Rang 79 (D377, R-5, U5-6) — MFA-5 existe : les DEUX constantes valent `true`, et la production démarre avec les valeurs par DÉFAUT du module (le monde d'après est arrivé)", () => {
+      expect(ADMIN_MFA_ENFORCEMENT_AVAILABLE).toBe(true);
+      expect(ADMIN_MFA_STEPUP_AVAILABLE).toBe(true);
+      expect(validateEnv(prodEnv).NODE_ENV).toBe("production");
     });
 
     it("⛔ Rang 78 (D376, R-1, MF-19) — LES DEUX BRAS : la production refuse tant que la seconde constante est fermée (même la première levée) ; elle démarre quand les deux sont levées ; le DÉVELOPPEMENT et le TEST ne l'exigent pas", () => {
@@ -198,7 +192,9 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
         }
       };
       expect(verdict(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: false })).toMatch(/^refusé : .*MFA-5/s);
-      expect(verdict(prodEnv, { mfaEnforcementAvailable: true })).toMatch(/^refusé : .*MFA-5/s);
+      expect(verdict(prodEnv, { mfaEnforcementAvailable: false, mfaStepupAvailable: true })).toMatch(/^refusé : .*ADMIN_MFA_ENFORCED/s);
+      // Rang 79 (D377) : l'option OMISE se lit sur la constante du module, désormais levée.
+      expect(verdict(prodEnv, { mfaEnforcementAvailable: true })).toBe("démarre : production");
       expect(verdict(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: true })).toBe("démarre : production");
       for (const env of ["development", "test"]) {
         expect(verdict({ ...baseEnv, NODE_ENV: env, ADMIN_MFA_ENFORCED: "true" }, { mfaEnforcementAvailable: true, mfaStepupAvailable: false }), env).toBe(`démarre : ${env}`);

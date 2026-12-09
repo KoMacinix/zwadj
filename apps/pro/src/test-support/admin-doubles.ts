@@ -79,7 +79,12 @@ export interface AdminServerDouble {
   calls: unknown[][];
 }
 
-export function makeAdminServerDouble(init: { venues?: FakeVenue[]; deletions?: AdminDeletionRequestDTO[] } = {}): AdminServerDouble {
+/** Rang 79 (D377, MFA-5) — `stepUp` : le serveur est DRAPEAU LEVÉ. Une approbation exige alors `mfaCode`, jugé À LA RÉPONSE (jamais avant, D331) : absent ou différent de `code`, c'est le 401 `MFA_INVALID` que l'API rend. Sans cette option, le drapeau est FERMÉ : aucun code n'est lu. */
+export interface StepUpInit {
+  code: string;
+}
+
+export function makeAdminServerDouble(init: { venues?: FakeVenue[]; deletions?: AdminDeletionRequestDTO[]; stepUp?: StepUpInit } = {}): AdminServerDouble {
   const state = { venues: [...(init.venues ?? [])], deletions: [...(init.deletions ?? [])] };
   const calls: unknown[][] = [];
   const failures = new Map<keyof AdminClient, Error>();
@@ -169,8 +174,10 @@ export function makeAdminServerDouble(init: { venues?: FakeVenue[]; deletions?: 
       await tick();
       return rows;
     }),
-    approveDeletion: vi.fn((requestId, decisionNote) =>
-      write("approveDeletion", [requestId, decisionNote], (): DeletionRequestDTO => {
+    approveDeletion: vi.fn((requestId, decisionNote, mfaCode) =>
+      // Le journal des appels garde la forme d'AVANT quand aucun code n'est fourni : un appel sans code est reconnaissable à l'arité de son enregistrement.
+      write("approveDeletion", mfaCode === undefined ? [requestId, decisionNote] : [requestId, decisionNote, mfaCode], (): DeletionRequestDTO => {
+        if (init.stepUp !== undefined && mfaCode !== init.stepUp.code) throw new ApiError(401, "MFA_INVALID", "auth.errors.mfaInvalid");
         const d = state.deletions.find((x) => x.id === requestId);
         if (!d) throw new ApiError(404, "DELETION_REQUEST_NOT_FOUND", "account.errors.deletionNotFound");
         if (d.status !== "PENDING") throw new ApiError(400, "DELETION_REQUEST_NOT_PENDING", "account.errors.deletionNotPending");

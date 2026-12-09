@@ -129,6 +129,27 @@ describe("createAuthClient — session & refresh", () => {
     expect(failing.calls.filter((c) => c.url.endsWith("/auth/me"))).toHaveLength(1); // pas de rejeu sans nouveau token
   });
 
+  it("⛔ Rang 79 (D377, MFA-5, LA-4, U5-5) — un 401 `MFA_INVALID` sur une route authentifiée n'est NI rafraîchi NI REJOUÉ : UN seul appel part, l'erreur remonte telle quelle (un rejeu compterait une tentative de plus sur le facteur)", async () => {
+    let approbations = 0;
+    const { impl, calls } = makeFetch({
+      "POST /auth/login": () => ({ status: 200, body: { accessToken: "jwt-1", user: USER } }),
+      "POST /admin/deletion-requests/x/approve": () => {
+        approbations += 1;
+        return { status: 401, body: businessError("MFA_INVALID", "auth.errors.mfaInvalid") };
+      },
+      "POST /auth/refresh": () => ({ status: 200, body: { accessToken: "jwt-2", user: USER } })
+    });
+    const client = createAuthClient(BASE, impl);
+    await client.login({ email: "aya@example.dz", password: "Motdepasse1" });
+    const err = (await client.authedRequest("/admin/deletion-requests/x/approve", { method: "POST", body: { mfaCode: "123456" } }).catch((e: unknown) => e)) as ApiError;
+    expect(err).toBeInstanceOf(ApiError);
+    expect(err.status).toBe(401);
+    expect(err.code).toBe("MFA_INVALID");
+    expect(approbations).toBe(1);
+    expect(calls.filter((c) => c.url.endsWith("/auth/refresh"))).toHaveLength(0);
+    expect(client.getAccessToken()).toBe("jwt-1");
+  });
+
   it("SINGLE-FLIGHT : trois requêtes expirées en parallèle = UN SEUL POST /auth/refresh", async () => {
     const meAttemptsByToken: Record<string, number> = {};
     let refreshCount = 0;
