@@ -1,0 +1,59 @@
+D376 — contrôle de fin de lot · 09/12/2026 06:06:57 · HEAD a352eb1e0eaab2c06d1e7a6f26ecb78886d831a2
+== les commits du lot (--first-parent, du plus ancien au plus récent) : 16
+  47f2708 docs(rang-78): D376 - la table d'ouverture, seule (MFA-4 : les ecrans de la MFA d'un administrateur)
+  1378e18 docs(rang-78): D376 - la consigne en piece, la regle des portes, la lecture adverse, les modes de defaillance (avant tout .md d'autorite)
+  224f795 test(rang-78): D376 - les tests de MFA-4 (env : la seconde constante ; le contexte ; le flux ; les quatre ecrans ; la page de connexion ; le
+  4cca80d test(rang-78): D376 - env.spec : les verdicts s'ecrivent en assertion (valeur lue ou message de refus), pas en exception ; corrige apres la 
+  c7c5e32 docs(rang-78): D376 - extension 1 de la table : la premiere passe de la famille api (un verdict rouge par exception, corrige)
+  e506df2 docs(rang-78): D376 - les pieces des rouges contre 52a9c7f (api : 3 AssertionError ; pro : 29 en echec par absence), l'audit de secrets (a) 
+  5843954 feat(rang-78): D376 - MFA-4 : l'etape MFA d'un administrateur (le code, l'inscription, les dix codes de secours), rendue par la page de conn
+  9b3aed1 test(rang-78): D376 - l'e2e joue le chemin LEVE : l'API tourne drapeau leve, l'assistant d'administrateur partage (inscription par les route
+  9e4bd4a test(rang-78): D376 - deux gardes muettes trouvees par la decouverte de la campagne (C-2, E-5 : un second envoi pendant l'attente), les deux
+  bd75374 test(rang-78): D376 - neutralize-r78.py : 89 cibles, 89 mordues, toutes lues en AssertionError (L-4 retiree, mutation equivalente)
+  56f77a0 test(rang-78): D376 - accessTokenOf d'un administrateur emploie un code de secours garde avant le TOTP : r50 M-2 depassait ses 90 s (un pas 
+  419ca47 docs(rang-78): D376 - extension 2 de la table d'ouverture : les pieces des portes et des campagnes rejouees apres le correctif du harnais, l
+  9b8be3b docs(rang-78): D376 - les pieces d'apres le code : les six portes (premiere passe, defaut r50 M-2, passe complete apres correctif, seconde p
+  4a066a9 docs(rang-78): D376 - arbitrage de Ko (adoption de la consigne du relecteur et de sa reponse), premiere ecriture d'autorite, seule
+  e578b60 docs(rang-78): D376 - extension 3 de la table : le script du controle de fin de lot
+  a352eb1 docs(rang-78): D376 - les ecritures de cloture : etat, section, registre, table recopiee, invariant MFA-4 et annotations dans AGENTS.md, ent
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de 47f2708 : docs/preuves/D376/table-ouverture.md (attendu docs/preuves/D376/table-ouverture.md)
+== 2. tout fichier du diff est déclaré par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non déclarés sur 73 examinés : 0 (attendu 0)
+== 3. l'ordre
+  ✓ lecture adverse (1378e18) avant le premier .md d'autorité (4a066a9) : oui (attendu oui)
+  ✓ consigne versée (1378e18) avant le premier .md d'autorité : oui (attendu oui)
+  ✓ modes de défaillance (1378e18) avant les rouges (e506df2), R-2 : oui (attendu oui)
+  ✓ règle des portes (1378e18) avant la première pièce de mesure (e506df2) : oui (attendu oui)
+  ✓ les tests (224f795) commités avant leurs rouges : oui (attendu oui)
+  ✓ le commit des tests ne porte aucun fichier de production : 0 (attendu 0)
+  ✓ les pièces des rouges (e506df2) AVANT le premier code (5843954), D334 : oui (attendu oui)
+  ✓ la première écriture d'autorité est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 78 (lignes ajoutées qui ouvrent le bloc) : 1 (attendu 1)
+  ✓ calibration, bras négatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ l'audit (a) (e506df2) commité avec ou avant les pièces des rouges : oui (attendu oui)
+  ✓ l'audit (b) (9b8be3b) commité avec ou avant les pièces d'après le code (9b8be3b) : oui (attendu oui)
+  ✓ le harnais (bd75374) commité avant sa campagne (9b8be3b) : oui (attendu oui)
+  ✓ le commit du harnais est SEUL : neutralisation/neutralize-r78.py (attendu neutralisation/neutralize-r78.py)
+  ✓ commits d'extension de la table : 3 (attendu 3)
+  ✓ l'extension e578b60 est SEULE : docs/preuves/D376/table-ouverture.md (attendu docs/preuves/D376/table-ouverture.md)
+  ✓ l'extension 419ca47 est SEULE : docs/preuves/D376/table-ouverture.md (attendu docs/preuves/D376/table-ouverture.md)
+  ✓ l'extension c7c5e32 est SEULE : docs/preuves/D376/table-ouverture.md (attendu docs/preuves/D376/table-ouverture.md)
+  ✓ l'extension 1 (c7c5e32) avant la première passe de la famille api (e506df2) : oui (attendu oui)
+  ✓ l'extension 2 (419ca47) avant les pièces des portes rouges (9b8be3b) : oui (attendu oui)
+  ✓ l'extension 3 (e578b60) avant ce script (a352eb1) : oui (attendu oui)
+== 4. le périmètre (R-5, 1 a)
+  ✓ fichiers de apps/api/prisma/ (aucune migration, aucun schéma) : 0 (attendu 0)
+  ✓ fichiers d'apps/client (R-5) : 0 (attendu 0)
+  ✓ fichiers de packages/ (aucun contrat neuf, aucun catalogue) : 0 (attendu 0)
+  ✓ fichiers de apps/api/test/ (les intégrations existantes sont NON modifiées, R-4) : 0 (attendu 0)
+  ✓ le périmètre d'apps/api : apps/api/src/config/env.spec.ts apps/api/src/config/env.ts (attendu apps/api/src/config/env.spec.ts apps/api/src/config/env.ts)
+  ✓ la constante vaut true (MFA-4) : 1 (attendu 1)
+  ✓ la seconde constante vaut false (R-1) : 1 (attendu 1)
+  ✓ specs e2e touchées : les quatre existantes déclarées et la neuve : 0 (attendu 0)
+== 5. la copie de la table dans ZWADJ_CONTINUITE.md
+  ✓ copie identique à la table : True (18652 caractères comparés)
+== 6. D334 point 5 : chaque pièce de rouge porte l'empreinte sha256 des fichiers de test joués
+  ✓ la lecture des rouges nomme des empreintes sha256 : oui (attendu oui)
+== bilan
+  conditions manquées : 0 (attendu 0)
