@@ -1,0 +1,81 @@
+calibration du lecteur (dix bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « expect non web-first » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect avec message » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect en diff » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+docs/preuves/D377/rouges/avant-api.txt — 359 lignes parcourues, 15 échec(s) lu(s)
+  résumé de l'outil : Test Files  3 failed (3)
+  résumé de l'outil : Tests  15 failed | 95 passed (110)
+  [AssertionError] src/account/account-deletion.service.spec.ts > MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code REFUSÉ : 401 `MFA_INVALID`, `$transaction`
+  [AssertionError] src/account/account-deletion.service.spec.ts > MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > le vérificateur est appelé avec l'ADMIN qui agit (ja
+  [AssertionError] src/account/account-deletion.service.spec.ts > MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code VÉRIFIÉ : la ligne `mfa.stepup` s'écrit DA
+  [AssertionError] src/account/account-deletion.service.spec.ts > MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code vérifié mais une demande qui n'est PLUS en
+  [autre : TypeError: Cannot read properties of undefined (reading 'saf] src/account/account-deletion.service.spec.ts > MFA-5 — le corps d'`approve` (U5-4) > `{}` et `{ decisionNote }` restent valides (drapeau fermé : l'approbation est identiq
+  [autre : TypeError: Cannot read properties of undefined (reading 'saf] src/account/account-deletion.service.spec.ts > MFA-5 — le corps d'`approve` (U5-4) > une clé inconnue, un code de mauvais type, vide ou trop long sont REFUSÉS ; le code e
+  [autre : TypeError: Cannot read properties of undefined (reading 'saf] src/account/account-deletion.service.spec.ts > MFA-5 — le corps d'`approve` (U5-4) > la borne du code est celle du schéma de la CONNEXION (importée, jamais recopiée) : la
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 
+  [autre : TypeError: (0 , decideStepUp) is not a function] src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > drapeau FERMÉ : aucun code demandé, aucun code LU, aucun vérificateur appelé, aucun
+  [autre : TypeError: (0 , decideStepUp) is not a function] src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > ⛔ drapeau LEVÉ, code ABSENT : refusé, AUCUN vérificateur appelé (un code absent n'e
+  [autre : TypeError: (0 , decideStepUp) is not a function] src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > drapeau levé, code présent et JUSTE : accepté, `verified: true`, le vérificateur es
+  [autre : TypeError: (0 , decideStepUp) is not a function] src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > ⛔ drapeau levé, code présent et FAUX : refusé, rien n'est dit de la cause
+  [autre : TypeError: (0 , decideStepUp) is not a function] src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > un code de SECOURS passe par le même vérificateur que le code de l'application (la 
+  [autre : TypeError: (0 , decideStepUp) is not a function] src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > le verdict est le MÊME objet de refus pour toutes les causes (code absent, faux), e
+  ventilation : {'AssertionError': 6, "autre : TypeError: Cannot read properties of undefined (reading 'saf": 3, 'autre : TypeError: (0 , decideStepUp) is not a function': 6}
+
+docs/preuves/D377/rouges/avant-client.txt — 86 lignes parcourues, 1 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed | 1 passed (2)
+  résumé de l'outil : Tests  1 failed | 36 passed (37)
+  [AssertionError] src/admin-client.test.ts > Rang 79 (D377, MFA-5, U5-5) — le code de la MFA au corps d'`approve` > SANS code, le corps est CELUI D'AUJOURD'HUI ; avec un code, `{ mfaCode }
+  ventilation : {'AssertionError': 1}
+
+docs/preuves/D377/rouges/avant-pro.txt — 1112 lignes parcourues, 12 échec(s) lu(s)
+  résumé de l'outil : Test Files  4 failed (4)
+  résumé de l'outil : Tests  10 failed | 38 passed (48)
+  [collecte (fichier tombé)] src/admin/approve-deletion-dialog.test.tsx [ src/admin/approve-deletion-dialog.test.tsx ]
+  [collecte (fichier tombé)] src/admin/stepup-errors.test.ts [ src/admin/stepup-errors.test.ts ]
+  [autre : TypeError: Cannot read properties of undefined (reading 'int] src/admin/admin-texts.test.ts > Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code > la boîte porte le libellé du champ, la phrase qui l'explique e
+  [autre : TypeError: Cannot read properties of undefined (reading 'int] src/admin/admin-texts.test.ts > Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code > la phrase d'explication dit qu'un CODE est demandé, et qu'un c
+  [autre : TypeError: Cannot read properties of undefined (reading 'lab] src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; UN appel SAN
+  [autre : TypeError: Cannot read properties of undefined (reading 'lab] src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > ⛔ DRAPEAU LEVÉ : le premier envoi part SANS code ; le 401 `MFA_INVALID` fai
+  [autre : TypeError: Cannot read properties of undefined (reading 'lab] src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > avec le BON code : le second envoi porte le code ; à la réponse seulement «
+  [autre : TypeError: Cannot read properties of undefined (reading 'lab] src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > ⛔ un code FAUX : « code refusé » (les 30 secondes) DANS la boîte, qui reste
+  [autre : TypeError: Cannot read properties of undefined (reading 'lab] src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > une limite de DÉBIT (429) : SON texte dans la boîte, qui reste ouverte — ja
+  [autre : TypeError: Cannot read properties of undefined (reading 'lab] src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > ⛔ une demande qui n'est PLUS en attente (400 DELETION_REQUEST_NOT_PENDING) 
+  [autre : TypeError: Cannot read properties of undefined (reading 'lab] src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > une PANNE pendant l'approbation avec un code : « le résultat est inconnu »,
+  [autre : TypeError: Cannot read properties of undefined (reading 'lab] src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > E5-9 — ANNULER après l'apparition du champ : rien n'est appelé de plus, la 
+  ventilation : {'collecte (fichier tombé)': 2, "autre : TypeError: Cannot read properties of undefined (reading 'int": 2, "autre : TypeError: Cannot read properties of undefined (reading 'lab": 8}
+
+docs/preuves/D377/rouges/avant-int.txt — 411 lignes parcourues, 21 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  21 failed | 3 passed (24)
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > ⛔ une session ouverte et 
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > une note de décision SANS
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > le bras de contrôle : un 
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-2 — un code faux n'approuve pas > 401 MFA_INVALID ; rien d'écrit dans l'approbation ; le compteur du facteur gagne UN et la lig
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-3 — un code rejoué > le code du pas qui vient d'ouvrir la session (S-467) est refusé ; celui d'un pas strictement postérieur pa
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-4 — le code d'un autre compte > le code VALIDE d'un administrateur B, présenté avec le jeton de A : 401 ; le pas de B n'a pas b
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-5 — un code de secours est accepté et consommé UNE fois > accepté (200, `mfa.backup_used`), refusé la seconde fois, un code inc
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-6 — un facteur en pause ou verrouillé refuse même le BON code > cinq codes faux posent la pause : le bon code est refusé, rien 
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-6 — un facteur en pause ou verrouillé refuse même le BON code > un facteur VERROUILLÉ refuse le bon code
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-7 — le facteur remis à zéro, ou réinscrit, entre la connexion et l'approbation > le jeton porte la claim de l'ANCIEN facteur : 
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-8 — deux approbations CONCURRENTES de la même demande, deux codes valides > entrelacement forcé : UNE gagne (200), l'autre est 
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande 
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande 
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande 
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-10 — un administrateur rétrogradé entre la vérification et l'approbation (D370) : la FENÊTRE est MESURÉE > ⚠ FENÊTRE OUVERTE (m
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-11 — drapeau FERMÉ : l'approbation est identique à aujourd'hui > un code FOURNI est IGNORÉ : aucune réservation, aucun compteur
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-12 — aucune trace du code (journal réel, réponses, lignes d'audit) > ⛔ ni le code TOTP, ni le code de secours, ni leur haché, n
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-13 — `mfa.stepup` s'écrit DANS la transaction d'approbation > un déclencheur d'insertion refuse la ligne `mfa.stepup` : l'appro
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-13 — `mfa.stepup` s'écrit DANS la transaction d'approbation > un déclencheur DIFFÉRÉ (refus au COMMIT) : même résultat — une li
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-14 — un refus de code et un refus d'approbation ne se confondent pas > le 401 de l'approbation a le MÊME corps que celui de `/a
+  [AssertionError] test/int/admin-mfa-stepup.int-spec.ts > S5-16 — un administrateur qui approuve SA PROPRE demande (mesuré) > le code est vérifié avant, l'effacement du facteur et l'anonym
+  ventilation : {'AssertionError': 21}

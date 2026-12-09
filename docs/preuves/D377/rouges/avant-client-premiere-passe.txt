@@ -1,0 +1,54 @@
+# D360 — pièce « D377 rouges client » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 4 occurrence(s) remplacée(s) sur 54 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 3443 octets, sha256 13c72f72e14f3be50718d2b092388f31de467c1746f151ab5f661db92524627d.
+⛔ PIÈCE MASQUÉE — D377 rouges client. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 2692 octets, sha256 fef6e4da285793f1c70cdd61320cacb1a89524e05f30ac0452479b52466359f2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 8f5f620cb77b514c303c7ade9f6c90aafb256d862295e61085b9845e746d2c2d ; 0 remplacement(s)
+# D377 — avant — famille « client » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api-client exec vitest run src/admin-client.test.ts src/auth-client.test.ts
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   225e924c7c5f2bbd90d8a9ede392cedf3eca4d99748c217e35c1e7d350eb4a65  packages/api-client/src/admin-client.test.ts
+#   b8770e848484704d4a250472b83eea31fc95c762fea2331da545ca084aae24d8  packages/api-client/src/auth-client.test.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-client
+
+ ✓ src/auth-client.test.ts (26 tests) 105ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  26 passed (26)
+   Start at  09:22:54
+   Duration  667ms (transform 95ms, setup 0ms, collect 100ms, tests 105ms, environment 0ms, prepare 348ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\packages\api-client:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/admin-client.test.ts src/auth-client.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin-client.test.ts [ src/admin-client.test.ts ]
+Error: Transform failed with 1 error:
+C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-client/src/admin-client.test.ts:111:82: ERROR: Unterminated regular expression
+  Plugin: vite:esbuild
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-client/src/admin-client.test.ts:111:82
+  
+  Unterminated regular expression
+  109|  
+  110|    it("⛔ le REJET ne porte JAMAIS de code : la SOURCE de `rejectDeletion` ne nomme pas `mfaCode`, et son corps ne change pas", async () => {
+  111|      const src = readFileSync(join(__dirname, "admin-client.ts"), "utf8").replace(/
+     |                                                                                    ^
+  112|  /g, "
+  113|  ");
+  
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:1467:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:736:50
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:603:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:658:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:581:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

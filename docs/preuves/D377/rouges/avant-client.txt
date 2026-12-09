@@ -1,0 +1,86 @@
+# D360 — pièce « D377 rouges client (apres correction) » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 86 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 5734 octets, sha256 78b5c2dd67af12424a3fade9c76c73a0115bf24ead204cdc6026795f9fa73ebb.
+⛔ PIÈCE MASQUÉE — D377 rouges client (apres correction). La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 4964 octets, sha256 47c753dbdfe11f844946ebe82a2d87bfa7c5761621069ead84c6b0c2cf6258e0. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 ea2031c42b0bec23321d660607ec9324b8e01c28be4d5142e9c55591b412d9fc ; 2 remplacement(s)
+# D377 — avant2 — famille « client » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api-client exec vitest run src/admin-client.test.ts src/auth-client.test.ts
+# code de sortie : 1 ; durée : 2 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   55eaf35e10b0398cf35a764406a3843b8e4c74716a8dfcdf0560d8cb00b8b67e  packages/api-client/src/admin-client.test.ts
+#   b8770e848484704d4a250472b83eea31fc95c762fea2331da545ca084aae24d8  packages/api-client/src/auth-client.test.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-client
+
+ ❯ src/admin-client.test.ts (11 tests | 1 failed) 20ms
+   ✓ le client admin — la file et le détail des salles > `listPendingVenues` LIT `/admin/venues/pending-publication`, avec la page et la taille en querystring 3ms
+   ✓ le client admin — la file et le détail des salles > `listPendingVenues` sans argument : aucune clé inventée dans la querystring (le serveur applique ses défauts) 0ms
+   ✓ le client admin — la file et le détail des salles > `getVenue` LIT `/admin/venues/:id`, l'identifiant encodé 1ms
+   ✓ le client admin — la file et le détail des salles > `getVenue` encode un identifiant qui contiendrait un `/` : il ne sort pas de son segment 0ms
+   ✓ le client admin — publier et rejeter > `publishVenue` POSTE `/admin/venues/:id/publish`, corps vide 0ms
+   ✓ le client admin — publier et rejeter > `rejectVenue` POSTE `/admin/venues/:id/reject` avec le motif, tel quel (le rognage est celui du serveur) 0ms
+   ✓ le client admin — la file des suppressions de compte (routes qui existaient, sans client) > `listDeletionRequests` LIT `/admin/deletion-requests` avec le statut demandé, et SANS statut laisse le défaut du serveur (PENDING) 0ms
+   ✓ le client admin — la file des suppressions de compte (routes qui existaient, sans client) > `approveDeletion` et `rejectDeletion` POSTENT `/admin/deletion-requests/:id/approve|reject` avec la note quand elle existe 0ms
+   × Rang 79 (D377, MFA-5, U5-5) — le code de la MFA au corps d'`approve` > SANS code, le corps est CELUI D'AUJOURD'HUI ; avec un code, `{ mfaCode }` ; avec une note et un code, les deux 10ms
+     → expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) }, { …(2) } ]
+   ✓ Rang 79 (D377, MFA-5, U5-5) — le code de la MFA au corps d'`approve` > ⛔ le REJET ne porte JAMAIS de code : la SOURCE de `rejectDeletion` ne nomme pas `mfaCode`, et son corps ne change pas 1ms
+   ✓ MD-ADM-7 (R-1) — aucune méthode du client n'écrit un taux > la SOURCE du client admin ne nomme ni `commission-rate`, ni `commissionRateBps`, ni `cashbackRateBps` 1ms
+ ✓ src/auth-client.test.ts (26 tests) 112ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 36 passed (37)
+   Start at  09:24:48
+   Duration  839ms (transform 120ms, setup 0ms, collect 184ms, tests 131ms, environment 0ms, prepare 433ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\packages\api-client:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/admin-client.test.ts src/auth-client.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin-client.test.ts > Rang 79 (D377, MFA-5, U5-5) — le code de la MFA au corps d'`approve` > SANS code, le corps est CELUI D'AUJOURD'HUI ; avec un code, `{ mfaCode }` ; avec une note et un code, les deux
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) }, { …(2) } ]
+
+- Expected
++ Received
+
+@@ -6,22 +6,19 @@
+      },
+      "path": "/admin/deletion-requests/11111111-1111-4111-8111-111111111111/approve",
+    },
+    {
+      "init": {
+-       "body": {
+-         "mfaCode": "‹totp masqué›",
+-       },
++       "body": {},
+        "method": "POST",
+      },
+      "path": "/admin/deletion-requests/11111111-1111-4111-8111-111111111111/approve",
+    },
+    {
+      "init": {
+        "body": {
+          "decisionNote": "Vérifié avec la personne",
+-         "mfaCode": "‹code masqué›",
+        },
+        "method": "POST",
+      },
+      "path": "/admin/deletion-requests/11111111-1111-4111-8111-111111111111/approve",
+    },
+
+ ❯ src/admin-client.test.ts:103:20
+    101|     await client.approveDeletion(ID, undefined, "123456");
+    102|     await client.approveDeletion(ID, "Vérifié avec la personne", "AAAA…
+    103|     expect(appels).toEqual([
+       |                    ^
+    104|       { path: `/admin/deletion-requests/${ID}/approve`, init: { method…
+    105|       { path: `/admin/deletion-requests/${ID}/approve`, init: { method…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

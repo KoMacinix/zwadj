@@ -1,0 +1,359 @@
+# D360 — pièce « D377 rouges api » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 359 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 37927 octets, sha256 a71ec94e1a4c5d1c3125fc82ccc68184558d8b617b368d3b2112fd86ac7baf94.
+⛔ PIÈCE MASQUÉE — D377 rouges api. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 37178 octets, sha256 bf0b9037174bcf2c4c6f8c7c5df594d8876134e812847445bacda299a1c2cfc8. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 8d1d885b043a183e1c28662f806fef5dfd5f8ff4dab76625889454becae19ca2 ; 4 remplacement(s)
+# D377 — avant — famille « api » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run src/mfa/mfa-session.spec.ts src/account/account-deletion.service.spec.ts src/config/env.spec.ts
+# code de sortie : 1 ; durée : 3 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   bbc811a2032c743a2013121227a4338f05109fdc655142568296df1b64d611d6  apps/api/src/account/account-deletion.service.spec.ts
+#   81c8c932f9ee52d6a97c0ca4d6bb9ac85ea55fe9ab6c668fe052dfa64416768a  apps/api/src/config/env.spec.ts
+#   5f963acb946516e351ca38c3a65437c2d52a81ec2b0580dfbcbccaf8d160eef5  apps/api/src/mfa/mfa-session.spec.ts
+#   5f04c686e587a6b53cf2776aacc19ae1d86fb017668fc13027ffd04bea38b500  apps/api/vitest.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+ ❯ src/config/env.spec.ts (41 tests | 2 failed) 36ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > accepte une config minimale et applique les défauts auth 4ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse un JWT_ACCESS_SECRET trop court (< 32) en nommant la variable 2ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse un JWT_ACCESS_TTL mal formé 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > refuse l'absence totale de JWT_ACCESS_SECRET (l'API ne boote pas sans) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > ⛔ MP-12 — ABSENT, même hors production : le boot est REFUSÉ en nommant la variable (aucun défaut : un secret par défaut serait le même chez tous) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > ⛔ trop COURT (31 caractères) : refusé en nommant la variable ; la borne réelle — 32 caractères — est ACCEPTÉE (D55 : la borne se dérive du cas réel) 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > la valeur fournie est celle que la config rend (rien ne la transforme, rien ne la remplace par un défaut) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > STAFF_PIN_HMAC_SECRET (L36-3b : le secret HORS base du HMAC du PIN) > le message du refus ne recopie PAS la valeur fournie (un secret trop court qu'on a tapé ne se retrouve pas dans un journal de démarrage) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ ABSENTE, même hors production : le boot est REFUSÉ en nommant la variable 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — 31 et 33 octets, une chaîne qui n'est pas du base64 canonique : refusés ; 32 octets : acceptés, et la config rend la valeur telle quelle 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > MFA_ENCRYPTION_KEY (MFA-1 : la clé maîtresse HORS base du coffre et des hachés de la MFA) > ⛔ LA-4 — le message du refus ne recopie PAS la valeur fournie 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ABSENT ⇒ fermé ; seule la chaîne exacte « true » l'ouvrirait 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'est pas utilisable : le drapeau ne peut pas mentir (le bras FERMÉ de la constante, passé en paramètre) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ Rang 78 (D376, MF-20) — MFA-4 a rendu l'imposition utilisable : SANS paramètre (les constantes réelles), « true » est ADMIS en développement et en test, et rendu vrai ; absent ou « false », fermé 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > quand l'imposition EXISTERA (paramètre de test), « true » est accepté et rendu vrai 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > parse CORS_ORIGINS en liste et AUTH_COOKIE_SECURE en booléen 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > boote quand les quatre sont fournies (et l'imposition de la MFA existe) 0ms
+   × validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 79 (D377, R-5, U5-6) — MFA-5 existe : les DEUX constantes valent `true`, et la production démarre avec les valeurs par DÉFAUT du module (le monde d'après est arrivé) 9ms
+     → expected false to be true // Object.is equality
+   × validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 78 (D376, R-1, MF-19) — LES DEUX BRAS : la production refuse tant que la seconde constante est fermée (même la première levée) ; elle démarre quand les deux sont levées ; le DÉVELOPPEMENT et le TEST ne l'exigent pas 4ms
+     → expected 'refusé : La production ne démarre pas…' to be 'démarre : production' // Object.is equality
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, S-418) — en production, ADMIN_MFA_ENFORCED est EXPLICITE et doit valoir « true » : absent ou « false », le boot est refusé 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 74 (D372, R-1) — MFA_ENCRYPTION_KEY est EXPLICITE en production, nommée par la LISTE des variables explicites 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans CLIENT_URL en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans PRO_URL en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans AUTH_COOKIE_SECURE en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse de booter sans GOOGLE_CLIENT_ID en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > refuse une valeur vide (une chaîne vide n'est pas « définie ») 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > liste TOUTES les manquantes d'un coup (pas une découverte au compte-gouttes) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > hors prod, les défauts dev restent intacts (aucune friction ajoutée) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > GOOGLE_CLIENT_ID hors prod : ABSENTE = toléré (undefined), l'API boote — /auth/google répondra 503 (Lot 8) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ MP-12 — STAFF_PIN_HMAC_SECRET est EXPLICITE en production : l'oublier fait REFUSER le boot par la LISTE des variables explicites (pas seulement par le schéma), en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > JWT_ACCESS_SECRET : comportement inchangé (déjà requis partout, jamais de défaut) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⚠ PAYMENTS_ENABLED est EXPLICITE en production : l'oublier fait REFUSER le boot 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ ABSENT ⇒ ÉTEINT. Le seul défaut acceptable sur le chemin de l'argent 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ la chaîne "false" vaut FAUX — `Boolean("false")` vaut vrai 1ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > PAYMENTS_ENABLED (E3a) > ⚠ une valeur INATTENDUE n'allume pas — « oui », « yes », « on » restent éteints 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ drapeau ALLUMÉ sans clé ⇒ le boot ÉCHOUE, en nommant la variable 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ drapeau ALLUMÉ sans URL ⇒ le boot ÉCHOUE aussi 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > drapeau ÉTEINT ⇒ ni l'une ni l'autre n'est exigée (poste de dev inchangé) 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > ⚠ le contrôle NE DÉPEND PAS de NODE_ENV : une recette allumée sans clé est aussi cassée 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > refuse une URL Chargily qui n'en est pas une 0ms
+   ✓ validateEnv (schéma Zod des variables d'environnement) > Chargily : la clé et l'URL sont exigées DÈS QUE le drapeau est allumé > délai d'attente : défaut appliqué, bornes tenues 1ms
+ ❯ src/mfa/mfa-session.spec.ts (27 tests | 6 failed) 25ms
+   ✓ le défi au login (MD-A, MD-A2, MD-B) > drapeau levé : un ADMIN doit passer par un défi ; un CLIENT et un PRO jamais 1ms
+   ✓ le défi au login (MD-A, MD-A2, MD-B) > drapeau fermé : PERSONNE ne voit de défi, pas même un ADMIN 0ms
+   ✓ le défi au login (MD-A, MD-A2, MD-B) > la finalité : VERIFY si le compte a un facteur, ENROLL sinon 0ms
+   ✓ la vérification d'un défi (MD-10, MD-11, MD-F, MD-G) > le cas nominal : le défi, le compte, le code — la session est due, avec la claim de la vérification 3ms
+   ✓ la vérification d'un défi (MD-10, MD-11, MD-F, MD-G) > un défi inconnu, expiré, consommé ou épuisé (la réservation ne rend rien) : refusé, le calcul factice PAYÉ, aucune vérification 1ms
+   ✓ la vérification d'un défi (MD-10, MD-11, MD-F, MD-G) > un défi d'INSCRIPTION présenté à la vérification : refusé (MFA-3 seul le consomme) 1ms
+   ✓ la vérification d'un défi (MD-10, MD-11, MD-F, MD-G) > le compte relu n'est plus un ADMIN actif (rétrogradé, suspendu, disparu) : refusé, le calcul factice payé 1ms
+   ✓ la vérification d'un défi (MD-10, MD-11, MD-F, MD-G) > un code faux : refusé, sans calcul factice (la vérification a payé le calcul réel) 0ms
+   ✓ la vérification d'un défi (MD-10, MD-11, MD-F, MD-G) > drapeau FERMÉ : refusé sans même réserver le défi (aucun défi ne peut exister), le calcul factice payé 0ms
+   ✓ la vérification d'un défi (MD-10, MD-11, MD-F, MD-G) > MD-11 : EXACTEMENT un calcul (réel OU factice) est payé par issue 1ms
+   ✓ la claim vient de la RÉSERVATION qui a vérifié le code (LA-1, LA-1 b) > le bon code : la claim est la version ET la date d'inscription LUES à la réservation 2ms
+   ✓ la claim vient de la RÉSERVATION qui a vérifié le code (LA-1, LA-1 b) > un code faux : refusé, aucune claim 1ms
+   ✓ la claim vient de la RÉSERVATION qui a vérifié le code (LA-1, LA-1 b) > une réservation REFUSÉE (pause, verrou, aucun facteur) : refusé, et le calcul factice PAYÉ (aucun calcul réel n'a eu lieu) 1ms
+   ✓ la claim vient de la RÉSERVATION qui a vérifié le code (LA-1, LA-1 b) > une réservation ACCEPTÉE ne paie pas de calcul factice (le calcul réel est payé) 1ms
+   ✓ le calcul factice > il calcule (un TOTP de la fenêtre et un haché de code de secours) sans lever, quelle que soit la saisie 1ms
+   ✓ le verdict du renouvellement (MD-6, LA-3, LA-4) > drapeau levé, un ADMIN dont la ligne porte une preuve POSTÉRIEURE à son facteur : accepté, avec la claim du facteur courant 0ms
+   ✓ le verdict du renouvellement (MD-6, LA-3, LA-4) > drapeau levé, un ADMIN dont la ligne n'a AUCUNE preuve (promu, ou d'avant la levée) : refusé 0ms
+   ✓ le verdict du renouvellement (MD-6, LA-3, LA-4) > drapeau levé, un ADMIN sans facteur (remis à zéro) : refusé, même avec une preuve 0ms
+   ✓ le verdict du renouvellement (MD-6, LA-3, LA-4) > drapeau levé, une preuve ANTÉRIEURE à l'inscription du facteur courant (MD-6 e) : refusé 0ms
+   ✓ le verdict du renouvellement (MD-6, LA-3, LA-4) > un CLIENT ou un PRO : accepté sans claim, quel que soit le drapeau 1ms
+   ✓ le verdict du renouvellement (MD-6, LA-3, LA-4) > drapeau FERMÉ : un ADMIN sans preuve est accepté sans claim (rien ne change) 0ms
+   × l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > drapeau FERMÉ : aucun code demandé, aucun code LU, aucun vérificateur appelé, aucun calcul payé — avec ou sans code fourni 6ms
+     → (0 , decideStepUp) is not a function
+   × l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > ⛔ drapeau LEVÉ, code ABSENT : refusé, AUCUN vérificateur appelé (un code absent n'est pas une tentative : la réservation n'a pas lieu), UN calcul factice payé 1ms
+     → (0 , decideStepUp) is not a function
+   × l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > drapeau levé, code présent et JUSTE : accepté, `verified: true`, le vérificateur est appelé avec l'ADMIN et la saisie, tels quels ; ce niveau ne paie aucun calcul factice 2ms
+     → (0 , decideStepUp) is not a function
+   × l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > ⛔ drapeau levé, code présent et FAUX : refusé, rien n'est dit de la cause 0ms
+     → (0 , decideStepUp) is not a function
+   × l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > un code de SECOURS passe par le même vérificateur que le code de l'application (la saisie n'est pas interprétée ici) 0ms
+     → (0 , decideStepUp) is not a function
+   × l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > le verdict est le MÊME objet de refus pour toutes les causes (code absent, faux), et ne se partage pas : muter l'un ne change pas l'autre 0ms
+     → (0 , decideStepUp) is not a function
+ ❯ src/account/account-deletion.service.spec.ts (42 tests | 7 failed) 44ms
+   ✓ approve — anonymisation, JAMAIS de suppression > aucun `delete` n'est appelé sur QUOI QUE CE SOIT 4ms
+   ✓ approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : les CINQ tables de la MFA du compte sont effacées, filtrées sur CE compte, dans la transaction, APRÈS l'anonymisation et AVANT la ligne de journal 2ms
+   ✓ approve — anonymisation, JAMAIS de suppression > Rang 74 (limite 12) : un REFUS n'efface aucune ligne de MFA 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > seules les salles VIVANTES sont archivées, et la trace les recense EXACTEMENT 2ms
+   ✓ approve — anonymisation, JAMAIS de suppression > pro sans salle vivante : aucune écriture d'archive (pas de ligne vide) 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > compte CLIENT (pas de ProProfile) : l'étape salles et l'étape profil pro sont sautées 0ms
+   ✓ approve — anonymisation, JAMAIS de suppression > googleSub remis à null, e-mail non routable, PII effacée 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > sessions révoquées ET liens encore vivants invalidés (reset, vérification, changement d'e-mail) 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > businessName CONSERVÉ, coordonnées effacées 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > l'e-mail de décision part à l'adresse CAPTURÉE, avec le nombre de salles archivées 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > emailHash = SHA-256 de l'adresse RÉELLEMENT détruite 1ms
+   ✓ approve — anonymisation, JAMAIS de suppression > un e-mail qui échoue ne fait PAS échouer la décision (déjà commitée) 1ms
+   ✓ transitions > demande déjà décidée : 400 DELETION_REQUEST_NOT_PENDING, aucune écriture 1ms
+   ✓ transitions > id inconnu : 404 DELETION_REQUEST_NOT_FOUND 0ms
+   ✓ transitions > reject : AUCUN effet sur le compte, qui reste ACTIVE — et l'utilisateur est notifié 1ms
+   ✓ transitions > cancel sans demande en attente : 404 (check-and-set, 0 ligne touchée) 0ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : UNE ligne `account_deletion.approve`, dans la transaction, APRÈS la clôture de la demande, avec le nombre de salles archivées 1ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : AUCUNE donnée personnelle ni note de décision dans la ligne (ni l'adresse e-mail, ni l'identifiant du compte) 0ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > approve : un compte sans salle vivante écrit `archivedVenues: 0` (le nombre est celui de ce qui a été archivé) 0ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > MD-ADM-6 — approve : un journal qui échoue fait ÉCHOUER la décision ; l'e-mail de décision ne part PAS (il part après le commit) 1ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > reject : UNE ligne `account_deletion.reject`, dans une TRANSACTION (il n'en avait aucune), APRÈS l'écriture de la décision 0ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > MD-ADM-6 — reject : un journal qui échoue fait ÉCHOUER le refus ; l'utilisateur n'est PAS notifié d'une décision qui n'a pas eu lieu 1ms
+   ✓ journal des décisions admin (R-5, MD-ADM-6) > une demande déjà décidée n'écrit AUCUNE ligne de journal (400 avant toute écriture) 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > approve : AUCUNE lecture de la demande avant l'ouverture de la transaction (la lecture d'avant décidait, D117 / D121) 0ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > reject : AUCUNE lecture de la demande avant l'ouverture de la transaction 0ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > approve : le PREMIER geste de la transaction est le check-and-set — `updateMany` conditionné à PENDING, avant toute salle archivée, toute anonymisation, toute révocation 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > reject : le PREMIER geste de la transaction est le check-and-set — `updateMany` conditionné à PENDING, avant la décision écrite et la ligne de journal 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 parce que l'utilisateur a ANNULÉ entre-temps : 400 DELETION_REQUEST_NOT_PENDING — aucune salle archivée, aucun compte anonymisé, aucune ligne de journal, aucun e-mail 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 parce qu'une AUTRE décision est passée avant (rejet, approbation) : 400 pour approve ET pour reject — rien n'est écrit, personne n'est notifié 2ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 sur un id inconnu : 404 DELETION_REQUEST_NOT_FOUND, pour approve et pour reject 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > compte 0 sur une demande que la relecture dit ENCORE en attente : une erreur d'ÉTAT IMPOSSIBLE, jamais un succès silencieux 1ms
+   ✓ R-2 (D350) — le statut se décide DANS la transaction, en check-and-set > l'e-mail de décision n'est lu qu'à l'INTÉRIEUR de la transaction, AVANT l'anonymisation : l'adresse capturée est celle de la ligne lue après le check-and-set 0ms
+   × MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code REFUSÉ : 401 `MFA_INVALID`, `$transaction` n'est JAMAIS appelée, rien n'est écrit, aucun e-mail 9ms
+     → expected { …(6) } to be an instance of UnauthorizedException
+   × MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > le vérificateur est appelé avec l'ADMIN qui agit (jamais le sujet de la demande) et avec le code reçu, TEL QUEL — et AVANT l'ouverture de la transaction 1ms
+     → expected "spy" to be called 1 times, but got 0 times
+   × MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code VÉRIFIÉ : la ligne `mfa.stepup` s'écrit DANS la transaction, APRÈS la ligne d'approbation, avec l'ADMIN et la demande — jamais le code 2ms
+     → expected [ { data: { …(7) } } ] to have a length of 2 but got 1
+   ✓ MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > DRAPEAU FERMÉ (rien de vérifié) : UNE seule ligne de journal, celle de l'approbation — aucune ligne `mfa.stepup` 1ms
+   × MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code vérifié mais une demande qui n'est PLUS en attente : 400, AUCUNE ligne `mfa.stepup`, aucune anonymisation (le code, lui, est déjà consommé — S5-9) 1ms
+     → expected "spy" to be called 1 times, but got 0 times
+   ✓ MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > le REJET ne demande jamais de code : le second facteur n'est pas appelé 0ms
+   × MFA-5 — le corps d'`approve` (U5-4) > `{}` et `{ decisionNote }` restent valides (drapeau fermé : l'approbation est identique) ; `{ mfaCode }` et les deux ensemble aussi 0ms
+     → Cannot read properties of undefined (reading 'safeParse')
+   × MFA-5 — le corps d'`approve` (U5-4) > une clé inconnue, un code de mauvais type, vide ou trop long sont REFUSÉS ; le code est rendu tel quel (rogné aux bords, comme à la connexion) 0ms
+     → Cannot read properties of undefined (reading 'safeParse')
+   × MFA-5 — le corps d'`approve` (U5-4) > la borne du code est celle du schéma de la CONNEXION (importée, jamais recopiée) : la longueur maximale acceptée par l'un l'est par l'autre, une de plus ne l'est par aucun 1ms
+     → Cannot read properties of undefined (reading 'safeParse')
+   ✓ MFA-5 — le corps d'`approve` (U5-4) > le schéma du REJET ne change pas : une clé `mfaCode` y reste refusée (S5-15) 1ms
+
+ Test Files  3 failed (3)
+      Tests  15 failed | 95 passed (110)
+   Start at  09:22:52
+   Duration  1.86s (transform 506ms, setup 0ms, collect 1.49s, tests 105ms, environment 1ms, prepare 688ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/mfa/mfa-session.spec.ts src/account/account-deletion.service.spec.ts src/config/env.spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code REFUSÉ : 401 `MFA_INVALID`, `$transaction` n'est JAMAIS appelée, rien n'est écrit, aucun e-mail
+AssertionError: expected { …(6) } to be an instance of UnauthorizedException
+ ❯ src/account/account-deletion.service.spec.ts:455:20
+    453|     const { service, prisma, emails } = build({ stepUp: { ok: false } …
+    454|     const erreur = await service.approve(REQUEST_ID, ADMIN_ID, undefin…
+    455|     expect(erreur).toBeInstanceOf(UnauthorizedException);
+       |                    ^
+    456|     expect((erreur as UnauthorizedException).getResponse()).toEqual({ …
+    457|     expect(prisma.$transaction).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > le vérificateur est appelé avec l'ADMIN qui agit (jamais le sujet de la demande) et avec le code reçu, TEL QUEL — et AVANT l'ouverture de la transaction
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/account/account-deletion.service.spec.ts:467:24
+    465|     const { service, prisma, mfa } = build({ stepUp: { ok: true, verif…
+    466|     await service.approve(REQUEST_ID, ADMIN_ID, undefined, CODE);
+    467|     expect(mfa.stepUp).toHaveBeenCalledTimes(1);
+       |                        ^
+    468|     expect(mfa.stepUp).toHaveBeenCalledWith(ADMIN_ID, CODE);
+    469|     expect(mfa.stepUp.mock.calls[0]?.[0]).not.toBe(USER_ID);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code VÉRIFIÉ : la ligne `mfa.stepup` s'écrit DANS la transaction, APRÈS la ligne d'approbation, avec l'ADMIN et la demande — jamais le code
+AssertionError: expected [ { data: { …(7) } } ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/account/account-deletion.service.spec.ts:477:23
+    475|     await service.approve(REQUEST_ID, ADMIN_ID, undefined, CODE);
+    476|     const creations = prisma.auditLog.create.mock.calls.map((c) => c[0…
+    477|     expect(creations).toHaveLength(2);
+       |                       ^
+    478|     expect(creations[0]).toEqual({ data: deletionDecisionEntry({ userI…
+    479|     expect(creations[1]).toEqual({ data: mfaStepUpEntry(ADMIN_ID, REQU…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > MFA-5 — le service vérifie AVANT d'ouvrir la transaction (R-2, U5-3) > ⛔ un code vérifié mais une demande qui n'est PLUS en attente : 400, AUCUNE ligne `mfa.stepup`, aucune anonymisation (le code, lui, est déjà consommé — S5-9)
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/account/account-deletion.service.spec.ts:497:24
+    495|     const { service, prisma, mfa } = build({ status: "APPROVED", stepU…
+    496|     await expect(service.approve(REQUEST_ID, ADMIN_ID, undefined, CODE…
+    497|     expect(mfa.stepUp).toHaveBeenCalledTimes(1);
+       |                        ^
+    498|     expect(prisma.auditLog.create).not.toHaveBeenCalled();
+    499|     expect(prisma.user.update).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > MFA-5 — le corps d'`approve` (U5-4) > `{}` et `{ decisionNote }` restent valides (drapeau fermé : l'approbation est identique) ; `{ mfaCode }` et les deux ensemble aussi
+TypeError: Cannot read properties of undefined (reading 'safeParse')
+ ❯ src/account/account-deletion.service.spec.ts:511:34
+    509| describe("MFA-5 — le corps d'`approve` (U5-4)", () => {
+    510|   it("`{}` et `{ decisionNote }` restent valides (drapeau fermé : l'ap…
+    511|     expect(deletionApproveSchema.safeParse({}).success).toBe(true);
+       |                                  ^
+    512|     expect(deletionApproveSchema.safeParse({ decisionNote: "Vérifié" }…
+    513|     expect(deletionApproveSchema.safeParse({ mfaCode: CODE }).success)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > MFA-5 — le corps d'`approve` (U5-4) > une clé inconnue, un code de mauvais type, vide ou trop long sont REFUSÉS ; le code est rendu tel quel (rogné aux bords, comme à la connexion)
+TypeError: Cannot read properties of undefined (reading 'safeParse')
+ ❯ src/account/account-deletion.service.spec.ts:518:34
+    516| 
+    517|   it("une clé inconnue, un code de mauvais type, vide ou trop long son…
+    518|     expect(deletionApproveSchema.safeParse({ nimporte: 1 }).success).t…
+       |                                  ^
+    519|     expect(deletionApproveSchema.safeParse({ mfaCode: ‹totp masqué› }).succes…
+    520|     expect(deletionApproveSchema.safeParse({ mfaCode: "" }).success).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/account/account-deletion.service.spec.ts > MFA-5 — le corps d'`approve` (U5-4) > la borne du code est celle du schéma de la CONNEXION (importée, jamais recopiée) : la longueur maximale acceptée par l'un l'est par l'autre, une de plus ne l'est par aucun
+TypeError: Cannot read properties of undefined (reading 'safeParse')
+ ❯ src/account/account-deletion.service.spec.ts:529:34
+    527|     const limite = "x".repeat(32);
+    528|     expect(mfaVerifySchema.shape.code.safeParse(limite).success).toBe(…
+    529|     expect(deletionApproveSchema.safeParse({ mfaCode: limite }).succes…
+       |                                  ^
+    530|     expect(mfaVerifySchema.shape.code.safeParse(`${limite}x`).success)…
+    531|     expect(deletionApproveSchema.safeParse({ mfaCode: `${limite}x` }).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 79 (D377, R-5, U5-6) — MFA-5 existe : les DEUX constantes valent `true`, et la production démarre avec les valeurs par DÉFAUT du module (le monde d'après est arrivé)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/config/env.spec.ts:182:42
+    180|     it("⛔ Rang 79 (D377, R-5, U5-6) — MFA-5 existe : les DEUX constant…
+    181|       expect(ADMIN_MFA_ENFORCEMENT_AVAILABLE).toBe(true);
+    182|       expect(ADMIN_MFA_STEPUP_AVAILABLE).toBe(true);
+       |                                          ^
+    183|       expect(validateEnv(prodEnv).NODE_ENV).toBe("production");
+    184|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 78 (D376, R-1, MF-19) — LES DEUX BRAS : la production refuse tant que la seconde constante est fermée (même la première levée) ; elle démarre quand les deux sont levées ; le DÉVELOPPEMENT et le TEST ne l'exigent pas
+AssertionError: expected 'refusé : La production ne démarre pas…' to be 'démarre : production' // Object.is equality
+
+Expected: "démarre : production"
+Received: "refusé : La production ne démarre pas : MFA-5 (le code de la MFA demandé juste avant l'approbation d'une suppression de compte) n'existe pas encore — ADMIN_MFA_STEPUP_AVAILABLE vaut false. La MFA bloque tout déploiement (D-7)."
+
+ ❯ src/config/env.spec.ts:197:67
+    195|       expect(verdict(prodEnv, { mfaEnforcementAvailable: false, mfaSte…
+    196|       // Rang 79 (D377) : l'option OMISE se lit sur la constante du mo…
+    197|       expect(verdict(prodEnv, { mfaEnforcementAvailable: true })).toBe…
+       |                                                                   ^
+    198|       expect(verdict(prodEnv, { mfaEnforcementAvailable: true, mfaStep…
+    199|       for (const env of ["development", "test"]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > drapeau FERMÉ : aucun code demandé, aucun code LU, aucun vérificateur appelé, aucun calcul payé — avec ou sans code fourni
+TypeError: (0 , decideStepUp) is not a function
+ ❯ src/mfa/mfa-session.spec.ts:199:20
+    197|     for (const code of [undefined, "123456", "‹code masqué›", ""]) {
+    198|       const p = portsStepUp();
+    199|       expect(await decideStepUp(false, p, COMPTE, code), String(code))…
+       |                    ^
+    200|       expect(p.verifyCode, String(code)).not.toHaveBeenCalled();
+    201|       expect(p.payDummyCost, String(code)).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > ⛔ drapeau LEVÉ, code ABSENT : refusé, AUCUN vérificateur appelé (un code absent n'est pas une tentative : la réservation n'a pas lieu), UN calcul factice payé
+TypeError: (0 , decideStepUp) is not a function
+ ❯ src/mfa/mfa-session.spec.ts:207:18
+    205|   it("⛔ drapeau LEVÉ, code ABSENT : refusé, AUCUN vérificateur appelé …
+    206|     const p = portsStepUp();
+    207|     expect(await decideStepUp(true, p, COMPTE, undefined)).toEqual({ o…
+       |                  ^
+    208|     expect(p.verifyCode).not.toHaveBeenCalled();
+    209|     expect(p.payDummyCost).toHaveBeenCalledTimes(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > drapeau levé, code présent et JUSTE : accepté, `verified: true`, le vérificateur est appelé avec l'ADMIN et la saisie, tels quels ; ce niveau ne paie aucun calcul factice
+TypeError: (0 , decideStepUp) is not a function
+ ❯ src/mfa/mfa-session.spec.ts:214:18
+    212|   it("drapeau levé, code présent et JUSTE : accepté, `verified: true`,…
+    213|     const p = portsStepUp();
+    214|     expect(await decideStepUp(true, p, COMPTE, "123456")).toEqual({ ok…
+       |                  ^
+    215|     expect(p.verifyCode).toHaveBeenCalledTimes(1);
+    216|     expect(p.verifyCode).toHaveBeenCalledWith(COMPTE, "123456");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > ⛔ drapeau levé, code présent et FAUX : refusé, rien n'est dit de la cause
+TypeError: (0 , decideStepUp) is not a function
+ ❯ src/mfa/mfa-session.spec.ts:222:18
+    220|   it("⛔ drapeau levé, code présent et FAUX : refusé, rien n'est dit de…
+    221|     const p = portsStepUp({ code: false });
+    222|     expect(await decideStepUp(true, p, COMPTE, "000000")).toEqual({ ok…
+       |                  ^
+    223|     expect(p.verifyCode).toHaveBeenCalledTimes(1);
+    224|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > un code de SECOURS passe par le même vérificateur que le code de l'application (la saisie n'est pas interprétée ici)
+TypeError: (0 , decideStepUp) is not a function
+ ❯ src/mfa/mfa-session.spec.ts:228:18
+    226|   it("un code de SECOURS passe par le même vérificateur que le code de…
+    227|     const p = portsStepUp();
+    228|     expect(await decideStepUp(true, p, COMPTE, "‹code masqué›")).toEqual…
+       |                  ^
+    229|     expect(p.verifyCode).toHaveBeenCalledWith(COMPTE, "‹code masqué›");
+    230|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/mfa/mfa-session.spec.ts > l'étape supplémentaire (MD-8, S5-1, S5-11, U5-1, U5-2) > le verdict est le MÊME objet de refus pour toutes les causes (code absent, faux), et ne se partage pas : muter l'un ne change pas l'autre
+TypeError: (0 , decideStepUp) is not a function
+ ❯ src/mfa/mfa-session.spec.ts:233:26
+    231| 
+    232|   it("le verdict est le MÊME objet de refus pour toutes les causes (co…
+    233|     const absent = await decideStepUp(true, portsStepUp(), COMPTE, und…
+       |                          ^
+    234|     const faux = await decideStepUp(true, portsStepUp({ code: false })…
+    235|     expect(JSON.stringify(absent)).toBe(JSON.stringify(faux));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+

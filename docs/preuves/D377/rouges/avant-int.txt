@@ -1,0 +1,411 @@
+# D360 — pièce « D377 rouges int » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 2 occurrence(s) remplacée(s) sur 411 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 32617 octets, sha256 3b858044be5fb9ecff191126905aa3655180b0cbcdc0dc80b85fc4b2f9da24f6.
+⛔ PIÈCE MASQUÉE — D377 rouges int. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 31868 octets, sha256 43cd83ad64aad7d6f1820aaf36364fac9aec1b9b564930e6a887aedf1362256e. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 c5d733c78dede5e9ad292214e54857581df033296602275a26c48ec2d550bc9d ; 0 remplacement(s)
+# D377 — avant — famille « int » — 1 commande(s)
+# commande : pnpm --filter @zwadj/api exec vitest run -c vitest.config.int.ts test/int/admin-mfa-stepup.int-spec.ts
+# code de sortie : 1 ; durée : 34 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   b4444c05ea63db0a51d9e5291d7ea32da0718b3d74d25f1931d114483c88db8d  apps/api/test/int/admin-mfa-stepup.int-spec.ts
+#   552f77880945e83d0c08c185c676593926893e608cd2fb4bc06b27af2112c461  apps/api/test/int/helpers.ts
+#   300143b819f4a7e193c7889d92dbca0904a027af75a658127204bd40ac199771  apps/api/test/int/log-capture.ts
+#   ad1b3d4429cfa1b78b6ab72bbf7909a2de027736eea9564598e99906cd445114  apps/api/test/int/row-lock.ts
+#   183a0541df9de8e9bb7df80d1d5d7f96d4db57cefc60069c112a2734304f188e  apps/api/vitest.config.int.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api
+
+MESURE auto-approbation : statut 400 ; compte ACTIVE ; facteurs restants 1 ; lignes mfa.stepup 0
+ ❯ test/int/admin-mfa-stepup.int-spec.ts (24 tests | 21 failed) 28922ms
+   × S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > ⛔ une session ouverte et AUCUN code : 401 MFA_INVALID ; la demande reste en attente, le compte ACTIF avec son e-mail et ses sessions, aucune ligne, aucun e-mail 526ms
+     → {"id":"01a25b2f-e949-7262-aec4-f3c4344b3c39","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T14:23:16.296Z","decidedAt":"2026-12-09T14:23:16.313Z","decisionNote":null}: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > une note de décision SANS code est refusée de même ; un code absent n'est PAS une tentative : le compteur du facteur n'a pas bougé, aucune ligne `mfa.verify_failed` 341ms
+     → expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > le bras de contrôle : un code JUSTE (le pas suivant) approuve — 200, le compte est ANONYMISÉ, UNE ligne d'approbation, UNE ligne `mfa.stepup`, un e-mail 304ms
+     → {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b2f-ec00-796a-9940-7f7d710420fc/approve","timestamp":"2026-12-09T14:23:16.998Z"}: expected 400 to be 200 // Object.is equality
+   × S5-2 — un code faux n'approuve pas > 401 MFA_INVALID ; rien d'écrit dans l'approbation ; le compteur du facteur gagne UN et la ligne `mfa.verify_failed` est écrite 303ms
+     → {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b2f-ed2e-7df7-9a90-117728e1e658/approve","timestamp":"2026-12-09T14:23:17.301Z"}: expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × S5-3 — un code rejoué > le code du pas qui vient d'ouvrir la session (S-467) est refusé ; celui d'un pas strictement postérieur passe ; puis il ne sert pas deux fois 441ms
+     → expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × S5-4 — le code d'un autre compte > le code VALIDE d'un administrateur B, présenté avec le jeton de A : 401 ; le pas de B n'a pas bougé ; la vérification porte sur l'ADMIN du jeton, pas sur celui d'un autre 434ms
+     → {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b2f-f099-7af5-9076-e6d5a737c7bc/approve","timestamp":"2026-12-09T14:23:18.175Z"}: expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × S5-5 — un code de secours est accepté et consommé UNE fois > accepté (200, `mfa.backup_used`), refusé la seconde fois, un code inconnu refusé 416ms
+     → expected 400 to be 200 // Object.is equality
+   × S5-6 — un facteur en pause ou verrouillé refuse même le BON code > cinq codes faux posent la pause : le bon code est refusé, rien d'écrit ; la pause se lit à la base 305ms
+     → expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × S5-6 — un facteur en pause ou verrouillé refuse même le BON code > un facteur VERROUILLÉ refuse le bon code 300ms
+     → expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   × S5-7 — le facteur remis à zéro, ou réinscrit, entre la connexion et l'approbation > le jeton porte la claim de l'ANCIEN facteur : 403 (la garde de D374) AVANT toute vérification, rien d'écrit ; une session rouverte avec le NOUVEAU facteur approuve 407ms
+     → {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b2f-f5c1-712d-9258-08142290fb2e/approve","timestamp":"2026-12-09T14:23:19.606Z"}: expected 400 to be 200 // Object.is equality
+   × S5-8 — deux approbations CONCURRENTES de la même demande, deux codes valides > entrelacement forcé : UNE gagne (200), l'autre est refusée (400 NOT_PENDING) ; UNE anonymisation, UNE ligne d'approbation, UNE ligne `mfa.stepup`, un e-mail ; le code du PERDANT est consommé (écrit, S5-9) 10300ms
+     → requêtes bloquées sur le verrou de la ligne (attendu au moins 2): expected 0 to be greater than or equal to 2
+   × S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande APPROVED : 400 NOT_PENDING, le compte reste tel qu'il est, le pas est inscrit 324ms
+     → expected undefined to be 'DELETION_REQUEST_NOT_PENDING' // Object.is equality
+   × S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande REJECTED : 400 NOT_PENDING, le compte reste tel qu'il est, le pas est inscrit 308ms
+     → expected undefined to be 'DELETION_REQUEST_NOT_PENDING' // Object.is equality
+   × S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande CANCELLED : 400 NOT_PENDING, le compte reste tel qu'il est, le pas est inscrit 293ms
+     → expected undefined to be 'DELETION_REQUEST_NOT_PENDING' // Object.is equality
+   × S5-10 — un administrateur rétrogradé entre la vérification et l'approbation (D370) : la FENÊTRE est MESURÉE > ⚠ FENÊTRE OUVERTE (mesurée, D370 : pas de lot) — rétrogradé APRÈS la garde, avant la transaction, l'approbation se TERMINE ; rétrogradé AVANT la garde, 403 10585ms
+     → requêtes bloquées sur le verrou de la ligne (attendu au moins 1): expected 0 to be greater than or equal to 1
+   ✓ S5-11 — drapeau FERMÉ : l'approbation est identique à aujourd'hui > sans code : 200, le compte est anonymisé, AUCUNE ligne `mfa.stepup`  389ms
+   × S5-11 — drapeau FERMÉ : l'approbation est identique à aujourd'hui > un code FOURNI est IGNORÉ : aucune réservation, aucun compteur, aucune ligne `mfa.verify_failed`, aucune ligne `mfa.stepup` 280ms
+     → {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b30-4dfd-756a-b39f-22b667dde0f6/approve","timestamp":"2026-12-09T14:23:42.085Z"}: expected 400 to be 200 // Object.is equality
+   × S5-12 — aucune trace du code (journal réel, réponses, lignes d'audit) > ⛔ ni le code TOTP, ni le code de secours, ni leur haché, ni un code de mauvais type ne sont dans la sortie réelle de l'application, dans une réponse d'erreur ou une ligne `audit_logs` 629ms
+     → expected [ 400, 400, 400, 400, 400 ] to deeply equal [ 401, 200, 200, 400, 400 ]
+   × S5-13 — `mfa.stepup` s'écrit DANS la transaction d'approbation > un déclencheur d'insertion refuse la ligne `mfa.stepup` : l'approbation ENTIÈRE est annulée (500, compte non anonymisé, demande en attente, aucune ligne d'approbation) 313ms
+     → expected 400 to be 500 // Object.is equality
+   × S5-13 — `mfa.stepup` s'écrit DANS la transaction d'approbation > un déclencheur DIFFÉRÉ (refus au COMMIT) : même résultat — une ligne écrite hors de la transaction y survivrait 296ms
+     → expected 400 to be 500 // Object.is equality
+   × S5-14 — un refus de code et un refus d'approbation ne se confondent pas > le 401 de l'approbation a le MÊME corps que celui de `/auth/mfa/verify` ; le 400 d'une demande décidée garde le sien ; aucun code d'erreur neuf 306ms
+     → expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+   ✓ S5-15 — le rejet et la liste ne demandent AUCUN code > rejeter sans code : 200 ; une clé `mfaCode` au corps d'un rejet : 400 (schéma strict) ; la liste lit sans code  333ms
+   ✓ S5-15 — le rejet et la liste ne demandent AUCUN code > le corps d'`approve` : une clé inconnue est refusée (400) ; un code de mauvais type, trop long ou vide aussi — rien n'est écrit, aucune tentative comptée 299ms
+   × S5-16 — un administrateur qui approuve SA PROPRE demande (mesuré) > le code est vérifié avant, l'effacement du facteur et l'anonymisation ont lieu dans la transaction, la ligne `mfa.stepup` est écrite ; rien ne reste incohérent 173ms
+     → {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b30-575c-71a6-8bb8-e7a782e8dbf7/approve","timestamp":"2026-12-09T14:23:44.480Z"}: expected 400 to be 200 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  21 failed | 3 passed (24)
+   Start at  09:23:11
+   Duration  33.21s (transform 1.12s, setup 34ms, collect 3.20s, tests 28.92s, environment 0ms, prepare 99ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run -c vitest.config.int.ts test/int/admin-mfa-stepup.int-spec.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > ⛔ une session ouverte et AUCUN code : 401 MFA_INVALID ; la demande reste en attente, le compte ACTIF avec son e-mail et ses sessions, aucune ligne, aucun e-mail
+AssertionError: {"id":"01a25b2f-e949-7262-aec4-f3c4344b3c39","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T14:23:16.296Z","decidedAt":"2026-12-09T14:23:16.313Z","decisionNote":null}: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":200}"
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:182:52
+    180|     expect(await etat(d)).toEqual(INTACT);
+    181|     const res = await approuver(a.token, d.requestId, {});
+    182|     expect(contrat(res), JSON.stringify(res.body)).toBe(MFA_INVALID);
+       |                                                    ^
+    183|     expect(await etat(d)).toEqual(INTACT);
+    184|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > une note de décision SANS code est refusée de même ; un code absent n'est PAS une tentative : le compteur du facteur n'a pas bougé, aucune ligne `mfa.verify_failed`
+AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":200}"
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:190:106
+    188|     const d = await demande();
+    189|     const avant = await facteur(a.id);
+    190|     expect(contrat(await approuver(a.token, d.requestId, { decisionNot…
+       |                                                                                                          ^
+    191|     expect(contrat(await approuver(a.token, d.requestId, {}))).toBe(MF…
+    192|     expect(await facteur(a.id)).toEqual(avant);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-1 / R-3 — sans code, drapeau levé : un refus, et RIEN n'est écrit (la session volée sans téléphone) > le bras de contrôle : un code JUSTE (le pas suivant) approuve — 200, le compte est ANONYMISÉ, UNE ligne d'approbation, UNE ligne `mfa.stepup`, un e-mail
+AssertionError: {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b2f-ec00-796a-9940-7f7d710420fc/approve","timestamp":"2026-12-09T14:23:16.998Z"}: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:201:50
+    199|     const d = await demande();
+    200|     const res = await approuver(a.token, d.requestId, { mfaCode: await…
+    201|     expect(res.status, JSON.stringify(res.body)).toBe(200);
+       |                                                  ^
+    202|     expect(await etat(d)).toEqual({ demande: "APPROVED", compte: "ANON…
+    203|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-2 — un code faux n'approuve pas > 401 MFA_INVALID ; rien d'écrit dans l'approbation ; le compteur du facteur gagne UN et la ligne `mfa.verify_failed` est écrite
+AssertionError: {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b2f-ed2e-7df7-9a90-117728e1e658/approve","timestamp":"2026-12-09T14:23:17.301Z"}: expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":400,"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]}}"
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:211:52
+    209|     const d = await demande();
+    210|     const res = await approuver(a.token, d.requestId, { mfaCode: await…
+    211|     expect(contrat(res), JSON.stringify(res.body)).toBe(MFA_INVALID);
+       |                                                    ^
+    212|     expect(await etat(d)).toEqual(INTACT);
+    213|     expect((await facteur(a.id))?.failed_count).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-3 — un code rejoué > le code du pas qui vient d'ouvrir la session (S-467) est refusé ; celui d'un pas strictement postérieur passe ; puis il ne sert pas deux fois
+AssertionError: expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":400,"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]}}"
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:224:101
+    222|     const d2 = await demande();
+    223|     // le pas COURANT a servi à ouvrir la session (`adminConnecte`)
+    224|     expect(contrat(await approuver(a.token, d1.requestId, { mfaCode: a…
+       |                                                                                                     ^
+    225|     expect(await etat(d1)).toEqual(INTACT);
+    226|     const suivant = await codeDe(a.secret, 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-4 — le code d'un autre compte > le code VALIDE d'un administrateur B, présenté avec le jeton de A : 401 ; le pas de B n'a pas bougé ; la vérification porte sur l'ADMIN du jeton, pas sur celui d'un autre
+AssertionError: {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b2f-f099-7af5-9076-e6d5a737c7bc/approve","timestamp":"2026-12-09T14:23:18.175Z"}: expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":400,"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]}}"
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:241:52
+    239|     const avantB = await facteur(b.id);
+    240|     const res = await approuver(a.token, d.requestId, { mfaCode: await…
+    241|     expect(contrat(res), JSON.stringify(res.body)).toBe(MFA_INVALID);
+       |                                                    ^
+    242|     expect(await etat(d)).toEqual(INTACT);
+    243|     expect(await facteur(b.id)).toEqual(avantB);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-5 — un code de secours est accepté et consommé UNE fois > accepté (200, `mfa.backup_used`), refusé la seconde fois, un code inconnu refusé
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:254:89
+    252|     const d1 = await demande();
+    253|     const d2 = await demande();
+    254|     expect((await approuver(a.token, d1.requestId, { mfaCode: "AAAAA-B…
+       |                                                                                         ^
+    255|     expect(await journalMfa(a.id, "mfa.backup_used")).toBe(1);
+    256|     const consomme = await ctx.prisma.$queryRaw<{ n: number }[]>`SELEC…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-6 — un facteur en pause ou verrouillé refuse même le BON code > cinq codes faux posent la pause : le bon code est refusé, rien d'écrit ; la pause se lit à la base
+AssertionError: expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":400,"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]}}"
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:268:130
+    266|     const a = await adminConnecte();
+    267|     const d = await demande();
+    268|     for (let i = 0; i < 5; i += 1) expect(contrat(await approuver(a.to…
+       |                                                                                                                                  ^
+    269|     expect((await facteur(a.id))?.paused).toBe(true);
+    270|     expect(contrat(await approuver(a.token, d.requestId, { mfaCode: aw…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-6 — un facteur en pause ou verrouillé refuse même le BON code > un facteur VERROUILLÉ refuse le bon code
+AssertionError: expected '{"status":400,"statusCode":400,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":400,"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]}}"
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:278:100
+    276|     const d = await demande();
+    277|     await ctx.prisma.$executeRaw`UPDATE admin_mfa_factors SET locked_a…
+    278|     expect(contrat(await approuver(a.token, d.requestId, { mfaCode: aw…
+       |                                                                                                    ^
+    279|     expect(await etat(d)).toEqual(INTACT);
+    280|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-7 — le facteur remis à zéro, ou réinscrit, entre la connexion et l'approbation > le jeton porte la claim de l'ANCIEN facteur : 403 (la garde de D374) AVANT toute vérification, rien d'écrit ; une session rouverte avec le NOUVEAU facteur approuve
+AssertionError: {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b2f-f5c1-712d-9258-08142290fb2e/approve","timestamp":"2026-12-09T14:23:19.606Z"}: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:303:48
+    301|     expect(v.status).toBe(200);
+    302|     const ok = await approuver((v.body as { accessToken: string }).acc…
+    303|     expect(ok.status, JSON.stringify(ok.body)).toBe(200);
+       |                                                ^
+    304|   });
+    305| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-8 — deux approbations CONCURRENTES de la même demande, deux codes valides > entrelacement forcé : UNE gagne (200), l'autre est refusée (400 NOT_PENDING) ; UNE anonymisation, UNE ligne d'approbation, UNE ligne `mfa.stepup`, un e-mail ; le code du PERDANT est consommé (écrit, S5-9)
+AssertionError: requêtes bloquées sur le verrou de la ligne (attendu au moins 2): expected 0 to be greater than or equal to 2
+ ❯ waitBlocked test/int/row-lock.ts:68:91
+     66|     await new Promise<void>((resolve) => setTimeout(resolve, 25));
+     67|   }
+     68|   expect(bloquees, `requêtes bloquées sur le verrou de la ligne (atten…
+       |                                                                                           ^
+     69| }
+     70| 
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:318:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande APPROVED : 400 NOT_PENDING, le compte reste tel qu'il est, le pas est inscrit
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande REJECTED : 400 NOT_PENDING, le compte reste tel qu'il est, le pas est inscrit
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-9 — un code valide, une demande déjà décidée : aucune anonymisation, le code est CONSOMMÉ, aucune ligne `mfa.stepup` > demande CANCELLED : 400 NOT_PENDING, le compte reste tel qu'il est, le pas est inscrit
+AssertionError: expected undefined to be 'DELETION_REQUEST_NOT_PENDING' // Object.is equality
+
+- Expected: 
+"DELETION_REQUEST_NOT_PENDING"
+
++ Received: 
+undefined
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:343:70
+    341|     const res = await approuver(a.token, d.requestId, { mfaCode: totpA…
+    342|     expect(res.status, JSON.stringify(res.body)).toBe(400);
+    343|     expect((res.body as { message: { code: string } }).message.code).t…
+       |                                                                      ^
+    344|     expect(await etat(d)).toEqual({ ...avant, demande: statut });
+    345|     expect((await etat(d)).stepups).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-10 — un administrateur rétrogradé entre la vérification et l'approbation (D370) : la FENÊTRE est MESURÉE > ⚠ FENÊTRE OUVERTE (mesurée, D370 : pas de lot) — rétrogradé APRÈS la garde, avant la transaction, l'approbation se TERMINE ; rétrogradé AVANT la garde, 403
+AssertionError: requêtes bloquées sur le verrou de la ligne (attendu au moins 1): expected 0 to be greater than or equal to 1
+ ❯ waitBlocked test/int/row-lock.ts:68:91
+     66|     await new Promise<void>((resolve) => setTimeout(resolve, 25));
+     67|   }
+     68|   expect(bloquees, `requêtes bloquées sur le verrou de la ligne (atten…
+       |                                                                                           ^
+     69| }
+     70| 
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:382:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-11 — drapeau FERMÉ : l'approbation est identique à aujourd'hui > un code FOURNI est IGNORÉ : aucune réservation, aucun compteur, aucune ligne `mfa.verify_failed`, aucune ligne `mfa.stepup`
+AssertionError: {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b30-4dfd-756a-b39f-22b667dde0f6/approve","timestamp":"2026-12-09T14:23:42.085Z"}: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:413:50
+    411|     const avant = await facteur(admin.id, ferme);
+    412|     const res = await approuver(tok, d.requestId, { mfaCode: await cod…
+    413|     expect(res.status, JSON.stringify(res.body)).toBe(200);
+       |                                                  ^
+    414|     expect(await facteur(admin.id, ferme)).toEqual(avant);
+    415|     expect(await journalMfa(admin.id, "mfa.verify_failed", ferme)).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-12 — aucune trace du code (journal réel, réponses, lignes d'audit) > ⛔ ni le code TOTP, ni le code de secours, ni leur haché, ni un code de mauvais type ne sont dans la sortie réelle de l'application, dans une réponse d'erreur ou une ligne `audit_logs`
+AssertionError: expected [ 400, 400, 400, 400, 400 ] to deeply equal [ 401, 200, 200, 400, 400 ]
+
+- Expected
++ Received
+
+  [
+-   401,
+-   200,
+-   200,
++   400,
++   400,
++   400,
+    400,
+    400,
+  ]
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:445:43
+    443|     reponses.push(await approuver(a.token, d3.requestId, { mfaCode: 12…
+    444|     reponses.push(await approuver(a.token, d3.requestId, { mfaCode: "x…
+    445|     expect(reponses.map((r) => r.status)).toEqual([401, 200, 200, 400,…
+       |                                           ^
+    446|     await journalise.attendreRequete("POST", `/api/v1/admin/deletion-r…
+    447| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-13 — `mfa.stepup` s'écrit DANS la transaction d'approbation > un déclencheur d'insertion refuse la ligne `mfa.stepup` : l'approbation ENTIÈRE est annulée (500, compte non anonymisé, demande en attente, aucune ligne d'approbation)
+AssertionError: expected 400 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 400
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:486:24
+    484|     await ctx.prisma.$executeRawUnsafe(`CREATE TRIGGER mfa5_fail_stepu…
+    485|     const res = await approuver(a.token, d.requestId, { mfaCode: await…
+    486|     expect(res.status).toBe(500);
+       |                        ^
+    487|     expect(await etat(d)).toEqual(INTACT);
+    488|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-13 — `mfa.stepup` s'écrit DANS la transaction d'approbation > un déclencheur DIFFÉRÉ (refus au COMMIT) : même résultat — une ligne écrite hors de la transaction y survivrait
+AssertionError: expected 400 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 400
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:496:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-14 — un refus de code et un refus d'approbation ne se confondent pas > le 401 de l'approbation a le MÊME corps que celui de `/auth/mfa/verify` ; le 400 d'une demande décidée garde le sien ; aucun code d'erreur neuf
+AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+
+Expected: "{"status":401,"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"}}"
+Received: "{"status":200}"
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:507:39
+    505|     const refusApprobation = await approuver(a.token, d.requestId, {});
+    506|     const refusVerify = await http().post("/api/v1/auth/mfa/verify").s…
+    507|     expect(contrat(refusApprobation)).toBe(contrat(refusVerify));
+       |                                       ^
+    508|     expect(contrat(refusApprobation)).toBe(MFA_INVALID);
+    509|     expect(JSON.stringify((refusApprobation.body as { message: unknown…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+
+ FAIL  test/int/admin-mfa-stepup.int-spec.ts > S5-16 — un administrateur qui approuve SA PROPRE demande (mesuré) > le code est vérifié avant, l'effacement du facteur et l'anonymisation ont lieu dans la transaction, la ligne `mfa.stepup` est écrite ; rien ne reste incohérent
+AssertionError: {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: 'mfaCode'"}]},"path":"/api/v1/admin/deletion-requests/01a25b30-575c-71a6-8bb8-e7a782e8dbf7/approve","timestamp":"2026-12-09T14:23:44.480Z"}: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ test/int/admin-mfa-stepup.int-spec.ts:551:50
+    549|     const stepups = await ctx.prisma.auditLog.count({ where: { action:…
+    550|     process.stdout.write(`MESURE auto-approbation : statut ${res.statu…
+    551|     expect(res.status, JSON.stringify(res.body)).toBe(200);
+       |                                                  ^
+    552|     expect(user.status).toBe("ANONYMIZED");
+    553|     expect(restant[0]?.n).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/21]⎯
+

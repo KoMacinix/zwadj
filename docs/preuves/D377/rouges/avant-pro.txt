@@ -1,0 +1,1112 @@
+# D360 — pièce « D377 rouges pro » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 4 occurrence(s) remplacée(s) sur 1112 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 46730 octets, sha256 d1ce79b78e753798b0498f0466fb4a9d62c038b51de7b1c3b195cdc6e93c1f0b.
+⛔ PIÈCE MASQUÉE — D377 rouges pro. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 45981 octets, sha256 ab51cdc91c58287673861811fbf1638715779a0eace89eddf36e3b5aadb8fc34. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 8255cab1ba644f566e3b95310d6b2dca023fea2162c83187240b643bae89dd42 ; 0 remplacement(s)
+# D377 — avant — famille « pro » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/admin/approve-deletion-dialog.test.tsx src/admin/stepup-errors.test.ts src/admin/deletion-requests-page.test.tsx src/admin/admin-texts.test.ts
+# code de sortie : 1 ; durée : 10 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   c45266e8195bfe7d936e1824b0260bcf848317792e90cb9f5ed2dd30bf9bc185  apps/pro/src/admin/admin-texts.test.ts
+#   056f035095b4471fb943110c8aaee306cbb8a111929b79ddef41a311aa4f062e  apps/pro/src/admin/approve-deletion-dialog.test.tsx
+#   332a2f7ac4e130ef30fe3d256cbfbb5b679eaf04c3a87c8109daee10f3192e7d  apps/pro/src/admin/deletion-requests-page.test.tsx
+#   e5a937efd2fd2cfc781c265af251f050057de8ff22d8a5678c7bf0450222c5f3  apps/pro/src/admin/stepup-errors.test.ts
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   d037ee3079526e66eef3524c95524eab868c897af52fb9e2d0e35f5b545a7905  apps/pro/src/test-support/admin-doubles.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   ae0ab67a2a2d83748fe39f9c3fafbaf6c2a8a4a2413042c54c77f15aed3663d4  apps/pro/vite.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/admin/admin-texts.test.ts (26 tests | 2 failed) 32ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > la liste des codes est non vide (D290 : zéro sur zéro n'est pas une mesure) 3ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code VENUE_NOT_DRAFT a un texte, non vide, qui n'est pas l'identifiant technique 1ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code VENUE_ALREADY_REJECTED a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code SLOT_TEMPLATE_REQUIRED a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code VENUE_NOT_FOUND a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code DELETION_REQUEST_NOT_PENDING a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code DELETION_REQUEST_NOT_FOUND a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > chaque message d'un schéma partagé (clé `admin.validation.*` ou `account.validation.*`) a un texte 1ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > les clés de validation PROPRES à l'écran (le motif d'un rejet de suppression) ont aussi leur texte 0ms
+   ✓ MD-ADM-15 — un REFUS métier n'est pas une PANNE, et l'inverse non plus (D217) > un code connu en 4xx : un REFUS, avec le texte du code 0ms
+   ✓ MD-ADM-15 — un REFUS métier n'est pas une PANNE, et l'inverse non plus (D217) > un code INCONNU en 4xx : un refus au texte générique (jamais l'identifiant technique, jamais « panne ») 0ms
+   ✓ MD-ADM-15 — un REFUS métier n'est pas une PANNE, et l'inverse non plus (D217) > 401 et 403 : la SESSION ou les DROITS (l'API reste l'autorité), ni refus métier ni panne 0ms
+   ✓ MD-ADM-15 — un REFUS métier n'est pas une PANNE, et l'inverse non plus (D217) > réseau coupé, 5xx, valeur levée qui n'est pas une erreur : l'issue est INCONNUE — jamais « refusé » 0ms
+   ✓ les formateurs partagés (une seule formule, D48) > une date s'écrit à l'heure d'ALGER (UTC+1, sans heure d'été) : 23 h 30 UTC du 12 est déjà le 13 14ms
+   ✓ les formateurs partagés (une seule formule, D48) > l'heure, quand elle est écrite, est en 24 h (D57) — jamais AM/PM 0ms
+   ✓ les formateurs partagés (une seule formule, D48) > un taux en points de base s'écrit en pour cent, avec ses décimales significatives, et deux taux différents s'écrivent différemment 3ms
+   ✓ Rang 78 — les textes de la MFA > le bloc existe et porte plusieurs feuilles (D290 : zéro sur zéro n'est pas une mesure) 0ms
+   ✓ Rang 78 — les textes de la MFA > MF-15 — chaque feuille est une CHAÎNE non vide : aucune fonction, donc aucun texte qui interpole la saisie, un jeton ou un secret 1ms
+   ✓ Rang 78 — les textes de la MFA > aucune feuille n'est une CLÉ de catalogue (`auth.validation.…`, `auth.errors.…`) : l'étape est en français, pas un identifiant technique 1ms
+   ✓ Rang 78 — les textes de la MFA > MF-13 (S-467) — le refus d'un code dit d'attendre le code SUIVANT et donne les 30 secondes ; l'écran des codes de secours le dit aussi 0ms
+   ✓ Rang 78 — les textes de la MFA > D217 — un refus, une limite de débit et une panne ont TROIS textes différents, et le refus d'inscription n'est pas celui du code de connexion 0ms
+   ✓ Rang 78 — les textes de la MFA > aucun texte ne propose « copier » ni « imprimer » les codes : « Je les ai notés » est le seul geste (patron de D359) 0ms
+   × Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code > la boîte porte le libellé du champ, la phrase qui l'explique et le libellé de l'attente : des CHAÎNES non vides, françaises, pas des clés de catalogue 4ms
+     → Cannot read properties of undefined (reading 'intro')
+   × Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code > la phrase d'explication dit qu'un CODE est demandé, et qu'un code de secours convient ; elle n'interpole ni saisie ni secret 0ms
+     → Cannot read properties of undefined (reading 'intro')
+   ✓ Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code > le titre, la description de l'irréversible et le bouton de confirmation d'avant sont CONSERVÉS (D350) 0ms
+   ✓ Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code > D217 — l'attente, le refus d'un code et la limite de débit ont des textes DIFFÉRENTS (la boîte réutilise ceux de l'étape du code de MFA-4, jamais un texte de panne ni de session expirée) 0ms
+stdout | src/admin/deletion-requests-page.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/admin/deletion-requests-page.test.tsx (22 tests | 8 failed) 6982ms
+   ✓ la liste — ce que l'admin lit avant de décider > une demande : l'adresse du compte, son rôle, la date de la demande, le motif de l'utilisateur (ou son absence), le nombre de salles qui seraient archivées 44ms
+   ✓ la liste — ce que l'admin lit avant de décider > aucune demande : le message vide — et PAS d'alerte ; le titre est un `<h1>` 47ms
+   ✓ la liste — ce que l'admin lit avant de décider > une PANNE n'est pas le vide : l'alerte, la relecture, jamais « aucune demande » 31ms
+   ✓ approuver — IRRÉVERSIBLE : la confirmation d'abord > cliquer « Approuver » ouvre la confirmation, qui DIT l'irréversible et le nombre de salles archivées ; AUCUN appel n'est parti 33ms
+   ✓ approuver — IRRÉVERSIBLE : la confirmation d'abord > ANNULER ferme la confirmation : aucun appel, la demande est toujours là 62ms
+   ✓ approuver — IRRÉVERSIBLE : la confirmation d'abord > CONFIRMER : un seul appel ; tant que la réponse est RETENUE la demande est là et aucun « approuvée » ; à la réponse : l'avis, et la demande quitte la file 78ms
+   ✓ approuver — IRRÉVERSIBLE : la confirmation d'abord > MD-ADM-15 — l'utilisateur a ANNULÉ sa demande entre-temps (400 DELETION_REQUEST_NOT_PENDING) : un REFUS lisible, la liste est relue, la demande disparaît, AUCUN « approuvée » 29ms
+   ✓ approuver — IRRÉVERSIBLE : la confirmation d'abord > une PANNE pendant l'approbation : « le résultat est inconnu » (ni refusé ni approuvé), et la liste est RELUE pour dire la vérité 63ms
+   ✓ rejeter — un motif, qui part à l'utilisateur > sans motif (vide ou blanc) : le message, AUCUN appel ; le champ est obligatoire (D32) 32ms
+   ✓ rejeter — un motif, qui part à l'utilisateur > un motif trop long : le message de borne (celle de l'API, importée), aucun appel 43ms
+   ✓ rejeter — un motif, qui part à l'utilisateur > un motif valide part ROGNÉ ; à la réponse seulement l'avis « rejetée » ; la demande quitte la file 50ms
+   ✓ rejeter — un motif, qui part à l'utilisateur > « Annuler » referme le formulaire de rejet sans rien envoyer 24ms
+   ✓ rejeter — un motif, qui part à l'utilisateur > demande déjà traitée (annulée entre-temps) : un REFUS lisible, la liste relue 38ms
+   × MFA-5 — le code avant l'approbation irréversible > DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; UN appel SANS code, comme aujourd'hui ; à la réponse l'avis et la demande quitte la file ; la boîte se ferme 24ms
+     → Cannot read properties of undefined (reading 'label')
+   × MFA-5 — le code avant l'approbation irréversible > ⛔ DRAPEAU LEVÉ : le premier envoi part SANS code ; le 401 `MFA_INVALID` fait PARAÎTRE le champ — la boîte reste OUVERTE, la demande reste dans la file, aucun « approuvée », aucune alerte de refus (aucun code n'a été refusé), la liste n'est pas relue 38ms
+     → Cannot read properties of undefined (reading 'label')
+   × MFA-5 — le code avant l'approbation irréversible > avec le BON code : le second envoi porte le code ; à la réponse seulement « approuvée », la boîte se ferme, la demande quitte la file ; le code n'est NULLE PART dans le document 1035ms
+     → Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+   × MFA-5 — le code avant l'approbation irréversible > ⛔ un code FAUX : « code refusé » (les 30 secondes) DANS la boîte, qui reste OUVERTE ; le champ est vidé ; la demande reste ; ni « session expirée » ni « résultat inconnu » ; la liste n'est pas relue 1063ms
+     → Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+   × MFA-5 — le code avant l'approbation irréversible > une limite de DÉBIT (429) : SON texte dans la boîte, qui reste ouverte — jamais « code refusé » 1027ms
+     → Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+   × MFA-5 — le code avant l'approbation irréversible > ⛔ une demande qui n'est PLUS en attente (400 DELETION_REQUEST_NOT_PENDING) avec un code juste : ce n'est PAS un refus de code — la boîte se FERME, le refus de D350 s'affiche, la liste est relue, aucun « approuvée » 1050ms
+     → Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+   × MFA-5 — le code avant l'approbation irréversible > une PANNE pendant l'approbation avec un code : « le résultat est inconnu », la boîte se ferme, la liste est RELUE ; ni refusé ni approuvé 1065ms
+     → Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ MFA-5 — le code avant l'approbation irréversible > E5-5 — deux clics sur « Approuver la suppression » dans le même tour : UN seul appel 44ms
+   × MFA-5 — le code avant l'approbation irréversible > E5-9 — ANNULER après l'apparition du champ : rien n'est appelé de plus, la demande est toujours là ; la boîte rouverte ne montre PAS d'emblée le champ ni le texte d'un échec passé 1058ms
+     → Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+
+ Test Files  4 failed (4)
+      Tests  10 failed | 38 passed (48)
+   Start at  09:22:56
+   Duration  8.78s (transform 483ms, setup 641ms, collect 1.14s, tests 7.01s, environment 2.59s, prepare 500ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/admin/approve-deletion-dialog.test.tsx src/admin/stepup-errors.test.ts src/admin/deletion-requests-page.test.tsx src/admin/admin-texts.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin/approve-deletion-dialog.test.tsx [ src/admin/approve-deletion-dialog.test.tsx ]
+Error: Failed to resolve import "./approve-deletion-dialog" from "src/admin/approve-deletion-dialog.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/admin/approve-deletion-dialog.test.tsx:13:71
+  3  |  import { afterEach, describe, expect, it, vi } from "vitest";
+  4  |  import { ADMIN_TEXTS } from "./admin-texts";
+  5  |  import { ApproveDeletionDialog } from "./approve-deletion-dialog";
+     |                                         ^
+  6  |  import { elementAttendu, elementPresent } from "../test-support/native-presence";
+  7  |  afterEach(cleanup);
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/admin/stepup-errors.test.ts [ src/admin/stepup-errors.test.ts ]
+Error: Failed to resolve import "./stepup-errors" from "src/admin/stepup-errors.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/admin/stepup-errors.test.ts:8:36
+  2  |  import { describe, expect, it } from "vitest";
+  3  |  import { ApiError, NetworkError } from "../lib/auth-client";
+  4  |  import { classifyStepUpError } from "./stepup-errors";
+     |                                       ^
+  5  |  describe("classifyStepUpError", () => {
+  6  |    it("un 401 `MFA_INVALID` : un refus de CODE", () => {
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin/admin-texts.test.ts > Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code > la boîte porte le libellé du champ, la phrase qui l'explique et le libellé de l'attente : des CHAÎNES non vides, françaises, pas des clés de catalogue
+TypeError: Cannot read properties of undefined (reading 'intro')
+ ❯ src/admin/admin-texts.test.ts:173:63
+    171| 
+    172|   it("la boîte porte le libellé du champ, la phrase qui l'explique et …
+    173|     for (const [nom, texte] of Object.entries({ intro: D.code.intro, l…
+       |                                                               ^
+    174|       expect(typeof texte, nom).toBe("string");
+    175|       expect(texte.trim().length, nom).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/admin/admin-texts.test.ts > Rang 79 (D377, MFA-5) — les textes de la boîte d'approbation avec le code > la phrase d'explication dit qu'un CODE est demandé, et qu'un code de secours convient ; elle n'interpole ni saisie ni secret
+TypeError: Cannot read properties of undefined (reading 'intro')
+ ❯ src/admin/admin-texts.test.ts:182:19
+    180| 
+    181|   it("la phrase d'explication dit qu'un CODE est demandé, et qu'un cod…
+    182|     expect(D.code.intro).toMatch(/code/);
+       |                   ^
+    183|     expect(D.code.intro).toMatch(/secours/);
+    184|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; UN appel SANS code, comme aujourd'hui ; à la réponse l'avis et la demande quitte la file ; la boîte se ferme
+TypeError: Cannot read properties of undefined (reading 'label')
+ ❯ champDuCode src/admin/deletion-requests-page.test.tsx:242:94
+    240|   }
+    241|   const confirmerBoite = (boite: HTMLElement) => fireEvent.click(eleme…
+    242|   const champDuCode = () => screen.queryByLabelText(ADMIN_TEXTS.deleti…
+       |                                                                                              ^
+    243| 
+    244|   it("DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; U…
+ ❯ src/admin/deletion-requests-page.test.tsx:248:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > ⛔ DRAPEAU LEVÉ : le premier envoi part SANS code ; le 401 `MFA_INVALID` fait PARAÎTRE le champ — la boîte reste OUVERTE, la demande reste dans la file, aucun « approuvée », aucune alerte de refus (aucun code n'a été refusé), la liste n'est pas relue
+TypeError: Cannot read properties of undefined (reading 'label')
+ ❯ champDuCode src/admin/deletion-requests-page.test.tsx:242:94
+    240|   }
+    241|   const confirmerBoite = (boite: HTMLElement) => fireEvent.click(eleme…
+    242|   const champDuCode = () => screen.queryByLabelText(ADMIN_TEXTS.deleti…
+       |                                                                                              ^
+    243| 
+    244|   it("DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; U…
+ ❯ src/admin/deletion-requests-page.test.tsx:260:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > avec le BON code : le second envoi porte le code ; à la réponse seulement « approuvée », la boîte se ferme, la demande quitte la file ; le code n'est NULLE PART dans le document
+TypeError: Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ champDuCode src/admin/deletion-requests-page.test.tsx:242:94
+    240|   }
+    241|   const confirmerBoite = (boite: HTMLElement) => fireEvent.click(eleme…
+    242|   const champDuCode = () => screen.queryByLabelText(ADMIN_TEXTS.deleti…
+       |                                                                                              ^
+    243| 
+    244|   it("DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; U…
+ ❯ src/admin/deletion-requests-page.test.tsx:278:32
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > ⛔ un code FAUX : « code refusé » (les 30 secondes) DANS la boîte, qui reste OUVERTE ; le champ est vidé ; la demande reste ; ni « session expirée » ni « résultat inconnu » ; la liste n'est pas relue
+TypeError: Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ champDuCode src/admin/deletion-requests-page.test.tsx:242:94
+    240|   }
+    241|   const confirmerBoite = (boite: HTMLElement) => fireEvent.click(eleme…
+    242|   const champDuCode = () => screen.queryByLabelText(ADMIN_TEXTS.deleti…
+       |                                                                                              ^
+    243| 
+    244|   it("DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; U…
+ ❯ src/admin/deletion-requests-page.test.tsx:299:32
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > une limite de DÉBIT (429) : SON texte dans la boîte, qui reste ouverte — jamais « code refusé »
+TypeError: Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ champDuCode src/admin/deletion-requests-page.test.tsx:242:94
+    240|   }
+    241|   const confirmerBoite = (boite: HTMLElement) => fireEvent.click(eleme…
+    242|   const champDuCode = () => screen.queryByLabelText(ADMIN_TEXTS.deleti…
+       |                                                                                              ^
+    243| 
+    244|   it("DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; U…
+ ❯ src/admin/deletion-requests-page.test.tsx:321:32
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > ⛔ une demande qui n'est PLUS en attente (400 DELETION_REQUEST_NOT_PENDING) avec un code juste : ce n'est PAS un refus de code — la boîte se FERME, le refus de D350 s'affiche, la liste est relue, aucun « approuvée »
+TypeError: Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ champDuCode src/admin/deletion-requests-page.test.tsx:242:94
+    240|   }
+    241|   const confirmerBoite = (boite: HTMLElement) => fireEvent.click(eleme…
+    242|   const champDuCode = () => screen.queryByLabelText(ADMIN_TEXTS.deleti…
+       |                                                                                              ^
+    243| 
+    244|   it("DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; U…
+ ❯ src/admin/deletion-requests-page.test.tsx:335:32
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > une PANNE pendant l'approbation avec un code : « le résultat est inconnu », la boîte se ferme, la liste est RELUE ; ni refusé ni approuvé
+TypeError: Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ champDuCode src/admin/deletion-requests-page.test.tsx:242:94
+    240|   }
+    241|   const confirmerBoite = (boite: HTMLElement) => fireEvent.click(eleme…
+    242|   const champDuCode = () => screen.queryByLabelText(ADMIN_TEXTS.deleti…
+       |                                                                                              ^
+    243| 
+    244|   it("DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; U…
+ ❯ src/admin/deletion-requests-page.test.tsx:354:32
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  src/admin/deletion-requests-page.test.tsx > MFA-5 — le code avant l'approbation irréversible > E5-9 — ANNULER après l'apparition du champ : rien n'est appelé de plus, la demande est toujours là ; la boîte rouverte ne montre PAS d'emblée le champ ni le texte d'un échec passé
+TypeError: Cannot read properties of undefined (reading 'label')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body
+    style=""
+  >
+    <div>
+      <section>
+        <h1>
+          Demandes de suppression de compte
+        </h1>
+        <p
+          class="alert alert-error"
+          role="alert"
+        >
+          Votre session a expiré ou vos droits ne permettent plus cette action. Reconnectez-vous.
+        </p>
+        <ul
+          class="admin-list"
+        >
+          <li
+            class="admin-card"
+          >
+            <h2>
+              pro@exemple.dz
+            </h2>
+            <p
+              class="admin-meta"
+            >
+              <span>
+                Professionnel
+              </span>
+              <span>
+                Demandée le 10 novembre 2026
+              </span>
+              <span>
+                2 salles seraient archivées
+              </span>
+            </p>
+            <p>
+              Aucun motif indiqué par l'utilisateur.
+            </p>
+            <div
+              class="admin-actions"
+            >
+              <button
+                class="btn btn-danger"
+                type="button"
+              >
+                Approuver
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+              >
+                Rejeter
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ champDuCode src/admin/deletion-requests-page.test.tsx:242:94
+    240|   }
+    241|   const confirmerBoite = (boite: HTMLElement) => fireEvent.click(eleme…
+    242|   const champDuCode = () => screen.queryByLabelText(ADMIN_TEXTS.deleti…
+       |                                                                                              ^
+    243| 
+    244|   it("DRAPEAU FERMÉ (aucune exigence du serveur) : jamais de champ ; U…
+ ❯ src/admin/deletion-requests-page.test.tsx:382:32
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
