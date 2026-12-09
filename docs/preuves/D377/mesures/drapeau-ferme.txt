@@ -1,0 +1,6 @@
+D377 — S5-11 : drapeau FERMÉ, l'approbation est identique à aujourd'hui
+
+Joué par `pnpm --filter @zwadj/api exec vitest run -c vitest.config.int.ts admin-mfa-stepup account-deletion-race admin-audit admin-moderation admin-live-role` (sortie : mesures/int-mesures.txt) : 5 fichiers, 90 tests, code 0.
+Les QUATRE fichiers voisins sont NON MODIFIÉS depuis `ae25ba0` (`git diff ae25ba0..HEAD --stat -- apps/api/test/int` ne montre que `admin-mfa-stepup.int-spec.ts`, 557 insertions) : `account-deletion-race`, `admin-audit`, `admin-moderation`, `admin-live-role` passent tels quels — c'est ce qui dit « identique ».
+Le cas du lot : « S5-11 — drapeau FERMÉ : l'approbation est identique à aujourd'hui > un code FOURNI est IGNORÉ : aucune réservation, aucun compteur, aucune ligne `mfa.verify_failed`, aucune ligne `mfa.stepup` » — vert.
+La suite complète `test:int` (74 fichiers, 1 212 tests) est verte sur la même passe : portes/test-int.txt.

@@ -1,0 +1,203 @@
+# D375 — 2 occurrence(s) du préfixe d'un lien d'authentification remplacée(s) par « ‹otpauth masqué›:// » (une fixture de test, tronquée avant tout secret).
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 6a131fe70a0f8a86946999565b58efdbde65180f2718e6045699aeb890bb16bc ; 4 remplacement(s)
+empreinte du harnais (sha256) : 2defcfed63669a6fafdd3c80dc7b8ca0b60c5654350c8a00989d9767878ae57a  (neutralize-r77.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (chaque fichier de la plage close du rang 77 est dans la table d’ouverture, ou une pièce de docs/preuves/D375/) :
+  contrôle de périmètre ✓ 36 fichier(s) du rang 77 (`c87e19e..e52ed93`) examiné(s) · 0 hors de la table (attendu 0) · calibration 2 bras ✓
+cibles : 54 déclarées · 54 jouées · 0 non jouée(s) (sans --e2e) · 4 mesure(s) distincte(s) · 7 fichier(s) muté(s)
+  pré-vol client-api : code 0 · passés 26 · en échec 0
+  pré-vol enroll : code 0 · passés 13 · en échec 0
+  pré-vol int-enroll : code 0 · passés 43 · en échec 0
+  pré-vol source-mfa : code 0 · passés 16 · en échec 0
+✓ E-1. ⛔ drapeau fermé, `start` réserve et écrit quand même (MD-B2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected { ok: true, …(2) } to deeply equal { ok: false }
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ E-2. ⛔ drapeau fermé, `confirm` réserve et écrit quand même (MD-B2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+✓ E-3. ⛔ un défi de vérification (VERIFY) ouvre `start` (MD-9g)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected { ok: true, …(2) } to deeply equal { ok: false }
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ E-4. ⛔ un défi de vérification (VERIFY) ouvre `confirm` (MD-9g)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ E-5. ⛔ le haché du code d'inscription n'est plus lié au COMPTE (MD-9a : le code d'un autre compte vaudrait)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected '4f79d1a18aafcdc5f777119b82cac149a93ba…' to be 'f3f495ad9b7556e819dbc395dbd226ad0aa6e…' // Object.is equality
+   [int-enroll] code 1 · passés 14 · en échec 29 · AssertionError: expected 401 to be 200 // Object.is equality
+✓ E-6. ⛔ le haché du code d'inscription n'est plus lié à sa FINALITÉ (un code de secours vaudrait un code d'inscription)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected '4f730864b90b4d556d8fea419b635c7e0a7db…' to be 'f3f495ad9b7556e819dbc395dbd226ad0aa6e…' // Object.is equality
+   [int-enroll] code 1 · passés 14 · en échec 29 · AssertionError: expected 401 to be 200 // Object.is equality
+✓ E-7. ⛔ un refus du port paie AUSSI un calcul factice : deux calculs pour une issue (MD-11E)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected { reserve: 1, start: 1, dummy: 1 } to deeply equal { reserve: 1, start: 1, dummy: +0 }
+✓ E-8. ⛔ un défi refusé ne paie plus de calcul factice à `start` (MD-11E)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 11 · en échec 2 · AssertionError: expected { reserve: 1, start: +0, dummy: +0 } to deeply equal { reserve: 1, start: +0, dummy: 1 }
+✓ E-9. ⛔ un juge qui a tourné paie AUSSI un calcul factice à `confirm` (MD-11E)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: code faux : le calcul réel a été payé: expected 1 to be +0 // Object.is equality
+✓ E-10. ⛔ un refus du port AVANT le juge ne paie plus de calcul factice à `confirm` (MD-11E)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected { reserve: 1, confirm: 1, dummy: +0 } to deeply equal { reserve: 1, confirm: 1, dummy: 1 }
+✓ E-11. ⛔ le juge ouvre le secret sans le lier au COMPTE (MD-4E : un secret transplanté s'ouvrirait)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 11 · en échec 2 · AssertionError: décalage 0: expected false to be true // Object.is equality
+✓ E-12. ⛔ le juge ne rend plus le PAS du code qui confirme (MD-1E : le même code ouvrirait une seconde session)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 11 · en échec 2 · AssertionError: expected +0 to be 60000000 // Object.is equality
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected 59894546 to be less than or equal to 1
+✓ E-13. ⛔ le haché d'un code de secours n'est plus lié au COMPTE
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected [ …(10) ] to deeply equal [ …(10) ]
+   [int-enroll] code 1 · passés 41 · en échec 2 · AssertionError: expected [ …(10) ] to deeply equal [ …(10) ]
+✓ E-14. ⛔ le juge ne tire que CINQ codes de secours
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected [ '‹code masqué›', '‹code masqué›', …(3) ] to have a length of 10 but got 5
+   [int-enroll] code 1 · passés 38 · en échec 5 · AssertionError: expected [ '‹code masqué›', '‹code masqué›', …(3) ] to have a length of 10 but got 5
+✓ E-15. ⛔ la claim de la session n'est plus celle du facteur écrit (MD-R)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected { ok: true, …(4) } to match object { …(3) }
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected +0 to be 1 // Object.is equality
+✓ E-16. ⛔ le Base32 n'est plus groupé par quatre (MD-U)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected [ 'BMYFK', '6U7YT', 'UQ4M2', …(4) ] to have a length of 8 but got 7
+✓ E-17. ⛔ le lien otpauth annonce huit chiffres (MD-U)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected '8' to be '6' // Object.is equality
+✓ E-18. ⛔ l'étiquette du lien otpauth n'est plus encodée (MD-U)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 12 · en échec 1 · AssertionError: expected '‹otpauth masqué›://totp/Zwadj:aya.b+x@example.…' to be '‹otpauth masqué›://totp/Zwadj:aya.b%2Bx%40exam…' // Object.is equality
+✓ A-1. ⛔ `start` ne relit plus le RÔLE du compte (MD-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 41 · en échec 2 · AssertionError: role: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-2. ⛔ `start` ne relit plus le STATUT du compte (MD-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: statut: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-3. ⛔ `confirm` ne relit plus le RÔLE du compte (MD-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 41 · en échec 2 · AssertionError: role: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-4. ⛔ `confirm` ne relit plus le STATUT du compte (MD-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 41 · en échec 2 · AssertionError: statut: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-5. ⛔ `start` lit le compte SANS le verrouiller : une rétrogradation écrite non validée passe (MD-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-6. ⛔ `confirm` lit le compte SANS le verrouiller (MD-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: role: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-7. ⛔ `start` n'écarte plus un administrateur DÉJÀ inscrit (MD-9h)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-8. ⛔ `confirm` n'écarte plus un administrateur DÉJÀ inscrit (MD-9h)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":500,"statusCode":500,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-9. ⛔ `start` accepte un code d'inscription PÉRIMÉ (MD-9a)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 41 · en échec 2 · AssertionError: expiré: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-10. ⛔ `start` accepte un code d'inscription CONSOMMÉ (MD-9a)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: consommé: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-11. ⛔ `start` ne compare plus le code présenté au code délivré (MD-9a)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 40 · en échec 3 · AssertionError: faux: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-12. ⛔ `confirm` ne lie plus le secret en attente au DÉFI qui l'a fait naître : un second login confirme (MD-9f)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-13. ⛔ un second `start` ne REMPLACE plus le secret en attente (MD-9b)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 40 · en échec 3 · AssertionError: `start` doit rendre 200: expected 401 to be 200 // Object.is equality
+✓ A-14. ⛔ `confirm` accepte un code d'inscription CONSOMMÉ (MD-9a)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":500,"statusCode":500,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-15. ⛔ `confirm` accepte un code d'inscription PÉRIMÉ (MD-9a)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ A-16. ⛔ le facteur naît SANS le pas du code qui confirme (MD-1E)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected null not to be null
+✓ A-17. ⛔ l'inscription en attente n'est pas supprimée à la confirmation (MD-9b)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 39 · en échec 4 · AssertionError: expected { facteurs: 1, inscriptions: 1, …(5) } to deeply equal { facteurs: 1, inscriptions: +0, …(5) }
+✓ A-18. ⛔ d'anciens codes de secours survivent à un facteur neuf (MD-S)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected 13 to be 10 // Object.is equality
+✓ A-19. ⛔ la session ouverte à l'inscription ne porte pas de preuve (MD-R)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected null to be true // Object.is equality
+✓ A-20. ⛔ `confirm` n'écrit pas sa ligne de journal (MD-14d, MD-15E)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 37 · en échec 6 · AssertionError: expected { facteurs: 1, inscriptions: +0, …(5) } to deeply equal { facteurs: 1, inscriptions: +0, …(5) }
+✓ A-21. ⛔ un refus du juge n'arrête plus l'écriture (un code faux inscrit le facteur)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 41 · en échec 2 · AssertionError: expected '{"status":500,"statusCode":500,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ C-1. ⛔ la réponse de `start` n'est plus marquée `no-store` (MD-14a, R-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected undefined to be 'no-store' // Object.is equality
+✓ C-2. ⛔ la réponse de `confirm` n'est plus marquée `no-store` (MD-14b, R-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected undefined to be 'no-store' // Object.is equality
+✓ C-3. ⛔ `confirm` ne pose pas le cookie de la session
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 41 · en échec 2 · AssertionError: expected '' not to be '' // Object.is equality
+✓ C-4. ⛔ la limite des routes d'inscription ignore le levier de test (D128)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 11 · en échec 32 · AssertionError: expected '{"status":429,"statusCode":429,"messa…' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ C-5. ⛔ le service passe un drapeau LEVÉ à `start`, quoi que dise la configuration (MD-B2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected '{"status":200}' to be '{"status":401,"statusCode":401,"messa…' // Object.is equality
+✓ C-6. ⛔ le service passe un drapeau LEVÉ à `confirm`, quoi que dise la configuration (MD-B2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+✓ C-7. ⛔ le jeton de la session d'inscription ne porte pas la claim du facteur (MD-R)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 42 · en échec 1 · AssertionError: le jeton de la session d'inscription porte la claim du facteur: expected undefined to be defined
+✓ C-8. ⛔ la réponse de `confirm` ne rend plus les codes de secours (MD-14b)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-enroll] code 1 · passés 40 · en échec 3 · AssertionError: expected [] to have a length of 10 but got +0
+✓ K-1. ⛔ `enrollStart` du client EFFACE le jeton de la session en cours (un secret n'est pas une session)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client-api] code 1 · passés 25 · en échec 1 · AssertionError: expected null to be 'jwt-avant' // Object.is equality
+✓ K-2. ⛔ `enrollConfirm` du client ne garde pas le jeton de la session ouverte
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client-api] code 1 · passés 25 · en échec 1 · AssertionError: expected null to be 'jwt-inscrit' // Object.is equality
+✓ K-3. ⛔ `enrollConfirm` du client ne rend plus les codes de secours à l'appelant (MD-14b)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client-api] code 1 · passés 25 · en échec 1 · AssertionError: expected undefined to deeply equal [ 'CODE0-ABCDE', 'CODE1-ABCDE', …(8) ]
+✓ S-1. ⛔ une horloge de l'API dans le module pur de l'inscription (MD-5)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source-mfa] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'mfa-enroll.ts' ] to deeply equal []
+✓ S-2. ⛔ le module pur de l'inscription importe la base (D187)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source-mfa] code 1 · passés 15 · en échec 1 · AssertionError: expected [ Array(1) ] to deeply equal []
+✓ S-3. ⛔ le service d'authentification importe la MFA : un sixième importeur (LA-12)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source-mfa] code 1 · passés 15 · en échec 1 · AssertionError: expected [ …(6) ] to deeply equal [ …(5) ]
+✓ S-4. ⛔ un journal dans l'adaptateur de l'inscription (LA-11 : un secret pourrait y passer)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source-mfa] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'admin-mfa-enrollment.prisma.ts' ] to deeply equal []
+  empreintes : 7 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+54 garde(s) mordue(s) sur 54 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 54 sur 54, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.
+r77 exit 0

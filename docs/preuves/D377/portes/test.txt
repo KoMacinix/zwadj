@@ -1,0 +1,856 @@
+# D360 — pièce « D377 porte test » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 10 occurrence(s) remplacée(s) sur 856 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 97108 octets, sha256 6d37032c859f4acae9573d448edba12d70585dd01fb8939e27e73f4fa57620dc.
+⛔ PIÈCE MASQUÉE — D377 porte test. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 96359 octets, sha256 83fbacfe2dec6f4ab39ed8a84487f6287f0800a4123a00347305df7c57aba0f2. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 9bb869753a91bea6fffd968f9bf7551694854d2c9c1d122b3cb25b5d33a8f199 ; 0 remplacement(s)
+
+> zwadj@ test C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj
+> pnpm -r --workspace-concurrency=1 --no-bail run test
+
+Scope: 9 of 10 workspace projects
+
+> @zwadj/api-client@0.0.0 test C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\packages\api-client
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/packages/api-client[39m
+
+ [32m✓[39m src/venue-publication-client.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/staff-client.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/account-client.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/admin-client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/venue-families.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/auth-client.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 137[2mms[22m[39m
+ [32m✓[39m src/clients-client.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/quotes-client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/venue-client.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[32m93 passed[39m[22m[90m (93)[39m
+[2m   Start at [22m 12:59:59
+[2m   Duration [22m 934ms[2m (transform 463ms, setup 0ms, collect 940ms, tests 293ms, environment 2ms, prepare 2.24s)[22m
+
+
+> @zwadj/api@0.0.0 test C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/api[39m
+
+ [32m✓[39m src/mfa/mfa-source-guard.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 326[2mms[22m[39m
+ [32m✓[39m src/common/staff-contract.spec.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/staff/staff-source-guards.spec.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 168[2mms[22m[39m
+ [32m✓[39m src/staff/staff-pin.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 225[2mms[22m[39m
+ [32m✓[39m src/staff/staff-session.service.spec.ts [2m([22m[2m64 tests[22m[2m)[22m[32m 182[2mms[22m[39m
+ [32m✓[39m src/documents/playwright-pdf.renderer.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 546[2mms[22m[39m
+ [32m✓[39m src/mfa/mfa-session.spec.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/venues/quotes.service.spec.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m src/staff/staff-store.prisma.spec.ts [2m([22m[2m100 tests[22m[2m)[22m[32m 139[2mms[22m[39m
+ [32m✓[39m src/account/account-deletion.service.spec.ts [2m([22m[2m42 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m src/venues/quote-store.prisma.spec.ts [2m([22m[2m64 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m src/documents/quote-document.spec.ts [2m([22m[2m61 tests[22m[2m)[22m[32m 150[2mms[22m[39m
+ [32m✓[39m src/config/env.spec.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m src/admin/first-admin.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/venues/venues-admin.service.spec.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+ [32m✓[39m src/documents/quote-document.service.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m src/mfa/mfa-enroll.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/venues/venue-review-queue.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/mfa/mfa-verifier.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/venues/venues.service.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+[90mstdout[2m | src/auth/admin-routes-source-guard.spec.ts[2m > [22m[2mD370 — MD-11 : aucune route ADMIN « marquée autrement »[2m > [22m[2mle parcours a vu l'arbre (D290 : un zéro sur zéro élément ne mesure rien)
+[22m[39m[D370] fichiers de production parcourus : 173
+
+ [32m✓[39m src/auth/admin-routes-source-guard.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/mfa/mfa-vault.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/venues/venue-moderation.schemas.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/venues/venue-store.prisma.spec.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/mfa/mfa-attempts.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/mfa/totp.spec.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/documents/quote-document-policy.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/common/admin-audit.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/common/i18n-parity.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/auth/admin-access.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/staff/staff-account-state.spec.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/auth/jwt-auth.guard.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/auth/admin-access-mfa.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/mfa/admin-mfa-reset.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/mfa/mfa-codes.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/documents/html.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/staff/staff-pin-hasher.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/auth/roles.guard.spec.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/venues/booking-judged-window.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+ [32m✓[39m src/common/contact.spec.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/staff/staff-temporary-password.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 423[2mms[22m[39m
+   [33m[2m✓[22m[39m sur beaucoup de tirages (déterministes)[2m > [22m⛔ CHAQUE mot de passe rendu : 12 caractères, alphabet seul, accepté par `passwordSchema` (le contrat), absent de la liste des mots de passe courants (le dépôt) [33m 405[2mms[22m[39m
+ [32m✓[39m src/common/quote-draft.spec.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m src/staff/staff-password-policy.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 955[2mms[22m[39m
+   [33m[2m✓[22m[39m la liste — fidélité à sa SOURCE VERSÉE (R-5 (D341) : au moins 10 000 entrées, source, licence, empreinte)[2m > [22mtoutes les entrées sont des chaînes non vides, sans espace de bord ni saut de ligne (le format d'une liste à une entrée par ligne) [33m 911[2mms[22m[39m
+ [32m✓[39m src/media/image-pipeline.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 799[2mms[22m[39m
+   [33m[2m✓[22m[39m processVenuePhoto[2m > [22mau-delà du plafond : la grande redescend à 1920 de large [33m 305[2mms[22m[39m
+ [32m✓[39m src/auth/password.service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 189[2mms[22m[39m
+ [32m✓[39m src/staff/staff-pin-rotation.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/venues/venues-public.service.spec.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m src/common/phone.spec.ts [2m([22m[2m55 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/auth/auth.service.spec.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m src/staff/staff-session.guard.spec.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m src/common/e2e-api-sans-surveillance.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/clients/client-record-writes.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2394[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ (a) les fichiers de production qui écrivent `pro_client_records` sont EXACTEMENT les deux de la carte[2m > [22m⛔ (d) la conversion d'un devis n'écrit AUCUNE fiche : `quotes.service.ts` ne contient aucune écriture de la table [33m 319[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ (c) le NOMBRE d'écritures de chaque fichier est celui de la carte : une écriture de plus, dans le même fichier, est un cinquième site[2m > [22mclients/pro-client-store.prisma.ts : 3 écriture(s), une par méthode de la carte [33m 387[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ (b) chaque méthode d'écriture est dans une TRANSACTION, écrit, PUIS journalise — l'écriture et sa trace vivent ou meurent ensemble[2m > [22mclients/pro-client-store.prisma.ts › creerSiAbsente [33m 382[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ (b) chaque méthode d'écriture est dans une TRANSACTION, écrit, PUIS journalise — l'écriture et sa trace vivent ou meurent ensemble[2m > [22mclients/pro-client-store.prisma.ts › modifier [33m 303[2mms[22m[39m
+ [32m✓[39m src/staff/staff-members.service.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/common/notifications/notification-dispatch.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/venues/domain-events.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/media/disk-storage.adapter.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/account/account.service.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/common/client-record.spec.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/auth/google-auth.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/clients/pro-clients.service.spec.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mChargily refuse la création de session (paymentId=0199aa00-0000-7000-8000-000000000001, http=422) : The amount field must be greater than or equal to 50.[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mRéponse Chargily inexploitable (paymentId=0199aa00-0000-7000-8000-000000000001) : id=undefined checkout_url=http://pay.chargily.dz/test/checkouts/01m05y9z6k74j2m0hw2j6yxvpb/pay[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mRéponse Chargily inexploitable (paymentId=0199aa00-0000-7000-8000-000000000001) : id=01m05y9z6k74j2m0hw2j6yxvpb checkout_url=undefined[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mChargily injoignable à la création de session (paymentId=0199aa00-0000-7000-8000-000000000001) : TypeError: fetch failed[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mChargily injoignable à la création de session (paymentId=0199aa00-0000-7000-8000-000000000001) : TimeoutError: The operation was aborted due to timeout[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mChargily refuse la création de session (paymentId=0199aa00-0000-7000-8000-000000000001, http=422) : The amount field must be greater than or equal to 50.[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mChargily refuse la création de session (paymentId=0199aa00-0000-7000-8000-000000000001, http=422) : The amount field must be greater than or equal to 50.[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mChargily injoignable à la création de session (paymentId=0199aa00-0000-7000-8000-000000000001) : TypeError: fetch failed[39m
+[31m[Nest] 652  - [39m2026-12-09, 1:00:10 p.m. [31m  ERROR[39m [38;5;3m[ChargilyGateway] [39m[31mChargily refuse la création de session (paymentId=0199aa00-0000-7000-8000-000000000001, http=500) : <html>502 Bad Gateway</html>[39m
+ [32m✓[39m src/payments/chargily.gateway.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/auth/auth.schemas.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/venues/bookings.schemas.spec.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/venues/booking-transitions.spec.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/common/staff-account-name.spec.ts [2m([22m[2m53 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/clients/client-record-audit.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/venues/availability-day-rule.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m prisma/seed-data/seed-data.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/venues/visit-notifications.service.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/venues/venue-media.schemas.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/common/quote-reference.spec.ts [2m([22m[2m40 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/venues/venue-media.service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/venues/availability-time.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/staff/staff-cookies.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/staff/staff-session-policy.spec.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/venues/venue-filters.schemas.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/venues/availability-engine.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/payments/payment-intent.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/payments/payments.service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/clients/pro-client-policy.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/venues/quote-transitions.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/venues/booking-admission.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/venues/quote-reference.spec.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/mfa/mfa-audit.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/venues/booking-notification-input.spec.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/staff/staff-access-policy.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/venues/venue-map.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/payments/payment-store.prisma.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/health/health.controller.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/auth/google-verifier.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/venues/visit-bookings.schemas.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/venues/pricing-engine.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/venues/visit-slots-engine.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/common/staff-capabilities.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/venues/booking-charge.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/auth/account-logout.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/venues/booking-window.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/common/filters/all-exceptions.filter.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/auth/token.service.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/venues/service-pricing.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/staff/staff-account-logout.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/venues/deposit.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/venues/slug.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/venues/booking-deadline.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/referentials/referentials.service.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/common/email/render.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/staff/staff-members-policy.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/auth/password.service.dummy.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/payments/payment-gateway.factory.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/common/email/dev-logger.email.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/auth/auth-emails.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/common/whatsapp/dev-logger.whatsapp.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/venues/slot-templates.service.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m113 passed[39m[22m[90m (113)[39m
+[2m      Tests [22m [1m[32m2065 passed[39m[22m[90m (2065)[39m
+[2m   Start at [22m 13:00:01
+[2m   Duration [22m 14.59s[2m (transform 4.26s, setup 0ms, collect 60.27s, tests 9.32s, environment 39ms, prepare 34.27s)[22m
+
+
+> @zwadj/client@0.0.0 test C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\client
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/client[39m
+
+ [32m✓[39m src/lib/auth/auth-context-mfa.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-request-panel-montants.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1453[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-6 — page ARABE : les montants du serveur, en ar-DZ[2m > [22mle prix du créneau [33m 557[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-6 — page FRANÇAISE : rien ne change[2m > [22mle prix du créneau et le total, en format français [33m 338[2mms[22m[39m
+ [32m✓[39m src/components/filter-wizard.test.tsx [2m([22m[2m34 tests[22m[2m)[22m[33m 1522[2mms[22m[39m
+ [32m✓[39m src/components/venue/availability-calendar.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1622[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-request-panel-demande.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1945[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-4 — le JOUR seulement demandé se choisit, et son nom le dit[2m > [22mle 16 (un créneau demandé, un fermé) : choisissable, nommé « demandes en attente » [33m 399[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-4 — le CRÉNEAU demandé se choisit (il suit le jour), avec un avis[2m > [22mle choisir fait paraître l'AVIS : d'autres demandes sont en attente [33m 363[2mms[22m[39m
+ [32m✓[39m src/lib/leaflet-import-guard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2737[2mms[22m[39m
+   [33m[2m✓[22m[39m La bibliothèque de carte ne s'importe qu'à un endroit, chargé à la demande[2m > [22m⛔ UN SEUL fichier importe Leaflet, et il existe (la garde a PARCOURU de vrais fichiers) [33m 912[2mms[22m[39m
+   [33m[2m✓[22m[39m La bibliothèque de carte ne s'importe qu'à un endroit, chargé à la demande[2m > [22m⛔ le canevas n'est chargé que par `import()`, et seulement depuis le cadre ; ailleurs, au plus ses TYPES [33m 1810[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-request-panel-langue.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 2314[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-3 — en arabe, les noms viennent des champs ARABES[2m > [22mle créneau : « سهرة », jamais « Soirée » [33m 497[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-3 — en arabe, les noms viennent des champs ARABES[2m > [22mla prestation : son nom ARABE à côté de la case [33m 347[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-3 — en arabe, les noms viennent des champs ARABES[2m > [22mle palier d'une prestation « par palier » : son nom ARABE dans la liste [33m 360[2mms[22m[39m
+ [32m✓[39m src/app/[locale]/page.test.tsx [2m([22m[2m29 tests[22m[2m)[22m[33m 2303[2mms[22m[39m
+ [32m✓[39m src/components/search/search-view.test.tsx [2m([22m[2m58 tests[22m[2m)[22m[33m 3955[2mms[22m[39m
+ [32m✓[39m src/components/venue/venue-detail-view.test.tsx [2m([22m[2m32 tests[22m[2m)[22m[33m 4114[2mms[22m[39m
+   [33m[2m✓[22m[39m Détail salle — contenu[2m > [22mnom, commune, accroche, prix formaté et capacité [33m 421[2mms[22m[39m
+ [32m✓[39m src/lib/contact-channel-guard.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1619[2mms[22m[39m
+   [33m[2m✓[22m[39m ML-6 — aucun geste d'appel ni de SMS n'existe : rien ne suppose un numéro[2m > [22m⚠ AUCUNE source de l'application Client, de l'application Pro ni de `@zwadj/ui` n'écrit un lien d'appel, de SMS ou de conversation (et la garde a PARCOURU de vrais fichiers) [33m 1529[2mms[22m[39m
+[90mstderr[2m | src/components/account/account-settings-view.test.tsx[2m > [22m[2mprofil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement[2m > [22m[2m⚠ un premier chiffre refusé reste SEUL avec son message — un fixe ne se tape pas
+[22m[39mAn update to BookingsSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to BookingsSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to VisitBookingsSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to VisitBookingsSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to DeletionSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ [31m❯[39m src/components/account/account-settings-view.test.tsx [2m([22m[2m10 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1004[2mms[22m[39m
+   [32m✓[39m garde de session — première page protégée du site client[2m > [22manonyme : pas de formulaire, un lien de connexion[32m 102[2mms[22m[39m
+   [32m✓[39m profil CLIENT — porté par User, pas par un ProProfile[2m > [22maffiche prénom/nom/téléphone, et AUCUN champ d'établissement[32m 164[2mms[22m[39m
+   [32m✓[39m profil CLIENT — porté par User, pas par un ProProfile[2m > [22mtéléphone vidé ⇒ null EXPLICITE (il est facultatif à l'inscription client)[32m 196[2mms[22m[39m
+   [32m✓[39m mot de passe — le compte Google-only est ici le cas COURANT (D42)[2m > [22mhasPassword=false : « Définir », deux champs, aucun « Mot de passe actuel »[32m 88[2mms[22m[39m
+   [32m✓[39m mot de passe — le compte Google-only est ici le cas COURANT (D42)[2m > [22mmode « définir » : currentPassword absent du corps, session rechargée via /me[32m 92[2mms[22m[39m
+   [32m✓[39m suppression — pas de promesse d'archivage côté client[2m > [22mles conséquences sont affichées, mais RIEN sur des salles conservées[32m 82[2mms[22m[39m
+   [32m✓[39m profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement[2m > [22mun numéro enregistré s'affiche en chiffres NATIONAUX, l'indicatif et le drapeau devant[32m 41[2mms[22m[39m
+   [32m✓[39m profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement[2m > [22m⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : l'indicatif puis les chiffres saisis[32m 63[2mms[22m[39m
+[31m   [31m×[31m profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement[2m > [22m⚠ un premier chiffre refusé reste SEUL avec son message — un fixe ne se tape pas[39m[32m 75[2mms[22m[39m
+[31m     → 5 avertissement(s) de console dans un fichier NON exempté.
+  · An update to BookingsSection inside a test was not wrapped in act(...).
+  · An update to BookingsSection inside a test was not wrapped in act(...).
+  · An update to VisitBookingsSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.: expected 5 to be +0 // Object.is equality[39m
+   [32m✓[39m profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement[2m > [22mun numéro INCOMPLET est refusé par le schéma partagé : aucun appel[32m 98[2mms[22m[39m
+ [32m✓[39m src/components/auth/register-form.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 818[2mms[22m[39m
+ [32m✓[39m src/components/map/venue-points-map.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 713[2mms[22m[39m
+ [32m✓[39m src/components/auth/google-signin.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 675[2mms[22m[39m
+ [32m✓[39m src/lib/phone-literal-guard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1443[2mms[22m[39m
+   [33m[2m✓[22m[39m L'indicatif d'un pays n'est écrit que dans le modèle de pays — jamais dans un composant[2m > [22m⚠ AUCUNE source de l'application Client, de l'application Pro ni de `@zwadj/ui` n'écrit un indicatif en dur (et la garde a PARCOURU de vrais fichiers) [33m 1416[2mms[22m[39m
+ [32m✓[39m src/lib/intl-locale-guard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1887[2mms[22m[39m
+   [33m[2m✓[22m[39m FC-6 — la langue de la page passe à chaque formateur de date et de nombre[2m > [22maucun formateur de date ou de nombre ne choisit sa langue — ni son fuseau — tout seul [33m 1847[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-date-picker.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 743[2mms[22m[39m
+   [33m[2m✓[22m[39m Calendrier du panneau — les noms dans la LANGUE DE LA PAGE (rang 30, D322, N-a à N-d)[2m > [22mfr : le mois, les sept en-têtes et le nom d'un jour sortent dans la langue de la page [33m 327[2mms[22m[39m
+ [32m✓[39m src/components/venue/visit-booking-panel.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 565[2mms[22m[39m
+ [32m✓[39m src/components/map/near-viewport-map.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 459[2mms[22m[39m
+ [32m✓[39m src/components/auth/login-form.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 498[2mms[22m[39m
+ [32m✓[39m src/components/lost-word-cloud.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[32m 294[2mms[22m[39m
+ [32m✓[39m src/components/map/venue-map-loader.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 410[2mms[22m[39m
+ [32m✓[39m src/components/account/bookings-section.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 316[2mms[22m[39m
+ [32m✓[39m src/components/site-nav.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 279[2mms[22m[39m
+ [32m✓[39m src/components/venue/booking-request-panel.test.tsx [2m([22m[2m32 tests[22m[2m)[22m[33m 10602[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — les dates[2m > [22mune date PRISE reste affichée, désactivée : ça aide à en choisir une autre [33m 372[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — un calendrier, pas une liste (rang 29, D321)[2m > [22mC-c : la navigation parcourt la fenêtre de six mois, et n'en sort pas [33m 428[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — un calendrier, pas une liste (rang 29, D321)[2m > [22mC-d : le jour REGARDÉ est celui qu'on envoie, au créneau cliqué — et un créneau pris de ce jour reste affiché, inactif [33m 633[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — l'acompte annoncé AVANT l'envoi (D81)[2m > [22mun acompte FIXE supérieur au prix est ÉCRÊTÉ au prix — miroir du serveur [33m 334[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — D135 : l'e-mail est facultatif quand il y a un numéro (L36-1 : l'un OU l'autre)[2m > [22m⚠ sans e-mail, la demande PART et la clé est ABSENTE du corps [33m 600[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — D135 : l'e-mail est facultatif quand il y a un numéro (L36-1 : l'un OU l'autre)[2m > [22mavec un e-mail, il est transmis tel quel [33m 528[2mms[22m[39m
+   [33m[2m✓[22m[39m Prestations — E2d[2m > [22mPER_GUEST : le total suit le nombre d'INVITÉS, pas une quantité saisie [33m 312[2mms[22m[39m
+   [33m[2m✓[22m[39m Prestations — E2d[2m > [22ml'ACOMPTE suit le total prestations comprises [33m 318[2mms[22m[39m
+   [33m[2m✓[22m[39m Prestations — E2d[2m > [22mdécocher retire la prestation du total [33m 349[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — le téléphone est le champ partagé (rang 32)[2m > [22ml'indicatif et le drapeau sont devant ; le gabarit d'exemple n'est pas un numéro [33m 422[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — le téléphone est le champ partagé (rang 32)[2m > [22m⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : un numéro collé à la locale part en forme canonique [33m 504[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — le téléphone est le champ partagé (rang 32)[2m > [22m⚠ un numéro INCOMPLET laisse « Envoyer » inerte — « non vide » ne suffit plus [33m 834[2mms[22m[39m
+   [33m[2m✓[22m[39m Demande de réservation — le téléphone est le champ partagé (rang 32)[2m > [22m⚠ un fixe ne se tape pas : le premier chiffre refusé reste seul, avec son message [33m 517[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-2 — l'e-mail SEUL suffit : « Envoyer » s'active, et le corps NE PORTE PAS `contactPhone` (clé absente, ni "" ni null) [33m 501[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-1 — NI numéro NI e-mail : « Envoyer » reste inerte, et un texte VISIBLE dit « l'un des deux » [33m 339[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-19 (D32) — ni l'un ni l'autre ne porte `required` ni astérisque, et les DEUX champs sont reliés au texte par `aria-describedby` [33m 326[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-8 — un e-mail SAISI et invalide retient, même avec un numéro valide : message d'erreur visible, bouton inerte [33m 523[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mML-8 — un numéro SAISI et incomplet retient, même avec un e-mail valide [33m 519[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1)[2m > [22mle numéro seul part toujours (le parcours d'avant), et la clé de l'e-mail est absente [33m 454[2mms[22m[39m
+ [32m✓[39m src/components/account/visit-bookings-section.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 338[2mms[22m[39m
+ [32m✓[39m src/components/venue/venue-location-map.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 281[2mms[22m[39m
+ [32m✓[39m src/components/ui-phone-field.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 286[2mms[22m[39m
+ [32m✓[39m src/components/locale-switch.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+ [32m✓[39m src/app/[locale]/not-found.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[32m 271[2mms[22m[39m
+ [32m✓[39m src/components/theme-toggle.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 222[2mms[22m[39m
+ [32m✓[39m src/lib/calendar.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/lib/intl-locale.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/lib/semaine-source-unique.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m src/lib/search-query.test.ts [2m([22m[2m42 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/lib/booking-calendar.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/lib/api.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/app/theme-contrast.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/lib/routes.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/lib/availability-windows.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/lib/seo.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/lib/login-path-guard.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/lib/structured-data.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/nom-localise.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/components/ui-map-tiles.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstderr[2m | src/test-setup-calibration.test.ts[2m > [22m[2métalon du plafond de console (`test-setup.ts`)[2m > [22m[2mémet exactement DEUX lignes de console — le compte sous lequel ce fichier est exempté
+[22m[39métalon du plafond de console (FC-9) — ligne 1 sur 2, émise exprès
+étalon du plafond de console (FC-9) — ligne 2 sur 2, émise exprès
+
+ [32m✓[39m src/test-setup-calibration.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/lib/adresses-guard.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/components/account/account-settings-view.test.tsx[2m > [22mprofil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement[2m > [22m⚠ un premier chiffre refusé reste SEUL avec son message — un fixe ne se tape pas
+[31m[1mAssertionError[22m: 5 avertissement(s) de console dans un fichier NON exempté.
+  · An update to BookingsSection inside a test was not wrapped in act(...).
+  · An update to BookingsSection inside a test was not wrapped in act(...).
+  · An update to VisitBookingsSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.: expected 5 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 5[39m
+
+[36m [2m❯[22m src/test-setup.ts:[2m168:5[22m[39m
+    [90m166| [39m      "mises à jour tomber dans le suivant. Corrigez l'échec d'abord, …
+    [90m167| [39m      [32m"ne jugez ce message que sur une suite par ailleurs verte."[39m
+    [90m168| [39m  )[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   | [39m    [31m^[39m
+    [90m169| [39m})[33m;[39m
+    [90m170| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m47 passed[39m[22m[90m (48)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m584 passed[39m[22m[90m (585)[39m
+[2m   Start at [22m 13:00:16
+[2m   Duration [22m 20.14s[2m (transform 4.15s, setup 12.82s, collect 40.71s, tests 46.34s, environment 72.05s, prepare 14.57s)[22m
+
+
+> @zwadj/pro@0.0.0 test C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro[39m
+
+[90mstdout[2m | src/admin/venue-review-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/admin/venue-review-page.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 643[2mms[22m[39m
+[90mstdout[2m | src/auth/login-page-mfa.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/dashboard/walkin-journey.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/create-venue-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/auth/login-page-mfa.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 879[2mms[22m[39m
+ [32m✓[39m src/venues/create-venue-page.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 947[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — la salle créée apparaît dans la liste, sans rafraîchir[2m > [22m⛔ après la création, une navigation INTERNE vers la liste montre la nouvelle salle [33m 376[2mms[22m[39m
+[90mstdout[2m | src/auth/require-admin.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/auth/require-admin.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 497[2mms[22m[39m
+[90mstdout[2m | src/admin/venue-queue-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/admin/deletion-requests-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/admin/venue-queue-page.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 414[2mms[22m[39m
+[90mstdout[2m | src/admin/admin-shell.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/admin/deletion-requests-page.test.tsx [2m([22m[2m22 tests[22m[2m)[22m[33m 1249[2mms[22m[39m
+ [32m✓[39m src/admin/admin-shell.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 208[2mms[22m[39m
+ [32m✓[39m src/admin/mfa/mfa-flow.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 824[2mms[22m[39m
+[90mstdout[2m | src/venues/venue-wizard.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/publication-review.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstderr[2m | src/venues/venue-wizard.test.tsx[2m > [22m[2mAssistant — l'étape 1 est CRÉATRICE (décision (a))[2m > [22m[2m⚠ au succès, la salle EXISTE et l'assistant reprend à l'ÉTAPE 2 dans l'URL
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-wizard.test.tsx[2m > [22m[2mAssistant — l'étape 1 est CRÉATRICE (décision (a))[2m > [22m[2mun seul appel : jamais POST puis PATCH dans le même geste
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-wizard.test.tsx[2m > [22m[2mAssistant — « Suivant » et la raison de son inactivité[2m > [22m[2m⚠ un champ REMPLI mais invalide montre son message SANS attendre un clic
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstdout[2m | src/venues/venue-wizard.test.tsx
+[22m[39mPLAFOND ABAISSABLE  "src/venues/venue-wizard.test.tsx": 3 observé(s) sous un plafond de 4. Confirmer sur plusieurs passes avant d'abaisser.
+
+ [32m✓[39m src/venues/venue-wizard.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 1102[2mms[22m[39m
+ [32m✓[39m src/venues/publication-review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1015[2mms[22m[39m
+[90mstdout[2m | src/routes.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/routes.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[33m 685[2mms[22m[39m
+ [32m✓[39m src/auth/auth-context-mfa.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 251[2mms[22m[39m
+ [32m✓[39m src/admin/approve-deletion-dialog.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 325[2mms[22m[39m
+[90mstdout[2m | src/admin/session-switch.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/admin/session-switch.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 261[2mms[22m[39m
+[90mstdout[2m | src/admin/use-no-index.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/admin/mfa/mfa-enroll-screens.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 183[2mms[22m[39m
+ [32m✓[39m src/admin/use-no-index.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 182[2mms[22m[39m
+ [32m✓[39m src/admin/mfa/mfa-verify-screen.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 197[2mms[22m[39m
+ [32m✓[39m src/admin/admin-texts.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/admin/mfa/mfa-backup-codes-screen.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m src/admin/mfa/mfa-source-guard.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/venues/layout-style.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/dashboard/remittance.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/admin/mfa/mfa-input.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/admin/mfa/mfa-errors.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/admin/stepup-errors.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstdout[2m | src/venues/calendar-day-blocks.test.tsx[2m > [22m[2m⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ[2m > [22m[2msur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période »
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-capability-refusal.test.tsx[2m > [22m[2m« Ma salle » — refus[2m > [22m[2mchanger la disponibilité refusé : jamais « la mise à jour a échoué » pour un refus
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-members-section.test.tsx[2m > [22m[2mR-5 — la liste des membres (K-19)[2m > [22m[2mL-1 ⛔ les QUATRE états, chacun avec son nom et son rôle : actif, mot de passe à changer, temporaire expiré, désactivé
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-members-section.test.tsx [2m([22m[2m35 tests[22m[2m)[22m[33m 3825[2mms[22m[39m
+ [32m✓[39m src/staff/staff-capability-refusal.test.tsx [2m([22m[2m32 tests[22m[2m)[22m[33m 5026[2mms[22m[39m
+   [33m[2m✓[22m[39m « Ma salle » — refus[2m > [22msupprimer depuis la liste [33m 321[2mms[22m[39m
+   [33m[2m✓[22m[39m l'assistant d'une salle — refus[2m > [22msupprimer la salle [33m 308[2mms[22m[39m
+   [33m[2m✓[22m[39m le catalogue du parcours sur place — refus[2m > [22mles prestations refusées [33m 330[2mms[22m[39m
+   [33m[2m✓[22m[39m le catalogue du parcours sur place — panne[2m > [22mles prestations refusées [33m 374[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-capabilities-screens.test.tsx[2m > [22m[2m⛔ R-3, Q2 (a) — l'EMPLOYÉ : ce qu'il ne peut pas utiliser n'est PAS rendu[2m > [22m[2mla navigation : quatre entrées, sans « Ma salle »
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/booking-requests-refusal.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-capabilities-screens.test.tsx [2m([22m[2m30 tests[22m[2m)[22m[33m 3581[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ S-342 — sous le VERROU, le rôle retenu est celui du dernier membre identifié[2m > [22mun AUTRE membre qui déverrouille donne SES entrées : l'employé puis le Manager voit « Ma salle » [33m 301[2mms[22m[39m
+ [32m✓[39m src/venues/booking-requests-refusal.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 3074[2mms[22m[39m
+[90mstdout[2m | src/venues/calendar-marks.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-capabilities-actions.test.tsx[2m > [22m[2m« Demandes » et « Réservations » — la vraie table[2m > [22m[2m« Accepter », « Refuser » et « Annuler le rendez-vous »
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/calendar-day-blocks.test.tsx [2m([22m[2m36 tests[22m[2m)[22m[33m 11879[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ[2m > [22msur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » [33m 500[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ[2m > [22mbloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer » [33m 432[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3, R-4 — le geste est offert à un EMPLOYÉ[2m > [22mdébloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date » [33m 491[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3, R-4 — le geste est offert à un MANAGER[2m > [22msur un jour libre : « Bloquer cette date », sous « Périodes bloquées », et « aucune période » [33m 310[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3, R-4 — le geste est offert à un MANAGER[2m > [22mbloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer » [33m 403[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3, R-4 — le geste est offert à un MANAGER[2m > [22mdébloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date » [33m 413[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun)[2m > [22mbloquer : la charge utile de la JOURNÉE ENTIÈRE, sans motif ; le jour se relit « Bloqué » chez le serveur ; « Débloquer » remplace « Bloquer » [33m 495[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3, R-4 — le geste est offert à la couche ÉTEINTE (le compte commun)[2m > [22mdébloquer : la boîte de « Ma salle », « Annuler » ne change rien, la levée libère le jour et rend « Bloquer cette date » [33m 492[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-2 — le MÊME effet que « Ma salle » : la même charge utile, au caractère près[2m > [22m« Journées entières, du 15 au 15 » dans le volet de « Ma salle » et « Bloquer cette date » du Calendrier envoient la même chose [33m 480[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE[2m > [22mune période du 20 au 24 vue du 22 : sa ligne « du 2026-08-20 au 2026-08-24 », « Débloquer », et PAS « Bloquer cette date » [33m 311[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE[2m > [22m⛔ la levée d'une période qui DÉPASSE le jour le DIT dans la confirmation (la période nommée) ; une journée seule garde le texte de « Ma salle » [33m 643[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE[2m > [22mune plage HORAIRE du jour : « Bloquer cette date » ET « Débloquer » (le jour n'est pas bloqué en entier) [33m 310[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE[2m > [22m⛔ minuit franchi : la JOURNÉE SUIVANTE n'est plus listée sur la date dont la soirée finit à 02:00 — « aucune période », pas de « Débloquer », « Bloquer cette date » offert, le jour se lit « Disponible » [33m 317[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ les blocages qui TOUCHENT la date, et la levée d'une PÉRIODE[2m > [22m⛔ minuit franchi : un blocage À DES HEURES de la nuit (00:00 → 02:00 le lendemain) reste listé sur la date de la soirée, avec « Débloquer » — et ce jour se lit « Bloqué » [33m 351[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ le panneau ne montre que les périodes de LA date choisie, et rien du jour d'avant[2m > [22m⛔ changer de jour : le panneau du nouveau jour lit SA liste (« Chargement… »), il ne garde ni la période ni le geste du jour d'avant [33m 401[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ le statut du jour vient du SERVEUR (D78), jamais du navigateur[2m > [22mun serveur qui accepte le blocage mais rend le jour « Disponible » : l'écran l'affiche « Disponible » [33m 410[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite[2m > [22mun jour RÉSERVÉ : 409 « cette période contient une réservation confirmée » ; rien n'est ajouté ; le geste reste offert [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-2 — un refus du serveur se LIT comme un refus (R-4 de D362), jamais comme une panne ni comme une action faite[2m > [22mun 403 de capacité à la LEVÉE : le refus s'affiche, la boîte se ferme, la période reste là [33m 303[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D120 — la liste des blocages du réseau est null[2m > [22mle panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert [33m 305[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D120 — la liste des blocages du réseau est undefined[2m > [22mle panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert [33m 307[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D120 — la liste des blocages du réseau est un objet au lieu d'un tableau[2m > [22mle panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert [33m 333[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D120 — la liste des blocages du réseau est une chaîne (le HTML d'un proxy)[2m > [22mle panneau ne tombe pas : « aucune période bloquée ce jour », et le geste reste offert [33m 326[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ le geste n'est offert qu'APRÈS la lecture (un jour peut déjà être bloqué en entier)[2m > [22mtant que la liste n'est pas revenue : « Chargement… », ni « Bloquer cette date » ni « Débloquer » [33m 405[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ S-349 — le parcours « Nouvelle réservation » n'offre PAS le geste[2m > [22mau choix de la date d'un devis : ni « Bloquer cette date », ni « Débloquer », ni la liste des périodes bloquées, aucune lecture des blocages [33m 344[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ R-3 — « changer d'avis = changer une ligne » : la table qui refuse d'ÉCRIRE l'agenda retire le geste, jamais la lecture[2m > [22mla vraie table : l'indice « choisissez un jour… le bloquer ou le débloquer », et les deux gestes avec une plage horaire du jour [33m 347[2mms[22m[39m
+ [32m✓[39m src/venues/calendar-marks.test.tsx [2m([22m[2m26 tests[22m[2m)[22m[33m 2894[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ après « Bloquer cette date » (D363), les marques se relisent chez le SERVEUR (D78)[2m > [22mle jour en partie réservé… libre, bloqué depuis le Calendrier : la réponse relue rend les marques bloquées, la case bloquée [33m 469[2mms[22m[39m
+[90mstdout[2m | src/dashboard/walkin-draft.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-capabilities-actions.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 2794[2mms[22m[39m
+   [33m[2m✓[22m[39m les issues du devis — « Bloquer la date » écrit AUSSI les demandes[2m > [22mla vraie table : « Bloquer la date » et « Enregistrer sans bloquer » [33m 455[2mms[22m[39m
+   [33m[2m✓[22m[39m les issues du devis — « Bloquer la date » écrit AUSSI les demandes[2m > [22mla table refuse d'écrire les demandes : « Bloquer la date » disparaît, « Enregistrer sans bloquer » reste [33m 416[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-team-section.test.tsx[2m > [22m[2mcouche éteinte, e-mail vérifié — la porte (P1)[2m > [22m[2m⛔ la section dit ce que la couche change ET que cela ne se défait pas AVANT tout geste ; aucun champ, aucun appel de plus que K-17 (S-333, S-337)
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-lock-secrets.test.tsx[2m > [22m[2m⛔ (C) — la boîte « Changer mon mot de passe » du MENU se ferme au verrou (S-387, LA-6 de D368)[2m > [22m[2mC-1 ⛔ MD-C1 — l'INACTIVITÉ (K-17 ne rend plus personne) : la boîte n'est plus dans le document, et le même membre qui revient ne la retrouve pas
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/dashboard/walkin-draft.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 2605[2mms[22m[39m
+   [33m[2m✓[22m[39m R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies[2m > [22mà l'étape DATE : on revient à la question de la date, et le récapitulatif des réponses est le même [33m 344[2mms[22m[39m
+   [33m[2m✓[22m[39m R-2 / R-3 — aller à un autre onglet puis revenir : la même étape, les mêmes saisies[2m > [22mR-3 : un devis déjà calculé n'est PAS restauré tel quel — « à recalculer » ; la chaîne est gardée, donc le clic RÉVISE au lieu de créer [33m 370[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — le brouillon s'efface[2m > [22mà la fin du parcours (réservation créée) : revenir ne rouvre PAS le devis conclu, mais un parcours vide [33m 383[2mms[22m[39m
+   [33m[2m✓[22m[39m R-4 — le brouillon s'efface[2m > [22mà la fin du parcours (devis remis) : revenir ne rouvre PAS le parcours rempli, mais un parcours vide [33m 381[2mms[22m[39m
+ [32m✓[39m src/staff/staff-team-section.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 2226[2mms[22m[39m
+[90mstdout[2m | src/venues/ma-salle-relecture.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-lock-secrets.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 2214[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ (D) — le mot de passe temporaire ne survit pas au verrou ; la carte le DIT au même responsable (S-402)[2m > [22mD-4 ⛔ MD-D5 — un AUTRE responsable déverrouille : ni temporaire ni phrase ; et le premier qui revient ensuite ne la lit pas non plus [33m 323[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-layer-context.test.tsx[2m > [22m[2mla couche éteinte : l'application d'hier (ME-7)[2m > [22m[2mK-17 est lu UNE fois, l'état est « éteint » et AUCUNE autre méthode du personnel n'est appelée
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/ma-salle-relecture.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 2108[2mms[22m[39m
+[90mstdout[2m | src/venues/venue-form.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — rejet décimal strict (invariant argent)[2m > [22m[2mformulaire : « 150000.5 » bloque l'envoi — AUCUN appel API, aucun calcul de centimes
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — rejet décimal strict (invariant argent)[2m > [22m[2mformulaire : « 150000,5 » (virgule) refusé de la même façon
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — rejet décimal strict (invariant argent)[2m > [22m[2mformulaire : « 150000 » part bien en 15 000 000 centimes, puis redirige vers l'édition
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mCréation — rejeu de validate() et mapping des erreurs API[2m > [22m[2mCITY_NOT_FOUND → message porté par le champ Commune
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ [32m✓[39m src/staff/staff-layer-context.test.tsx [2m([22m[2m28 tests[22m[2m)[22m[33m 1811[2mms[22m[39m
+[90mstdout[2m | src/venues/photos-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — affichage groupé + unité (lisibilité de la saisie)[2m > [22m[2mle champ AFFICHE la valeur groupée + l'unité, mais ENVOIE bien 15000000 centimes
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstderr[2m | src/venues/venue-form.test.tsx[2m > [22m[2mPrix — affichage groupé + unité (lisibilité de la saisie)[2m > [22m[2mD43 — l'unité a quitté le LIBELLÉ : une description masquée la porte, et aucun id décrit n'est orphelin
+[22m[39mAn update to ProVenuesProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ [32m✓[39m src/venues/venue-form.test.tsx [2m([22m[2m45 tests[22m[2m)[22m[33m 1883[2mms[22m[39m
+ [32m✓[39m src/venues/photos-section.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 1535[2mms[22m[39m
+[90mstdout[2m | src/venues/venue-list.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-lock.test.tsx[2m > [22m[2m⛔ ME-3, S-298 — pendant le verrou l'application est invisible, inerte, exposée à personne, et rien n'en est copié[2m > [22m[2mle conteneur est masqué (`display: none` ET `hidden`) et inerte ; la saisie en cours reste dans son nœud, masquée ; elle n'est dans l'arbre d'accessibilité de personne
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/dashboard/walkin-journey.test.tsx [2m([22m[2m175 tests[22m[2m)[22m[33m 41578[2mms[22m[39m
+   [33m[2m✓[22m[39m Rail latéral, numéros cliquables et remise à zéro[2m > [22m⚠ « Recommencer » DISPARAÎT une fois l'affaire conclue — il n'annulerait rien [33m 380[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Rang 39 (D333, DB-10, F-14) — la référence du devis, après « Calculer le devis »[2m > [22m⛔ la révision remplace la référence par CELLE du serveur : même numéro, version 2 — l'écran n'incrémente rien, il affiche la réponse [33m 324[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ Rang 39 (D333, DB-10, F-14) — la référence du devis, après « Calculer le devis »[2m > [22m⛔ en arabe : le libellé est arabe, la référence reste LATINE et isolée de gauche à droite [33m 306[2mms[22m[39m
+   [33m[2m✓[22m[39m Un seul devis, révisé[2m > [22m⚠ le second calcul RÉVISE la chaîne, il ne crée PAS un devis de plus [33m 301[2mms[22m[39m
+   [33m[2m✓[22m[39m Un seul devis, révisé[2m > [22m⚠ changer une condition JETTE le total et le dit — un total périmé est un mensonge [33m 308[2mms[22m[39m
+   [33m[2m✓[22m[39m La remise par canal (Q2) et le catalogue[2m > [22menregistre le canal cliqué sur le devis en cours [33m 304[2mms[22m[39m
+   [33m[2m✓[22m[39m Point 9 — « Précédent » à gauche, « Continuer » à droite[2m > [22mune fois l'affaire conclue, « Précédent » disparaît — il ne propose plus de modifier ce qui est écrit [33m 312[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22m⚠ après « Enregistrer sans bloquer » : « Nouveau devis » REMPLACE « Recommencer », et il repart de l'étape 1, formulaire vidé [33m 330[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22m⚠ « Bloquer la date » : la fenêtre attend `accept` aussi, et ne s'ouvre pas si la date a été prise [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22men ARABE, la fenêtre se dit dans la langue de la page, avec la date dans cette langue [33m 349[2mms[22m[39m
+   [33m[2m✓[22m[39m Points 10 et 11 — « Nouveau devis » et la fenêtre de confirmation, APRÈS la réponse du serveur[2m > [22mla fenêtre se ferme par son bouton, sans rien défaire : la demande reste inscrite à l'écran [33m 341[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mle canal « e-mail » est INACTIF sans adresse, et la raison est liée au bouton ; le mobile saisi active le SMS et le téléphone [33m 316[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ chaque bouton fait DEUX choses, APRÈS le choix de la langue : enregistre le canal sur le devis en cours ET demande le PDF de CE devis dans la langue CHOISIE, et rien d'autre [33m 1544[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mle fichier téléchargé porte le nom que le SERVEUR donne : une seule formule, sans donnée personnelle [33m 305[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ rang 39 (F-15) : le nom du fichier porte la langue CHOISIE dans la boîte, pas celle de l'interface — « العربية » sur une page française donne `_ar_`, « Français » sur une page arabe donne `_fr_` [33m 632[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ rang 39 (F-15) : la fenêtre de remise COMMENCE par la référence du devis remis, isolée de gauche à droite, avant le canal et le PDF [33m 367[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ AUCUN TEXTE NE DIT QUE ZWADJ A ENVOYÉ QUOI QUE CE SOIT : pour le SMS et l'e-mail la fenêtre dit « n'envoie pas encore » ; pour les autres canaux, rien de tel [33m 1336[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22m⛔ le point de branchement de l'envoi réel est appelé pour le SMS et l'e-mail, UNE fois, avec le devis rendu par le serveur — et pour AUCUN autre canal [33m 1311[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22men ARABE : le libellé du cinquième canal, la boîte de langue ET la fenêtre de remise dans la langue de la page, la langue du PDF choisie dans la boîte [33m 333[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22m⛔ P-10/P-13 : chacun des CINQ boutons ouvre la boîte (français, arabe, annuler) — et RIEN n'est enregistré ni téléchargé tant que le pro n'a pas choisi [33m 1138[2mms[22m[39m
+   [33m[2m✓[22m[39m Rang 33 — cinq canaux, le PDF et la fenêtre[2m > [22mRang 38 — la boîte de langue[2m > [22m⛔ P-10 : ANNULER — par le bouton, par Échap ou par le clic sur le fond — n'enregistre RIEN, ne télécharge RIEN, n'ouvre PAS la fenêtre de remise (décision 2 du relecteur) [33m 649[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ MD-17 — AUCUNE écriture de fiche après la création : ni au calcul, ni à la conversion, ni à la remise [33m 301[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mMD-9 — interface en ARABE : la copie ARABE est découpée ; à défaut, l'autre écriture [33m 539[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22m⛔ K-5 — la boîte de langue DEMANDE le nom qui manque à la langue choisie, le COMPLÈTE sur le devis, PUIS remet et télécharge dans cette langue [33m 322[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mK-5 — la copie de la langue choisie est LÀ : aucune question, la remise part (le français d'un devis à copie latine) [33m 323[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D336 — le contact d'abord, puis les noms ; la fiche ; la conversion préremplie ; la boîte de langue complète le nom[2m > [22mK-5 — le nom saisi passe la règle PARTAGÉE : un chiffre retient la validation, rien ne part [33m 332[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-23 (R-1 côté écran) — modifier un brouillon RÉVISE la chaîne avec un corps SANS fiche, SANS nom, SANS `isOfficial` ; la création n'est pas rejouée [33m 328[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-22 — « Ajouter les coordonnées » ramène au CONTACT ; après la fiche et les noms, le total du brouillon est TOUJOURS là (D-23) et « Rendre le devis officiel » envoie la fiche et les noms de l'écran — rien d'autre [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ après la promotion : l'écran prend le DTO du SERVEUR (`DEVIS-…`, même numéro), le bandeau disparaît, les cinq canaux et la conclusion APPARAISSENT, et le message le dit [33m 315[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ « Recommencer » (la remise à zéro) EFFACE le mode brouillon : le devis suivant, par le chemin ordinaire, est créé SANS `isOfficial` et AVEC sa fiche et ses noms [33m 375[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ D-23 (R-1) — APRÈS avoir ajouté des coordonnées, modifier le brouillon le RÉVISE encore SANS fiche ni nom : la fiche ne part que dans la promotion [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ « Rendre le devis officiel » reste GRISÉ tant que l'étape Client n'est pas répondue : un nom effacé après la fiche retient le geste (la promotion n'envoie que ce que l'écran affiche) [33m 343[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ garde native — le TOTAL du brouillon survit à l'ajout des coordonnées (la fiche, les noms, la recherche ne le jettent pas) ; aucune version de plus n'est demandée [33m 325[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ D339 — le devis BROUILLON au comptoir : le second bouton, le brouillon sans nom, le téléchargement sans remise, la promotion[2m > [22m⛔ garde native — après la promotion, le message « officiel » est rendu [33m 308[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22m⛔ MD-5, MD-9 : le corps du devis porte le palier CHOISI et la quantité SAISIE — à la création ET à la révision [33m 303[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-1 — le palier et la quantité se saisissent au comptoir (méthode renforcée)[2m > [22m⛔ MD-6 : changer la quantité APRÈS le calcul jette le devis affiché — il faut recalculer [33m 302[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22m⛔ le 409 relit la liste des devis de LA SALLE, dit le refus, et ne remet ni ne télécharge rien [33m 328[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22m⛔ la copie du SERVEUR est gardée : la remise suivante en arabe part sans reposer la question, et rien n'est écrit par le pro [33m 388[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22m⛔ le devis relu est cherché PAR SON IDENTIFIANT : la copie d'un AUTRE devis de la salle ne passe pas au devis courant [33m 330[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22mune relecture qui ÉCHOUE ne change rien : le refus reste dit, rien n'est remis, la question du nom se repose (la copie n'est pas inventée) [33m 363[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-2 — après le 409 de K-5 : la copie qui existe déjà est GARDÉE, la remise suivante part sans reposer la question[2m > [22m⛔ un AUTRE refus (500) ne relit PAS la liste : seul le 409 de la copie déjà là la justifie [33m 309[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ la révision porte la copie ARABE que la boîte de langue a complétée sur la version précédente, avec le nom latin [33m 363[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ la copie est reprise MÊME quand le devis affiché a été jeté par une modification (le total périmé n'est plus dans l'état) [33m 423[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ un nom TAPÉ à la révision l'emporte sur celui de la version ; l'autre écriture est reprise [33m 422[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ « Recommencer » puis un NOUVEAU devis pour la même fiche : la copie de l'ancien n'est pas reprise (la version gardée est celle de LA CHAÎNE en cours) [33m 564[2mms[22m[39m
+   [33m[2m✓[22m[39m FP-3 — la révision reprend la copie du nom complétée sur la version précédente[2m > [22m⛔ une fiche LIÉE n'en reçoit rien : la révision ne porte pas le nom arabe que la fiche n'a pas (le serveur le refuserait, 409) [33m 312[2mms[22m[39m
+ [32m✓[39m src/venues/venue-list.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 1383[2mms[22m[39m
+[90mstdout[2m | src/venues/slots-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-lock.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 1347[2mms[22m[39m
+ [32m✓[39m src/venues/slots-section.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 1398[2mms[22m[39m
+[90mstdout[2m | src/account/account-settings-page.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-pin-screen.test.tsx[2m > [22m[2mP4 — le choix du membre : QUE les membres reconnus sur ce poste (DR5)[2m > [22m[2mun poste reconnu n'offre ni le formulaire du mot de passe ni un membre inconnu de ce poste : la liste, avec le nom et le rôle
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/services-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/account/account-settings-page.test.tsx [2m([22m[2m31 tests[22m[2m)[22m[33m 1293[2mms[22m[39m
+ [32m✓[39m src/staff/staff-pin-screen.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 1149[2mms[22m[39m
+[90mstdout[2m | src/venues/blocks-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/services-section.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1232[2mms[22m[39m
+ [32m✓[39m src/venues/blocks-section.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 1160[2mms[22m[39m
+[90mstdout[2m | src/venues/pricing-rules-editor.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-password-form.test.tsx[2m > [22m[2mle changement OBLIGATOIRE[2m > [22m[2ml'application n'est PAS montée tant que le mot de passe n'est pas changé ; « Quitter ce poste » reste offert
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-password-form.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 921[2mms[22m[39m
+[90mstdout[2m | src/shell/pro-venues-context.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/pricing-rules-editor.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 1073[2mms[22m[39m
+ [32m✓[39m src/shell/pro-venues-context.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 878[2mms[22m[39m
+[90mstdout[2m | src/App.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-entry-screen.test.tsx[2m > [22m[2ml'écran « Profil du personnel »[2m > [22m[2mdemande un NOM DE COMPTE et un mot de passe — jamais une adresse e-mail (ME-11)
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/App.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 1125[2mms[22m[39m
+[90mstdout[2m | src/venues/quotes-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-entry-screen.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 985[2mms[22m[39m
+ [32m✓[39m src/venues/quotes-section.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 823[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-gate.test.tsx[2m > [22m[2mME-16 — le démarrage n'affiche aucun enfant avant la réponse de K-17[2m > [22m[2mavant la réponse : le loader de marque, aucun élément de l'application ; après : l'application
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-gate.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 747[2mms[22m[39m
+[90mstdout[2m | src/venues/edit-venue-save.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/venues/calendar-link.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-session-menu.test.tsx[2m > [22m[2mcouche éteinte : le menu d'aujourd'hui, à l'identique[2m > [22m[2mtrois entrées, dans l'ordre : « Ajouter une salle », « Paramètres », « Se déconnecter » — dérivées des catalogues
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/edit-venue-save.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 798[2mms[22m[39m
+ [32m✓[39m src/venues/calendar-link.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 321[2mms[22m[39m
+ [32m✓[39m src/staff/staff-session-menu.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 581[2mms[22m[39m
+[90mstdout[2m | src/dashboard/dashboard-aside.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/dashboard/dashboard-aside.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 420[2mms[22m[39m
+[90mstdout[2m | src/staff/staff-draft-owner.test.tsx[2m > [22m[2m⛔ R-4 — un AUTRE membre ne retrouve pas le brouillon du précédent[2m > [22m[2mA écrit un brouillon, la session expire, B s'identifie : le parcours remonté pour B ne voit RIEN à son premier rendu
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[90mstdout[2m | src/staff/staff-venues-gate.test.tsx[2m > [22m[2mcouche éteinte : la liste est lue UNE fois, comme aujourd'hui (ME-7)[2m > [22m[2mun seul appel de `listMine`, et la liste est prête
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/staff/staff-venues-gate.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 288[2mms[22m[39m
+ [32m✓[39m src/staff/staff-draft-owner.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 468[2mms[22m[39m
+[90mstdout[2m | src/venues/booking-requests-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/booking-requests-section.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 344[2mms[22m[39m
+[90mstdout[2m | src/venues/a3-unexpected-responses.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/a3-unexpected-responses.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 275[2mms[22m[39m
+[90mstdout[2m | src/venues/venue-pin-map.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/venue-pin-map.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 209[2mms[22m[39m
+[90mstdout[2m | src/venues/visits-section.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/visits-section.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 176[2mms[22m[39m
+ [32m✓[39m src/ui-phone-field.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m src/venues/confirm-dialog.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 187[2mms[22m[39m
+[90mstdout[2m | src/venues/request-scope.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/request-scope.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+[90mstdout[2m | src/venues/time-select.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/ui-choice-dialog.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 212[2mms[22m[39m
+ [32m✓[39m src/venues/time-select.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[32m 197[2mms[22m[39m
+[90mstdout[2m | src/venues/calendar-source.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/calendar-source.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 202[2mms[22m[39m
+[90mstdout[2m | src/venues/place-fields-map.test.tsx
+[22m[39m🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ [32m✓[39m src/venues/place-fields-map.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+ [32m✓[39m src/staff/staff-source-guard.test.ts [2m([22m[2m43 tests[22m[2m)[22m[33m 521[2mms[22m[39m
+ [32m✓[39m src/venues/quote-amount.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+ [32m✓[39m src/staff/staff-secret-screen.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+ [32m✓[39m src/staff/staff-default-client.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m src/staff/staff-members-source-guard.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 272[2mms[22m[39m
+ [32m✓[39m src/auth/brand-loader.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m src/venues/pro-calendar.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/venues/intl-locale-pro.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/staff/staff-catalog.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-contact.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/staff/staff-access-source-guard.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/venues/calendar-style.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-services.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/lib/reveal.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/staff/staff-layer-state.test.ts [2m([22m[2m54 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-client.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/staff/staff-refusal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/staff/staff-access.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/staff/staff-errors.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/admin/admin-source-guard.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/venues/block-day.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/venues/block-time.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/staff/staff-layer-unnoted.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/venues/venue-client-narrowing.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/staff/staff-members.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/ui-tokens.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/venues/slot-time.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/staff/staff-pin-input.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/dashboard/walkin-revision.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/shell/venues-label.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m101 passed[39m[22m[90m (101)[39m
+[2m      Tests [22m [1m[32m1597 passed[39m[22m[90m (1597)[39m
+[2m   Start at [22m 13:00:37
+[2m   Duration [22m 75.91s[2m (transform 2.69s, setup 13.56s, collect 54.08s, tests 121.26s, environment 77.84s, prepare 13.86s)[22m
+
+ ERR_PNPM_RECURSIVE_FAIL  
+
+
+Summary: 1 fails, 3 passes
+
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\client:
+ ERROR  @zwadj/client@0.0.0 test: `vitest run`
+Exit status 1
+ ELIFECYCLE  Test failed. See above for more details.

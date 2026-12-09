@@ -1,0 +1,9 @@
+D377 — R-6 : la couverture des `.py` (l'outil `lancer-touchees.py` ne lit que les fichiers que chaque campagne lit ; il est aveugle aux modifications des campagnes ELLES-MÊMES)
+
+Relevé : `git diff --stat ae25ba0..HEAD -- neutralisation` (le jour de la clôture du code) :
+  neutralisation/neutralize-adm2.py  | 11 +-   (X-1, X-2, X-4, E-4 : ancres suivant le code ; une constante de chemin neuve SUPPRESSIONS_DIALOG)
+  neutralisation/neutralize-r78.py   |  8 +-   (V-1 : sens inversé ; V-3 : réorientée, la mutation d'avant devenait équivalente)
+  neutralisation/neutralize-r79.py   | 707 +   (neuf)
+Aucun autre harnais n'a été modifié : les empreintes des autres sont celles de leur dernier commit (`git diff` vide sur `neutralisation/` hors ces trois fichiers).
+Chacun des trois est REJOUÉ EN ENTIER après sa dernière retouche (adm2 84 sur 84, r78 89 sur 89, r79 51 sur 51) : journaux sous neutralisation/campagnes/.
+Aucune garde de fichier de test d'un autre lot n'a été modifiée, SAUF `apps/api/src/config/env.spec.ts` (le test de D376 qui disait « AUJOURD'HUI la production refuse » est réécrit : le monde d'après est arrivé ; ses deux bras sont gardés) — son effet sur r78 est décrit dans touchees.txt.

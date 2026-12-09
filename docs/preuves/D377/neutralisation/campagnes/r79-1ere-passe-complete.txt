@@ -1,0 +1,207 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 959a7485a6341c00bba6fefd7dc40032d239805dba92d83f53155f5ccfae1138 ; 0 remplacement(s)
+﻿empreinte du harnais (sha256) : eafe57bcd0948559ca4c5a57edecb651794b1fdc57710caaf34b3ade7df5d5eb  (neutralize-r79.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (chaque fichier de la plage close du rang 79 est dans la table d’ouverture, ou une pièce de docs/preuves/D377/) :
+  contrôle de périmètre ✓ 45 fichier(s) du rang 79 (`ae25ba0..e8427c8`) examiné(s) · 0 hors de la table (attendu 0) · calibration 2 bras ✓
+cibles : 51 déclarées · 51 jouées · 0 non jouée(s) (sans --e2e) · 10 mesure(s) distincte(s) · 12 fichier(s) muté(s)
+  pré-vol boite : code 0 · passés 15 · en échec 0
+  pré-vol classe : code 0 · passés 5 · en échec 0
+  pré-vol client : code 0 · passés 11 · en échec 0
+  pré-vol e2e-r79 : code 0 · ok 2 · x 0
+  pré-vol env : code 0 · passés 41 · en échec 0
+  pré-vol int : code 0 · passés 24 · en échec 0
+  pré-vol page : code 0 · passés 22 · en échec 0
+  pré-vol service : code 0 · passés 42 · en échec 0
+  pré-vol session : code 0 · passés 27 · en échec 0
+  pré-vol textes : code 0 · passés 26 · en échec 0
+✓ ST-1. ⛔ drapeau FERMÉ : l'étape dit `verified: true` — une ligne `mfa.stepup` serait écrite pour un code jamais vérifié (S5-11, U5-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 26 · en échec 1 · AssertionError: undefined: expected { ok: true, verified: true } to deeply equal { ok: true, verified: false }
+   [int] code 1 · passés 22 · en échec 2 · AssertionError: expected { demande: 'APPROVED', …(6) } to deeply equal { demande: 'APPROVED', …(6) }
+✓ ST-2. ⛔ un code ABSENT est ACCEPTÉ drapeau levé : la session volée sans téléphone approuve (R-2, S5-1, MD-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 25 · en échec 2 · AssertionError: expected { ok: true, verified: false } to deeply equal { ok: false }
+   [int] code 1 · passés 21 · en échec 3 · AssertionError: {"id":"01a25b4d-1f0d-722e-9964-af2b8cf60e20","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T14:55:10.602Z","dec
+✓ ST-3. ⛔ un code absent ne paie plus le calcul factice (MD-11, U5-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 26 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+✓ ST-4. ⛔ le verdict du vérificateur est ignoré : un code FAUX est accepté (S5-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 25 · en échec 2 · AssertionError: expected { ok: true, verified: true } to deeply equal { ok: false }
+   [int] code 1 · passés 17 · en échec 7 · AssertionError: {"id":"01a25b4d-5ff9-7b50-adeb-71291540e56f","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T14:55:27.224Z","dec
+✓ ST-5. ⛔ un code vérifié ne dit plus `verified: true` : la ligne `mfa.stepup` ne s'écrirait jamais (S5-13)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [session] code 1 · passés 25 · en échec 2 · AssertionError: expected { ok: true, verified: false } to deeply equal { ok: true, verified: true }
+   [int] code 1 · passés 17 · en échec 7 · AssertionError: expected { demande: 'APPROVED', …(6) } to deeply equal { demande: 'APPROVED', …(6) }
+✓ SV-1. ⛔ le refus du code est ignoré : l'approbation continue (R-2, S5-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 41 · en échec 1 · AssertionError: expected { …(6) } to be an instance of UnauthorizedException
+   [int] code 1 · passés 14 · en échec 10 · AssertionError: {"id":"01a25b4d-c5f9-798b-a324-6bde2ad2e876","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T14:55:53.335Z","dec
+✓ SV-2. ⛔ le code est vérifié pour la DEMANDE et non pour l'ADMIN qui agit (S5-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 41 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ …(2) ]
+   [int] code 1 · passés 8 · en échec 16 · AssertionError: {"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"},"path":"/api/v1/admin/deletion-request
+✓ SV-3. ⛔ le code n'est plus vérifié : un code non vide est accepté (R-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 39 · en échec 3 · AssertionError: expected { …(6) } to be an instance of UnauthorizedException
+   [int] code 1 · passés 8 · en échec 16 · AssertionError: {"id":"01a25b4e-8b76-7b6c-8edc-2ff05df9c0ea","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T14:56:43.892Z","dec
+✓ SV-4. ⛔ la ligne `mfa.stepup` s'écrit AUSSI quand rien n'a été vérifié (drapeau fermé, S5-11)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 40 · en échec 2 · AssertionError: expected "spy" to be called 1 times, but got 2 times
+   [int] code 1 · passés 22 · en échec 2 · AssertionError: expected { demande: 'APPROVED', …(6) } to deeply equal { demande: 'APPROVED', …(6) }
+✓ SV-5. ⛔ la ligne `mfa.stepup` n'est plus écrite (MD-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 41 · en échec 1 · AssertionError: expected [ { data: { …(7) } } ] to have a length of 2 but got 1
+   [int] code 1 · passés 17 · en échec 7 · AssertionError: expected { demande: 'APPROVED', …(6) } to deeply equal { demande: 'APPROVED', …(6) }
+✓ SV-6. ⛔ la ligne `mfa.stepup` est écrite HORS de la transaction d'approbation (S5-13 : elle survivrait à un refus)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · passés 23 · en échec 1 · AssertionError: {"statusCode":500,"message":"Internal server error","path":"/api/v1/admin/deletion-requests/01a25b4f-84ff-76d9-9706-bcb5beae
+✓ CT-1. ⛔ le corps d'`approve` redevient le schéma du REJET : `mfaCode` est refusé en 400 (U5-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · passés 6 · en échec 18 · AssertionError: {"statusCode":400,"message":{"message":"Validation échouée","issues":[{"path":"","message":"Unrecognized key(s) in object: '
+✓ CT-2. ⛔ la route ne transmet plus le code au service : tout code est « absent » (S5-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · passés 8 · en échec 16 · AssertionError: {"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"},"path":"/api/v1/admin/deletion-request
+✓ LS-1. ⛔ l'étape ne lit plus le drapeau : elle se croit toujours fermée (S5-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · passés 5 · en échec 19 · AssertionError: {"id":"01a25b50-b744-786e-8b9e-a0d365a06d65","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T14:59:06.179Z","dec
+✓ LS-2. ⛔ le vérificateur de la connexion est remplacé par un vérificateur qui accepte tout (S5-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · passés 12 · en échec 12 · AssertionError: {"id":"01a25b51-15db-76e6-8bdd-c294c51bb16e","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T14:59:30.393Z","dec
+✓ MI-1. ⛔ le texte du 401 de l'approbation diverge de celui de la connexion (S5-14, une formule)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 41 · en échec 1 · AssertionError: expected { code: 'MFA_INVALID', …(1) } to deeply equal { code: 'MFA_INVALID', …(1) }
+   [int] code 1 · passés 15 · en échec 9 · AssertionError: {"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalide"},"path":"/api/v1/admin/deletion-reques
+✓ MI-2. ⛔ le code du 401 de l'approbation devient `UNAUTHENTICATED` : le client rafraîchirait et REJOUERAIT le code (LA-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 41 · en échec 1 · AssertionError: expected { code: 'UNAUTHENTICATED', …(1) } to deeply equal { code: 'MFA_INVALID', …(1) }
+   [int] code 1 · passés 15 · en échec 9 · AssertionError: {"statusCode":401,"message":{"code":"UNAUTHENTICATED","message":"auth.errors.mfaInvalid"},"path":"/api/v1/admin/deletion-req
+✓ EN-1. ⛔ la seconde constante redevient `false` : la production ne démarre plus (U5-6, R-5)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 39 · en échec 2 · AssertionError: expected false to be true // Object.is equality
+✓ EN-2. ⛔ la production ne dépend plus de la seconde constante : elle démarre quand elle est fermée (U5-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 40 · en échec 1 · AssertionError: expected 'démarre : production' to match /^refusé : .*MFA-5/s
+✓ AC-1. ⛔ le schéma d'`approve` laisse passer les clés inconnues (`.passthrough()` : le `.strict()` retiré serait ÉQUIVALENT, `extend` le conserve — mesuré) (U5-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 41 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+   [int] code 1 · passés 23 · en échec 1 · AssertionError: {"nimporte":"quoi"}: expected 401 to be 400 // Object.is equality
+✓ AC-2. ⛔ la borne du code est RECOPIÉE (64) au lieu d'être celle du schéma de la connexion (D55, D147)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [service] code 1 · passés 40 · en échec 2 · AssertionError: expected true to be false // Object.is equality
+✓ CL-1. ⛔ le client n'envoie plus le code (U5-5)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client] code 1 · passés 10 · en échec 1 · AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) }, { …(2) } ]
+✓ CL-2. ⛔ le REJET porte un code (U5-5, S5-15)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [client] code 1 · passés 9 · en échec 2 · AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) } ]
+✓ SE-1. ⛔ un 429 se lit « refus de code » (E5-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [classe] code 1 · passés 4 · en échec 1 · AssertionError: expected 'refused' to be 'rate-limited' // Object.is equality
+   [page] code 1 · passés 21 · en échec 1 · AssertionError: expected 'Code refusé. Si vous venez d\'utilise…' to be 'Trop de tentatives. Patientez quelque…' // Object.is equality
+✓ SE-2. ⛔ tout 401 se lit « refus de code » : une session expirée serait lue comme un code refusé (E5-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [classe] code 1 · passés 3 · en échec 2 · AssertionError: expected 'refused' to be null
+✓ SE-3. ⛔ le 401 `MFA_INVALID` ne se lit plus « refus de code » (E5-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [classe] code 1 · passés 4 · en échec 1 · AssertionError: expected null to be 'refused' // Object.is equality
+   [page] code 1 · passés 15 · en échec 7 · AssertionError: expected null not to be null
+✓ SE-4. ⛔ tout 400 se lit « refus de code » : la demande qui n'est plus en attente garderait la boîte ouverte (E5-8)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [classe] code 1 · passés 4 · en échec 1 · AssertionError: expected 'refused' to be null
+   [page] code 1 · passés 20 · en échec 2 · AssertionError: expected null not to be null
+✓ DI-1. ⛔ l'envoi n'est plus à vol unique dans la boîte (E5-5)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 14 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 2 times
+✓ DI-2. ⛔ le champ n'est plus vidé à l'envoi (E5-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 14 · en échec 1 · AssertionError: expected '‹totp masqué›' to be '' // Object.is equality
+   [page] code 1 · passés 20 · en échec 2 · AssertionError: expected '‹totp masqué›' to be '' // Object.is equality
+✓ DI-3. ⛔ la boîte envoie la saisie BRUTE, pas la saisie convertie (chiffres arabo-indiens, E5-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 14 · en échec 1 · AssertionError: expected [ '‹totp masqué›', '١٢٣٤٥٦', '‹code masqué›' ] to deeply equal [ '‹totp masqué›', '‹totp masqué›', '‹code masqué›' ]
+✓ DI-4. ⛔ le champ est montré d'emblée : drapeau fermé, il paraîtrait quand même (E5-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 14 · en échec 1 · AssertionError: expected <input id="_r_5_" …(6)></input> to be null
+   [page] code 1 · passés 19 · en échec 3 · AssertionError: expected <input id="_r_17_" …(6)></input> to be null
+✓ DI-5. ⛔ le premier envoi n'est plus SANS code : il exige un code que personne n'a saisi (E5-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 14 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+   [page] code 1 · passés 10 · en échec 12 · AssertionError: expected [] to have a length of 1 but got +0
+✓ DI-6. ⛔ le champ n'est plus de gauche à droite (D325)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 14 · en échec 1 · AssertionError: expected 'auto' to be 'ltr' // Object.is equality
+✓ DI-7. ⛔ le champ reçoit un `maxLength` : un collage long serait rogné AVANT la règle (D325)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 14 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ DI-8. ⛔ le champ perd `autoComplete=one-time-code`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 14 · en échec 1 · AssertionError: expected 'off' to be 'one-time-code' // Object.is equality
+✓ DI-9. ⛔ un refus de code et une limite de débit se lisent l'un pour l'autre (D217, E5-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 13 · en échec 2 · AssertionError: expected 'Trop de tentatives. Patientez quelque…' to be 'Code refusé. Si vous venez d\'utilise…' // Object.is equality
+   [page] code 1 · passés 20 · en échec 2 · AssertionError: expected 'Trop de tentatives. Patientez quelque…' to be 'Code refusé. Si vous venez d\'utilise…' // Object.is equality
+✓ DI-10. ⛔ la règle de saisie du module de MFA-4 est contournée : une saisie vide part (E5-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 12 · en échec 3 · AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+✓ DI-11. ⛔ l'échec n'est plus annoncé (`role=alert`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [boite] code 1 · passés 13 · en échec 2 · AssertionError: expected null not to be null
+✓ DI-12. ⛔ le vol unique n'est jamais relâché : le code suivant, après un refus, ne part plus (E5-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [page] code 1 · passés 17 · en échec 5 · AssertionError: expected [ [ 'approveDeletion', …(2) ] ] to have a length of 2 but got 1
+✓ PA-1. ⛔ un refus de code FERME la boîte (R-4, E5-2)
+   ancre 1→0 · marqueur 2→3 · genre substitution
+   [page] code 1 · passés 15 · en échec 7 · AssertionError: expected null not to be null
+✓ PA-2. ⛔ le premier envoi, sans code, affiche « code refusé » alors qu'aucun code n'a été refusé (E5-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [page] code 1 · passés 18 · en échec 4 · AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+✓ PA-3. ⛔ la page n'envoie plus le code saisi (R-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [page] code 1 · passés 19 · en échec 3 · AssertionError: expected null not to be null
+✓ PA-4. ⛔ tout autre échec se lit « refus de code » : la boîte reste ouverte sur une demande qui n'est plus en attente ou une panne (E5-8, D350)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [page] code 1 · passés 18 · en échec 4 · AssertionError: expected 'Code refusé. Si vous venez d\'utilise…' to contain 'Cette demande n\'est plus en attente …'
+✓ PA-5. ⛔ « approuvée » s'affiche AVANT la réponse (D350, E5-3)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [page] code 1 · passés 17 · en échec 5 · AssertionError: expected null not to be null
+✓ PA-6. ⛔ une limite de débit se lit « code refusé » (D217, E5-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [page] code 1 · passés 21 · en échec 1 · AssertionError: expected 'Code refusé. Si vous venez d\'utilise…' to be 'Trop de tentatives. Patientez quelque…' // Object.is equality
+✓ TX-1. ⛔ la phrase du champ ne dit plus qu'un code de SECOURS convient
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [textes] code 1 · passés 25 · en échec 1 · AssertionError: expected 'Cette action demande aussi votre code…' to match /secours/
+✓ TX-2. ⛔ le libellé du champ est vide
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [textes] code 1 · passés 25 · en échec 1 · AssertionError: label: expected 0 to be greater than 0
+✓ Z-1. ⛔ (navigateur) la page n'envoie plus le code saisi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r79] code 1 · ok 1 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+✓ Z-2. ⛔ (navigateur) un refus de code ferme la boîte
+   ancre 1→0 · marqueur 2→3 · genre substitution
+   [e2e-r79] code 1 · ok 1 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+✓ Z-3. ⛔ (navigateur, API réelle) la route ne transmet plus le code au service
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r79] code 1 · ok 0 · x 2 · Error: {"statusCode":401,"message":{"code":"MFA_INVALID","message":"auth.errors.mfaInvalid"},"path":"/api/v1/admin/deletion-requests/01a25b5
+✓ Z-4. ⛔ (navigateur, API réelle) l'étape ne lit plus le drapeau : un code absent est accepté
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r79] code 1 · ok 0 · x 2 · Error: {"id":"01a25b57-0c29-776c-8e5c-bf29af25ae62","status":"APPROVED","reason":null,"requestedAt":"2026-12-09T15:06:01.128Z","decidedAt":"
+  empreintes : 12 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+51 garde(s) mordue(s) sur 51 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 51 sur 51, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

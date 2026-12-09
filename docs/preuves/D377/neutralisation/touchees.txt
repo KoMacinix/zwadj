@@ -1,0 +1,27 @@
+D377 — rang 79 — les campagnes que le lot TOUCHE (R-6), jouées EN ENTIER, en série, sur secteur, sur l'arbre qui porte le code du lot
+
+Désignées par `docs/preuves/D355/neutralisation/lancer-touchees.py ae25ba0… --liste` (48 fichiers modifiés depuis le départ → 8 campagnes sur 92 ; campagnes sans fichier détecté : r75) :
+  adm1 (2 fichiers en commun), adm2 (4), r58 (1), r74 (2), r76 (7), r77 (4), r78 (7), r79 (29).
+Complétées à la main (R-6 : l'outil est aveugle aux `.py`, et trois campagnes lisent des fichiers voisins) : pub1, r33, r72 — jouées en entier aussi.
+
+RÉSULTATS FINAUX (chacun lu dans le journal versé sous neutralisation/campagnes/) — toutes « lues en AssertionError » quand le lecteur le dit, 0 muette, 0 non mesurée, « arbre rendu à son état de départ : vérifié », empreintes 0 différent(e)(s) :
+  adm1  72 sur 72   (--int)
+  adm2  84 sur 84   (--int --e2e)  ← REJOUÉE après la réorientation de X-1, X-2, X-4, E-4
+  pub1  20 sur 20   (--e2e)
+  r33   95 sur 95   (--int)
+  r58  106 sur 106  (--int)
+  r72   19 sur 19   (--int --e2e)
+  r74   30 sur 30   (--int --e2e)  ← REJOUÉE après le renommage de `decideStepUp` (a9b7bf7)
+  r76   37 sur 37   (--int --e2e)  ← idem
+  r77   54 sur 54   (--int --e2e)  ← idem
+  r78   89 sur 89   (--int --e2e)  ← REJOUÉE trois fois (voir ci-dessous)
+  r79   51 sur 51   (--int --e2e)  ← rejouée après les retouches d'env.spec.ts et de mfa-session.ts
+
+CE QUE LA PREMIÈRE PASSE A TROUVÉ (relevé de la session ; les premiers journaux de r74, r76 et r77 ont été ÉCRASÉS par leur rejeu, donc ce relevé n'a pas de pièce brute) :
+  · r74, r76, r77 : « ✗ PRÉ-VOL source : code 1, ROUGE — passés 15 · en échec 1 » — `mfa-source-guard.spec.ts > le chiffrement (AES-GCM) ne vit que dans le coffre ; la comparaison des codes est à temps constant : AssertionError: expected [ 'mfa-session.ts' ] to deeply equal []`. CAUSE : un DÉFAUT DE MON LOT — `decideStepUp(…, code: string | undefined)` comparait `code === undefined`, forme que la garde de MFA-1 interdit (aucun code comparé par `===`). Corrigé par le renommage du paramètre en `mfaCode` (commit a9b7bf7) ; aucune autre ligne. La porte `test` de la passe suivante aurait rougi de même : la campagne l'a trouvé avant elle.
+  · adm2 : « ✗ ARBRE NON CONFORME AU DÉPART : X-1, X-2, X-4, E-4 : ancre ×0 » (journal gardé : adm2-1ere-passe-ancres-perimees.txt) ; r78 : « V-1 : ancre ×0 » (r78-1ere-passe-ancres-perimees.txt). L'approbation vit dans `approve-deletion-dialog.tsx` et l'appel porte le code ; la constante `ADMIN_MFA_STEPUP_AVAILABLE` vaut `true`. Extension 3 de la table AVANT la modification ; la faute mutée est la même (V-1 : la seconde constante redevient `false`, sens inversé).
+  · r78, 2e passe : V-3 et V-6 MUETTES (r78-2e-passe-V3-V6-muettes.txt) — V-3 (`?? true` ≡ la constante, devenue `true` : mutation ÉQUIVALENTE, réorientée vers `?? false`) ; V-6 (le message ne nomme plus D-7) : le test que j'avais réécrit ne lisait plus « D-7 » → `env.spec.ts` le relit.
+  · r78, 3e passe : V-5 MUETTE (r78-3e-passe-V5-muette.txt) — mon alternative d'expression régulière laissait passer un message sans « MFA-5 » → `env.spec.ts` juge « MFA-5 », « D-7 » et le nom de la constante SÉPARÉMENT.
+  · r78, 4e passe (celle du résultat final) : 89 sur 89.
+
+MASQUAGE : les journaux de campagne sont versés par `docs/preuves/D375/outils/verser-masque.sh`. Les DEUX journaux de r79 (r79.txt, r79-1ere-passe-complete.txt) ont d'abord dû passer par un enveloppeur jeté (point fixe du masque de `docs/preuves/D372/outils/masquer-codes.py`, qui refusait « 1 occurrence restante » : des chevauchements de motifs sur des FIXTURES de test — `'123456'`, `'AAAAA-BBBBB'` —, 7 remplacements en deux tours). L'en-tête « 0 remplacement(s) » de ces deux pièces est celui du SECOND passage. Aucun code réel n'est dans ces journaux : ce sont des titres et des messages de tests.

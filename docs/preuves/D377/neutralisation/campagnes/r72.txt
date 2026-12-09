@@ -1,0 +1,103 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 7538bff26c3d5736b9fe0199b40cf7a93f6b04955edcb631f58d8cc5fd7d198c ; 0 remplacement(s)
+﻿empreinte du harnais (sha256) : df9ebbd7144de4722a3803a66402611445d2acd381c35e18e06b995a55f649ff  (neutralize-r72.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (apps/api/src/auth seul ; aucune ligne d'`apps/client`, `apps/pro`, `packages/`, `apps/api/prisma` ni de migration ; plage close du rang 72) :
+  contrôle de périmètre ✓ 29 fichier(s) du rang 72 (`d65569f..8bed76d`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 19 déclarées · 19 jouées · 0 non jouée(s) (sans --e2e) · 5 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol e2e-r72 : code 0 · ok 3 · x 0
+  pré-vol garde : code 0 · passés 19 · en échec 0
+  pré-vol int : code 0 · passés 14 · en échec 0
+  pré-vol source : code 0 · passés 11 · en échec 0
+  pré-vol verdict : code 0 · passés 11 · en échec 0
+✓ G-1. ⛔ la lecture du compte est supprimée : le jeton est cru de nouveau (le défaut d'origine, D-9)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 12 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+   [int] code 1 · passés 3 · en échec 11 · AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-1 rétrogradé CLIENT » :
+✓ G-2. ⛔ le rôle du JETON n'est plus la première porte : un CLIENT qui martèle une route ADMIN coûte une lecture
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 14 · en échec 5 · AssertionError: expected undefined to be an instance of ForbiddenException
+   [int] code 1 · passés 12 · en échec 2 · AssertionError: expected "read" to be called +0 times, but got 2 times
+✓ G-3. ⛔ la lecture a lieu sur TOUTE route à @Roles, pas seulement sur celles qui exigent ADMIN
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 16 · en échec 3 · AssertionError: expected { …(1) } to deeply equal { admis: true }
+   [int] code 1 · passés 13 · en échec 1 · AssertionError: expected "read" to be called +0 times, but got 1 times
+✓ G-4. ⛔ le rôle LU n'est plus posé sur la requête : le handler voit celui du jeton
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 18 · en échec 1 · AssertionError: expected 'ADMIN' to be 'PRO' // Object.is equality
+   [int] code 1 · passés 13 · en échec 1 · AssertionError: expected { role: 'ADMIN' } to deeply equal { role: 'PRO' }
+✓ G-5. ⛔ une panne de la base est AVALÉE et se lit « ADMIN actif » : la requête passe sur une panne (MD-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 18 · en échec 1 · AssertionError: expected { admis: true } to not deeply equal { admis: true }
+   [int] code 1 · passés 13 · en échec 1 · AssertionError: expected 200 to be greater than or equal to 400
+   [source] code 1 · passés 9 · en échec 2 · AssertionError: un try/catch dans roles.guard.ts avalerait la panne de la base: expected true to be false // Object.is equality
+✓ G-6. ⛔ le refus du compte n'a plus le corps du refus de rôle (une clé i18n différente)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 6 · en échec 13 · AssertionError: expected { code: 'FORBIDDEN', …(1) } to deeply equal { code: 'FORBIDDEN', …(1) }
+✓ G-7. ⛔ le compte est MÉMORISÉ entre deux appels : la fenêtre de quinze minutes se rouvre (MD-12)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 7 · en échec 12 · AssertionError: expected undefined to deeply equal { code: 'FORBIDDEN', …(1) }
+   [int] code 1 · passés 5 · en échec 9 · AssertionError: expected 200 to be 403 // Object.is equality
+✓ V-1. ⛔ seul « SUSPENDED » est refusé : un compte ANONYMIZED, ou un statut inconnu, passe (on n'énumère plus le permis)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · passés 8 · en échec 3 · AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: false }
+   [garde] code 1 · passés 18 · en échec 1 · AssertionError: expected undefined to be an instance of ForbiddenException
+   [int] code 1 · passés 13 · en échec 1 · AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-3 anonymisé » :
+✓ V-2. ⛔ le rôle LU n'est plus jugé contre la liste de la route : un ADMIN rétrogradé passe
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · passés 7 · en échec 4 · AssertionError: expected { ok: true, role: 'SUPERUSER' } to deeply equal { ok: false }
+   [garde] code 1 · passés 15 · en échec 4 · AssertionError: expected undefined to be an instance of ForbiddenException
+   [int] code 1 · passés 10 · en échec 4 · AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-1 rétrogradé PRO » :
+✓ V-3. ⛔ un compte ABSENT n'est plus refusé proprement : le verdict plante (une erreur 500, pas un 403)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [garde] code 1 · passés 18 · en échec 1 · AssertionError: expected TypeError: Cannot read properties of null… to be an instance of ForbiddenException
+   [int] code 1 · passés 13 · en échec 1 · AssertionError: routes ADMIN encore ouvertes au jeton d'un compte « MD-4 / MD-13 ligne supprimée » :
+✓ V-4. ⛔ « exige ADMIN » ne regarde que le PREMIER rôle de la liste (deux rôles dont ADMIN, MD-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · passés 10 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ V-5. ⛔ le verdict rend le premier rôle de la LISTE au lieu du rôle LU (un PRO passe « comme ADMIN »)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verdict] code 1 · passés 10 · en échec 1 · AssertionError: expected { ok: true, role: 'ADMIN' } to deeply equal { ok: true, role: 'PRO' }
+   [garde] code 1 · passés 17 · en échec 2 · AssertionError: expected 'ADMIN' to be 'PRO' // Object.is equality
+   [int] code 1 · passés 13 · en échec 1 · AssertionError: expected { role: 'ADMIN' } to deeply equal { role: 'PRO' }
+✓ A-1. ⛔ la lecture ne rend plus le statut : tout compte se lit « non actif » (aucun ADMIN n'entre)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int] code 1 · passés 1 · en échec 13 · AssertionError: routes ADMIN fermées à un ADMIN actif :
+✓ A-3. ⛔ la lecture n'est plus par clé primaire (`findFirst` au lieu de `findUnique`)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · passés 10 · en échec 1 · AssertionError: expected '\r\n\r\n\r\n\r\n\r\n\r\nimport { Inje…' to match /FROM users u LEFT JOIN admin_mfa_fact…/
+✓ S-1. ⛔ un contrôleur qui n'est pas dans la liste fermée nomme ADMIN comme valeur (une route « marquée autrement »)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 10 · en échec 1 · AssertionError: fichiers qui nomment ADMIN hors de la liste fermée :
+✓ S-2. ⛔ le garde lit le compte DEUX fois par appel
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [garde] code 1 · passés 13 · en échec 6 · AssertionError: expected "spy" to be called 1 times, but got 2 times
+   [source] code 1 · passés 10 · en échec 1 · AssertionError: expected 2 to be 1 // Object.is equality
+✓ S-4. ⛔ le module pur importe une dépendance (de la base)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 10 · en échec 1 · AssertionError: expected [ '@prisma/client' ] to deeply equal []
+✓ X-1. ⛔ (navigateur) la lecture est supprimée : l'admin rétrogradé garde ses droits au geste suivant
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r72] code 1 · ok 1 · x 2 · Error: Timed out 15000ms waiting for expect(locator).toBeVisible()
+   [e2e-r72#2] code 1 · ok 1 · x 2 · Error: Timed out 15000ms waiting for expect(locator).toBeVisible()
+✓ X-2. ⛔ (navigateur) un compte SUSPENDU n'est plus refusé : « Publier » réussit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r72] code 1 · ok 2 · x 1 · Error: Timed out 15000ms waiting for expect(locator).toBeVisible()
+  empreintes : 4 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+19 garde(s) mordue(s) sur 19 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 19 sur 19, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

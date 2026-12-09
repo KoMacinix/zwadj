@@ -1,0 +1,309 @@
+# D375 — 1 occurrence(s) du préfixe d'un lien d'authentification remplacée(s) par « ‹otpauth masqué›:// » (une fixture de test, tronquée avant tout secret).
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 1289418e08a53ddeb6ab7c9b3a9bf0b178431edc2c08ba027fdba8818afddd92 ; 2 remplacement(s)
+empreinte du harnais (sha256) : 08e6ee40e8d85b8b55114e51836de57f1ee252ca345fb81b9437f0f12bf784ce  (neutralize-r78.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (chaque fichier de la plage close du rang 78 est dans la table d’ouverture, ou une pièce de docs/preuves/D376/) :
+  contrôle de périmètre ✓ 46 fichier(s) du rang 78 (`52a9c7f..9e4bd4a`) examiné(s) · 0 hors de la table (attendu 0) · calibration 2 bras ✓
+cibles : 89 déclarées · 89 jouées · 0 non jouée(s) (sans --e2e) · 12 mesure(s) distincte(s) · 12 fichier(s) muté(s)
+  pré-vol codes : code 0 · passés 5 · en échec 0
+  pré-vol context : code 0 · passés 12 · en échec 0
+  pré-vol e2e-r78 : code 0 · ok 4 · x 0
+  pré-vol enroll : code 0 · passés 9 · en échec 0
+  pré-vol env : code 0 · passés 41 · en échec 0
+  pré-vol errors : code 0 · passés 5 · en échec 0
+  pré-vol flow : code 0 · passés 21 · en échec 0
+  pré-vol input : code 0 · passés 9 · en échec 0
+  pré-vol login-page : code 0 · passés 9 · en échec 0
+  pré-vol source : code 0 · passés 16 · en échec 0
+  pré-vol texts : code 0 · passés 26 · en échec 0
+  pré-vol verify : code 0 · passés 8 · en échec 0
+✓ V-1. ⛔ la seconde constante redevient `false` : la production refuserait de démarrer alors que MFA-5 existe (MF-19, réorientée au rang 79 : MFA-5 la lève)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 39 · en échec 2 · AssertionError: expected 'refusé : La production ne démarre pas…' to be 'démarre : production' // Object.is equality
+✓ V-2. ⛔ le refus de la production ne dépend plus de la seconde constante (MF-19)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 40 · en échec 1 · AssertionError: expected 'démarre : production' to match /^refusé : .*MFA-5/s
+✗ V-3. ⛔ une option absente retombe sur « admis » au lieu de la constante (MF-19 : un appelant qui ne la passe pas rouvre la production)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 0 · VERT — passés 41 · en échec 0
+✓ V-4. ⛔ la première constante redevient `false` : le drapeau n'est plus admissible (MF-20)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 39 · en échec 2 · AssertionError: expected 'refusé : ADMIN_MFA_ENFORCED vaut true…' to be true // Object.is equality
+✓ V-5. ⛔ le refus de la production ne nomme plus MFA-5
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 40 · en échec 1 · AssertionError: expected 'refusé : La production ne démarre pas…' to match /^refusé : .*MFA-5/s
+✗ V-6. ⛔ le refus de la production ne nomme plus D-7
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 0 · VERT — passés 41 · en échec 0
+✓ I-1. ⛔ les chiffres arabo-indiens ne sont plus convertis (MF-16)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [input] code 1 · passés 5 · en échec 4 · AssertionError: expected '٠١٢٣٤٥٦٧٨٩' to be '0123456789' // Object.is equality
+✓ I-2. ⛔ les chiffres arabo-indiens ÉTENDUS sont convertis avec le décalage des autres (MF-16)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [input] code 1 · passés 8 · en échec 1 · AssertionError: expected '144123456789' to be '0123456789' // Object.is equality
+✓ I-3. ⛔ une saisie vide ne se dit plus « required » (MF-16)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [input] code 1 · passés 8 · en échec 1 · AssertionError: expected 'invalid' to be 'required' // Object.is equality
+✓ I-4. ⛔ la valeur rendue n'est plus la saisie CONVERTIE (MF-16)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [input] code 1 · passés 8 · en échec 1 · AssertionError: expected '١٢٣ ٤٥٦' to be '123 456' // Object.is equality
+✓ I-5. ⛔ la borne du schéma PARTAGÉ n'est plus appliquée (D55 : une saisie trop longue passe)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [input] code 1 · passés 8 · en échec 1 · AssertionError: code: expected true to be false // Object.is equality
+✓ X-1. ⛔ un 429 se lit « panne » (MF-11)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [errors] code 1 · passés 4 · en échec 1 · AssertionError: expected 'unavailable' to be 'rate-limited' // Object.is equality
+✓ X-2. ⛔ un 401 MFA_INVALID se lit « panne » (MF-10)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [errors] code 1 · passés 4 · en échec 1 · AssertionError: expected 'unavailable' to be 'refused' // Object.is equality
+✓ X-3. ⛔ un 400 se lit « panne » (la forme rejetée se ressaisit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [errors] code 1 · passés 4 · en échec 1 · AssertionError: expected 'unavailable' to be 'refused' // Object.is equality
+✓ X-4. ⛔ une erreur qu'on ne reconnaît pas se lit « refus » (MF-12)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [errors] code 1 · passés 3 · en échec 2 · AssertionError: expected 'refused' to be 'unavailable' // Object.is equality
+✓ X-5. ⛔ tout 401 se lit « refus de code » (un autre code d'erreur n'est pas un refus de code)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [errors] code 1 · passés 4 · en échec 1 · AssertionError: expected 'refused' to be 'unavailable' // Object.is equality
+✓ S-1. ⛔ le champ du code perd `autoComplete=one-time-code` (MF-17)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected 'off' to be 'one-time-code' // Object.is equality
+✓ S-2. ⛔ le champ du code n'est plus de gauche à droite (MF-17)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected 'auto' to be 'ltr' // Object.is equality
+✓ S-3. ⛔ le champ du code reçoit un `maxLength` : un collage long serait rogné AVANT la règle (D325)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ S-4. ⛔ le formulaire n'est plus `noValidate` (D32)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ S-5. ⛔ un envoi pendant l'attente n'est plus écarté (MF-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+✓ S-6. ⛔ une saisie vide est envoyée (MF-16)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+✓ S-7. ⛔ l'écran envoie la saisie BRUTE, pas la saisie convertie (MF-16)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ '123 456' ]
+✓ S-8. ⛔ un refus de l'appelant ne vide plus le champ (MF-10)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected '‹totp masqué›' to be '' // Object.is equality
+✓ S-9. ⛔ le texte d'erreur de l'appelant n'est plus affiché (MF-10, MF-13)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected null not to be null
+✓ S-10. ⛔ « Revenir à la connexion » ne fait plus rien (MF-14)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+✓ S-11. ⛔ le bouton ne dit plus « Vérification… » pendant l'envoi (MF-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected null not to be null
+✓ S-12. ⛔ le champ du code n'est plus `required` (D32)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ S-13. ⛔ le champ en erreur n'est plus `aria-invalid` (accessibilité)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verify] code 1 · passés 7 · en échec 1 · AssertionError: expected null to be 'true' // Object.is equality
+✓ C-1. ⛔ le code d'inscription part BRUT, pas converti (MF-16)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ '2345-ABCD' ]
+✓ C-2. ⛔ un envoi du code d'inscription pendant l'attente n'est plus écarté (MF-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+✓ C-3. ⛔ le refus du code d'inscription n'est plus affiché (MF-10)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected null not to be null
+✓ C-4. ⛔ le champ du code d'inscription n'est plus `required` (D32)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected false to be true // Object.is equality
+✓ E-1. ⛔ la CLÉ passe dans un attribut du document (MF-6 : un second lieu du secret)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: « ABCD » dans un attribut: expected true to be false // Object.is equality
+✓ E-2. ⛔ le LIEN passe dans un attribut du document (MF-6)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: « ABCD » dans un attribut: expected true to be false // Object.is equality
+✓ E-3. ⛔ la clé n'est plus de gauche à droite (D325)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected 'auto' to be 'ltr' // Object.is equality
+✓ E-4. ⛔ le premier code part BRUT, pas converti (MF-16)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ '123456' ]
+✓ E-5. ⛔ un envoi du premier code pendant l'attente n'est plus écarté (MF-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+✓ E-6. ⛔ le refus du premier code n'est plus affiché (MF-10)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected null not to be null
+✓ E-7. ⛔ le bouton de confirmation ne dit plus « Confirmation… » pendant l'envoi (MF-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [enroll] code 1 · passés 8 · en échec 1 · AssertionError: expected null not to be null
+✓ B-1. ⛔ un code de secours n'est plus de gauche à droite (D325)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [codes] code 1 · passés 4 · en échec 1 · AssertionError: expected null to be 'ltr' // Object.is equality
+✓ B-2. ⛔ l'écran des codes ne dit plus qu'on attendra le code SUIVANT (MF-13, S-467)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [codes] code 1 · passés 4 · en échec 1 · AssertionError: expected null not to be null
+✓ B-3. ⛔ l'écran des codes ne dit plus qu'ils ne seront plus affichés (MF-5)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [codes] code 1 · passés 4 · en échec 1 · AssertionError: expected null not to be null
+✓ B-4. ⛔ chaque code passe dans un attribut du document (MF-5)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [codes] code 1 · passés 4 · en échec 1 · AssertionError: K7M2-9XQ4: expected true to be false // Object.is equality
+✓ B-5. ⛔ « Je les ai notés » ne fait plus rien (R-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [codes] code 1 · passés 4 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+✓ F-1. ⛔ `confirm` ADOPTE la session aussitôt : la page de connexion partirait et démonterait les dix codes (R-8, MF-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 16 · en échec 5 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+   [login-page] code 1 · passés 8 · en échec 1 · AssertionError: expected null not to be null
+✓ F-2. ⛔ quitter l'écran des codes n'adopte plus la session : les codes sont perdus ET la session aussi (MF-3, S-335)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected 'anonymous' to be 'authenticated' // Object.is equality
+✓ F-3. ⛔ « Je les ai notés » n'adopte plus la session (R-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 19 · en échec 2 · AssertionError: expected 'anonymous' to be 'authenticated' // Object.is equality
+   [login-page] code 1 · passés 8 · en échec 1 · AssertionError: expected '/auth/connexion' to be '/admin' // Object.is equality
+✓ F-4. ⛔ la référence d'adoption est posée au MONTAGE : `StrictMode` adopterait avant la réponse (MF-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+✓ F-5. ⛔ l'envoi n'est plus à vol unique (MF-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 19 · en échec 2 · AssertionError: expected "spy" to be called 1 times, but got 2 times
+✓ F-6. ⛔ un refus, une limite de débit et une panne se lisent tous « refus » (MF-11, MF-12, D217)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 18 · en échec 3 · AssertionError: expected 'Code refusé. Si vous venez d\'utilise…' to be 'Trop de tentatives. Patientez quelque…' // Object.is equality
+✓ F-7. ⛔ un refus ne vide plus le champ (MF-10)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected '‹totp masqué›' to be '' // Object.is equality
+✓ F-8. ⛔ `verifyMfa` ne reçoit plus le jeton de défi (MF-7)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ { …(2) } ]
+✓ F-9. ⛔ l'appelant n'est plus prévenu d'une vérification réussie
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected "spy" to be called 1 times, but got 0 times
+✓ F-10. ⛔ le conteneur n'est plus en français de gauche à droite (S-483, MF-18)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected 'ar' to be 'fr' // Object.is equality
+   [login-page] code 1 · passés 8 · en échec 1 · AssertionError: expected 'ar' to be 'fr' // Object.is equality
+✓ F-11. ⛔ le conteneur perd son nom de région (S-483)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected null not to be null
+✓ F-12. ⛔ la clé et le lien sont intervertis à l'affichage (MF-6)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected '‹otpauth masqué›://totp/Zwadj:admin%40exemple.…' to be 'WXYZ 2345 6ABC DEFG HJKM NPQR STUV 72…' // Object.is equality
+✓ F-13. ⛔ « Je les ai notés » laisse les dix codes à l'écran (MF-5)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: K7M2-9XQ4: expected true to be false // Object.is equality
+✓ F-14. ⛔ `enrollStart` ne reçoit plus le code d'inscription saisi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ { …(2) } ]
+✓ F-15. ⛔ `enrollConfirm` ne reçoit plus le premier code saisi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [flow] code 1 · passés 20 · en échec 1 · AssertionError: expected "spy" to be called with arguments: [ { …(2) } ]
+✓ K-1. ⛔ le contexte ADOPTE la session à `enrollConfirm` (R-8)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [context] code 1 · passés 11 · en échec 1 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+✓ K-2. ⛔ le contexte rend à l'appelant la réponse ENTIÈRE de `confirm`, jeton d'accès compris (S-482)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [context] code 1 · passés 11 · en échec 1 · AssertionError: expected [ Array(3) ] to deeply equal [ 'backupCodes', 'user' ]
+✓ K-3. ⛔ `verifyMfa` du contexte n'adopte plus la session
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [context] code 1 · passés 11 · en échec 1 · AssertionError: expected 'anonymous' to be 'authenticated' // Object.is equality
+✓ K-4. ⛔ `beginLogin` ADOPTE un défi : un administrateur sans second facteur serait « connecté » (MF-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [context] code 1 · passés 10 · en échec 2 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+✓ K-5. ⛔ `beginLogin` n'adopte plus une SESSION
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [context] code 1 · passés 11 · en échec 1 · AssertionError: expected 'anonymous' to be 'authenticated' // Object.is equality
+✓ K-6. ⛔ un client sans les appels MFA ne lève plus l'erreur nommée (S-484)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [context] code 1 · passés 11 · en échec 1 · AssertionError: expected 'mfa.verifyMfa is not a function' to be 'mfa-client-missing' // Object.is equality
+✓ K-7. ⛔ `login()` d'un PRO adopte un défi au lieu de lever (R-5)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [context] code 1 · passés 10 · en échec 2 · AssertionError: expected 'authenticated' to be 'anonymous' // Object.is equality
+✓ K-8. ⛔ l'erreur nommée « mfa-client-missing » change de nom (S-484)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [context] code 1 · passés 11 · en échec 1 · AssertionError: expected 'autre' to be 'mfa-client-missing' // Object.is equality
+✓ K-9. ⛔ `adoptSession` n'adopte plus l'utilisateur (S-485)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [context] code 1 · passés 9 · en échec 3 · AssertionError: expected 'anonymous' to be 'authenticated' // Object.is equality
+✓ L-1. ⛔ le mot de passe est gardé quand l'étape MFA s'ouvre (le formulaire revient avec lui)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [login-page] code 1 · passés 8 · en échec 1 · AssertionError: expected 'Motdepasse-d-essai1' to be '' // Object.is equality
+✓ L-2. ⛔ un défi n'ouvre plus l'étape MFA (la page l'ignore)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [login-page] code 1 · passés 3 · en échec 6 · AssertionError: expected null not to be null
+✓ L-3. ⛔ « Revenir à la connexion » n'oublie plus le défi (MF-14)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [login-page] code 1 · passés 8 · en échec 1 · AssertionError: expected null not to be null
+✓ G-1. ⛔ le flux écrit dans un stockage (MF-5, MF-6, MF-7)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: admin/mfa/mfa-flow.tsx : /\blocalStorage\b/: expected true to be false // Object.is equality
+✓ G-2. ⛔ un SECOND fichier lit les codes de secours (R-2)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'admin/mfa/mfa-flow.tsx', …(1) ] to deeply equal [ 'admin/mfa/mfa-flow.tsx' ]
+✓ G-3. ⛔ l'écran des codes a un crochet d'état (ME-1, patron de D359)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ G-4. ⛔ le flux importe i18next : l'étape cesse d'être en français seul (D-2, S-421)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: admin/mfa/mfa-flow.tsx: expected true to be false // Object.is equality
+✓ G-5. ⛔ un libellé français en dur dans un écran (D-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: admin/mfa/mfa-verify-screen.tsx: expected true to be false // Object.is equality
+✓ G-6. ⛔ le contexte nomme le jeton de défi (R-2, MF-7)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'admin/mfa/mfa-flow.tsx', …(1) ] to deeply equal [ 'admin/mfa/mfa-flow.tsx' ]
+✓ G-7. ⛔ la page de connexion lit `admin-texts` : l'exemption cesse d'être bornée aux écrans de l'administration (S-421)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ T-1. ⛔ le refus d'un code ne parle plus du code SUIVANT ni des 30 secondes (MF-13, S-467)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [texts] code 1 · passés 25 · en échec 1 · AssertionError: expected 'Code refusé. Si vous venez d\'utilise…' to match /code suivant/
+✓ T-2. ⛔ l'écran des codes ne parle plus du code SUIVANT ni des 30 secondes (MF-13)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [texts] code 1 · passés 25 · en échec 1 · AssertionError: expected 'Pour vous reconnecter après cette ins…' to match /code suivant/
+✓ T-3. ⛔ la limite de débit et la panne ont le MÊME texte (D217)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [texts] code 1 · passés 25 · en échec 1 · AssertionError: expected 4 to be 5 // Object.is equality
+✓ T-4. ⛔ le bouton des codes propose de « copier » (patron de D359 : un seul geste)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [texts] code 1 · passés 25 · en échec 1 · AssertionError: mfa.codes.acknowledge: expected true to be false // Object.is equality
+✓ T-5. ⛔ la panne et le refus ont le MÊME texte (D217)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [texts] code 1 · passés 25 · en échec 1 · AssertionError: expected 4 to be 5 // Object.is equality
+✓ Z-1. ⛔ l'API de l'e2e tourne drapeau FERMÉ : plus aucun défi (R-3)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r78] code 1 · ok 0 · x 4 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+✓ Z-2. ⛔ (navigateur) `confirm` adopte la session aussitôt : la page de connexion part avant que les dix codes soient notés (R-8)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r78] code 1 · ok 3 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+✓ Z-3. ⛔ (navigateur, `StrictMode`) la référence d'adoption est posée au montage (MF-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r78] code 1 · ok 0 · x 4 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+✓ Z-4. ⛔ (navigateur) `verifyMfa` ne reçoit plus le jeton de défi
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r78] code 1 · ok 1 · x 3 · Error: Timed out 15000ms waiting for expect(locator).toHaveURL(expected)
+✓ Z-5. ⛔ (navigateur) le refus d'un code n'est plus affiché
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r78] code 1 · ok 2 · x 2 · Error: Timed out 7000ms waiting for expect(locator).toBeVisible()
+  empreintes : 12 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+87 garde(s) mordue(s) sur 89 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 2 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 89 sur 89, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.
+r78 exit 1

@@ -1,0 +1,6 @@
+D377 — la campagne du lot : `python3 neutralisation/neutralize-r79.py --int --e2e`
+
+Journal FINAL : neutralisation/campagnes/r79.txt — 51 gardes mordues sur 51 cibles jouées · toutes lues en AssertionError (S-192 refusée) · 0 muette · 0 non mesurée · 0 non jouée ; empreintes 12 fichiers ciblés, 0 différent ; arbre rendu à son état de départ : vérifié ; harnais sha256 eafe57bcd0948559ca4c5a57edecb651794b1fdc57710caaf34b3ade7df5d5eb.
+Première passe complète (avant le renommage de `decideStepUp` et les retouches d'env.spec.ts) : neutralisation/campagnes/r79-1ere-passe-complete.txt — même résultat.
+Ce que la campagne a trouvé par sa découverte (R79_DECOUVERTE) : DI-1 et PA-4 MUETTES (deux tests renforcés), AC-1 `.strict()` retiré = mutation ÉQUIVALENTE (`extend` hérite du strict) → réorientée sur `.passthrough()` ; voir le message du commit e8427c8.
+La plage close du contrôle de périmètre : ae25ba04ecf34bb447487518021943c24afd655d → e8427c8 (SHA_FIN du harnais, le dernier commit de tests avant lui). Les commits postérieurs (a9b7bf7 : le renommage de `decideStepUp` ; 5033be9 et 50346c3 : env.spec.ts et les deux harnais retouchés) n'ajoutent aucun fichier hors de la table : le contrôle est PLUS ÉTROIT que le diff final, et `controle-fin-de-lot` compare le diff complet.

@@ -1,0 +1,9 @@
+D377 — état machine (R-9 de D340 : aucune commande du lot sur batterie)
+
+OUVERTURE (09/12/2026, relevé de la table d'ouverture) : secteur (BatteryStatus 2, charge 100 %), RAM libre 7 923 Mo, chrome 0, headless_shell 0, aucun processus node ; Docker Desktop (démon 29.10.1) ET zwadj-db en marche, non démarrés par la session.
+AVANT LES CAMPAGNES TOUCHÉES REJOUÉES (relevé PowerShell) : BatteryStatus 2 (secteur), 2 processus python (une campagne en cours : relevé sans lien avec la charge), 0 chrome.
+PASSE DES SIX PORTES (docs/preuves/D377/portes/_index.txt, relevé par le pilote avant, toutes les 30 s pendant, après) :
+  juste avant : 12:59:23 | SECTEUR | RAM libre 6 130 Mo | chrome 0 | headless_shell 0 | node 0
+  juste après : 13:18:43 | SECTEUR | RAM libre 5 779 Mo | chrome 0 | headless_shell 0 | node 0
+  échantillons sur BATTERIE pendant la passe : 0 sur 38
+Rejeu de `pnpm test` (13:19:26 → 13:21:18) et seconde passe e2e (13:21:22 → 13:27:48) : relevé de la batterie avant la seconde passe : BatteryStatus 2 (secteur). L'état machine ne fait pas partie du critère : une durée relevée ici est une durée, jamais un verdict.

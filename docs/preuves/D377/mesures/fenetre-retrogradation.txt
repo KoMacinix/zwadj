@@ -1,0 +1,7 @@
+D377 — S5-10 : la fenêtre « rétrogradé ENTRE la vérification du code et l'approbation » (D370), MESURÉE par un entrelacement forcé (un verrou de ligne tenu hors du service), pas par un décalage de millisecondes
+
+Ligne `MESURE` de mesures/int-mesures.txt :
+  MESURE fenêtre de la rétrogradation : statut 200 ; demande APPROVED ; compte ANONYMIZED ; lignes d'approbation 1
+
+LECTURE (ce que la mesure dit, sans l'arranger) : un administrateur dont le code a été VÉRIFIÉ puis rétrogradé avant l'ouverture de la transaction voit son approbation PASSER — `RolesGuard` ne rejuge pas le rôle une seconde fois, et la transaction ne relit pas le rôle. C'est la fenêtre que D370 a écrite ouverte (« rétrogradé PENDANT une action ») et que Ko a laissée ouverte (« NON, pas de lot ») ; MFA-5 ne la ferme PAS et ne l'élargit pas : le code vérifié est celui du facteur de CET administrateur. Elle est ÉCRITE dans le test, pas masquée.
+Deux autres lignes mesurées par le même fichier : « MESURE journal réel : 23 lignes parcourues ; 7 valeurs cherchées dans 3 sorties ; 0 trouvée (attendu 0) » (aucun code, aucun haché, aucun secret dans le journal RÉEL de l'application) et « MESURE auto-approbation : statut 200 ; compte ANONYMIZED ; facteurs restants 0 ; lignes mfa.stepup 1 » (un administrateur qui approuve SA PROPRE suppression : le code est vérifié AVANT, le facteur est effacé DANS la transaction, la ligne `mfa.stepup` est écrite).
