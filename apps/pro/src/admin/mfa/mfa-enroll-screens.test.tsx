@@ -57,6 +57,12 @@ describe("MfaEnrollCodeScreen — le code d'inscription reçu de `admin:promote`
     const bouton = elementPresent(() => screen.queryByRole("button", { name: T.enroll.codeSubmitting }) as HTMLButtonElement | null);
     expect(bouton.disabled).toBe(true);
   });
+
+  it("MF-8 — pendant l'envoi, un second envoi n'appelle RIEN (le rejeu d'un code d'inscription ferait paraître refusé un code juste)", () => {
+    const { champ, onSubmit } = monter({ submitting: true });
+    envoyer(champ, "ENR0-LL42");
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
 });
 
 describe("MfaEnrollSecretScreen — la clé, le lien, puis le premier code", () => {
@@ -109,5 +115,11 @@ describe("MfaEnrollSecretScreen — la clé, le lien, puis le premier code", () 
     cleanup();
     monter({ submitting: true });
     expect((elementPresent(() => screen.queryByRole("button", { name: T.enroll.confirmSubmitting })) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("MF-8 — pendant l'envoi, un second envoi du premier code n'appelle RIEN (un pas TOTP ne sert qu'une fois)", () => {
+    const { champ, onSubmit } = monter({ submitting: true });
+    envoyer(champ, "123456");
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 });
