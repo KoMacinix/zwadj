@@ -1,0 +1,70 @@
+D377 — contrôle de fin de lot · 09/12/2026 13:42:23 · HEAD d0f3ce24ee65fce4efedbfd737a2827a62277f9b
+== les commits du lot (--first-parent, du plus ancien au plus récent) : 19
+  d6bd6d6 docs(rang-79): D377 - la table d'ouverture, seule (MFA-5 : le code de la MFA avant l'approbation irreversible d'une suppression de compte)
+  e9e5cb8 docs(rang-79): D377 - la consigne en piece, la regle des portes, la lecture adverse, les modes de defaillance (avant tout .md d'autorite)
+  4c4a710 docs(rang-79): D377 - extension 1 de la table : le faux serveur de l'administration (stepUp) et le test du client d'auth (401 MFA_INVALID no
+  3d46952 test(rang-79): D377 - les tests de MFA-5 (l'etape supplementaire et le service ; le corps d'approve ; l'environnement ; le client d'API ; la
+  0a25f34 test(rang-79): D377 - correction d'un litteral d'expression reguliere casse par mon propre echappement (admin-client.test.ts : la premiere l
+  b8a9457 docs(rang-79): D377 - extension 2 de la table : les pieces des rouges des familles client et int
+  67504e6 docs(rang-79): D377 - les pieces des rouges contre ae25ba0 (api : 6 AssertionError et 9 TypeError ; client : 1 ; pro : par absence ; integra
+  e481135 feat(rang-79): D377 - MFA-5 : le code de la MFA avant l'approbation irreversible d'une suppression de compte (mfaCode au corps d'approve, ve
+  7f9109f test(rang-79): D377 - l'e2e joue le chemin leve de l'approbation (r79 neuve : sans code refuse, code faux refuse avec les 30 s, bon code app
+  e8427c8 test(rang-79): D377 - deux gardes trouvees MUETTES par la decouverte de la campagne (DI-1 : le test vidait le champ avant le second clic ; P
+  f531eac test(rang-79): D377 - neutralize-r79.py : 51 cibles, 51 mordues, toutes lues en AssertionError (AC-1 reorientee sur .passthrough(), le .stri
+  a9b7bf7 fix(rang-79): D377 - decideStepUp nommait son parametre « code » : la garde de source de MFA-1 (aucun code compare par ===) rougissait sur
+  9fc0e69 docs(rang-79): D377 - extension 3 de la table : neutralize-adm2.py et neutralize-r78.py (ancres perimees par le lot, R-6), declaree avant le
+  5033be9 test(rang-79): D377 - R-6 : ancres perimees reorientees (adm2 X-1, X-2, X-4, E-4 ; r78 V-1 inversee, V-3 retiree comme equivalente puis reor
+  50346c3 test(rang-79): D377 - env.spec : le refus de la production est jugé sur MFA-5, D-7 et le nom de la constante SEPAREMENT (V-5 de r78 etait m
+  f87b6f9 docs(rang-79): D377 - extension 4 de la table : les journaux des campagnes touchees, des portes et des mesures (declaree avant leur commit)
+  af60601 docs(rang-79): D377 - les pieces d'apres le code : les 11 campagnes touchees jouees en entier (toutes mordues, dont adm2 84/84 et r78 89/89 
+  cf9f0b2 docs(rang-79): D377 - l'arbitrage de Ko (adoption de la consigne du relecteur), premiere ecriture d'autorite, seule
+  d0f3ce2 docs(rang-79): D377 - les ecritures de cloture : section D377, bloc d'etat, ordre des rangs (RANG 79 CLOS SUR LE CODE, RANG 80 en attente de
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de d6bd6d6 : docs/preuves/D377/table-ouverture.md (attendu docs/preuves/D377/table-ouverture.md)
+== 2. tout fichier du diff est déclaré par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non déclarés sur 89 examinés : 0 (attendu 0)
+== 3. l'ordre
+  ✓ lecture adverse (e9e5cb8) avant le premier .md d'autorité (cf9f0b2) : oui (attendu oui)
+  ✓ consigne versée (e9e5cb8) avant le premier .md d'autorité : oui (attendu oui)
+  ✓ modes de défaillance (e9e5cb8) avant les rouges (67504e6), R-1 : oui (attendu oui)
+  ✓ règle des portes (e9e5cb8) avant la première pièce de mesure (67504e6) : oui (attendu oui)
+  ✓ les tests (3d46952) commités avant leurs rouges : oui (attendu oui)
+  ✓ le commit des tests ne porte aucun fichier de production : 0 (attendu 0)
+  ✓ les pièces des rouges (67504e6) AVANT le premier code (e481135), D334 : oui (attendu oui)
+  ✓ la première écriture d'autorité est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 79 (lignes ajoutées qui ouvrent le bloc) : 1 (attendu 1)
+  ✓ calibration, bras négatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ l'audit (a) (67504e6) commité avec ou avant les pièces des rouges : oui (attendu oui)
+  ✓ l'audit (b) (af60601) commité avec ou avant les pièces d'après le code (af60601) : oui (attendu oui)
+  ✓ le harnais (f531eac) commité avant sa campagne (af60601) : oui (attendu oui)
+  ✓ le commit du harnais est SEUL : neutralisation/neutralize-r79.py (attendu neutralisation/neutralize-r79.py)
+  ✓ commits d'extension de la table : 4 (attendu 4)
+  ✓ l'extension f87b6f9 est SEULE : docs/preuves/D377/table-ouverture.md (attendu docs/preuves/D377/table-ouverture.md)
+  ✓ l'extension 9fc0e69 est SEULE : docs/preuves/D377/table-ouverture.md (attendu docs/preuves/D377/table-ouverture.md)
+  ✓ l'extension b8a9457 est SEULE : docs/preuves/D377/table-ouverture.md (attendu docs/preuves/D377/table-ouverture.md)
+  ✓ l'extension 4c4a710 est SEULE : docs/preuves/D377/table-ouverture.md (attendu docs/preuves/D377/table-ouverture.md)
+  ✓ l'extension 1 (4c4a710) avant le commit des tests qu'elle couvre (3d46952) : oui (attendu oui)
+  ✓ l'extension 2 (b8a9457) avant les pièces des familles client et int (67504e6) : oui (attendu oui)
+  ✓ l'extension 3 (9fc0e69) avant la modification de neutralize-r78.py (5033be9) — R-6 : oui (attendu oui)
+  ✓ l'extension 4 (f87b6f9) avant les journaux des portes et des campagnes (af60601) : oui (attendu oui)
+  ✓ les pièces d'après le code (af60601) avant ce script (d0f3ce2) : oui (attendu oui)
+== 4. le périmètre (R-7, 1 b)
+  ✓ fichiers de apps/api/prisma/ (aucune migration, aucun schéma) : 0 (attendu 0)
+  ✓ fichiers d'apps/client : 0 (attendu 0)
+  ✓ fichiers de packages/ui : 0 (attendu 0)
+  ✓ le périmètre des paquets (UN champ : mfaCode) : packages/api-client/src/admin-client.test.ts packages/api-client/src/admin-client.ts packages/api-client/src/auth-client.test.ts packages/types/src/account.ts (attendu packages/api-client/src/admin-client.test.ts packages/api-client/src/admin-client.ts packages/api-client/src/auth-client.test.ts packages/types/src/account.ts)
+  ✓ apps/api/test : la seule intégration neuve (les voisines sont NON modifiées) : apps/api/test/int/admin-mfa-stepup.int-spec.ts (attendu apps/api/test/int/admin-mfa-stepup.int-spec.ts)
+  ✓ la première constante vaut true : 1 (attendu 1)
+  ✓ la seconde constante vaut true (MFA-5) : 1 (attendu 1)
+  ✓ specs e2e touchées : les deux existantes déclarées et la neuve : 0 (attendu 0)
+  ✓ les harnais : les deux dont des ancres sont périmées par le lot (extension 3) et le neuf : neutralisation/neutralize-adm2.py neutralisation/neutralize-r78.py neutralisation/neutralize-r79.py (attendu neutralisation/neutralize-adm2.py neutralisation/neutralize-r78.py neutralisation/neutralize-r79.py)
+== 5. la copie de la table dans ZWADJ_CONTINUITE.md
+  ✓ copie identique à la table : True (17314 caractères comparés)
+== 6. D334 point 5 : chaque pièce de rouge porte l'empreinte sha256 des fichiers de test joués
+  ✓ la lecture des rouges nomme des empreintes sha256 : oui (attendu oui)
+  ✓ les quatre pièces de rouge portent chacune l'empreinte des fichiers joués : 4 (attendu 4)
+== 7. écarts DÉCLARÉS (non comptés comme manqués, écrits pour ne pas se lire comme tenus)
+  · le commit du CODE (e481135) modifie deux fichiers de test de l'application Pro après les rouges : un test de vol unique réécrit (l'ancien envoyait trois fois sans attendre, ce que le vol unique refuse) et un assistant inutilisé retiré (lint) — section D377, § 7.
+  · la porte test est rouge à la passe sur un test d'apps/client hors lot et verte au rejeu unique — section D377, § 7.
+== bilan
+  conditions manquées : 0 (attendu 0)
