@@ -112,11 +112,20 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
       expect(() => validateEnv({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "true" }, { mfaEnforcementAvailable: false })).toThrow(/ADMIN_MFA_ENFORCED/);
     });
 
+    // Le verdict s'écrit en ASSERTION (jamais « la fonction a levé » : un refus qui lève est une exception, pas une morsure lisible — D304, R1) : on lit la valeur, ou « refusé : <message> ».
+    const drapeau = (config: Record<string, unknown>, options?: Parameters<typeof validateEnv>[1]): boolean | string => {
+      try {
+        return validateEnv(config, options).ADMIN_MFA_ENFORCED;
+      } catch (e) {
+        return `refusé : ${(e as Error).message}`;
+      }
+    };
+
     it("⛔ Rang 78 (D376, MF-20) — MFA-4 a rendu l'imposition utilisable : SANS paramètre (les constantes réelles), « true » est ADMIS en développement et en test, et rendu vrai ; absent ou « false », fermé", () => {
-      expect(validateEnv({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "true" }).ADMIN_MFA_ENFORCED).toBe(true);
-      expect(validateEnv({ ...baseEnv, NODE_ENV: "test", ADMIN_MFA_ENFORCED: "true" }).ADMIN_MFA_ENFORCED).toBe(true);
-      expect(validateEnv({ ...baseEnv, NODE_ENV: "development" }).ADMIN_MFA_ENFORCED).toBe(false);
-      expect(validateEnv({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "false" }).ADMIN_MFA_ENFORCED).toBe(false);
+      expect(drapeau({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "true" })).toBe(true);
+      expect(drapeau({ ...baseEnv, NODE_ENV: "test", ADMIN_MFA_ENFORCED: "true" })).toBe(true);
+      expect(drapeau({ ...baseEnv, NODE_ENV: "development" })).toBe(false);
+      expect(drapeau({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "false" })).toBe(false);
     });
 
     it("quand l'imposition EXISTERA (paramètre de test), « true » est accepté et rendu vrai", () => {
@@ -181,11 +190,18 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
     });
 
     it("⛔ Rang 78 (D376, R-1, MF-19) — LES DEUX BRAS : la production refuse tant que la seconde constante est fermée (même la première levée) ; elle démarre quand les deux sont levées ; le DÉVELOPPEMENT et le TEST ne l'exigent pas", () => {
-      expect(() => validateEnv(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: false })).toThrow(/MFA-5/);
-      expect(() => validateEnv(prodEnv, { mfaEnforcementAvailable: true })).toThrow(/MFA-5/);
-      expect(validateEnv(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: true }).NODE_ENV).toBe("production");
+      const verdict = (config: Record<string, unknown>, options: Parameters<typeof validateEnv>[1]): string => {
+        try {
+          return `démarre : ${validateEnv(config, options).NODE_ENV}`;
+        } catch (e) {
+          return `refusé : ${(e as Error).message}`;
+        }
+      };
+      expect(verdict(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: false })).toMatch(/^refusé : .*MFA-5/s);
+      expect(verdict(prodEnv, { mfaEnforcementAvailable: true })).toMatch(/^refusé : .*MFA-5/s);
+      expect(verdict(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: true })).toBe("démarre : production");
       for (const env of ["development", "test"]) {
-        expect(validateEnv({ ...baseEnv, NODE_ENV: env, ADMIN_MFA_ENFORCED: "true" }, { mfaEnforcementAvailable: true, mfaStepupAvailable: false }).ADMIN_MFA_ENFORCED, env).toBe(true);
+        expect(verdict({ ...baseEnv, NODE_ENV: env, ADMIN_MFA_ENFORCED: "true" }, { mfaEnforcementAvailable: true, mfaStepupAvailable: false }), env).toBe(`démarre : ${env}`);
       }
     });
 
