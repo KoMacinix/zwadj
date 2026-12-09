@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import type { BrowserContext, Page, Request } from "@playwright/test";
 import { Client } from "pg";
 import { API, DATABASE_URL } from "../playwright.config";
-import { nextTotpCode, promoteWithEnrollmentCode, rememberBackupCodes, rememberFactor } from "./mfa-admin";
+import { nextTotpCode, promoteWithEnrollmentCode, rememberBackupCodes, rememberFactor, takeBackupCode } from "./mfa-admin";
 
 /**
  * Harnais partagé des specs e2e.
@@ -307,7 +307,9 @@ export async function accessTokenOf(account: Account): Promise<string> {
   if (res.status !== 200) throw new Error(`login ${account.role} e2e a échoué (${res.status}) : ${res.text}`);
   const corps = res.json as { accessToken?: string; mfaRequired?: boolean; challengeToken?: string };
   if (corps.mfaRequired === true) {
-    const verif = await apiCall("POST", "/auth/mfa/verify", undefined, { challengeToken: corps.challengeToken, code: await nextTotpCode(account.email) });
+    // Un code de secours GARDÉ d'abord (aucune attente) : un pas TOTP ne sert qu'une fois (S-467), donc deux connexions du même compte dans le même pas attendraient jusqu'à 30 s — une spec qui publie cinq salles
+    // par le MÊME administrateur dépassait ses 90 s (r50 M-2, mesuré, D376). Les dix codes épuisés, le TOTP reprend (`nextTotpCode` attend honnêtement le pas suivant).
+    const verif = await apiCall("POST", "/auth/mfa/verify", undefined, { challengeToken: corps.challengeToken, code: takeBackupCode(account.email) ?? (await nextTotpCode(account.email)) });
     if (verif.status !== 200) throw new Error(`verify ADMIN e2e a échoué (${verif.status}) : ${verif.text}`);
     return (verif.json as { accessToken: string }).accessToken;
   }
