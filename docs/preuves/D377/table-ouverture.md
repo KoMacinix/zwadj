@@ -166,3 +166,13 @@ packages/api-client/src/auth-client.test.ts
 
 - `admin-doubles.ts` (modifié) : le faux serveur de l'administration gagne l'option `stepUp` (drapeau LEVÉ : une approbation exige `mfaCode`, jugé **à la réponse**, jamais avant — D331) ; sans l'option, rien ne change et le journal des appels garde sa forme d'avant. C'est le seul moyen d'écrire les gardes de l'écran (E5-1 à E5-9) sur un serveur honnête ; il n'était pas listé parce que la lecture de la table d'ouverture ne l'avait pas prévu.
 - `auth-client.test.ts` (modifié) : un cas — un 401 `MFA_INVALID` sur une route authentifiée n'est ni rafraîchi ni rejoué (LA-4) ; `packages/api-client/src/auth-client.ts` lui-même n'est PAS touché.
+
+### Extension 2 — les pièces des rouges que les familles jouées ont produites (déclarée AVANT le commit des pièces)
+
+```
+docs/preuves/D377/rouges/avant-client.txt
+docs/preuves/D377/rouges/avant-client-premiere-passe.txt
+docs/preuves/D377/rouges/avant-int.txt
+```
+
+- Les rouges ont été joués en QUATRE familles (`api`, `client`, `pro`, `int`) : la table d'ouverture ne listait que `avant-api.txt` et `avant-pro.txt` (conditionnels). `avant-int.txt` : l'intégration sur PostgreSQL réel (`admin-mfa-stepup.int-spec.ts`) ; `avant-client.txt` : la famille du client d'API **rejouée après la correction d'un littéral de MON test** (commit `0a25f34`) ; `avant-client-premiere-passe.txt` : la première passe, où `admin-client.test.ts` est tombé à la collecte (défaut du test, pas du code ; lu dans `lecture-des-rouges.md` § 3).
