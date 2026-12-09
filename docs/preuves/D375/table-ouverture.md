@@ -190,3 +190,9 @@ docs/preuves/D375/portes/test-e2e.txt
 docs/preuves/D375/portes/etat-machine-pendant.txt
 docs/preuves/D375/portes/veille.txt
 ```
+
+**Extension 6** (08/12/2026, AVANT les pièces d'après le code) — la pièce qui rend le BILAN des campagnes touchées (comptes, premières tentatives refusées et leurs causes, J-9 de `r33`, la reprise lancée par erreur), à côté de `touchees.txt` ; la table d'ouverture l'avait omise (la liste de D374 la portait par son extension 1).
+
+```
+docs/preuves/D375/neutralisation/bilan-touchees.txt
+```
