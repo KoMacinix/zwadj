@@ -339,8 +339,8 @@ describe("MFA-5 — le code avant l'approbation irréversible", () => {
     fireEvent.change(champDuCode()!, { target: { value: CODE } });
     confirmerBoite(boite);
     const a = await elementAttendu(() => screen.queryByRole("alert"));
-    expect(a).toHaveTextContent(ADMIN_TEXTS.errors.codes.DELETION_REQUEST_NOT_PENDING);
-    expect(a).toHaveTextContent(ADMIN_TEXTS.errors.refusedPrefix);
+    expect(a.textContent).toContain(ADMIN_TEXTS.errors.codes.DELETION_REQUEST_NOT_PENDING);
+    expect(a.textContent).toContain(ADMIN_TEXTS.errors.refusedPrefix);
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.queryByText(ADMIN_TEXTS.deletions.approved("pro@exemple.dz"))).toBeNull();
     await waitFor(() => expect(screen.queryByText("pro@exemple.dz", { exact: false })).toBeNull());
@@ -355,7 +355,7 @@ describe("MFA-5 — le code avant l'approbation irréversible", () => {
     server.failNext("approveDeletion", new NetworkError());
     confirmerBoite(boite);
     const a = await elementAttendu(() => screen.queryByRole("alert"));
-    expect(a).toHaveTextContent(ADMIN_TEXTS.errors.unknownOutcome);
+    expect(a.textContent).toContain(ADMIN_TEXTS.errors.unknownOutcome);
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.queryByText(ADMIN_TEXTS.deletions.approved("pro@exemple.dz"))).toBeNull();
     await waitFor(() => expect(appels(server, "listDeletionRequests")).toHaveLength(2));

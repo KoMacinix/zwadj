@@ -145,6 +145,8 @@ describe("E5-5 — l'envoi est à VOL UNIQUE", () => {
     fireEvent.change(champ()!, { target: { value: "123456" } });
     const bouton = elementPresent(() => within(boite()).queryByRole("button", { name: T.confirm }));
     fireEvent.click(bouton);
+    // Le champ est vidé dès l'envoi : le second clic ne se distingue du premier que si la saisie REVIENT avant que le parent ait passé `submitting` (sinon « Saisissez le code » l'écarterait, et le vol unique ne serait pas mesuré).
+    fireEvent.change(champ()!, { target: { value: "123456" } });
     fireEvent.click(bouton);
     expect(onConfirm).toHaveBeenCalledTimes(1);
   });
