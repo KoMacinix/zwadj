@@ -1,0 +1,25 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 c534bdc5d7063d33f7f511e3483745164074bbe484e87e69842392893900b4a1 ; 0 remplacement(s)
+D340 — PASSE SUR SECTEUR (R-8) — départ 08/12/2026 22:57:06
+SHA: 558efba6aa175f8f3aa8386e43d9a7c4ff363e01
+origin/main: c87e19ee3828c76b7b91d5beedb803bb197e02ac
+arbre (git status --short): []
+stash: []
+état machine JUSTE AVANT: 22:57:06 | SECTEUR | RAM libre 6,727 Mo | chrome 0 | headless_shell 0 | node 0
+docker: zwadj-db Up 9 hours
+ports d'e2e occupés (3100 3101 5273 5274): []
+=== typecheck — départ 22:57:10 — 22:57:10 | SECTEUR | RAM libre 6,679 Mo | chrome 0 | headless_shell 0 | node 0
+    typecheck : code de sortie 0 · durée 22 s · fin 22:57:33 — 22:57:34 | SECTEUR | RAM libre 6,740 Mo | chrome 0 | headless_shell 0 | node 0
+=== lint — départ 22:57:34 — 22:57:34 | SECTEUR | RAM libre 6,737 Mo | chrome 0 | headless_shell 0 | node 0
+    lint : code de sortie 0 · durée 15 s · fin 22:57:50 — 22:57:51 | SECTEUR | RAM libre 6,713 Mo | chrome 0 | headless_shell 0 | node 0
+=== test — départ 22:57:51 — 22:57:51 | SECTEUR | RAM libre 6,702 Mo | chrome 0 | headless_shell 0 | node 0
+    test : code de sortie 0 · durée 129 s · fin 23:00:00 — 23:00:00 | SECTEUR | RAM libre 6,857 Mo | chrome 0 | headless_shell 0 | node 0
+=== build — départ 23:00:00 — 23:00:01 | SECTEUR | RAM libre 6,858 Mo | chrome 0 | headless_shell 0 | node 0
+    build : code de sortie 0 · durée 30 s · fin 23:00:31 — 23:00:32 | SECTEUR | RAM libre 6,728 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-int — départ 23:00:32 — 23:00:32 | SECTEUR | RAM libre 6,743 Mo | chrome 0 | headless_shell 0 | node 0
+    test-int : code de sortie 0 · durée 627 s · fin 23:11:00 — 23:11:01 | SECTEUR | RAM libre 5,988 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-e2e — départ 23:11:01 — 23:11:01 | SECTEUR | RAM libre 6,012 Mo | chrome 0 | headless_shell 0 | node 0
+    test-e2e : code de sortie 0 · durée 434 s · fin 23:18:15 — 23:18:15 | SECTEUR | RAM libre 6,059 Mo | chrome 0 | headless_shell 0 | node 0
+état machine JUSTE APRÈS: 23:18:16 | SECTEUR | RAM libre 6,053 Mo | chrome 0 | headless_shell 0 | node 0
+arbre après la passe (git status --short): []
+fin 08/12/2026 23:18:16
+PASSE TERMINEE — échantillons sur BATTERIE pendant la passe : 0 sur 42

@@ -1,0 +1,28 @@
+# D360 — pièce « D375 porte typecheck » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 28 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1525 octets, sha256 beec407a41a17b31aa0aa941843f563daae374f6d431bf4753f239996e53c84e.
+⛔ PIÈCE MASQUÉE — D375 porte typecheck. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 773 octets, sha256 f331a02f7d530dcf05b5d3f74465987592341fb548ac09ddfa8674a37c3417be. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 9ca06b4eec063075e5029b035a1e5a5794dc471bce46be177d13b2a7c75627bf ; 0 remplacement(s)
+
+> zwadj@ typecheck C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj
+> pnpm -r run typecheck
+
+Scope: 9 of 10 workspace projects
+e2e typecheck$ tsc --noEmit
+packages/types typecheck$ tsc --noEmit
+packages/types typecheck: Done
+e2e typecheck: Done
+packages/api-client typecheck$ tsc --noEmit
+packages/ui typecheck$ tsc --noEmit
+packages/i18n typecheck$ tsc --noEmit
+packages/i18n typecheck: Done
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/client typecheck$ tsc --noEmit
+apps/pro typecheck$ tsc --noEmit
+apps/api typecheck$ tsc --noEmit
+apps/client typecheck: Done
+apps/pro typecheck: Done
+apps/api typecheck: Done

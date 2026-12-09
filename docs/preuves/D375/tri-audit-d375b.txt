@@ -1,0 +1,15 @@
+D375 — tri de l'audit de secrets (b), AVANT le commit des pièces d'après le code (D298, D299)
+
+Audit : python3 neutralisation/audit-secrets.py --sortie docs/preuves/D375/audit-secrets-d375b.txt (08/12/2026, 14 013 contextes lus ; sortie scellée, relue identique : True, sceau vérifié à la relecture : True ; code de sortie 1 = alertes à trier, attendu).
+Tri : python3 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D375/audit-secrets-d375a.txt docs/preuves/D375/audit-secrets-d375b.txt
+  calibration : deux bras ✓ ; alertes ABSENTES de la précédente : 397 (ventilation : jeton 386 · mot-de-passe 6 · valeur-nommee-secrete 5) sur 14 013 contextes, contre 13 616 pour (a).
+
+Lues au contexte de la sortie scellée ET à la ligne de la pièce qu'elles citent — AUCUNE valeur réelle :
+- 384 [jeton] `portes/test-e2e.txt` (192) et `portes/e2e-passe-2.txt` (192) — les liens de vérification d'e-mail que le serveur de développement imprime pendant l'e2e (`[WebServer] http://localhost:5273/auth/verification-email?token=<jeton masqué #N (43 car.)>`) : le jeton y est DÉJÀ remplacé par le versement masqué, l'audit ne voit que le mot « token= ». Même constat qu'à D374 (b), (d). Lignes 322, 334 de `e2e-passe-2.txt` et 323, 335 de `test-e2e.txt` lues.
+- 3 [mot-de-passe] `portes/test-int.txt` (lignes 48, 559, 652) — des TITRES de tests d'intégration (« un membre dont le mot de passe est À CHANGER… », « forgot-password … CONSTANTE », « un mot de passe TEMPORAIRE : à changer tant qu'il est valable… »), imprimés par le rapporteur de vitest : aucune valeur.
+- 1 [mot-de-passe] `neutralisation/touchees/r44.txt:455` — un message d'échec de `r44` qui cite du SQL (`UPDATE pro_staff_members SET password… must_change_password = …`) : des NOMS de colonnes.
+- 1 [valeur-nommee-secrete] `outils/verser-masque.sh:13` — un COMMENTAIRE de mon outil, qui écrit « `?secret=` » pour dire que la fixture est tronquée avant : un nom de paramètre, aucune valeur.
+- 8 [mot-de-passe 2, jeton 2, valeur-nommee-secrete 4] `tri-audit-d375a.txt` (lignes 9 à 12) — le texte du tri précédent, qui cite « jeton », « mot-de-passe » et le bras de calibration de l'outil : un écho de ma propre pièce, par construction (c'est ce que D298 appelle l'écho).
+Rien d'autre.
+
+Contrôle « 0 valeur réelle sur N fichiers » : non rejoué — aucun journal à valeurs réelles dans cette session (les valeurs de ce lot sont celles de bases jetables, tirées à chaque exécution, et ne sont écrites dans aucun fichier : les tests n'impriment ni secret, ni code, ni jeton). Le versement des pièces issues de sorties brutes (les consoles des campagnes, les journaux des portes : 22 fichiers) est passé par `docs/preuves/D375/outils/verser-masque.sh`, dont la dernière étape cherche les formes du secret TOTP (calibrée sur deux bras) : 0 trouvée ; UNE pièce (`neutralisation/campagne-r77.txt`) a d'abord été REFUSÉE par cette étape (le préfixe d'un lien `otpauth://` cité par un message d'échec de la cible E-18, tronqué avant tout secret) : l'outil a gagné une étape de masquage COMPTÉE (2 occurrences, écrites en tête de la pièce) et la pièce a été reversée.

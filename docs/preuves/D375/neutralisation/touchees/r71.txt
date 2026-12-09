@@ -1,0 +1,192 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 6d6bbf9a2ba25a3de4e2ddc86bf22fb7a35d55c92684763fbe87219002c7674e ; 0 remplacement(s)
+empreinte du harnais (sha256) : a9e05eb0485b255c600841da0c5f1614eb439a5702d809fc210aab4118cdd6ed  (neutralize-r71.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (aucune ligne d'`apps/client`, de `packages/ui`, `packages/api-client` ; UNE migration, celle du lot ; plage close du rang 71) :
+  contrôle de périmètre ✓ 58 fichier(s) du rang 71 (`84bc3bc..3aa4790`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · migration du lot présente : True (attendu True) · calibration 2 bras ✓
+cibles : 45 déclarées · 45 jouées · 0 non jouée(s) (sans --int ni --e2e) · 11 mesure(s) distincte(s) · 11 fichier(s) muté(s)
+  pré-vol e2e-r71 : code 0 · ok 4 · x 0
+  pré-vol int-logout : code 0 · passés 14 · en échec 0
+  pré-vol int-migration : code 0 · passés 39 · en échec 0
+  pré-vol int-rotation : code 0 · passés 14 · en échec 0
+  pré-vol int-schema : code 0 · passés 21 · en échec 0
+  pré-vol logout-pur : code 0 · passés 6 · en échec 0
+  pré-vol magasin : code 0 · passés 4 · en échec 0
+  pré-vol rotation : code 0 · passés 20 · en échec 0
+  pré-vol sources : code 0 · passés 37 · en échec 0
+  pré-vol unnoted : code 0 · passés 11 · en échec 0
+  pré-vol verrou : code 0 · passés 11 · en échec 0
+✓ A-1. ⛔ MD-A3 — la déconnexion du compte ne ferme PLUS la session du membre (ME-15 rouverte)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · passés 8 · en échec 6 · AssertionError: la session du Manager est terminée par la déconnexion: expected null to be 'LOGOUT' // Object.is equality
+✓ A-2. ⛔ MD-A13 — le magasin reçoit le jeton EN CLAIR (aucune session ne se trouve : rien n'est fermé)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · passés 8 · en échec 6 · AssertionError: le jeton rejoué n'identifie personne: expected { …(4) } to be null
+✓ A-3. ⛔ MD-A3 — le cookie du membre n'est PAS effacé par la réponse
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · passés 8 · en échec 6 · AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+✓ A-4. ⛔ S-396, MD-A1 — le cookie du membre est effacé même quand il n'est PAS présenté (un en-tête de plus pour un compte CLIENT)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · passés 11 · en échec 3 · AssertionError: aucun en-tête de plus pour un compte sans couche: expected { name: 'zwadj_ss', value: '', …(2) } to be undefined
+✓ A-5. ⛔ MD-A5 — l'ORDRE est inversé : le jeton de rafraîchissement d'abord, la session du membre ensuite
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [logout-pur] code 1 · passés 2 · en échec 4 · AssertionError: expected [ 'jeton', 'membre', 'cookies' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+✓ A-6. ⛔ MD-A4 — un échec de la session du membre ARRÊTE tout : le jeton n'est pas révoqué, les cookies ne s'effacent pas
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [logout-pur] code 1 · passés 4 · en échec 2 · AssertionError: expected [ 'membre' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+✓ A-7. ⛔ S-394 — les cookies ne s'effacent PLUS après un échec (l'erreur part avant l'effacement)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [logout-pur] code 1 · passés 2 · en échec 4 · AssertionError: expected [ 'membre', 'jeton' ] to deeply equal [ 'membre', 'jeton', 'cookies' ]
+   [int-logout] code 1 · passés 12 · en échec 2 · AssertionError: zwadj_ss : la réponse l'efface: expected 'zwadj_ss absent de la réponse' to be '' // Object.is equality
+✓ A-8. ⛔ S-394 — un échec est TU : la déconnexion répond « ok » alors qu'une fermeture a échoué
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [logout-pur] code 1 · passés 2 · en échec 4 · AssertionError: expected null to be 'échec forcé : membre' // Object.is equality
+   [int-logout] code 1 · passés 12 · en échec 2 · AssertionError: expected 200 to be 500 // Object.is equality
+✓ A-9. ⛔ MD-A10 — une session DÉJÀ terminée est réécrite (sa date, une seconde ligne)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 3 · en échec 1 · AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'ended_at IS NULL'
+   [int-logout] code 1 · passés 12 · en échec 2 · AssertionError: la date de fin est celle de K-16: expected '2026-12-08T23:53:01.158Z' to be '2026-12-08T23:53:01.145Z' // Object.is equality
+✓ A-10. ⛔ MD-A9 — une session INACTIVE (morte) est réécrite `LOGOUT`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 3 · en échec 1 · AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'last_activity_at > now() - make_inter…'
+   [int-logout] code 1 · passés 13 · en échec 1 · AssertionError: la déconnexion ne réécrit pas une session morte d'inactivité: expected 2026-12-08T23:53:28.634Z to be null
+✓ A-11. ⛔ MD-A9 — une session au PLAFOND (morte) est réécrite `LOGOUT`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 3 · en échec 1 · AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'expires_at > now()'
+   [int-logout] code 1 · passés 13 · en échec 1 · AssertionError: expected 2026-12-08T23:53:57.482Z to be null
+✓ A-12. ⛔ MD-A7 — une fin SANS trace : la ligne `staff.logout` n'est plus écrite
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 1 · en échec 3 · AssertionError: expected [] to deeply equal [ { data: { …(7) } } ]
+   [int-logout] code 1 · passés 11 · en échec 3 · AssertionError: expected [] to deeply equal [ { action: 'staff.logout', …(7) } ]
+✓ A-13. ⛔ MD-A8 — la ligne porte le MAUVAIS acteur (le membre à la place du compte de la salle)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 3 · en échec 1 · AssertionError: expected [ { data: { …(7) } } ] to deeply equal [ { data: { …(7) } } ]
+   [int-logout] code 1 · passés 10 · en échec 4 · AssertionError: {"statusCode":500,"message":"Internal server error","path":"/api/v1/auth/logout","timestamp":"2026-12-08T23:54:49.303Z"}: ex
+✓ A-14. ⛔ MD-A12 — D11 : TOUTES les sessions du membre se ferment (celle d'un autre poste comprise)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-logout] code 1 · passés 13 · en échec 1 · AssertionError: la session de l'autre poste est ouverte: expected 2026-12-08T23:55:13.368Z to be null
+✓ A-15. ⛔ S-395 — un membre NON actif : sa session est réécrite `LOGOUT`
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [magasin] code 1 · passés 3 · en échec 1 · AssertionError: expected 'UPDATE pro_staff_sessions AS sortie S…' to contain 'status = \'ACTIVE\''
+✓ B-1. ⛔ MD-B1 — la rotation ne ferme AUCUNE session
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 6 · AssertionError: expected [] to have a length of 1 but got +0
+   [int-rotation] code 1 · passés 8 · en échec 6 · AssertionError: une session VIVANTE est terminée par la rotation: expected { ended: false, reason: null } to deeply equal { ended: true, …(1
+✓ B-2. ⛔ MD-B2 — la rotation écrit une raison EXISTANTE (`LOGOUT`) : le journal ment
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 19 · en échec 1 · AssertionError: expected 'UPDATE pro_staff_sessions AS rs SET e…' to contain 'SET ended_at = now(), end_reason = ?:…'
+   [sources] code 1 · passés 36 · en échec 1 · AssertionError: aucune raison EXISTANTE n'est écrite par la rotation: expected true to be false // Object.is equality
+   [int-rotation] code 1 · passés 12 · en échec 2 · AssertionError: une session VIVANTE est terminée par la rotation: expected { ended: true, reason: 'LOGOUT' } to deeply equal { ended: true, 
+✓ B-3. ⛔ MD-B4 — la rotation ferme aussi les sessions MORTES d'inactivité (la condition d'inactivité tombe de la fin)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 19 · en échec 1 · AssertionError: expected 'UPDATE pro_staff_sessions AS rs SET e…' to contain 'last_activity_at > now() - make_inter…'
+   [int-rotation] code 1 · passés 10 · en échec 4 · AssertionError: une session morte ou terminée garde son état: expected { ended: true, …(1) } to deeply equal { ended: false, reason: null }
+✓ B-4. ⛔ MD-B6 — le `--dry-run` compte AUTRE CHOSE que ce que la rotation ferme (la condition d'inactivité tombe du comptage)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 19 · en échec 1 · AssertionError: last_activity_at > now() - make_interval(mins => ?::int): expected 'SELECT count(*)::int AS n FROM pro_st…' to contain 'last
+   [int-rotation] code 1 · passés 13 · en échec 1 · AssertionError: expected { outcome: 'WOULD_ROTATE', …(2) } to deeply equal { outcome: 'WOULD_ROTATE', …(2) }
+✓ B-5. ⛔ MD-B8 — « rien à faire » ignore les sessions : des sessions vivantes sans état de PIN ne sont pas fermées par une rotation qui les voit
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 19 · en échec 1 · AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+   [int-rotation] code 1 · passés 13 · en échec 1 · AssertionError: expected { outcome: 'NOTHING' } to deeply equal { outcome: 'ROTATED', …(2) }
+✓ B-6. ⛔ MD-B5 — la fin des sessions est écrite HORS de la transaction : un journal ou un commit qui échoue la laisse derrière lui
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 14 · en échec 6 · AssertionError: promise resolved "{ outcome: 'ROTATED', cleared: 3, …(1) }" instead of rejecting
+   [int-rotation] code 1 · passés 12 · en échec 2 · AssertionError: rien n'a bougé : ni colonne, ni session, ni journal: expected { …(4) } to deeply equal { …(4) }
+✓ B-7. ⛔ MD-B10 — la ligne de journal ne dit plus combien de sessions ont été fermées
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 17 · en échec 3 · AssertionError: expected { nom: 'audit', …(1) } to deeply equal { nom: 'audit', …(1) }
+   [int-rotation] code 1 · passés 11 · en échec 3 · AssertionError: expected [ { liveSessions: +0, …(1) } ] to deeply equal [ { membersWithPinState: +0, …(1) } ]
+✓ B-8. ⛔ MD-B6 — le `--dry-run` FERME les sessions (il écrit)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 18 · en échec 2 · AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+   [int-rotation] code 1 · passés 12 · en échec 2 · AssertionError: expected { …(4) } to deeply equal { …(4) }
+✓ B-9. ⛔ MD-B15 — le type PARTAGÉ diverge de la base (la valeur renommée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [rotation] code 1 · passés 19 · en échec 1 · AssertionError: expected [ 'SECRET_ROTATED', 10 ] to deeply equal [ 'PIN_SECRET_ROTATED', 10 ]
+   [int-schema] code 1 · passés 20 · en échec 1 · AssertionError: le type partagé `StaffSessionEndReason` = l'énumération de la base: expected 'IDLE,LOGOUT,DISABLED,PASSWORD_CHANGED…' to be 
+✓ B-10. ⛔ MD-B13, MD-B14 — la MIGRATION ajoute une autre valeur
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-schema] code 1 · passés 20 · en échec 1 · AssertionError: expected [ { t: 'StaffRole', …(1) }, …(2) ] to deeply equal [ { t: 'StaffRole', …(1) }, …(2) ]
+   [int-migration] code 1 · passés 37 · en échec 2 · AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+✓ B-11. ⛔ MD-B16 — l'enveloppe ne dit plus combien de sessions elle a fermées
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-rotation] code 1 · passés 13 · en échec 1 · AssertionError: le script dit combien de sessions il a fermées (rang 71): expected 'Base visée : localhost:5432/zwadj_tes…' to match /et 4 s
+✓ B-12. ⛔ S-399, MD-B12 — le module de rotation se met à NOMMER les appareils
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [sources] code 1 · passés 36 · en échec 1 · AssertionError: aucun appareil n'est nommé: expected true to be false // Object.is equality
+✓ C-1. ⛔ MD-C1 à MD-C4 — la boîte du menu ne se ferme PLUS au verrou (ni au rendu, ni par l'état)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 8 · en échec 3 · AssertionError: expected <div …(4)>…(2)</div> to be null
+✓ C-2. ⛔ MD-C1 — la boîte n'est fermée qu'AU RENDU : son état reste ouvert, elle REVIENT au même membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 10 · en échec 1 · AssertionError: expected <div …(4)>…(2)</div> to be null
+✓ D-1. ⛔ MD-D1, MD-D4 — le temporaire n'est plus EFFACÉ au verrou : il revient au même responsable
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 8 · en échec 3 · AssertionError: la phrase « non noté »: expected null not to be null
+✓ D-2. ⛔ MD-D2, MD-D4 — la carte ne dit plus au portillon qu'un temporaire est à l'écran : aucune phrase au retour
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 7 · en échec 4 · AssertionError: la phrase « non noté »: expected null not to be null
+✓ D-3. ⛔ MD-D6 — un temporaire NOTÉ n'est pas retiré de l'écran pour le portillon : une phrase sans objet au retour
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 10 · en échec 1 · AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+✓ D-4. ⛔ MD-D7 — quitter la page laisse la marque « à l'écran » : un verrou pendant l'absence pose une phrase sans objet
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 10 · en échec 1 · AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+✓ D-5. ⛔ MD-D8 — la phrase ne part plus au geste suivant confirmé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 10 · en échec 1 · AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+✓ D-6. ⛔ MD-D4 — la carte n'affiche plus la phrase
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 7 · en échec 4 · AssertionError: la phrase « non noté »: expected null not to be null
+✓ D-7. ⛔ MD-D1 à MD-D3 — le portillon ne pose plus la marque quand l'application se couvre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [unnoted] code 1 · passés 5 · en échec 6 · AssertionError: expected null to deeply equal { …(2) }
+   [verrou] code 1 · passés 7 · en échec 4 · AssertionError: la phrase « non noté »: expected null not to be null
+✓ D-8. ⛔ MD-D5 — un AUTRE membre identifié n'efface plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [unnoted] code 1 · passés 10 · en échec 1 · AssertionError: expected { …(2) } to be null
+   [verrou] code 1 · passés 10 · en échec 1 · AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+✓ D-9. ⛔ MD-D8 — « la phrase a servi » n'efface plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [unnoted] code 1 · passés 10 · en échec 1 · AssertionError: expected { …(2) } to be null
+   [verrou] code 1 · passés 10 · en échec 1 · AssertionError: expected <p class="alert alert-error" …(1)></p> to be null
+✓ D-10. — la couche ÉTEINTE n'efface plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [unnoted] code 1 · passés 10 · en échec 1 · AssertionError: expected { …(2) } to be null
+✓ D-11. ⛔ MD-D4 — le fournisseur n'expose plus la marque
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 7 · en échec 4 · AssertionError: la phrase « non noté »: expected null not to be null
+✓ D-12. ⛔ MD-D2 — le fournisseur ne transmet plus « un temporaire est à l'écran »
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verrou] code 1 · passés 7 · en échec 4 · AssertionError: la phrase « non noté »: expected null not to be null
+✓ X-1. ⛔ (navigateur) ME-15 rouverte : la déconnexion du compte ne ferme plus la session du membre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r71] code 1 · ok 3 · x 1 · Error: la session du Manager est terminée par la déconnexion du compte
+✓ X-2. ⛔ (navigateur) la boîte du menu reste au-dessus de l'écran de verrouillage
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r71] code 1 · ok 3 · x 1 · Error: Timed out 7000ms waiting for expect(locator).toHaveCount(expected)
+✓ X-3. ⛔ (navigateur) la carte ne dit plus « non noté » au même responsable
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r71] code 1 · ok 2 · x 2 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+✓ X-4. ⛔ (navigateur) le temporaire n'est plus effacé au verrou par l'inactivité : il revient au même responsable
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [e2e-r71] code 1 · ok 3 · x 1 · Error: Timed out 30000ms waiting for expect(locator).toBeVisible()
+  empreintes : 11 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+45 garde(s) mordue(s) sur 45 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 45 sur 45, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

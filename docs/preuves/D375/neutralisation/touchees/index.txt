@@ -1,0 +1,27 @@
+D375 — les deux index du pilote de session (hors dépôt), recopiés tels quels
+
+=== premier jeu (8 campagnes à la suite) ===
+18:35:55 début r74 --int
+18:42:30 fin r74 code 0 durée 395 s ; 30 garde(s) mordue(s) sur 30 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 30 sur 30, 0, 0, 0)
+18:42:31 début r76 --int
+18:42:31 fin r76 code 2 durée 0 s ; 
+18:42:32 début r72 --int --e2e
+18:44:59 fin r72 code 2 durée 147 s ; 
+18:44:59 début r71 --int --e2e
+19:21:54 fin r71 code 0 durée 2215 s ; 45 garde(s) mordue(s) sur 45 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 45 sur 45, 0, 0, 0)
+19:21:55 début r58 --int
+20:07:06 fin r58 code 0 durée 2712 s ; 106 garde(s) mordue(s) sur 106 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 106 sur 106, 0, 0, 0)
+20:07:07 début r33 --int
+21:15:39 fin r33 code 1 durée 4112 s ; 94 garde(s) mordue(s) sur 95 cible(s) jouée(s) · 1 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 95 sur 95, 0, 0, 0)
+21:15:40 début r62 --int --e2e
+22:03:36 fin r62 code 0 durée 2876 s ; 69 garde(s) mordue(s) sur 69 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int ni --e2e) (attendu : 69 sur 69, 0, 0, 0)
+22:03:36 début r44 --int
+22:24:58 fin r44 code 0 durée 1282 s ; 236 garde(s) mordue(s) sur 236 cible(s) jouée(s) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --int) (attendu : 236 sur 236, 0, 0, 0)
+22:24:58 TOUT FINI
+
+=== rejeu de r76 puis r72 (ancres reportées, garde ADMIN inscrite) ===
+22:25:28 début r76 --int
+22:31:33 fin r76 code 0 durée 365 s ; 37 garde(s) mordue(s) sur 37 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 37 sur 37, 0, 0, 0)
+22:31:33 début r72 --int --e2e
+22:38:31 fin r72 code 0 durée 418 s ; 19 garde(s) mordue(s) sur 19 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 19 sur 19, 0, 0, 0)
+22:38:31 TOUT FINI

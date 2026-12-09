@@ -1,0 +1,17 @@
+D375 — R-6 : quelles campagnes LISENT un fichier `.py` que le lot touche (08/12/2026)
+
+Fichiers `.py` touchés (git diff --name-only c87e19e HEAD) : 5
+  docs/preuves/D375/outils/chercher-secrets.py
+  docs/preuves/D375/rouges/jouer-rouges.py
+  docs/preuves/D375/rouges/lire-rouges.py
+  neutralisation/neutralize-r76.py
+  neutralisation/neutralize-r77.py
+
+Campagnes parcourues : 90 (`neutralisation/neutralize-*.py`). `grep -l <nom>` sur ces 90 fichiers, hors le fichier lui-même :
+  chercher-secrets.py : 0 campagne
+  jouer-rouges.py     : 0 campagne
+  lire-rouges.py      : 0 campagne
+  neutralize-r77.py   : 0 campagne
+  neutralize-r76.py   : 0 campagne qui le LIT (seul `neutralize-r77.py` le CITE, dans son en-tête : « COPIÉS de neutralize-r76.py »)
+
+ATTENDU : 0 campagne qui lise un `.py` touché — OBTENU : 0. `neutralize-r76.py` et `neutralize-r77.py` sont eux-mêmes des campagnes, jouées en entier (37 sur 37 ; 54 sur 54).

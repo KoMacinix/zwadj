@@ -1,0 +1,77 @@
+# D360 — pièce « D375 r72 premier essai » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 77 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 6388 octets, sha256 12f89a245c1428f66afeccc5ca2645dc414d22d730c305407aa699e201f74f12.
+⛔ PIÈCE MASQUÉE — D375 r72 premier essai. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 5633 octets, sha256 d09804412fd5677bc44caed145956b2d8f9d9ff2afaac83d927686c8d7dee3bf. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 4c4c8339529772f33c974eb52337afdf081e98c566e473467c38d841af07959f ; 0 remplacement(s)
+empreinte du harnais (sha256) : df9ebbd7144de4722a3803a66402611445d2acd381c35e18e06b995a55f649ff  (neutralize-r72.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (apps/api/src/auth seul ; aucune ligne d'`apps/client`, `apps/pro`, `packages/`, `apps/api/prisma` ni de migration ; plage close du rang 72) :
+  contrôle de périmètre ✓ 29 fichier(s) du rang 72 (`d65569f..8bed76d`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 19 déclarées · 19 jouées · 0 non jouée(s) (sans --e2e) · 5 mesure(s) distincte(s) · 4 fichier(s) muté(s)
+  pré-vol e2e-r72 : code 0 · ok 3 · x 0
+  pré-vol garde : code 0 · passés 19 · en échec 0
+  pré-vol int : code 0 · passés 14 · en échec 0
+✗ PRÉ-VOL source : code 1, ROUGE — passés 10 · en échec 1
+sure rien) 2ms
+   × D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit 27ms
+     → fichiers qui nomment ADMIN hors de la liste fermée :
+mfa/admin-mfa-enrollment.prisma.ts: expected [ Array(1) ] to deeply equal []
+   ✓ D370 — MD-11 : aucune route ADMIN « marquée autrement » > les deux contrôleurs ADMIN portent l'exigence au niveau de la CLASSE (la relecture lit `@Roles` : une route de plus en hérite) 3ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > seuls le module pur, le garde et la déclaration du fournisseur nomment le port ou le verdict ; l'adaptateur nomme la classe, pas le jeton 2ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde appelle `.read(` EXACTEMENT une fois et le verdict EXACTEMENT une fois : une seule lecture par appel 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le garde ne CAPTURE aucune erreur (MD-6) et ne connaît pas Prisma (D187) 1ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > le module pur ne dépend de rien (aucun import de framework, de base ni d'horloge) 2ms
+   ✓ D370 — R-2 : UNE lecture, à UN endroit ; MD-6 : jamais « ouvert » sur une panne > la lecture du compte est UNE requête par clé primaire : le rôle, le statut et le facteur, par UNE jointure — l'adaptateur ne rend rien d'autre 2ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  18:44:57
+   Duration  1.52s (transform 108ms, setup 0ms, collect 302ms, tests 53ms, environment 0ms, prepare 302ms)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\api:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/auth/admin-routes-source-guard.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/admin-routes-source-guard.spec.ts > D370 — MD-11 : aucune route ADMIN « marquée autrement » > ⛔ SEULS les fichiers de la liste fermée nomment ADMIN comme valeur : un fichier neuf qui le nomme est vu et décidé par écrit
+AssertionError: fichiers qui nomment ADMIN hors de la liste fermée :
+mfa/admin-mfa-enrollment.prisma.ts: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "mfa/admin-mfa-enrollment.prisma.ts",
++ ]
+
+ ❯ src/auth/admin-routes-source-guard.spec.ts:102:94
+    100|     const nommant = sources.filter((s) => ADMIN_VALEUR.test(s.code)).m…
+    101|     const hors = nommant.filter((c) => !(c in ADMIN_AUTORISE));
+    102|     expect(hors, `fichiers qui nomment ADMIN hors de la liste fermée :…
+       |                                                                                              ^
+    103|     // Et la liste n'est pas périmée : chacun des fichiers autorisés n…
+    104|     const inutiles = Object.keys(ADMIN_AUTORISE).filter((c) => !nomman…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

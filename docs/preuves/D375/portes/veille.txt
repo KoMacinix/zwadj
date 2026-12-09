@@ -1,0 +1,6 @@
+D375 — la veille du poste (S-338, réponse de Ko du rang 63 : « OUI, une session PEUT tenir le poste éveillé pendant ses mesures longues, aux conditions de S-338 »)
+
+- Script : `docs/preuves/D361/neutralisation/construction/tenir-eveille.ps1`, rejoué TEL QUEL (une requête `SetThreadExecutionState` limitée à UN processus ; aucun réglage d'alimentation de Windows modifié).
+- Démarrée : 08/12/2026 18:35:29, processus 7792, lancée seule, cachée.
+- Arrêtée : 08/12/2026 23:26:01 (Stop-Process), puis VÉRIFIÉE arrêtée : « veille PID 7792 : arrêtée et vérifiée arrêtée » ; 0 processus dont la ligne de commande contient « tenir-eveille ».
+- Le poste est resté sur SECTEUR pendant toute la durée (échantillons sur batterie pendant la passe des portes : 0 sur 42).

@@ -9,6 +9,19 @@ BRUT="$1"; CIBLE="$2"; LIB="$3"
 TMP="$(mktemp -d)"
 python3 docs/preuves/D372/outils/masquer-codes.py "$BRUT" "$TMP/m1.txt" || { echo "✗ masquer-codes a échoué"; exit 2; }
 python3 docs/preuves/D372/outils/verser.py "$TMP/m1.txt" "$CIBLE" "$LIB" || { echo "✗ verser a échoué"; exit 2; }
+# Étape ajoutée à la désignation de la campagne `r77` (D375) : le PRÉFIXE `otpauth://` d'un lien d'authentification est masqué, et le nombre de remplacements est ÉCRIT en tête de la pièce. Un message d'échec de
+# vitest cite la fixture d'un test (`otpauth://totp/Zwadj:aya.b+x@example.…`, tronquée AVANT `?secret=`) : ce n'est pas un secret, mais le préfixe n'a rien à faire dans une pièce versée.
+python3 - "$CIBLE" <<'PYEOF'
+import re, sys
+p = sys.argv[1]
+t = open(p, encoding="utf-8", newline="").read()
+NL = chr(10)
+t2, n = re.subn(r"otpauth://", "‹otpauth masqué›://", t, flags=re.I)
+if n:
+    t2 = "# D375 — " + str(n) + " occurrence(s) du préfixe d'un lien d'authentification remplacée(s) par « ‹otpauth masqué›:// » (une fixture de test, tronquée avant tout secret)." + NL + t2
+open(p, "w", encoding="utf-8", newline="").write(t2)
+print("otpauth : " + str(n) + " occurrence(s) masquee(s)")
+PYEOF
 if ! python3 docs/preuves/D375/outils/chercher-secrets.py "$CIBLE"; then
   rm -f "$CIBLE"; echo "✗ UN SECRET TOTP EST DANS LA PIÈCE : elle est supprimée, ne rien commiter"; rm -rf "$TMP"; exit 1
 fi

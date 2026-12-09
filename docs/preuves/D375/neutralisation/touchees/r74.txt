@@ -1,0 +1,135 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 c65ff0344debbd6bdc55be205e41ec947891a823ae82999bd740253bd4c81d30 ; 6 remplacement(s)
+empreinte du harnais (sha256) : 0c43069aea80daee50f94f440d4264605c387a2306d8d96896c3aa6ab2487c29  (neutralize-r74.py)
+  calibration ✓ en-têtes REGROUPÉS puis AssertionError : MORD (attendu MORD)
+  calibration ✓ plantage (TypeError) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ erreur de REQUÊTE Testing Library : PAS une morsure (S-192 refusée, D352) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plantage à l'intérieur du rendu (TypeError), même si le DOM est vide ensuite : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ rien d'exécuté sous filtre : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ autre version : VERSION (attendu VERSION)
+  calibration ✓ crochet en échec (bloc de FICHIER, 1 skipped) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ le titre attendu n'échoue pas (un autre, si) : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ délai dépassé (jamais une morsure) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ plafond de console (Error de test-setup, pas une assertion) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, assertion : MORD (attendu MORD)
+  calibration ✓ playwright, plantage sans expect( : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ playwright, rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ playwright, crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ découverte : 3 échec(s) lu(s) (attendu 3)
+  calibration : 15 bras · 0 manqué(s) (attendu 0)
+contrôle de périmètre (aucune route, aucun contrôleur ni module, aucune ligne d'`apps/client`, `apps/pro`, `packages/` ; dans `apps/api/src`, la MFA et les fichiers déclarés seuls ; plage close du rang 74) :
+  contrôle de périmètre ✓ 52 fichier(s) du rang 74 (`cb1ddb2..e2dc8fc`) examiné(s) · 0 dans le périmètre interdit (attendu 0) · calibration 2 bras ✓
+cibles : 30 déclarées · 30 jouées · 0 non jouée(s) (sans --e2e) · 13 mesure(s) distincte(s) · 10 fichier(s) muté(s)
+  pré-vol codes : code 0 · passés 13 · en échec 0
+  pré-vol coffre : code 0 · passés 17 · en échec 0
+  pré-vol effacement : code 0 · passés 32 · en échec 0
+  pré-vol env : code 0 · passés 39 · en échec 0
+  pré-vol essais : code 0 · passés 18 · en échec 0
+  pré-vol int-mfa : code 0 · passés 15 · en échec 0
+  pré-vol int-promotion : code 0 · passés 17 · en échec 0
+  pré-vol int-reset : code 0 · passés 7 · en échec 0
+  pré-vol promotion : code 0 · passés 20 · en échec 0
+  pré-vol reset : code 0 · passés 14 · en échec 0
+  pré-vol source : code 0 · passés 16 · en échec 0
+  pré-vol totp : code 0 · passés 36 · en échec 0
+  pré-vol verif : code 0 · passés 11 · en échec 0
+✓ T-1. ⛔ le décalage de la troncature dynamique ne lit que trois bits (RFC 4226 : quatre)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · passés 31 · en échec 5 · AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+✓ T-2. ⛔ le compteur est écrit petit-boutiste (RFC 4226 : grand-boutiste)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · passés 29 · en échec 7 · AssertionError: expected '‹totp masqué›' to be '‹totp masqué›' // Object.is equality
+✓ T-3. ⛔ l'alphabet Base32 a deux symboles intervertis (RFC 4648)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · passés 32 · en échec 4 · AssertionError: expected 'MZXW7===' to be 'MZXW6===' // Object.is equality
+✓ T-4. ⛔ le rejeu du MÊME pas est admis (MD-1)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · passés 35 · en échec 1 · AssertionError: expected { ok: true, step: 59000000 } to deeply equal { ok: false, reason: 'REPLAY' }
+✓ T-5. ⛔ la fenêtre s'élargit à ±2 pas (MD-2)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [totp] code 1 · passés 32 · en échec 4 · AssertionError: expected { ok: true, step: 59000002 } to deeply equal { ok: false, reason: 'MISMATCH' }
+✓ T-6. ⛔ la comparaison s'arrête au premier code trouvé : le nombre de calculs trahit le pas (MD-2b)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [totp] code 1 · passés 35 · en échec 1 · AssertionError: code « ‹totp masqué› »: expected 1 to be 3 // Object.is equality
+✓ P-1. ⛔ la pause tombe au sixième essai au lieu du cinquième
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [essais] code 1 · passés 15 · en échec 3 · AssertionError: expected { ok: true, failedCount: 5, …(1) } to deeply equal { ok: true, failedCount: 5, …(1) }
+   [int-mfa] code 1 · passés 13 · en échec 2 · AssertionError: expected 6 to be 5 // Object.is equality
+✓ P-2. ⛔ le verrou tombe après le dixième échec au lieu du dixième
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [essais] code 1 · passés 17 · en échec 1 · AssertionError: expected { lock: false } to deeply equal { lock: true }
+   [int-mfa] code 1 · passés 14 · en échec 1 · AssertionError: expected { failed_count: 10, …(3) } to match object { failed_count: 10, …(2) }
+✓ P-3. ⛔ une pause EN COURS n'arrête plus rien (la comparaison est inversée)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [essais] code 1 · passés 14 · en échec 4 · AssertionError: expected { ok: true, failedCount: 6, …(1) } to deeply equal { ok: false, reason: 'PAUSED' }
+   [int-mfa] code 1 · passés 12 · en échec 3 · AssertionError: expected { ok: true, method: 'TOTP' } to deeply equal { ok: false, reason: 'PAUSED' }
+✓ A-1. ⛔ le check-and-set du succès TOTP admet le pas DÉJÀ consommé (MD-1, sous course)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · passés 14 · en échec 1 · AssertionError: expected true to be false // Object.is equality
+✓ A-2. ⛔ la réservation d'un essai ne verrouille plus la ligne (`FOR UPDATE` retiré) : vingt essais parallèles en comptent plus de cinq
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · passés 14 · en échec 1 · AssertionError: expected 20 to be 5 // Object.is equality
+✓ A-3. ⛔ un code de secours DÉJÀ utilisé se consomme de nouveau (MD-5)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · passés 13 · en échec 2 · AssertionError: expected 5 to be 1 // Object.is equality
+✓ V-1. ⛔ la donnée authentifiée ne porte plus le compte : un secret se TRANSPLANTE d'un compte à un autre (MD-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [coffre] code 1 · passés 16 · en échec 1 · AssertionError: expected Buffer[ 48, 49, 50, 51, 52, 53, …(-33) ] to be null
+✓ V-2. ⛔ la clé de HACHAGE des codes est la clé de CHIFFREMENT (S-419 : deux clés dérivées)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [coffre] code 1 · passés 15 · en échec 2 · AssertionError: expected Buffer[ 48, 49, 50, 51, 52, 53, …(-33) ] to be null
+✓ V-3. ⛔ un secret illisible (clé remplacée) se lit « code faux » au lieu d'« illisible » (MD-19)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [verif] code 1 · passés 10 · en échec 1 · AssertionError: expected { ok: false, reason: 'INVALID' } to deeply equal { ok: false, reason: 'UNREADABLE' }
+✓ C-1. ⛔ le haché d'un code ne porte plus le compte : le code d'un compte vaut pour un autre
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [codes] code 1 · passés 12 · en échec 1 · AssertionError: expected '03334c97cbed49a71e2bca0b4c1599e7606b8…' not to be '03334c97cbed49a71e2bca0b4c1599e7606b8…' // Object.is equality
+✓ E-1. ⛔ une clé de plus de 32 octets, ou non canonique, est acceptée (MD-4b)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [coffre] code 1 · passés 12 · en échec 5 · AssertionError: expected [Function] to throw an error
+   [env] code 1 · passés 38 · en échec 1 · AssertionError: 44: expected [Function] to throw an error
+✓ E-2. ⛔ le drapeau s'ouvre sur toute valeur qui n'est pas « false » (MD-17)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 38 · en échec 1 · AssertionError: TRUE: expected true to be false // Object.is equality
+✓ E-3. ⛔ la production démarre sans la MFA imposée (S-418)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 38 · en échec 1 · AssertionError: expected [Function] to throw an error
+✓ E-4. ⛔ « true » est accepté alors que l'imposition n'est pas codée (LA-3 : D-7 n'est plus mécanique)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [env] code 1 · passés 37 · en échec 2 · AssertionError: expected [Function] to throw an error
+✓ S-1. ⛔ une lecture de l'horloge de l'API dans `src/mfa/` (MD-2 : le temps est celui de la base)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'mfa-verifier.ts' ] to deeply equal []
+✓ S-2. ⛔ un code comparé par `===` (MD-2b : à temps constant seulement)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'totp.ts' ] to deeply equal []
+✓ S-3. ⛔ le chiffrement hors du coffre (`createCipheriv` dans un autre fichier, MD-4)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'mfa-codes.ts', 'mfa-vault.ts' ] to deeply equal [ 'mfa-vault.ts' ]
+✓ S-4. ⛔ le NOM de la clé lu hors de la configuration (R-1)
+   ancre 1→1 · marqueur 0→1 · genre insertion
+   [source] code 1 · passés 15 · en échec 1 · AssertionError: expected [ 'config/env.ts', …(1) ] to deeply equal [ 'config/env.ts' ]
+✓ R-1. ⛔ la remise à zéro ne révoque plus les jetons de rafraîchissement du compte
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-reset] code 1 · passés 6 · en échec 1 · AssertionError: expected { outcome: 'RESET', …(2) } to deeply equal { outcome: 'RESET', …(2) }
+✓ R-2. ⛔ le code d'inscription EN CLAIR est écrit en base (MD-14)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-promotion] code 1 · passés 14 · en échec 3 · AssertionError: expected '‹code masqué›' to be '026f211c56a15c4c5be910cbf40fd78d307d6…' // Object.is equality
+✓ R-3. ⛔ la confirmation par le nom de la base est contournée (toute écriture passe)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [reset] code 1 · passés 12 · en échec 2 · AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+   [int-reset] code 1 · passés 6 · en échec 1 · AssertionError: Base visée : localhost:5432/zwadj_test
+✓ R-4. ⛔ la délivrance n'efface plus les codes vivants d'avant (MD-R2 : deux vivants, ou un refus de la base)
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [promotion] code 1 · passés 19 · en échec 1 · AssertionError: expected [ [ { where: { userId: '', …(1) } } ] ] to deeply equal [ [ { where: { …(2) } } ] ]
+   [int-promotion] code 1 · passés 7 · en échec 10 · AssertionError: Base visée : localhost:5432/zwadj_test
+✓ D-1. ⛔ la ligne `mfa.backup_used` est écrite HORS de la transaction de la consommation
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [int-mfa] code 1 · passés 14 · en échec 1 · AssertionError: expected 1 to be +0 // Object.is equality
+✓ L-1. ⛔ l'approbation d'une suppression n'efface plus la MFA du compte anonymisé
+   ancre 1→0 · marqueur 0→1 · genre substitution
+   [effacement] code 1 · passés 31 · en échec 1 · AssertionError: expected { Object (where) } to deeply equal { Object (where) }
+   [int-mfa] code 1 · passés 14 · en échec 1 · AssertionError: admin_mfa_factors: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) } ]
+  empreintes : 10 fichier(s) ciblé(s) comparé(s) au départ · 0 différent(s) (attendu 0)
+
+30 garde(s) mordue(s) sur 30 cible(s) jouée(s) · toutes lues en AssertionError (S-192 refusée) · 0 muette(s) · 0 non mesurée(s) · 0 non jouée(s) (sans --e2e) (attendu : 30 sur 30, 0, 0, 0)
+arbre rendu à son état de départ : vérifié.

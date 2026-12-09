@@ -1,0 +1,28 @@
+# D360 — pièce « D375 porte lint » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 1 occurrence(s) remplacée(s) sur 28 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 1419 octets, sha256 3d8aaa3bbb5d46ba645cbbb229cc38bd2c601243f194b5ddd7253abd0c3530ac.
+⛔ PIÈCE MASQUÉE — D375 porte lint. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 672 octets, sha256 417ea178756a728b3e1c34d3552217f2385959e964a41349068a39d1d87b70fd. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 e0c0aeb761d1f37a311c0ddb2fb6dc0b23c3c5a2f2a6912f8b4925f0c3399588 ; 0 remplacement(s)
+
+> zwadj@ lint C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj
+> pnpm -r run lint
+
+Scope: 9 of 10 workspace projects
+e2e lint$ eslint .
+packages/types lint$ eslint src
+packages/types lint: Done
+e2e lint: Done
+packages/i18n lint$ eslint src
+packages/ui lint$ eslint src
+packages/api-client lint$ eslint src
+packages/i18n lint: Done
+packages/ui lint: Done
+packages/api-client lint: Done
+apps/client lint$ eslint src
+apps/api lint$ eslint src prisma
+apps/pro lint$ eslint src
+apps/client lint: Done
+apps/pro lint: Done
+apps/api lint: Done

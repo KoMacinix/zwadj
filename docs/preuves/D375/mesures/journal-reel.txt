@@ -1,0 +1,5 @@
+D375 — MD-14c : le journal RÉEL de l'application pendant une inscription complète (`creerApplicationJournalisee({ adminMfaEnforced: true })` : l'`AppModule` complet, `pino-http`, ses sérialiseurs et SA liste `redact`, lue dans la déclaration de l'application)
+
+MESURE journal réel : 7 lignes parcourues ; 22 valeurs cherchées ; 0 trouvée(s) (attendu 0)
+
+Parcours : inscription du compte, vérification de l'adresse, login (défi ENROLL), `start`, `confirm`, nouveau login (défi VERIFY), `verify` par un code de secours — sept requêtes. Valeurs cherchées (22) : le secret en Base32 groupé et compact, le lien otpauth et son préfixe, le code TOTP, le code d'inscription (avec et sans tirets), les deux jetons de défi, le cookie de rafraîchissement, le jeton d'accès, la clé de chiffrement, les dix codes de secours. Bras POSITIF (le même test, avant la mesure) : les chemins des requêtes sont dans la sortie, et une valeur ajoutée à la sortie y est trouvée. Aucune valeur n'est imprimée par ce fichier : seulement des comptes.

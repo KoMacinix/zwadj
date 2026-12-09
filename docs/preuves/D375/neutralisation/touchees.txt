@@ -1,0 +1,30 @@
+D375 — désignation des campagnes touchées (08/12/2026)
+
+OUTIL : python3 docs/preuves/D355/neutralisation/lancer-touchees.py c87e19ee3828c76b7b91d5beedb803bb197e02ac <hors dépôt> --liste, rejoué sur HEAD à la clôture (41 fichiers modifiés depuis le départ ; la liste du début de lot, 37 fichiers, désignait les MÊMES huit campagnes) :
+
+41 fichier(s) modifié(s) depuis c87e19e → 8 campagne(s) concernée(s) sur 90 ; campagnes sans fichier détecté : 1 ['neutralize-r75.py']
+  · neutralize-r33.py  (1 fichier(s) en commun)
+      packages/api-client/src/auth-client.ts
+  · neutralize-r44.py  (2 fichier(s) en commun)
+      apps/api/src/auth/auth.controller.ts
+      apps/api/src/auth/auth.throttle.ts
+  · neutralize-r58.py  (1 fichier(s) en commun)
+      apps/api/src/auth/auth.throttle.ts
+  · neutralize-r71.py  (1 fichier(s) en commun)
+      apps/api/src/auth/auth.controller.ts
+  · neutralize-r72.py  (1 fichier(s) en commun)
+      apps/api/src/auth/auth.controller.ts
+  · neutralize-r74.py  (2 fichier(s) en commun)
+      apps/api/src/auth/admin-routes-source-guard.spec.ts
+      apps/api/src/auth/auth.controller.ts
+  · neutralize-r76.py  (11 fichier(s) en commun)
+      apps/api/src/auth/admin-mfa-login.service.ts
+      apps/api/src/auth/admin-routes-source-guard.spec.ts
+      apps/api/src/auth/auth.controller.ts
+  · neutralize-r77.py  (16 fichier(s) en commun)
+      apps/api/src/auth/admin-mfa-login.service.ts
+      apps/api/src/auth/auth.controller.ts
+      apps/api/src/auth/auth.module.ts
+
+
+R-6 — COMPLÉTÉE À LA MAIN : l'outil ignore les fichiers `.py` (S-448). La consigne nomme `r62`, `r72`, `r74` et `r76` en tête : `r72`, `r74` et `r76` sont DÉJÀ désignées par l'outil ; **`r62` ne l'est PAS (aucun fichier en commun) et a été jouée à la main, EN ENTIER (`--int --e2e`)** : 69 sur 69. Le bilan : `bilan-touchees.txt`.

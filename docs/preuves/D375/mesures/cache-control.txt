@@ -1,0 +1,6 @@
+D375 — MD-14a, MD-14b, R-4 : les en-têtes des réponses RÉELLES de `start` et de `confirm` (mesurés par `admin-mfa-enroll.int-spec.ts`, joué dans `test:int` — journal : `portes/test-int.txt`)
+
+MESURE cache-control start : no-store
+MESURE cache-control confirm : no-store
+
+Lu sur les réponses 200 des deux routes, par un test qui échoue si l'en-tête diffère de `no-store` ; neutralisé : cibles C-1 et C-2 de `neutralize-r77.py` (mordues). ⚠ Sur les réponses 401, l'en-tête n'est PAS mesuré (aucun secret n'y passe) : écrit, pas mesuré.

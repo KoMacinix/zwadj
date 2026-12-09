@@ -1,0 +1,26 @@
+D375 — bilan des campagnes (rang 77), 08/12/2026
+
+LA CAMPAGNE DU LOT : `neutralisation/neutralize-r77.py --int` — 54 cibles, 54 mordues, toutes lues en AssertionError, 0 muette, 0 non mesurée, 0 non jouée ; empreinte du harnais 2defcfed63669a6fafdd3c80dc7b8ca0b60c5654350c8a00989d9767878ae57a ; périmètre : 36 fichiers de la plage close c87e19e..e52ed93, 0 hors de la table ; arbre rendu à l'octet (7 fichiers comparés, 0 différent). Console : `campagne-r77.txt`.
+  Avant elle, la DÉCOUVERTE (R77_DECOUVERTE=1) avait trouvé quatre faiblesses de MES tests, corrigées avant la passe vraie (commit e52ed93) : E-3 et E-4 (la finalité du défi masquée par le refus « facteur existant »), A-15 (l'échéance du code entre `start` et `confirm` non mesurée), C-7 (une claim lue avant d'être assertée : TypeError). Et le harnais a REFUSÉ ma propre cible A-9 (« MUTATION NON POSÉE » : le remplacement était une sous-chaîne de son ancre, D325) avant que je la réécrive.
+
+LES CAMPAGNES TOUCHÉES (R-6) — désignées par `lancer-touchees.py` (8 sur 90 : r33, r44, r58, r71, r72, r74, r76, r77) ET À LA MAIN (`r62`, nommée par la consigne ; l'outil ignore les `.py`, S-448). Chacune jouée EN ENTIER, avec ses options :
+
+| campagne | options | résultat | durée | console |
+|---|---|---|---|---|
+| r74 | --int | 30 sur 30 mordues, 0 muette, 0 non mesurée | 395 s | touchees/r74.txt |
+| r76 | --int | **1re tentative : REFUSÉE** (code 2, 0 s : « ARBRE NON CONFORME AU DÉPART : V-8 : ancre ×3 ») — `touchees/r76-premier-essai.txt` ; après le report de l'ancre (extension 3) : **37 sur 37**, 0 muette, 0 non mesurée | 365 s | touchees/r76.txt |
+| r72 | --int --e2e | **1re tentative : REFUSÉE** (code 2, pré-vol rouge : `admin-routes-source-guard.spec.ts`, l'adaptateur de l'inscription nomme ADMIN hors de la liste fermée — extension 4) — `touchees/r72-premier-essai.txt` ; après l'entrée de la garde : **19 sur 19**, 0 muette, 0 non mesurée | 418 s | touchees/r72.txt |
+| r71 | --int --e2e | 45 sur 45, 0 muette, 0 non mesurée | 2 215 s | touchees/r71.txt |
+| r58 | --int | 106 sur 106, 0 muette, 0 non mesurée | 2 712 s | touchees/r58.txt |
+| r62 | --int --e2e | 69 sur 69, toutes lues en AssertionError, 0 muette, 0 non mesurée | 2 876 s | touchees/r62.txt |
+| r44 | --int | 236 sur 236, 0 muette, 0 non mesurée | 1 282 s | touchees/r44.txt |
+| r33 | --int | **94 sur 95 : UNE MUETTE, J-9** (voir ci-dessous) | 4 112 s | touchees/r33.txt |
+
+⚠ **J-9 de `r33` (« les boutons restent actifs pendant le travail : un double clic fait deux remises »)** — mesure `pro-parcours`, le parcours « Nouvelle réservation » du Pro. À la passe complète : `PAS-ASSERTION — première ligne du bloc : TestingLibraryElementError: Unable to find a label with the text of: Téléphone` (une erreur de REQUÊTE de Testing Library n'est pas une morsure, D352) : lue MUETTE. **Ce que la mesure établit** : (1) ce lot ne touche NI `apps/pro` NI son parcours (`git diff c87e19e HEAD -- apps/pro` : vide) ; il ajoute des exports à `@zwadj/types` (compilé) et deux méthodes à `@zwadj/api-client`, que ce parcours n'appelle pas ; (2) J-9 rejoué SEUL, cinq fois, en découverte (`touchees/r33-j9-essais.txt`) : à chaque fois 2 tests en échec par `AssertionError`, dont celui que la cible attend (« pendant le travail les boutons sont VERROUILLÉS ») ; (3) à D374, `r33` était à 95 sur 95. **Ce que la mesure n'établit PAS** : la cause de l'échec de la passe complète (INFÉRENCE, non mesurée : une intermittence sous la charge de la campagne, le test cherchant un champ avant son rendu) ; que J-9 mord à chaque passe complète. **`r33` n'a PAS été rejouée en entier une seconde fois** (une heure et sept minutes) : la règle de D374 (mesurer, jamais rejouer jusqu'au vert) s'applique ; entrée de backlog.
+⚠ **Reprise lancée par erreur** : j'ai cherché à rejouer J-9 « en verdict réel » avec `R33_SEULEMENT`, variable qui N'EXISTE PAS dans `neutralize-r33.py` (seule `R33_FILTRE`, réservée à la découverte) : la campagne ENTIÈRE est partie. Arrêtée aussitôt ; un fichier était resté muté (`apps/pro/src/dashboard/walkin-journey.tsx`), RESTAURÉ depuis le manifeste du harnais (le geste de sa propre reprise), puis `git status --porcelain` : 0 ligne suivie modifiée. La console de cette tentative n'est pas versée (interrompue, sans verdict).
+
+EMPREINTES DES HARNAIS : `git diff --name-only c87e19e HEAD -- neutralisation/` ne rend que `neutralize-r76.py` (ancre V-8 reportée, la faute mutée inchangée) et `neutralize-r77.py` (neuf) ; les huit autres campagnes jouées sont IDENTIQUES à l'octet, avant et après.
+
+SUR QUEL ARBRE : le code de production est celui de `ab1e246` + `e7e6bff` (inchangé ensuite) ; entre le début des campagnes (18:35) et la fin (22:38), quatre commits n'ont touché que des fichiers de test, la table ou une pièce (extensions 3 et 4, `neutralize-r76.py`, la garde ADMIN de D370). Les six portes ont tourné ensuite sur l'arbre propre `558efba`, code identique.
+
+LE POSTE : sur secteur pendant toutes les campagnes ; le Chrome de Ko était ouvert de 18:19 à avant 22:57 (non touché ; `chrome > 0` ne disqualifie que les certifications, en pause) ; la veille (S-338) : voir `portes/veille.txt`.
