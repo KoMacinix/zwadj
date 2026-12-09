@@ -176,3 +176,13 @@ docs/preuves/D377/rouges/avant-int.txt
 ```
 
 - Les rouges ont été joués en QUATRE familles (`api`, `client`, `pro`, `int`) : la table d'ouverture ne listait que `avant-api.txt` et `avant-pro.txt` (conditionnels). `avant-int.txt` : l'intégration sur PostgreSQL réel (`admin-mfa-stepup.int-spec.ts`) ; `avant-client.txt` : la famille du client d'API **rejouée après la correction d'un littéral de MON test** (commit `0a25f34`) ; `avant-client-premiere-passe.txt` : la première passe, où `admin-client.test.ts` est tombé à la collecte (défaut du test, pas du code ; lu dans `lecture-des-rouges.md` § 3).
+
+### Extension 3 — deux harnais de campagnes TOUCHÉES dont des ancres sont périmées par le lot (R-6 : table AVANT la modification ; déclarée AVANT le commit des fichiers qu'elle couvre)
+
+```
+neutralisation/neutralize-adm2.py
+neutralisation/neutralize-r78.py
+```
+
+- Relevé (les campagnes jouées en série, journaux dans le fil de la session) : `adm2` s'arrête avant toute mesure sur « ARBRE NON CONFORME AU DÉPART : X-1, X-2, X-4, E-4 » (l'approbation ne vit plus dans `deletion-requests-page.tsx` sous la forme d'avant : la boîte est le composant `approve-deletion-dialog.tsx`, l'appel porte le code) ; `r78` sur « V-1 » (`ADMIN_MFA_STEPUP_AVAILABLE = false` n'est plus dans `env.ts` : MFA-5 la lève). **La faute mutée ne change pas** : les ancres suivent le code ; V-1 est RÉORIENTÉE (la seconde constante redevient `false` : la production refuserait de démarrer alors que MFA-5 existe) — c'est la même ligne de code, dans le sens qui est désormais la faute.
+- Chaque campagne est REJOUÉE EN ENTIER après sa retouche.
