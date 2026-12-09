@@ -1,0 +1,51 @@
+D375 — passe D277 de la clôture (08/12/2026) : les affirmations que le lot INVALIDE et les PERMISSIONS qu'il rend périmées, cherchées dans les QUATRE fichiers d'autorité sur le texte APLATI (les fichiers sont enveloppés à ~95 colonnes), dans les DEUX sens (D287).
+
+Méthode : sept motifs, comptés AVANT (le texte de HEAD = l'arbitrage, avant les écritures de clôture) et APRÈS (l'arbre) ; chaque occurrence de l'APRÈS est lue au contexte et classée : (a) ANNOTÉE par une note « D375 » dans les 700 caractères qui la suivent, (b) DANS le texte de D375 lui-même (ce qui était vrai à sa date), (c) un historique daté d'un rang clos, laissé tel quel (barré par le titre du rang), ou (d) NON TRAITÉE.
+
+Les motifs à zéro sont des hypothèses à vérifier, jamais des absences constatées (D295) : CLAUDE.md porte 0 occurrence de CHAQUE motif — lu : il n'écrit aucun numéro de rang ni de décision (D268).
+
+== CLAUDE.md (5206 caractères parcourus)
+   « RANG 77 : EN ATTENTE »                                       avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « candidat … MFA-3 » (pas arbitré)                             avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « la décision de pousser »                                     avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « S-449 à S-459/S-464 » à ratifier                             avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « un défi ENROLL n'ouvre rien / l'inscription est MFA-3 »      avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « MFA-3 à faire / reste à faire »                              avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « MFA-3 — L'INSCRIPTION » entrée ouverte                       avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+== AGENTS.md (379398 caractères parcourus)
+   « RANG 77 : EN ATTENTE »                                       avant  1 · après  2 · annotées 0 · dans D375 1 · historique daté 1
+   « candidat … MFA-3 » (pas arbitré)                             avant  1 · après  2 · annotées 0 · dans D375 1 · historique daté 1
+   « la décision de pousser »                                     avant  1 · après  1 · annotées 0 · dans D375 0 · historique daté 1
+   « S-449 à S-459/S-464 » à ratifier                             avant  1 · après  2 · annotées 0 · dans D375 1 · historique daté 1
+   « un défi ENROLL n'ouvre rien / l'inscription est MFA-3 »      avant  1 · après  1 · annotées 1 · dans D375 0 · historique daté 0
+   « MFA-3 à faire / reste à faire »                              avant  2 · après  2 · annotées 0 · dans D375 0 · historique daté 2
+   « MFA-3 — L'INSCRIPTION » entrée ouverte                       avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+== ZWADJ_BACKLOG.md (879703 caractères parcourus)
+   « RANG 77 : EN ATTENTE »                                       avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « candidat … MFA-3 » (pas arbitré)                             avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « la décision de pousser »                                     avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « S-449 à S-459/S-464 » à ratifier                             avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « un défi ENROLL n'ouvre rien / l'inscription est MFA-3 »      avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+   « MFA-3 à faire / reste à faire »                              avant  3 · après  3 · annotées 1 · dans D375 0 · historique daté 2
+   « MFA-3 — L'INSCRIPTION » entrée ouverte                       avant  1 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+== ZWADJ_CONTINUITE.md (4686875 caractères parcourus)
+   « RANG 77 : EN ATTENTE »                                       avant  5 · après  7 · annotées 2 · dans D375 2 · historique daté 3
+   « candidat … MFA-3 » (pas arbitré)                             avant  5 · après  7 · annotées 1 · dans D375 4 · historique daté 2
+   « la décision de pousser »                                     avant  3 · après  3 · annotées 1 · dans D375 2 · historique daté 0
+   « S-449 à S-459/S-464 » à ratifier                             avant  4 · après  5 · annotées 2 · dans D375 1 · historique daté 2
+   « un défi ENROLL n'ouvre rien / l'inscription est MFA-3 »      avant  1 · après  1 · annotées 1 · dans D375 0 · historique daté 0
+   « MFA-3 à faire / reste à faire »                              avant  1 · après  1 · annotées 0 · dans D375 0 · historique daté 1
+   « MFA-3 — L'INSCRIPTION » entrée ouverte                       avant  0 · après  0 · annotées 0 · dans D375 0 · historique daté 0
+
+
+⚠ L'HEURISTIQUE DE CLASSEMENT CI-DESSUS EST GROSSIÈRE (une fenêtre de 700 caractères) : c'est LA LECTURE AU CONTEXTE, ci-dessous, qui fait foi.
+
+LECTURE AU CONTEXTE — chaque occurrence restante d'une affirmation COURANTE, et ce qui en a été fait :
+1. « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » / « candidat MFA-3 — pas arbitré » : 7 occurrences dans `ZWADJ_CONTINUITE.md`, 2 dans `AGENTS.md`. Traitées : la ligne de l'ordre des rangs est BARRÉE avec son motif (D375) ; la note de la chaîne des rangs de `AGENTS.md` dit « PÉRIMÉ » ; la ligne du registre de D374 porte l'annotation ; le bloc d'état du rang 76 est sous un titre BARRÉ ; les occurrences restantes sont le texte d'arbitrage et de clôture de D375 lui-même (« la reprise : rapportée… », « candidat proposé : MFA-4 ») ou le plan daté d'un rang clos (« puis RANG 77 : EN ATTENTE », rang 76, laissé tel quel).
+2. « la décision de pousser » : 3 occurrences dans `ZWADJ_CONTINUITE.md`, 1 dans `AGENTS.md` — la PERMISSION PÉRIMÉE du sens de D287 : D374 l'avait annotée « PÉRIMÉ — POUSSÉ » ; l'arbitrage de D375 le redit (« est PÉRIMÉE, le lot est POUSSÉ »).
+3. « S-449 à S-459 (ou S-464) à ratifier » : annotées « RATIFIÉES par adoption » à l'ordre des rangs, à la section D374 (§ 4), à la ligne de registre de D374 ; le bloc d'état du rang 76 est barré.
+4. « un défi `ENROLL` n'ouvre rien : l'inscription est MFA-3 » : annotée « PÉRIMÉ » dans `AGENTS.md` (l'invariant de D374, point 2) ET dans `ZWADJ_CONTINUITE.md` (section D374, limite 3).
+5. « MFA-2 à MFA-5 restent à faire » (`AGENTS.md`) et « restent MFA-3, MFA-4 et MFA-5 » (`ZWADJ_BACKLOG.md`) : TROUVÉES par cette lecture, NON annotées à la première passe ; annotées maintenant (« PÉRIMÉ aussi pour MFA-3 ; restent MFA-4 et MFA-5 »). Les autres mentions de « MFA-2 à MFA-5 » sont des FUTURS (« produiront les mêmes journaux », « BLOQUE : MFA-2 à MFA-5 ») d'entrées de backlog ou de plans datés.
+6. L'entrée ouverte « MFA-3 — L'INSCRIPTION » du backlog : COCHÉE `[x]` et annotée « FAIT » ; l'entrée « E2E — MFA-4 » dit que l'inscription n'est pas jouée en e2e non plus.
+7. SENS DES PERMISSIONS (D287) : aucune phrase d'autorité ne dit que MFA-3, un lot de code ou une certification « peut s'ouvrir sous telle condition » dont la condition vienne de changer ; la règle « aucun lot hors de l'ordre des rangs » est inchangée ; la limite de cinq reste suspendue (annotée D336).
+8. TROUVÉE par cette lecture, NON annotée jusque-là : `ZWADJ_CONTINUITE.md`, section D372, limite 2 (« aucune route ne lit ces tables », PÉRIMÉE par D374 : le login et `verify` les lisent ; et par D375 : l'inscription les lit et les écrit) — D374 n'avait annoté que `AGENTS.md` et le backlog. ANNOTÉE maintenant. Non rouvertes, écrit : les phrases du cadrage de D371 (un plan daté, `docs/preuves/D371/cadrage.md`).

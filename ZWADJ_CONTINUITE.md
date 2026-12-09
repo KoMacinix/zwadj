@@ -3081,6 +3081,213 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 - **[R-1 à R-7] Décisions du relecteur (chat), déléguées par Ko** : **R-1** le drapeau reste INUTILISABLE hors des tests (`ADMIN_MFA_ENFORCEMENT_AVAILABLE` reste `false` ; il ne passe à vrai qu'à MFA-4) ; **R-2** méthode RENFORCÉE (chemin d'identité, DR1) : la lecture adverse relit MD-7, MD-9 et MD-14 plus un code d'inscription expiré, consommé ou d'un autre compte, deux `start`, un `confirm` sans `start`, rejoué, concurrent des deux côtés, un compte rétrogradé ou suspendu entre les deux, un administrateur déjà inscrit, les finalités croisées, les codes de secours rendus une fois, aucune trace du secret, des codes ni du code d'inscription ; modes écrits avant les rouges ; ni session B ni certification ; **R-3** rouges d'abord, LUS contre `c87e19e` ; le MÊME 401 `MFA_INVALID` pour tout refus ; drapeau FERMÉ : la connexion identique, les e2e et intégrations existantes vertes SANS modification ; **R-4** le secret se rend une fois, jamais par une seconde route, jamais journalisé, `Cache-Control: no-store` mesuré, de même pour les dix codes ; **R-5** la migration est INTERDITE (un besoin de colonne = ARRÊT, DR8) ; **R-6** `lancer-touchees.py` ignore les `.py` : la liste des campagnes touchées est vérifiée à la main, `r62`, `r72`, `r74` et `r76` en tête ; **R-7** HORS lot : MFA-4 à MFA-6, les écrans, les trois clés de message sans traduction (S-459), le plafond de session d'administrateur, la fenêtre « pendant une action », les jetons client et pro d'un compte suspendu, le PIN du changement obligatoire, le motif `jeton`, les gardes console capricieuses, la garde de source qui ne voit pas un import nu, l'écho du nom d'utilisateur, la montée de Node.
 - **[3, 4] La forme et la fin** : comme D374 ; `neutralisation/neutralize-r77.py` (périmètre sur la plage CLOSE) ; `lancer-touchees.py` sur le même arbre que les portes ; journaux masqués (PIN, temporaires, secrets TOTP en Base32 et en `otpauth://`, codes TOTP, codes de secours et d'inscription, jetons de défi, clés) ; audits de secrets (D298) AVANT de commiter les pièces ; `&&` jamais `;` ; six portes après la dernière modification, deux passes e2e vertes de suite ; contrôle de fin de lot ; « RANG 77 : CLOS », puis « RANG 78 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat proposé : MFA-4, les écrans sous `/admin`) ; gestes de Ko dans `docs/preuves/D375/scenarios-ko.md`.
 
+⇒ **RANG 77 : CLOS SUR LE CODE (D375, 08/12/2026) — MFA-3, l'inscription d'un administrateur à la MFA (drapeau FERMÉ) : lot de CODE à méthode RENFORCÉE, compteur POUR MÉMOIRE CINQUANTE-QUATRE → CINQUANTE-CINQ (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Deux routes `@Public()` : `POST /auth/mfa/enroll/start` (le défi `ENROLL` et le code d'inscription délivré par `admin:promote` ; le secret tiré, scellé pour le compte, gardé NON confirmé, rendu UNE fois en Base32 groupé et en lien `otpauth://`) et `POST /auth/mfa/enroll/confirm` (le premier code TOTP du secret : sous le verrou du compte, rôle et statut RELUS, le facteur naît, dix codes de secours sont tirés et rendus UNE fois, le code d'inscription et le défi sont consommés, la session s'ouvre avec sa preuve — UNE transaction, une ligne `mfa.enroll`) ; `Cache-Control: no-store` mesuré sur les deux ; tout refus : le MÊME 401 `MFA_INVALID`. **Le secret en attente est LIÉ au défi qui l'a fait naître** (une échéance égale à celle du défi, aucune colonne) : un second login ne peut pas le confirmer (lecture adverse LA-1, S-465). Drapeau FERMÉ : les deux routes refusent tout et n'écrivent rien ; les intégrations et l'e2e EXISTANTES sont vertes sans modification. Aucune migration, aucun écran, aucune ligne d'`apps/pro` ni d'`apps/client`. `neutralize-r77.py` **54 sur 54 mordues**, toutes lues en `AssertionError` ; huit campagnes touchées jouées en entier (r74 30/30, r76 37/37, r72 19/19, r71 45/45, r58 106/106, r62 69/69, r44 236/236, **r33 94/95 : J-9 muette à la passe complète, mesurée, voir `neutralisation/bilan-touchees.txt`**). Six portes à 0 dès la première passe ; deux passes e2e vertes de suite. Détail : bloc « ÉTAT À LA CLÔTURE DU RANG 77 » et section D375.
+
+⇒ **RANG 78 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 77 (§ 4)** : **MFA-4, les écrans sous `/admin`** (l'étape du code, l'écran d'inscription — clé, lien, saisie, codes de secours montrés une fois —, le portillon qui route sur l'union ; textes en français seul, D-2), qui rendent la MFA utilisable de bout en bout et sont le seul lot qui puisse lever `ADMIN_MFA_ENFORCEMENT_AVAILABLE` (R-1) — **pas arbitré**. **Ce qui attend Ko avant** : son geste 0 des rangs 71 et 74 (les migrations, la clé) et le geste 1 de `docs/preuves/D375/scenarios-ko.md` ; la ratification de **S-465 à S-480** (D375) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ la MFA (D-7) **bloque toujours tout déploiement** — MFA-4 et MFA-5 restent à faire, le drapeau ne se lève qu'après MFA-4.
+
+⛔ **TABLE D'OUVERTURE DU RANG 77 (D375), recopiée à l'IDENTIQUE de `docs/preuves/D375/table-ouverture.md`** (premier commit du lot, `719629e`, SEUL ; extensions 1 à 6 : `6fa1d6f`, `35f41c0`, `60e8c27`, `1af6d50`, `da8d4bc`, `41c3a6c`, chacune SEULE) :
+
+~~~~markdown
+# D375 — rang 77 — table d'ouverture
+
+Lot : **MFA-3, l'inscription d'un administrateur à la MFA (drapeau FERMÉ)** — `POST /auth/mfa/enroll/start { challengeToken, enrollmentCode }` (le secret tiré, chiffré, gardé NON confirmé, rendu UNE fois en Base32 groupé et en lien `otpauth://`) ; `POST /auth/mfa/enroll/confirm { challengeToken, code }` (le premier code valide confirme : sous le verrou du compte, rôle et statut relus, la ligne du facteur naît, dix codes de secours tirés et rendus UNE fois, le code d'inscription consommé, la session s'ouvre avec sa preuve) ; les types et le client d'API. Aucun écran (MFA-4). Cadrage : `docs/preuves/D371/cadrage.md` (§ 2.4, § 4 MD-7, MD-9, MD-14, § 5, § 6.2).
+
+## A. Le départ
+
+- **SHA de départ** : `c87e19ee3828c76b7b91d5beedb803bb197e02ac` (clôture de D374), relevé par `git rev-parse HEAD` et `git rev-parse origin/main` (les deux identiques, après `git fetch`), arbre propre à l'ouverture (`git status --porcelain` : 0 ligne avant la création de CE fichier), 0 stash, branche `main`.
+- **Numéro** : D375, pris en lisant le registre de `ZWADJ_CONTINUITE.md` (dernière ligne `^| D[0-9]+ |` : D374).
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 76 CLOS SUR LE CODE (D374), POUSSÉ ; compteur POUR MÉMOIRE CINQUANTE-QUATRE ; « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat MFA-3) ; `origin/main` = `c87e19e` ; aucun écart.
+- **Poste à l'ouverture** (08/12/2026) : sur secteur (`Win32_Battery.BatteryStatus` = 2, charge 100 %), RAM libre 5 938 Mo, `chrome` 0, `headless_shell` 0, Docker Desktop lancé et `zwadj-db` « Up 3 hours » (constatés à l'ouverture : la session ne les a pas démarrés), Node 22.23.5, pnpm 10.34.4.
+- **Ce que la consigne décide** (texte complet dans `consigne.md`) : **1 a** — rang 77 = MFA-3 tel que le cadrage § 2.4 et § 6.2 le délimitent, lot de code, il compte (D283) : CINQUANTE-QUATRE → CINQUANTE-CINQ ; **1 b** — S-449 à S-464 (D374) ratifiées par adoption ; **1 c** — la correction de `staff-lock.test.tsx` acceptée ; **1 d** — les deux routes de l'inscription, et rien de plus, autorisées ; **1 e** — Ko ne verra rien ; **R-1 à R-7**.
+- **Aucune migration** (R-5) : les tables `admin_mfa_enrollments`, `admin_mfa_enrollment_codes`, `admin_mfa_factors`, `admin_mfa_backup_codes`, `admin_mfa_challenges` et `refresh_tokens.mfa_verified_at` existent depuis D372 (`apps/api/prisma/migrations/20261206120000_admin_mfa/migration.sql`, lue). Un besoin de colonne ⇒ ARRÊT, rapport (DR8).
+- **Contrats** : ceux du cadrage § 5 et RIEN de plus (1 d) — deux routes neuves, leurs types, leur client. `AdminMfaAuthClient` reçoit deux méthodes ; `AuthClient` ne change pas (le piège des doubles littéraux, S-449). Tout autre contrat ⇒ ARRÊT.
+- **Base de développement de Ko** : aucune lecture, aucune écriture. Aucun `.env` lu ni écrit.
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt (aucun) ; une migration, un contrat hors § 5 ⇒ arrêt ; poste sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée AVANT le fichier.
+- **Ordre des commits de ce lot** (D328, D334) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (commitée AVANT toute passe), la lecture adverse, les modes de défaillance ; (3) les tests ; (4) les pièces des rouges contre `c87e19e`, **AVANT le code**, avec l'audit de secrets (a) et son tri ; (5) le code ; (6) le harnais `neutralize-r77.py` ; (7) les pièces de la campagne, des campagnes touchées, des mesures et des portes, **l'audit (b) AVANT de les commiter** ; (8) la première écriture d'autorité, SEULE : l'arbitrage de Ko ; (9) les écritures de clôture, la passe D277, le contrôle de fin de lot. Toute extension de cette table : un commit propre, AVANT le fichier qu'elle couvre. Une commande qui commite s'enchaîne par `&&`, jamais par `;`.
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le code de production — l'API** :
+
+```
+apps/api/src/mfa/mfa-enroll.ts
+apps/api/src/mfa/admin-mfa-enrollment.prisma.ts
+apps/api/src/auth/admin-mfa-login.service.ts
+apps/api/src/auth/auth.service.ts
+apps/api/src/auth/auth.controller.ts
+apps/api/src/auth/auth.module.ts
+apps/api/src/auth/auth.throttle.ts
+```
+
+- `mfa-enroll.ts` (neuf) : le module PUR des décisions de l'inscription (le tirage du secret, sa mise en forme Base32 groupée et `otpauth://`, l'orchestration de `start` et de `confirm` sur des ports, le compte du calcul payé par issue). `admin-mfa-enrollment.prisma.ts` (neuf) : l'ADAPTATEUR — une classe nue, construite par `AuthModule` (comme `admin-mfa-challenges.prisma.ts`), qui lit et écrit sous le verrou du compte ; il ne décide rien. `admin-mfa-login.service.ts` : deux méthodes de plus et un fournisseur injecté (`ADMIN_MFA_ENROLLMENT`) — aucune construction directe n'existe (relevé : 0). `auth.service.ts` : `enrollStart` et `enrollConfirm`, sur le patron de `verifyMfa` (son constructeur ne change pas). `auth.controller.ts` : les deux routes, `@Public()`, `Cache-Control: no-store`. `auth.throttle.ts` : la clé `mfaEnroll`, sur le MÊME levier de test (D128).
+- `env.ts` n'est PAS touché : `ADMIN_MFA_ENFORCEMENT_AVAILABLE` reste `false` (R-1).
+
+**Le code de production — les types et le client d'API** :
+
+```
+packages/types/src/auth.ts
+packages/api-client/src/auth-client.ts
+```
+
+- `packages/api-client/src/index.ts` n'est pas touché : `AdminMfaAuthClient` y est déjà exporté.
+- `@zwadj/types` se lit COMPILÉ (note de D369) : une construction avant l'API et les scripts.
+
+**Les tests — neufs** :
+
+```
+apps/api/src/mfa/mfa-enroll.spec.ts
+apps/api/test/int/admin-mfa-enroll.int-spec.ts
+```
+
+**Les tests — existants, modifiés (déclarés)** :
+
+```
+apps/api/src/mfa/mfa-source-guard.spec.ts
+apps/api/test/int/setup-env.ts
+apps/api/test/int/row-lock.ts
+packages/api-client/src/auth-client.test.ts
+```
+
+- `mfa-source-guard.spec.ts` : la liste FERMÉE des modules purs gagne `mfa-enroll.ts` ; rien d'autre ne change de nature. `setup-env.ts` : le levier de limite de la route neuve (D128). `row-lock.ts` : la table `users` entre dans la liste FERMÉE des tables dont on tient une ligne (le verrou du compte de la course « rétrogradé entre `start` et `confirm` »). `auth-client.test.ts` : les tests des deux méthodes neuves.
+- ⚠ **Les intégrations et l'e2e EXISTANTES ne sont PAS modifiées** (R-3) : drapeau fermé, la connexion est identique.
+
+**Le harnais** :
+
+```
+neutralisation/neutralize-r77.py
+```
+
+**Les pièces d'ouverture** :
+
+```
+docs/preuves/D375/table-ouverture.md
+docs/preuves/D375/consigne.md
+docs/preuves/D375/regle-portes.md
+docs/preuves/D375/lecture-adverse/lecture-adverse.md
+docs/preuves/D375/modes-de-defaillance.md
+```
+
+**Les rouges contre `c87e19e`** (D334, 5) :
+
+```
+docs/preuves/D375/rouges/jouer-rouges.py
+docs/preuves/D375/rouges/lire-rouges.py
+docs/preuves/D375/rouges/avant-api.txt
+docs/preuves/D375/rouges/avant-int.txt
+docs/preuves/D375/rouges/avant-clients.txt
+docs/preuves/D375/rouges/lecture-lire-rouges.txt
+docs/preuves/D375/rouges/lecture-des-rouges.md
+```
+
+**Les audits de secrets (D298)** :
+
+```
+docs/preuves/D375/audit-secrets-d375a.txt
+docs/preuves/D375/tri-audit-d375a.txt
+docs/preuves/D375/audit-secrets-d375b.txt
+docs/preuves/D375/tri-audit-d375b.txt
+```
+
+**Les mesures** (R-4 : en-têtes `no-store` ; MD-14 : le journal RÉEL ; R-6 : la couverture des `.py` par l'outil des campagnes touchées) :
+
+```
+docs/preuves/D375/mesures/cache-control.txt
+docs/preuves/D375/mesures/journal-reel.txt
+docs/preuves/D375/neutralisation/campagne-r77.txt
+docs/preuves/D375/neutralisation/touchees.txt
+docs/preuves/D375/neutralisation/couverture-py.txt
+```
+
+- Les journaux des campagnes (`.neutralisation-journaux/`) : **CONDITIONNELS**, chemins complets déclarés par extension s'ils sont versés.
+- **Les campagnes touchées** : leur liste n'existe qu'après la désignation (`lancer-touchees.py`, aveugle aux `.py`, S-448) ; **`neutralisation/neutralize-r62.py`, `neutralisation/neutralize-r72.py`, `neutralisation/neutralize-r74.py` et `neutralisation/neutralize-r76.py`** sont désignées À LA MAIN par R-6 (jouées EN ENTIER) ; leurs fichiers ne sont **CONDITIONNELS** à modification que si une ancre est périmée par ce lot (condition : « MUTATION NON POSÉE » ou « ancre introuvable » à leur lancement) — l'extension, AVANT la modification, dit laquelle. Le bilan de ces campagnes entre par extension, chemin complet.
+
+**Les portes** :
+
+```
+docs/preuves/D375/portes/passe-1.txt
+docs/preuves/D375/portes/e2e-passe-2.txt
+```
+
+- Les journaux de chaque porte produits par `passe-secteur.sh` : déclarés par extension, chemins complets, dès qu'ils existent.
+
+**Les écritures d'autorité et la clôture** :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+docs/preuves/D375/scenarios-ko.md
+docs/preuves/D375/passe-d277.txt
+docs/preuves/D375/controle-fin-de-lot.txt
+docs/preuves/D375/outils/controle-fin-de-lot.sh
+```
+
+## C. Extensions
+
+*(aucune à l'ouverture)*
+
+**Extension 1** (08/12/2026, AVANT le commit des tests qui l'emploient) — `apps/api/test/int/log-capture.ts` : l'application dont le journal est capturé gagne une option `adminMfaEnforced` (le MÊME mécanisme que `createTestApp`, R-1 : le fournisseur `ADMIN_MFA_ENFORCEMENT` remplacé par son nom, jamais l'environnement). Sans option, le comportement est EXACTEMENT celui d'aujourd'hui (les cinq intégrations qui l'appellent ne sont pas modifiées). Raison : MD-14c mesure le journal RÉEL pendant un parcours d'inscription, qui exige le drapeau levé ; sans cette option la mesure ne verrait que des refus.
+
+```
+apps/api/test/int/log-capture.ts
+```
+
+**Extension 2** (08/12/2026, AVANT la correction du test et AVANT les pièces des rouges) — la PREMIÈRE passe des rouges a trouvé un défaut de mes tests (14 rouges par `TypeError`, illisibles comme morsures : `rouges/premiere-passe/lecture.md`). Sont déclarés : la première passe, gardée telle quelle à côté de la passe qui la remplace, et les deux outils de versement masqué de ce lot (le versement des pièces passe par eux ; le second cherche les formes du secret TOTP, que le masquage de D372 ne connaît pas). La correction du test elle-même touche un fichier DÉJÀ déclaré (`apps/api/test/int/admin-mfa-enroll.int-spec.ts`).
+
+```
+docs/preuves/D375/rouges/premiere-passe/lecture.md
+docs/preuves/D375/rouges/premiere-passe/avant-api.txt
+docs/preuves/D375/rouges/premiere-passe/avant-int.txt
+docs/preuves/D375/rouges/premiere-passe/avant-clients.txt
+docs/preuves/D375/outils/chercher-secrets.py
+docs/preuves/D375/outils/verser-masque.sh
+```
+
+**Extension 3** (08/12/2026, AVANT la modification) — `neutralisation/neutralize-r76.py` (D374) REFUSE de jouer (code 2, 0 s : « ARBRE NON CONFORME AU DÉPART : V-8 : ancre ×3 ») : l'ancre de sa cible V-8 (`this.challenges.reserve(tokenHash, MFA_LIMITS.CHALLENGE_MAX_ATTEMPTS)`, dans `admin-mfa-login.service.ts`) était unique ; le service de ce lot porte deux appels identiques de plus (`enrollStart`, `enrollConfirm`). Le harnais est REPORTÉ sur une ancre qui inclut la ligne suivante (`readAccount:`), propre à la vérification ; la faute mutée (le budget du défi passe de cinq à six) est INCHANGÉE. Condition déclarée à la table : « ancre introuvable ou multiple à son lancement » — remplie.
+
+```
+neutralisation/neutralize-r76.py
+```
+
+**Extension 4** (08/12/2026, AVANT la modification) — `apps/api/src/auth/admin-routes-source-guard.spec.ts` (garde de D370, liste FERMÉE des fichiers qui nomment `ADMIN` comme valeur) est ROUGE à cause de ce lot : l'adaptateur de l'inscription (`apps/api/src/mfa/admin-mfa-enrollment.prisma.ts`) relit le rôle du compte sous verrou (« ce compte est-il encore un ADMIN ? ») et n'y figure pas. **Trouvé par le pré-vol de la campagne `r72`, PAS par une porte** : ce lot n'avait joué que ses propres tests unitaires, pas toute la suite de l'API — défaut de la session, déclaré. L'entrée porte sa raison écrite, comme les autres : une décision d'ÉLIGIBILITÉ à s'inscrire, aucune route ouverte (patron de `mfa/mfa-session.ts`). Aucune autre garde n'est touchée.
+
+```
+apps/api/src/auth/admin-routes-source-guard.spec.ts
+```
+
+**Extension 5** (08/12/2026, AVANT les pièces d'après le code) — ce que les passes ont produit et que ce lot verse, MASQUÉ, chemins complets : la console de chacune des campagnes touchées, jouées EN ENTIER (la première tentative de `r76` et de `r72`, refusées au pré-vol, gardées à côté de leur rejeu), les cinq essais de J-9 de `r33` joué seul, les journaux des six portes et l'état machine, et la déclaration de la veille (S-338).
+
+```
+docs/preuves/D375/neutralisation/touchees/r74.txt
+docs/preuves/D375/neutralisation/touchees/r76-premier-essai.txt
+docs/preuves/D375/neutralisation/touchees/r76.txt
+docs/preuves/D375/neutralisation/touchees/r72-premier-essai.txt
+docs/preuves/D375/neutralisation/touchees/r72.txt
+docs/preuves/D375/neutralisation/touchees/r71.txt
+docs/preuves/D375/neutralisation/touchees/r58.txt
+docs/preuves/D375/neutralisation/touchees/r33.txt
+docs/preuves/D375/neutralisation/touchees/r33-j9-essais.txt
+docs/preuves/D375/neutralisation/touchees/r62.txt
+docs/preuves/D375/neutralisation/touchees/r44.txt
+docs/preuves/D375/neutralisation/touchees/index.txt
+docs/preuves/D375/portes/typecheck.txt
+docs/preuves/D375/portes/lint.txt
+docs/preuves/D375/portes/test.txt
+docs/preuves/D375/portes/build.txt
+docs/preuves/D375/portes/test-int.txt
+docs/preuves/D375/portes/test-e2e.txt
+docs/preuves/D375/portes/etat-machine-pendant.txt
+docs/preuves/D375/portes/veille.txt
+```
+
+**Extension 6** (08/12/2026, AVANT les pièces d'après le code) — la pièce qui rend le BILAN des campagnes touchées (comptes, premières tentatives refusées et leurs causes, J-9 de `r33`, la reprise lancée par erreur), à côté de `touchees.txt` ; la table d'ouverture l'avait omise (la liste de D374 la portait par son extension 1).
+
+```
+docs/preuves/D375/neutralisation/bilan-touchees.txt
+```
+~~~~
+
 ⛔ **TABLE D'OUVERTURE DU RANG 76 (D374), recopiée à l'IDENTIQUE de `docs/preuves/D374/table-ouverture.md`** (premier commit du lot, `fef0087`, SEUL ; extension 1 `504c413`, extension 2 `539f3d2`, extension 3 `1e5568d`, chacune SEULE ; l'extension 4, l'outil du contrôle de fin de lot, est ajoutée au fichier à la clôture et recopiée ici) :
 
 ~~~~markdown
@@ -9515,7 +9722,31 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 76 · `[CODE]` **MFA-2, la connexion à deux temps d'un administrateur (drapeau FERMÉ)** ⛔ **CLOS SUR LE CODE LE 07/12/2026 (D374) — COMMITÉ EN LOCAL, NON POUSSÉ (la porte `test`, décision de Ko)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis le harnais)* ⛔ *(D374, 08/12/2026 : **PÉRIMÉ — POUSSÉ**, après la mesure de fréquence de la porte `test`, la correction de `staff-lock.test.tsx` (`813a753`) et cinq portes `test` vertes sur cinq ; le SHA poussé est rapporté en fin de session et vérifié par le contrôle de fin de lot rejoué (`docs/preuves/D374/controle-fin-de-lot.txt`). Annoté, pas réécrit.)*
+## PROCHAIN LOT — rang 77 · `[CODE]` **MFA-3, l'inscription d'un administrateur à la MFA (drapeau FERMÉ)** ⛔ **CLOS SUR LE CODE LE 08/12/2026 (D375)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis le harnais)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 77 (D375, 08/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : l'inscription d'un administrateur à la MFA EXISTE côté serveur, et PERSONNE ne la voit** : le drapeau est fermé et ne peut pas être levé avant MFA-4 (R-1) ; drapeau fermé, les deux routes refusent tout par le même 401. **Un administrateur ne peut donc toujours pas s'inscrire** : il faut l'écran (MFA-4). ⛔ **La MFA bloque toujours tout déploiement** (D-7) : MFA-4 et MFA-5 restent à faire.
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **77 : CLOS SUR LE CODE** — MFA-3 : `POST /auth/mfa/enroll/start` et `/confirm` (le module pur `mfa-enroll.ts`, l'adaptateur `admin-mfa-enrollment.prisma.ts` sous le verrou du compte, le secret en attente LIÉ au défi, les dix codes de secours, la session avec sa preuve, une ligne `mfa.enroll`), les types, `enrollStart` et `enrollConfirm` sur `AdminMfaAuthClient` ; aucune migration, aucun écran | section D375 |
+| rang suivant | **« RANG 78 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **MFA-4, les écrans sous `/admin`** (pas arbitré) | ordre des rangs |
+| numéros | **D375 est au registre** ; dernier numéro attribué : **D375** ; décisions de la session : **S-465 à S-480**, à ratifier ; **S-449 à S-464 (D374) RATIFIÉES par adoption** | registre |
+| compteur | POUR MÉMOIRE **CINQUANTE-CINQ** (CINQUANTE-QUATRE + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** ; ⚠ un lot de chemin d'identité (DR1) : la certification immédiate de D332 reste due **à la reprise des certifications** | `AGENTS.md` |
+| rouges | contre `c87e19e`, commit `7727b19` AVANT le code `ab1e246` : api 1 collecte (module absent) + 1 `AssertionError` ; intégration **39 `AssertionError` sur 40** (le 40ᵉ, vert, est le login drapeau fermé) — des rouges PAR ABSENCE (404) : ils ne prouvent pas qu'une garde mord ; clients 4 `TypeError` ; **la première passe avait trouvé 14 tests de MA main rouges par `TypeError`** (illisibles comme morsures) : corrigés avant la passe gardée | `docs/preuves/D375/rouges/` |
+| campagnes | `neutralize-r77.py` **54 sur 54 mordues**, toutes lues en `AssertionError`, 0 muette, 0 non mesurée ; touchées : r74 30/30, **r76 37/37 après le report d'une ancre** (extension 3), **r72 19/19 après l'entrée de la garde ADMIN** (extension 4), r71 45/45 (navigateur), r58 106/106, r62 69/69 (navigateur, désignée à la main : R-6), r44 236/236, **r33 94/95 — J-9 MUETTE à la passe complète** (intermittence mesurée : seul, 5 fois sur 5 en `AssertionError` ; non rejouée en entier) | `docs/preuves/D375/neutralisation/` |
+| mesures | `Cache-Control: no-store` sur les 200 de `start` et `confirm` ; **le journal réel de l'application : 22 valeurs sensibles cherchées, 0 trouvée** (bras positif) ; R-6 : 5 fichiers `.py` touchés, 0 campagne qui en lise un | `docs/preuves/D375/mesures/`, `neutralisation/couverture-py.txt` |
+| portes | sur `558efba` (code identique à `e7e6bff`), sur secteur (0 échantillon sur batterie sur 42) : typecheck 0 · lint 0 · test 0 (api 113 / 2 047, client 48 / 585, pro 91 / 1 466, api-client 9 / 90) · build 0 · test:int 0 (73 fichiers / 1 188) · test:e2e 0 (143 passés + 1 ignoré) ; **seconde passe e2e : 0, 143 + 1 ignoré** | `docs/preuves/D375/portes/` |
+| audits de secrets | (a) avant les rouges : 68 nouvelles, 0 valeur réelle ; (b) avant les pièces d'après le code : 397 nouvelles (384 liens de l'e2e déjà masqués), 0 valeur réelle | `tri-audit-d375a.txt`, `tri-audit-d375b.txt` |
+| décisions prises seule | **S-465 à S-480**, à ratifier | section D375, § 4 |
+| écritures sur la machine de Ko | **aucune** : ni sa base, ni un `.env` ; Docker Desktop et `zwadj-db` constatés lancés, non démarrés par la session ; la veille (S-338) déclarée | section D375, § 6 |
+| gestes de Ko | geste 0 (d'avant : migrations de D369 et D372, la clé) ; **geste 1 : constater que la connexion d'un administrateur est identique, drapeau fermé** | `docs/preuves/D375/scenarios-ko.md` |
+| ce qui RESTE | (1) le rang 78 (MFA-4, les écrans) ; (2) le geste 0 et le geste 1 de Ko ; (3) la ratification de S-465 à S-480 ; (4) **la MFA : BLOQUE TOUT DÉPLOIEMENT** (MFA-4 et MFA-5 à faire ; le drapeau ne se lève qu'après MFA-4) ; (5) **J-9 de `r33`** (intermittence d'une campagne du Pro, à ordonner par Ko) ; (6) le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; (7) la pause du paiement en ligne (E3 et R1) | — |
+
+## ~~PROCHAIN LOT — rang 76~~ ⛔ *(D375 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 77 » juste au-dessus ; le bloc du rang 76 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **MFA-2, la connexion à deux temps d'un administrateur (drapeau FERMÉ)** ⛔ **CLOS SUR LE CODE LE 07/12/2026 (D374) — COMMITÉ EN LOCAL, NON POUSSÉ (la porte `test`, décision de Ko)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis le harnais)* ⛔ *(D374, 08/12/2026 : **PÉRIMÉ — POUSSÉ**, après la mesure de fréquence de la porte `test`, la correction de `staff-lock.test.tsx` (`813a753`) et cinq portes `test` vertes sur cinq ; le SHA poussé est rapporté en fin de session et vérifié par le contrôle de fin de lot rejoué (`docs/preuves/D374/controle-fin-de-lot.txt`). Annoté, pas réécrit.)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 76 (D374, 07/12/2026) — À LIRE EN PREMIER
 
@@ -14181,6 +14412,79 @@ vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
 
+## Session du 08/12/2026 — D375 · rang 77 CLOS SUR LE CODE, lot de CODE à méthode RENFORCÉE : MFA-3, l'inscription d'un administrateur à la MFA (drapeau FERMÉ)
+
+⛔ **Arbitrage** : adoption par Ko de la consigne du relecteur « RANG 77 — MFA-3 : L'INSCRIPTION D'UN ADMINISTRATEUR À LA MFA (DRAPEAU FERMÉ) » — verbatim : `docs/preuves/D375/consigne.md` ; écrit d'abord dans l'ordre des rangs (bloc « ARBITRÉ PAR KO — LE RANG 77 (D375) »).
+
+### 1. Ce qui est fait
+
+- **`POST /auth/mfa/enroll/start { challengeToken, enrollmentCode }`** (`@Public`, limite `mfaEnroll` 10 / 15 min / IP sur le même levier, `no-store`) : le défi se RÉSERVE (une tentative de plus, budget 5) AVANT tout ; finalité `ENROLL` exigée ; le secret (20 octets) est tiré, SCELLÉ pour le compte du défi, et le code d'inscription HACHÉ (lié au compte et à sa finalité) ; l'adaptateur, SOUS le verrou de la ligne du compte, relit rôle et statut (ADMIN actif), refuse un compte qui a déjà un facteur, vérifie que le code est vivant (non consommé, non périmé À L'HEURE DE LA BASE) et écrit le secret en attente — **un second `start` du même compte le REMPLACE** (clé primaire : un seul vivant). Réponse : `{ secret, otpauthUrl }` (Base32 groupé par quatre ; lien `otpauth://totp/Zwadj:<adresse>?secret=…&issuer=Zwadj&algorithm=SHA1&digits=6&period=30`). `start` n'écrit AUCUNE ligne de journal et ne consomme NI le code NI le défi.
+- **`POST /auth/mfa/enroll/confirm { challengeToken, code }`** : même réservation et même finalité ; UNE transaction, sous le verrou du compte (rôle et statut RELUS) : le secret en attente est lu — **lié au défi qui l'a fait naître** (S-465) —, un code d'inscription vivant est exigé, le JUGE (module pur) ouvre le secret, vérifie le premier code TOTP à l'instant de la base et tire les dix codes de secours ; puis le code d'inscription et le défi sont consommés (compte = 1 exigé), le facteur naît avec `last_used_step` = le pas du code qui confirme (S-467), l'inscription en attente est supprimée, les anciens codes de secours du compte sont effacés (S-468) avant les dix neufs (HMAC lié au compte), la ligne de rafraîchissement porte `mfa_verified_at = now()` (le MÊME `now()` que `enrolled_at` : jamais antérieure), et `mfa.enroll` s'écrit. Réponse : la session (jeton à claim `{ v, at }` du facteur NEUF, cookie) PLUS `backupCodes`, `no-store`.
+- **Tout refus des deux routes est le MÊME 401 `MFA_INVALID`**, à l'octet ; EXACTEMENT un calcul (réel ou factice) payé par issue. **Drapeau fermé** : les deux routes refusent avant toute réservation et n'écrivent rien.
+- `@zwadj/types` (`mfaEnrollStartSchema`, `mfaEnrollConfirmSchema`, `MfaEnrollStartResponse`, `MfaEnrollConfirmResponse`) ; `@zwadj/api-client` : `enrollStart` (ne garde NI n'efface aucun jeton) et `enrollConfirm` (garde le jeton de la session) sur `AdminMfaAuthClient`, à côté d'`AuthClient` (S-449 : aucun double d'`AuthClient` n'est touché).
+- **Aucune migration, aucune variable d'environnement, aucun écran, aucune ligne d'`apps/pro`, `apps/client`, `packages/i18n`, `e2e/`**. `ADMIN_MFA_ENFORCEMENT_AVAILABLE` reste `false` (R-1).
+
+### 2. La méthode, et ce que l'ordre des commits prouve
+
+- `719629e` la table d'ouverture, SEULE ; `c93bc31` la consigne, la règle des portes (avant toute mesure), la lecture adverse et les modes (avant les rouges et avant tout `.md` d'autorité) ; `6fa1d6f` l'extension 1 (`log-capture.ts`) ; `64ab6fb` les TESTS, sans une ligne de production ; `35f41c0` l'extension 2 ; `d7f79f3` une correction de test ; `7727b19` **les rouges LUS contre `c87e19e`**, avec l'audit (a) — **AVANT** le premier commit de code (`ab1e246`), chaque pièce portant l'empreinte sha256 des fichiers de test joués (D334, 5).
+- Après les rouges, déclarés comme tels : `53f9309` deux attentes de mes tests corrigées ; `e7e6bff` un refactor de l'adaptateur (D78) ; `e52ed93` quatre faiblesses de mes tests, trouvées par la découverte du harnais ; `b045a39` l'entrée de la garde ADMIN de D370.
+- `ed2791b` le harnais ; `60e8c27`, `1af6d50`, `da8d4bc`, `41c3a6c` les extensions 3 à 6, chacune SEULE ; `39d0462` le report de `r76` ; `558efba` les gestes de Ko et le script du contrôle ; `5eff8ab` les pièces d'après le code, avec l'audit (b) ; `386956f` un compte corrigé dans le tri ; `c074060` l'arbitrage de Ko, première écriture d'autorité, SEULE ; puis la clôture.
+
+### 3. Écarts, et défauts trouvés en route (écrits, pas tus)
+
+1. **Un SHA écrit de mémoire dans la table** (avant son premier commit) : « `c87e19ec5d8b…` » pour `c87e19ee3828…`. Relevé par `git rev-parse` et corrigé AVANT le commit ; écrit parce que la règle du dépôt interdit ces valeurs.
+2. **La première passe des rouges a trouvé 14 tests de MA main rouges par `TypeError`** (un secret décodé sans asserter le statut) : illisibles comme morsures (R1) ; corrigés par un assistant (`secretDe`) AVANT la passe gardée ; la première passe est versée à côté (`rouges/premiere-passe/`).
+3. **La prédiction de `regle-portes.md` § 1 était fausse sur un point** : « le défi `ENROLL` à `verify` reste refusé » n'est PAS un test vert isolé contre `c87e19e` (il vit dans le test MD-9g, rouge en bloc). Écrit dans `rouges/lecture-des-rouges.md` ; ce refus est couvert par `admin-mfa-login.int-spec.ts` (D374).
+4. **Deux attentes de mes tests étaient fausses** (un code expiré n'est pas consommé ; le budget du défi est de cinq tentatives, `start` en prend une) : corrigées après le premier jeu vert, commit propre.
+5. **Mon adaptateur rejugeait ce que la réservation du défi a jugé** (finalité, propriétaire, échéance, consommation) : deux autorités pour une question (D78), donc des mutations équivalentes ; retiré (`e7e6bff`) ; la consommation du défi reste un check-and-set dont le compte = 1 est exigé.
+6. **La découverte du harnais a trouvé quatre faiblesses de mes tests** : E-3 et E-4 (la finalité du défi était masquée par le refus « facteur existant » : deux tests neufs avec un défi `VERIFY` sur un compte sans facteur), A-15 (l'échéance du code entre `start` et `confirm` n'était pas mesurée : un test neuf), C-7 (une claim lue avant d'être assertée : `TypeError`). Et **le harnais a REFUSÉ ma propre cible A-9** (« MUTATION NON POSÉE » : le remplacement était une sous-chaîne de l'ancre, la faute de D325).
+7. **`neutralize-r76.py` refusait de jouer** : l'ancre de V-8 était unique, mon service porte deux appels identiques de plus ; reportée sur la ligne suivante, la faute mutée inchangée (extension 3). 37 sur 37 ensuite.
+8. **`admin-routes-source-guard.spec.ts` (D370) était ROUGE à cause de mon adaptateur, qui nomme ADMIN** — trouvé par le pré-vol de `r72`, PAS avant : **je n'avais joué que mes propres tests unitaires, pas toute la suite de l'API** (défaut de la session, déclaré). Entrée inscrite avec sa raison (extension 4). Les six portes, jouées ensuite, sont vertes.
+9. **L'outil de recherche de formes de secret a REFUSÉ une pièce** (la console de `r77` : le préfixe `otpauth://` cité par un message d'échec de la cible E-18, tronqué avant tout secret) : l'outil de versement a gagné une étape de masquage COMPTÉE (2 occurrences, écrites en tête de la pièce).
+10. ⚠ **`r33` : J-9 MUETTE à la passe complète** (94 sur 95) : `TestingLibraryElementError` (pas une assertion) sur un parcours du Pro que ce lot ne touche pas ; seul, cinq fois sur cinq en `AssertionError`. **Non rejouée en entier** (68 minutes) : règle de D374. ⚠ **J'ai lancé par erreur la campagne `r33` ENTIÈRE** en croyant à une variable `R33_SEULEMENT` qui n'existe pas ; arrêtée aussitôt, un fichier resté muté restauré depuis le manifeste du harnais, `git` propre vérifié.
+11. **L'e2e ne joue pas le chemin levé** (LA-16, imposé par R-1) : écart au cadrage § 6.4 (« l'e2e est exigée pour MFA-3 ») ; le chemin levé est mesuré sur PostgreSQL réel par l'intégration (43 tests).
+
+### 4. Décisions de la session (S-465 à S-480), à ratifier
+
+- **S-465** — le secret en attente est lié au défi qui l'a fait naître (`admin_mfa_enrollments.expires_at` = `expires_at` du défi ; `confirm` exige l'égalité). *Pour Ko* : un administrateur dont le défi expire (5 minutes après sa connexion) doit se reconnecter et recommencer `start` ; il ne peut pas « reprendre » une inscription commencée avant.
+- **S-466** — un second `start` du même compte REMPLACE le secret en attente. *Pour Ko* : rien de visible.
+- **S-467** — `confirm` inscrit le pas du code qui confirme dans `last_used_step`. *Pour Ko* : après son inscription, l'administrateur attend le code SUIVANT (au plus 30 s) pour se connecter de nouveau.
+- **S-468** — `confirm` efface les anciens codes de secours du compte avant d'insérer les dix neufs. *Pour Ko* : rien de visible.
+- **S-469** — la durée de vie d'un secret en attente est celle du défi (5 minutes) : aucune constante neuve. *Pour Ko* : l'inscription entière se fait dans les 5 minutes qui suivent la connexion.
+- **S-470** — le libellé du compte dans le lien `otpauth://` est l'adresse e-mail de l'administrateur, l'émetteur est « Zwadj ». *Pour Ko* : c'est ce que l'application d'authentification affichera.
+- **S-471** — `start` n'écrit AUCUNE ligne de journal ; `confirm` écrit `mfa.enroll`, dans sa transaction. *Pour Ko* : rien de visible.
+- **S-472** — les messages de validation de `enrollmentCode` réutilisent les clés de MFA-2 : aucune clé neuve (S-459 reste à trois). *Pour Ko* : rien de visible.
+- **S-473** — la désignation des campagnes touchées est faite À LA MAIN pour les `.py` (R-6) ET par l'outil ; la liste de chacune est versée. *Pour Ko* : rien de visible.
+- **S-474** — l'adaptateur ne rejuge plus la finalité, le propriétaire, l'échéance ni la consommation du défi (D78). *Pour Ko* : rien de visible.
+- **S-475** — les six corrections de tests faites APRÈS les rouges (deux attentes, quatre faiblesses) sont des commits propres, déclarés ; les rouges de la passe gardée datent d'AVANT les deux premières, et la découverte du harnais a rouvert les quatre autres. *Pour Ko* : rien de visible.
+- **S-476** — l'adaptateur de l'inscription est inscrit dans la liste fermée des fichiers qui nomment ADMIN (D370), avec sa raison : une décision d'ÉLIGIBILITÉ, aucune route. *Pour Ko* : rien de visible.
+- **S-477** — l'ancre de la cible V-8 de `neutralize-r76.py` est reportée sur la ligne suivante (la faute mutée inchangée). *Pour Ko* : rien de visible.
+- **S-478** — deux outils de versement sont ajoutés (`chercher-secrets.py`, `verser-masque.sh`), dont une étape de masquage COMPTÉE du préfixe `otpauth://`. *Pour Ko* : rien de visible.
+- **S-479** — J-9 de `r33` n'est PAS rejouée en entier une seconde fois : la règle de D374 (mesurer, jamais rejouer jusqu'au vert) est appliquée ; la reprise lancée par erreur est déclarée. *Pour Ko* : une campagne du Pro garde UNE garde dont la morsure n'est pas démontrée à chaque passe complète — à ordonner.
+- **S-480** — la veille du poste (S-338) est employée telle quelle (une requête, un processus, arrêtée et vérifiée arrêtée à 23:26) ; `docs/preuves/D375/portes/veille.txt`. *Pour Ko* : rien de visible.
+
+### 5. Limites — écrites pour ne pas se lire comme tenues
+
+1. **Personne ne voit ce lot** : le drapeau est fermé et ne peut pas être levé avant MFA-4 (R-1). ⛔ **La MFA bloque toujours tout déploiement** (D-7).
+2. **« Compté par compte » (MD-9) n'a pas de compteur propre** : la ligne du facteur n'existe pas encore, et une colonne est une migration (DR8). Les bornes réelles : le budget du défi (5), la limite du login (10 / 15 min / IP) et celle de la route (10 / 15 min / IP) ; **inféré** : le code d'inscription pèse 31¹², aucun compteur par compte n'est nécessaire à sa sûreté.
+3. **Le code d'inscription n'est pas lié au `start` qui l'a vérifié** : si `admin:promote` en délivre un NEUF entre `start` et `confirm` (au plus 5 minutes), l'ancien est effacé et `confirm` passe avec le neuf. Non exploitable sans le code valide à `start`.
+4. **La latence n'est pas égalisée** entre un refus précoce et un code faux ; seul le calcul l'est (compté par espion).
+5. **L'e2e ne joue pas le chemin levé** (écart 11).
+6. **Non neutralisés, écrits** : la copie de « se souvenir de moi » au cookie de la session d'inscription (aucun test ne la joue) ; les compteurs de lignes vérifiés (code, défi, facteur, dix codes : équivalents sous les verrous) ; l'atomicité de `confirm` (une écriture sortie de la transaction se BLOQUE sur le verrou du compte : mesurée par l'intégration, déclencheurs immédiat et différé, non neutralisée) ; le calcul payé sur un secret illisible.
+7. **`Cache-Control: no-store` n'est pas mesuré sur les 401** (aucun secret n'y passe).
+8. La lecture adverse n'est pas à froid ; la session B et la certification immédiate de D332 restent dues à la reprise des certifications.
+9. Le coût d'une transaction et d'un HMAC de plus par inscription n'est pas mesuré.
+10. **J-9 de `r33`** : écart 10.
+11. Trois clés de message de MFA-2 restent sans traduction (S-459) ; MFA-4 les écrira.
+
+### 6. Ce que ce lot a écrit sur la machine de Ko (règle de D337)
+
+**Rien** : ni sa base de développement (aucune lecture, aucune écriture), ni un `.env`. Les bases jetables de `test:int` et de l'e2e seules. Docker Desktop et `zwadj-db` étaient lancés à l'ouverture : constatés, non démarrés par la session. Son Chrome, ouvert de 18:19 à avant 22:57, n'a pas été touché. La veille (S-338) : une requête limitée à un processus, déclarée.
+
+### 7. Les gestes de Ko
+
+`docs/preuves/D375/scenarios-ko.md` : le geste 0 (d'avant : les migrations de D369 et D372, la clé) puis **le geste 1 — constater que la connexion d'un administrateur est identique, drapeau fermé**. Rien d'autre : aucun écran.
+
 ## Session du 07/12/2026 — D374 · rang 76 CLOS SUR LE CODE, lot de CODE à méthode RENFORCÉE : MFA-2, la connexion à deux temps d'un administrateur (drapeau FERMÉ)
 
 ⛔ **Arbitrage** : adoption par Ko de la consigne du relecteur « RANG 76 — MFA-2 : LA CONNEXION À DEUX TEMPS D'UN ADMINISTRATEUR (DRAPEAU FERMÉ) » — verbatim : `docs/preuves/D374/consigne.md` ; écrit d'abord dans l'ordre des rangs (bloc « ARBITRÉ PAR KO — LE RANG 76 (D374) »).
@@ -14213,7 +14517,7 @@ le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c 
 9. ⛔ **La porte `test` est ROUGE** à la passe (`apps/pro/src/staff/staff-lock.test.tsx`, « une lecture silencieuse qui échoue ne met personne dehors ») et à son REJEU UNIQUE (`apps/client/src/components/account/account-settings-view.test.tsx` : 5 avertissements `act(...)` de `BookingsSection` — la garde des sorties console). **Instruit** : deux tests DIFFÉRENTS, dans des fichiers que ce lot ne modifie pas et qui n'appellent pas le login ; `staff-lock` est une intermittence nommée par la règle des portes, la garde console une famille connue du backlog (D338, D340) ; chacun passe SEUL à chaque fois (5 sur 5, 3 sur 3). **Ce n'est pas une porte verte** : la clôture est commitée en LOCAL et **NON POUSSÉE** (D270) ; la décision est à Ko. ⛔ *(D374, 08/12/2026 : **INSTRUIT, MESURÉ, CORRIGÉ** — « hors du lot » devient : l'intermittence de `staff-lock` est ANTÉRIEURE au lot (mesurée sur `31c8c3d`), sa cause est MESURÉE (§ 7) et la correction `813a753` est faite ; « chacun passe SEUL à chaque fois » reste vrai mais explique pourquoi : la cause n'apparaît qu'à la charge de la suite. « La décision est à Ko » est PÉRIMÉ : la règle du relecteur du 08/12/2026 l'a tranchée (branche 2, puis lecture et mesure, puis déterminisme). Annoté, pas réécrit.)*
 10. **L'e2e ne joue pas le chemin levé** (LA-18, imposé par R-1 : le drapeau ne se lève pas par l'environnement, et l'e2e démarre l'API par l'environnement) — écart au cadrage § 6.4 (« l'e2e est exigée pour MFA-2 ») ; le chemin levé est mesuré sur PostgreSQL réel par l'intégration.
 
-### 4. Décisions de la session (S-449 à S-459), à ratifier
+### 4. Décisions de la session (S-449 à S-459), à ratifier ⛔ *(D375, 08/12/2026 : **RATIFIÉES par adoption**, avec S-460 à S-464. Annoté, pas réécrit.)*
 
 - **S-449** — `verifyMfa` vit sur `AdminMfaAuthClient`, à côté d'`AuthClient` (le piège des doubles). *Pour Ko* : rien de visible ; l'écran de MFA-4 lira ce type.
 - **S-450** — la claim du jeton est `mfa: { v, at }` (version du facteur, date d'inscription en millisecondes), absente sans preuve. *Pour Ko* : rien de visible.
@@ -14231,7 +14535,7 @@ le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c 
 
 1. ⛔ **Le lot n'est pas poussé** (la porte `test`, écart 9) ; `origin/main` reste `31c8c3d`. ⛔ *(D374, 08/12/2026 : **PÉRIMÉ — POUSSÉ**, après la mesure de fréquence de la porte `test`, la correction de `staff-lock.test.tsx` (`813a753`) et cinq portes `test` vertes sur cinq ; le SHA poussé est rapporté en fin de session et vérifié par le contrôle de fin de lot rejoué (`docs/preuves/D374/controle-fin-de-lot.txt`). Annoté, pas réécrit.)*
 2. **Personne ne voit ce lot** : le drapeau est fermé et ne peut pas être levé avant MFA-4 (R-1) ; ⛔ **la MFA bloque toujours tout déploiement** (D-7).
-3. Un défi `ENROLL` (administrateur sans facteur) n'ouvre RIEN : l'inscription est MFA-3. Drapeau levé aujourd'hui, un administrateur sans facteur n'entrerait plus.
+3. Un défi `ENROLL` (administrateur sans facteur) n'ouvre RIEN : l'inscription est MFA-3. Drapeau levé aujourd'hui, un administrateur sans facteur n'entrerait plus. ⛔ *(D375, 08/12/2026 : **PÉRIMÉ** — MFA-3 est codé : un défi `ENROLL` ouvre l'inscription (`POST /auth/mfa/enroll/start` puis `/confirm`), qui ouvre la session ; « un administrateur sans facteur n'entrerait plus, drapeau levé » reste vrai SANS l'écran de MFA-4. Annoté, pas réécrit.)*
 4. **Un jeton émis drapeau fermé** ouvre encore, drapeau levé, les routes SANS `@Roles` (`/auth/me`, `/me`…) jusqu'à son expiration (15 minutes au plus) ; sa ligne de rafraîchissement est refusée (LA-16).
 5. **Les codes de secours perdants d'une course sont brûlés** (deux codes valides du même compte présentés en parallèle sur le même défi : une session, deux codes consommés) (LA-6).
 6. **La latence n'est pas égalisée** entre un défi inconnu et un code faux (LA-7) ; seul le calcul l'est (compté par espion).
@@ -14368,7 +14672,7 @@ MFA-2 (rang 76) ; le motif `jeton` (au backlog, R-4) ; l'écho du nom d'utilisat
 
 ### 7. Ce qui n'est PAS tenu — écrit pour ne pas se lire comme tenu
 
-(1) **LA-1** : la version d'un facteur renaît à 1 après une remise à zéro suivie d'une réinscription — la question à Ko, elle BLOQUE MFA-2 ; (2) **aucune route** ne lit ces tables : rien n'empêche aujourd'hui un administrateur de se connecter sans second facteur (drapeau fermé, voulu) ; (3) une requête interrompue entre la dixième réservation et l'enregistrement de son échec laisse le compteur à 10 sans verrou ni ligne `mfa.lock` (le script rouvre) ; (4) **la rotation de `MFA_ENCRYPTION_KEY` n'est pas codée** : la changer rend illisibles les secrets scellés ; (5) le coût d'un HMAC et d'une transaction par vérification n'est pas mesuré ; (6) **la lecture adverse n'est pas à froid** ; (7) les messages des scripts sont en français seul (outils d'exploitation) ; (8) ⛔ **la MFA bloque toujours tout déploiement** (D-7) — et aucune production ne démarre (S-431).
+(1) **LA-1** : la version d'un facteur renaît à 1 après une remise à zéro suivie d'une réinscription — la question à Ko, elle BLOQUE MFA-2 ; (2) **aucune route** ne lit ces tables : rien n'empêche aujourd'hui un administrateur de se connecter sans second facteur (drapeau fermé, voulu) ; ⛔ *(D374, 07/12/2026 puis D375, 08/12/2026 : « aucune route ne lit ces tables » est **PÉRIMÉ** — `POST /auth/login` et `POST /auth/mfa/verify` les lisent drapeau levé (rang 76), et `POST /auth/mfa/enroll/start` et `/confirm` les lisent ET les écrivent (rang 77) ; « un administrateur se connecte encore SANS second facteur » reste vrai, drapeau FERMÉ. Annoté, pas réécrit ; trouvé par la passe D277 de D375 : D374 n'avait annoté que `AGENTS.md` et le backlog.)* (3) une requête interrompue entre la dixième réservation et l'enregistrement de son échec laisse le compteur à 10 sans verrou ni ligne `mfa.lock` (le script rouvre) ; (4) **la rotation de `MFA_ENCRYPTION_KEY` n'est pas codée** : la changer rend illisibles les secrets scellés ; (5) le coût d'un HMAC et d'une transaction par vérification n'est pas mesuré ; (6) **la lecture adverse n'est pas à froid** ; (7) les messages des scripts sont en français seul (outils d'exploitation) ; (8) ⛔ **la MFA bloque toujours tout déploiement** (D-7) — et aucune production ne démarre (S-431).
 
 ### 8. Écarts de cette session, écrits
 
@@ -36426,4 +36730,5 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D371 | A | D371 — rang 73 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 73 — LE CADRAGE DE LA MFA DES COMPTES ADMIN (D-7), LOT DOCUMENTAIRE », verbatim : `docs/preuves/D371/consigne.md`) et **CLOS (CADRAGE) le 06/12/2026**, lot **DOCUMENTAIRE** (il ne compte pas, D283 : compteur POUR MÉMOIRE CINQUANTE ET UN, inchangé ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **le cadrage de la MFA des comptes ADMIN (D-7)**, `docs/preuves/D371/cadrage.md` — le résumé pour Ko ; l'état des lieux MESURÉ (`mesures-cadrage.sh`, sortie brute `mesures-cadrage.txt`, M00 à M72) ; le dessin proposé (un ADMIN ne reçoit jamais une session du seul mot de passe : un défi, puis la session ; la preuve attachée à la ligne de rafraîchissement et à une claim portant la version du facteur ; un code d'inscription à usage unique ; des codes de secours et un script de remise à zéro ; un drapeau fermé par défaut que la production refuse de laisser fermé) ; la migration DÉCRITE et non écrite (DR8) ; vingt modes de défaillance (MD-1 à MD-20), chacun avec le test qui le prouvera ; les contrats ; le découpage MFA-1 à MFA-5 (≈ 2,4 à 3,3 × ADM-2, estimé) ; décisions de la session **S-414 à S-428**, à ratifier ; cinq questions à Ko **Q1 à Q5** ; lecture adverse LA-1 à LA-22 (10 corrigés, 11 tenus, 1 ouvert), versée avant toute écriture d'autorité. **Trois constats** : le renouvellement de session contournerait un second facteur posé seulement à la connexion (`auth.service.ts:580` et `:621`, **lu, non rejoué**) ; « à chaque connexion » veut dire en pratique une fois par navigateur et par mois (session de 30 jours glissants) ; entre la promotion et l'inscription, celui qui connaît le mot de passe s'inscrirait le premier. **Mesuré** : un TOTP se calcule avec `node:crypto` seul et reproduit les six vecteurs publiés de la RFC 6238 ; l'e-mail réel n'existe pas (un seul adaptateur, un logueur ; aucune dépendance d'envoi ; SPF/DKIM/DMARC ouverts) ; aucun code ni dépendance MFA dans le dépôt (0 sur 10 `package.json`, 0 sur 807 fichiers). S-404 à S-413 (D370) ratifiées par adoption ; la question de D370 répondue **NON** (pas de lot pour la fenêtre « rétrogradé pendant une action »). **Aucun code, aucune migration, aucun contrat écrit, aucune ligne hors `docs/` et des trois `.md` d'autorité** ; aucune porte jouée ; base de Ko non lue ; ⛔ la MFA (D-7) bloque toujours tout déploiement ; le rang 74 : « EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-1, après les réponses de Ko à Q1 à Q5) ; pièces : `docs/preuves/D371/` ; section D371. |
 | D372 | A | D372 — rang 74 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 74 — MFA-1 : LE MOTEUR ET LA BASE DE LA MFA ADMIN (DRAPEAU FERMÉ, AUCUNE ROUTE) », verbatim : `docs/preuves/D372/consigne.md` ; Q1 (a), Q2 (a) + (c), Q3 (c), Q4 (c), Q5 (a) ; S-414 à S-428 ratifiées, S-421 confirmée ; la migration autorisée, DR8 ; la limite 12 : l'anonymisation efface les lignes de MFA) et **CLOS SUR LE CODE le 07/12/2026**, lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE ET UN → CINQUANTE-DEUX ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **MFA-1, le moteur et la base de la MFA des comptes ADMIN** — les modules purs de `apps/api/src/mfa/` (TOTP et Base32 sur `node:crypto`, les six vecteurs de la RFC 6238 ; le coffre AES-256-GCM, deux clés dérivées de `MFA_ENCRYPTION_KEY` ; les codes de secours et d'inscription hachés par compte et par usage ; la pause à 5, le verrou à 10 ; les lignes de journal), le port et l'adaptateur (temps de la base, réservation sous verrou, check-and-set du pas, l'acte et sa trace dans la même transaction), la migration `20261206120000_admin_mfa` (cinq tables, une colonne nulle, l'index partiel `admin_mfa_enrollment_codes_one_live`, onze `CHECK`), `admin:mfa-reset`, `admin:promote` qui délivre le code d'inscription une fois, l'effacement à l'anonymisation ; `MFA_ENCRYPTION_KEY` exigée partout ; `ADMIN_MFA_ENFORCED=true` refusé tant que MFA-2 n'existe pas et exigé en production : **aucune production ne démarre** (D-7 mécanique) ; **aucune route, aucun contrat, aucune ligne d'`apps/pro`, `apps/client`, `packages/`** ; rouges avant le code (`fa18cd0` avant `e2dc8fc`) ; quatre tests corrigés après leurs rouges, rejoués contre le code d'avant ; `neutralize-r74.py` 30 sur 30 ; campagnes touchées 5 sur 87, `adm1` et `r58` reportées puis 72 et 106 sur leurs totaux ; six portes à 0 sur secteur (api 110 / 2 002, intégration 71 / 1 122, e2e 143 + 1, deux passes de suite) ; audits « a » et « b » avant leurs pièces ; décisions de la session **S-429 à S-440**, à ratifier ; **une question à Ko : LA-1** (la version d'un facteur renaît à 1 après remise à zéro et réinscription — elle bloque MFA-2) ; la base de Ko non lue, la migration et la clé sont son geste 0 ; ⛔ la MFA bloque toujours tout déploiement ; « RANG 75 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; pièces : `docs/preuves/D372/` ; section D372. |
 | D373 | A | D373 — rang 75 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 75 — OUTILLAGE : L'AUDIT DE SECRETS NE RELANCE PLUS UNE RECHERCHE PAR ALERTE (cache dans `contextes_de()`) ; MFA-2 PASSE AU RANG 76 », verbatim : `docs/preuves/D373/consigne.md` ; S-429 à S-440 ratifiées ; MFA-2 devient le rang 76, LA-1 → (b)) et **CLOS SUR LE CODE le 07/12/2026**, lot de **CODE** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-DEUX → CINQUANTE-TROIS ; la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque) : **`neutralisation/audit-secrets.py` ne lance plus qu'UNE recherche `git grep` par valeur** (cache en mémoire pour une exécution, compteur des recherches, bras de calibration « contextes ») ; `neutralize-r75.py` 3 sur 3 ; rouge contre `1d96303` (`f506e50`) avant le code (`300f871`) ; **R-1 : l'ancienne version et la version au cache seul rendent les mêmes octets, sceau compris, sur le même arbre figé ; la finale n'en diffère que par les trois lignes du bras (S-441)** ; **R-3 : 4 363,9 s → 142,7 s** ; six portes à 0, comptes inchangés, deux passes e2e vertes ; audits (a) et (b) avant leurs pièces, 0 valeur réelle ; décisions de la session **S-441 à S-448**, à ratifier ; aucune ligne d'`apps/` ni de `packages/` ; aucun geste de Ko ; ⛔ la MFA bloque toujours tout déploiement ; « RANG 76 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-2) ; pièces : `docs/preuves/D373/` ; section D373. |
-| D374 | A | D374 — rang 76 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 76 — MFA-2 : LA CONNEXION À DEUX TEMPS D'UN ADMINISTRATEUR (DRAPEAU FERMÉ) », verbatim : `docs/preuves/D374/consigne.md` ; S-441 à S-448 ratifiées) et **CLOS SUR LE CODE le 07/12/2026, COMMITÉ EN LOCAL, NON POUSSÉ** (la porte `test` rouge à la passe et au rejeu unique, deux tests hors du lot ; décision de Ko), lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-TROIS → CINQUANTE-QUATRE ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-2** — drapeau levé (par l'option de test seule, R-1), le login d'un ADMIN rend un DÉFI (haché, 5 min, ni jeton ni cookie) ; `POST /auth/mfa/verify` ouvre la session avec la claim `mfa: { v, at }` ; le renouvellement refuse une ligne d'ADMIN sans preuve (MD-6 (a) JOUÉ rouge contre `31c8c3d`) ; `RolesGuard` compare la claim au facteur lu en UNE requête (mesuré) ; l'union du login dans les types, le client d'API et ses deux consommateurs ; aucune migration, aucun écran ; rouges `9c9552c` avant le code `4300ed8` ; `neutralize-r76.py` 37 sur 37 ; huit campagnes touchées toutes mordues (`r72` après report) ; intégration 72 / 1 145 ; e2e 143 + 1 ignoré deux fois ; décisions **S-449 à S-459**, à ratifier ; « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-3) ; pièces : `docs/preuves/D374/` ; section D374. | ⛔ *(D374, 08/12/2026 : « COMMITÉ EN LOCAL, NON POUSSÉ » est PÉRIMÉ — POUSSÉ après la correction de `staff-lock.test.tsx` ; section D374, § 7. Annoté, pas réécrit.)*
+| D374 | A | D374 — rang 76 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 76 — MFA-2 : LA CONNEXION À DEUX TEMPS D'UN ADMINISTRATEUR (DRAPEAU FERMÉ) », verbatim : `docs/preuves/D374/consigne.md` ; S-441 à S-448 ratifiées) et **CLOS SUR LE CODE le 07/12/2026, COMMITÉ EN LOCAL, NON POUSSÉ** (la porte `test` rouge à la passe et au rejeu unique, deux tests hors du lot ; décision de Ko), lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-TROIS → CINQUANTE-QUATRE ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-2** — drapeau levé (par l'option de test seule, R-1), le login d'un ADMIN rend un DÉFI (haché, 5 min, ni jeton ni cookie) ; `POST /auth/mfa/verify` ouvre la session avec la claim `mfa: { v, at }` ; le renouvellement refuse une ligne d'ADMIN sans preuve (MD-6 (a) JOUÉ rouge contre `31c8c3d`) ; `RolesGuard` compare la claim au facteur lu en UNE requête (mesuré) ; l'union du login dans les types, le client d'API et ses deux consommateurs ; aucune migration, aucun écran ; rouges `9c9552c` avant le code `4300ed8` ; `neutralize-r76.py` 37 sur 37 ; huit campagnes touchées toutes mordues (`r72` après report) ; intégration 72 / 1 145 ; e2e 143 + 1 ignoré deux fois ; décisions **S-449 à S-459**, à ratifier ; « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-3) ; pièces : `docs/preuves/D374/` ; section D374. | ⛔ *(D374, 08/12/2026 : « COMMITÉ EN LOCAL, NON POUSSÉ » est PÉRIMÉ — POUSSÉ après la correction de `staff-lock.test.tsx` ; section D374, § 7. Annoté, pas réécrit.)* ⛔ *(D375, 08/12/2026 : « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-3) et « S-449 à S-459, à ratifier » sont PÉRIMÉS — le rang 77 est arbitré et clos, S-449 à S-464 sont RATIFIÉES par adoption ; voir D375. Annoté, pas réécrit.)*
+| D375 | A | D375 — rang 77 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 77 — MFA-3 : L'INSCRIPTION D'UN ADMINISTRATEUR À LA MFA (DRAPEAU FERMÉ) », verbatim : `docs/preuves/D375/consigne.md` ; S-449 à S-464 ratifiées) et **CLOS SUR LE CODE le 08/12/2026**, lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-QUATRE → CINQUANTE-CINQ ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-3, l'inscription d'un administrateur à la MFA (drapeau FERMÉ)** — `POST /auth/mfa/enroll/start` (le secret tiré, scellé pour le compte, gardé non confirmé, rendu UNE fois en Base32 groupé et en lien `otpauth://`, `no-store`) et `POST /auth/mfa/enroll/confirm` (le premier code TOTP : sous le verrou du compte, rôle et statut relus, le facteur naît, dix codes de secours rendus UNE fois, le code d'inscription et le défi consommés, la session avec sa preuve, une ligne `mfa.enroll`, UNE transaction) ; le secret en attente LIÉ au défi qui l'a fait naître (échéance égale, aucune colonne) ; le MÊME 401 `MFA_INVALID` pour tout refus ; drapeau fermé : rien n'est écrit ; types et client d'API (`enrollStart`, `enrollConfirm` sur `AdminMfaAuthClient`) ; **aucune migration, aucun écran, aucune ligne d'`apps/pro` ni d'`apps/client`**. Rouges contre `c87e19e` (`7727b19`) AVANT le code (`ab1e246`) : intégration 39 `AssertionError` sur 40 — **par absence** (404) — ; la première passe avait trouvé 14 tests de ma main rouges par `TypeError`, corrigés avant. `neutralize-r77.py` **54 sur 54 mordues** ; touchées : r74 30/30, r76 37/37 (une ancre reportée), r72 19/19 (la garde ADMIN de D370 : mon adaptateur nomme ADMIN, trouvé par le pré-vol), r71 45/45, r58 106/106, r62 69/69, r44 236/236, **r33 94/95 : J-9 muette à la passe complète, mesurée, non rejouée en entier**. Mesures : `no-store` ; le journal réel, 22 valeurs cherchées, 0 trouvée. Portes sur secteur à 0 dès la première passe : api 113 / 2 047, client 48 / 585, pro 91 / 1 466, api-client 9 / 90, intégration 73 / 1 188, e2e 143 + 1 ignoré **deux fois**. Décisions **S-465 à S-480**, à ratifier ; « RANG 78 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-4) ; pièces : `docs/preuves/D375/` ; section D375. ⛔ La MFA (D-7) bloque toujours tout déploiement. |
