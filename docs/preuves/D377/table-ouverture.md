@@ -157,4 +157,12 @@ docs/preuves/D377/outils/controle-fin-de-lot.sh
 
 ## C. Extensions
 
-*(aucune à l'ouverture)*
+### Extension 1 — deux fichiers de test que les tests du lot exigent (déclarée AVANT le commit des tests qui les touchent)
+
+```
+apps/pro/src/test-support/admin-doubles.ts
+packages/api-client/src/auth-client.test.ts
+```
+
+- `admin-doubles.ts` (modifié) : le faux serveur de l'administration gagne l'option `stepUp` (drapeau LEVÉ : une approbation exige `mfaCode`, jugé **à la réponse**, jamais avant — D331) ; sans l'option, rien ne change et le journal des appels garde sa forme d'avant. C'est le seul moyen d'écrire les gardes de l'écran (E5-1 à E5-9) sur un serveur honnête ; il n'était pas listé parce que la lecture de la table d'ouverture ne l'avait pas prévu.
+- `auth-client.test.ts` (modifié) : un cas — un 401 `MFA_INVALID` sur une route authentifiée n'est ni rafraîchi ni rejoué (LA-4) ; `packages/api-client/src/auth-client.ts` lui-même n'est PAS touché.
