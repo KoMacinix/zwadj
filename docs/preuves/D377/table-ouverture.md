@@ -186,3 +186,39 @@ neutralisation/neutralize-r78.py
 
 - Relevé (les campagnes jouées en série, journaux dans le fil de la session) : `adm2` s'arrête avant toute mesure sur « ARBRE NON CONFORME AU DÉPART : X-1, X-2, X-4, E-4 » (l'approbation ne vit plus dans `deletion-requests-page.tsx` sous la forme d'avant : la boîte est le composant `approve-deletion-dialog.tsx`, l'appel porte le code) ; `r78` sur « V-1 » (`ADMIN_MFA_STEPUP_AVAILABLE = false` n'est plus dans `env.ts` : MFA-5 la lève). **La faute mutée ne change pas** : les ancres suivent le code ; V-1 est RÉORIENTÉE (la seconde constante redevient `false` : la production refuserait de démarrer alors que MFA-5 existe) — c'est la même ligne de code, dans le sens qui est désormais la faute.
 - Chaque campagne est REJOUÉE EN ENTIER après sa retouche.
+
+### Extension 4 — les journaux des campagnes touchées, des portes et de l'e2e (déclarée AVANT le commit des pièces qu'elle couvre ; tout journal est MASQUÉ par `docs/preuves/D375/outils/verser-masque.sh`)
+
+```
+docs/preuves/D377/neutralisation/campagnes/adm1.txt
+docs/preuves/D377/neutralisation/campagnes/adm2.txt
+docs/preuves/D377/neutralisation/campagnes/adm2-1ere-passe-ancres-perimees.txt
+docs/preuves/D377/neutralisation/campagnes/pub1.txt
+docs/preuves/D377/neutralisation/campagnes/r33.txt
+docs/preuves/D377/neutralisation/campagnes/r58.txt
+docs/preuves/D377/neutralisation/campagnes/r72.txt
+docs/preuves/D377/neutralisation/campagnes/r74.txt
+docs/preuves/D377/neutralisation/campagnes/r76.txt
+docs/preuves/D377/neutralisation/campagnes/r77.txt
+docs/preuves/D377/neutralisation/campagnes/r78.txt
+docs/preuves/D377/neutralisation/campagnes/r78-1ere-passe-ancres-perimees.txt
+docs/preuves/D377/neutralisation/campagnes/r78-2e-passe-V3-V6-muettes.txt
+docs/preuves/D377/neutralisation/campagnes/r78-3e-passe-V5-muette.txt
+docs/preuves/D377/neutralisation/campagnes/r79.txt
+docs/preuves/D377/neutralisation/campagnes/r79-1ere-passe-complete.txt
+docs/preuves/D377/portes/_index.txt
+docs/preuves/D377/portes/etat-machine-pendant.txt
+docs/preuves/D377/portes/typecheck.txt
+docs/preuves/D377/portes/lint.txt
+docs/preuves/D377/portes/test.txt
+docs/preuves/D377/portes/test-rejeu-1.txt
+docs/preuves/D377/portes/build.txt
+docs/preuves/D377/portes/test-int.txt
+docs/preuves/D377/portes/test-e2e.txt
+docs/preuves/D377/portes/test-e2e-2.txt
+docs/preuves/D377/mesures/int-mesures.txt
+```
+
+- `campagnes/` : le journal de chaque campagne jouée EN ENTIER (les huit désignées par `lancer-touchees.py` — `adm1`, `adm2`, `r58`, `r74`, `r76`, `r77`, `r78`, `r79` —, plus `pub1`, `r33` et `r72` jouées à la main) ; les passes périmées ou muettes de `adm2` et `r78` sont gardées sous leur nom ; **les premiers journaux de `r74`, `r76` et `r77` (pré-vol rouge sur la garde de source, défaut du lot corrigé par `a9b7bf7`) ont été ÉCRASÉS par leur rejeu** : leur relevé est dans `touchees.txt`, pas en pièce brute. `r79-1ere-passe-complete.txt` : la passe complète d'avant le renommage de `decideStepUp` et le resserrement d'`env.spec.ts`.
+- `portes/` : la passe de `docs/preuves/D340/portes/passe-secteur.sh` sur `50346c3` ; **la porte `test` est rouge à la passe (un test de `apps/client`, hors du lot) et verte au rejeu unique** (`test-rejeu-1.txt`) ; `test-e2e-2.txt` : la seconde passe e2e.
+- `mesures/int-mesures.txt` : les cinq fichiers d'intégration (le lot et les quatre voisins NON modifiés : `account-deletion-race`, `admin-audit`, `admin-moderation`, `admin-live-role`), lignes `MESURE` comprises.
