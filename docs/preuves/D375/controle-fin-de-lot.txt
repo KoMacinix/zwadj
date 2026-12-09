@@ -1,0 +1,75 @@
+D375 — contrôle de fin de lot · 08/12/2026 23:40:50 · HEAD 431d18fe10420032ac95186e67e6998ea9996778
+== les commits du lot (--first-parent, du plus ancien au plus récent) : 23
+  719629e docs(rang-77): D375 - la table d'ouverture, seule (MFA-3, l'inscription d'un administrateur a la MFA, drapeau ferme)
+  c93bc31 docs(rang-77): D375 - la consigne versee, la regle des portes (avant toute mesure), la lecture adverse et les modes de defaillance (avant le
+  6fa1d6f docs(rang-77): D375 - extension 1 de la table : log-capture.ts (option adminMfaEnforced, defaut inchange)
+  64ab6fb test(rang-77): D375 - les tests de MFA-3 (module pur, integration sur PostgreSQL reel, client d'API, garde de source), sans une ligne de pro
+  35f41c0 docs(rang-77): D375 - extension 2 de la table : la premiere passe des rouges (defaut de mes tests), les outils de versement masque
+  d7f79f3 test(rang-77): D375 - correction de test AVANT les rouges rejoues : le statut de start est asserte avant le decodage du secret (14 rouges pa
+  7727b19 docs(rang-77): D375 - les pieces des rouges lus contre c87e19e (39 rouges d'integration en AssertionError), la premiere passe, l'audit de se
+  53f9309 test(rang-77): D375 - deux attentes de mes tests corrigees apres le premier jeu vert (un code expire n'est pas consomme ; le budget du defi 
+  ab1e246 feat(rang-77): D375 - MFA-3, l'inscription d'un administrateur a la MFA (drapeau ferme) : POST /auth/mfa/enroll/start et /confirm, le module
+  e7e6bff refactor(rang-77): D375 - l'adaptateur de l'inscription ne rejuge plus ce que la reservation du defi a juge (finalite, proprietaire, echeanc
+  e52ed93 test(rang-77): D375 - quatre faiblesses de mes tests trouvees par la decouverte du harnais : la finalite du defi (start, confirm) masquee pa
+  ed2791b test(rang-77): D375 - le harnais neutralize-r77.py (54 cibles, perimetre sur la plage close, titres releves)
+  60e8c27 docs(rang-77): D375 - extension 3 de la table : neutralize-r76.py (ancre V-8 perimee par ce lot)
+  39d0462 test(rang-77): D375 - neutralize-r76.py : l'ancre de la cible V-8 reportee sur la ligne suivante (periment par les deux appels identiques du
+  1af6d50 docs(rang-77): D375 - extension 4 de la table : admin-routes-source-guard.spec.ts (l'adaptateur de l'inscription nomme ADMIN)
+  b045a39 test(rang-77): D375 - la garde ADMIN de D370 : l'adaptateur de l'inscription inscrit, avec sa raison (trouve par le pre-vol de r72)
+  558efba docs(rang-77): D375 - les gestes de Ko et le script du controle de fin de lot (avant les portes)
+  da8d4bc docs(rang-77): D375 - extension 5 de la table : les consoles des campagnes touchees, les journaux des portes, la veille
+  41c3a6c docs(rang-77): D375 - extension 6 de la table : le bilan des campagnes touchees
+  5eff8ab docs(rang-77): D375 - les pieces d'apres le code : la campagne r77 (54 sur 54), les huit campagnes touchees, les six portes et l'e2e, les me
+  386956f docs(rang-77): D375 - tri de l'audit (b) : le nombre de pieces versees corrige (21, pas 22)
+  c074060 docs(rang-77): D375 - l'arbitrage de Ko, premiere ecriture d'autorite, seule (adoption de la consigne du relecteur : MFA-3, l'inscription)
+  431d18f docs(rang-77): D375 - les ecritures de cloture : etat, section, registre, table recopiee, invariant MFA-3 dans AGENTS.md, entrees du backlog
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de 719629e : docs/preuves/D375/table-ouverture.md (attendu docs/preuves/D375/table-ouverture.md)
+== 2. tout fichier du diff est déclaré par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non déclarés sur 75 examinés : 0 (attendu 0)
+== 3. l'ordre
+  ✓ lecture adverse (c93bc31) avant le premier .md d'autorité (c074060) : oui (attendu oui)
+  ✓ consigne versée (c93bc31) avant le premier .md d'autorité : oui (attendu oui)
+  ✓ modes de défaillance (c93bc31) avant les rouges (7727b19), R-2 : oui (attendu oui)
+  ✓ règle des portes (c93bc31) avant la première pièce de mesure (7727b19) : oui (attendu oui)
+  ✓ les tests (64ab6fb) commités avant leurs rouges : oui (attendu oui)
+  ✓ le commit des tests ne porte aucun fichier de production : 0 (attendu 0)
+  ✓ les pièces des rouges (7727b19) AVANT le premier code (ab1e246), D334 : oui (attendu oui)
+  ✓ la première écriture d'autorité est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 77 (lignes ajoutées qui ouvrent le bloc) : 1 (attendu 1)
+  ✓ calibration, bras négatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ l'audit (a) (7727b19) commité avec ou avant les pièces des rouges : oui (attendu oui)
+  ✓ l'audit (b) (5eff8ab) commité avec ou avant les pièces d'après le code (5eff8ab) : oui (attendu oui)
+  ✓ le harnais (ed2791b) commité avant sa campagne (5eff8ab) : oui (attendu oui)
+  ✓ le commit du harnais est SEUL : neutralisation/neutralize-r77.py (attendu neutralisation/neutralize-r77.py)
+  ✓ le bilan des campagnes touchées (5eff8ab) après le harnais : oui (attendu oui)
+  (6 commit(s) d'extension de la table)
+  ✓ l'extension 41c3a6c est SEULE : docs/preuves/D375/table-ouverture.md (attendu docs/preuves/D375/table-ouverture.md)
+  ✓ l'extension da8d4bc est SEULE : docs/preuves/D375/table-ouverture.md (attendu docs/preuves/D375/table-ouverture.md)
+  ✓ l'extension 1af6d50 est SEULE : docs/preuves/D375/table-ouverture.md (attendu docs/preuves/D375/table-ouverture.md)
+  ✓ l'extension 60e8c27 est SEULE : docs/preuves/D375/table-ouverture.md (attendu docs/preuves/D375/table-ouverture.md)
+  ✓ l'extension 35f41c0 est SEULE : docs/preuves/D375/table-ouverture.md (attendu docs/preuves/D375/table-ouverture.md)
+  ✓ l'extension 6fa1d6f est SEULE : docs/preuves/D375/table-ouverture.md (attendu docs/preuves/D375/table-ouverture.md)
+  ✓ l'extension 1 (6fa1d6f) avant log-capture.ts (64ab6fb) : oui (attendu oui)
+  ✓ l'extension 2 (35f41c0) avant la première passe des rouges (7727b19) : oui (attendu oui)
+  ✓ l'extension 2 avant les outils de versement masqué (7727b19) : oui (attendu oui)
+  (extension 41c3a6c : "docs(rang-77): D375 - extension 6 de la table : le bilan des campagnes touchees")
+  (extension da8d4bc : "docs(rang-77): D375 - extension 5 de la table : les consoles des campagnes touchees, les journaux des portes, ")
+  (extension 1af6d50 : "docs(rang-77): D375 - extension 4 de la table : admin-routes-source-guard.spec.ts (l'adaptateur de l'inscripti")
+  (extension 60e8c27 : "docs(rang-77): D375 - extension 3 de la table : neutralize-r76.py (ancre V-8 perimee par ce lot)")
+== 4. le périmètre (R-5, R-1, 1 d)
+  ✓ fichiers de apps/api/prisma/ (aucune migration, aucun schéma) : 0 (attendu 0)
+  ✓ fichiers de packages/i18n/ (aucun écran) : 0 (attendu 0)
+  ✓ fichiers d'apps/pro et d'apps/client (aucun consommateur touché) : 0 (attendu 0)
+  ✓ fichiers de e2e/ (aucune spec, aucune aide : les e2e existantes sont NON modifiées) : 0 (attendu 0)
+  ✓ la constante reste false (R-1) : 1 (attendu 1)
+  ✓ intégrations EXISTANTES non modifiées (R-3) : seuls le fichier neuf et trois aides de test : 0 (attendu 0)
+== 5. la copie de la table dans ZWADJ_CONTINUITE.md
+  ✓ copie identique à la table : True (13960 caractères comparés)
+== 6. l'arbre
+  ✓ stash : 0 (attendu 0)
+  ✓ worktrees : 1 (attendu 1)
+  git status --porcelain : 0 ligne(s) — ce contrôle tourne AVANT le commit de sa propre sortie
+  local HEAD : 431d18fe10420032ac95186e67e6998ea9996778 · origin/main : c87e19ee3828c76b7b91d5beedb803bb197e02ac
+  (mode « avant » : la poussée suit ce contrôle ; relancer avec l'argument « apres » après git push et git fetch)
+== BILAN : toutes les conditions tenues
