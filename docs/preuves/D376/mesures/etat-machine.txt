@@ -1,0 +1,92 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 d229854b3c611675a8833af456d209010e2fa7b75bc72d4ccdfecf1af0572d68 ; 0 remplacement(s)
+D376 — ÉTAT MACHINE (09/12/2026) — relevés de la passe des portes (avant, pendant toutes les 30 s, après), des deux passes
+
+## portes-r78-1
+SHA: bd75374f5d7f3c4f3d3ab79357725a6f3ee5ec52
+état machine JUSTE AVANT: 04:02:38 | SECTEUR | RAM libre 6,558 Mo | chrome 0 | headless_shell 0 | node 0
+docker: zwadj-db Up 3 hours
+ports d'e2e occupés (3100 3101 5273 5274): []
+état machine JUSTE APRÈS: 04:21:08 | SECTEUR | RAM libre 5,943 Mo | chrome 0 | headless_shell 0 | node 0
+-- pendant :
+04:02:45 | SECTEUR | RAM libre 6,498 Mo | chrome 0 | headless_shell 0 | node 0
+04:03:16 | SECTEUR | RAM libre 6,255 Mo | chrome 0 | headless_shell 0 | node 14
+04:03:49 | SECTEUR | RAM libre 5,827 Mo | chrome 0 | headless_shell 0 | node 14
+04:04:21 | SECTEUR | RAM libre 5,830 Mo | chrome 0 | headless_shell 0 | node 7
+04:04:53 | SECTEUR | RAM libre 5,937 Mo | chrome 0 | headless_shell 0 | node 7
+04:05:24 | SECTEUR | RAM libre 5,807 Mo | chrome 0 | headless_shell 0 | node 3
+04:05:56 | SECTEUR | RAM libre 6,065 Mo | chrome 0 | headless_shell 0 | node 4
+04:06:27 | SECTEUR | RAM libre 6,002 Mo | chrome 0 | headless_shell 0 | node 4
+04:06:58 | SECTEUR | RAM libre 5,936 Mo | chrome 0 | headless_shell 0 | node 4
+04:07:30 | SECTEUR | RAM libre 5,891 Mo | chrome 0 | headless_shell 0 | node 4
+04:08:01 | SECTEUR | RAM libre 5,779 Mo | chrome 0 | headless_shell 0 | node 4
+04:08:32 | SECTEUR | RAM libre 5,816 Mo | chrome 0 | headless_shell 0 | node 4
+04:09:03 | SECTEUR | RAM libre 5,696 Mo | chrome 0 | headless_shell 0 | node 4
+04:09:34 | SECTEUR | RAM libre 5,918 Mo | chrome 0 | headless_shell 0 | node 4
+04:10:06 | SECTEUR | RAM libre 5,795 Mo | chrome 0 | headless_shell 0 | node 4
+04:10:37 | SECTEUR | RAM libre 5,782 Mo | chrome 0 | headless_shell 0 | node 4
+04:11:09 | SECTEUR | RAM libre 5,948 Mo | chrome 0 | headless_shell 0 | node 4
+04:11:40 | SECTEUR | RAM libre 5,630 Mo | chrome 0 | headless_shell 0 | node 4
+04:12:11 | SECTEUR | RAM libre 5,622 Mo | chrome 0 | headless_shell 0 | node 4
+04:12:42 | SECTEUR | RAM libre 5,788 Mo | chrome 0 | headless_shell 0 | node 4
+04:13:14 | SECTEUR | RAM libre 5,656 Mo | chrome 0 | headless_shell 0 | node 4
+04:13:45 | SECTEUR | RAM libre 4,998 Mo | chrome 0 | headless_shell 0 | node 6
+04:14:16 | SECTEUR | RAM libre 4,045 Mo | chrome 0 | headless_shell 4 | node 13
+04:14:48 | SECTEUR | RAM libre 3,716 Mo | chrome 0 | headless_shell 9 | node 13
+04:15:19 | SECTEUR | RAM libre 3,456 Mo | chrome 0 | headless_shell 8 | node 13
+04:15:51 | SECTEUR | RAM libre 3,726 Mo | chrome 0 | headless_shell 7 | node 13
+04:16:23 | SECTEUR | RAM libre 3,718 Mo | chrome 0 | headless_shell 8 | node 13
+04:16:55 | SECTEUR | RAM libre 3,661 Mo | chrome 0 | headless_shell 8 | node 13
+04:17:27 | SECTEUR | RAM libre 3,278 Mo | chrome 0 | headless_shell 9 | node 13
+04:17:59 | SECTEUR | RAM libre 3,293 Mo | chrome 0 | headless_shell 9 | node 14
+04:18:31 | SECTEUR | RAM libre 3,542 Mo | chrome 0 | headless_shell 8 | node 13
+04:19:02 | SECTEUR | RAM libre 3,419 Mo | chrome 0 | headless_shell 8 | node 13
+04:19:34 | SECTEUR | RAM libre 3,588 Mo | chrome 0 | headless_shell 7 | node 15
+04:20:06 | SECTEUR | RAM libre 3,987 Mo | chrome 0 | headless_shell 7 | node 13
+04:20:37 | SECTEUR | RAM libre 3,835 Mo | chrome 0 | headless_shell 4 | node 12
+04:21:08 | SECTEUR | RAM libre 5,945 Mo | chrome 0 | headless_shell 0 | node 0
+PASSE TERMINEE — échantillons sur BATTERIE pendant la passe : 0 sur 36
+
+## portes-r78-2
+SHA: 56f77a0b8a46647d28eae23b2072dee0ed5fe880
+état machine JUSTE AVANT: 05:24:08 | SECTEUR | RAM libre 6,445 Mo | chrome 0 | headless_shell 0 | node 0
+docker: zwadj-db Up 5 hours
+ports d'e2e occupés (3100 3101 5273 5274): []
+état machine JUSTE APRÈS: 05:41:48 | SECTEUR | RAM libre 5,990 Mo | chrome 0 | headless_shell 0 | node 0
+-- pendant :
+05:24:16 | SECTEUR | RAM libre 6,353 Mo | chrome 0 | headless_shell 0 | node 0
+05:24:48 | SECTEUR | RAM libre 6,178 Mo | chrome 0 | headless_shell 0 | node 14
+05:25:21 | SECTEUR | RAM libre 6,146 Mo | chrome 0 | headless_shell 0 | node 14
+05:25:52 | SECTEUR | RAM libre 5,966 Mo | chrome 0 | headless_shell 0 | node 7
+05:26:24 | SECTEUR | RAM libre 6,297 Mo | chrome 0 | headless_shell 0 | node 7
+05:26:56 | SECTEUR | RAM libre 5,832 Mo | chrome 0 | headless_shell 0 | node 3
+05:27:27 | SECTEUR | RAM libre 6,105 Mo | chrome 0 | headless_shell 0 | node 4
+05:27:58 | SECTEUR | RAM libre 6,030 Mo | chrome 0 | headless_shell 0 | node 4
+05:28:29 | SECTEUR | RAM libre 6,088 Mo | chrome 0 | headless_shell 0 | node 4
+05:29:01 | SECTEUR | RAM libre 5,949 Mo | chrome 0 | headless_shell 0 | node 4
+05:29:32 | SECTEUR | RAM libre 6,210 Mo | chrome 0 | headless_shell 0 | node 4
+05:30:03 | SECTEUR | RAM libre 5,951 Mo | chrome 0 | headless_shell 0 | node 4
+05:30:34 | SECTEUR | RAM libre 5,998 Mo | chrome 0 | headless_shell 0 | node 4
+05:31:06 | SECTEUR | RAM libre 5,888 Mo | chrome 0 | headless_shell 0 | node 4
+05:31:37 | SECTEUR | RAM libre 5,831 Mo | chrome 0 | headless_shell 0 | node 4
+05:32:08 | SECTEUR | RAM libre 5,699 Mo | chrome 0 | headless_shell 0 | node 4
+05:32:39 | SECTEUR | RAM libre 5,628 Mo | chrome 0 | headless_shell 0 | node 4
+05:33:11 | SECTEUR | RAM libre 5,591 Mo | chrome 0 | headless_shell 0 | node 4
+05:33:42 | SECTEUR | RAM libre 5,360 Mo | chrome 0 | headless_shell 0 | node 4
+05:34:13 | SECTEUR | RAM libre 5,680 Mo | chrome 0 | headless_shell 0 | node 4
+05:34:44 | SECTEUR | RAM libre 5,574 Mo | chrome 0 | headless_shell 0 | node 4
+05:35:16 | SECTEUR | RAM libre 4,918 Mo | chrome 0 | headless_shell 0 | node 5
+05:35:47 | SECTEUR | RAM libre 4,879 Mo | chrome 0 | headless_shell 0 | node 11
+05:36:18 | SECTEUR | RAM libre 3,951 Mo | chrome 0 | headless_shell 8 | node 13
+05:36:49 | SECTEUR | RAM libre 3,553 Mo | chrome 0 | headless_shell 9 | node 13
+05:37:21 | SECTEUR | RAM libre 3,989 Mo | chrome 0 | headless_shell 8 | node 14
+05:37:53 | SECTEUR | RAM libre 3,846 Mo | chrome 0 | headless_shell 7 | node 15
+05:38:24 | SECTEUR | RAM libre 3,871 Mo | chrome 0 | headless_shell 11 | node 15
+05:38:57 | SECTEUR | RAM libre 3,556 Mo | chrome 0 | headless_shell 8 | node 14
+05:39:29 | SECTEUR | RAM libre 2,915 Mo | chrome 0 | headless_shell 8 | node 14
+05:40:01 | SECTEUR | RAM libre 3,541 Mo | chrome 0 | headless_shell 7 | node 13
+05:40:33 | SECTEUR | RAM libre 3,492 Mo | chrome 0 | headless_shell 9 | node 14
+05:41:05 | SECTEUR | RAM libre 3,403 Mo | chrome 0 | headless_shell 9 | node 13
+05:41:37 | SECTEUR | RAM libre 3,476 Mo | chrome 0 | headless_shell 9 | node 13
+PASSE TERMINEE — échantillons sur BATTERIE pendant la passe : 0 sur 34
+
+## campagnes touchées et seconde passe e2e seule : poste sur secteur (Win32_Battery.BatteryStatus = 2), chrome 0, headless_shell 0, aucun processus node, ports d'e2e libres, arbre propre, relevés avant chaque lancement.

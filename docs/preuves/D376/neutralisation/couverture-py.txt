@@ -1,0 +1,14 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 f9e1eb0a774003846ef30e68c37dd2482170e2625131f28686cc01590b7db9ca ; 0 remplacement(s)
+D376 — R-6 : quelles campagnes LISENT un fichier `.py` que le lot touche (09/12/2026)
+
+Fichiers `.py` touchés (git diff --name-only 52a9c7f HEAD) : 3
+  docs/preuves/D376/rouges/jouer-rouges.py
+  docs/preuves/D376/rouges/lire-rouges.py
+  neutralisation/neutralize-r78.py
+
+Campagnes parcourues : 91 (`neutralisation/neutralize-*.py`). `grep -l <nom>` sur ces 91 fichiers, hors le fichier lui-même :
+  jouer-rouges.py : 0 campagne(s)
+  lire-rouges.py : 0 campagne(s)
+  neutralize-r78.py : 0 campagne(s)
+
+ATTENDU : 0 campagne (hors r78) qui lise un .py touché ; `neutralize-r78.py` est elle-même une campagne, jouée en entier (89 sur 89).

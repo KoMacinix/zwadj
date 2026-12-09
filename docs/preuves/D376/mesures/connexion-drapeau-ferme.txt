@@ -1,0 +1,21 @@
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 3946fcf88236d0910364f1c9a985aa8e57b85e26a5e79e437de39b3bb6861759 ; 0 remplacement(s)
+D376 — R-4 : DRAPEAU FERMÉ, LA CONNEXION D'UN ADMINISTRATEUR EST IDENTIQUE À CELLE D'AVANT LE LOT (09/12/2026)
+
+1. Le lot ne modifie AUCUN test d'intégration de l'API et AUCUN fichier d'apps/api/src/auth :
+   commande : git diff --name-only 52a9c7f HEAD -- apps/api/test apps/api/src/auth
+   obtenu   : 0 fichier(s)   (attendu : 0)
+
+2. Les tests d'intégration EXISTANTS qui jouent le drapeau fermé, rejoués sur 56f77a0 (passe des six portes après le correctif, sur secteur) :
+   test/int/admin-mfa-login.int-spec.ts — « MFA-2, drapeau FERMÉ — la connexion d'aujourd'hui, à l'identique » : un ADMIN se connecte comme aujourd'hui (jeton sans claim, cookie, aucun défi) ; le garde n'exige aucune claim ; verify refuse.
+    ✓ test/int/admin-live-role.int-spec.ts (14 tests) 3564ms
+    ✓ test/int/admin-moderation.int-spec.ts (35 tests) 11369ms
+    ✓ test/int/admin-mfa-login.int-spec.ts (23 tests) 5002ms
+    ✓ test/int/login.int-spec.ts (11 tests) 1761ms
+    ✓ test/int/rbac-all-routes.int-spec.ts (9 tests) 1145ms
+    ✓ test/int/rbac.int-spec.ts (5 tests) 906ms
+   test:int entier :  Test Files 73 passed (73); Tests 1188 passed (1188);
+
+3. L'API de l'e2e tourne drapeau LEVÉ (ADMIN_MFA_ENFORCED=true dans e2e/playwright.config.ts) : c'est la SEULE configuration qui change ; la connexion d'un CLIENT ou d'un PRO n'a aucun chemin neuf (aucune ligne d'apps/client, aucun test de connexion client modifié).
+   commande : git diff --name-only 52a9c7f HEAD -- apps/client | wc -l   → 0   (attendu : 0)
+
+4. Écrit pour ne pas se lire comme tenu : le drapeau fermé n'est mesuré que côté API (intégration). Le Pro, lui, est mesuré par login-page-mfa.test.tsx (une réponse-session adopte et navigue comme avant ; test unitaire, double du client).

@@ -1,0 +1,16 @@
+D376 — tri de l'audit de secrets (b), AVANT le commit des pièces d'après le code (D298, D299)
+
+Audit : python3 neutralisation/audit-secrets.py --sortie docs/preuves/D376/audit-secrets-d376b.txt (09/12/2026 ; 14 624 contextes lus ; sortie scellée, relue identique : True, sceau vérifié à la relecture : True ; code de sortie 1 = des alertes, comme à tous les audits depuis D298, « attendu 0 » n'étant pas la quantité visée, D299).
+Tri : python3 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D376/audit-secrets-d376a.txt docs/preuves/D376/audit-secrets-d376b.txt
+  calibration : deux bras ✓ ; alertes ABSENTES de la précédente : 596 sur 14 624 contextes, contre 14 028 pour (a).
+  ventilation (relevée sur la sortie COMPLÈTE du tri, 602 lignes) : jeton 590 · mot-de-passe 3 · valeur-nommee-secrete 3 = 596 (dont 7 échos de la pièce de tri (a), voir ci-dessous).
+
+Lues au contexte de la sortie scellée ET à la ligne de la pièce qu'elles citent — AUCUNE valeur réelle (les valeurs longues ne sont jamais imprimées) :
+- 587 (jeton) dans les TROIS sorties e2e versées — `portes/e2e-passe-2.txt` (196), `portes/passe-apres-correctif/test-e2e.txt` (196), `portes/passe-1-test-e2e-rouge.txt` (195) : ce sont les lignes `[WebServer] …/auth/verification-email?token=<jeton masqué #n (43 car.)>` que l'API de développement journalise à chaque inscription. **Le jeton y est déjà MASQUÉ** (le versement par `verser-masque.sh`) : le motif « jeton » se déclenche sur `token=` suivi d'un texte masqué. Vérifié par comptage DANS chaque pièce : « jeton masqué #n (43 car.) » 196 / 196 / 195 = autant que d'alertes ; `token=` suivi d'un jeton de 30 caractères ou plus : 0 ; `eyJ…` (JWT) : 0.
+  Reste 6 chaînes de 43 caractères dans chaque sortie e2e : ce sont des NOMS de dossiers de migration (`Applying migration \`<43 car.>\``, minuscules, chiffres et `_` seulement) — pas un secret.
+- 1 (valeur-nommee-secrete) `docs/preuves/D376/neutralisation/touchees.txt:1477` — « pré-vol secret : 0 · passés 6 · en échec 0 » : le TITRE d'un pré-vol d'une campagne antérieure (le mot « secret » dans un titre, un compte).
+- 1 (mot-de-passe) `docs/preuves/D376/portes/passe-apres-correctif/test-int.txt:188` — le TITRE d'un test d'intégration existant (« K-23 — … un membre dont le mot de passe est À CHANGER … SE CONNECTE par PIN ») : une phrase.
+- 7 (mot-de-passe 2 · valeur-nommee-secrete 2 · jeton 3) `docs/preuves/D376/tri-audit-d376a.txt` — le texte du tri (a), qui cite ces mots dans sa propre prose : un ÉCHO de ma pièce de tri précédente, par construction.
+Rien d'autre.
+
+Contrôle « 0 valeur réelle sur N fichiers » : non rejoué — aucun journal à valeurs réelles dans cette session. Les secrets d'un facteur (clés Base32, codes de secours, codes d'inscription) ne vivent que dans la mémoire des workers de l'e2e, jamais dans un fichier ; les journaux versés sont passés par `masquer-codes.py`, `verser.py` et `chercher-secrets.py` (4 formes lues dans le bras positif, 0 dans le négatif, 0 forme de secret trouvée dans CHAQUE pièce versée). Aucune base de développement ni `.env` n'a été lu ni écrit par ce lot.
