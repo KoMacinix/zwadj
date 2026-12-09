@@ -1,0 +1,48 @@
+D376 — passe D277 (AGENTS.md, ZWADJ_CONTINUITE.md, ZWADJ_BACKLOG.md), DANS LES DEUX SENS (D287), 09/12/2026
+
+PARCOURU (texte APLATI, blancs réduits à un seul — D289 : un balayage d'un fichier d'autorité se fait sur le texte aplati) :
+  AGENTS.md : 379624 caractères avant les écritures de clôture (HEAD = l'arbitrage, `4a066a9`) · 389049 après
+  ZWADJ_CONTINUITE.md : 4695444 caractères avant les écritures de clôture (HEAD = l'arbitrage, `4a066a9`) · 4736634 après
+  ZWADJ_BACKLOG.md : 879837 caractères avant les écritures de clôture (HEAD = l'arbitrage, `4a066a9`) · 886538 après
+
+MOTIFS (sens « I » = ce que le lot INVALIDE ; « P » = ce que le lot REND PERMIS ou dont la CONDITION vient de changer) — comptes AVANT → APRÈS, par fichier ; un motif à ZÉRO est une hypothèse à vérifier, jamais une absence constatée (D290/D295) :
+  [I] « personne ne le voit » : AGENTS.md 2→3 · CONTINUITE.md 0→0 · BACKLOG.md 0→0   (total 2→3)
+  [I] « ne peut donc toujours pas s'inscrire » : AGENTS.md 0→0 · CONTINUITE.md 1→1 · BACKLOG.md 0→0   (total 1→1)
+  [I] « MFA-4 (les écrans) » : AGENTS.md 1→2 · CONTINUITE.md 0→0 · BACKLOG.md 0→0   (total 1→2)
+  [I] « MFA-4, les écrans » : AGENTS.md 1→2 · CONTINUITE.md 5→10 · BACKLOG.md 0→1   (total 6→13)
+  [I] « ne joue pas le chemin levé » : AGENTS.md 2→2 · CONTINUITE.md 4→4 · BACKLOG.md 0→0   (total 6→6)
+  [I] « S-421 » : AGENTS.md 1→3 · CONTINUITE.md 13→18 · BACKLOG.md 2→3   (total 16→24)
+  [I] « À CONFIRMER PAR KO » : AGENTS.md 0→0 · CONTINUITE.md 1→1 · BACKLOG.md 1→1   (total 2→2)
+  [I] « tant que MFA-2 n'existe pas » : AGENTS.md 3→3 · CONTINUITE.md 4→4 · BACKLOG.md 2→2   (total 9→9)
+  [I] « tant que MFA-4 » : AGENTS.md 1→2 · CONTINUITE.md 0→0 · BACKLOG.md 0→1   (total 1→3)
+  [I] « ADMIN_MFA_ENFORCEMENT_AVAILABLE » : AGENTS.md 3→6 · CONTINUITE.md 8→15 · BACKLOG.md 0→1   (total 11→22)
+  [I] « auth.errors.mfaInvalid » : AGENTS.md 1→1 · CONTINUITE.md 1→1 · BACKLOG.md 1→1   (total 3→3)
+  [I] « aucun écran ne les affiche » : AGENTS.md 0→0 · CONTINUITE.md 1→1 · BACKLOG.md 1→0   (total 2→1)
+  [P] « ne se lève qu'après MFA-4 » : AGENTS.md 0→0 · CONTINUITE.md 3→4 · BACKLOG.md 0→0   (total 3→4)
+  [P] « avant MFA-4 » : AGENTS.md 0→0 · CONTINUITE.md 6→6 · BACKLOG.md 1→0   (total 7→6)
+  [P] « jusqu'à MFA-4 » : AGENTS.md 1→1 · CONTINUITE.md 1→1 · BACKLOG.md 0→0   (total 2→2)
+  [P] « seul lot qui puisse lever » : AGENTS.md 0→0 · CONTINUITE.md 1→1 · BACKLOG.md 0→0   (total 1→1)
+  [P] « restent MFA-4 » : AGENTS.md 1→2 · CONTINUITE.md 0→0 · BACKLOG.md 0→0   (total 1→2)
+  [P] « MFA-4 et MFA-5 » : AGENTS.md 1→1 · CONTINUITE.md 3→3 · BACKLOG.md 2→2   (total 6→6)
+
+MOTIFS À ZÉRO (hypothèses à vérifier) : aucun.
+
+TRAITEMENT (chaque occurrence est LUE à son contexte ; « barré » = sous un titre « ## ~~PROCHAIN LOT — rang N~~ » ou une ligne « ~~…~~ ⛔ PÉRIMÉ » ; « daté » = une section « Session du … — D3xx » ou une ligne du registre, que la règle de D277 ne réécrit pas) :
+
+SENS « I » — ce que le lot INVALIDE
+ 1. « personne ne le voit » / « aucun écran (MFA-4) » / « ne peut donc toujours pas s'inscrire » : AGENTS.md ×2 ANNOTÉS (invariants de D374 et de D375 : « PÉRIMÉ pour « aucun écran » », « un administrateur PEUT s'inscrire dès que ADMIN_MFA_ENFORCED=true est posé ») ; CONTINUITE.md ×1 sous l'état de clôture du rang 77, désormais barré. Le compte monte de 2 à 3 dans AGENTS.md : la nouvelle occurrence est l'annotation elle-même, qui cite la phrase pour la dater.
+ 2. « ne joue pas le chemin levé » (« l'e2e ne joue pas… ») : AGENTS.md ×2 ANNOTÉS (« PÉRIMÉ — l'e2e joue le chemin LEVÉ ») ; CONTINUITE.md ×4, toutes dans les sections datées de D374 et D375 (§ 3 et § 5) ; BACKLOG.md : l'entrée « L'E2E NE JOUE PAS LE CHEMIN À DEUX TEMPS » est COCHÉE `[x]` avec sa date.
+ 3. « MFA-4 (les écrans) » / « MFA-4, les écrans » / « restent MFA-4 » : AGENTS.md ANNOTÉS (la chaîne de l'administration, « MFA-4 est CODÉ », et l'invariant D375 point (9)) ; CONTINUITE.md : la ligne « ⇒ RANG 78 : EN ATTENTE » est BARRÉE et annotée, les occurrences restantes sont dans des sections datées ou dans mon bloc d'arbitrage (qui cite le candidat) ; BACKLOG.md : l'entrée « MFA-4 — LES ÉCRANS » COCHÉE `[x]`, l'annotation de D375 sur l'entrée « Second facteur (MFA) pour les comptes ADMIN » complétée par D376.
+ 4. « ADMIN_MFA_ENFORCEMENT_AVAILABLE » : AGENTS.md ×3 ANNOTÉS (D372 : « tant que MFA-2 n'a pas passé… », D374 : « RESTE false jusqu'à MFA-4 », D375 : « seul lot qui lève ») ; les autres occurrences (CONTINUITE.md) sont des sections datées, des états barrés ou mon propre bloc. Aucune n'affirme à l'indicatif présent que la constante vaut `false` hors d'un bloc barré ou daté.
+ 5. « tant que MFA-2 n'existe pas » / « tant que MFA-4 » : AGENTS.md ×3 (déjà annotés par D374 et D375, complétés par D376 : « PÉRIMÉ… la production reste refusée par la seconde constante ») ; BACKLOG.md ×2 (UNE seule entrée, « Second facteur (MFA) pour les comptes ADMIN » (D-7), annotée D374 et D375, complétée par D376) ; CONTINUITE.md ×4 : états barrés, sections datées D372 et D374, et la ligne du REGISTRE de D372 (une ligne du registre ne se réécrit pas : D376 porte la sienne).
+ 6. « S-421 » / « À CONFIRMER PAR KO » : BACKLOG.md : l'entrée « S-421 … À CONFIRMER PAR KO » est CLOSE `[x]` (Ko l'a confirmée, consigne 1 d) ; AGENTS.md ×1 : la chaîne de D372, « S-421 confirmée » — vrai ; CONTINUITE.md : sections datées et mon arbitrage.
+ 7. « auth.errors.mfaInvalid » (les trois clés sans catalogue) : l'écran de MFA-4 ne les affiche PAS (R-7) — l'entrée de backlog reste OUVERTE, sa condition « Bloque : MFA-4 » est annotée PÉRIMÉE ; AGENTS.md ×1 annoté (invariant D374 point (8)) ; CONTINUITE.md ×1 dans la section datée de D374.
+
+SENS « P » — ce que le lot REND PERMIS, ou dont il change la CONDITION (le sens qui ne se rattrape pas, D287)
+ 8. « ne se lève qu'après MFA-4 » : CONTINUITE.md ×3 sont dans des états de clôture barrés (rangs 76 et 77) ou dans la ligne « ⇒ RANG 77 : CLOS » — ANNOTÉE (« condition SATISFAITE… reste MFA-5 ») ; la 4ᵉ occurrence est l'annotation elle-même. Ce n'est PAS une permission d'ouvrir un lot : c'est une condition, maintenant remplie.
+ 9. « avant MFA-4 » : CONTINUITE.md ×6 (la ligne barrée du rang 77, les états barrés des rangs 76 et 77, les sections datées) ; BACKLOG.md ×1→0 : l'entrée des clés `auth.*` a été reformulée.
+10. « jusqu'à MFA-4 » : AGENTS.md ×1 ANNOTÉ (D374 : « PÉRIMÉ — MFA-4 est livré ») ; CONTINUITE.md ×1 : l'arbitrage du rang 76 (R-1 de ce lot-là, daté).
+11. « seul lot qui puisse lever » : CONTINUITE.md ×1 : la ligne « ⇒ RANG 78 : EN ATTENTE », barrée et annotée.
+12. « peut s'ouvrir » / « s'ouvre » dans les trois fichiers, filtrés par un contexte qui nomme la MFA, un rang 78 ou 79, ou « écran » : 2 occurrences trouvées, sans rapport (un secret scellé « ne s'ouvre pas » sur un autre compte ; l'adresse d'un écran fermé). **Aucune phrase ne dit que MFA-5 ou un autre lot « peut s'ouvrir » sous une condition que ce lot a changée.** La permission qui change est écrite en positif : « RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat MFA-5, pas arbitré).
+
+CE QUE LA PASSE NE COUVRE PAS : une phrase qui dit la même chose avec d'autres mots que ceux cherchés (dix-huit motifs, une famille par ligne ci-dessus) ; « aucun écran » (≈ 120 occurrences) n'est lu qu'à celles dont le contexte nomme la MFA — les autres parlent d'autres lots. Une passe partielle se lit comme une passe faite (D277) : celle-ci est bornée par sa liste de motifs, écrite en tête.
