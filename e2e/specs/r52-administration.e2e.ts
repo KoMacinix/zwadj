@@ -5,7 +5,8 @@ import ar from "../../packages/i18n/messages/ar.json";
 import fr from "../../packages/i18n/messages/fr.json";
 import { ADMIN_TEXTS } from "../../apps/pro/src/admin/admin-texts";
 import { CLIENT, DATABASE_URL, PRO } from "../playwright.config";
-import { accessTokenOf, apiCall, createVerifiedAccount, loginContext, seedReferentials, type Account } from "../fixtures/harness";
+import { accessTokenOf, apiCall, createEnrolledAdmin, createVerifiedAccount, loginContext, seedReferentials, type Account } from "../fixtures/harness";
+import { passerLEtapeDuCode } from "../fixtures/mfa-admin";
 
 /**
  * RANG 52 (D350), LOT ADM-2 — LES ÉCRANS `/admin` DE L'APP PRO ET LE PRO QUI LIT SON REFUS : LE CHEMIN RÉEL, DANS UN VRAI NAVIGATEUR (MD-ADM-16).
@@ -30,15 +31,8 @@ test.beforeAll(() => {
 
 /** Un compte ADMIN : élévation en base e2e (aucun chemin du produit n'en crée un). */
 async function compteAdmin(): Promise<Account> {
-  const admin = await createVerifiedAccount("CLIENT");
-  const db = new Client({ connectionString: DATABASE_URL });
-  await db.connect();
-  try {
-    await db.query(`UPDATE users SET role = 'ADMIN' WHERE email = $1`, [admin.email]);
-  } finally {
-    await db.end();
-  }
-  return admin;
+  // Rang 78 (D376, R-3) : l'API de l'e2e tourne drapeau LEVÉ — l'administrateur est inscrit à la MFA par l'assistant partagé (compte neuf par appel).
+  return createEnrolledAdmin();
 }
 
 /** Un BROUILLON : le pro crée sa salle et un créneau par l'API réelle ; l'admin ne la publie PAS (c'est ce que les écrans font). */
@@ -91,6 +85,8 @@ async function connecterAdminParEcran(page: Page, admin: Account): Promise<void>
   await page.getByLabel(LOGIN.email).fill(admin.email);
   await page.getByLabel(LOGIN.password).fill(admin.password);
   await page.getByRole("button", { name: LOGIN.submit }).click();
+  // Rang 78 (D376, R-3) : drapeau levé, l'étape du code suit le mot de passe — l'URL attendue ensuite est inchangée.
+  await passerLEtapeDuCode(page, admin.email);
   await expect(page).toHaveURL(/\/admin$/, { timeout: 15_000 });
   await expect(page.getByRole("heading", { level: 1, name: T.queue.title })).toBeVisible();
 }

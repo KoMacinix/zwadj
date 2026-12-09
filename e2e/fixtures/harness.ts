@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import type { BrowserContext, Page, Request } from "@playwright/test";
 import { Client } from "pg";
 import { API, DATABASE_URL } from "../playwright.config";
+import { nextTotpCode, promoteWithEnrollmentCode, rememberBackupCodes, rememberFactor } from "./mfa-admin";
 
 /**
  * Harnais partagé des specs e2e.
@@ -299,11 +300,38 @@ export async function apiCall(
   return { status: res.status, text, json };
 }
 
-/** Jeton d'accès d'un compte, par la connexion réelle. */
+/** Jeton d'accès d'un compte, par la connexion réelle. Rang 78 (D376, R-3) : l'API de l'e2e tourne drapeau LEVÉ — un ADMIN reçoit d'abord un DÉFI, et ce jeton-ci est celui de la SECONDE étape (`POST /auth/mfa/verify`, le code
+ *  TOTP du pas suivant calculé par `mfa-admin.ts`) ; un CLIENT ou un PRO ne reçoit jamais de défi, rien ne change pour eux. */
 export async function accessTokenOf(account: Account): Promise<string> {
   const res = await apiCall("POST", "/auth/login", undefined, { email: account.email, password: account.password });
   if (res.status !== 200) throw new Error(`login ${account.role} e2e a échoué (${res.status}) : ${res.text}`);
-  return (res.json as { accessToken: string }).accessToken;
+  const corps = res.json as { accessToken?: string; mfaRequired?: boolean; challengeToken?: string };
+  if (corps.mfaRequired === true) {
+    const verif = await apiCall("POST", "/auth/mfa/verify", undefined, { challengeToken: corps.challengeToken, code: await nextTotpCode(account.email) });
+    if (verif.status !== 200) throw new Error(`verify ADMIN e2e a échoué (${verif.status}) : ${verif.text}`);
+    return (verif.json as { accessToken: string }).accessToken;
+  }
+  return corps.accessToken as string;
+}
+
+/**
+ * Rang 78 (D376, R-3, MD-18) — UN ADMINISTRATEUR INSCRIT à la MFA, par les routes RÉELLES : un compte vérifié neuf, élevé à ADMIN avec son code d'inscription posé comme `admin:promote` le pose (`mfa-admin.ts`), puis le défi
+ * `ENROLL` du login, `enroll/start` (la clé), `enroll/confirm` (le premier code TOTP calculé par le module pur de MFA-1) — les dix codes de secours sont gardés en mémoire du worker. Un compte par appel : le rejeu d'un pas
+ * TOTP empêche deux connexions du même compte dans le même pas, et un test ne partage jamais un administrateur. Rend le compte ; `accessTokenOf` sait ensuite le connecter.
+ */
+export async function createEnrolledAdmin(): Promise<Account> {
+  const admin = await createVerifiedAccount("CLIENT");
+  const enrollmentCode = await promoteWithEnrollmentCode(admin.email);
+  const login = await apiCall("POST", "/auth/login", undefined, { email: admin.email, password: admin.password });
+  const defi = login.json as { mfaRequired?: boolean; purpose?: string; challengeToken?: string };
+  if (login.status !== 200 || defi.mfaRequired !== true || defi.purpose !== "ENROLL") throw new Error(`login ADMIN e2e : un défi ENROLL était attendu (${login.status}) : ${login.text}`);
+  const start = await apiCall("POST", "/auth/mfa/enroll/start", undefined, { challengeToken: defi.challengeToken, enrollmentCode });
+  if (start.status !== 200) throw new Error(`enroll/start e2e a échoué (${start.status}) : ${start.text}`);
+  rememberFactor(admin.email, (start.json as { secret: string }).secret);
+  const confirm = await apiCall("POST", "/auth/mfa/enroll/confirm", undefined, { challengeToken: defi.challengeToken, code: await nextTotpCode(admin.email) });
+  if (confirm.status !== 200) throw new Error(`enroll/confirm e2e a échoué (${confirm.status}) : ${confirm.text}`);
+  rememberBackupCodes(admin.email, (confirm.json as { backupCodes: string[] }).backupCodes);
+  return admin;
 }
 
 /** Référentiels (wilayas, communes…) par le seed de PRODUCTION, idempotent
@@ -326,12 +354,12 @@ export function seedReferentials(): void {
  *  de réservation se joue des deux côtés, et le pro répond depuis SA salle. */
 export async function createPublishedVenue(): Promise<{ id: string; slug: string; nameFr: string; pro: Account }> {
   const pro = await createVerifiedAccount("PRO");
-  const admin = await createVerifiedAccount("CLIENT");
+  // Rang 78 (D376, R-3) : l'API de l'e2e tourne drapeau LEVÉ — l'administrateur est inscrit à la MFA par les routes réelles (un compte neuf par appel).
+  const admin = await createEnrolledAdmin();
   const db = new Client({ connectionString: DATABASE_URL });
   await db.connect();
   let cityId: string;
   try {
-    await db.query(`UPDATE users SET role = 'ADMIN' WHERE email = $1`, [admin.email]);
     const { rows } = await db.query<{ id: string }>(`SELECT id FROM cities ORDER BY name_fr LIMIT 1`);
     if (rows[0] === undefined) throw new Error("Aucune commune : seedReferentials() n'a pas été appelé.");
     cityId = rows[0].id;

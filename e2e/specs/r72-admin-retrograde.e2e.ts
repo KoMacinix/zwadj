@@ -4,7 +4,8 @@ import { Client } from "pg";
 import fr from "../../packages/i18n/messages/fr.json";
 import { ADMIN_TEXTS } from "../../apps/pro/src/admin/admin-texts";
 import { CLIENT, DATABASE_URL, PRO } from "../playwright.config";
-import { accessTokenOf, apiCall, createVerifiedAccount, seedReferentials, type Account } from "../fixtures/harness";
+import { accessTokenOf, apiCall, createEnrolledAdmin, createVerifiedAccount, seedReferentials, type Account } from "../fixtures/harness";
+import { passerLEtapeDuCode } from "../fixtures/mfa-admin";
 
 /**
  * RANG 72 (D370), e3-c (D-9) — UN ADMIN RÉTROGRADÉ OU SUSPENDU EN BASE, PENDANT QU'IL EST SUR `/admin`, EST REFUSÉ AU GESTE SUIVANT : LE CHEMIN RÉEL, DANS UN VRAI NAVIGATEUR.
@@ -38,9 +39,8 @@ async function changerLeCompte(email: string, colonne: "role" | "status", valeur
 }
 
 async function compteAdmin(): Promise<Account> {
-  const admin = await createVerifiedAccount("CLIENT");
-  await changerLeCompte(admin.email, "role", "ADMIN");
-  return admin;
+  // Rang 78 (D376, R-3) : l'API de l'e2e tourne drapeau LEVÉ — l'administrateur est inscrit à la MFA par l'assistant partagé (compte neuf par appel).
+  return createEnrolledAdmin();
 }
 
 async function brouillon(pro: Account, nom: string): Promise<{ id: string; slug: string; nameFr: string }> {
@@ -70,6 +70,8 @@ async function connecterAdminParEcran(page: Page, admin: Account): Promise<void>
   await page.getByLabel(LOGIN.email).fill(admin.email);
   await page.getByLabel(LOGIN.password).fill(admin.password);
   await page.getByRole("button", { name: LOGIN.submit }).click();
+  // Rang 78 (D376, R-3) : drapeau levé, l'étape du code suit le mot de passe — l'URL attendue ensuite est inchangée.
+  await passerLEtapeDuCode(page, admin.email);
   await expect(page).toHaveURL(/\/admin$/, { timeout: 15_000 });
   await expect(page.getByRole("heading", { level: 1, name: T.queue.title })).toBeVisible();
 }

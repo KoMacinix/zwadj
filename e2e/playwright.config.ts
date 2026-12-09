@@ -40,6 +40,12 @@ const PRO = `http://localhost:${PRO_PORT}`;
 const DATABASE_URL = process.env.E2E_DATABASE_URL ?? "postgresql://zwadj:zwadj@localhost:5432/zwadj_e2e?schema=public";
 
 /**
+ * Rang 78 (D376, MFA-4, R-3) — la clé maîtresse de la MFA ADMIN de l'e2e : une valeur JETABLE (32 octets identiques), CALCULÉE ici, jamais lue d'un `.env`, jamais celle d'un poste. Elle est posée à l'API que Playwright
+ * démarre ET lue par l'assistant d'administrateur de l'e2e (`fixtures/mfa-admin.ts`, qui pose le code d'inscription comme `admin:promote` le pose) : UN seul endroit, deux lecteurs.
+ */
+export const E2E_MFA_ENCRYPTION_KEY = Buffer.alloc(32, 0x65).toString("base64");
+
+/**
  * ⚠ LEVIER DE THROTTLE : IL EXISTAIT DÉJÀ, JE NE L'AVAIS PAS BRANCHÉ.
  *
  * `auth.throttle.ts` lit des variables `THROTTLE_*` explicitement décrites
@@ -72,6 +78,10 @@ const THROTTLE_OFF = {
   THROTTLE_GOOGLE_LIMIT: "10000",
   THROTTLE_CHANGE_PASSWORD_LIMIT: "10000",
   THROTTLE_CHANGE_EMAIL_LIMIT: "10000",
+  // ⚠ Rang 78 (D376, MF-26) — les deux limites de la MFA (vérification et inscription, 10 par fenêtre et par adresse) : le MÊME levier que les autres (D128). Le drapeau levé, chaque administrateur de l'e2e passe par
+  // `start`, `confirm` puis `verify` depuis UNE adresse : sans elles, la suite rendrait 429 par grappes, sur des specs qui ne parlent pas de limite. Rien ne change en production (aucune variable n'y est définie).
+  THROTTLE_MFA_VERIFY_LIMIT: "10000",
+  THROTTLE_MFA_ENROLL_LIMIT: "10000",
   // ⚠ Rang 62 (D360) — les trois limites du PERSONNEL (activation 5, connexion 10, PIN 60 par fenêtre et par adresse) : chaque spec du personnel active la couche pour un compte NEUF, et la sixième activation de la
   // suite rendait 429. Le MÊME levier que les autres (D128) — et les trois mêmes variables que `apps/api/test/int/setup-env.ts` pour l'intégration. Le verrou du PIN au troisième échec, lui, est en base : il n'est pas touché.
   THROTTLE_STAFF_ACTIVATE_LIMIT: "10000",
@@ -180,7 +190,10 @@ export default defineConfig({
         // elle (variable obligatoire partout, ≥ 32 caractères, sans défaut) : c'est la seule chose neuve que cette porte voit du PIN.
         STAFF_PIN_HMAC_SECRET: "secret-jetable-de-le2e-sans-valeur-0123456789-abcdefghij",
         // Rang 74 (D372, R-1) — la clé maîtresse de la MFA ADMIN : même règle, une valeur JETABLE (32 octets identiques), CALCULÉE ici ; l'API refuse de démarrer sans elle.
-        MFA_ENCRYPTION_KEY: Buffer.alloc(32, 0x65).toString("base64"),
+        MFA_ENCRYPTION_KEY: E2E_MFA_ENCRYPTION_KEY,
+        // Rang 78 (D376, MFA-4, R-3) — l'API de l'e2e tourne drapeau LEVÉ, comme la production : un administrateur ne reçoit JAMAIS une session du seul mot de passe. Les specs qui connectent un ADMIN passent par l'assistant
+        // partagé (`fixtures/mfa-admin.ts`). Le drapeau se lève par l'ENVIRONNEMENT de ce serveur seul : la constante `ADMIN_MFA_ENFORCEMENT_AVAILABLE` le permet depuis MFA-4.
+        ADMIN_MFA_ENFORCED: "true",
         // Les uploads e2e écriraient de VRAIS fichiers : racine jetable hors
         // du dépôt, jamais le `var/media` du poste de dev (même règle qu'en
         // intégration).

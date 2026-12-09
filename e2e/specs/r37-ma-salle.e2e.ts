@@ -1,10 +1,10 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
-import { Client } from "pg";
 import fr from "../../packages/i18n/messages/fr.json";
-import { DATABASE_URL, PRO } from "../playwright.config";
+import { PRO } from "../playwright.config";
 import {
   accessTokenOf,
   apiCall,
+  createEnrolledAdmin,
   createPublishedVenue,
   createVerifiedAccount,
   loginContext,
@@ -85,15 +85,8 @@ async function salleDuPro(pro: Account, nomFr: string, avecCreneau = false): Pro
 
 /** Un compte ADMIN : aucun chemin du produit n'en crée un (décision n° 4) — l'élévation passe par la base, comme `createPublishedVenue`. */
 async function compteAdmin(): Promise<Account> {
-  const admin = await createVerifiedAccount("CLIENT");
-  const db = new Client({ connectionString: DATABASE_URL });
-  await db.connect();
-  try {
-    await db.query(`UPDATE users SET role = 'ADMIN' WHERE email = $1`, [admin.email]);
-  } finally {
-    await db.end();
-  }
-  return admin;
+  // Rang 78 (D376, R-3) : l'API de l'e2e tourne drapeau LEVÉ — l'administrateur est inscrit à la MFA par l'assistant partagé (compte neuf par appel).
+  return createEnrolledAdmin();
 }
 
 test.describe("R37 — « Ma salle » est relue sans rechargement", () => {

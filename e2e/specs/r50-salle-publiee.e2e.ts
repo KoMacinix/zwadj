@@ -5,7 +5,7 @@ import { Client } from "pg";
 import ar from "../../packages/i18n/messages/ar.json";
 import fr from "../../packages/i18n/messages/fr.json";
 import { CLIENT, DATABASE_URL, PRO } from "../playwright.config";
-import { accessTokenOf, apiCall, createVerifiedAccount, loginContext, seedReferentials, type Account } from "../fixtures/harness";
+import { accessTokenOf, apiCall, createEnrolledAdmin, createVerifiedAccount, loginContext, seedReferentials, type Account } from "../fixtures/harness";
 
 /**
  * RANG 50 (D348), LOT PUB-1 — « UNE SALLE PUBLIÉE SE VOIT SUR LE SITE CLIENT » : LE CHEMIN RÉEL APRÈS PUBLICATION, DANS UN VRAI NAVIGATEUR.
@@ -72,15 +72,8 @@ function png(width: number, height: number): Buffer {
 // ── Comptes ──────────────────────────────────────────────────────────────────────────────────────
 /** Un compte ADMIN : aucun chemin du produit n'en crée un — l'élévation passe par la base, comme `createPublishedVenue` et r37. */
 async function compteAdmin(): Promise<Account> {
-  const admin = await createVerifiedAccount("CLIENT");
-  const db = new Client({ connectionString: DATABASE_URL });
-  await db.connect();
-  try {
-    await db.query(`UPDATE users SET role = 'ADMIN' WHERE email = $1`, [admin.email]);
-  } finally {
-    await db.end();
-  }
-  return admin;
+  // Rang 78 (D376, R-3) : l'API de l'e2e tourne drapeau LEVÉ — l'administrateur est inscrit à la MFA par l'assistant partagé (compte neuf par appel).
+  return createEnrolledAdmin();
 }
 async function publier(admin: Account, venueId: string): Promise<void> {
   const res = await apiCall("POST", `/admin/venues/${venueId}/publish`, await accessTokenOf(admin));
