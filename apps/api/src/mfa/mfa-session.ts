@@ -130,13 +130,13 @@ export interface MfaStepUpPorts {
 
 export type MfaStepUpOutcome = { ok: true; verified: boolean } | { ok: false };
 
-export async function decideStepUp(enforced: boolean, ports: MfaStepUpPorts, userId: string, code: string | undefined): Promise<MfaStepUpOutcome> {
+export async function decideStepUp(enforced: boolean, ports: MfaStepUpPorts, userId: string, mfaCode: string | undefined): Promise<MfaStepUpOutcome> {
   if (!enforced) return { ok: true, verified: false };
-  if (code === undefined) {
+  if (mfaCode === undefined) {
     ports.payDummyCost("");
     return { ok: false };
   }
-  const verdict = await ports.verifyCode(userId, code);
+  const verdict = await ports.verifyCode(userId, mfaCode);
   if (!verdict.ok) return { ok: false };
   return { ok: true, verified: true };
 }
