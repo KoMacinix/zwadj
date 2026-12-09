@@ -123,3 +123,45 @@ describe("les formateurs partagés (une seule formule, D48)", () => {
     expect(formatBps(250)).not.toContain("NaN");
   });
 });
+
+// ── Rang 78 (D376, MFA-4, R-7, MF-13, MF-15) — les textes de la MFA d'un administrateur : FRANÇAIS SEUL, dans ce module, aucun catalogue. ⚠ Aucune valeur attendue n'est recopiée : la forme (des chaînes, jamais une fonction qui
+// interpole une saisie) se MESURE sur l'objet, et la phrase des 30 s (S-467) se cherche par ses deux termes.
+describe("Rang 78 — les textes de la MFA", () => {
+  const feuilles = (objet: unknown, chemin = "mfa"): Array<[string, unknown]> =>
+    typeof objet === "object" && objet !== null ? Object.entries(objet).flatMap(([cle, valeur]) => feuilles(valeur, `${chemin}.${cle}`)) : [[chemin, objet]];
+  const toutes = feuilles(ADMIN_TEXTS.mfa);
+
+  it("le bloc existe et porte plusieurs feuilles (D290 : zéro sur zéro n'est pas une mesure)", () => {
+    expect(toutes.length).toBeGreaterThanOrEqual(25);
+  });
+
+  it("MF-15 — chaque feuille est une CHAÎNE non vide : aucune fonction, donc aucun texte qui interpole la saisie, un jeton ou un secret", () => {
+    for (const [chemin, valeur] of toutes) {
+      expect(typeof valeur, chemin).toBe("string");
+      expect((valeur as string).trim().length, chemin).toBeGreaterThan(0);
+    }
+  });
+
+  it("aucune feuille n'est une CLÉ de catalogue (`auth.validation.…`, `auth.errors.…`) : l'étape est en français, pas un identifiant technique", () => {
+    for (const [chemin, valeur] of toutes) {
+      expect(/^[a-z]+(\.[A-Za-z]+){1,}$/.test(valeur as string), chemin).toBe(false);
+      expect((valeur as string).includes("{"), chemin).toBe(false);
+    }
+  });
+
+  it("MF-13 (S-467) — le refus d'un code dit d'attendre le code SUIVANT et donne les 30 secondes ; l'écran des codes de secours le dit aussi", () => {
+    expect(ADMIN_TEXTS.mfa.verify.refused).toMatch(/code suivant/);
+    expect(ADMIN_TEXTS.mfa.verify.refused).toMatch(/30/);
+    expect(ADMIN_TEXTS.mfa.codes.nextCodeNote).toMatch(/code suivant/);
+    expect(ADMIN_TEXTS.mfa.codes.nextCodeNote).toMatch(/30/);
+  });
+
+  it("D217 — un refus, une limite de débit et une panne ont TROIS textes différents, et le refus d'inscription n'est pas celui du code de connexion", () => {
+    const textes = [ADMIN_TEXTS.mfa.verify.refused, ADMIN_TEXTS.mfa.rateLimited, ADMIN_TEXTS.mfa.unavailable, ADMIN_TEXTS.mfa.enroll.codeRefused, ADMIN_TEXTS.mfa.enroll.firstCodeRefused];
+    expect(new Set(textes).size).toBe(textes.length);
+  });
+
+  it("aucun texte ne propose « copier » ni « imprimer » les codes : « Je les ai notés » est le seul geste (patron de D359)", () => {
+    for (const [chemin, valeur] of toutes) expect(/copier|imprimer/i.test(valeur as string), chemin).toBe(false);
+  });
+});

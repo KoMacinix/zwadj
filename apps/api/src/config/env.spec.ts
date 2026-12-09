@@ -107,9 +107,16 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
       }
     });
 
-    it("⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'est pas codée (MFA-2) : le drapeau ne peut pas mentir", () => {
-      expect(() => validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "true" })).toThrow(/ADMIN_MFA_ENFORCED/);
-      expect(() => validateEnv({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "true" })).toThrow(/ADMIN_MFA_ENFORCED/);
+    it("⛔ LA-3 — « true » est REFUSÉ partout tant que l'imposition n'est pas utilisable : le drapeau ne peut pas mentir (le bras FERMÉ de la constante, passé en paramètre)", () => {
+      expect(() => validateEnv({ ...baseEnv, ADMIN_MFA_ENFORCED: "true" }, { mfaEnforcementAvailable: false })).toThrow(/ADMIN_MFA_ENFORCED/);
+      expect(() => validateEnv({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "true" }, { mfaEnforcementAvailable: false })).toThrow(/ADMIN_MFA_ENFORCED/);
+    });
+
+    it("⛔ Rang 78 (D376, MF-20) — MFA-4 a rendu l'imposition utilisable : SANS paramètre (les constantes réelles), « true » est ADMIS en développement et en test, et rendu vrai ; absent ou « false », fermé", () => {
+      expect(validateEnv({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "true" }).ADMIN_MFA_ENFORCED).toBe(true);
+      expect(validateEnv({ ...baseEnv, NODE_ENV: "test", ADMIN_MFA_ENFORCED: "true" }).ADMIN_MFA_ENFORCED).toBe(true);
+      expect(validateEnv({ ...baseEnv, NODE_ENV: "development" }).ADMIN_MFA_ENFORCED).toBe(false);
+      expect(validateEnv({ ...baseEnv, NODE_ENV: "development", ADMIN_MFA_ENFORCED: "false" }).ADMIN_MFA_ENFORCED).toBe(false);
     });
 
     it("quand l'imposition EXISTERA (paramètre de test), « true » est accepté et rendu vrai", () => {
@@ -149,7 +156,8 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
     };
     // ⛔ Rang 74 (D372, LA-3) : AUJOURD'HUI aucune production ne démarre (l'imposition n'est pas codée — D-7 BLOQUE tout déploiement, mécaniquement). Les tests
     // qui exigent un démarrage RÉUSSI en production passent donc le paramètre du monde d'après ; ceux qui exigent un REFUS restent sur le défaut.
-    const plusTard = { mfaEnforcementAvailable: true } as const;
+    // ⛔ Rang 78 (D376, R-1) : MFA-4 a levé la première constante, MAIS la production reste fermée par la SECONDE (`ADMIN_MFA_STEPUP_AVAILABLE`, MFA-5) : « le monde d'après » est celui où les DEUX sont levées.
+    const plusTard = { mfaEnforcementAvailable: true, mfaStepupAvailable: true } as const;
     const omit = (obj: Record<string, unknown>, key: string): Record<string, unknown> => {
       const copy = { ...obj };
       delete copy[key];
@@ -160,8 +168,25 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
       expect(validateEnv(prodEnv, plusTard).AUTH_COOKIE_SECURE).toBe(true);
     });
 
-    it("⛔ Rang 74 (D372, D-7, LA-3) — AUJOURD'HUI, même tout fourni, la production REFUSE de démarrer en nommant ADMIN_MFA_ENFORCED", () => {
-      expect(() => validateEnv(prodEnv)).toThrow(/ADMIN_MFA_ENFORCED/);
+    it("⛔ Rang 78 (D376, R-1, MF-19) — AUJOURD'HUI, même tout fourni ET le drapeau levé, la production REFUSE de démarrer : le refus nomme MFA-5 et D-7 (le code avant l'approbation irréversible n'existe pas encore)", () => {
+      let message = "";
+      try {
+        validateEnv(prodEnv);
+      } catch (e) {
+        message = (e as Error).message;
+      }
+      expect(message).toMatch(/MFA-5/);
+      expect(message).toMatch(/D-7/);
+      expect(message).toMatch(/ADMIN_MFA_STEPUP_AVAILABLE/);
+    });
+
+    it("⛔ Rang 78 (D376, R-1, MF-19) — LES DEUX BRAS : la production refuse tant que la seconde constante est fermée (même la première levée) ; elle démarre quand les deux sont levées ; le DÉVELOPPEMENT et le TEST ne l'exigent pas", () => {
+      expect(() => validateEnv(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: false })).toThrow(/MFA-5/);
+      expect(() => validateEnv(prodEnv, { mfaEnforcementAvailable: true })).toThrow(/MFA-5/);
+      expect(validateEnv(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: true }).NODE_ENV).toBe("production");
+      for (const env of ["development", "test"]) {
+        expect(validateEnv({ ...baseEnv, NODE_ENV: env, ADMIN_MFA_ENFORCED: "true" }, { mfaEnforcementAvailable: true, mfaStepupAvailable: false }).ADMIN_MFA_ENFORCED, env).toBe(true);
+      }
     });
 
     it("⛔ Rang 74 (D372, S-418) — en production, ADMIN_MFA_ENFORCED est EXPLICITE et doit valoir « true » : absent ou « false », le boot est refusé", () => {
