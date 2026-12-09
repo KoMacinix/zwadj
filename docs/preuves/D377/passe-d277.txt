@@ -1,0 +1,43 @@
+D377 — passe D277 (AGENTS.md, ZWADJ_CONTINUITE.md, ZWADJ_BACKLOG.md), DANS LES DEUX SENS (D287), 09/12/2026
+
+PARCOURU (texte APLATI, blancs réduits à un seul — D289) :
+  AGENTS.md : 389049 caractères avant les écritures de clôture (HEAD = l'arbitrage, `cf9f0b2`) · 396584 après
+  ZWADJ_CONTINUITE.md : 4742466 caractères avant les écritures de clôture (HEAD = l'arbitrage, `cf9f0b2`) · 4790439 après
+  ZWADJ_BACKLOG.md : 886538 caractères avant les écritures de clôture (HEAD = l'arbitrage, `cf9f0b2`) · 890940 après
+
+MOTIFS (« I » = ce que le lot INVALIDE ; « P » = ce que le lot REND PERMIS ou dont la CONDITION vient de changer) — comptes AVANT → APRÈS, par fichier ; un motif à ZÉRO est une hypothèse à vérifier, jamais une absence constatée (D290/D295) :
+  [I] « ADMIN_MFA_STEPUP_AVAILABLE » : AGENTS 4→8 · CONTINUITE 11→22 · BACKLOG 2→3   (total 17→33)
+  [I] « aucune production ne démarre » : AGENTS 6→8 · CONTINUITE 5→5 · BACKLOG 1→1   (total 12→14)
+  [I] « MFA-5 reste » : AGENTS 6→8 · CONTINUITE 6→9 · BACKLOG 0→0   (total 12→17)
+  [I] « reste MFA-5 » : AGENTS 2→4 · CONTINUITE 1→1 · BACKLOG 0→0   (total 3→5)
+  [I] « restent à faire » : AGENTS 4→4 · CONTINUITE 3→3 · BACKLOG 1→1   (total 8→8)
+  [I] « MFA-5 restent » : AGENTS 4→4 · CONTINUITE 2→2 · BACKLOG 0→0   (total 6→6)
+  [I] « la production reste fermée » : AGENTS 2→3 · CONTINUITE 1→1 · BACKLOG 0→0   (total 3→4)
+  [I] « la production RESTE fermée » : AGENTS 0→0 · CONTINUITE 1→4 · BACKLOG 1→1   (total 2→5)
+  [I] « refuse de démarrer » : AGENTS 4→5 · CONTINUITE 14→18 · BACKLOG 1→1   (total 19→24)
+  [I] « tant que MFA-5 » : AGENTS 2→3 · CONTINUITE 0→0 · BACKLOG 1→1   (total 3→4)
+  [I] « jusqu'à MFA-5 » : AGENTS 0→0 · CONTINUITE 3→3 · BACKLOG 1→1   (total 4→4)
+  [I] « bloque toujours tout déploiement » : AGENTS 13→15 · CONTINUITE 26→33 · BACKLOG 1→1   (total 40→49)
+  [I] « MFA-5, le code » : AGENTS 1→2 · CONTINUITE 5→10 · BACKLOG 0→1   (total 6→13)
+  [P] « que MFA-5 passera » : AGENTS 1→2 · CONTINUITE 2→2 · BACKLOG 0→0   (total 3→4)
+  [P] « ne démarre pas » : AGENTS 2→2 · CONTINUITE 18→18 · BACKLOG 1→1   (total 21→21)
+  [P] « pas arbitré » : AGENTS 54→55 · CONTINUITE 115→117 · BACKLOG 20→20   (total 189→192)
+  [P] « MFA-5 à faire » : AGENTS 1→1 · CONTINUITE 3→3 · BACKLOG 0→0   (total 4→4)
+  [P] « sans lui, une session volée » : AGENTS 0→0 · CONTINUITE 0→0 · BACKLOG 1→1   (total 1→1)
+
+MOTIFS À ZÉRO (hypothèses à vérifier) : aucun.
+
+TRAITEMENT (chaque occurrence est LUE à son contexte ; « barré » = sous un titre « ## ~~PROCHAIN LOT — rang N~~ » ou une ligne « ~~…~~ ⛔ PÉRIMÉ » ; « daté » = une section « Session du … — D3xx », la table d'un lot recopiée, ou une ligne du registre, que la règle de D277 ne réécrit pas) :
+
+[I] CE QUE LE LOT INVALIDE — les phrases « ADMIN_MFA_STEPUP_AVAILABLE = false », « aucune production ne démarre », « MFA-5 reste à faire / restent à faire », « la production reste fermée », « que MFA-5 passera à `true` » :
+  · AGENTS.md — ANNOTÉES (⛔ *(D377 … PÉRIMÉ … Annoté, pas réécrit.)*) aux QUATRE endroits où une session les lit comme courantes : l'invariant de D372 (« aucune production ne démarre » ; 6→8 : +2, l'annotation elle-même et l'entrée de D377 dans la chaîne des rangs, qui citent la phrase pour la dire périmée), celui de D375 (« reste MFA-5 », « la production reste fermée par `ADMIN_MFA_STEPUP_AVAILABLE` »), celui de D376 (la seconde constante, « (7) … MFA-5 reste à faire ») et la chaîne du bloc ADMINISTRATION (« AUCUN DÉPLOIEMENT… », D-7 : « MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko ») ; la ligne `/admin/suppressions` de la table des routes ; l'entrée de D376 dans la chaîne des rangs reste DATÉE (« MFA-5 reste à faire », ce qui était vrai à sa date), suivie de celle de D377 qui dit qu'elle est périmée. Un invariant neuf, « L'APPROBATION IRRÉVERSIBLE… (D377) », dit l'état d'aujourd'hui.
+  · ZWADJ_CONTINUITE.md — ANNOTÉES : « Les décisions produit tranchées » (item de la page d'administration, chaîne D350/D370 : la MFA codée, D-7 levée à la condition des gestes de Ko) ; dans l'ordre des rangs, les TROIS lignes de D376 qui disaient « MFA-5 reste à faire / la production RESTE fermée / refuse de démarrer » (lignes de l'arbitrage du rang 78, de sa clôture et de « RANG 79 : EN ATTENTE ») ; la ligne « RANG 79 : EN ATTENTE DE CADRAGE » est BARRÉE avec son motif (première écriture, `cf9f0b2`). Les occurrences qui restent sans annotation sont DATÉES : les sections « Session … D371 à D376 », les blocs « ## ~~PROCHAIN LOT — rang 72 à 78~~ » (barrés), les tables d'ouverture recopiées de ces lots, le registre — chacune dit ce qui était vrai à sa date, et le bloc « ÉTAT À LA CLÔTURE DU RANG 79 » et la section D377 disent l'état courant.
+  · ZWADJ_BACKLOG.md — l'entrée ouverte « MFA-5 — LE CODE AVANT L'APPROBATION IRRÉVERSIBLE » (qui disait « sans lui, une session volée mais ouverte peut approuver ») est passée à `[x]` avec une ligne ⛔ *(D377 … FAIT …)* juste dessous.
+
+[P] CE QUE LE LOT REND PERMIS, OU DONT LA CONDITION VIENT DE CHANGER (le sens qui ne se rattrape pas) :
+  · « RANG 80 » : la phrase qui s'ouvre au rang suivant dit « EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat `r45`, pas arbitré) — aucune phrase ne dit qu'un lot s'ouvre sans condition ; « pas arbitré » : 189 → 192 occurrences, les trois neuves sont celles de D377 (rang 80, `r45`, le code QR si Ko le demande).
+  · « ADMIN_MFA_ENFORCED=true est ADMIS hors production » / « la production exige true (S-418) » : les DEUX constantes valent `true`, la production DÉMARRE avec ses variables — ce qui rend permis le DÉPLOIEMENT en apparence ; **la phrase qui le rend INTERDIT, écrite exprès (R-5) : « MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko », jamais « levée »**, répétée dans l'invariant, la chaîne ADMINISTRATION, « Les décisions produit », le bloc d'état et le registre. Aucune phrase ne dit « la MFA est faite, on peut déployer ».
+  · « sans lui, une session volée mais ouverte peut approuver » (backlog) : la CONDITION a changé (drapeau levé : le code est exigé) ; l'entrée est fermée avec le motif ; la phrase reste vraie drapeau FERMÉ, écrit dans l'invariant (« drapeau fermé, l'approbation est identique »).
+  · « MFA-5 à faire » (4 occurrences datées) : des lignes de D371 à D376, toutes sous un titre daté ou barré.
+
+Aucun motif à zéro ; chacun des 18 est lu à ses occurrences (comptes ci-dessus). Ce que cette passe ne couvre PAS : les `.md` hors des trois fichiers d'autorité (la documentation de `docs/preuves/` des lots précédents n'est pas réécrite : c'est de l'histoire), et le sens des phrases qui n'emploient aucun des 18 motifs.

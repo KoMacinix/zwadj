@@ -173,7 +173,7 @@ Monorepo pnpm : `apps/api` (NestJS), `apps/client` (Next.js App Router, SSR), `a
    seule** (décision du relecteur). Toujours aucun code permis.)*
    ⛔ *(D321, 01/10/2026 : **D-1 à D-10 arbitrées par Ko** — cadrage du rang 28, § 6. Emplacement, mot pour mot : « a2. Une
    section `/admin` dans l'app Pro. » — **pas d'application séparée** ; « pas d'app admin » **tient**. Aucun code n'est
-   ouvert par l'arbitrage : ADM-1 et ADM-2 attendent chacun un rang.)* ⛔ *(D349, 17/11/2026 : **ADM-1 est FAIT** — rang 51, sans migration ; **ADM-2**, les écrans, attend son rang, le 52.)* ⛔ *(D350, 17/11/2026 : **ADM-2 est FAIT** — rang 52, sans migration ; « ADM-1 et ADM-2 attendent chacun un rang » et « Rien n'est codé par ces arbitrages » sont **PÉRIMÉS** pour les deux. ⛔ La MFA (D-7) et la relecture du rôle en base (D-9, e3-c) **bloquent toujours tout déploiement**. Annoté, pas réécrit.)* ⛔ *(D370, 06/12/2026 : **e3-c (D-9) est FAIT** — rang 72 : la relecture du rôle et du statut en base sur les routes ADMIN ; **la MFA (D-7) bloque toujours tout déploiement**. Annoté, pas réécrit.)*
+   ouvert par l'arbitrage : ADM-1 et ADM-2 attendent chacun un rang.)* ⛔ *(D349, 17/11/2026 : **ADM-1 est FAIT** — rang 51, sans migration ; **ADM-2**, les écrans, attend son rang, le 52.)* ⛔ *(D350, 17/11/2026 : **ADM-2 est FAIT** — rang 52, sans migration ; « ADM-1 et ADM-2 attendent chacun un rang » et « Rien n'est codé par ces arbitrages » sont **PÉRIMÉS** pour les deux. ⛔ La MFA (D-7) et la relecture du rôle en base (D-9, e3-c) **bloquent toujours tout déploiement**. Annoté, pas réécrit.)* ⛔ *(D370, 06/12/2026 : **e3-c (D-9) est FAIT** — rang 72 : la relecture du rôle et du statut en base sur les routes ADMIN ; **la MFA (D-7) bloque toujours tout déploiement**. Annoté, pas réécrit.)* ⛔ *(D377, 09/12/2026 : **MFA-1 à MFA-5 sont CODÉS** (rang 79 : le code de la MFA avant l'approbation irréversible d'une suppression de compte) ; **D-7 levée à la condition des gestes de Ko** — jamais « levée » ; la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués. Annoté, pas réécrit.)*
 5. **Paiement** : Chargily seul (agrège CIB+Edahabia), BaridiMob différé.
 6. ~~**Visite 360°** : une seule photo équirectangulaire par salle.~~ **SUPERSÉDÉE — voir D34.**
 7. **Cashback anti-fuite** : demande de réservation Zwadj obligatoire au préalable pour être éligible. Montants remplacés par **D35** (taux variable par salle). Toujours prélevé sur la commission de la salle, jamais sur les fonds Zwadj — D35 en fait une garantie mécanique.
@@ -3107,11 +3107,11 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 - **[Docker] Réponse du relecteur, point 3** : Ko a lancé Docker ; pour la suite de ce lot la session peut démarrer Docker Desktop et `zwadj-db` quand une porte en a besoin, le dit au rapport (heure, ce qu'elle a démarré), sans lire ni écrire la base de développement de Ko.
 
-- **[3, 4] La forme et la fin** : table seule au premier commit ; lecture adverse versée avant tout `.md` d'autorité ; règle des portes commitée avant les portes ; rouges commités avant le premier commit de code ; `neutralisation/neutralize-r78.py` (périmètre sur la plage CLOSE, S-373 ; toutes les morsures en `AssertionError`) ; journaux masqués ; audits de secrets (a) et (b) AVANT de commiter les pièces ; `&&` jamais `;` avant un commit ; six portes au repos, deux passes e2e vertes de suite, campagnes touchées, contrôle de fin de lot (`--first-parent`), push, fetch, SHA local = SHA distant ; « RANG 78 : CLOS SUR LE CODE », puis « RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat proposé : MFA-5, le code avant l'approbation irréversible) ; gestes de Ko dans `docs/preuves/D376/scenarios-ko.md` (forme C du cadrage § 10). ⛔ La MFA (D-7) bloque toujours tout déploiement (MFA-5 reste à faire).
+- **[3, 4] La forme et la fin** : table seule au premier commit ; lecture adverse versée avant tout `.md` d'autorité ; règle des portes commitée avant les portes ; rouges commités avant le premier commit de code ; `neutralisation/neutralize-r78.py` (périmètre sur la plage CLOSE, S-373 ; toutes les morsures en `AssertionError`) ; journaux masqués ; audits de secrets (a) et (b) AVANT de commiter les pièces ; `&&` jamais `;` avant un commit ; six portes au repos, deux passes e2e vertes de suite, campagnes touchées, contrôle de fin de lot (`--first-parent`), push, fetch, SHA local = SHA distant ; « RANG 78 : CLOS SUR LE CODE », puis « RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat proposé : MFA-5, le code avant l'approbation irréversible) ; gestes de Ko dans `docs/preuves/D376/scenarios-ko.md` (forme C du cadrage § 10). ⛔ La MFA (D-7) bloque toujours tout déploiement (MFA-5 reste à faire). ⛔ *(D377, 09/12/2026 : « MFA-5 reste à faire », « la production RESTE fermée par … `ADMIN_MFA_STEPUP_AVAILABLE = false` » et « la production refuse de démarrer tant que la seconde constante… » sont **PÉRIMÉS** — MFA-5 est codé (rang 79), la constante vaut `true`, la production démarre ; **MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués. Annoté, pas réécrit.)*
 
-⇒ **RANG 78 : CLOS SUR LE CODE (D376, 09/12/2026) — MFA-4, les écrans de la MFA d'un administrateur, et le drapeau qui devient utilisable : lot de CODE (méthode normale, rouges d'abord), compteur POUR MÉMOIRE CINQUANTE-CINQ → CINQUANTE-SIX (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Dans l'application Pro, rendus par la page de connexion quand le login rend un défi : l'écran du **code** (six chiffres ou un code de secours, `POST /auth/mfa/verify`, le message « attendez le code suivant (30 secondes au plus) »), puis, sur un défi `ENROLL`, l'**inscription** (le code d'inscription de `admin:promote`, la clé groupée par quatre et le lien `otpauth://` en TEXTE, le premier code, puis les **dix codes de secours montrés UNE fois**, un seul bouton « Je les ai notés »). **SEUL le contexte adopte une session ; la réponse de `enrollConfirm` est rendue à l'APPELANT** (R-8) : la page de connexion, fermée à une session ouverte (D148), ne démonte pas l'écran des codes avant qu'ils soient notés. Textes en français seul (`admin-texts.ts`, S-421 confirmée par Ko). **`ADMIN_MFA_ENFORCEMENT_AVAILABLE = true`** ; **la production RESTE fermée par une SECONDE constante, `ADMIN_MFA_STEPUP_AVAILABLE = false`**, que MFA-5 passera à `true` (R-1). **L'e2e joue le chemin LEVÉ** (R-3). Aucune migration, aucune route, aucun contrat neuf, aucune ligne d'`apps/client`, de `packages/` ni d'`apps/api/prisma`. `neutralize-r78.py` **89 sur 89 mordues**, toutes lues en `AssertionError` ; campagnes touchées jouées en entier (r72 19/19, r74 30/30, r76 37/37, r29 15/15, r77 54/54, adm2 84/84, r58 106/106, r61 99/99, r62 69/69, r33 95/95 — **J-9 mord** —, pub1 20/20 ; **r45 1/4 : écart ANTÉRIEUR au lot, mesuré, non corrigé**). **Un défaut du lot, trouvé par la passe des portes et corrigé** : la première passe e2e a rougi sur `r50` M-2 (90 s dépassées). Six portes à 0 sur `56f77a0` ; deux passes e2e vertes de suite. Détail : bloc « ÉTAT À LA CLÔTURE DU RANG 78 » et section D376.
+⇒ **RANG 78 : CLOS SUR LE CODE (D376, 09/12/2026) — MFA-4, les écrans de la MFA d'un administrateur, et le drapeau qui devient utilisable : lot de CODE (méthode normale, rouges d'abord), compteur POUR MÉMOIRE CINQUANTE-CINQ → CINQUANTE-SIX (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Dans l'application Pro, rendus par la page de connexion quand le login rend un défi : l'écran du **code** (six chiffres ou un code de secours, `POST /auth/mfa/verify`, le message « attendez le code suivant (30 secondes au plus) »), puis, sur un défi `ENROLL`, l'**inscription** (le code d'inscription de `admin:promote`, la clé groupée par quatre et le lien `otpauth://` en TEXTE, le premier code, puis les **dix codes de secours montrés UNE fois**, un seul bouton « Je les ai notés »). **SEUL le contexte adopte une session ; la réponse de `enrollConfirm` est rendue à l'APPELANT** (R-8) : la page de connexion, fermée à une session ouverte (D148), ne démonte pas l'écran des codes avant qu'ils soient notés. Textes en français seul (`admin-texts.ts`, S-421 confirmée par Ko). **`ADMIN_MFA_ENFORCEMENT_AVAILABLE = true`** ; **la production RESTE fermée par une SECONDE constante, `ADMIN_MFA_STEPUP_AVAILABLE = false`**, que MFA-5 passera à `true` (R-1). **L'e2e joue le chemin LEVÉ** (R-3). Aucune migration, aucune route, aucun contrat neuf, aucune ligne d'`apps/client`, de `packages/` ni d'`apps/api/prisma`. `neutralize-r78.py` **89 sur 89 mordues**, toutes lues en `AssertionError` ; campagnes touchées jouées en entier (r72 19/19, r74 30/30, r76 37/37, r29 15/15, r77 54/54, adm2 84/84, r58 106/106, r61 99/99, r62 69/69, r33 95/95 — **J-9 mord** —, pub1 20/20 ; **r45 1/4 : écart ANTÉRIEUR au lot, mesuré, non corrigé**). **Un défaut du lot, trouvé par la passe des portes et corrigé** : la première passe e2e a rougi sur `r50` M-2 (90 s dépassées). Six portes à 0 sur `56f77a0` ; deux passes e2e vertes de suite. Détail : bloc « ÉTAT À LA CLÔTURE DU RANG 78 » et section D376. ⛔ *(D377, 09/12/2026 : « MFA-5 reste à faire », « la production RESTE fermée par … `ADMIN_MFA_STEPUP_AVAILABLE = false` » et « la production refuse de démarrer tant que la seconde constante… » sont **PÉRIMÉS** — MFA-5 est codé (rang 79), la constante vaut `true`, la production démarre ; **MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués. Annoté, pas réécrit.)*
 
-⇒ ~~**RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D377, 09/12/2026 : **PÉRIMÉ** — le rang 79 est arbitré par Ko (adoption de la consigne du relecteur), voir le bloc « ARBITRÉ PAR KO — LE RANG 79 (D377) » juste dessous : **MFA-5, le code avant l'approbation irréversible** ; « MFA-5 … — pas arbitré » est PÉRIMÉ ; **S-484 à S-491 (D376) sont RATIFIÉES par adoption** ; « ce qui attend Ko avant » se lit à la lumière du bloc d'arbitrage. Annoté, pas réécrit.)* *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 78 (§ 4)** : **MFA-5, le code avant l'approbation irréversible** (Q2 (a)+(c) : un code frais avant l'approbation d'une suppression de compte ; il passe `ADMIN_MFA_STEPUP_AVAILABLE` à `true`, rien d'autre — c'est le lot qui ouvre la production à la MFA) — **pas arbitré**. **Ce qui attend Ko avant** : son geste 0 des rangs 71 et 74 (les migrations, la clé `MFA_ENCRYPTION_KEY`) ; **les gestes de `docs/preuves/D376/scenarios-ko.md`** (lever le drapeau dans son `.env`, promouvoir, s'inscrire avec son téléphone, imprimer les dix codes, se reconnecter, cinq erreurs et la pause, un code de secours, la remise à zéro, refermer le drapeau) ; la ratification de **S-484 à S-491**. ⛔ **La MFA (D-7) bloque toujours tout déploiement** (MFA-5 reste à faire ; la production refuse de démarrer tant que la seconde constante vaut `false`).
+⇒ ~~**RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR.**~~ ⛔ *(D377, 09/12/2026 : **PÉRIMÉ** — le rang 79 est arbitré par Ko (adoption de la consigne du relecteur), voir le bloc « ARBITRÉ PAR KO — LE RANG 79 (D377) » juste dessous : **MFA-5, le code avant l'approbation irréversible** ; « MFA-5 … — pas arbitré » est PÉRIMÉ ; **S-484 à S-491 (D376) sont RATIFIÉES par adoption** ; « ce qui attend Ko avant » se lit à la lumière du bloc d'arbitrage. Annoté, pas réécrit.)* *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 78 (§ 4)** : **MFA-5, le code avant l'approbation irréversible** (Q2 (a)+(c) : un code frais avant l'approbation d'une suppression de compte ; il passe `ADMIN_MFA_STEPUP_AVAILABLE` à `true`, rien d'autre — c'est le lot qui ouvre la production à la MFA) — **pas arbitré**. **Ce qui attend Ko avant** : son geste 0 des rangs 71 et 74 (les migrations, la clé `MFA_ENCRYPTION_KEY`) ; **les gestes de `docs/preuves/D376/scenarios-ko.md`** (lever le drapeau dans son `.env`, promouvoir, s'inscrire avec son téléphone, imprimer les dix codes, se reconnecter, cinq erreurs et la pause, un code de secours, la remise à zéro, refermer le drapeau) ; la ratification de **S-484 à S-491**. ⛔ **La MFA (D-7) bloque toujours tout déploiement** (MFA-5 reste à faire ; la production refuse de démarrer tant que la seconde constante vaut `false`). ⛔ *(D377, 09/12/2026 : « MFA-5 reste à faire », « la production RESTE fermée par … `ADMIN_MFA_STEPUP_AVAILABLE = false` » et « la production refuse de démarrer tant que la seconde constante… » sont **PÉRIMÉS** — MFA-5 est codé (rang 79), la constante vaut `true`, la production démarre ; **MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués. Annoté, pas réécrit.)*
 
 ⛔ **ARBITRÉ PAR KO — LE RANG 79 (D377)** : adoption de la consigne du relecteur « RANG 79 — MFA-5 : LE CODE DE LA MFA AVANT L'APPROBATION IRRÉVERSIBLE D'UNE SUPPRESSION DE COMPTE » (texte proposé par le relecteur le 09/12/2026, « copie seulement si tu adoptes ces points », collé par Ko le 09/12/2026) — **texte versé en entier : `docs/preuves/D377/consigne.md`** (première écriture d'autorité du lot, SEULE).
 
@@ -3130,6 +3130,239 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 - **[R-1 à R-7] Décisions du relecteur (chat), déléguées par Ko** : **R-1** la lecture adverse couvre l'absence de code, le code faux, le code rejoué (S-467), le code d'un autre compte, un code de secours consommé, un facteur en pause ou verrouillé, un facteur remis à zéro entre la connexion et l'approbation, deux approbations concurrentes avec deux codes valables (une seule anonymisation, D350 tient), un code valable sur une demande déjà décidée (le lot dit ce qu'il advient du code et de la ligne), un administrateur rétrogradé entre la vérification et l'approbation (D370), le drapeau fermé, et l'absence de toute trace du code dans le journal, l'erreur et l'audit ; les modes s'écrivent avant les rouges ; **R-2** aucune anonymisation sans un code vérifié dans la MÊME requête (drapeau levé) ; **R-3** « session ouverte, aucun code ⇒ refus, rien d'écrit » ; **R-4** l'écran et l'e2e (sans code : refusé, la demande reste en attente ; avec un code : approuvée ; deux passes vertes) ; **R-5** D-7 s'écrit « **MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** », jamais « levée » ; **R-6** les campagnes touchées par `lancer-touchees.py` ET à la main (adm1, adm2, r72, r74, r76, r77, r78 en tête), jouées EN ENTIER, une ancre périmée = extension de la table avant toute modification ; **R-7** hors lot : `r45`, le code QR, le plafond de durée d'une session, la fenêtre « rétrogradé pendant une action » (sauf ce que R-1 mesure), les trois clés `auth.*`, la rotation de la clé, la montée de Node, toute migration (un besoin de colonne = ARRÊT, DR8).
 
 - **[3, 4] La forme et la fin** : table seule au premier commit ; lecture adverse versée avant tout `.md` d'autorité ; règle des portes commitée avant les portes ; rouges commités avant le premier commit de code ; `neutralisation/neutralize-r79.py` (périmètre sur la plage CLOSE, morsures lues en `AssertionError`) ; journaux masqués ; audits de secrets (a) et (b) AVANT de commiter les pièces ; `&&` jamais `;` avant un commit ; six portes sur secteur, deux passes e2e vertes de suite, campagnes touchées, contrôle de fin de lot, push, fetch, SHA local = SHA distant ; « RANG 79 : CLOS SUR LE CODE », puis « RANG 80 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat proposé sans arbitrage) ; gestes de Ko dans `docs/preuves/D377/scenarios-ko.md`. ⛔ La MFA (D-7) bloque toujours tout déploiement **jusqu'aux gestes de Ko**.
+
+⇒ **RANG 79 : CLOS SUR LE CODE (D377, 09/12/2026) — MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte : lot de CODE (méthode RENFORCÉE), compteur POUR MÉMOIRE CINQUANTE-SIX → CINQUANTE-SEPT (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Le corps de `POST /admin/deletion-requests/:id/approve` gagne **`mfaCode`** (UN champ, rien de plus) ; drapeau LEVÉ, il est OBLIGATOIRE et vérifié par **le MÊME vérificateur que la connexion** (réservation sous verrou, rejeu refusé, pause et verrou, code de secours consommé) **AVANT la transaction** — aucune anonymisation sans un code vérifié dans la même requête (R-2) ; un code absent est refusé SANS réservation (S-493) ; **UNE formule du 401 `MFA_INVALID`** (S-496) ; **la ligne `mfa.stepup` s'écrit DANS la transaction d'approbation**, seulement si un code a été vérifié, sans code ni haché ; drapeau FERMÉ, l'approbation est identique à aujourd'hui. Dans l'application Pro, la boîte de confirmation gagne le champ du code, **montré seulement quand le serveur l'a exigé** (S-492) ; elle reste ouverte sur un refus de code ; « fait » ne s'affiche qu'à la réponse. **`ADMIN_MFA_STEPUP_AVAILABLE = true`** : les deux constantes valent `true`, la production DÉMARRE. ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** (R-5) — jamais « levée ». Aucune migration, aucune route, aucun contrat au-delà de `mfaCode`, aucune ligne d'`apps/client`. Rouges contre `ae25ba0` AVANT le code (**LE rouge de R-2 sur PostgreSQL réel : sans code, la demande était quand même approuvée**). `neutralize-r79.py` **51 sur 51 mordues**, toutes lues en `AssertionError` ; **onze campagnes touchées jouées en entier, toutes mordues** (adm2 et r78 après report de leurs ancres, déclaré). **Un défaut du lot trouvé par les campagnes** : `decideStepUp` nommait son paramètre `code` et la garde de source de MFA-1 rougissait (la porte `test` de l'API l'aurait montré) ; corrigé. Six portes sur secteur : typecheck 0 · lint 0 · **test 1 à la passe (un test de `apps/client` hors lot, le plafond de console `act`), 0 au rejeu unique** · build 0 · test:int 0 (74 / 1 212) · test:e2e 0 (149 + 1 ignoré, **deux passes vertes de suite**). Détail : bloc « ÉTAT À LA CLÔTURE DU RANG 79 » et section D377.
+
+⇒ **RANG 80 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 79 (§ 1 d)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas ; « à placer par Ko APRÈS MFA-5 ») — **pas arbitré**. **Ce qui attend Ko avant** : **les gestes de `docs/preuves/D377/scenarios-ko.md`** (lever le drapeau, promouvoir, s'inscrire, créer une demande de suppression, l'approuver sans code puis avec un code, refermer le drapeau) et ceux de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 des rangs 71 et 74 (les migrations, la clé `MFA_ENCRYPTION_KEY`) ; la ratification de **S-492 à S-498** ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : l'intermittence du plafond de console d'`apps/client`, le code QR (si Ko le demande après ses scénarios), la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
+
+⛔ **TABLE D'OUVERTURE DU RANG 79 (D377), recopiée à l'IDENTIQUE de `docs/preuves/D377/table-ouverture.md`** (premier commit du lot, `d6bd6d6`, SEUL ; extensions 1 à 4 : `4c4a710`, `b8a9457`, `9fc0e69`, `f87b6f9`, chacune SEULE) :
+
+~~~~markdown
+# D377 — rang 79 — table d'ouverture
+
+Lot : **MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte** — (1) le corps de `POST /admin/deletion-requests/:id/approve` gagne **`mfaCode`**, obligatoire **drapeau levé**, vérifié par **le même vérificateur** que la connexion (même réservation sous verrou, même protection contre le rejeu, même compteur de pause et de verrou ; un code de secours est accepté et consommé) **avant** la transaction d'approbation ; (2) une ligne d'audit `mfa.stepup` (ni code, ni haché) écrite **dans** la transaction d'approbation, seulement si l'approbation a lieu ; (3) dans l'application Pro, la boîte de confirmation de l'approbation gagne le champ du code ; (4) `ADMIN_MFA_STEPUP_AVAILABLE` passe à `true`. **Drapeau fermé : l'approbation est identique à aujourd'hui.**
+
+## A. Le départ
+
+- **SHA de départ** : `ae25ba04ecf34bb447487518021943c24afd655d` (clôture de D376), relevé par `git rev-parse HEAD` et `git rev-parse origin/main` (identiques, après `git fetch`), arbre propre, 0 stash, branche `main`.
+- **Numéro** : D377, à prendre en lisant le registre de `ZWADJ_CONTINUITE.md` (dernière ligne `^| D[0-9]+ |` : D376 ; relevé à l'ouverture).
+- **Reprise (consigne, § 0), relevée avant toute écriture** : rang 78 CLOS SUR LE CODE (D376) ; compteur POUR MÉMOIRE CINQUANTE-SIX ; « RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat MFA-5) ; `ADMIN_MFA_ENFORCEMENT_AVAILABLE = true`, `ADMIN_MFA_STEPUP_AVAILABLE = false` exigée en production (lu dans `apps/api/src/config/env.ts`). **Aucun écart.**
+- **Poste à l'ouverture** (09/12/2026) : sur secteur (`Win32_Battery.BatteryStatus` = 2, charge 100 %), RAM libre 7 923 Mo, `chrome` 0, `headless_shell` 0, aucun processus `node` ; Docker Desktop (démon 29.10.1) ET `zwadj-db` en marche (« Up 8 hours »), **non démarrés par la session**. Aucune lecture, aucune écriture de la base de Ko ni d'un `.env`.
+- **Ce que la consigne décide** (texte : `consigne.md`) : **1 a** — rang 79 = MFA-5 tel que le cadrage § 6.2 et MD-8 le délimitent ; lot de code, il compte (D283) : CINQUANTE-SIX → CINQUANTE-SEPT ; **1 b** — le champ `mfaCode` au corps d'`approve`, « et rien de plus » (CLAUDE.md : nouveau contrat) ; **1 c** — S-484 à S-491 ratifiées par adoption ; **1 d** — `r45` hors lot ; **R-1** méthode RENFORCÉE ; **R-2** aucune anonymisation sans un code vérifié dans la même requête ; **R-3** « session ouverte, aucun code ⇒ refus, rien d'écrit » ; **R-4** l'écran ; **R-5** la constante à `true`, D-7 « codée, levée à la condition des gestes de Ko » ; **R-6** les campagnes touchées ; **R-7** le hors-lot.
+- **Aucune migration** : `mfa.stepup` est une ligne d'`audit_logs` (aucune colonne de plus) ; le constructeur `mfaStepUpEntry` existe depuis D372. Un besoin de colonne = ARRÊT (DR8).
+- **Contrats** : le champ `mfaCode` du corps d'`approve` et ce que le client d'API en fait, RIEN de plus. `reject` et `list` ne changent pas (le schéma du rejet reste strict : une clé `mfaCode` y reste refusée).
+- **Règle d'arrêt** : un écart à la reprise ⇒ arrêt (aucun) ; une migration, un contrat au-delà de `mfaCode`, une ligne d'`apps/client` ⇒ arrêt ; poste sur batterie ⇒ aucune commande du lot (R-9 de D340) ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée AVANT le commit du fichier qu'elle couvre.
+- **Ordre des commits de ce lot** (D328, D334) : (1) **ce fichier, SEUL** ; (2) la consigne en pièce, la règle des portes (AVANT toute passe), la lecture adverse, les modes de défaillance ; (3) les tests ; (4) les pièces des rouges, lues contre `ae25ba0` (AVANT le premier commit de code) ; (5) le code ; (6) l'e2e et le harnais ; (7) les pièces d'après le code ; (8) l'arbitrage de Ko, première écriture d'autorité, seule ; (9) les écritures de clôture ; (10) le contrôle de fin de lot. Les audits de secrets (a) et (b) AVANT les commits de pièces qu'ils couvrent.
+- **Écrit pour ne pas se lire comme tenu** : cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+
+**Le code de production — l'API** :
+
+```
+apps/api/src/config/env.ts
+apps/api/src/mfa/mfa-session.ts
+apps/api/src/auth/admin-mfa-login.service.ts
+apps/api/src/auth/auth.module.ts
+apps/api/src/auth/auth.service.ts
+apps/api/src/auth/mfa-invalid.ts
+apps/api/src/account/account-admin.controller.ts
+apps/api/src/account/account-deletion.service.ts
+```
+
+- `env.ts` : `ADMIN_MFA_STEPUP_AVAILABLE` passe à `true` (R-5) ; les commentaires disent ce qui était vrai AVANT. `apps/api/.env.example` n'est PAS touché (aucune variable neuve).
+- `mfa-session.ts` (module PUR, déjà dans la liste fermée de la garde de source de `src/mfa/`) : la décision de l'étape supplémentaire — drapeau fermé : aucun code demandé, aucun code lu ; drapeau levé : code absent ⇒ refus SANS réservation (un calcul factice est payé) ; code présent ⇒ vérifié par `verifyCodeWithClaim` (le MÊME chemin que la connexion) ; verdict `{ ok, verified }`.
+- `admin-mfa-login.service.ts` : une méthode `stepUp(userId, code)` qui câble les ports (le magasin, les clés, le drapeau — les mêmes que la connexion). `auth.module.ts` : `AdminMfaLoginService` est **exporté** (aucun fournisseur neuf). `mfa-invalid.ts` (neuf) : **UNE formule** du 401 `MFA_INVALID` ; `auth.service.ts` la rappelle au lieu de la porter (même corps à l'octet, aucune copie).
+- `account-admin.controller.ts` : le corps d'`approve` est validé par le schéma neuf ; l'identifiant passé au vérificateur est celui de l'ADMIN du jeton, jamais celui du sujet de la demande. `account-deletion.service.ts` : `approve` vérifie AVANT d'ouvrir la transaction ; `mfa.stepup` s'écrit DANS elle, après la ligne d'approbation, seulement si un code a été vérifié ; le contrôle de statut reste le check-and-set de D350.
+- `apps/api/src/account/account.module.ts` n'est PAS touché (`AuthModule` est déjà importé).
+
+**Le code de production — les paquets** :
+
+```
+packages/types/src/account.ts
+packages/api-client/src/admin-client.ts
+```
+
+- `account.ts` : `deletionApproveSchema` (la note facultative et `mfaCode` facultatif, `.strict()`, la borne du code est celle du schéma de la connexion, jamais recopiée) ; `deletionDecisionSchema` (le rejet) ne change pas. `admin-client.ts` : `approveDeletion(requestId, decisionNote?, mfaCode?)` ; sans code le corps est inchangé ; `rejectDeletion` ne porte jamais de code.
+
+**Le code de production — l'application Pro** :
+
+```
+apps/pro/src/admin/deletion-requests-page.tsx
+apps/pro/src/admin/approve-deletion-dialog.tsx
+apps/pro/src/admin/stepup-errors.ts
+apps/pro/src/admin/admin-texts.ts
+apps/pro/src/admin/admin.css
+```
+
+- `approve-deletion-dialog.tsx` (neuf) : la boîte de confirmation de l'approbation, **dans l'application Pro** (`@zwadj/ui` n'est PAS touché : son `ConfirmDialog` ne porte pas de champ) ; elle dit l'irréversible, nomme le nombre de salles, et **le champ du code n'y paraît que lorsque le serveur l'a exigé** (le client ne connaît pas le drapeau et aucun contrat ne l'expose) ; la saisie passe par `checkMfaCode` (le module de MFA-4, importé). `stepup-errors.ts` (neuf, pur) : reconnaît un 401 `MFA_INVALID` ; tout autre refus de l'approbation reste celui de D350. `deletion-requests-page.tsx` : la boîte reste OUVERTE sur un refus de code ; « fait » ne s'affiche qu'à la réponse. `admin-texts.ts` : les textes neufs, en français seul (exemption D-2). `admin.css` : la mise en page de la boîte, propriétés logiques.
+
+**Les tests — neufs** :
+
+```
+apps/api/test/int/admin-mfa-stepup.int-spec.ts
+apps/pro/src/admin/approve-deletion-dialog.test.tsx
+apps/pro/src/admin/stepup-errors.test.ts
+```
+
+**Les tests — existants, modifiés (déclarés)** :
+
+```
+apps/api/src/mfa/mfa-session.spec.ts
+apps/api/src/account/account-deletion.service.spec.ts
+apps/api/src/config/env.spec.ts
+packages/api-client/src/admin-client.test.ts
+apps/pro/src/admin/deletion-requests-page.test.tsx
+apps/pro/src/admin/admin-texts.test.ts
+```
+
+- `account-deletion.service.spec.ts` : le constructeur gagne le port du second facteur (un double) ; les cas existants passent drapeau FERMÉ, inchangés. `env.spec.ts` : « la production refuse de démarrer en nommant la seconde constante » (D376) change de cause ; elle démarre quand les DEUX constantes sont levées, et refuse toujours quand l'une manque. `mfa-session.spec.ts` : les cas de l'étape supplémentaire. Les intégrations d'avant (`account-deletion-race`, `admin-audit`, `admin-moderation`, `admin-live-role`) ne sont PAS modifiées : drapeau fermé, l'approbation est identique.
+- **Le test de contrat** `contract-api-client.int-spec.ts` n'est pas modifié : le chemin d'`approve` est inchangé, seul le corps gagne une clé.
+
+**L'e2e** :
+
+```
+e2e/specs/r79-mfa-approbation.e2e.ts
+e2e/specs/r50-salle-publiee.e2e.ts
+e2e/specs/r52-administration.e2e.ts
+e2e/fixtures/mfa-admin.ts
+```
+
+- `r79-mfa-approbation.e2e.ts` (neuf) : approuver SANS code (refusé, la demande reste en attente, le compte reste actif), puis AVEC un code (approuvée, le compte ne se connecte plus). `r50` et `r52` approuvent une suppression : l'API de l'e2e tourne drapeau LEVÉ, ils fournissent désormais un code (un code de secours, ou le code du pas suivant) ; **aucune autre assertion ne change**. `mfa-admin.ts` : seulement ce que ces specs exigent de l'assistant, s'il en exige.
+
+**Le harnais** :
+
+```
+neutralisation/neutralize-r79.py
+```
+
+- **Les campagnes touchées** : leur liste n'existe qu'après la désignation. `lancer-touchees.py` est aveugle aux `.py` (S-448) : la liste est COMPLÉTÉE À LA MAIN (R-6) — `adm1`, `adm2`, `r72`, `r74`, `r76`, `r77`, `r78` en tête, jouées EN ENTIER. Une ancre périmée = **extension de la table AVANT** la modification du harnais concerné, la faute mutée inchangée.
+
+**Les pièces d'ouverture** :
+
+```
+docs/preuves/D377/table-ouverture.md
+docs/preuves/D377/consigne.md
+docs/preuves/D377/regle-portes.md
+docs/preuves/D377/lecture-adverse/lecture-adverse.md
+docs/preuves/D377/modes-de-defaillance.md
+```
+
+**Les rouges contre `ae25ba0`** (D334, 5) — **CONDITIONNELS** (leurs noms exacts dépendent de ce que les tests neufs produisent) :
+
+```
+docs/preuves/D377/rouges/jouer-rouges.py
+docs/preuves/D377/rouges/lire-rouges.py
+docs/preuves/D377/rouges/avant-api.txt
+docs/preuves/D377/rouges/avant-pro.txt
+docs/preuves/D377/rouges/lecture-lire-rouges.txt
+docs/preuves/D377/rouges/lecture-des-rouges.md
+```
+
+**Les audits de secrets (D298)** :
+
+```
+docs/preuves/D377/audit-secrets-d377a.txt
+docs/preuves/D377/tri-audit-d377a.txt
+docs/preuves/D377/audit-secrets-d377b.txt
+docs/preuves/D377/tri-audit-d377b.txt
+```
+
+**Les mesures et les campagnes** :
+
+```
+docs/preuves/D377/neutralisation/campagne-r79.txt
+docs/preuves/D377/neutralisation/touchees.txt
+docs/preuves/D377/neutralisation/couverture-py.txt
+docs/preuves/D377/mesures/etat-machine.txt
+docs/preuves/D377/mesures/drapeau-ferme.txt
+docs/preuves/D377/mesures/fenetre-retrogradation.txt
+```
+
+- Les journaux de chaque campagne et de chaque porte (`neutralisation/…`, `portes/…`) : **CONDITIONNELS**, chemins complets déclarés par extension dès qu'ils existent. **Tout journal versé est MASQUÉ** (codes TOTP, codes de secours, clés Base32, `otpauth://`) par l'outil de versement de D375, le masque COMPTÉ ; un audit de secrets AVANT de commiter les pièces.
+
+**Les écritures d'autorité et la clôture** :
+
+```
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+docs/preuves/D377/scenarios-ko.md
+docs/preuves/D377/passe-d277.txt
+docs/preuves/D377/controle-fin-de-lot.txt
+docs/preuves/D377/outils/controle-fin-de-lot.sh
+```
+
+- `AGENTS.md` : l'invariant de MFA-5 et les annotations des phrases périmées par ce lot (passe D277 dans les deux sens, PERMISSIONS comprises). **Écrit pour ne pas se lire comme tenu : D-7 n'est « levée » dans aucun fichier** (R-5) — « MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko ». `ZWADJ_BACKLOG.md` : les entrées neuves.
+
+## C. Extensions
+
+### Extension 1 — deux fichiers de test que les tests du lot exigent (déclarée AVANT le commit des tests qui les touchent)
+
+```
+apps/pro/src/test-support/admin-doubles.ts
+packages/api-client/src/auth-client.test.ts
+```
+
+- `admin-doubles.ts` (modifié) : le faux serveur de l'administration gagne l'option `stepUp` (drapeau LEVÉ : une approbation exige `mfaCode`, jugé **à la réponse**, jamais avant — D331) ; sans l'option, rien ne change et le journal des appels garde sa forme d'avant. C'est le seul moyen d'écrire les gardes de l'écran (E5-1 à E5-9) sur un serveur honnête ; il n'était pas listé parce que la lecture de la table d'ouverture ne l'avait pas prévu.
+- `auth-client.test.ts` (modifié) : un cas — un 401 `MFA_INVALID` sur une route authentifiée n'est ni rafraîchi ni rejoué (LA-4) ; `packages/api-client/src/auth-client.ts` lui-même n'est PAS touché.
+
+### Extension 2 — les pièces des rouges que les familles jouées ont produites (déclarée AVANT le commit des pièces)
+
+```
+docs/preuves/D377/rouges/avant-client.txt
+docs/preuves/D377/rouges/avant-client-premiere-passe.txt
+docs/preuves/D377/rouges/avant-int.txt
+```
+
+- Les rouges ont été joués en QUATRE familles (`api`, `client`, `pro`, `int`) : la table d'ouverture ne listait que `avant-api.txt` et `avant-pro.txt` (conditionnels). `avant-int.txt` : l'intégration sur PostgreSQL réel (`admin-mfa-stepup.int-spec.ts`) ; `avant-client.txt` : la famille du client d'API **rejouée après la correction d'un littéral de MON test** (commit `0a25f34`) ; `avant-client-premiere-passe.txt` : la première passe, où `admin-client.test.ts` est tombé à la collecte (défaut du test, pas du code ; lu dans `lecture-des-rouges.md` § 3).
+
+### Extension 3 — deux harnais de campagnes TOUCHÉES dont des ancres sont périmées par le lot (R-6 : table AVANT la modification ; déclarée AVANT le commit des fichiers qu'elle couvre)
+
+```
+neutralisation/neutralize-adm2.py
+neutralisation/neutralize-r78.py
+```
+
+- Relevé (les campagnes jouées en série, journaux dans le fil de la session) : `adm2` s'arrête avant toute mesure sur « ARBRE NON CONFORME AU DÉPART : X-1, X-2, X-4, E-4 » (l'approbation ne vit plus dans `deletion-requests-page.tsx` sous la forme d'avant : la boîte est le composant `approve-deletion-dialog.tsx`, l'appel porte le code) ; `r78` sur « V-1 » (`ADMIN_MFA_STEPUP_AVAILABLE = false` n'est plus dans `env.ts` : MFA-5 la lève). **La faute mutée ne change pas** : les ancres suivent le code ; V-1 est RÉORIENTÉE (la seconde constante redevient `false` : la production refuserait de démarrer alors que MFA-5 existe) — c'est la même ligne de code, dans le sens qui est désormais la faute.
+- Chaque campagne est REJOUÉE EN ENTIER après sa retouche.
+
+### Extension 4 — les journaux des campagnes touchées, des portes et de l'e2e (déclarée AVANT le commit des pièces qu'elle couvre ; tout journal est MASQUÉ par `docs/preuves/D375/outils/verser-masque.sh`)
+
+```
+docs/preuves/D377/neutralisation/campagnes/adm1.txt
+docs/preuves/D377/neutralisation/campagnes/adm2.txt
+docs/preuves/D377/neutralisation/campagnes/adm2-1ere-passe-ancres-perimees.txt
+docs/preuves/D377/neutralisation/campagnes/pub1.txt
+docs/preuves/D377/neutralisation/campagnes/r33.txt
+docs/preuves/D377/neutralisation/campagnes/r58.txt
+docs/preuves/D377/neutralisation/campagnes/r72.txt
+docs/preuves/D377/neutralisation/campagnes/r74.txt
+docs/preuves/D377/neutralisation/campagnes/r76.txt
+docs/preuves/D377/neutralisation/campagnes/r77.txt
+docs/preuves/D377/neutralisation/campagnes/r78.txt
+docs/preuves/D377/neutralisation/campagnes/r78-1ere-passe-ancres-perimees.txt
+docs/preuves/D377/neutralisation/campagnes/r78-2e-passe-V3-V6-muettes.txt
+docs/preuves/D377/neutralisation/campagnes/r78-3e-passe-V5-muette.txt
+docs/preuves/D377/neutralisation/campagnes/r79.txt
+docs/preuves/D377/neutralisation/campagnes/r79-1ere-passe-complete.txt
+docs/preuves/D377/portes/_index.txt
+docs/preuves/D377/portes/etat-machine-pendant.txt
+docs/preuves/D377/portes/typecheck.txt
+docs/preuves/D377/portes/lint.txt
+docs/preuves/D377/portes/test.txt
+docs/preuves/D377/portes/test-rejeu-1.txt
+docs/preuves/D377/portes/build.txt
+docs/preuves/D377/portes/test-int.txt
+docs/preuves/D377/portes/test-e2e.txt
+docs/preuves/D377/portes/test-e2e-2.txt
+docs/preuves/D377/mesures/int-mesures.txt
+```
+
+- `campagnes/` : le journal de chaque campagne jouée EN ENTIER (les huit désignées par `lancer-touchees.py` — `adm1`, `adm2`, `r58`, `r74`, `r76`, `r77`, `r78`, `r79` —, plus `pub1`, `r33` et `r72` jouées à la main) ; les passes périmées ou muettes de `adm2` et `r78` sont gardées sous leur nom ; **les premiers journaux de `r74`, `r76` et `r77` (pré-vol rouge sur la garde de source, défaut du lot corrigé par `a9b7bf7`) ont été ÉCRASÉS par leur rejeu** : leur relevé est dans `touchees.txt`, pas en pièce brute. `r79-1ere-passe-complete.txt` : la passe complète d'avant le renommage de `decideStepUp` et le resserrement d'`env.spec.ts`.
+- `portes/` : la passe de `docs/preuves/D340/portes/passe-secteur.sh` sur `50346c3` ; **la porte `test` est rouge à la passe (un test de `apps/client`, hors du lot) et verte au rejeu unique** (`test-rejeu-1.txt`) ; `test-e2e-2.txt` : la seconde passe e2e.
+- `mesures/int-mesures.txt` : les cinq fichiers d'intégration (le lot et les quatre voisins NON modifiés : `account-deletion-race`, `admin-audit`, `admin-moderation`, `admin-live-role`), lignes `MESURE` comprises.
+~~~~
 
 ⛔ **TABLE D'OUVERTURE DU RANG 78 (D376), recopiée à l'IDENTIQUE de `docs/preuves/D376/table-ouverture.md`** (premier commit du lot, `47f2708`, SEUL ; extensions 1 à 3 : `c7c5e32`, `419ca47`, `e578b60`, chacune SEULE) :
 
@@ -9975,7 +10208,31 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 78 · `[CODE]` **MFA-4, les écrans de la MFA d'un administrateur, et le drapeau qui devient utilisable** ⛔ **CLOS SUR LE CODE LE 09/12/2026 (D376)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis l'e2e et le harnais)*
+## PROCHAIN LOT — rang 79 · `[CODE]` **MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte** ⛔ **CLOS SUR LE CODE LE 09/12/2026 (D377)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis l'e2e et le harnais)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 79 (D377, 09/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : l'approbation irréversible d'une suppression de compte exige, DRAPEAU LEVÉ, un code de MFA vérifié dans la même requête ; Ko ne le voit que s'il lève lui-même le drapeau** (`ADMIN_MFA_ENFORCED=true` dans son `apps/api/.env`, défaut : fermé ; drapeau fermé, l'approbation est identique à celle d'avant). **Les deux constantes valent `true` : la production DÉMARRE.** ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** — jamais « levée ». **Un défaut du lot a été trouvé par les campagnes** (`decideStepUp` nommait son paramètre `code` : la garde de source de MFA-1 rougissait) et corrigé ; **la porte `test` est rouge à la passe sur un test de `apps/client` hors lot (le plafond de console `act`) et verte au rejeu unique** ; **un écart antérieur** (`r45` mord 1 garde sur 4) reste rapporté, non corrigé.
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **79 : CLOS SUR LE CODE** — MFA-5 : `mfaCode` au corps d'`approve`, vérifié par le même vérificateur que la connexion AVANT la transaction (R-2), `mfa.stepup` DANS la transaction, une formule du 401, la boîte de l'application Pro qui montre le champ quand le serveur l'exige, `ADMIN_MFA_STEPUP_AVAILABLE = true`, l'e2e qui joue le chemin levé ; **aucune migration, aucune route, aucun contrat au-delà de `mfaCode`, aucune ligne d'`apps/client` ni de `packages/ui`** | section D377 |
+| rang suivant | **« RANG 80 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **le petit lot de test `r45`** (pas arbitré) | ordre des rangs |
+| numéros | **D377 est au registre** ; dernier numéro attribué : **D377** ; décisions de la session : **S-492 à S-498 à ratifier** ; **S-484 à S-491 (D376) RATIFIÉES par adoption** | registre |
+| compteur | POUR MÉMOIRE **CINQUANTE-SEPT** (CINQUANTE-SIX + ce lot de code) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| rouges | contre `ae25ba0`, commit `67504e6` AVANT le code `e481135` : api **15 tests en échec** (6 `AssertionError`, 9 `TypeError`), client **1 `AssertionError`**, pro **10 en échec par ABSENCE et 2 fichiers tombés**, intégration PostgreSQL réel **21 `AssertionError`** dont **LE rouge de R-2** (sans code, la demande est quand même approuvée : 200) | `docs/preuves/D377/rouges/` |
+| campagnes | `neutralize-r79.py` **51 sur 51 mordues**, toutes lues en `AssertionError` (**DI-1 et PA-4 trouvées MUETTES par la découverte, deux tests renforcés ; AC-1 retirée, équivalente, réorientée**) ; touchées jouées en entier : adm1 72/72, adm2 84/84, pub1 20/20, r33 95/95, r58 106/106, r72 19/19, r74 30/30, r76 37/37, r77 54/54, r78 89/89 (**quatre passes** : V-3, V-5, V-6 muettes par ma réécriture d'un test), r79 51/51 ; **r45 hors lot** | `docs/preuves/D377/neutralisation/` |
+| mesures | drapeau fermé identique (quatre intégrations voisines non modifiées) ; **fenêtre « rétrogradé pendant l'action » MESURÉE OUVERTE (200, APPROVED), non corrigée** ; auto-approbation ; **journal réel : 0 trace du code** ; atomicité (déclencheur immédiat ET différé) ; **un code est consommé sur une demande déjà décidée (S-494)** | `docs/preuves/D377/mesures/` |
+| portes | sur `50346c3`, sur secteur (0 échantillon sur batterie sur 38) : typecheck 0 · lint 0 · **test 1 à la passe (`apps/client`, hors lot), 0 au rejeu unique** (api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93) · build 0 · test:int 0 (74 fichiers / 1 212) · test:e2e 0 (149 passés + 1 ignoré) ; **seconde passe e2e : 0, 149 + 1 ignoré** | `docs/preuves/D377/portes/` |
+| audits de secrets | (a) avant les rouges : 6 nouvelles, 0 valeur réelle ; (b) avant les pièces d'après le code : 407 nouvelles (400 lignes de l'e2e dont le jeton est déjà masqué), 0 valeur réelle | `tri-audit-d377a.txt`, `tri-audit-d377b.txt` |
+| décisions prises seule | **S-492 à S-498**, à ratifier | section D377, § 9 |
+| écritures sur la machine de Ko | **aucune** : ni sa base, ni un `.env` ; Docker Desktop et `zwadj-db` étaient en marche, constatés, **non démarrés par la session** | section D377, § 11 |
+| gestes de Ko | geste 0 (d'avant : migrations de D369 et D372, la clé) ; **les gestes de MFA-5 : créer une demande de suppression, l'approuver sans code (refusé), avec un code (approuvée), refermer le drapeau** | `docs/preuves/D377/scenarios-ko.md` |
+| ce qui RESTE | (1) le rang 80 (candidat : `r45`) ; (2) le geste 0 et les gestes de Ko ; (3) la ratification de S-492 à S-498 ; (4) **D-7 : MFA-1 à MFA-5 CODÉS, levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement** ; (5) **l'intermittence du plafond de console d'`apps/client`** (la porte `test` a rougi une fois hors lot) ; (6) **`r45` : un écart antérieur** ; (7) le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; (8) la pause du paiement en ligne (E3 et R1) ; (9) les entrées de backlog neuves (« Reports du 09/12/2026 — rang 79 ») | backlog |
+
+## ~~PROCHAIN LOT — rang 78~~ ⛔ *(D377 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 79 » juste au-dessus ; le bloc du rang 78 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **MFA-4, les écrans de la MFA d'un administrateur, et le drapeau qui devient utilisable** ⛔ **CLOS SUR LE CODE LE 09/12/2026 (D376)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis l'e2e et le harnais)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 78 (D376, 09/12/2026) — À LIRE EN PREMIER
 
@@ -14688,6 +14945,79 @@ reflété en arabe. V-b · il efface les réponses. **Nouveau devis (Q)** — Q-
 vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du serveur. F-b · elle s'ouvre sur un échec. F-c · elle ne
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
+
+## Session du 09/12/2026 — D377 · rang 79 CLOS SUR LE CODE, lot de CODE : MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte
+
+⛔ **Arbitrage** : adoption par Ko de la consigne du relecteur « RANG 79 — MFA-5 : LE CODE DE LA MFA AVANT L'APPROBATION IRRÉVERSIBLE D'UNE SUPPRESSION DE COMPTE » (texte proposé par le relecteur le 09/12/2026) — verbatim : `docs/preuves/D377/consigne.md` ; bloc « ARBITRÉ PAR KO — LE RANG 79 (D377) » de l'ordre des rangs (première écriture d'autorité du lot, `cf9f0b2`, SEULE). **Numéro** : D377, pris en LISANT le registre (dernière ligne `^| D[0-9]+ |` : D376). **SHA de départ** : `ae25ba04ecf34bb447487518021943c24afd655d`.
+
+### 1. Ce qui est fait
+
+- **Le contrat, un seul champ** : `POST /api/v1/admin/deletion-requests/:id/approve` accepte `mfaCode` (`deletionApproveSchema = deletionDecisionSchema.extend({ mfaCode: mfaVerifySchema.shape.code.optional() }).strict()`, `packages/types/src/account.ts` — la borne du code est CELLE de la connexion, jamais recopiée ; le schéma du rejet ne change pas : une clé `mfaCode` y reste refusée) ; le client d'API : `approveDeletion(requestId, decisionNote?, mfaCode?)`, sans code le corps est celui d'avant (`packages/api-client/src/admin-client.ts`).
+- **La décision, un module PUR** (`apps/api/src/mfa/mfa-session.ts`, `decideStepUp`) : drapeau FERMÉ ⇒ `{ ok: true, verified: false }`, aucun code lu ; drapeau LEVÉ, code absent ⇒ refus SANS réservation (un calcul factice est payé : un code absent n'est PAS une tentative, S-493) ; code présent ⇒ le MÊME `verifyCodeWithClaim` que la connexion (même réservation sous `FOR UPDATE`, même rejeu refusé S-467, même pause et même verrou, un code de secours accepté ET consommé). `AdminMfaLoginService.stepUp(userId, code)` câble les ports (`auth.module.ts` l'exporte, aucun fournisseur neuf) ; **l'identifiant vérifié est celui de l'ADMIN du jeton, jamais celui du sujet de la demande**.
+- **Le service** (`account-deletion.service.ts`, `approve`) : la vérification se fait **AVANT** d'ouvrir la transaction (R-2 : aucune anonymisation sans un code vérifié dans la même requête) ; un refus est **le** 401 `MFA_INVALID` de la connexion, **une seule formule** (`apps/api/src/auth/mfa-invalid.ts`, `mfaInvalidException()` ; `AuthService` la rappelle : le même corps à l'octet, S-496) ; **la ligne `mfa.stepup` s'écrit DANS la transaction d'approbation**, après la ligne `account_deletion.approve`, seulement si un code a été VÉRIFIÉ (`mfaStepUpEntry(adminId, pending.id)` existait depuis D372 : ni code, ni haché) ; le contrôle de statut reste le check-and-set de D350.
+- **L'application Pro** : `approve-deletion-dialog.tsx` (neuf) — la boîte de confirmation, qui dit l'irréversible et nomme le nombre de salles ; **le champ du code ne paraît que lorsque le SERVEUR l'a exigé** (le client ne connaît pas le drapeau et aucun contrat ne l'expose : S-492) ; la saisie passe par la règle de MFA-4 (`checkMfaCode`, importée) ; un refus de code (401 `MFA_INVALID` ou 400) se lit « Code refusé… » avec la phrase des 30 s, une limite de débit et une panne ont leur message ; **la boîte reste OUVERTE sur un refus de code et pendant l'attente**, « fait » ne s'affiche qu'à la RÉPONSE, un envoi part à vol unique ; `stepup-errors.ts` (pur) reconnaît le 401 ; textes en français seul (`admin-texts.ts`, S-421) ; `admin.css`, propriétés logiques.
+- **`ADMIN_MFA_STEPUP_AVAILABLE = true`** (`apps/api/src/config/env.ts`) : les deux constantes valent `true` ; la production DÉMARRE (avec toutes ses variables). **Drapeau `ADMIN_MFA_ENFORCED` fermé : l'approbation est identique à aujourd'hui** (aucun code demandé ; un code FOURNI est ignoré, sans réservation, sans compteur, sans ligne). ⛔ **D-7 s'écrit « MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko », jamais « levée »** (R-5) : le drapeau n'est levé dans aucun environnement de production par ce lot, et les gestes de `docs/preuves/D377/scenarios-ko.md` sont les siens.
+- **L'e2e joue le chemin LEVÉ** : `e2e/specs/r79-mfa-approbation.e2e.ts` (neuve, deux tests : sans code refusé, la demande reste en attente ; un code faux refusé avec les 30 s ; un bon code, approuvée, la boîte reste ouverte jusqu'à la réponse ; et le même contrat par l'API avec un code de secours) ; `r50` et `r52`, qui approuvent une suppression, fournissent un code de secours (`takeBackupCode`, `e2e/fixtures/mfa-admin.ts`) — **aucune autre assertion ne change**.
+- **Aucune migration, aucune route neuve, aucun contrat au-delà de `mfaCode`, aucune ligne d'`apps/client`, de `packages/ui` ni d'`apps/api/prisma`.** 32 fichiers sous `apps`, `packages`, `e2e` et `neutralisation` (2 362 insertions, 66 suppressions ; `git diff --shortstat ae25ba0..HEAD` sur ces quatre dossiers).
+
+### 2. La forme et l'ordre des commits (D328, D334)
+
+`d6bd6d6` la table d'ouverture, SEULE ; `e9e5cb8` la consigne, la règle des portes, la lecture adverse (LA-1 à LA-11), les modes de défaillance ; extension 1 (`4c4a710`) ; `3d46952` les tests, puis `0a25f34` (la correction d'un littéral de MON test, § 7) ; extension 2 (`b8a9457`) ; **`67504e6` les pièces des rouges et l'audit de secrets (a), AVANT le premier commit de code** ; `e481135` le code ; `7f9109f` l'e2e ; `e8427c8` deux tests renforcés ; `f531eac` le harnais ; `a9b7bf7` le correctif du § 7 ; extension 3 (`9fc0e69`) ; `5033be9` et `50346c3` les ancres reportées ; extension 4 (`f87b6f9`) ; `af60601` les pièces d'après le code et l'audit (b) ; `cf9f0b2` l'arbitrage de Ko ; puis cette écriture. Le contrôle de fin de lot est rendu dans `docs/preuves/D377/controle-fin-de-lot.txt`.
+
+### 3. La lecture adverse (R-1), versée avant toute écriture d'autorité
+
+`docs/preuves/D377/lecture-adverse/lecture-adverse.md` : onze constats, tous traités par un mode (`modes-de-defaillance.md`, S5-1 à S5-16, écrits AVANT les rouges). Les décisifs : **LA-1** le code est consommé AVANT de savoir si la demande est encore en attente (S-494) ; **LA-2** un code absent ne doit pas devenir une tentative (S-493) ; **LA-3** le client ne connaît pas le drapeau (S-492) ; **LA-4** le 401 `MFA_INVALID` ne doit être ni rejoué ni lu comme une session expirée (garde conservée dans `auth-client.test.ts`) ; **LA-5** une seule formule du 401 (S-496) ; **LA-6** la fenêtre « rétrogradé pendant l'action » existe ici aussi et se MESURE ; **LA-7** `mfa.stepup` dans la transaction ; **LA-8** l'administrateur qui approuve sa PROPRE demande ; **LA-9** aucune trace du code ; **LA-10** les tests existants qui approuvent, drapeau levé. Rien de la liste de R-1 n'a été jugé impossible ; deux cas sont des MESURES, pas des garanties (§ 5).
+
+### 4. Les rouges (D334, 5) — contre `ae25ba0`, commités AVANT le code
+
+Pièces et lecture : `docs/preuves/D377/rouges/`. **api** 15 tests en échec : 6 `AssertionError` (le service : 4 ; `env.spec.ts` : 2) et 9 `TypeError` (le schéma et `decideStepUp` absents : PAS une morsure, écrit comme tel) ; **client** 1 `AssertionError` (le corps d'`approve` avec un code) ; **pro** 10 tests en échec par ABSENCE et 2 fichiers tombés à la collecte (modules absents) — **aucun `AssertionError`** ; **intégration sur PostgreSQL réel** 21 `AssertionError`, dont **LE rouge de R-2** : contre `ae25ba0`, `approve` avec une session ouverte et AUCUN code répond **200 et la demande est `APPROVED`** — la session volée sans téléphone approuvait la suppression. Écart à la règle écrite avant : `admin-client.test.ts` est tombé à la collecte à la première passe (un défaut de MON test, § 7). Ces rouges **ne prouvent pas qu'une garde mord** : la campagne le fait.
+
+### 5. Les mesures (R-1) — pièces : `docs/preuves/D377/mesures/`
+
+- **Drapeau fermé** (S5-11) : les quatre intégrations voisines NON modifiées (`account-deletion-race`, `admin-audit`, `admin-moderation`, `admin-live-role`) et le cas du lot passent ; un code fourni drapeau fermé est ignoré.
+- **La fenêtre « rétrogradé entre la vérification et l'approbation »** (S5-10, D370) — **MESURÉE par un entrelacement forcé, pas corrigée** : « statut 200 ; demande APPROVED ; compte ANONYMIZED ; lignes d'approbation 1 ». Le code vérifié est celui du facteur de CET administrateur ; `RolesGuard` ne rejuge pas le rôle une seconde fois. MFA-5 ne la ferme ni ne l'élargit ; Ko avait répondu « NON, pas de lot » (D370) ; **elle est écrite**, voir § 8.
+- **L'administrateur qui approuve SA PROPRE suppression** (LA-8) : « statut 200 ; compte ANONYMIZED ; facteurs restants 0 ; lignes mfa.stepup 1 ».
+- **Le journal RÉEL de l'application** : « 23 lignes parcourues ; 7 valeurs cherchées dans 3 sorties ; 0 trouvée (attendu 0) » (LA-9).
+- **L'atomicité** : un déclencheur d'insertion, puis un déclencheur DIFFÉRÉ au commit refusent l'action : ni approbation sans sa trace, ni trace sans approbation.
+- **Une demande déjà décidée** (LA-1, S-494) : le code a été vérifié AVANT le jugement du statut ; la réponse est le 400 de D350, **le code est CONSOMMÉ, aucune ligne `mfa.stepup`, aucune ligne d'approbation** — c'est le coût de « vérifier avant la transaction » (R-2), écrit et mesuré, pas une surprise.
+- **Deux approbations concurrentes avec deux codes valables** : une seule anonymisation, un seul 200 et un 400, D350 tient (entrelacement forcé).
+
+### 6. Les campagnes (R-6) — pièces : `docs/preuves/D377/neutralisation/`
+
+**`neutralize-r79.py` : 51 gardes mordues sur 51**, toutes lues en `AssertionError`, 0 muette, 0 non mesurée, périmètre sur la plage close (`ae25ba0` → `e8427c8`), mutation prouvée posée (D286). **La découverte a trouvé trois choses** : DI-1 et PA-4 MUETTES (le test vidait le champ avant le second clic ; des verdicts par matcher jest-dom : deux tests renforcés) et AC-1 (`.strict()` retiré) une mutation ÉQUIVALENTE — `extend` hérite du strict — réorientée sur `.passthrough()`. **Les campagnes que le lot touche** : désignées par `lancer-touchees.py` (8 sur 92) et complétées à la main, **toutes jouées en entier et toutes mordues** : adm1 72/72, adm2 84/84, pub1 20/20, r33 95/95, r58 106/106, r72 19/19, r74 30/30, r76 37/37, r77 54/54, r78 89/89, r79 51/51 (`neutralisation/touchees.txt`). **Les ancres périmées** : adm2 (X-1, X-2, X-4, E-4 : la boîte est un composant à part, l'appel porte le code) et r78 (V-1 : la constante vaut `true`) — extension 3 de la table AVANT la modification, faute mutée inchangée (V-1 : sens inversé). **r78 a été rejouée quatre fois** : V-3 (mutation devenue équivalente) et V-6 (le message ne nommait plus D-7) puis V-5 (mon alternative d'expression régulière laissait passer un message sans « MFA-5 ») étaient MUETTES par ma réécriture du test de D376 ; `env.spec.ts` juge désormais MFA-5, D-7 et le nom de la constante SÉPARÉMENT. **r45** reste hors lot (consigne 1 d).
+
+### 7. Les défauts trouvés — ceux de MON lot d'abord
+
+1. **Un test cassé par mon propre échappement** : l'échappement `\r\n` d'un littéral d'expression régulière de `admin-client.test.ts` a été converti en vrais retours à la ligne par la couche qui transportait mon texte (la classe de D289) — tombé à la collecte à la première passe des rouges, corrigé (`0a25f34`), famille rejouée, écrit dans `rouges/lecture-des-rouges.md` § 3.
+2. **`decideStepUp` nommait son paramètre `code`** : la garde de source de MFA-1 interdit toute comparaison `code ===` (`mfa-source-guard.spec.ts`) ; **la porte `test` de l'API aurait rougi** — c'est le PRÉ-VOL de r74, r76 et r77 qui l'a montré avant elle (« passés 15 · en échec 1 »). Corrigé par le renommage en `mfaCode` (`a9b7bf7`), rien d'autre ; `src/mfa` : 180 tests verts.
+4. **Deux fichiers de test de l'application Pro ont été modifiés DANS le commit du code** (`e481135`, après les rouges, déclaré) : le test du vol unique de la boîte envoyait trois fois sans attendre — ce que le vol unique refuse (le parent passe `submitting`, puis le relâche sur un refus) — réécrit avec une attente entre chaque envoi ; un assistant inutilisé retiré (lint). Aucune assertion sur un comportement n'a été retirée ; la campagne (DI-1, C-2, E-5…) mesure ce vol unique. L'écart à « les tests avant le code » est écrit dans le contrôle de fin de lot, § 7.
+3. **La porte `test` est ROUGE à la passe sur `50346c3`** : un test de `apps/client` (`account-settings-view.test.tsx`, « un premier chiffre refusé reste SEUL… », **le plafond des avertissements `act(…)` de la console : 5 contre 0**) — **hors du lot** (aucune ligne d'`apps/client`), le cas déjà décrit à D273 (« le compte d'avertissements `act` FLOTTE »). Le rejeu UNIQUE de la porte entière (règle de D340) : **code 0**, 2 065 / 1 597 / 585 / 93 tests. **Verte au rejeu, première passe rouge sur un fichier non touché** ; l'intermittence reste OUVERTE au backlog.
+
+### 8. Les portes (sur secteur, 0 échantillon sur batterie sur 38) — pièces : `docs/preuves/D377/portes/`
+
+Sur `50346c3` (code final, arbre propre) : **typecheck 0 · lint 0 · test 1 à la passe puis 0 au rejeu unique** (api 113 fichiers / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93) **· build 0 · test:int 0** (74 fichiers / 1 212 tests) **· test:e2e 0** (149 passés + 1 ignoré) ; **seconde passe e2e : 0, 149 + 1 ignoré — deux passes vertes de suite** (R-4). Audits de secrets : (a) avant les rouges (6 nouvelles, 0 valeur réelle) ; (b) avant les pièces d'après le code (407 nouvelles : 400 lignes de l'e2e dont le jeton est déjà masqué, 4 titres de tests, 3 échos du tri (a) ; 0 valeur réelle).
+
+### 9. Décisions prises par la session seule — **S-492 à S-498, à ratifier**
+
+- **S-492** — le client apprend qu'un code est exigé **par le 401 `MFA_INVALID` du premier envoi**, pas par un état lu avant : le contrat est figé à `mfaCode` (consigne 1 b) et `AuthUserDTO` ne porte aucun état de la MFA. *Pour Ko* : drapeau levé, le pro voit la boîte « Confirmer », clique, et le champ du code apparaît ; il saisit ; l'approbation part. Drapeau fermé, le champ ne paraît jamais.
+- **S-493** — un code ABSENT, drapeau levé, est refusé sans réservation (un calcul factice est payé) : sinon un porteur du seul mot de passe pauserait puis verrouillerait le facteur du vrai administrateur sans rien deviner. *Pour Ko* : cliquer « Confirmer » sans code ne compte pas comme un essai raté.
+- **S-494** — la vérification PRÉCÈDE la transaction (R-2) : **le code est consommé avant que le statut de la demande soit jugé** ; sur une demande déjà décidée, la réponse est le 400 de D350, le code est perdu, aucune ligne n'est écrite. *Pour Ko* : si deux administrateurs approuvent la même demande, le second voit « déjà décidée » ET a brûlé un code.
+- **S-495** — la ligne `mfa.stepup` s'écrit DANS la transaction d'approbation, seulement si un code a été vérifié (jamais drapeau fermé, jamais sur un refus).
+- **S-496** — UNE formule du 401 `MFA_INVALID` (`mfa-invalid.ts`), rappelée par `AuthService` ET par l'approbation : le même corps à l'octet pour tout refus du code.
+- **S-497** — drapeau FERMÉ, un `mfaCode` fourni est **ignoré** (accepté par le schéma, jamais lu, aucune réservation) ; le schéma du REJET reste strict (une clé `mfaCode` y est refusée, 400).
+- **S-498** — les campagnes : r78 V-1 INVERSÉE (la seconde constante redevient `false`), V-3 réorientée (`?? false`, la mutation d'avant était équivalente), adm2 X-1/X-2/X-4/E-4 suivent le code ; `env.spec.ts` (test de D376) est RÉÉCRIT, ses deux bras gardés — un test existant modifié, déclaré.
+
+### 10. Ce qui est écrit pour ne pas se lire comme tenu
+
+(1) **La fenêtre « rétrogradé pendant l'action » est ouverte** (§ 5) : un administrateur dont le code vient d'être vérifié et qui est rétrogradé juste après approuve quand même. (2) **Des codes FAUX peuvent mettre en pause le facteur du VRAI administrateur** (le même compteur que la connexion, c'est le sens de « le même vérificateur ») : la protection est la limite de débit, pas l'impossibilité. (3) **Un code est brûlé sur une demande déjà décidée** (S-494). (4) **Le coût d'un HMAC et d'une transaction de plus par approbation n'est pas mesuré.** (5) **La phrase « le champ paraît au premier refus » n'a jamais été vue par un humain** : l'e2e la joue dans un navigateur, Ko ne l'a pas regardée ; les textes français ne sont relus par personne (S-421). (6) **L'intermittence du plafond de console de `apps/client` est OUVERTE** (§ 7.3). (7) **`r45` reste à 1 garde sur 4**, antérieur au lot, hors lot (1 d). (8) **Aucun lecteur d'écran réel n'a été essayé sur la boîte.** (9) ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** : tant que Ko n'a pas joué les scénarios (lever le drapeau dans son `.env`, promouvoir, s'inscrire, approuver sans code puis avec un code), rien n'établit que la MFA fonctionne chez lui, et la production n'a ni son drapeau, ni sa clé, ni sa migration : **aucun déploiement n'est autorisé par ce lot**.
+
+### 11. Écritures sur la machine de Ko
+
+**Aucune** : ni sa base de développement (lue ni écrite), ni un `.env`. Docker Desktop et `zwadj-db` étaient en marche à l'ouverture, constatés, non démarrés par la session. `test:int` travaille sur sa propre base jetable.
+
+### 12. Passe D277 (dans les deux sens, PERMISSIONS comprises) et contrôle de fin de lot
+
+`docs/preuves/D377/passe-d277.txt` ; `docs/preuves/D377/controle-fin-de-lot.txt`.
 
 ## Session du 09/12/2026 — D376 · rang 78 CLOS SUR LE CODE, lot de CODE : MFA-4, les écrans de la MFA d'un administrateur, et le drapeau qui devient utilisable
 
@@ -37070,3 +37400,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D374 | A | D374 — rang 76 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 76 — MFA-2 : LA CONNEXION À DEUX TEMPS D'UN ADMINISTRATEUR (DRAPEAU FERMÉ) », verbatim : `docs/preuves/D374/consigne.md` ; S-441 à S-448 ratifiées) et **CLOS SUR LE CODE le 07/12/2026, COMMITÉ EN LOCAL, NON POUSSÉ** (la porte `test` rouge à la passe et au rejeu unique, deux tests hors du lot ; décision de Ko), lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-TROIS → CINQUANTE-QUATRE ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-2** — drapeau levé (par l'option de test seule, R-1), le login d'un ADMIN rend un DÉFI (haché, 5 min, ni jeton ni cookie) ; `POST /auth/mfa/verify` ouvre la session avec la claim `mfa: { v, at }` ; le renouvellement refuse une ligne d'ADMIN sans preuve (MD-6 (a) JOUÉ rouge contre `31c8c3d`) ; `RolesGuard` compare la claim au facteur lu en UNE requête (mesuré) ; l'union du login dans les types, le client d'API et ses deux consommateurs ; aucune migration, aucun écran ; rouges `9c9552c` avant le code `4300ed8` ; `neutralize-r76.py` 37 sur 37 ; huit campagnes touchées toutes mordues (`r72` après report) ; intégration 72 / 1 145 ; e2e 143 + 1 ignoré deux fois ; décisions **S-449 à S-459**, à ratifier ; « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-3) ; pièces : `docs/preuves/D374/` ; section D374. | ⛔ *(D374, 08/12/2026 : « COMMITÉ EN LOCAL, NON POUSSÉ » est PÉRIMÉ — POUSSÉ après la correction de `staff-lock.test.tsx` ; section D374, § 7. Annoté, pas réécrit.)* ⛔ *(D375, 08/12/2026 : « RANG 77 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-3) et « S-449 à S-459, à ratifier » sont PÉRIMÉS — le rang 77 est arbitré et clos, S-449 à S-464 sont RATIFIÉES par adoption ; voir D375. Annoté, pas réécrit.)*
 | D375 | A | D375 — rang 77 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 77 — MFA-3 : L'INSCRIPTION D'UN ADMINISTRATEUR À LA MFA (DRAPEAU FERMÉ) », verbatim : `docs/preuves/D375/consigne.md` ; S-449 à S-464 ratifiées) et **CLOS SUR LE CODE le 08/12/2026**, lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-QUATRE → CINQUANTE-CINQ ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-3, l'inscription d'un administrateur à la MFA (drapeau FERMÉ)** — `POST /auth/mfa/enroll/start` (le secret tiré, scellé pour le compte, gardé non confirmé, rendu UNE fois en Base32 groupé et en lien `otpauth://`, `no-store`) et `POST /auth/mfa/enroll/confirm` (le premier code TOTP : sous le verrou du compte, rôle et statut relus, le facteur naît, dix codes de secours rendus UNE fois, le code d'inscription et le défi consommés, la session avec sa preuve, une ligne `mfa.enroll`, UNE transaction) ; le secret en attente LIÉ au défi qui l'a fait naître (échéance égale, aucune colonne) ; le MÊME 401 `MFA_INVALID` pour tout refus ; drapeau fermé : rien n'est écrit ; types et client d'API (`enrollStart`, `enrollConfirm` sur `AdminMfaAuthClient`) ; **aucune migration, aucun écran, aucune ligne d'`apps/pro` ni d'`apps/client`**. Rouges contre `c87e19e` (`7727b19`) AVANT le code (`ab1e246`) : intégration 39 `AssertionError` sur 40 — **par absence** (404) — ; la première passe avait trouvé 14 tests de ma main rouges par `TypeError`, corrigés avant. `neutralize-r77.py` **54 sur 54 mordues** ; touchées : r74 30/30, r76 37/37 (une ancre reportée), r72 19/19 (la garde ADMIN de D370 : mon adaptateur nomme ADMIN, trouvé par le pré-vol), r71 45/45, r58 106/106, r62 69/69, r44 236/236, **r33 94/95 : J-9 muette à la passe complète, mesurée, non rejouée en entier**. Mesures : `no-store` ; le journal réel, 22 valeurs cherchées, 0 trouvée. Portes sur secteur à 0 dès la première passe : api 113 / 2 047, client 48 / 585, pro 91 / 1 466, api-client 9 / 90, intégration 73 / 1 188, e2e 143 + 1 ignoré **deux fois**. Décisions **S-465 à S-480**, à ratifier ; « RANG 78 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-4) ; pièces : `docs/preuves/D375/` ; section D375. ⛔ La MFA (D-7) bloque toujours tout déploiement. |
 | D376 | A | D376 — rang 78 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 78 — MFA-4 : LES ÉCRANS DE LA MFA D'UN ADMINISTRATEUR SOUS `/admin`, ET LE DRAPEAU QUI DEVIENT UTILISABLE » et de sa réponse, verbatim : `docs/preuves/D376/consigne.md` ; S-465 à S-480 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE** (méthode normale, rouges d'abord ; il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-CINQ → CINQUANTE-SIX ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-4, les écrans de la MFA d'un administrateur, et le drapeau qui devient utilisable** — dans l'application Pro, rendus par la page de connexion sur un défi du login : l'étape du code (six chiffres ou un code de secours, le message des 30 s), l'inscription (le code d'inscription, la clé et le lien en texte, le premier code, les dix codes de secours montrés UNE fois) ; **SEUL le contexte adopte une session, la réponse de `enrollConfirm` est rendue à l'appelant** (R-8) ; textes en français seul (`admin-texts.ts`, S-421 confirmée) ; **`ADMIN_MFA_ENFORCEMENT_AVAILABLE = true`** et une SECONDE constante **`ADMIN_MFA_STEPUP_AVAILABLE = false`** exigée en production seulement (la production reste fermée jusqu'à MFA-5) ; **l'e2e joue le chemin levé** (assistant partagé, spec `r78`) ; **aucune migration, aucune route, aucun contrat neuf, aucune ligne d'`apps/client` ni de `packages/`**. Rouges contre `52a9c7f` (`e506df2`) AVANT le code (`5843954`) : api 3 `AssertionError`, application Pro 29 tests en échec (par absence). `neutralize-r78.py` **89 sur 89 mordues** (L-4 retirée, mutation équivalente ; C-2 et E-5 trouvées muettes, deux tests) ; touchées jouées en entier : r72, r74, r76, r29, r77, adm2, r58, r61, r62, r33 (**J-9 mord**), pub1 — toutes mordues ; **r45 1/4, écart antérieur au lot, mesuré, non corrigé**. **Un défaut du lot trouvé par la passe des portes** : `r50` M-2 expirait à 90 s (un pas TOTP ne sert qu'une fois), corrigé (`56f77a0`), portes et campagnes concernées rejouées. Six portes à 0 sur secteur : api 113 / 2 049, client 48 / 585, pro 99 / 1 564, api-client 9 / 90, intégration 73 / 1 188, e2e 147 + 1 ignoré **deux fois**. Décisions **S-481 à S-483 ratifiées, S-484 à S-491 à ratifier** ; « RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-5) ; pièces : `docs/preuves/D376/` ; section D376. ⛔ La MFA (D-7) bloque toujours tout déploiement. |
+| D377 | A | D377 — rang 79 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 79 — MFA-5 : LE CODE DE LA MFA AVANT L'APPROBATION IRRÉVERSIBLE D'UNE SUPPRESSION DE COMPTE », verbatim : `docs/preuves/D377/consigne.md` ; S-484 à S-491 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE** (méthode RENFORCÉE ; il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-SIX → CINQUANTE-SEPT ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte** — `POST /admin/deletion-requests/:id/approve` gagne `mfaCode` (UN champ), obligatoire drapeau levé, vérifié par le MÊME vérificateur que la connexion AVANT la transaction (R-2) ; un code absent refusé sans réservation (S-493) ; UNE formule du 401 `MFA_INVALID` (S-496) ; la ligne `mfa.stepup` DANS la transaction, seulement si un code a été vérifié (S-495) ; la boîte de l'application Pro montre le champ quand le serveur l'exige (S-492) ; **`ADMIN_MFA_STEPUP_AVAILABLE = true`** (la production démarre) ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** ; l'e2e joue le chemin levé ; **aucune migration, aucune route, aucun contrat au-delà de `mfaCode`, aucune ligne d'`apps/client`**. Rouges contre `ae25ba0` (`67504e6`) AVANT le code (`e481135`) : api 15 en échec, client 1, pro 10 + 2 fichiers par absence, intégration 21 `AssertionError` dont LE rouge de R-2. `neutralize-r79.py` **51 sur 51 mordues** ; onze campagnes touchées jouées en entier, toutes mordues (adm2 et r78 après report de leurs ancres). **Un défaut du lot trouvé par les campagnes** : `decideStepUp` nommait son paramètre `code` (la garde de source de MFA-1), corrigé. Mesuré, non corrigé : la fenêtre « rétrogradé pendant l'action » (200) ; un code consommé sur une demande déjà décidée (S-494). Six portes sur secteur : api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93, intégration 74 / 1 212, e2e 149 + 1 ignoré **deux fois** ; **la porte `test` a rougi à la passe sur un test de `apps/client` hors lot (plafond de console `act`) et passé au rejeu unique**. Décisions **S-492 à S-498 à ratifier** ; « RANG 80 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : `r45`) ; pièces : `docs/preuves/D377/` ; section D377. ⛔ La MFA (D-7) bloque toujours tout déploiement, jusqu'aux gestes de Ko. |
