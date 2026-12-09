@@ -140,6 +140,7 @@ FORMATS = "apps/pro/src/admin/admin-format.ts"
 FILE = "apps/pro/src/admin/venue-queue-page.tsx"
 DETAIL = "apps/pro/src/admin/venue-review-page.tsx"
 SUPPRESSIONS = "apps/pro/src/admin/deletion-requests-page.tsx"
+SUPPRESSIONS_DIALOG = "apps/pro/src/admin/approve-deletion-dialog.tsx"  # Rang 79 (D377, R-6) : la boîte de confirmation est un composant à part
 REFUS = "apps/pro/src/venues/publication-review.tsx"
 EDITION = "apps/pro/src/venues/edit-venue-page.tsx"
 FOURNISSEUR = "apps/pro/src/shell/pro-venues-context.tsx"
@@ -355,16 +356,16 @@ cible("P-11. ⛔ MD-ADM-15 — une salle inconnue (404 indistinct) est lue comme
 
 # ── X — l'écran 3, les SUPPRESSIONS de compte.
 cible("X-1. ⛔ R-5 — « Approuver » appelle l'API SANS la confirmation d'une action irréversible", SUPPRESSIONS,
-      "onApprove={() => setConfirming(row)}", "onApprove={() => void approve(row)}",
+      "setConfirming(row);", "void approve(row, undefined);",
       {"suppressions": "cliquer « Approuver » ouvre la confirmation, qui DIT l'irréversible et"})
-cible("X-2. ⛔ R-5 — la confirmation ne dit plus ce que l'approbation fait (la description est vide)", SUPPRESSIONS,
-      "description={ADMIN_TEXTS.deletions.approveDialog.description(confirming?.venueCount ?? 0)}", 'description=""',
+cible("X-2. ⛔ R-5 — la confirmation ne dit plus ce que l'approbation fait (la description est vide)", SUPPRESSIONS_DIALOG,
+      "{T.description(venueCount)}", '{""}',
       {"suppressions": "cliquer « Approuver » ouvre la confirmation, qui DIT l'irréversible et"})
 cible("X-3. ⛔ R-5 — rejeter n'exige plus de motif", SUPPRESSIONS,
       "if (trimmed.length === 0) {", "if (false) {",
       {"suppressions": "sans motif (vide ou blanc) : le message, AUCUN appel ; le champ est ob"})
 cible("X-4. ⛔ MD-ADM-15 — « approuvée » s'affiche AVANT la réponse (la requête part sans être attendue)", SUPPRESSIONS,
-      "await admin.approveDeletion(row.id);", "void admin.approveDeletion(row.id);",
+      "await admin.approveDeletion(row.id, undefined, code);", "void admin.approveDeletion(row.id, undefined, code);",
       {"suppressions": "CONFIRMER : un seul appel ; tant que la réponse est RETENUE la demande"})
 cible("X-5. ⛔ MD-ADM-15 — après un refus ou une issue inconnue la liste n'est plus RELUE", SUPPRESSIONS,
       'if (p.kind !== "rights") await read(false);', 'if (p.kind !== "rights") await Promise.resolve();',
@@ -428,7 +429,7 @@ cible("E-3. ⛔ MD-ADM-5 — l'en-tête de l'assistant dit encore « en attente 
       'if (review.kind === "ready" && review.review.rejection !== null) {\n    return (\n      <span', 'if (false) {\n    return (\n      <span',
       {"e2e-r52": "E-2 : l'ADMIN rejette"})
 cible("E-4. ⛔ R-5 — « Approuver » appelle l'API SANS la confirmation d'une action irréversible, dans le vrai navigateur", SUPPRESSIONS,
-      "onApprove={() => setConfirming(row)}", "onApprove={() => void approve(row)}",
+      "setConfirming(row);", "void approve(row, undefined);",
       {"e2e-r52": "E-4 : une suppression de compte rejetée"})
 cible("E-5. ⛔ R-4 — un PRO franchit la garde ADMIN dans le vrai navigateur", REQUIRE_ADMIN,
       'if (user.role !== "ADMIN") {', 'if (user.role === "CLIENT") {',

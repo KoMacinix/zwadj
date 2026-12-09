@@ -224,12 +224,12 @@ def T(cle: str) -> str:
 
 # ═══ LES CIBLES (rang 78, D376) — `docs/preuves/D376/modes-de-defaillance.md`, colonne « cible » ; les titres se RELÈVENT par `R78_DECOUVERTE=1` ═══
 # ── V — l'environnement de l'API : la production reste fermée par la SECONDE constante (MF-19, MF-20, R-1).
-cible("V-1. ⛔ la seconde constante passe à `true` : la production démarrerait sans MFA-5 (MF-19)", ENV,
-      'export const ADMIN_MFA_STEPUP_AVAILABLE = false;', 'export const ADMIN_MFA_STEPUP_AVAILABLE = true;', {"env": T("V-1:env")})
+cible("V-1. ⛔ la seconde constante redevient `false` : la production refuserait de démarrer alors que MFA-5 existe (MF-19, réorientée au rang 79 : MFA-5 la lève)", ENV,
+      'export const ADMIN_MFA_STEPUP_AVAILABLE = true;', 'export const ADMIN_MFA_STEPUP_AVAILABLE = false;', {"env": T("V-1:env")})
 cible("V-2. ⛔ le refus de la production ne dépend plus de la seconde constante (MF-19)", ENV,
       'parsed.data.NODE_ENV === "production" && !(options.mfaStepupAvailable ?? ADMIN_MFA_STEPUP_AVAILABLE)', 'parsed.data.NODE_ENV === "production" && false', {"env": T("V-2:env")})
-cible("V-3. ⛔ une option absente retombe sur « admis » au lieu de la constante (MF-19 : un appelant qui ne la passe pas rouvre la production)", ENV,
-      'options.mfaStepupAvailable ?? ADMIN_MFA_STEPUP_AVAILABLE)) {', 'options.mfaStepupAvailable ?? true)) {', {"env": T("V-3:env")})
+cible("V-3. ⛔ une option absente retombe sur « fermé » au lieu de la constante (MF-19, réorientée au rang 79 : la constante vaut `true`, « admis » en serait la même valeur — mutation équivalente retirée)", ENV,
+      'options.mfaStepupAvailable ?? ADMIN_MFA_STEPUP_AVAILABLE)) {', 'options.mfaStepupAvailable ?? false)) {', {"env": T("V-3:env")})
 cible("V-4. ⛔ la première constante redevient `false` : le drapeau n'est plus admissible (MF-20)", ENV,
       'export const ADMIN_MFA_ENFORCEMENT_AVAILABLE = true;', 'export const ADMIN_MFA_ENFORCEMENT_AVAILABLE = false;', {"env": T("V-4:env")})
 cible("V-5. ⛔ le refus de la production ne nomme plus MFA-5", ENV,

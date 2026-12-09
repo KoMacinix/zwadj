@@ -191,7 +191,7 @@ describe("validateEnv (schéma Zod des variables d'environnement)", () => {
           return `refusé : ${(e as Error).message}`;
         }
       };
-      expect(verdict(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: false })).toMatch(/^refusé : .*MFA-5/s);
+      expect(verdict(prodEnv, { mfaEnforcementAvailable: true, mfaStepupAvailable: false })).toMatch(/^refusé : .*MFA-5.*D-7.*ADMIN_MFA_STEPUP_AVAILABLE|^refusé : .*ADMIN_MFA_STEPUP_AVAILABLE.*D-7/s);
       expect(verdict(prodEnv, { mfaEnforcementAvailable: false, mfaStepupAvailable: true })).toMatch(/^refusé : .*ADMIN_MFA_ENFORCED/s);
       // Rang 79 (D377) : l'option OMISE se lit sur la constante du module, désormais levée.
       expect(verdict(prodEnv, { mfaEnforcementAvailable: true })).toBe("démarre : production");
