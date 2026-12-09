@@ -92,7 +92,14 @@ export const ADMIN_TEXTS = {
           venueCount > 0 ? `, et ${venueCount === 1 ? "sa salle sera archivée" : `ses ${venueCount} salles seront archivées`}` : ""
         }. Rien ne permet de revenir en arrière.`,
       confirm: "Approuver la suppression",
-      cancel: "Annuler"
+      cancel: "Annuler",
+      /** Rang 79 (D377, MFA-5) — le libellé du bouton pendant l'attente de la réponse. */
+      confirming: "Approbation…",
+      /** Rang 79 (D377, MFA-5, S-492) — le champ du code, montré SEULEMENT quand le serveur l'a exigé. Un refus de code et une limite de débit emploient les textes de l'étape du code de la connexion (`mfa.verify.refused`, `mfa.rateLimited`). */
+      code: {
+        intro: "Cette action demande aussi votre code de vérification : saisissez le code à six chiffres affiché par votre application d'authentification, ou l'un de vos codes de secours.",
+        label: "Code de vérification"
+      }
     },
     approved: (email: string): string => `La suppression du compte ${email} est approuvée.`,
     rejected: (email: string): string => `La demande de ${email} est rejetée : le compte reste actif.`,

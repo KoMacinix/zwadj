@@ -1,10 +1,12 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, ParseUUIDPipe, Post, Query } from "@nestjs/common";
-import { ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiTags, ApiUnauthorizedResponse } from "@nestjs/swagger";
 import {
   UserRole,
+  deletionApproveSchema,
   deletionDecisionSchema,
   deletionRequestQuerySchema,
   type AdminDeletionRequestDTO,
+  type DeletionApproveInput,
   type DeletionDecisionInput,
   type DeletionRequestDTO,
   type DeletionRequestQueryInput
@@ -44,12 +46,14 @@ export class AccountAdminController {
   @ApiOkResponse({ description: "DeletionRequestDTO (APPROVED). L'e-mail de décision part après commit." })
   @ApiNotFoundResponse({ description: "DELETION_REQUEST_NOT_FOUND" })
   @ApiBadRequestResponse({ description: "DELETION_REQUEST_NOT_PENDING (déjà décidée ou annulée entre-temps)" })
+  @ApiUnauthorizedResponse({ description: "MFA_INVALID : MFA imposée et code absent, faux, rejoué, d'un autre compte, ou facteur en pause ou verrouillé — indistincts (rang 79, MFA-5)" })
   approve(
     @Param("id", new ParseUUIDPipe()) id: string,
     @CurrentUser() admin: AuthenticatedUser,
-    @Body(new ZodValidationPipe(deletionDecisionSchema)) body: DeletionDecisionInput
+    @Body(new ZodValidationPipe(deletionApproveSchema)) body: DeletionApproveInput
   ): Promise<DeletionRequestDTO> {
-    return this.deletion.approve(id, admin.userId, body.decisionNote);
+    // ⛔ Rang 79 (D377, MFA-5, S-5) — l'identifiant vérifié est celui de l'ADMIN du JETON, jamais celui du sujet de la demande.
+    return this.deletion.approve(id, admin.userId, body.decisionNote, body.mfaCode);
   }
 
   @Post(":id/reject")

@@ -191,3 +191,7 @@
   margin-block-start: 8px;
   align-self: flex-start;
 }
+/* Rang 79 (D377, MFA-5) — le champ du code dans la boîte d'approbation : propriétés logiques. */
+.admin-dialog-code {
+  margin-block: 12px;
+}

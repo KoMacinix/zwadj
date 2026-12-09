@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { dzPhoneSchema, emailSchema, passwordSchema } from "./auth";
+import { dzPhoneSchema, emailSchema, mfaVerifySchema, passwordSchema } from "./auth";
 import type { AccountDeletionStatus, UserRole } from "./enums";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -95,6 +95,14 @@ export const deletionDecisionSchema = z
   })
   .strict();
 export type DeletionDecisionInput = z.infer<typeof deletionDecisionSchema>;
+
+/**
+ * POST /admin/deletion-requests/:id/approve — Rang 79 (D377, MFA-5, consigne 1 b : « ce champ `mfaCode` au corps d'`approve`, et rien de plus »). Le code de la MFA de l'ADMIN : OBLIGATOIRE quand la MFA est imposée
+ * (le serveur le refuse en 401 `MFA_INVALID` s'il manque), IGNORÉ quand elle ne l'est pas. Facultatif dans le SCHÉMA : le serveur seul sait si le drapeau est levé. La borne est celle du schéma de la CONNEXION (`mfaVerifySchema`),
+ * importée, jamais recopiée (D55, D147). Le rejet garde `deletionDecisionSchema` : une clé `mfaCode` y reste refusée.
+ */
+export const deletionApproveSchema = deletionDecisionSchema.extend({ mfaCode: mfaVerifySchema.shape.code.optional() }).strict();
+export type DeletionApproveInput = z.infer<typeof deletionApproveSchema>;
 
 /** GET /admin/deletion-requests — filtre de statut, défaut PENDING (la file). */
 export const deletionRequestQuerySchema = z

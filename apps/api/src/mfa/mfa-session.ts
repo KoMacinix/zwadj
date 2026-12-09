@@ -113,3 +113,30 @@ export function refreshMfaVerdict(input: { enforced: boolean; role: string; mfaV
   if (input.mfaVerifiedAtMs < input.factor.at) return { ok: false };
   return { ok: true, claim: input.factor };
 }
+
+// ── Rang 79 (D377, MFA-5) — l'ÉTAPE SUPPLÉMENTAIRE avant l'approbation irréversible d'une suppression de compte ───────────────────────────────────────────────────────────
+// ⛔ AUCUNE ANONYMISATION SANS UN CODE VÉRIFIÉ DANS LA MÊME REQUÊTE (R-2). Drapeau FERMÉ : l'approbation est celle d'avant — aucun code demandé, AUCUN code lu (un code fourni est ignoré : ni réservation, ni compteur, ni ligne).
+// Drapeau LEVÉ : un code ABSENT est refusé SANS réservation (S-493 : un code absent n'est pas une tentative — sinon un porteur du seul mot de passe pauserait puis verrouillerait le facteur du vrai administrateur
+// en envois vides) et paie un calcul factice (MD-11) ; un code PRÉSENT passe par le vérificateur de la CONNEXION (la même réservation sous verrou, la même protection contre le rejeu, le même compteur de pause et de verrou).
+// `verified` dit si un code a été vérifié : c'est lui qui décide de la ligne `mfa.stepup`, écrite par l'appelant DANS la transaction d'approbation.
+
+/** Les ports de l'étape : le vérificateur de la connexion, et le calcul factice. */
+export interface MfaStepUpPorts {
+  /** Vérifie le code par le vérificateur de la CONNEXION ; rend la claim du facteur qui l'a vérifié. */
+  verifyCode(userId: string, code: string): Promise<{ ok: true; claim: MfaClaim } | { ok: false }>;
+  /** Paie un calcul FACTICE (MD-11) : sur le chemin d'un code absent, que le vérificateur ne voit pas. */
+  payDummyCost(code: string): void;
+}
+
+export type MfaStepUpOutcome = { ok: true; verified: boolean } | { ok: false };
+
+export async function decideStepUp(enforced: boolean, ports: MfaStepUpPorts, userId: string, code: string | undefined): Promise<MfaStepUpOutcome> {
+  if (!enforced) return { ok: true, verified: false };
+  if (code === undefined) {
+    ports.payDummyCost("");
+    return { ok: false };
+  }
+  const verdict = await ports.verifyCode(userId, code);
+  if (!verdict.ok) return { ok: false };
+  return { ok: true, verified: true };
+}

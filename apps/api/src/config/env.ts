@@ -16,8 +16,11 @@ export const ADMIN_MFA_ENFORCEMENT_AVAILABLE = true;
  * la MFA comprend aussi MFA-5 (un code frais juste avant l'approbation irréversible d'une suppression de compte, Q2 (a)+(c)) : passer la première à `true` permettrait à la production de démarrer
  * (S-418 n'exige que `ADMIN_MFA_ENFORCED=true`). Cette SECONDE constante garde la production FERMÉE : tant qu'elle vaut `false`, `validateEnv` REFUSE de démarrer en production (le message nomme MFA-5
  * et D-7). MFA-5 la passera à `true`, et rien d'autre. Elle n'est exigée qu'en PRODUCTION : le développement et le test restent libres de lever le drapeau.
+ * ⛔ Rang 79 (D377, MFA-5, R-5) — LEVÉE à `true` : `POST /admin/deletion-requests/:id/approve` exige `mfaCode` drapeau levé (vérifié par le MÊME vérificateur que la connexion) et l'écran d'approbation demande le code.
+ * La production PEUT donc démarrer avec `ADMIN_MFA_ENFORCED=true`. ⚠ Cela ne lève PAS « la MFA bloque tout déploiement » (D-7) dans les fichiers : elle n'est levée qu'à la condition des gestes de Ko (cadrage § 6.3).
+ * Les phrases ci-dessus disent ce qui était vrai AVANT ce lot.
  */
-export const ADMIN_MFA_STEPUP_AVAILABLE = false;
+export const ADMIN_MFA_STEPUP_AVAILABLE = true;
 
 // Schéma Zod des variables d'environnement — validées au démarrage :
 // l'API refuse de booter avec une config invalide (invariant : entrées validées).

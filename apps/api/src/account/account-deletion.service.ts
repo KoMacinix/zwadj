@@ -8,10 +8,13 @@ import {
   type DeletionRequestDTO,
   type DeletionRequestQueryInput
 } from "@zwadj/types";
+import { AdminMfaLoginService } from "../auth/admin-mfa-login.service";
+import { mfaInvalidException } from "../auth/mfa-invalid";
 import { TokenService } from "../auth/token.service";
 import { deletionDecisionEntry } from "../common/admin-audit";
 import { Prisma } from "../generated/prisma/client";
 import { eraseAdminMfa } from "../mfa/admin-mfa-store.prisma";
+import { mfaStepUpEntry } from "../mfa/mfa-audit";
 import { PrismaService } from "../prisma/prisma.service";
 import { AccountEmailsService } from "./account-emails.service";
 import { AccountService } from "./account.service";
@@ -52,7 +55,9 @@ export class AccountDeletionService {
     private readonly account: AccountService,
     private readonly tokens: TokenService,
     private readonly emails: AccountEmailsService,
-    private readonly logger: PinoLogger
+    private readonly logger: PinoLogger,
+    // Rang 79 (D377, MFA-5) — l'étape supplémentaire avant l'approbation : le MÊME service que la connexion (même drapeau, même vérificateur).
+    private readonly mfa: AdminMfaLoginService
   ) {
     this.logger.setContext("AccountDeletion");
   }
@@ -204,7 +209,13 @@ export class AccountDeletionService {
    * et deux approbations répondaient toutes deux 200. Le verrou de ligne que prend cette première écriture tient jusqu'au commit : une annulation ou une
    * autre décision qui arrive pendant l'exécution attend, puis trouve la demande décidée.
    */
-  async approve(requestId: string, adminId: string, decisionNote: string | undefined): Promise<DeletionRequestDTO> {
+  async approve(requestId: string, adminId: string, decisionNote: string | undefined, mfaCode?: string): Promise<DeletionRequestDTO> {
+    // ⛔ Rang 79 (D377, MFA-5, R-2) — AUCUNE ANONYMISATION SANS UN CODE VÉRIFIÉ DANS LA MÊME REQUÊTE : la vérification PRÉCÈDE la transaction, qui ne s'ouvre que sur un verdict favorable. Drapeau fermé, rien n'est demandé
+    // (l'approbation est celle d'avant). Un refus est le 401 `MFA_INVALID` de la connexion, sans autre cause (S-496) et n'écrit RIEN. ⚠ Le code est donc consommé AVANT que le statut de la demande soit jugé (S-494) : une demande
+    // déjà décidée refuse en 400 après avoir brûlé le code — le statut ne se lit pas ici, ce serait un contrôle d'avant transaction (D117) ; la conséquence est écrite et mesurée (S5-9).
+    const stepUp = await this.mfa.stepUp(adminId, mfaCode);
+    if (!stepUp.ok) throw mfaInvalidException();
+
     const now = new Date();
 
     const { row, archivedCount, recipient, userId } = await this.prisma.$transaction(async (tx) => {
@@ -304,6 +315,9 @@ export class AccountDeletionService {
 
       // 6. ADM-1 (D349, R-5, D-8) — la ligne de journal, DANS la même transaction : le nombre de salles archivées, JAMAIS l'adresse, la note ni l'identifiant du compte (elle a été anonymisée plus haut).
       await tx.auditLog.create({ data: deletionDecisionEntry({ userId: adminId, role: UserRole.ADMIN }, pending.id, "APPROVED", archived.length) });
+
+      // 7. Rang 79 (D377, MFA-5, S-495) — la preuve du second facteur, DANS la même transaction (une approbation sans sa trace, ou une trace sans approbation, est MD-16), seulement si un code a été VÉRIFIÉ : jamais le code, jamais son haché.
+      if (stepUp.verified) await tx.auditLog.create({ data: mfaStepUpEntry(adminId, pending.id) });
 
       return { row: updated, archivedCount: archived.length, recipient, userId: pending.userId };
     });

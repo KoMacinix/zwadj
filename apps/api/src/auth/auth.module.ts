@@ -72,6 +72,7 @@ import { TokenService } from "./token.service";
   // AuthService exporté (A10) : AccountModule répond aux mutations de profil
   // avec un AuthUserDTO relu par me(), pour que le front n'ait qu'UN format de
   // session à connaître (D12) plutôt qu'un DTO de profil parallèle.
-  exports: [AuthService, PasswordService, TokenService, JwtModule, ADMIN_ACCOUNT_READER, ADMIN_MFA_ENFORCEMENT]
+  // Rang 79 (D377, MFA-5) : `AdminMfaLoginService` est exporté — `AccountDeletionService` lui demande l'étape supplémentaire de l'approbation (aucun fournisseur neuf : la même instance que la connexion).
+  exports: [AuthService, PasswordService, TokenService, JwtModule, ADMIN_ACCOUNT_READER, ADMIN_MFA_ENFORCEMENT, AdminMfaLoginService]
 })
 export class AuthModule {}

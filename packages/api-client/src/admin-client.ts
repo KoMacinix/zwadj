@@ -27,7 +27,8 @@ export interface AdminClient {
   rejectVenue(venueId: string, reason: string): Promise<VenueRejectResultDTO>;
   /** La file des demandes de suppression de compte ; sans statut, le serveur rend les PENDING. */
   listDeletionRequests(status?: "PENDING" | "APPROVED" | "REJECTED" | "CANCELLED"): Promise<AdminDeletionRequestDTO[]>;
-  approveDeletion(requestId: string, decisionNote?: string): Promise<DeletionRequestDTO>;
+  /** Rang 79 (D377, MFA-5) : `mfaCode` — le code de la MFA de l'ADMIN, OBLIGATOIRE quand la MFA est imposée ; sans lui le corps est celui d'avant. Le REJET ne porte jamais de code. */
+  approveDeletion(requestId: string, decisionNote?: string, mfaCode?: string): Promise<DeletionRequestDTO>;
   rejectDeletion(requestId: string, decisionNote?: string): Promise<DeletionRequestDTO>;
 }
 
@@ -50,10 +51,10 @@ export function createAdminClient(request: AuthedRequest): AdminClient {
       request<VenueRejectResultDTO>(`/admin/venues/${encodeURIComponent(venueId)}/reject`, { method: "POST", body: { reason } }),
     listDeletionRequests: (status) =>
       request<AdminDeletionRequestDTO[]>(`/admin/deletion-requests?${status === undefined ? "" : new URLSearchParams({ status }).toString()}`),
-    approveDeletion: (requestId, decisionNote) =>
+    approveDeletion: (requestId, decisionNote, mfaCode) =>
       request<DeletionRequestDTO>(`/admin/deletion-requests/${encodeURIComponent(requestId)}/approve`, {
         method: "POST",
-        body: decisionNote === undefined ? {} : { decisionNote }
+        body: { ...(decisionNote === undefined ? {} : { decisionNote }), ...(mfaCode === undefined ? {} : { mfaCode }) }
       }),
     rejectDeletion: (requestId, decisionNote) =>
       request<DeletionRequestDTO>(`/admin/deletion-requests/${encodeURIComponent(requestId)}/reject`, {

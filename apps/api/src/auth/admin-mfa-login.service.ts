@@ -8,7 +8,7 @@ import type { MfaChallengeResponse } from "@zwadj/types";
 import type { AdminMfaChallengeStore } from "../mfa/admin-mfa-challenges.prisma";
 import { confirmMfaEnrollment, startMfaEnrollment, type AdminMfaEnrollmentStore } from "../mfa/mfa-enroll";
 import { MFA_LIMITS } from "../mfa/mfa-attempts";
-import { challengePurpose, loginNeedsMfa, payMfaDummyCost, refreshMfaVerdict, verifyCodeWithClaim, verifyMfaChallenge, type MfaVerifyOutcome, type RefreshMfaVerdict } from "../mfa/mfa-session";
+import { challengePurpose, decideStepUp, loginNeedsMfa, payMfaDummyCost, refreshMfaVerdict, verifyCodeWithClaim, verifyMfaChallenge, type MfaStepUpOutcome, type MfaVerifyOutcome, type RefreshMfaVerdict } from "../mfa/mfa-session";
 import type { AdminMfaStore } from "../mfa/mfa-store.types";
 import type { MfaKeys } from "../mfa/mfa-vault";
 import { TokenService } from "./token.service";
@@ -95,6 +95,15 @@ export class AdminMfaLoginService {
       code,
       session
     );
+  }
+
+  /**
+   * Rang 79 (D377, MFA-5) — l'ÉTAPE SUPPLÉMENTAIRE avant l'approbation irréversible d'une suppression de compte : drapeau fermé, rien n'est demandé ; drapeau levé, un code absent est refusé sans réservation
+   * et un code présent est vérifié par le MÊME chemin que la connexion (`verifyCodeWithClaim` : la même réservation sous verrou, le même rejeu, le même compteur de pause et de verrou). `userId` est celui de l'ADMIN du jeton.
+   */
+  stepUp(userId: string, code: string | undefined): Promise<MfaStepUpOutcome> {
+    const payDummyCost = (saisie: string): void => payMfaDummyCost(this.keys, saisie);
+    return decideStepUp(this.enforced, { verifyCode: (id, saisie) => verifyCodeWithClaim(this.store, this.keys, id, saisie, payDummyCost), payDummyCost }, userId, code);
   }
 
   /** Le verdict du renouvellement (MD-6) : le facteur n'est lu que pour un ADMIN, drapeau levé. */

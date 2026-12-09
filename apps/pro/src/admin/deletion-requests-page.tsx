@@ -6,12 +6,16 @@
 // une panne est « le résultat est inconnu », la liste est relue pour dire la vérité ; une panne de lecture n'est pas « aucune demande ».
 // ⛔ Doctrine des bornes (D55) : le schéma accepte une note de décision facultative ; cet écran EXIGE un motif pour REJETER — restriction délibérée et écrite : l'utilisateur dont le compte reste actif reçoit
 // ce motif par e-mail et doit savoir pourquoi. La borne haute est celle du schéma partagé, pas une valeur recopiée.
-import { useCallback, useEffect, useId, useState } from "react";
-import { ConfirmDialog } from "@zwadj/ui";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { deletionDecisionSchema, type AdminDeletionRequestDTO } from "@zwadj/types";
 import { useAdminClient } from "./admin-client-context";
 import { ADMIN_TEXTS, classifyAdminError, validationText, type AdminProblem } from "./admin-texts";
 import { formatAdminDate } from "./admin-format";
+import { ApproveDeletionDialog } from "./approve-deletion-dialog";
+import { classifyStepUpError, type StepUpFailure } from "./stepup-errors";
+
+/** Rang 79 (D377, MFA-5) : l'état de la boîte avant que le serveur ait dit quoi que ce soit du code. */
+const PAS_DE_CODE: { requested: boolean; failure: StepUpFailure | null } = { requested: false, failure: null };
 
 type Load = { kind: "loading" } | { kind: "error"; rights: boolean } | { kind: "ready"; rows: AdminDeletionRequestDTO[] };
 
@@ -27,6 +31,10 @@ export function DeletionRequestsPage() {
   const [notice, setNotice] = useState<string | null>(null);
   const [problem, setProblem] = useState<AdminProblem | null>(null);
   const [confirming, setConfirming] = useState<AdminDeletionRequestDTO | null>(null);
+  // Rang 79 (D377, MFA-5, S-492) — ce que le SERVEUR a dit du code : exigé (le champ paraît), et le dernier échec du code. Remis à zéro à chaque ouverture et à chaque fermeture de la boîte.
+  const [stepUp, setStepUp] = useState<{ requested: boolean; failure: StepUpFailure | null }>(PAS_DE_CODE);
+  // Le VOL UNIQUE d'une approbation : une RÉFÉRENCE lue avant tout appel (un état lu dans la fermeture est périmé entre deux clics du même tour).
+  const enVol = useRef(false);
   const [rejecting, setRejecting] = useState<string | null>(null);
 
   const read = useCallback(
@@ -60,19 +68,40 @@ export function DeletionRequestsPage() {
     if (p.kind !== "rights") await read(false);
   };
 
-  const approve = async (row: AdminDeletionRequestDTO): Promise<void> => {
-    if (busyId !== null) return;
+  const closeApproveDialog = () => {
     setConfirming(null);
+    setStepUp(PAS_DE_CODE);
+  };
+
+  /**
+   * Approuver. ⛔ Rang 79 (D377, MFA-5) : la boîte reste OUVERTE pendant l'attente et sur un refus de CODE (R-4) ; « fait » ne s'affiche qu'à la RÉPONSE (D350). Un refus de code (401 `MFA_INVALID`) ou une limite de débit
+   * (429) se lit DANS la boîte ; tout autre échec (la demande n'est plus en attente, les droits, une panne) la ferme et suit le chemin de D350 (`fail` : refus lisible ou issue inconnue, la liste est relue).
+   * `code` est `undefined` au premier envoi : le client ne connaît pas le drapeau, le serveur dit s'il exige un code.
+   */
+  const approve = async (row: AdminDeletionRequestDTO, code: string | undefined): Promise<void> => {
+    if (enVol.current) return;
+    enVol.current = true;
     setBusyId(row.id);
     setProblem(null);
     setNotice(null);
     try {
-      await admin.approveDeletion(row.id);
+      await admin.approveDeletion(row.id, undefined, code);
+      closeApproveDialog();
       removeLocally(row.id);
       setNotice(ADMIN_TEXTS.deletions.approved(row.userEmail));
     } catch (err) {
-      await fail(err);
+      const echecDuCode = classifyStepUpError(err);
+      if (echecDuCode === "refused") {
+        // Un code ABSENT refusé n'est le refus d'aucun code : le champ paraît, sans message d'échec.
+        setStepUp({ requested: true, failure: code === undefined ? null : "refused" });
+      } else if (echecDuCode === "rate-limited") {
+        setStepUp((s) => ({ requested: s.requested, failure: "rate-limited" }));
+      } else {
+        closeApproveDialog();
+        await fail(err);
+      }
     } finally {
+      enVol.current = false;
       setBusyId(null);
     }
   };
@@ -132,7 +161,10 @@ export function DeletionRequestsPage() {
               busy={busyId === row.id}
               disabled={busyId !== null}
               rejecting={rejecting === row.id}
-              onApprove={() => setConfirming(row)}
+              onApprove={() => {
+                setStepUp(PAS_DE_CODE);
+                setConfirming(row);
+              }}
               onStartReject={() => setRejecting(row.id)}
               onCancelReject={() => setRejecting(null)}
               onReject={(note) => void reject(row, note)}
@@ -141,17 +173,16 @@ export function DeletionRequestsPage() {
         </ul>
       ) : null}
 
-      <ConfirmDialog
+      <ApproveDeletionDialog
         open={confirming !== null}
-        title={ADMIN_TEXTS.deletions.approveDialog.title}
-        description={ADMIN_TEXTS.deletions.approveDialog.description(confirming?.venueCount ?? 0)}
-        confirmLabel={ADMIN_TEXTS.deletions.approveDialog.confirm}
-        cancelLabel={ADMIN_TEXTS.deletions.approveDialog.cancel}
-        destructive
-        onConfirm={() => {
-          if (confirming !== null) void approve(confirming);
+        venueCount={confirming?.venueCount ?? 0}
+        codeRequested={stepUp.requested}
+        failure={stepUp.failure}
+        submitting={confirming !== null && busyId === confirming.id}
+        onConfirm={(code) => {
+          if (confirming !== null) void approve(confirming, code);
         }}
-        onCancel={() => setConfirming(null)}
+        onCancel={closeApproveDialog}
       />
     </section>
   );

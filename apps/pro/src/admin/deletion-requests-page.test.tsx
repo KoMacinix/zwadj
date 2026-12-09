@@ -230,7 +230,6 @@ describe("rejeter — un motif, qui part à l'utilisateur", () => {
 // Le faux serveur est HONNÊTE (D331) : le refus n'existe qu'à la RÉPONSE, jamais avant. Drapeau fermé (aucune option `stepUp`), l'approbation est celle d'avant et la boîte ne montre jamais de champ.
 describe("MFA-5 — le code avant l'approbation irréversible", () => {
   const CODE = "123456";
-  const refusDeCode = () => new ApiError(401, "MFA_INVALID", "auth.errors.mfaInvalid");
 
   async function ouvrir(server: AdminServerDouble, email = "pro@exemple.dz"): Promise<HTMLElement> {
     renderPage(server);

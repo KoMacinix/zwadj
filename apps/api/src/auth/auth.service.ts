@@ -34,6 +34,7 @@ import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import type { MfaClaim } from "./admin-access";
 import { AdminMfaLoginService } from "./admin-mfa-login.service";
+import { mfaInvalidException } from "./mfa-invalid";
 import { AUTH } from "./auth.constants";
 import { AuthEmailsService } from "./auth-emails.service";
 import type { AccessTokenPayload } from "./auth.types";
@@ -381,10 +382,8 @@ export class AuthService {
 
   /** 401 unique de la vérification du second facteur — corps identique pour toutes les causes (MD-11). */
   private mfaInvalid(): UnauthorizedException {
-    return new UnauthorizedException({
-      code: AuthErrorCode.MFA_INVALID,
-      message: "auth.errors.mfaInvalid"
-    });
+    // Rang 79 (D377, S-496) — UNE formule : l'approbation d'une suppression de compte rend le MÊME corps, à l'octet.
+    return mfaInvalidException();
   }
 
   /** Émission de session (login + Google, Lot 8) : access JWT (D4 — claims

@@ -102,13 +102,17 @@ describe("la saisie du code — la règle est celle de l'étape du code de MFA-4
   });
 
   it("un code à six chiffres part TEL QUEL ; les chiffres arabo-indiens sont CONVERTIS ; un code de secours aussi (le serveur distingue)", () => {
-    const { onConfirm } = rendre({ codeRequested: true });
-    fireEvent.change(champ()!, { target: { value: "123456" } });
-    confirmer();
-    fireEvent.change(champ()!, { target: { value: "١٢٣٤٥٦" } });
-    confirmer();
-    fireEvent.change(champ()!, { target: { value: "AAAAA-BBBBB" } });
-    confirmer();
+    const { onConfirm, rerender, props } = rendre({ codeRequested: true });
+    // Chaque envoi est SUIVI de son attente (le parent passe `submitting`, puis le relâche sur un refus) : sans elle le vol unique n'en laisserait partir qu'un seul.
+    const envoyerPuisAttendre = (saisie: string) => {
+      fireEvent.change(champ()!, { target: { value: saisie } });
+      confirmer();
+      rerender(<ApproveDeletionDialog {...props} submitting />);
+      rerender(<ApproveDeletionDialog {...props} submitting={false} />);
+    };
+    envoyerPuisAttendre("123456");
+    envoyerPuisAttendre("١٢٣٤٥٦");
+    envoyerPuisAttendre("AAAAA-BBBBB");
     expect(onConfirm.mock.calls.map((a) => a[0])).toEqual(["123456", "123456", "AAAAA-BBBBB"]);
   });
 });
