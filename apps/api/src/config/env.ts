@@ -7,8 +7,17 @@ import { deriveMfaKeys, parseMfaMasterKey, type MfaKeys } from "../mfa/mfa-vault
  * l'imposition passera cette constante à `true`, et rien d'autre ne l'allume.
  * ⛔ Rang 76 (D374, R-1, décision du relecteur déléguée par Ko) — MFA-2 code l'imposition côté serveur, mais la constante RESTE `false` jusqu'à MFA-4 (les écrans) : levé sans l'écran du code,
  * le drapeau fermerait `/admin` à tout administrateur (« la porte s'ouvre en dernier », S-424). Seuls les tests le lèvent, par l'option de `createTestApp`, jamais par l'environnement.
+ * ⛔ Rang 78 (D376, MFA-4) — LEVÉE à `true` : les écrans du code et de l'inscription existent dans l'application Pro. Le drapeau `ADMIN_MFA_ENFORCED` se lève désormais par l'environnement (défaut : fermé) ;
+ * la production, elle, reste fermée par `ADMIN_MFA_STEPUP_AVAILABLE` (ci-dessous). Les phrases ci-dessus disent ce qui était vrai AVANT ce lot.
  */
-export const ADMIN_MFA_ENFORCEMENT_AVAILABLE = false;
+export const ADMIN_MFA_ENFORCEMENT_AVAILABLE = true;
+/**
+ * ⛔ Rang 78 (D376, MFA-4, R-1, décision du relecteur déléguée par Ko) — MFA-4 a levé la constante ci-dessus (les écrans du code et de l'inscription existent : « la porte s'ouvre en dernier », S-424), MAIS
+ * la MFA comprend aussi MFA-5 (un code frais juste avant l'approbation irréversible d'une suppression de compte, Q2 (a)+(c)) : passer la première à `true` permettrait à la production de démarrer
+ * (S-418 n'exige que `ADMIN_MFA_ENFORCED=true`). Cette SECONDE constante garde la production FERMÉE : tant qu'elle vaut `false`, `validateEnv` REFUSE de démarrer en production (le message nomme MFA-5
+ * et D-7). MFA-5 la passera à `true`, et rien d'autre. Elle n'est exigée qu'en PRODUCTION : le développement et le test restent libres de lever le drapeau.
+ */
+export const ADMIN_MFA_STEPUP_AVAILABLE = false;
 
 // Schéma Zod des variables d'environnement — validées au démarrage :
 // l'API refuse de booter avec une config invalide (invariant : entrées validées).
@@ -211,7 +220,10 @@ export function readMfaKeys(config: { getOrThrow<T>(name: string): T }): MfaKeys
   return deriveMfaKeys(parseMfaMasterKey(config.getOrThrow<string>("MFA_ENCRYPTION_KEY")));
 }
 
-export function validateEnv(config: Record<string, unknown>, options: { mfaEnforcementAvailable: boolean } = { mfaEnforcementAvailable: ADMIN_MFA_ENFORCEMENT_AVAILABLE }): Env {
+export function validateEnv(
+  config: Record<string, unknown>,
+  options: { mfaEnforcementAvailable: boolean; mfaStepupAvailable?: boolean } = { mfaEnforcementAvailable: ADMIN_MFA_ENFORCEMENT_AVAILABLE, mfaStepupAvailable: ADMIN_MFA_STEPUP_AVAILABLE }
+): Env {
   if (config.NODE_ENV === "production") {
     const missing = PROD_REQUIRED_EXPLICIT.filter((key) => {
       const value = config[key];
@@ -232,11 +244,16 @@ export function validateEnv(config: Record<string, unknown>, options: { mfaEnfor
   }
   // Rang 74 (D372, LA-3) — un drapeau qui dirait « imposée » d'une MFA qui ne l'est pas est refusé, partout.
   if (parsed.data.ADMIN_MFA_ENFORCED && !options.mfaEnforcementAvailable) {
-    throw new Error("ADMIN_MFA_ENFORCED vaut true, mais la MFA ADMIN n'est pas encore utilisable (aucun écran du code avant MFA-4, R-1 de D374) : la MFA bloque tout déploiement (D-7).");
+    throw new Error("ADMIN_MFA_ENFORCED vaut true, mais la MFA ADMIN n'est pas utilisable (ADMIN_MFA_ENFORCEMENT_AVAILABLE vaut false : aucun écran du code, R-1 de D374) : la MFA bloque tout déploiement (D-7).");
   }
   // Rang 74 (D372, S-418) — la production EXIGE la MFA ADMIN imposée.
   if (parsed.data.NODE_ENV === "production" && !parsed.data.ADMIN_MFA_ENFORCED) {
     throw new Error("ADMIN_MFA_ENFORCED doit valoir true en production (S-418) : la MFA des comptes ADMIN est exigée.");
+  }
+  // Rang 78 (D376, R-1) — la production reste FERMÉE tant que MFA-5 (le code avant l'approbation irréversible) n'existe pas : la seconde constante, `false`, la refuse, même drapeau levé et tout fourni.
+  // L'option absente retombe sur la CONSTANTE (jamais sur « admis ») : un appelant qui ne la passe pas ne rouvre rien.
+  if (parsed.data.NODE_ENV === "production" && !(options.mfaStepupAvailable ?? ADMIN_MFA_STEPUP_AVAILABLE)) {
+    throw new Error("La production ne démarre pas : MFA-5 (le code de la MFA demandé juste avant l'approbation d'une suppression de compte) n'existe pas encore — ADMIN_MFA_STEPUP_AVAILABLE vaut false. La MFA bloque tout déploiement (D-7).");
   }
   return parsed.data;
 }

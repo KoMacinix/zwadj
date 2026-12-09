@@ -101,6 +101,51 @@ export const ADMIN_TEXTS = {
     confirmReject: "Confirmer le rejet",
     cancelReject: "Annuler"
   },
+  /**
+   * Rang 78 (D376, MFA-4, S-421, S-483) — l'étape MFA d'un administrateur, rendue PAR la page de connexion (aucune route neuve), en FRANÇAIS SEUL : ce bloc est lu par les composants de `admin/mfa/` et par eux seuls.
+   * ⛔ Chaque feuille est une CHAÎNE : aucun texte n'interpole une saisie, un jeton ou un secret (MF-15). ⛔ Trois textes DIFFÉRENTS pour un refus, une limite de débit et une panne (D217). ⛔ La phrase des 30 secondes
+   * (S-467) est celle du refus d'un code et celle de l'écran des codes de secours : un code ne sert pas deux fois, et celui qui vient de confirmer l'inscription est déjà employé.
+   * ⚠ Les trois clés `auth.validation.mfaCode*` / `auth.errors.mfaInvalid` du serveur n'ont pas de catalogue (S-459) : cet écran en affiche le sens ici (`fieldRequired`, `fieldInvalid`, `…refused`), en français.
+   */
+  mfa: {
+    regionLabel: "Vérification en deux étapes",
+    backToLogin: "Revenir à la connexion",
+    fieldRequired: "Saisissez le code.",
+    fieldInvalid: "Ce code est trop long pour être un code valide.",
+    rateLimited: "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
+    unavailable: "La vérification est momentanément indisponible. Réessayez dans un instant.",
+    verify: {
+      title: "Vérification en deux étapes",
+      intro: "Saisissez le code à six chiffres affiché par votre application d'authentification, ou l'un de vos codes de secours.",
+      codeLabel: "Code",
+      submit: "Vérifier",
+      submitting: "Vérification…",
+      refused: "Code refusé. Si vous venez d'utiliser ce code, attendez le code suivant (30 secondes au plus), puis réessayez."
+    },
+    enroll: {
+      codeTitle: "Activer la vérification en deux étapes",
+      codeIntro: "Saisissez le code d'inscription qui vous a été remis lors de votre promotion. L'inscription entière doit se faire dans les 5 minutes qui suivent votre connexion.",
+      codeLabel: "Code d'inscription",
+      codeSubmit: "Continuer",
+      codeSubmitting: "Vérification…",
+      codeRefused: "Code d'inscription refusé. Vérifiez-le, ou reconnectez-vous si plus de 5 minutes se sont écoulées.",
+      secretTitle: "Ajouter Zwadj à votre application d'authentification",
+      secretIntro: "Dans votre application d'authentification, ajoutez un compte en saisissant la clé ci-dessous, ou le lien si votre application l'accepte. Cette clé ne sera plus jamais affichée.",
+      keyLabel: "Clé de configuration",
+      linkLabel: "Lien de configuration",
+      firstCodeIntro: "Saisissez ensuite le code à six chiffres que l'application affiche pour Zwadj.",
+      firstCodeLabel: "Premier code",
+      confirmSubmit: "Confirmer",
+      confirmSubmitting: "Confirmation…",
+      firstCodeRefused: "Code refusé. Vérifiez la clé saisie dans l'application et l'heure de votre téléphone, puis saisissez le code suivant."
+    },
+    codes: {
+      title: "Vos codes de secours",
+      notice: "Notez ces dix codes et gardez-les en lieu sûr. Chacun ne sert qu'une fois, remplace le code de l'application si vous n'y avez plus accès, et ne sera plus jamais affiché.",
+      nextCodeNote: "Pour vous reconnecter après cette inscription, attendez le code suivant de votre application (30 secondes au plus).",
+      acknowledge: "Je les ai notés"
+    }
+  },
   errors: {
     refusedPrefix: "Refusé :",
     refusedGeneric: "L'action a été refusée par le serveur.",

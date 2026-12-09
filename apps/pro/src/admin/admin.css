@@ -133,3 +133,61 @@
 .admin-rates dd {
   margin: 0;
 }
+
+/* Rang 78 (D376, MFA-4) — l'étape MFA d'un administrateur, rendue PAR la page de connexion. Propriétés LOGIQUES seulement, tokens partagés seulement (aucune couleur en dur). L'étape est en français et de gauche à
+   droite (`lang="fr"` `dir="ltr"` posés sur le conteneur) même quand la page autour est arabe. Les valeurs à noter (clé, lien, codes de secours) passent à la ligne au lieu d'élargir la page (360 px). */
+.mfa-step {
+  inline-size: 100%;
+}
+.mfa-step h1 {
+  margin-block-start: 0;
+}
+.mfa-secret {
+  margin-block: 12px 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+.mfa-secret-label {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.mfa-secret-value {
+  margin-block: 4px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.mfa-secret-link {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.mfa-codes-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin-block: 16px;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.mfa-codes-list li {
+  padding-block: 6px;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-2);
+  overflow-wrap: anywhere;
+}
+.mfa-back {
+  margin-block-start: 8px;
+  align-self: flex-start;
+}

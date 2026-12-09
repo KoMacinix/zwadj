@@ -2,7 +2,7 @@
 // URL Vite — la logique (mutex single-flight, rejeu unique) vit dans le paquet.
 import { createAuthClient as createSharedAuthClient } from "@zwadj/api-client";
 
-export { ApiError, NetworkError, type ApiIssue, type AuthClient } from "@zwadj/api-client";
+export { ApiError, NetworkError, type AdminMfaAuthClient, type ApiIssue, type AuthClient } from "@zwadj/api-client";
 
 /** Base de l'API, source UNIQUE : le client HTTP et les URL de médias en
  *  dépendent tous les deux (cf. `media-url.ts`). */

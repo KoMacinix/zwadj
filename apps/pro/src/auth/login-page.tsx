@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
-import { loginSchema } from "@zwadj/types";
+import { loginSchema, type MfaChallengeResponse } from "@zwadj/types";
 import { ApiError } from "../lib/auth-client";
-import { validate, type FieldErrors } from "@zwadj/api-client";
+import { isMfaChallenge, validate, type FieldErrors } from "@zwadj/api-client";
+import { MfaFlow } from "../admin/mfa/mfa-flow";
 import { useAuth } from "./auth-context";
 import { Field, FormError, PasswordField, ProAuthShell, useApiErrorMessage, useValidationMessage } from "./auth-ui";
 import { ADMIN_PATH, DASHBOARD_PATH, FORGOT_PASSWORD_PATH, REGISTER_PATH } from "../routes";
 
 export function LoginPage() {
   const { t } = useTranslation();
-  const { login, api } = useAuth();
+  const { beginLogin, api } = useAuth();
   const navigate = useNavigate();
   const apiErrorMessage = useApiErrorMessage();
   const tval = useValidationMessage();
@@ -24,6 +25,11 @@ export function LoginPage() {
   const [notVerified, setNotVerified] = useState(false);
   const [resent, setResent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  // Rang 78 (D376, MFA-4, S-481) — le DÉFI d'un administrateur : l'état LOCAL de cette page, jamais l'adresse, `history.state`, un stockage ni le contexte. La page ne fait que ROUTER : un défi ouvre l'étape MFA, une session passe comme avant.
+  const [challenge, setChallenge] = useState<MfaChallengeResponse | null>(null);
+
+  // ADM-2 (D350, D-1) : la destination suit le RÔLE — un ADMIN arrive sous `/admin`, tout autre compte au tableau de bord (la garde de rôle, D23, prend le relais si CLIENT).
+  const destination = (role: string) => (role === "ADMIN" ? ADMIN_PATH : DASHBOARD_PATH);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,9 +43,14 @@ export function LoginPage() {
     setFieldErrors({});
     setSubmitting(true);
     try {
-      const user = await login(checked.data);
-      // ADM-2 (D350, D-1) : la destination suit le RÔLE — un ADMIN arrive sous `/admin`, tout autre compte au tableau de bord (la garde de rôle, D23, prend le relais si CLIENT).
-      void navigate(user.role === "ADMIN" ? ADMIN_PATH : DASHBOARD_PATH);
+      const outcome = await beginLogin(checked.data);
+      if (isMfaChallenge(outcome)) {
+        // Le mot de passe n'est plus tenu : le formulaire disparaît, l'étape MFA prend la place.
+        setPassword("");
+        setChallenge(outcome);
+        return;
+      }
+      void navigate(destination(outcome.user.role));
     } catch (err) {
       if (err instanceof ApiError && err.code === "EMAIL_NOT_VERIFIED") {
         setNotVerified(true);
@@ -61,6 +72,14 @@ export function LoginPage() {
     await api.resendVerification(checked.data.email).catch(() => undefined);
     setResent(true); // réponse constante côté API : l'UI l'est aussi
   };
+
+  if (challenge !== null) {
+    return (
+      <ProAuthShell title={t("auth.ui.shell.loginTitle")} subtitle={t("auth.ui.pro.loginSubtitle")}>
+        <MfaFlow challenge={challenge} onBack={() => setChallenge(null)} onAuthenticated={(user) => void navigate(destination(user.role))} />
+      </ProAuthShell>
+    );
+  }
 
   return (
     <ProAuthShell title={t("auth.ui.shell.loginTitle")} subtitle={t("auth.ui.pro.loginSubtitle")} tabs active="login" bullets>
