@@ -1,0 +1,60 @@
+calibration du lecteur (dix bras, en mémoire) :
+  ✓ bras « assertion » : [('a.test.ts > b > c', 'AssertionError')]
+  ✓ bras « collecte » : [('a.test.ts [ a.test.ts ]', 'collecte (fichier tombé)')]
+  ✓ bras « enoent » : [('a.test.ts > b', 'erreur de fichier (ENOENT)')]
+  ✓ bras « web-first » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first motif » : [('[chromium] › a.ts:1:1 › t', 'web-first expiré (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « web-first sans reçu » : [('[chromium] › a.ts:1:1 › t', 'autre : Error: Timed out 7000ms waiting for expect(locator).toHaveCl')]
+  ✓ bras « expect non web-first » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect avec message » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « expect en diff » : [('[chromium] › a.ts:1:1 › t', 'assertion expect( (attendu et reçu lus : morsure, D323)')]
+  ✓ bras « délai » : [('[chromium] › a.ts:1:1 › t', 'délai du TEST (jamais une morsure)')]
+  ✓ bras « sans échec » : [] (attendu [])
+
+<hors dépôt>/avant-api.txt — 121 lignes parcourues, 3 échec(s) lu(s)
+  résumé de l'outil : Test Files  1 failed (1)
+  résumé de l'outil : Tests  3 failed | 38 passed (41)
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > ADMIN_MFA_ENFORCED (le drapeau qui imposera la MFA ADMIN — FERMÉ en MFA-1) > ⛔ Rang 78 (
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 
+  [AssertionError] src/config/env.spec.ts > validateEnv (schéma Zod des variables d'environnement) > NODE_ENV=production : CINQ variables exigées explicitement (E3a en ajoute une) > ⛔ Rang 
+  ventilation : {'AssertionError': 3}
+
+<hors dépôt>/avant-pro.txt — 2447 lignes parcourues, 35 échec(s) lu(s)
+  résumé de l'outil : Test Files  10 failed (10)
+  résumé de l'outil : Tests  29 failed | 30 passed (59)
+  [collecte (fichier tombé)] src/admin/mfa/mfa-backup-codes-screen.test.tsx [ src/admin/mfa/mfa-backup-codes-screen.test.tsx ]
+  [collecte (fichier tombé)] src/admin/mfa/mfa-enroll-screens.test.tsx [ src/admin/mfa/mfa-enroll-screens.test.tsx ]
+  [collecte (fichier tombé)] src/admin/mfa/mfa-errors.test.ts [ src/admin/mfa/mfa-errors.test.ts ]
+  [collecte (fichier tombé)] src/admin/mfa/mfa-flow.test.tsx [ src/admin/mfa/mfa-flow.test.tsx ]
+  [collecte (fichier tombé)] src/admin/mfa/mfa-input.test.ts [ src/admin/mfa/mfa-input.test.ts ]
+  [collecte (fichier tombé)] src/admin/mfa/mfa-verify-screen.test.tsx [ src/admin/mfa/mfa-verify-screen.test.tsx ]
+  [AssertionError] src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > le bloc existe et porte plusieurs feuilles (D290 : zéro sur zéro n'est pas une mesure)
+  [AssertionError] src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > MF-15 — chaque feuille est une CHAÎNE non vide : aucune fonction, donc aucun texte qui interpole la saisi
+  [autre : TypeError: Cannot read properties of undefined (reading 'inc] src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > aucune feuille n'est une CLÉ de catalogue (`auth.validation.…`, `auth.errors.…`) : l'étape est en françai
+  [autre : TypeError: Cannot read properties of undefined (reading 'ver] src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > MF-13 (S-467) — le refus d'un code dit d'attendre le code SUIVANT et donne les 30 secondes ; l'écran des 
+  [autre : TypeError: Cannot read properties of undefined (reading 'ver] src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > D217 — un refus, une limite de débit et une panne ont TROIS textes différents, et le refus d'inscription 
+  [autre : TypeError: ctx(...).beginLogin is not a function] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > beginLogin rend la réponse BRUTE : sur un DÉFI, rien n'est adopté (anon
+  [autre : TypeError: ctx(...).beginLogin is not a function] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > beginLogin sur une SESSION l'adopte comme `login` : connecté, et la rép
+  [autre : TypeError: ctx(...).beginLogin is not a function] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > MF-7 — le jeton de défi n'est PAS dans le contexte : aucune valeur non 
+  [autre : TypeError: ctx(...).verifyMfa is not a function] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > verifyMfa ADOPTE la session (comme le login) : connecté, et rend l'util
+  [autre : TypeError: ctx(...).enrollStart is not a function] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > enrollStart rend le secret à l'appelant et n'adopte RIEN
+  [autre : TypeError: ctx(...).enrollConfirm is not a function] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > R-8 — enrollConfirm N'ADOPTE PAS la session : les dix codes reviennent 
+  [autre : TypeError: ctx(...).enrollConfirm is not a function] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > S-482 — la réponse de enrollConfirm rendue à l'appelant ne porte AUCUN 
+  [autre : TypeError: ctx(...).adoptSession is not a function] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > adoptSession(user) adopte une session DÉJÀ ouverte côté client d'API : 
+  [AssertionError] src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > S-484 — un client qui ne porte pas les trois appels MFA (un double, un 
+  [autre : TypeError: Cannot read properties of undefined (reading 'reg] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-1 — un défi VERIFY : l'étape du code est rendue, la page rest
+  [autre : TypeError: Cannot read properties of undefined (reading 'ver] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > un code accepté : `verifyMfa` reçoit le jeton ET le code, et on 
+  [autre : TypeError: Cannot read properties of undefined (reading 'ver] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-10 — un code refusé : le texte du refus, la page ne bouge pas
+  [autre : TypeError: Cannot read properties of undefined (reading 'reg] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-14 — « Revenir à la connexion » rend le FORMULAIRE, mot de pa
+  [autre : TypeError: Cannot read properties of undefined (reading 'enr] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-8 de bout en bout — l'inscription : après `confirm` la page NE
+  [autre : TypeError: Cannot read properties of undefined (reading 'reg] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > S-483 (MF-18) — sur la page ARABE, l'étape reste en FRANÇAIS, `l
+  [autre : TypeError: Cannot read properties of undefined (reading 'reg] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-5 — un PRO passe comme avant : AUCUNE étape MFA, il arrive au 
+  [autre : TypeError: Cannot read properties of undefined (reading 'reg] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-4 — drapeau FERMÉ : un administrateur reçoit une SESSION, pass
+  [autre : TypeError: Cannot read properties of undefined (reading 'reg] src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > un refus ordinaire du login (mauvais mot de passe) garde son com
+  [AssertionError] src/admin/mfa/mfa-source-guard.test.ts > le périmètre parcouru (D290) > les sources de l'application et celles de l'étape MFA sont trouvées (le « 0 » d'une garde ne vaut 
+  [AssertionError] src/admin/mfa/mfa-source-guard.test.ts > R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > `backupCodes` n'est nommé, dans l'administrat
+  [AssertionError] src/admin/mfa/mfa-source-guard.test.ts > R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > la clé et le lien se LISENT (`.secret`, `.otp
+  [AssertionError] src/admin/mfa/mfa-source-guard.test.ts > R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > le jeton de défi n'est nommé ni par le contex
+  [AssertionError] src/admin/mfa/mfa-source-guard.test.ts > l'écran des codes n'a AUCUN crochet d'état ni de routage (ME-1, patron de D359) > ni état, ni référence, ni effet, ni contexte, n
+  [AssertionError] src/admin/mfa/mfa-source-guard.test.ts > R-2, MF-5, MF-6, MF-7 — rien ne s'écrit nulle part > aucune source de l'administration n'écrit dans un stockage, une adresse, un 
+  ventilation : {'collecte (fichier tombé)': 6, 'AssertionError': 9, "autre : TypeError: Cannot read properties of undefined (reading 'inc": 1, "autre : TypeError: Cannot read properties of undefined (reading 'ver": 4, 'autre : TypeError: ctx(...).beginLogin is not a function': 3, 'autre : TypeError: ctx(...).verifyMfa is not a function': 1, 'autre : TypeError: ctx(...).enrollStart is not a function': 1, 'autre : TypeError: ctx(...).enrollConfirm is not a function': 2, 'autre : TypeError: ctx(...).adoptSession is not a function': 1, "autre : TypeError: Cannot read properties of undefined (reading 'reg": 6, "autre : TypeError: Cannot read properties of undefined (reading 'enr": 1}

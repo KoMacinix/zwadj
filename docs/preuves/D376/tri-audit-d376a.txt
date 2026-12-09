@@ -1,0 +1,16 @@
+D376 — tri de l'audit de secrets (a), AVANT le commit des pièces des rouges (D298, D299)
+
+Audit : python3 neutralisation/audit-secrets.py --sortie docs/preuves/D376/audit-secrets-d376a.txt (09/12/2026, 14 028 contextes lus ; sortie scellée, relue identique : True, sceau vérifié à la relecture : True ; le brut a duré 8 min 38 s, sur secteur).
+Tri : python3 docs/preuves/D299/outils/alertes-nouvelles.py docs/preuves/D375/audit-secrets-d375b.txt docs/preuves/D376/audit-secrets-d376a.txt
+  calibration : deux bras ✓ ; alertes ABSENTES de la précédente : 15 (ventilation : jeton 8 · valeur-nommee-secrete 4 · mot-de-passe 3) sur 14 028 contextes, contre 14 013 pour (b) de D375.
+
+Lues au contexte de la sortie scellée (lignes 30611 à 30640) ET à la ligne de la pièce qu'elles citent — AUCUNE valeur réelle :
+- 2 (jeton 2) `docs/preuves/D375/tri-audit-d375b.txt:8` — le texte du tri précédent, qui cite « jeton » dans sa ventilation : un écho de ma propre pièce de D375, par construction.
+- 1 (jeton) `docs/preuves/D376/lecture-adverse/lecture-adverse.md:9` — de la PROSE de ma lecture adverse (« sur un défi, `accessToken = null` ») : le nom d'un champ et sa valeur nulle, le masque ayant réécrit « null ; ».
+- 2 (valeur-nommee-secrete) `docs/preuves/D376/rouges/avant-api.txt:52` et `avant-api-premiere-passe.txt:52` — le TITRE d'un test existant de `env.spec.ts` (« JWT_ACCESS_SECRET : … inchangé (déjà requis en production) ») : un NOM de variable dans un titre qui passe, jamais une valeur.
+- 3 (mot-de-passe 2, valeur-nommee-secrete 1) `docs/preuves/D376/rouges/avant-pro.txt:1249`, `:2313`, `:1284` — des lignes de CODE de test reproduites par les extraits d'échec de vitest : `password: "<2 car. masques>` (le début d'un mot de passe d'essai, `"x"`), `password: AR.password` (une expression, rien d'écrit), `{ secret: "ABCD EFGH", otpauthUrl: "otpauth…` (le secret FACTICE d'une fixture de test, tronqué : huit lettres de l'alphabet, d'aucun compte).
+- 5 (jeton) `docs/preuves/D376/rouges/avant-pro.txt:1265`, `:1281`, `:1297`, `:1313`, `:1675` — des lignes de CODE de test (`challengeToken: "V".repeat(43)`, `"E".repeat(43)`) : un jeton FABRIQUÉ par `repeat`, jamais émis, et le masque du jeton a déjà réécrit la lettre.
+- 2 (jeton) `docs/preuves/front-client/FC-1/campagnes.txt:3`, `…/neutralisation/sortie-e2e.txt:2` — des fichiers de novembre 2026 que ce lot n'a PAS touchés (aucune ligne de `git status` sous `docs/preuves/front-client`) ; la ligne dit « « token= » gardés : 0 (attendu 0) » : le COMPTE d'un motif, pas une valeur. Apparues comme « nouvelles » faute d'avoir figuré dans (b) de D375 sous cette forme.
+Rien d'autre.
+
+Contrôle « 0 valeur réelle sur N fichiers » : non rejoué — aucun journal à valeurs réelles dans cette session (les valeurs de ce lot sont des fixtures de test écrites dans les fichiers de test, d'aucun compte ; aucune base de développement ni `.env` lus ; aucun test de ce lot n'a encore imprimé de secret réel). Le versement des pièces passe par `docs/preuves/D375/outils/verser-masque.sh` (codes, clés, jetons, `otpauth://` et nom d'utilisateur masqués ; le contrôle de forme a rendu « 0 forme de secret trouvée » sur les trois pièces).

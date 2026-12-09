@@ -1,0 +1,2454 @@
+# D360 — pièce « D376 rouges avant : famille pro » : le NOM D'UTILISATEUR du poste est masqué par `<utilisateur masqué>` (consigne du rang 62, 1 c) ; 8 occurrence(s) remplacée(s) sur 2454 ligne(s) parcourue(s) ; brut gardé HORS dépôt, 108813 octets, sha256 b66f8c555172036dd89f2661c42f0696cceee61c130e5a14a3cbb5196eb0054b.
+⛔ PIÈCE MASQUÉE — D376 rouges avant : famille pro. La sortie brute porte 0 occurrence(s) de 0 suite(s) DISTINCTE(S) de 43 caractères base64url mêlant minuscules, majuscules et chiffres : des jetons d'une base jetable
+(`zwadj_e2e`, recréée à chaque lancement) mais de la forme exacte de jetons réels, remplacés ci-dessous par `<jeton masqué #N (43 car.)>` (la même suite reçoit le même numéro). Le reste est la sortie telle quelle.
+BRUT (gardé HORS dépôt) : 108047 octets, sha256 c58ea5092f4b341bd3456dc8bd1ebb5527033f1cce3bc4916aa4ab6451427f37. Procédure : `masquer-jetons.py` (archivée à côté, jamais promue en instrument, D291).
+Après masquage : 0 suite(s) de forme jeton restante(s) (attendu 0).
+═══ DÉBUT DE LA SORTIE ═══
+# D372 — copie MASQUÉE (codes, clés) de son brut, sha256 c72126727ff3948eb39e72a5db7e542a98b0bdf4ba6fe459a5723643a4e364a9 ; 3 remplacement(s)
+# D376 — avant — famille « pro » — 1 commande(s)
+# commande : pnpm --filter @zwadj/pro exec vitest run src/admin/mfa/mfa-input.test.ts src/admin/mfa/mfa-errors.test.ts src/admin/mfa/mfa-verify-screen.test.tsx src/admin/mfa/mfa-enroll-screens.test.tsx src/admin/mfa/mfa-backup-codes-screen.test.tsx src/admin/mfa/mfa-flow.test.tsx src/admin/mfa/mfa-source-guard.test.ts src/auth/login-page-mfa.test.tsx src/auth/auth-context-mfa.test.tsx src/admin/admin-texts.test.ts
+# code de sortie : 1 ; durée : 10 s
+# empreintes sha256 des fichiers de test joués et de leurs aides (octets de l'arbre de travail au moment du jeu)
+#   a6de2c4817cf2d9f29def2780f1b07d87710e206f2c796b8ca6b9a5eabd3afaa  apps/pro/src/admin/admin-texts.test.ts
+#   8f03f4432012160ed386eb28467b00e70f5ac49a062d1791d51fe1d25ac49dba  apps/pro/src/admin/mfa/mfa-backup-codes-screen.test.tsx
+#   64d5f1baeff98774bca02a0276473b7dfceca65702d5dba0ea24c0cc9af98232  apps/pro/src/admin/mfa/mfa-enroll-screens.test.tsx
+#   afdb7c113f068448f85b472f4379a136f7389747353945a58dc43f01987a1781  apps/pro/src/admin/mfa/mfa-errors.test.ts
+#   3aed7c396060e6ef5a326f77a964c8640dca1a0ac8df7db80f8eb140ca29833f  apps/pro/src/admin/mfa/mfa-flow.test.tsx
+#   d2bc7d57fbc8b697c542ac87b00aa848d36109c7374ccd900719193e7c8b9f0b  apps/pro/src/admin/mfa/mfa-input.test.ts
+#   b2142ad484a4b9ed0d0e634d0c4aafd49a00b2f7f0a694133a2cd4462902e783  apps/pro/src/admin/mfa/mfa-source-guard.test.ts
+#   96d77933d605b14b229bb48a63a4fc88023a3faa718a6aa0ebc70cfd958a52ab  apps/pro/src/admin/mfa/mfa-verify-screen.test.tsx
+#   5c48e2eab6ef33f9ae1ea15a14bbd5bcabed6e593fd9c750c4251e059a1a4eb4  apps/pro/src/auth/auth-context-mfa.test.tsx
+#   2893bb6eeaf49031197fa34f57549862934f5adaa8d729ddf86f4f74ee72b8a1  apps/pro/src/auth/login-page-mfa.test.tsx
+#   b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4  apps/pro/src/test-setup.ts
+#   c4aea0472233d7e5d9357f76505d6aad10f98602ec649d895d52efa042e40b6a  apps/pro/src/test-support/admin-doubles.ts
+#   eb3d3326039d698f429c5eca86b0982cbaf164b1dd39f87e595feb9d9a774103  apps/pro/src/test-support/client-doubles.ts
+#   5c4fba5f10e8ab85b029dff11126716d41bf974cea16e45777ca72d4d18919ed  apps/pro/src/test-support/native-presence.ts
+#   ae0ab67a2a2d83748fe39f9c3fafbaf6c2a8a4a2413042c54c77f15aed3663d4  apps/pro/vite.config.ts
+# ---- sortie brute, sans codes ANSI ----
+
+ RUN  v3.2.7 C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro
+
+ ❯ src/admin/admin-texts.test.ts (22 tests | 5 failed) 85ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > la liste des codes est non vide (D290 : zéro sur zéro n'est pas une mesure) 8ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code VENUE_NOT_DRAFT a un texte, non vide, qui n'est pas l'identifiant technique 2ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code VENUE_ALREADY_REJECTED a un texte, non vide, qui n'est pas l'identifiant technique 1ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code SLOT_TEMPLATE_REQUIRED a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code VENUE_NOT_FOUND a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code DELETION_REQUEST_NOT_PENDING a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > le code DELETION_REQUEST_NOT_FOUND a un texte, non vide, qui n'est pas l'identifiant technique 0ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > chaque message d'un schéma partagé (clé `admin.validation.*` ou `account.validation.*`) a un texte 1ms
+   ✓ S-183 — chaque code et chaque clé que l'écran peut recevoir a un texte FRANÇAIS > les clés de validation PROPRES à l'écran (le motif d'un rejet de suppression) ont aussi leur texte 1ms
+   ✓ MD-ADM-15 — un REFUS métier n'est pas une PANNE, et l'inverse non plus (D217) > un code connu en 4xx : un REFUS, avec le texte du code 1ms
+   ✓ MD-ADM-15 — un REFUS métier n'est pas une PANNE, et l'inverse non plus (D217) > un code INCONNU en 4xx : un refus au texte générique (jamais l'identifiant technique, jamais « panne ») 0ms
+   ✓ MD-ADM-15 — un REFUS métier n'est pas une PANNE, et l'inverse non plus (D217) > 401 et 403 : la SESSION ou les DROITS (l'API reste l'autorité), ni refus métier ni panne 0ms
+   ✓ MD-ADM-15 — un REFUS métier n'est pas une PANNE, et l'inverse non plus (D217) > réseau coupé, 5xx, valeur levée qui n'est pas une erreur : l'issue est INCONNUE — jamais « refusé » 1ms
+   ✓ les formateurs partagés (une seule formule, D48) > une date s'écrit à l'heure d'ALGER (UTC+1, sans heure d'été) : 23 h 30 UTC du 12 est déjà le 13 34ms
+   ✓ les formateurs partagés (une seule formule, D48) > l'heure, quand elle est écrite, est en 24 h (D57) — jamais AM/PM 1ms
+   ✓ les formateurs partagés (une seule formule, D48) > un taux en points de base s'écrit en pour cent, avec ses décimales significatives, et deux taux différents s'écrivent différemment 9ms
+   × Rang 78 — les textes de la MFA > le bloc existe et porte plusieurs feuilles (D290 : zéro sur zéro n'est pas une mesure) 10ms
+     → expected 1 to be greater than or equal to 25
+   × Rang 78 — les textes de la MFA > MF-15 — chaque feuille est une CHAÎNE non vide : aucune fonction, donc aucun texte qui interpole la saisie, un jeton ou un secret 6ms
+     → mfa: expected 'undefined' to be 'string' // Object.is equality
+   × Rang 78 — les textes de la MFA > aucune feuille n'est une CLÉ de catalogue (`auth.validation.…`, `auth.errors.…`) : l'étape est en français, pas un identifiant technique 1ms
+     → Cannot read properties of undefined (reading 'includes')
+   × Rang 78 — les textes de la MFA > MF-13 (S-467) — le refus d'un code dit d'attendre le code SUIVANT et donne les 30 secondes ; l'écran des codes de secours le dit aussi 1ms
+     → Cannot read properties of undefined (reading 'verify')
+   × Rang 78 — les textes de la MFA > D217 — un refus, une limite de débit et une panne ont TROIS textes différents, et le refus d'inscription n'est pas celui du code de connexion 1ms
+     → Cannot read properties of undefined (reading 'verify')
+   ✓ Rang 78 — les textes de la MFA > aucun texte ne propose « copier » ni « imprimer » les codes : « Je les ai notés » est le seul geste (patron de D359) 1ms
+ ❯ src/auth/auth-context-mfa.test.tsx (12 tests | 9 failed) 306ms
+   ✓ Pro — un défi au login n'ouvre aucune session (MD-20) > un DÉFI : le fournisseur reste anonyme, sans utilisateur, et l'appelant reçoit MfaRequiredError 93ms
+   ✓ Pro — un défi au login n'ouvre aucune session (MD-20) > une SESSION (drapeau fermé, ou tout autre rôle) : connecté, comme aujourd'hui 30ms
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > beginLogin rend la réponse BRUTE : sur un DÉFI, rien n'est adopté (anonyme, aucun utilisateur) et le défi est rendu à l'appelant 19ms
+     → ctx(...).beginLogin is not a function
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > beginLogin sur une SESSION l'adopte comme `login` : connecté, et la réponse est rendue 10ms
+     → ctx(...).beginLogin is not a function
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > MF-7 — le jeton de défi n'est PAS dans le contexte : aucune valeur non fonctionnelle du contexte ne le contient, après un défi reçu 18ms
+     → ctx(...).beginLogin is not a function
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > verifyMfa ADOPTE la session (comme le login) : connecté, et rend l'utilisateur, jamais le jeton d'accès 17ms
+     → ctx(...).verifyMfa is not a function
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > enrollStart rend le secret à l'appelant et n'adopte RIEN 14ms
+     → ctx(...).enrollStart is not a function
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > R-8 — enrollConfirm N'ADOPTE PAS la session : les dix codes reviennent à l'appelant, le contexte reste anonyme (sinon la page de connexion, fermée à une session ouverte, partirait et démonterait l'écran des codes) 21ms
+     → ctx(...).enrollConfirm is not a function
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > S-482 — la réponse de enrollConfirm rendue à l'appelant ne porte AUCUN jeton d'accès : aucun écran ne tient un jeton 15ms
+     → ctx(...).enrollConfirm is not a function
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > adoptSession(user) adopte une session DÉJÀ ouverte côté client d'API : connecté, avec cet utilisateur 17ms
+     → ctx(...).adoptSession is not a function
+   × Pro — le contexte et la connexion à deux temps (S-482, R-8) > S-484 — un client qui ne porte pas les trois appels MFA (un double, un client périmé) fait REJETER chacun avec une erreur nommée « mfa-client-missing » — jamais `undefined is not a function` 24ms
+     → expected 'ctx(...).verifyMfa is not a function' to be 'mfa-client-missing' // Object.is equality
+   ✓ Pro — le contexte et la connexion à deux temps (S-482, R-8) > R-5 — `login()` d'un PRO est INCHANGÉ : une session passe telle quelle (connecté) et un défi LÈVE encore MfaRequiredError, même quand `beginLogin` existe 26ms
+ ❯ src/admin/mfa/mfa-source-guard.test.ts (16 tests | 6 failed) 35ms
+   × le périmètre parcouru (D290) > les sources de l'application et celles de l'étape MFA sont trouvées (le « 0 » d'une garde ne vaut rien sur zéro fichier) 12ms
+     → expected 98 to be greater than 100
+   ✓ le périmètre parcouru (D290) > le retrait des commentaires fonctionne : un commentaire disparaît, une chaîne qui contient `//` reste (calibration à deux bras) 1ms
+   × R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > `backupCodes` n'est nommé, dans l'administration, que par le flux ; dans toute l'application, que par le flux et le contexte (qui rend la réponse à l'appelant) 8ms
+     → expected [] to deeply equal [ 'admin/mfa/mfa-flow.tsx' ]
+   × R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > la clé et le lien se LISENT (`.secret`, `.otpauthUrl`, ou une déstructuration) dans le flux seul ; l'écran de la clé ne les reçoit qu'en propriétés 2ms
+     → expected [] to deeply equal [ 'admin/mfa/mfa-flow.tsx' ]
+   × R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > le jeton de défi n'est nommé ni par le contexte ni par un écran : il ne voyage que dans le flux 3ms
+     → expected [] to deeply equal [ 'admin/mfa/mfa-flow.tsx' ]
+   × l'écran des codes n'a AUCUN crochet d'état ni de routage (ME-1, patron de D359) > ni état, ni référence, ni effet, ni contexte, ni routage, ni import d'un fournisseur 1ms
+     → expected 0 to be greater than 50
+   ✓ l'écran des codes n'a AUCUN crochet d'état ni de routage (ME-1, patron de D359) > ni « copier » ni « imprimer » (un seul bouton : « Je les ai notés ») 0ms
+   × R-2, MF-5, MF-6, MF-7 — rien ne s'écrit nulle part > aucune source de l'administration n'écrit dans un stockage, une adresse, un historique ni le presse-papiers 1ms
+     → expected 7 to be greater than 10
+   ✓ R-2, MF-5, MF-6, MF-7 — rien ne s'écrit nulle part > le flux et les écrans n'appellent jamais `navigate(…)` : la page de connexion décide de la destination 0ms
+   ✓ R-2, MF-5, MF-6, MF-7 — rien ne s'écrit nulle part > le contexte garde un jeton de défi nulle part : aucun `setChallenge`, `challengeRef`, `setToken` 0ms
+   ✓ D-2, S-421, S-483 — les textes sont en français SEUL, dans `admin-texts.ts` > aucune source de l'étape n'importe i18next ni ne lit un catalogue 0ms
+   ✓ D-2, S-421, S-483 — les textes sont en français SEUL, dans `admin-texts.ts` > aucun libellé français en dur dans un `.tsx` de l'étape (hors constantes du module des textes) 0ms
+   ✓ D-2, S-421, S-483 — les textes sont en français SEUL, dans `admin-texts.ts` > aucun champ numérique ni `inputMode=numeric` : la saisie peut être un code de secours, et le navigateur ne doit pas imposer un clavier de chiffres (MF-17) 0ms
+   ✓ D-2, S-421, S-483 — les textes sont en français SEUL, dans `admin-texts.ts` > le champ de code ne porte JAMAIS de `maxLength` (D325 : un collage long n'est pas rogné avant la règle) 0ms
+   ✓ D-2, S-421, S-483 — les textes sont en français SEUL, dans `admin-texts.ts` > la page de connexion ne lit PAS `admin-texts` : ce module est l'exemption des écrans de l'administration, la page reste bilingue 0ms
+   ✓ D-2, S-421, S-483 — les textes sont en français SEUL, dans `admin-texts.ts` > aucune adresse écrite en dur dans l'étape (`routes.ts` est la seule table) 0ms
+stdout | src/auth/login-page-mfa.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ❯ src/auth/login-page-mfa.test.tsx (9 tests | 9 failed) 3718ms
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-1 — un défi VERIFY : l'étape du code est rendue, la page reste `/auth/connexion`, le formulaire du mot de passe a DISPARU, aucune session n'est ouverte 1253ms
+     → Cannot read properties of undefined (reading 'regionLabel')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <output
+        data-testid="chemin"
+      >
+        /auth/connexion
+      </output>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card"
+        >
+          <aside
+            class="auth-decor"
+          >
+            <div
+              style="position: relative;"
+            >
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 24px;"
+              >
+                <span
+                  class="brand-lockup brand-lockup--lg"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="none"
+                    height="30"
+                    viewBox="0 0 32 32"
+                    width="30"
+                  >
+                    <circle
+                      cx="12"
+                      cy="16"
+                      fill="none"
+                      r="7"
+                      stroke="var(--accent)"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                  <span>
+                    <span
+                      class="brand-word"
+                    >
+                      ZWADJ
+                      <span
+                        class="brand-suffix"
+                      >
+                         · 
+                        PRO
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div
+                  style="display: flex; align-items: center; gap: 8px;"
+                >
+                  <button
+                    aria-label="Changer de thème"
+                    class="theme-toggle"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon-moon"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                      />
+                    </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="icon-sun"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                      <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-label="Langue"
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    العربية
+                  </button>
+                </div>
+              </div>
+              <h2
+                class="auth-title"
+              >
+                Bon retour parmi nous.
+              </h2>
+              <p
+                class="auth-subtitle"
+              >
+                Gérez vos demandes de réservation, votre calendrier et vos salles.
+              </p>
+            </div>
+            <ul
+              class="auth-bullets"
+            >
+              <li>
+                Commission sur le prix de base uniquement — jamais sur vos services
+              </li>
+              <li>
+                Rien n'est réservé sans vous : chaque demande attend votre confirmation
+              </li>
+              <li>
+                Interface bilingue français · arabe
+              </li>
+            </ul>
+          </aside>
+          <section
+            class="auth-formpane"
+          >
+            <nav
+              aria-label="Mon compte"
+              class="tabbar"
+            >
+              <a
+                aria-current="page"
+                class="tab"
+                data-discover="true"
+                href="/auth/connexion"
+              >
+                Connexion
+              </a>
+              <a
+                class="tab"
+                data-discover="true"
+                href="/auth/inscription"
+              >
+                Inscription
+              </a>
+            </nav>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Connexion
+              </h1>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Une erreur est survenue. Réessayez dans un instant.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_0_"
+                    >
+                      Email
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="email"
+                  dir="ltr"
+                  id="_r_0_"
+                  placeholder="contact@salle.dz"
+                  required=""
+                  type="email"
+                  value="admin@example.dz"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_1_"
+                    >
+                      Mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_1_"
+                  required=""
+                  type="password"
+                  value="Motdepasse-d-essai1"
+                />
+              </div>
+              <div
+                style="text-align: end;"
+              >
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/mot-de-passe-oublie"
+                  style="font-size: 12.5px;"
+                >
+                  Mot de passe oublié ?
+                </a>
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Se connecter
+              </button>
+              <p
+                class="form-foot"
+              >
+                Pas encore de compte ?
+                 
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/inscription"
+                >
+                  Créer un compte
+                </a>
+              </p>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > un code accepté : `verifyMfa` reçoit le jeton ET le code, et on arrive SOUS `/admin` (la destination suit le rôle) 64ms
+     → Cannot read properties of undefined (reading 'verify')
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-10 — un code refusé : le texte du refus, la page ne bouge pas 36ms
+     → Cannot read properties of undefined (reading 'verify')
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-14 — « Revenir à la connexion » rend le FORMULAIRE, mot de passe VIDÉ ; le défi est oublié : un nouvel envoi rappelle `login` 1081ms
+     → Cannot read properties of undefined (reading 'regionLabel')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <output
+        data-testid="chemin"
+      >
+        /auth/connexion
+      </output>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card"
+        >
+          <aside
+            class="auth-decor"
+          >
+            <div
+              style="position: relative;"
+            >
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 24px;"
+              >
+                <span
+                  class="brand-lockup brand-lockup--lg"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="none"
+                    height="30"
+                    viewBox="0 0 32 32"
+                    width="30"
+                  >
+                    <circle
+                      cx="12"
+                      cy="16"
+                      fill="none"
+                      r="7"
+                      stroke="var(--accent)"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                  <span>
+                    <span
+                      class="brand-word"
+                    >
+                      ZWADJ
+                      <span
+                        class="brand-suffix"
+                      >
+                         · 
+                        PRO
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div
+                  style="display: flex; align-items: center; gap: 8px;"
+                >
+                  <button
+                    aria-label="Changer de thème"
+                    class="theme-toggle"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon-moon"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                      />
+                    </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="icon-sun"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                      <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-label="Langue"
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    العربية
+                  </button>
+                </div>
+              </div>
+              <h2
+                class="auth-title"
+              >
+                Bon retour parmi nous.
+              </h2>
+              <p
+                class="auth-subtitle"
+              >
+                Gérez vos demandes de réservation, votre calendrier et vos salles.
+              </p>
+            </div>
+            <ul
+              class="auth-bullets"
+            >
+              <li>
+                Commission sur le prix de base uniquement — jamais sur vos services
+              </li>
+              <li>
+                Rien n'est réservé sans vous : chaque demande attend votre confirmation
+              </li>
+              <li>
+                Interface bilingue français · arabe
+              </li>
+            </ul>
+          </aside>
+          <section
+            class="auth-formpane"
+          >
+            <nav
+              aria-label="Mon compte"
+              class="tabbar"
+            >
+              <a
+                aria-current="page"
+                class="tab"
+                data-discover="true"
+                href="/auth/connexion"
+              >
+                Connexion
+              </a>
+              <a
+                class="tab"
+                data-discover="true"
+                href="/auth/inscription"
+              >
+                Inscription
+              </a>
+            </nav>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Connexion
+              </h1>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Une erreur est survenue. Réessayez dans un instant.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_6_"
+                    >
+                      Email
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="email"
+                  dir="ltr"
+                  id="_r_6_"
+                  placeholder="contact@salle.dz"
+                  required=""
+                  type="email"
+                  value="admin@example.dz"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_7_"
+                    >
+                      Mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_7_"
+                  required=""
+                  type="password"
+                  value="Motdepasse-d-essai1"
+                />
+              </div>
+              <div
+                style="text-align: end;"
+              >
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/mot-de-passe-oublie"
+                  style="font-size: 12.5px;"
+                >
+                  Mot de passe oublié ?
+                </a>
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Se connecter
+              </button>
+              <p
+                class="form-foot"
+              >
+                Pas encore de compte ?
+                 
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/inscription"
+                >
+                  Créer un compte
+                </a>
+              </p>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-8 de bout en bout — l'inscription : après `confirm` la page NE PART PAS (les dix codes sont à l'écran, `/auth/connexion`) ; « Je les ai notés » mène sous `/admin` et les codes ne sont plus dans le document 56ms
+     → Cannot read properties of undefined (reading 'enroll')
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > S-483 (MF-18) — sur la page ARABE, l'étape reste en FRANÇAIS, `lang=fr` `dir=ltr`, alors que la page est en RTL 1060ms
+     → Cannot read properties of undefined (reading 'regionLabel')
+
+Ignored nodes: comments, script, style
+<html
+  dir="rtl"
+  lang="ar"
+>
+  <head />
+  <body>
+    <div>
+      <output
+        data-testid="chemin"
+      >
+        /auth/connexion
+      </output>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card"
+        >
+          <aside
+            class="auth-decor"
+          >
+            <div
+              style="position: relative;"
+            >
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 24px;"
+              >
+                <span
+                  class="brand-lockup brand-lockup--lg"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="none"
+                    height="30"
+                    viewBox="0 0 32 32"
+                    width="30"
+                  >
+                    <circle
+                      cx="12"
+                      cy="16"
+                      fill="none"
+                      r="7"
+                      stroke="var(--accent)"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                  <span>
+                    <span
+                      class="brand-word"
+                    >
+                      ZWADJ
+                      <span
+                        class="brand-suffix"
+                      >
+                         · 
+                        PRO
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div
+                  style="display: flex; align-items: center; gap: 8px;"
+                >
+                  <button
+                    aria-label="تغيير المظهر"
+                    class="theme-toggle"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon-moon"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                      />
+                    </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="icon-sun"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                      <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-label="اللغة"
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Français
+                  </button>
+                </div>
+              </div>
+              <h2
+                class="auth-title"
+              >
+                مرحباً بعودتكم.
+              </h2>
+              <p
+                class="auth-subtitle"
+              >
+                أديروا طلبات الحجز والتقويم وقاعاتكم.
+              </p>
+            </div>
+            <ul
+              class="auth-bullets"
+            >
+              <li>
+                عمولة على السعر الأساسي فقط — أبداً على خدماتكم
+              </li>
+              <li>
+                لا يُحجز شيء بدونكم: كل طلب ينتظر تأكيدكم
+              </li>
+              <li>
+                واجهة ثنائية اللغة فرنسية · عربية
+              </li>
+            </ul>
+          </aside>
+          <section
+            class="auth-formpane"
+          >
+            <nav
+              aria-label="حسابي"
+              class="tabbar"
+            >
+              <a
+                aria-current="page"
+                class="tab"
+                data-discover="true"
+                href="/auth/connexion"
+              >
+                تسجيل الدخول
+              </a>
+              <a
+                class="tab"
+                data-discover="true"
+                href="/auth/inscription"
+              >
+                إنشاء حساب
+              </a>
+            </nav>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                تسجيل الدخول
+              </h1>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                حدث خطأ. أعيدوا المحاولة بعد قليل.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_a_"
+                    >
+                      البريد الإلكتروني
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="email"
+                  dir="ltr"
+                  id="_r_a_"
+                  placeholder="contact@salle.dz"
+                  required=""
+                  type="email"
+                  value="admin@example.dz"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_b_"
+                    >
+                      كلمة المرور
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    إظهار
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_b_"
+                  required=""
+                  type="password"
+                  value="Motdepasse-d-essai1"
+                />
+              </div>
+              <div
+                style="text-align: end;"
+              >
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/mot-de-passe-oublie"
+                  style="font-size: 12.5px;"
+                >
+                  نسيتم كلمة المرور؟
+                </a>
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                تسجيل الدخول
+              </button>
+              <p
+                class="form-foot"
+              >
+                ليس لديكم حساب؟
+                 
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/inscription"
+                >
+                  إنشاء حساب
+                </a>
+              </p>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-5 — un PRO passe comme avant : AUCUNE étape MFA, il arrive au tableau de bord 63ms
+     → Cannot read properties of undefined (reading 'regionLabel')
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-4 — drapeau FERMÉ : un administrateur reçoit une SESSION, passe comme avant sous `/admin`, sans étape MFA 40ms
+     → Cannot read properties of undefined (reading 'regionLabel')
+   × LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > un refus ordinaire du login (mauvais mot de passe) garde son comportement : le message du formulaire, aucune étape MFA 62ms
+     → Cannot read properties of undefined (reading 'regionLabel')
+
+ Test Files  10 failed (10)
+      Tests  29 failed | 30 passed (59)
+   Start at  00:53:52
+   Duration  8.57s (transform 1.87s, setup 2.35s, collect 4.25s, tests 4.14s, environment 11.80s, prepare 1.91s)
+
+undefined
+C:\Users\<utilisateur masqué>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/admin/mfa/mfa-input.test.ts src/admin/mfa/mfa-errors.test.ts src/admin/mfa/mfa-verify-screen.test.tsx src/admin/mfa/mfa-enroll-screens.test.tsx src/admin/mfa/mfa-backup-codes-screen.test.tsx src/admin/mfa/mfa-flow.test.tsx src/admin/mfa/mfa-source-guard.test.ts src/auth/login-page-mfa.test.tsx src/auth/auth-context-mfa.test.tsx src/admin/admin-texts.test.ts
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin/mfa/mfa-backup-codes-screen.test.tsx [ src/admin/mfa/mfa-backup-codes-screen.test.tsx ]
+Error: Failed to resolve import "./mfa-backup-codes-screen" from "src/admin/mfa/mfa-backup-codes-screen.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/admin/mfa/mfa-backup-codes-screen.test.tsx:9:37
+  4  |  import { elementPresent } from "../../test-support/native-presence";
+  5  |  import { ADMIN_TEXTS } from "../admin-texts";
+  6  |  import { MfaBackupCodesScreen } from "./mfa-backup-codes-screen";
+     |                                        ^
+  7  |  afterEach(cleanup);
+  8  |  const T = ADMIN_TEXTS.mfa;
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/35]⎯
+
+ FAIL  src/admin/mfa/mfa-enroll-screens.test.tsx [ src/admin/mfa/mfa-enroll-screens.test.tsx ]
+Error: Failed to resolve import "./mfa-enroll-code-screen" from "src/admin/mfa/mfa-enroll-screens.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/admin/mfa/mfa-enroll-screens.test.tsx:9:36
+  4  |  import { elementPresent } from "../../test-support/native-presence";
+  5  |  import { ADMIN_TEXTS } from "../admin-texts";
+  6  |  import { MfaEnrollCodeScreen } from "./mfa-enroll-code-screen";
+     |                                       ^
+  7  |  import { MfaEnrollSecretScreen } from "./mfa-enroll-secret-screen";
+  8  |  afterEach(cleanup);
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/35]⎯
+
+ FAIL  src/admin/mfa/mfa-errors.test.ts [ src/admin/mfa/mfa-errors.test.ts ]
+Error: Failed to resolve import "./mfa-errors" from "src/admin/mfa/mfa-errors.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/admin/mfa/mfa-errors.test.ts:8:33
+  2  |  import { AuthErrorCode } from "@zwadj/types";
+  3  |  import { ApiError, NetworkError } from "../../lib/auth-client";
+  4  |  import { classifyMfaError } from "./mfa-errors";
+     |                                    ^
+  5  |  describe("classifyMfaError", () => {
+  6  |    it("MF-10 — un 401 MFA_INVALID est « refused » : jamais une panne, jamais une limite de débit", () => {
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/35]⎯
+
+ FAIL  src/admin/mfa/mfa-flow.test.tsx [ src/admin/mfa/mfa-flow.test.tsx ]
+Error: Failed to resolve import "./mfa-flow" from "src/admin/mfa/mfa-flow.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/admin/mfa/mfa-flow.test.tsx:16:24
+  8  |  import { elementAttendu, elementPresent } from "../../test-support/native-presence";
+  9  |  import { ADMIN_TEXTS } from "../admin-texts";
+  10 |  import { MfaFlow } from "./mfa-flow";
+     |                           ^
+  11 |  afterEach(() => {
+  12 |    cleanup();
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/35]⎯
+
+ FAIL  src/admin/mfa/mfa-input.test.ts [ src/admin/mfa/mfa-input.test.ts ]
+Error: Failed to resolve import "./mfa-input" from "src/admin/mfa/mfa-input.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/admin/mfa/mfa-input.test.ts:8:44
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { mfaEnrollConfirmSchema, mfaEnrollStartSchema, mfaVerifySchema } from "@zwadj/types";
+  3  |  import { checkMfaCode, toAsciiDigits } from "./mfa-input";
+     |                                               ^
+  4  |  const ARABO_INDIENS = "٠١٢٣٤٥٦٧٨٩";
+  5  |  const ARABO_INDIENS_ETENDUS = "۰۱۲۳۴۵۶۷۸۹";
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/35]⎯
+
+ FAIL  src/admin/mfa/mfa-verify-screen.test.tsx [ src/admin/mfa/mfa-verify-screen.test.tsx ]
+Error: Failed to resolve import "./mfa-verify-screen" from "src/admin/mfa/mfa-verify-screen.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/<utilisateur masqué>/Desktop/MyProjct/Zwadj/apps/pro/src/admin/mfa/mfa-verify-screen.test.tsx:9:32
+  4  |  import { elementPresent } from "../../test-support/native-presence";
+  5  |  import { ADMIN_TEXTS } from "../admin-texts";
+  6  |  import { MfaVerifyScreen } from "./mfa-verify-screen";
+     |                                   ^
+  7  |  afterEach(cleanup);
+  8  |  const T = ADMIN_TEXTS.mfa;
+ ❯ TransformPluginContext._formatLog ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/35]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > le bloc existe et porte plusieurs feuilles (D290 : zéro sur zéro n'est pas une mesure)
+AssertionError: expected 1 to be greater than or equal to 25
+ ❯ src/admin/admin-texts.test.ts:135:27
+    133| 
+    134|   it("le bloc existe et porte plusieurs feuilles (D290 : zéro sur zéro…
+    135|     expect(toutes.length).toBeGreaterThanOrEqual(25);
+       |                           ^
+    136|   });
+    137| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/35]⎯
+
+ FAIL  src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > MF-15 — chaque feuille est une CHAÎNE non vide : aucune fonction, donc aucun texte qui interpole la saisie, un jeton ou un secret
+AssertionError: mfa: expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ src/admin/admin-texts.test.ts:140:37
+    138|   it("MF-15 — chaque feuille est une CHAÎNE non vide : aucune fonction…
+    139|     for (const [chemin, valeur] of toutes) {
+    140|       expect(typeof valeur, chemin).toBe("string");
+       |                                     ^
+    141|       expect((valeur as string).trim().length, chemin).toBeGreaterThan…
+    142|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/35]⎯
+
+ FAIL  src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > aucune feuille n'est une CLÉ de catalogue (`auth.validation.…`, `auth.errors.…`) : l'étape est en français, pas un identifiant technique
+TypeError: Cannot read properties of undefined (reading 'includes')
+ ❯ src/admin/admin-texts.test.ts:148:33
+    146|     for (const [chemin, valeur] of toutes) {
+    147|       expect(/^[a-z]+(\.[A-Za-z]+){1,}$/.test(valeur as string), chemi…
+    148|       expect((valeur as string).includes("{"), chemin).toBe(false);
+       |                                 ^
+    149|     }
+    150|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/35]⎯
+
+ FAIL  src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > MF-13 (S-467) — le refus d'un code dit d'attendre le code SUIVANT et donne les 30 secondes ; l'écran des codes de secours le dit aussi
+TypeError: Cannot read properties of undefined (reading 'verify')
+ ❯ src/admin/admin-texts.test.ts:153:28
+    151| 
+    152|   it("MF-13 (S-467) — le refus d'un code dit d'attendre le code SUIVAN…
+    153|     expect(ADMIN_TEXTS.mfa.verify.refused).toMatch(/code suivant/);
+       |                            ^
+    154|     expect(ADMIN_TEXTS.mfa.verify.refused).toMatch(/30/);
+    155|     expect(ADMIN_TEXTS.mfa.codes.nextCodeNote).toMatch(/code suivant/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/35]⎯
+
+ FAIL  src/admin/admin-texts.test.ts > Rang 78 — les textes de la MFA > D217 — un refus, une limite de débit et une panne ont TROIS textes différents, et le refus d'inscription n'est pas celui du code de connexion
+TypeError: Cannot read properties of undefined (reading 'verify')
+ ❯ src/admin/admin-texts.test.ts:160:37
+    158| 
+    159|   it("D217 — un refus, une limite de débit et une panne ont TROIS text…
+    160|     const textes = [ADMIN_TEXTS.mfa.verify.refused, ADMIN_TEXTS.mfa.ra…
+       |                                     ^
+    161|     expect(new Set(textes).size).toBe(textes.length);
+    162|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > beginLogin rend la réponse BRUTE : sur un DÉFI, rien n'est adopté (anonyme, aucun utilisateur) et le défi est rendu à l'appelant
+TypeError: ctx(...).beginLogin is not a function
+ ❯ src/auth/auth-context-mfa.test.tsx:115:28
+    113|     let sortie: unknown;
+    114|     await act(async () => {
+    115|       sortie = await ctx().beginLogin({ email: "admin@example.dz", pas…
+       |                            ^
+    116|     });
+    117|     expect(sortie).toEqual(DEFI_ENROLL);
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:814:22
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/auth/auth-context-mfa.test.tsx:114:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > beginLogin sur une SESSION l'adopte comme `login` : connecté, et la réponse est rendue
+TypeError: ctx(...).beginLogin is not a function
+ ❯ src/auth/auth-context-mfa.test.tsx:126:28
+    124|     let sortie: unknown;
+    125|     await act(async () => {
+    126|       sortie = await ctx().beginLogin({ email: "admin@example.dz", pas…
+       |                            ^
+    127|     });
+    128|     expect(sortie).toEqual(SESSION);
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:814:22
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/auth/auth-context-mfa.test.tsx:125:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > MF-7 — le jeton de défi n'est PAS dans le contexte : aucune valeur non fonctionnelle du contexte ne le contient, après un défi reçu
+TypeError: ctx(...).beginLogin is not a function
+ ❯ src/auth/auth-context-mfa.test.tsx:136:19
+    134|     const { ctx } = await monter(clientMfa());
+    135|     await act(async () => {
+    136|       await ctx().beginLogin({ email: "admin@example.dz", password: "x…
+       |                   ^
+    137|     });
+    138|     const valeurs = Object.values(ctx()).filter((v) => typeof v !== "f…
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:814:22
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/auth/auth-context-mfa.test.tsx:135:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > verifyMfa ADOPTE la session (comme le login) : connecté, et rend l'utilisateur, jamais le jeton d'accès
+TypeError: ctx(...).verifyMfa is not a function
+ ❯ src/auth/auth-context-mfa.test.tsx:148:28
+    146|     let sortie: unknown;
+    147|     await act(async () => {
+    148|       sortie = await ctx().verifyMfa({ challengeToken: "V".repeat(43),…
+       |                            ^
+    149|     });
+    150|     expect(texte("statut")).toBe("authenticated");
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:814:22
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/auth/auth-context-mfa.test.tsx:147:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > enrollStart rend le secret à l'appelant et n'adopte RIEN
+TypeError: ctx(...).enrollStart is not a function
+ ❯ src/auth/auth-context-mfa.test.tsx:160:28
+    158|     let sortie: unknown;
+    159|     await act(async () => {
+    160|       sortie = await ctx().enrollStart({ challengeToken: "E".repeat(43…
+       |                            ^
+    161|     });
+    162|     expect(sortie).toEqual({ secret: "ABCD EFGH", otpauthUrl: "otpauth…
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:814:22
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/auth/auth-context-mfa.test.tsx:159:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > R-8 — enrollConfirm N'ADOPTE PAS la session : les dix codes reviennent à l'appelant, le contexte reste anonyme (sinon la page de connexion, fermée à une session ouverte, partirait et démonterait l'écran des codes)
+TypeError: ctx(...).enrollConfirm is not a function
+ ❯ src/auth/auth-context-mfa.test.tsx:170:28
+    168|     let sortie: { user: unknown; backupCodes: string[] } | undefined;
+    169|     await act(async () => {
+    170|       sortie = await ctx().enrollConfirm({ challengeToken: "E".repeat(…
+       |                            ^
+    171|     });
+    172|     expect(texte("statut")).toBe("anonymous");
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:814:22
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/auth/auth-context-mfa.test.tsx:169:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > S-482 — la réponse de enrollConfirm rendue à l'appelant ne porte AUCUN jeton d'accès : aucun écran ne tient un jeton
+TypeError: ctx(...).enrollConfirm is not a function
+ ❯ src/auth/auth-context-mfa.test.tsx:182:29
+    180|     let sortie: Record<string, unknown> = {};
+    181|     await act(async () => {
+    182|       sortie = (await ctx().enrollConfirm({ challengeToken: "E".repeat…
+       |                             ^
+    183|     });
+    184|     expect(Object.keys(sortie).sort()).toEqual(["backupCodes", "user"]…
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:814:22
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/auth/auth-context-mfa.test.tsx:181:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > adoptSession(user) adopte une session DÉJÀ ouverte côté client d'API : connecté, avec cet utilisateur
+TypeError: ctx(...).adoptSession is not a function
+ ❯ src/auth/auth-context-mfa.test.tsx:191:13
+    189|     const { ctx, texte } = await monter(clientMfa());
+    190|     await act(async () => {
+    191|       ctx().adoptSession(ADMIN as unknown as Parameters<AuthContextVal…
+       |             ^
+    192|     });
+    193|     expect(texte("statut")).toBe("authenticated");
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/.pnpm/react@19.2.7/node_modules/react/cjs/react.development.js:814:22
+ ❯ ../../node_modules/.pnpm/@testing-library+react@16.3_11d2d49f5a29711711a9ee76b83cb539/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/auth/auth-context-mfa.test.tsx:190:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/35]⎯
+
+ FAIL  src/auth/auth-context-mfa.test.tsx > Pro — le contexte et la connexion à deux temps (S-482, R-8) > S-484 — un client qui ne porte pas les trois appels MFA (un double, un client périmé) fait REJETER chacun avec une erreur nommée « mfa-client-missing » — jamais `undefined is not a function`
+AssertionError: expected 'ctx(...).verifyMfa is not a function' to be 'mfa-client-missing' // Object.is equality
+
+Expected: "mfa-client-missing"
+Received: "ctx(...).verifyMfa is not a function"
+
+ ❯ src/auth/auth-context-mfa.test.tsx:213:23
+    211|         }
+    212|       });
+    213|       expect(message).toBe("mfa-client-missing");
+       |                       ^
+    214|     }
+    215|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-1 — un défi VERIFY : l'étape du code est rendue, la page reste `/auth/connexion`, le formulaire du mot de passe a DISPARU, aucune session n'est ouverte
+TypeError: Cannot read properties of undefined (reading 'regionLabel')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <output
+        data-testid="chemin"
+      >
+        /auth/connexion
+      </output>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card"
+        >
+          <aside
+            class="auth-decor"
+          >
+            <div
+              style="position: relative;"
+            >
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 24px;"
+              >
+                <span
+                  class="brand-lockup brand-lockup--lg"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="none"
+                    height="30"
+                    viewBox="0 0 32 32"
+                    width="30"
+                  >
+                    <circle
+                      cx="12"
+                      cy="16"
+                      fill="none"
+                      r="7"
+                      stroke="var(--accent)"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                  <span>
+                    <span
+                      class="brand-word"
+                    >
+                      ZWADJ
+                      <span
+                        class="brand-suffix"
+                      >
+                         · 
+                        PRO
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div
+                  style="display: flex; align-items: center; gap: 8px;"
+                >
+                  <button
+                    aria-label="Changer de thème"
+                    class="theme-toggle"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon-moon"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                      />
+                    </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="icon-sun"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                      <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-label="Langue"
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    العربية
+                  </button>
+                </div>
+              </div>
+              <h2
+                class="auth-title"
+              >
+                Bon retour parmi nous.
+              </h2>
+              <p
+                class="auth-subtitle"
+              >
+                Gérez vos demandes de réservation, votre calendrier et vos salles.
+              </p>
+            </div>
+            <ul
+              class="auth-bullets"
+            >
+              <li>
+                Commission sur le prix de base uniquement — jamais sur vos services
+              </li>
+              <li>
+                Rien n'est réservé sans vous : chaque demande attend votre confirmation
+              </li>
+              <li>
+                Interface bilingue français · arabe
+              </li>
+            </ul>
+          </aside>
+          <section
+            class="auth-formpane"
+          >
+            <nav
+              aria-label="Mon compte"
+              class="tabbar"
+            >
+              <a
+                aria-current="page"
+                class="tab"
+                data-discover="true"
+                href="/auth/connexion"
+              >
+                Connexion
+              </a>
+              <a
+                class="tab"
+                data-discover="true"
+                href="/auth/inscription"
+              >
+                Inscription
+              </a>
+            </nav>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Connexion
+              </h1>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Une erreur est survenue. Réessayez dans un instant.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_0_"
+                    >
+                      Email
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="email"
+                  dir="ltr"
+                  id="_r_0_"
+                  placeholder="contact@salle.dz"
+                  required=""
+                  type="email"
+                  value="admin@example.dz"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_1_"
+                    >
+                      Mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_1_"
+                  required=""
+                  type="password"
+                  value="Motdepasse-d-essai1"
+                />
+              </div>
+              <div
+                style="text-align: end;"
+              >
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/mot-de-passe-oublie"
+                  style="font-size: 12.5px;"
+                >
+                  Mot de passe oublié ?
+                </a>
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Se connecter
+              </button>
+              <p
+                class="form-foot"
+              >
+                Pas encore de compte ?
+                 
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/inscription"
+                >
+                  Créer un compte
+                </a>
+              </p>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/auth/login-page-mfa.test.tsx:86:71
+     84|     const { chemin, client } = monter({ login: vi.fn().mockResolvedVal…
+     85|     await seConnecter();
+     86|     await elementAttendu(() => screen.queryByRole("region", { name: T.…
+       |                                                                       ^
+     87|     expect(chemin()).toBe(LOGIN_PATH);
+     88|     expect(screen.queryByLabelText(LOGIN.password, { exact: true })).t…
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > un code accepté : `verifyMfa` reçoit le jeton ET le code, et on arrive SOUS `/admin` (la destination suit le rôle)
+TypeError: Cannot read properties of undefined (reading 'verify')
+ ❯ src/auth/login-page-mfa.test.tsx:96:20
+     94|     const { chemin, client } = monter({ login: vi.fn().mockResolvedVal…
+     95|     await seConnecter();
+     96|     await saisir(T.verify.codeLabel, "‹totp masqué›");
+       |                    ^
+     97|     await waitFor(() => expect(chemin()).toBe(ADMIN_PATH));
+     98|     expect(client.verifyMfa).toHaveBeenCalledWith({ challengeToken: JE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-10 — un code refusé : le texte du refus, la page ne bouge pas
+TypeError: Cannot read properties of undefined (reading 'verify')
+ ❯ src/auth/login-page-mfa.test.tsx:104:20
+    102|     const { chemin } = monter({ login: vi.fn().mockResolvedValue(DEFI(…
+    103|     await seConnecter();
+    104|     await saisir(T.verify.codeLabel, "‹totp masqué›");
+       |                    ^
+    105|     const alerte = await elementAttendu(() => screen.queryByRole("aler…
+    106|     expect(alerte.textContent).toBe(T.verify.refused);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > MF-14 — « Revenir à la connexion » rend le FORMULAIRE, mot de passe VIDÉ ; le défi est oublié : un nouvel envoi rappelle `login`
+TypeError: Cannot read properties of undefined (reading 'regionLabel')
+
+Ignored nodes: comments, script, style
+<html
+  dir="ltr"
+  lang="fr"
+>
+  <head />
+  <body>
+    <div>
+      <output
+        data-testid="chemin"
+      >
+        /auth/connexion
+      </output>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card"
+        >
+          <aside
+            class="auth-decor"
+          >
+            <div
+              style="position: relative;"
+            >
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 24px;"
+              >
+                <span
+                  class="brand-lockup brand-lockup--lg"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="none"
+                    height="30"
+                    viewBox="0 0 32 32"
+                    width="30"
+                  >
+                    <circle
+                      cx="12"
+                      cy="16"
+                      fill="none"
+                      r="7"
+                      stroke="var(--accent)"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                  <span>
+                    <span
+                      class="brand-word"
+                    >
+                      ZWADJ
+                      <span
+                        class="brand-suffix"
+                      >
+                         · 
+                        PRO
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div
+                  style="display: flex; align-items: center; gap: 8px;"
+                >
+                  <button
+                    aria-label="Changer de thème"
+                    class="theme-toggle"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon-moon"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                      />
+                    </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="icon-sun"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                      <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-label="Langue"
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    العربية
+                  </button>
+                </div>
+              </div>
+              <h2
+                class="auth-title"
+              >
+                Bon retour parmi nous.
+              </h2>
+              <p
+                class="auth-subtitle"
+              >
+                Gérez vos demandes de réservation, votre calendrier et vos salles.
+              </p>
+            </div>
+            <ul
+              class="auth-bullets"
+            >
+              <li>
+                Commission sur le prix de base uniquement — jamais sur vos services
+              </li>
+              <li>
+                Rien n'est réservé sans vous : chaque demande attend votre confirmation
+              </li>
+              <li>
+                Interface bilingue français · arabe
+              </li>
+            </ul>
+          </aside>
+          <section
+            class="auth-formpane"
+          >
+            <nav
+              aria-label="Mon compte"
+              class="tabbar"
+            >
+              <a
+                aria-current="page"
+                class="tab"
+                data-discover="true"
+                href="/auth/connexion"
+              >
+                Connexion
+              </a>
+              <a
+                class="tab"
+                data-discover="true"
+                href="/auth/inscription"
+              >
+                Inscription
+              </a>
+            </nav>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                Connexion
+              </h1>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                Une erreur est survenue. Réessayez dans un instant.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_6_"
+                    >
+                      Email
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="email"
+                  dir="ltr"
+                  id="_r_6_"
+                  placeholder="contact@salle.dz"
+                  required=""
+                  type="email"
+                  value="admin@example.dz"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_7_"
+                    >
+                      Mot de passe
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    Afficher
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_7_"
+                  required=""
+                  type="password"
+                  value="Motdepasse-d-essai1"
+                />
+              </div>
+              <div
+                style="text-align: end;"
+              >
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/mot-de-passe-oublie"
+                  style="font-size: 12.5px;"
+                >
+                  Mot de passe oublié ?
+                </a>
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                Se connecter
+              </button>
+              <p
+                class="form-foot"
+              >
+                Pas encore de compte ?
+                 
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/inscription"
+                >
+                  Créer un compte
+                </a>
+              </p>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/auth/login-page-mfa.test.tsx:113:71
+    111|     const { client } = monter({ login: vi.fn().mockResolvedValue(DEFI(…
+    112|     await seConnecter();
+    113|     await elementAttendu(() => screen.queryByRole("region", { name: T.…
+       |                                                                       ^
+    114|     fireEvent.click(elementPresent(() => screen.queryByRole("button", …
+    115|     const motDePasse = (await elementAttendu(() => screen.queryByLabel…
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-8 de bout en bout — l'inscription : après `confirm` la page NE PART PAS (les dix codes sont à l'écran, `/auth/connexion`) ; « Je les ai notés » mène sous `/admin` et les codes ne sont plus dans le document
+TypeError: Cannot read properties of undefined (reading 'enroll')
+ ❯ src/auth/login-page-mfa.test.tsx:125:20
+    123|     const { chemin, client } = monter({ login: vi.fn().mockResolvedVal…
+    124|     await seConnecter();
+    125|     await saisir(T.enroll.codeLabel, "ENR0-LL42");
+       |                    ^
+    126|     await saisir(T.enroll.firstCodeLabel, "‹totp masqué›");
+    127|     const noter = await elementAttendu(() => screen.queryByRole("butto…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > S-483 (MF-18) — sur la page ARABE, l'étape reste en FRANÇAIS, `lang=fr` `dir=ltr`, alors que la page est en RTL
+TypeError: Cannot read properties of undefined (reading 'regionLabel')
+
+Ignored nodes: comments, script, style
+<html
+  dir="rtl"
+  lang="ar"
+>
+  <head />
+  <body>
+    <div>
+      <output
+        data-testid="chemin"
+      >
+        /auth/connexion
+      </output>
+      <main
+        class="auth-main"
+      >
+        <div
+          class="auth-card"
+        >
+          <aside
+            class="auth-decor"
+          >
+            <div
+              style="position: relative;"
+            >
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 24px;"
+              >
+                <span
+                  class="brand-lockup brand-lockup--lg"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="none"
+                    height="30"
+                    viewBox="0 0 32 32"
+                    width="30"
+                  >
+                    <circle
+                      cx="12"
+                      cy="16"
+                      fill="none"
+                      r="7"
+                      stroke="var(--accent)"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 20 9 A 7 7 0 0 0 14.5 21.4"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M 14.5 10.6 A 7 7 0 1 1 20 23"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-linecap="round"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                  <span>
+                    <span
+                      class="brand-word"
+                    >
+                      ZWADJ
+                      <span
+                        class="brand-suffix"
+                      >
+                         · 
+                        PRO
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div
+                  style="display: flex; align-items: center; gap: 8px;"
+                >
+                  <button
+                    aria-label="تغيير المظهر"
+                    class="theme-toggle"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon-moon"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                      />
+                    </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="icon-sun"
+                      fill="none"
+                      height="15"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="15"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                      <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-label="اللغة"
+                    class="btn btn-ghost"
+                    type="button"
+                  >
+                    Français
+                  </button>
+                </div>
+              </div>
+              <h2
+                class="auth-title"
+              >
+                مرحباً بعودتكم.
+              </h2>
+              <p
+                class="auth-subtitle"
+              >
+                أديروا طلبات الحجز والتقويم وقاعاتكم.
+              </p>
+            </div>
+            <ul
+              class="auth-bullets"
+            >
+              <li>
+                عمولة على السعر الأساسي فقط — أبداً على خدماتكم
+              </li>
+              <li>
+                لا يُحجز شيء بدونكم: كل طلب ينتظر تأكيدكم
+              </li>
+              <li>
+                واجهة ثنائية اللغة فرنسية · عربية
+              </li>
+            </ul>
+          </aside>
+          <section
+            class="auth-formpane"
+          >
+            <nav
+              aria-label="حسابي"
+              class="tabbar"
+            >
+              <a
+                aria-current="page"
+                class="tab"
+                data-discover="true"
+                href="/auth/connexion"
+              >
+                تسجيل الدخول
+              </a>
+              <a
+                class="tab"
+                data-discover="true"
+                href="/auth/inscription"
+              >
+                إنشاء حساب
+              </a>
+            </nav>
+            <form
+              class="form"
+              novalidate=""
+            >
+              <h1>
+                تسجيل الدخول
+              </h1>
+              <p
+                class="alert alert-error"
+                role="alert"
+              >
+                حدث خطأ. أعيدوا المحاولة بعد قليل.
+              </p>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_a_"
+                    >
+                      البريد الإلكتروني
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                </div>
+                <input
+                  autocomplete="email"
+                  dir="ltr"
+                  id="_r_a_"
+                  placeholder="contact@salle.dz"
+                  required=""
+                  type="email"
+                  value="admin@example.dz"
+                />
+              </div>
+              <div
+                class="field"
+              >
+                <div
+                  class="field-head"
+                >
+                  <span>
+                    <label
+                      for="_r_b_"
+                    >
+                      كلمة المرور
+                    </label>
+                    <span
+                      aria-hidden="true"
+                      class="req"
+                    >
+                      *
+                    </span>
+                  </span>
+                  <button
+                    class="pw-toggle"
+                    type="button"
+                  >
+                    إظهار
+                  </button>
+                </div>
+                <input
+                  autocomplete="current-password"
+                  dir="ltr"
+                  id="_r_b_"
+                  required=""
+                  type="password"
+                  value="Motdepasse-d-essai1"
+                />
+              </div>
+              <div
+                style="text-align: end;"
+              >
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/mot-de-passe-oublie"
+                  style="font-size: 12.5px;"
+                >
+                  نسيتم كلمة المرور؟
+                </a>
+              </div>
+              <button
+                class="btn btn-accent"
+                type="submit"
+              >
+                تسجيل الدخول
+              </button>
+              <p
+                class="form-foot"
+              >
+                ليس لديكم حساب؟
+                 
+                <a
+                  class="link-accent"
+                  data-discover="true"
+                  href="/auth/inscription"
+                >
+                  إنشاء حساب
+                </a>
+              </p>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ src/auth/login-page-mfa.test.tsx:144:86
+    142|     monter({ login: vi.fn().mockResolvedValue(DEFI("VERIFY")) });
+    143|     await seConnecter({ email: AR.email, password: AR.password, submit…
+    144|     const region = await elementAttendu(() => screen.queryByRole("regi…
+       |                                                                                      ^
+    145|     expect(region.getAttribute("lang")).toBe("fr");
+    146|     expect(region.getAttribute("dir")).toBe("ltr");
+ ❯ src/test-support/native-presence.ts:21:30
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-5 — un PRO passe comme avant : AUCUNE étape MFA, il arrive au tableau de bord
+TypeError: Cannot read properties of undefined (reading 'regionLabel')
+ ❯ src/auth/login-page-mfa.test.tsx:155:51
+    153|     await seConnecter();
+    154|     await waitFor(() => expect(chemin()).toBe(DASHBOARD_PATH));
+    155|     expect(screen.queryByRole("region", { name: T.regionLabel })).toBe…
+       |                                                   ^
+    156|     expect(client.verifyMfa).not.toHaveBeenCalled();
+    157|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > R-4 — drapeau FERMÉ : un administrateur reçoit une SESSION, passe comme avant sous `/admin`, sans étape MFA
+TypeError: Cannot read properties of undefined (reading 'regionLabel')
+ ❯ src/auth/login-page-mfa.test.tsx:163:51
+    161|     await seConnecter();
+    162|     await waitFor(() => expect(chemin()).toBe(ADMIN_PATH));
+    163|     expect(screen.queryByRole("region", { name: T.regionLabel })).toBe…
+       |                                                   ^
+    164|     expect(client.verifyMfa).not.toHaveBeenCalled();
+    165|     expect(client.enrollStart).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/35]⎯
+
+ FAIL  src/auth/login-page-mfa.test.tsx > LoginPage — un DÉFI ouvre l'étape MFA, une session passe comme avant > un refus ordinaire du login (mauvais mot de passe) garde son comportement : le message du formulaire, aucune étape MFA
+TypeError: Cannot read properties of undefined (reading 'regionLabel')
+ ❯ src/auth/login-page-mfa.test.tsx:173:51
+    171|     const alerte = await elementAttendu(() => screen.queryByRole("aler…
+    172|     expect(alerte.textContent).toBe(messages.fr.auth.errors.invalidCre…
+    173|     expect(screen.queryByRole("region", { name: T.regionLabel })).toBe…
+       |                                                   ^
+    174|   });
+    175| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/35]⎯
+
+ FAIL  src/admin/mfa/mfa-source-guard.test.ts > le périmètre parcouru (D290) > les sources de l'application et celles de l'étape MFA sont trouvées (le « 0 » d'une garde ne vaut rien sur zéro fichier)
+AssertionError: expected 98 to be greater than 100
+ ❯ src/admin/mfa/mfa-source-guard.test.ts:35:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/35]⎯
+
+ FAIL  src/admin/mfa/mfa-source-guard.test.ts > R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > `backupCodes` n'est nommé, dans l'administration, que par le flux ; dans toute l'application, que par le flux et le contexte (qui rend la réponse à l'appelant)
+AssertionError: expected [] to deeply equal [ 'admin/mfa/mfa-flow.tsx' ]
+
+- Expected
++ Received
+
+- [
+-   "admin/mfa/mfa-flow.tsx",
+- ]
++ []
+
+ ❯ src/admin/mfa/mfa-source-guard.test.ts:50:47
+     48| describe("R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL …
+     49|   it("`backupCodes` n'est nommé, dans l'administration, que par le flu…
+     50|     expect(nommant(/\bbackupCodes\b/, ADMIN)).toEqual(["admin/mfa/mfa-…
+       |                                               ^
+     51|     expect(nommant(/\bbackupCodes\b/)).toEqual(["admin/mfa/mfa-flow.ts…
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/35]⎯
+
+ FAIL  src/admin/mfa/mfa-source-guard.test.ts > R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > la clé et le lien se LISENT (`.secret`, `.otpauthUrl`, ou une déstructuration) dans le flux seul ; l'écran de la clé ne les reçoit qu'en propriétés
+AssertionError: expected [] to deeply equal [ 'admin/mfa/mfa-flow.tsx' ]
+
+- Expected
++ Received
+
+- [
+-   "admin/mfa/mfa-flow.tsx",
+- ]
++ []
+
+ ❯ src/admin/mfa/mfa-source-guard.test.ts:56:37
+     54|   it("la clé et le lien se LISENT (`.secret`, `.otpauthUrl`, ou une dé…
+     55|     const lecture = /\.\s*(?:secret|otpauthUrl)\b|\{[^}]*\b(?:secret|o…
+     56|     expect(nommant(lecture, ADMIN)).toEqual(["admin/mfa/mfa-flow.tsx"]…
+       |                                     ^
+     57|   });
+     58| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/35]⎯
+
+ FAIL  src/admin/mfa/mfa-source-guard.test.ts > R-2 — UN SEUL fichier lit les dix codes de secours, UN SEUL lit la clé et le lien > le jeton de défi n'est nommé ni par le contexte ni par un écran : il ne voyage que dans le flux
+AssertionError: expected [] to deeply equal [ 'admin/mfa/mfa-flow.tsx' ]
+
+- Expected
++ Received
+
+- [
+-   "admin/mfa/mfa-flow.tsx",
+- ]
++ []
+
+ ❯ src/admin/mfa/mfa-source-guard.test.ts:60:43
+     58| 
+     59|   it("le jeton de défi n'est nommé ni par le contexte ni par un écran …
+     60|     expect(nommant(/\bchallengeToken\b/)).toEqual(["admin/mfa/mfa-flow…
+       |                                           ^
+     61|   });
+     62| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/35]⎯
+
+ FAIL  src/admin/mfa/mfa-source-guard.test.ts > l'écran des codes n'a AUCUN crochet d'état ni de routage (ME-1, patron de D359) > ni état, ni référence, ni effet, ni contexte, ni routage, ni import d'un fournisseur
+AssertionError: expected 0 to be greater than 50
+ ❯ src/admin/mfa/mfa-source-guard.test.ts:67:27
+     65|   it("ni état, ni référence, ni effet, ni contexte, ni routage, ni imp…
+     66|     const source = de("admin/mfa/mfa-backup-codes-screen.tsx");
+     67|     expect(source.length).toBeGreaterThan(50);
+       |                           ^
+     68|     expect(/\buse(State|Reducer|Ref|Effect|LayoutEffect|Context|Memo|C…
+     69|     expect(/from\s+["'][^"']*(auth-context|react-router|walkin-draft-c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/35]⎯
+
+ FAIL  src/admin/mfa/mfa-source-guard.test.ts > R-2, MF-5, MF-6, MF-7 — rien ne s'écrit nulle part > aucune source de l'administration n'écrit dans un stockage, une adresse, un historique ni le presse-papiers
+AssertionError: expected 7 to be greater than 10
+ ❯ src/admin/mfa/mfa-source-guard.test.ts:91:26
+     89|   ];
+     90|   it("aucune source de l'administration n'écrit dans un stockage, une …
+     91|     expect(ADMIN.length).toBeGreaterThan(10);
+       |                          ^
+     92|     for (const s of ADMIN) for (const motif of INTERDITS) expect(motif…
+     93|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/35]⎯
+
