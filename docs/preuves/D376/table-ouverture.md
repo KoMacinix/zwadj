@@ -168,3 +168,5 @@ docs/preuves/D376/controle-fin-de-lot.txt
 ## C. Extensions
 
 *(aucune à l'ouverture)*
+
+**Extension 1** (09/12/2026, AVANT le commit des pièces des rouges qui l'emploie) — `docs/preuves/D376/rouges/avant-api-premiere-passe.txt` : la PREMIÈRE passe de la famille `api` contre `52a9c7f`, versée à côté de la passe gardée. Motif : la lecture de cette première passe a montré qu'un test d'`env.spec.ts` rougissait par une EXCEPTION (`validateEnv` lève avant l'assertion : « Error: ADMIN_MFA_ENFORCED vaut true… »), pas par une `AssertionError` — illisible comme morsure (D304, R1). Le test a été corrigé (verdict écrit en assertion : valeur lue, ou message de refus), commit `test(rang-78): D376 - env.spec : les verdicts s'ecrivent en assertion…`, et la famille a été rejouée : trois `AssertionError` sur trois. `apps/api/src/config/env.spec.ts` est déjà dans cette table ; seule la pièce de la première passe est neuve.
