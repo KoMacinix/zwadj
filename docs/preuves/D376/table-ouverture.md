@@ -192,3 +192,11 @@ docs/preuves/D376/neutralisation/touchees-rejeu.txt
 - **Écart d'ORDRE déclaré** (D328, 4) : la section A fixe l'ordre « (6) le harnais `neutralize-r78.py`, (7) l'e2e ». Il a été joué dans l'ordre INVERSE pour l'e2e : les commits `9b3aed1` et `9e4bd4a` (l'e2e et les deux tests des gardes muettes C-2 et E-5) PRÉCÈDENT `bd75374` (le harnais). Motif : les cibles Z-1 à Z-5 du harnais mesurent l'e2e ; elles ne pouvaient pas être posées avant que la spec existe. Aucune règle de D328 ni de D334 n'est touchée (les rouges précèdent toujours le premier commit de code).
 - **Campagnes touchées, désignation** : `lancer-touchees.py` désigne `adm2`, `r29`, `r45`, `r58`, `r61`, `r74`, `r76`, `r78` ; `r33`, `r62`, `r72`, `r77` sont ajoutées À LA MAIN (R-6) ; `pub1` est ajoutée à la main APRÈS le correctif du harnais (sa mesure M-2 lit `r50`, une spec dont l'aide de connexion a changé). `r37` n'a pas de campagne (« neutralisés À LA MAIN », en-tête de `neutralize-r37.py`). **Aucun harnais de campagne n'a été modifié** : aucune ancre n'est périmée (les dix campagnes de la première passe autres que `r45` mordent toutes leurs cibles ; `r45`, ci-dessous).
 - **`r45` : UN ÉCART ANTÉRIEUR AU LOT, MESURÉ, NON CORRIGÉ** — 1 garde sur 4 mord, code 1, joué deux fois sur le code du lot (le même résultat), puis UNE fois avec `e2e/fixtures/harness.ts` et `e2e/playwright.config.ts` remis à leur version de `52a9c7f` (restaurés ensuite, arbre propre vérifié) : le MÊME résultat, 1 sur 4. Les cibles R45-1, R45-2 (SANS-TITRE) et R45-4 (VERT) ne rougissent pas par le test `postJson` de `d265-socket-perimee.e2e.ts` ; seul le test `apiCall` mord. **La cause n'est pas établie**. Les trois sorties sont versées dans `neutralisation/touchees.txt` (sections « r45 »), pas dans un fichier à part.
+
+**Extension 3** (09/12/2026, AVANT le commit du fichier qu'elle couvre) — le script du contrôle de fin de lot, qui n'était pas à la table. Chemin COMPLET :
+
+```
+docs/preuves/D376/outils/controle-fin-de-lot.sh
+```
+
+- Pièce, jamais un instrument (D291) : copie de `docs/preuves/D375/outils/controle-fin-de-lot.sh`, conditions adaptées au lot (MFA-4). Sa sortie, `docs/preuves/D376/controle-fin-de-lot.txt`, est déjà à la table (section B).
