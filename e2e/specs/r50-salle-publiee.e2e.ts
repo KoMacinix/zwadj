@@ -6,6 +6,7 @@ import ar from "../../packages/i18n/messages/ar.json";
 import fr from "../../packages/i18n/messages/fr.json";
 import { CLIENT, DATABASE_URL, PRO } from "../playwright.config";
 import { accessTokenOf, apiCall, createEnrolledAdmin, createVerifiedAccount, loginContext, seedReferentials, type Account } from "../fixtures/harness";
+import { takeBackupCode } from "../fixtures/mfa-admin";
 
 /**
  * RANG 50 (D348), LOT PUB-1 — « UNE SALLE PUBLIÉE SE VOIT SUR LE SITE CLIENT » : LE CHEMIN RÉEL APRÈS PUBLICATION, DANS UN VRAI NAVIGATEUR.
@@ -346,7 +347,8 @@ test.describe("R50 · M-2 — pourquoi une salle publiée ne s'affiche pas : cha
     await publier(admin, compteSupprime.id);
     const demande = await apiCall("POST", "/me/deletion-request", tProSupprime, {});
     expect(demande.status, demande.text).toBe(201);
-    const approbation = await apiCall("POST", `/admin/deletion-requests/${(demande.json as { id: string }).id}/approve`, tAdmin, {});
+    // Rang 79 (D377, MFA-5) : l'API de l'e2e tourne drapeau LEVÉ — l'approbation d'une suppression exige le code de la MFA de l'administrateur (un code de secours gardé : aucune attente, un pas TOTP ne sert qu'une fois). Aucune autre assertion ne change.
+    const approbation = await apiCall("POST", `/admin/deletion-requests/${(demande.json as { id: string }).id}/approve`, tAdmin, { mfaCode: takeBackupCode(admin.email) });
     expect(approbation.status, approbation.text).toBe(200);
 
     // ── Ce que lit le SITE CLIENT (après les changements d'état : la fiche n'est visitée qu'ICI, une seule fois chacune)

@@ -6,7 +6,7 @@ import fr from "../../packages/i18n/messages/fr.json";
 import { ADMIN_TEXTS } from "../../apps/pro/src/admin/admin-texts";
 import { CLIENT, DATABASE_URL, PRO } from "../playwright.config";
 import { accessTokenOf, apiCall, createEnrolledAdmin, createVerifiedAccount, loginContext, seedReferentials, type Account } from "../fixtures/harness";
-import { passerLEtapeDuCode } from "../fixtures/mfa-admin";
+import { passerLEtapeDuCode, takeBackupCode } from "../fixtures/mfa-admin";
 
 /**
  * RANG 52 (D350), LOT ADM-2 — LES ÉCRANS `/admin` DE L'APP PRO ET LE PRO QUI LIT SON REFUS : LE CHEMIN RÉEL, DANS UN VRAI NAVIGATEUR (MD-ADM-16).
@@ -253,6 +253,11 @@ test.describe("ADM-2 — les écrans d'administration, le chemin réel", () => {
       expect((await apiCall("POST", "/auth/login", undefined, { email: approuve.email, password: approuve.password })).status).toBe(200);
 
       await carteApprouve.getByRole("button", { name: T.deletions.approve }).click();
+      await page.getByRole("dialog").getByRole("button", { name: T.deletions.approveDialog.confirm }).click();
+      // Rang 79 (D377, MFA-5) : l'API de l'e2e tourne drapeau LEVÉ — le premier envoi, sans code, est refusé et la boîte demande le code de la MFA ; un code de secours gardé (aucune attente) l'approuve.
+      const champDuCode = page.getByRole("dialog").getByLabel(T.deletions.approveDialog.code.label);
+      await expect(champDuCode).toBeVisible();
+      await champDuCode.fill(takeBackupCode(admin.email) as string);
       await page.getByRole("dialog").getByRole("button", { name: T.deletions.approveDialog.confirm }).click();
       await expect(page.getByText(T.deletions.approved(approuve.email))).toBeVisible();
       expect((await apiCall("POST", "/auth/login", undefined, { email: approuve.email, password: approuve.password })).status).toBe(401);
