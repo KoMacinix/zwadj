@@ -108,9 +108,7 @@ describe("Rang 79 (D377, MFA-5, U5-5) — le code de la MFA au corps d'`approve`
   });
 
   it("⛔ le REJET ne porte JAMAIS de code : la SOURCE de `rejectDeletion` ne nomme pas `mfaCode`, et son corps ne change pas", async () => {
-    const src = readFileSync(join(__dirname, "admin-client.ts"), "utf8").replace(/
-/g, "
-");
+    const src = readFileSync(join(__dirname, "admin-client.ts"), "utf8").replace(/\r\n/g, "\n");
     const rejet = src.slice(src.indexOf("rejectDeletion: (requestId, decisionNote) =>"));
     expect(rejet.length).toBeGreaterThan(50);
     expect(rejet).not.toMatch(/mfaCode/);
