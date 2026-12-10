@@ -31,3 +31,9 @@ Le dossier `docs/preuves/D380/` recevra aussi le relevé R-1, l'instrument de me
 
 ## D. Écrit pour ne pas se lire comme tenu
 Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : le relevé R-1). Chemins COMPLETS :
+```
+docs/preuves/D380/releve/fichiers.txt
+docs/preuves/D380/releve/lecture.md
+```
