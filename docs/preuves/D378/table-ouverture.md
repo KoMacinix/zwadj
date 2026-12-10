@@ -195,3 +195,9 @@ La consigne du relecteur, versée en pièce comme à D377 (`docs/preuves/D377/co
 ```
 docs/preuves/D378/consigne.md
 ```
+
+## L. Extension 8 (déclarée APRÈS coup — constat du contrôle de fin de lot, qui l'a trouvé)
+Le journal de la porte `test` (`docs/preuves/D378/portes/test.txt`) a été commité avec les autres journaux de portes sans figurer aux extensions 5 et 6, qui listaient les autres. Chemin COMPLET :
+```
+docs/preuves/D378/portes/test.txt
+```
