@@ -91,3 +91,8 @@ apps/client/src/components/account/account-settings-view.test.tsx
 docs/preuves/D380/outils/temoin-lent.py
 docs/preuves/D380/neutralisation/temoin-lent.txt
 ```
+
+## J. Extension 6 (déclarée AVANT le commit du fichier qu'elle couvre : la campagne `r32`, qui joue `account-settings-page.test.tsx`, jouée à la main). Chemin COMPLET :
+```
+docs/preuves/D380/neutralisation/campagne-r32.txt
+```
