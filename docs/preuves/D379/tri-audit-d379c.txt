@@ -1,0 +1,5 @@
+Tri de l'audit (c) de D379 (sortie scellee : audit-secrets-d379c.txt, execution du 10/12/2026 sur l'arbre avec les pieces des portes, AVANT leur commit). Alertes ABSENTES de la sortie scellee precedente (b) : 6, toutes lues au contexte (lignes 33951 a 33965), par alertes-nouvelles.py.
+(1) portes/_index.txt (motif jeton) : la ligne de VERSEMENT que j'ai ecrite (« token= restant : 0 ») — la prose qui nomme le motif cherche, pas une valeur ; piece de ce lot.
+(2) portes/test-int.txt (une ligne) et portes/test.txt (deux lignes, 492 et 493) : des TITRES de test (« hasPassword=false », « … un membre dont le mot de passe … ») recites par vitest ; des titres, pas des valeurs (meme famille que le tri de D378).
+(3) tri-audit-d379b.txt (deux lignes) : la PROSE du tri (b) qui recite le nom de la constante de test de la sonde. Aucune valeur.
+Verdict : 0 valeur reelle. Les alertes des autres rangs sont celles de la sortie scellee precedente.
