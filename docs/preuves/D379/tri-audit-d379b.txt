@@ -1,0 +1,5 @@
+Tri de l'audit (b) de D379 (sortie scellee : audit-secrets-d379b.txt, execution du 10/12/2026 sur l'arbre avec les pieces d'apres, AVANT les commits du code et des pieces). Alertes ABSENTES de la sortie scellee precedente (a) : 3, toutes lues au contexte (lignes 33942, 33946, 33948), par alertes-nouvelles.py (calibre : negatif 0 attendu 0, positif 2 attendu 2).
+(1) docs/preuves/D379/outils/sonde-r62-apres.e2e.ts : `password: SECRET_MANAGER` — le NOM de la constante de test jetable de la sonde (copie de la sonde d'avant, deja triee en (a)). Un nom, pas une valeur.
+(2) docs/preuves/D379/tri-audit-d379a.txt (deux lignes) : la PROSE du tri (a) qui recite le motif « password: SECRET_MANAGER » ; piece de CE lot, deja triee. Aucune valeur.
+Les pieces neuves de cette passe (mesure-apres/, neutralisation/, outils/forcer-pin.py, neutraliser-r3.py, mesure-apres.ts) ne produisent aucune alerte : 0 nom d'utilisateur (grep), 0 jeton, 0 PIN reel (les PIN forces « 5273 » et « 0600 » sont des valeurs d'essai jetables ecrites dans le rapport ; les PIN des comptes jetables sont masques « <PIN> » dans les captures).
+Verdict : 0 valeur reelle.

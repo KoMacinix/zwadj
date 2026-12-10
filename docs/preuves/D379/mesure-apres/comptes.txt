@@ -1,0 +1,13 @@
+✓ calibration (−) une page réaliste SANS le PIN (adresse « / », texte, champ vide, attributs) ne rend rien pour « 5273 » (le port) ni « 0600 » (un unicode-range) : ils ne sont plus relevés
+✓ calibration (+) le PIN dans le texte rendu est vu
+✓ calibration (+) le PIN dans la valeur d'un champ est vu
+✓ calibration (+) le PIN dans un attribut est vu
+✓ calibration (+) le PIN dans la requête de l'adresse est vu
+✓ calibration (−) un autre PIN n'est pas vu
+PIN examinés : 9790 (attendu 9790)
+../../docs/preuves/D379/mesure-apres/capture-1.json : chaînes parcourues (chemin 1, texte 1, champs 0, attributs 101 ; 1303 caractères) · PIN qui feraient rougir la spec corrigée : 0 sur 9790 (attendu 0) · probabilité de faux rouge par passe = 0/9790
+../../docs/preuves/D379/mesure-apres/capture-2.json : chaînes parcourues (chemin 1, texte 1, champs 0, attributs 101 ; 1303 caractères) · PIN qui feraient rougir la spec corrigée : 0 sur 9790 (attendu 0) · probabilité de faux rouge par passe = 0/9790
+../../docs/preuves/D379/mesure-apres/capture-3.json : chaînes parcourues (chemin 1, texte 1, champs 0, attributs 101 ; 1303 caractères) · PIN qui feraient rougir la spec corrigée : 0 sur 9790 (attendu 0) · probabilité de faux rouge par passe = 0/9790
+../../docs/preuves/D379/mesure-avant/capture-1.json : chaînes parcourues (chemin 1, texte 1, champs 0, attributs 101 ; 1303 caractères) · PIN qui feraient rougir la spec corrigée : 0 sur 9790 (attendu 0) · probabilité de faux rouge par passe = 0/9790
+../../docs/preuves/D379/mesure-avant/capture-2.json : chaînes parcourues (chemin 1, texte 1, champs 0, attributs 101 ; 1303 caractères) · PIN qui feraient rougir la spec corrigée : 0 sur 9790 (attendu 0) · probabilité de faux rouge par passe = 0/9790
+../../docs/preuves/D379/mesure-avant/capture-3.json : chaînes parcourues (chemin 1, texte 1, champs 0, attributs 101 ; 1303 caractères) · PIN qui feraient rougir la spec corrigée : 0 sur 9790 (attendu 0) · probabilité de faux rouge par passe = 0/9790

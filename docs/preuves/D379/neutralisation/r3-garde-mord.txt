@@ -1,0 +1,110 @@
+D379 · R-3 · apps/pro/src/staff/staff-secret-screen.tsx · empreinte au départ 1e2cb71728e11d2b…
+✓ CALIBRATION (bras vert) : l'E-1 NON mutée passe — code 0, ligne « ok … [chromium] … E-1 » lue (le projet de préchauffage ajoute un « passed » : « 1 passed » ne se lit pas)
+
+== ADR · mutation posée : ancre 1 → 0 (attendu 0) · marqueur « window.history.replaceState » 0 → 1 (attendu 1) : OUI
+   code 1 · « 1 failed » lu · appel expect…toEqual lu : True · attendu [] lu : True · reçu lu : ['adresse (chemin ou requête)'] (attendu : ['adresse (chemin ou requête)']) · ligne de la spec (marqueur « > ») : 172
+   ── le bloc d'échec (premières lignes) ──
+   | 1) [chromium] › specs\r62-pin-verrouillage.e2e.ts:114:5 › E-1 — le choix du membre, le PIN, trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe et le PIN neuf rendu UNE fois
+   | 
+   |     Error: expect(received).toEqual(expected) // deep equality
+   | 
+   |     - Expected  - 1
+   |     + Received  + 3
+   | 
+   |     - Array []
+   |     + Array [
+   |     +   "adresse (chemin ou requête)",
+   |     + ]
+   | 
+   |       170 |     // le PIN neuf n'est NULLE PART où il pourrait fuir : ni dans le texte rendu, ni dans un champ, ni dans un attribut, ni dans l'adresse (chemin et requête). D379 : JAMAIS dans le contenu des balises `style` ni dans le port, où un
+   |       171 |     // nombre de quatre chiffres identique au PIN n'est pas une fuite (« 5273 », le port ; « 0600 », un `unicode-range` : 57 PIN sur 9 790). Le message de `toEqual([])` nomme l'endroit.
+   |     > 172 |     expect(endroitsOuLePinFuit(await capturePage(page), pinNeuf)).toEqual([]);
+   |           |                                                                   ^
+   |       173 |
+   |       174 |     // le PIN neuf ouvre, et l'ancien (verrouillé puis remplacé) n'ouvre plus
+   |       175 |     await page.getByRole("button", { name: fr.account.ui.menu.trigger }).click();
+   |         at C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\e2e\specs\r62-pin-verrouillage.e2e.ts:172:67
+   | 
+   → MORD
+
+== TXT · mutation posée : ancre 1 → 0 (attendu 0) · marqueur « document.body.append(secret) » 0 → 1 (attendu 1) : OUI
+   code 1 · « 1 failed » lu · appel expect…toEqual lu : True · attendu [] lu : True · reçu lu : ['texte rendu'] (attendu : ['texte rendu']) · ligne de la spec (marqueur « > ») : 172
+   ── le bloc d'échec (premières lignes) ──
+   | 1) [chromium] › specs\r62-pin-verrouillage.e2e.ts:114:5 › E-1 — le choix du membre, le PIN, trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe et le PIN neuf rendu UNE fois
+   | 
+   |     Error: expect(received).toEqual(expected) // deep equality
+   | 
+   |     - Expected  - 1
+   |     + Received  + 3
+   | 
+   |     - Array []
+   |     + Array [
+   |     +   "texte rendu",
+   |     + ]
+   | 
+   |       170 |     // le PIN neuf n'est NULLE PART où il pourrait fuir : ni dans le texte rendu, ni dans un champ, ni dans un attribut, ni dans l'adresse (chemin et requête). D379 : JAMAIS dans le contenu des balises `style` ni dans le port, où un
+   |       171 |     // nombre de quatre chiffres identique au PIN n'est pas une fuite (« 5273 », le port ; « 0600 », un `unicode-range` : 57 PIN sur 9 790). Le message de `toEqual([])` nomme l'endroit.
+   |     > 172 |     expect(endroitsOuLePinFuit(await capturePage(page), pinNeuf)).toEqual([]);
+   |           |                                                                   ^
+   |       173 |
+   |       174 |     // le PIN neuf ouvre, et l'ancien (verrouillé puis remplacé) n'ouvre plus
+   |       175 |     await page.getByRole("button", { name: fr.account.ui.menu.trigger }).click();
+   |         at C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\e2e\specs\r62-pin-verrouillage.e2e.ts:172:67
+   | 
+   → MORD
+
+== CHP · mutation posée : ancre 1 → 0 (attendu 0) · marqueur « insertAdjacentHTML » 0 → 1 (attendu 1) : OUI
+   code 1 · « 1 failed » lu · appel expect…toEqual lu : True · attendu [] lu : True · reçu lu : ["valeur d'un champ", "valeur d'un attribut"] (attendu : ["valeur d'un champ", "valeur d'un attribut"]) · ligne de la spec (marqueur « > ») : 172
+   ── le bloc d'échec (premières lignes) ──
+   | 1) [chromium] › specs\r62-pin-verrouillage.e2e.ts:114:5 › E-1 — le choix du membre, le PIN, trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe et le PIN neuf rendu UNE fois
+   | 
+   |     Error: expect(received).toEqual(expected) // deep equality
+   | 
+   |     - Expected  - 1
+   |     + Received  + 4
+   | 
+   |     - Array []
+   |     + Array [
+   |     +   "valeur d'un champ",
+   |     +   "valeur d'un attribut",
+   |     + ]
+   | 
+   |       170 |     // le PIN neuf n'est NULLE PART où il pourrait fuir : ni dans le texte rendu, ni dans un champ, ni dans un attribut, ni dans l'adresse (chemin et requête). D379 : JAMAIS dans le contenu des balises `style` ni dans le port, où un
+   |       171 |     // nombre de quatre chiffres identique au PIN n'est pas une fuite (« 5273 », le port ; « 0600 », un `unicode-range` : 57 PIN sur 9 790). Le message de `toEqual([])` nomme l'endroit.
+   |     > 172 |     expect(endroitsOuLePinFuit(await capturePage(page), pinNeuf)).toEqual([]);
+   |           |                                                                   ^
+   |       173 |
+   |       174 |     // le PIN neuf ouvre, et l'ancien (verrouillé puis remplacé) n'ouvre plus
+   |       175 |     await page.getByRole("button", { name: fr.account.ui.menu.trigger }).click();
+   |         at C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\e2e\specs\r62-pin-verrouillage.e2e.ts:172:67
+   | 
+   → MORD
+
+== ATT · mutation posée : ancre 1 → 0 (attendu 0) · marqueur « setAttribute("data-pin" » 0 → 1 (attendu 1) : OUI
+   code 1 · « 1 failed » lu · appel expect…toEqual lu : True · attendu [] lu : True · reçu lu : ["valeur d'un attribut"] (attendu : ["valeur d'un attribut"]) · ligne de la spec (marqueur « > ») : 172
+   ── le bloc d'échec (premières lignes) ──
+   | 1) [chromium] › specs\r62-pin-verrouillage.e2e.ts:114:5 › E-1 — le choix du membre, le PIN, trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe et le PIN neuf rendu UNE fois
+   | 
+   |     Error: expect(received).toEqual(expected) // deep equality
+   | 
+   |     - Expected  - 1
+   |     + Received  + 3
+   | 
+   |     - Array []
+   |     + Array [
+   |     +   "valeur d'un attribut",
+   |     + ]
+   | 
+   |       170 |     // le PIN neuf n'est NULLE PART où il pourrait fuir : ni dans le texte rendu, ni dans un champ, ni dans un attribut, ni dans l'adresse (chemin et requête). D379 : JAMAIS dans le contenu des balises `style` ni dans le port, où un
+   |       171 |     // nombre de quatre chiffres identique au PIN n'est pas une fuite (« 5273 », le port ; « 0600 », un `unicode-range` : 57 PIN sur 9 790). Le message de `toEqual([])` nomme l'endroit.
+   |     > 172 |     expect(endroitsOuLePinFuit(await capturePage(page), pinNeuf)).toEqual([]);
+   |           |                                                                   ^
+   |       173 |
+   |       174 |     // le PIN neuf ouvre, et l'ancien (verrouillé puis remplacé) n'ouvre plus
+   |       175 |     await page.getByRole("button", { name: fr.account.ui.menu.trigger }).click();
+   |         at C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\e2e\specs\r62-pin-verrouillage.e2e.ts:172:67
+   | 
+   → MORD
+
+== RESTAURATION : empreinte 1e2cb71728e11d2b… = départ 1e2cb71728e11d2b… : True · `git diff` du fichier vide : True
+== BILAN : 4 mordues sur 4 · 0 muette(s) (attendu 0)
