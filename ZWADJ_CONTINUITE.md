@@ -3146,6 +3146,212 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ (texte d'origine du rang 80, conservé) **RANG 80 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 79 (§ 1 d)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas ; « à placer par Ko APRÈS MFA-5 ») — **pas arbitré**. **Ce qui attend Ko avant** : **les gestes de `docs/preuves/D377/scenarios-ko.md`** (lever le drapeau, promouvoir, s'inscrire, créer une demande de suppression, l'approuver sans code puis avec un code, refermer le drapeau) et ceux de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 des rangs 71 et 74 (les migrations, la clé `MFA_ENCRYPTION_KEY`) ; la ratification de **S-492 à S-498** ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : l'intermittence du plafond de console d'`apps/client`, le code QR (si Ko le demande après ses scénarios), la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
 
+⇒ **RANG 80 : CLOS SUR LE CODE (D378, 09/12/2026) — la garde des sorties console d'`apps/client` sur `account-settings-view.test.tsx` : lot de CODE DE TEST, compteur POUR MÉMOIRE CINQUANTE-SEPT → CINQUANTE-HUIT (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** Le fichier **attend désormais les trois chargements que sa page monte** (réservations, rendez-vous, suppression : les trois textes « chargement » disparus, lus au catalogue) dans un crochet `afterEach` ; **un seul fichier de code modifié, le test** (aucun fichier de production, aucune exemption, aucun plafond, aucune valeur attendue changée, aucune assertion retirée). **MESURÉ** : l'intermittence est reproduite (0 sur 18 passes au repos ; **1 sur 20 sous 12 boucles CPU**, identique à D377 : même test, **5 = 2 `BookingsSection` + 2 `VisitBookingsSection` + 1 `DeletionSection`**, `AssertionError`) ; **le troisième émetteur, `DeletionSection`, n'était pas nommé par la consigne** (S-500). **INFÉRÉ** : le mécanisme (une mise à jour qui tombe entre la dernière ligne du test et le démontage). ⛔ **Ce que la preuve ne peut PAS dire** : le taux d'échec de l'original est de l'ordre de 2 % ; vingt passes vertes arrivent environ deux fois sur trois même sans correctif — **R-4 (fichier seul ×20 et porte `test` ×5 à 0) est TENUE et ne discrimine pas** ; aucun témoin déterministe n'a été obtenu (S-499). La garde mord toujours (G1, R-3) ; `r32` 65 sur 65 et `fc6` 12 sur 12 jouées à la main (la désignation automatique n'en retient aucune : S-501). Les six portes sur secteur ; **la seconde passe e2e a rougi sur `r62`, hors lot** (S-502). Pièces : `docs/preuves/D378/` ; section D378.
+
+⇒ **RANG 81 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 80 (§ 1 d)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas) — **pas arbitré**. **Ce qui attend Ko avant** : les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501), la coïncidence PIN / page de `r62` (S-502), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
+
+⛔ **TABLE D'OUVERTURE DU RANG 80 (D378), recopiée à l'IDENTIQUE de `docs/preuves/D378/table-ouverture.md`** (premier commit du lot, `db8684c`, SEUL ; extensions 1 à 7 : `6252adb`, `cbebcf6`, `f3bbb73`, `bdee06e`, `5b7f858` (avec la liste explicite `c070e9b`), `7111a94`, `aa64a3d` — ⚠ les extensions 1 à 5 ne sont PAS chacune seules : écart de forme déclaré, section D378 § 7) :
+
+~~~~markdown
+# D378 — rang 80 — table d'ouverture
+
+Lot : **rendre FIABLE la garde des sorties console sur `apps/client/src/components/account/account-settings-view.test.tsx`**, qui a fait rougir la porte `test` à D377 (5 avertissements `act(...)` de `BookingsSection` / `VisitBookingsSection`, contre 0) et dont D374 notait déjà l'intermittence. Lot de CODE DE TEST (il compte, D283) : compteur POUR MÉMOIRE CINQUANTE-SEPT → CINQUANTE-HUIT.
+
+## A. Le départ
+- **SHA de départ** : `ae8db98632a26bad671fecfec73b5eecf7ca13cb` ; `origin/main` identique après `git fetch` ; branche `main` ; arbre propre ; 0 stash.
+- **Numéro** : D378, pris en LISANT le registre (dernière ligne `^| D[0-9]+ |` : D377).
+- **Poste à l'ouverture** (09/12/2026) : SECTEUR (`PowerLineStatus` Online ; une première lecture, sur batterie, a arrêté la session avant toute écriture), RAM libre ≈ 7,5 Go, `chrome` 0, `headless_shell` 0 ; Docker Desktop et `zwadj-db` en marche, non démarrés par la session.
+- **Ce que la consigne décide** : R-1 mesurer avant de toucher ; R-2 synchronisation seule, dans le TEST, aucun fichier de production, aucune exemption, aucun plafond relevé ; R-3 la garde mord toujours ; R-4 fichier seul ×20 et porte `test` ×5 vertes ; R-5 hors lot : `account-settings-page.test.tsx` (Pro), `r45`, tout code de production.
+- **Règle d'arrêt** : un fichier de production à modifier, une migration, un contrat ⇒ ARRÊT ; un rouge de CE fichier à la preuve de fiabilité ⇒ ARRÊT ; sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée AVANT le commit du fichier qu'elle couvre.
+- **Ordre des commits** : (1) ce fichier, SEUL ; (2) la lecture adverse ; (3) la règle de la mesure et la règle des portes ; (4) la mesure d'avant ; (5) le test modifié ; (6) les pièces d'après ; (7) les écritures d'autorité ; (8) le contrôle de fin de lot.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+```
+apps/client/src/components/account/account-settings-view.test.tsx
+docs/preuves/D378/table-ouverture.md
+docs/preuves/D378/lecture-adverse/lecture-adverse.md
+docs/preuves/D378/regle-mesure.md
+docs/preuves/D378/regle-portes.md
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+Le dossier `docs/preuves/D378/` recevra aussi les journaux de mesure, de neutralisation et des portes : leurs chemins COMPLETS sont déclarés en extension AVANT leur commit (un préfixe ne compare rien).
+
+## C. Conditionnels
+- Une cible de neutralisation du lot (la provocation d'un avertissement `act` dans ce fichier) : sa pièce n'existe que si la mesure conclut à un correctif ; déclarée en extension le cas échéant.
+- Aucun fichier de `src/` de production, aucune migration, aucun harnais existant n'est modifié par la prévision de ce lot.
+
+## D. Écrit pour ne pas se lire comme tenu
+Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## E. Extension 1 (déclarée APRÈS coup pour trois fichiers déjà commités, et AVANT le commit de tout le reste ; `git` montre l'ordre)
+Trois fichiers sont entrés au commit de la règle sans figurer à la table B : l'honnêteté est de le dire. Chemins COMPLETS :
+```
+docs/preuves/D378/lecture-adverse/rectification-deletion.md
+docs/preuves/D378/outils/compter-act.py
+docs/preuves/D378/outils/mesure.ps1
+docs/preuves/D378/mesures/avant/_index.txt
+docs/preuves/D378/mesures/avant/S1-01.txt
+docs/preuves/D378/mesures/avant/S1-02.txt
+docs/preuves/D378/mesures/avant/S1-03.txt
+docs/preuves/D378/mesures/avant/S1-04.txt
+docs/preuves/D378/mesures/avant/S1-05.txt
+docs/preuves/D378/mesures/avant/S1-06.txt
+docs/preuves/D378/mesures/avant/S1-07.txt
+docs/preuves/D378/mesures/avant/S1-08.txt
+docs/preuves/D378/mesures/avant/S1-09.txt
+docs/preuves/D378/mesures/avant/S1-10.txt
+docs/preuves/D378/mesures/avant/S2-01.txt
+docs/preuves/D378/mesures/avant/S2-02.txt
+docs/preuves/D378/mesures/avant/S2-03.txt
+docs/preuves/D378/mesures/avant/S2-04.txt
+docs/preuves/D378/mesures/avant/S2-05.txt
+docs/preuves/D378/mesures/avant/S3-01.txt
+docs/preuves/D378/mesures/avant/S3-02.txt
+docs/preuves/D378/mesures/avant/S3-03.txt
+docs/preuves/D378/mesures/avant/resume.txt
+docs/preuves/D378/lecture-adverse/lecture-attentes.md
+```
+(Les journaux S4 éventuels, d'après-correctif et de neutralisation seront déclarés en extension 2, avant leur commit.)
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre)
+La règle de la mesure (point 2) a été DÉCLENCHÉE : S1 à S3, 0 avertissement sur 18 passes au repos ⇒ S4. Chemins COMPLETS :
+```
+docs/preuves/D378/outils/charge.ps1
+docs/preuves/D378/mesures/avant/_charge.txt
+docs/preuves/D378/mesures/avant/S4-S1-01.txt
+docs/preuves/D378/mesures/avant/S4-S1-02.txt
+docs/preuves/D378/mesures/avant/S4-S1-03.txt
+docs/preuves/D378/mesures/avant/S4-S1-04.txt
+docs/preuves/D378/mesures/avant/S4-S1-05.txt
+docs/preuves/D378/mesures/avant/S4-S1-06.txt
+docs/preuves/D378/mesures/avant/S4-S1-07.txt
+docs/preuves/D378/mesures/avant/S4-S1-08.txt
+docs/preuves/D378/mesures/avant/S4-S1-09.txt
+docs/preuves/D378/mesures/avant/S4-S1-10.txt
+docs/preuves/D378/mesures/avant/S4-S1-11.txt
+docs/preuves/D378/mesures/avant/S4-S1-12.txt
+docs/preuves/D378/mesures/avant/S4-S1-13.txt
+docs/preuves/D378/mesures/avant/S4-S1-14.txt
+docs/preuves/D378/mesures/avant/S4-S1-15.txt
+docs/preuves/D378/mesures/avant/S4-S1-16.txt
+docs/preuves/D378/mesures/avant/S4-S1-17.txt
+docs/preuves/D378/mesures/avant/S4-S1-18.txt
+docs/preuves/D378/mesures/avant/S4-S1-19.txt
+docs/preuves/D378/mesures/avant/S4-S1-20.txt
+```
+
+## G. Extension 3 (déclarée AVANT le commit des pièces qu'elle couvre)
+```
+docs/preuves/D378/mesures/avant/conclusion.md
+docs/preuves/D378/audit-secrets-d378a.txt
+docs/preuves/D378/tri-audit-d378a.txt
+```
+
+## H. Extension 4 (déclarée AVANT le commit des fichiers qu'elle couvre)
+La mesure d'avant a trouvé 0 reproduction au repos (S1 à S3) et 1 sur 20 sous charge (S4) ; le mécanisme n'étant pas discriminé, des mesures complémentaires ont été jouées (cycles de charge, balayage d'un double à N tours de microtâches, provocation). Chemins COMPLETS :
+```
+docs/preuves/D378/outils/cycles.ps1
+docs/preuves/D378/outils/mordre.py
+docs/preuves/D378/outils/repeter.py
+docs/preuves/D378/outils/provoquer.py
+docs/preuves/D378/mesures/avant-cycles/_index.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-01.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-02.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-03.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-04.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-05.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-06.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-07.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-08.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-09.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-10.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-11.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-12.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-13.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-14.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-15.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-16.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-17.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-18.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-19.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-20.txt
+docs/preuves/D378/neutralisation/mordre-sortie.txt
+docs/preuves/D378/neutralisation/repeter-N3.txt
+docs/preuves/D378/neutralisation/G0.txt
+docs/preuves/D378/neutralisation/G1.txt
+docs/preuves/D378/audit-secrets-d378b.txt
+docs/preuves/D378/tri-audit-d378b.txt
+docs/preuves/D378/mesures/apres/_index.txt
+```
+Les journaux de l'APRÈS (fichier seul ×20, porte `test` ×5 ou ×6, e2e, portes) seront déclarés en extension 5, chemins complets, avant leur commit.
+
+## I. Extension 5 (déclarée AVANT le commit des fichiers qu'elle couvre)
+```
+docs/preuves/D378/audit-secrets-d378c.txt
+docs/preuves/D378/tri-audit-d378c.txt
+docs/preuves/D378/mesures/apres/conclusion.md
+docs/preuves/D378/neutralisation/campagnes/r32.txt
+docs/preuves/D378/neutralisation/campagnes/fc6.txt
+docs/preuves/D378/portes/_index.txt
+docs/preuves/D378/portes/typecheck.txt
+docs/preuves/D378/portes/lint.txt
+docs/preuves/D378/portes/build.txt
+docs/preuves/D378/portes/test-int.txt
+docs/preuves/D378/portes/test-e2e.txt
+docs/preuves/D378/portes/test-e2e-2.txt
+docs/preuves/D378/controle-fin-de-lot.txt
+```
+et les 25 journaux `docs/preuves/D378/mesures/apres/S1-01.txt` à `S1-20.txt` et `S3-01.txt` à `S3-05.txt`, plus `docs/preuves/D378/mesures/apres/_index.txt` (déjà déclaré en extension 4).
+
+Liste explicite des 25 journaux de l'apres (chemins COMPLETS) :
+```
+docs/preuves/D378/mesures/apres/S1-01.txt
+docs/preuves/D378/mesures/apres/S1-02.txt
+docs/preuves/D378/mesures/apres/S1-03.txt
+docs/preuves/D378/mesures/apres/S1-04.txt
+docs/preuves/D378/mesures/apres/S1-05.txt
+docs/preuves/D378/mesures/apres/S1-06.txt
+docs/preuves/D378/mesures/apres/S1-07.txt
+docs/preuves/D378/mesures/apres/S1-08.txt
+docs/preuves/D378/mesures/apres/S1-09.txt
+docs/preuves/D378/mesures/apres/S1-10.txt
+docs/preuves/D378/mesures/apres/S1-11.txt
+docs/preuves/D378/mesures/apres/S1-12.txt
+docs/preuves/D378/mesures/apres/S1-13.txt
+docs/preuves/D378/mesures/apres/S1-14.txt
+docs/preuves/D378/mesures/apres/S1-15.txt
+docs/preuves/D378/mesures/apres/S1-16.txt
+docs/preuves/D378/mesures/apres/S1-17.txt
+docs/preuves/D378/mesures/apres/S1-18.txt
+docs/preuves/D378/mesures/apres/S1-19.txt
+docs/preuves/D378/mesures/apres/S1-20.txt
+docs/preuves/D378/mesures/apres/S3-01.txt
+docs/preuves/D378/mesures/apres/S3-02.txt
+docs/preuves/D378/mesures/apres/S3-03.txt
+docs/preuves/D378/mesures/apres/S3-04.txt
+docs/preuves/D378/mesures/apres/S3-05.txt
+```
+
+## J. Extension 6 (déclarée AVANT le commit des fichiers qu'elle couvre)
+La seconde passe e2e a rougi sur `r62` (hors lot, famille d'intermittence connue) : une troisième passe a été jouée, d'où un journal de plus. Chemins COMPLETS :
+```
+docs/preuves/D378/portes/test-e2e-3.txt
+docs/preuves/D378/portes/etat-machine-pendant.txt
+docs/preuves/D378/audit-secrets-d378d.txt
+docs/preuves/D378/tri-audit-d378d.txt
+docs/preuves/D378/outils/controle-fin-de-lot.sh
+```
+(`docs/preuves/D378/portes/etat-machine-pendant.txt` figure aussi à la liste de l'extension 5 par son dossier ; il est déclaré ici par son chemin complet.)
+
+## K. Extension 7 (déclarée AVANT le commit du fichier qu'elle couvre)
+La consigne du relecteur, versée en pièce comme à D377 (`docs/preuves/D377/consigne.md`) — elle aurait dû figurer à la table B :
+```
+docs/preuves/D378/consigne.md
+```
+~~~~
+
 ⛔ **TABLE D'OUVERTURE DU RANG 79 (D377), recopiée à l'IDENTIQUE de `docs/preuves/D377/table-ouverture.md`** (premier commit du lot, `d6bd6d6`, SEUL ; extensions 1 à 4 : `4c4a710`, `b8a9457`, `9fc0e69`, `f87b6f9`, chacune SEULE) :
 
 ~~~~markdown
@@ -10219,7 +10425,30 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 79 · `[CODE]` **MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte** ⛔ **CLOS SUR LE CODE LE 09/12/2026 (D377)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis l'e2e et le harnais)*
+## PROCHAIN LOT — rang 80 · `[CODE DE TEST]` **la garde des sorties console d'`apps/client` sur `account-settings-view.test.tsx`** ⛔ **CLOS SUR LE CODE LE 09/12/2026 (D378)** *(la table d'ouverture seule, la lecture adverse, la règle de la mesure et celle des portes, la mesure d'avant, puis le test, puis les pièces d'après)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 80 (D378, 09/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : un fichier de test d'`apps/client` attend maintenant les trois chargements de sa page ; la fiabilité du fichier n'est PAS démontrée, elle est rendue PLAUSIBLE.** Le fichier faisait rougir la porte `test` à D377 (5 avertissements `act`) ; la cause mesurée est un test qui finit sur une assertion synchrone pendant que trois composants chargent encore. **Le taux d'échec de l'original est de l'ordre de 2 %** : une preuve par « vingt passes vertes » ne distingue pas l'avant de l'après. **Si la porte `test` rougit de nouveau sur ce fichier, ce lot n'a pas tenu : l'écrire, ne pas rejouer en silence.** Ko ne voit rien.
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **80 : CLOS SUR LE CODE** — lot de CODE DE TEST : `apps/client/src/components/account/account-settings-view.test.tsx` seul (un crochet `afterEach` qui attend les trois textes « chargement », pris au catalogue) ; **aucun fichier de production, aucune exemption, aucun plafond relevé, aucune migration** | section D378 |
+| rang suivant | **« RANG 81 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **le petit lot de test `r45`** (pas arbitré) | ordre des rangs |
+| numéros | **D378 est au registre** ; dernier numéro attribué : **D378** ; décisions de la session : **S-499 à S-505 à ratifier** ; **S-492 à S-498 (D377) RATIFIÉES par adoption** | registre |
+| compteur | POUR MÉMOIRE **CINQUANTE-HUIT** (CINQUANTE-SEPT + ce lot de code de test) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| mesure d'avant | au repos : fichier seul ×10, suite client ×5, porte `test` ×3 : **0 avertissement sur 18** ; **sous charge (12 boucles CPU), fichier seul ×20 : 1 échec, la première passe, 5 avertissements = 2 + 2 + 1, même test qu'à D377** ; 20 cycles « charge puis une passe » : 0 | `docs/preuves/D378/mesures/avant/conclusion.md`, `avant-cycles/` |
+| mesure d'après | fichier seul ×20 : 0 ; porte `test` ×5 : 0 (api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93, comptes identiques à D377) ; aucune sixième passe | `docs/preuves/D378/mesures/apres/conclusion.md` |
+| garde | **R-3 : un avertissement `act` provoqué dans ce fichier le fait rougir** (G1 : `AssertionError: 4 avertissement(s) de console…`, témoin G0 vert) ; `r32` **65 sur 65**, `fc6` **12 sur 12**, jouées à la main ; la désignation automatique n'en retient aucune | `docs/preuves/D378/neutralisation/` |
+| portes | sur `c070e9b`, sur secteur (0 échantillon sur batterie sur 36) : typecheck 0 · lint 0 · test 0 · build 0 · test:int 0 (74 fichiers / 1 212) · test:e2e 0 (149 + 1 ignoré) ; **seconde passe e2e : 1 échec `r62` (un PIN tiré au hasard, « 0600 », se retrouve dans la page : `unicode-range: U+0600-06FF`), hors lot**, troisième passe : 149 + 1 ignoré, 0 | `docs/preuves/D378/portes/` |
+| audits de secrets | (a), (b), (c), (d) : 0 valeur réelle (les alertes sont le titre de test « hasPassword=false » et l'écho des tris) | `tri-audit-d378*.txt` |
+| écritures sur la machine de Ko | **aucune** : ni sa base, ni un `.env` ; Docker Desktop et `zwadj-db` constatés en marche, non démarrés par la session | section D378 |
+| gestes de Ko | **aucun pour ce lot** ; ceux de D376 et D377 restent dus | — |
+| ce qui RESTE | (1) le rang 81 (candidat : `r45`) ; (2) les gestes de Ko ; (3) la ratification de S-499 à S-505 ; (4) **D-7 : la MFA bloque toujours tout déploiement** ; (5) la fiabilité du fichier à surveiller (la limite ci-dessus) ; (6) les entrées de backlog neuves (« Reports du 09/12/2026 — rang 80 ») ; (7) le fournisseur des fonds de carte et la relecture juridique ; (8) la pause du paiement en ligne (E3 et R1) | backlog |
+
+## ~~PROCHAIN LOT — rang 79~~ ⛔ *(D378 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 80 » juste au-dessus ; le bloc du rang 79 qui suit garde sa date. Barré avec son motif, pas effacé.)* · `[CODE]` **MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte** ⛔ **CLOS SUR LE CODE LE 09/12/2026 (D377)** *(la table d'ouverture seule, la consigne, la règle des portes, la lecture adverse et les modes avant l'autorité, les tests puis leurs rouges, puis le code, puis l'e2e et le harnais)*
 
 ### ⛔ ÉTAT À LA CLÔTURE DU RANG 79 (D377, 09/12/2026) — À LIRE EN PREMIER
 
@@ -14957,6 +15186,49 @@ vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
 
+## Session du 09/12/2026 — D378 · rang 80 CLOS SUR LE CODE, lot de CODE DE TEST : la garde des sorties console d'`apps/client` sur `account-settings-view.test.tsx`
+
+⛔ **Écrit à la clôture.** Consigne : `docs/preuves/D378/consigne.md` (verbatim). Pièces : `docs/preuves/D378/`. Arbitrage de Ko : bloc « ARBITRÉ PAR KO — LE RANG 80 (D378) » de l'ordre des rangs.
+
+### 1. Le départ
+`ae8db98`, `origin/main` identique, `main`, arbre propre, 0 stash. **La première lecture de l'état machine a trouvé le poste sur BATTERIE** (`PowerLineStatus` Offline, `Win32_Battery.BatteryStatus` 1) : la session s'est arrêtée sans rien écrire (consigne § 0) ; Ko a répondu « done » ; re-vérifié (Online, RAM libre ≈ 7,5 Go, `chrome` 0, `headless_shell` 0, Docker Desktop et `zwadj-db` en marche, non démarrés par la session).
+
+### 2. Ce qui a été mesuré (R-1) — étiqueté
+- **Règle écrite et commitée AVANT la mesure** (`regle-mesure.md`) : au repos S1 (fichier ×10), S2 (suite client ×5), S3 (porte `test` ×3) ; si 0 reproduction, **S4** sous 12 boucles CPU (diagnostic non certifiant). Instrument `compter-act.py`, calibré à deux bras sur la pièce de D377 (5 = 2 + 2 + 1).
+- **MESURÉ** : au repos, **0 avertissement sur 18 passes** ; sous charge, **1 passe sur 20** (la première après le démarrage de la charge) : **identique à D377** — même test (« ⚠ un premier chiffre refusé reste SEUL… »), `AssertionError: 5 avertissement(s) de console`, mêmes cinq lignes.
+- **MESURÉ — un troisième émetteur** : `DeletionSection` (`account-settings-view.tsx:354`, `getDeletionRequest().then(setCurrent…)`) ; la consigne et le backlog ne nommaient que `BookingsSection` et `VisitBookingsSection`. **Rectification de la lecture adverse écrite AVANT la règle** (`lecture-adverse/rectification-deletion.md`) : l'attente doit couvrir TROIS chargements.
+- **LU** (`lecture-attentes.md`) : aucune attente du fichier ne porte sur un des trois chargements ; six tests finissent sur une assertion synchrone après l'apparition du formulaire.
+- **INFÉRÉ** : le mécanisme (une mise à jour entre la dernière ligne et le démontage). **Aucun témoin déterministe** : un balayage d'un double à N tours de microtâches (`mordre.py`, 39 passes) n'a rien produit ; **un N = 3 avait fait échouer l'original une fois pendant un balayage préliminaire, 25 répétitions n'ont plus rien donné** — c'était l'intermittence, pas un déterminisme.
+
+### 3. Ce qui a été fait
+Un seul fichier de code, le test (`8a8c2e6`) : un crochet `afterEach` qui attend, par `waitFor`, que les trois textes « chargement » (pris au catalogue, jamais recopiés : D209-6) aient disparu ; `afterEach` importé de vitest ; rien d'autre. **R-2 tenue** : aucun fichier de production, aucune exemption, aucun plafond relevé, aucune valeur attendue changée, aucune assertion retirée, aucun délai.
+
+### 4. Ce qui a été prouvé après (R-3, R-4)
+- Fichier seul ×20 : 0 avertissement ; porte `test` ×5 : 0 (comptes identiques à D377) ; aucune sixième passe.
+- **R-3** : G1 (un avertissement provoqué, `provoquer.py`) : `AssertionError: 4 avertissement(s) de console dans un fichier NON exempté`, `BookingsSection` et `VisitBookingsSection` ; témoin G0 vert ; fichier restauré (empreinte). `neutralize-r32.py` **65 sur 65**, `neutralize-fc6.py` **12 sur 12**, jouées **à la main** : `lancer-campagnes.py` ne désigne aucune campagne (S-501).
+- **Portes** sur `c070e9b`, secteur : typecheck 0, lint 0, test 0, build 0, test:int 0 (74 / 1 212), test:e2e 0 (149 + 1 ignoré). **Seconde passe e2e : 1 échec, `r62` E-1, `expect(html).not.toContain("0600")` : le PIN tiré au hasard était « 0600 », et la page contient `unicode-range: U+0600-06FF`** (lu dans la sortie) — la famille de l'intermittence déjà écrite à D363 (« 5273 », le port) ; troisième passe : 149 + 1 ignoré, 0.
+
+### 5. ⛔ Ce que la preuve ne peut pas dire
+Le taux d'échec de l'original est de l'ordre de **2 %** (trois échecs observés sur une centaine de passes). **Vingt passes vertes arrivent environ 2 fois sur 3 même SANS correctif.** R-4 est tenue ; elle est NÉCESSAIRE, elle ne DÉMONTRE pas. Le mécanisme reste inféré. **Si la porte `test` rougit de nouveau sur ce fichier, le lot n'a pas tenu.** Le crochet est un `afterEach` : une mise à jour qui tomberait DANS le corps d'un test n'est pas couverte (G1 le montre : la garde rougit alors, comme voulu). Les autres fichiers de `apps/client` qui montent plusieurs chargements ne sont pas relevés.
+
+### 6. Décisions prises par la session — S-499 à S-505, à ratifier
+- **S-499** : écrire la limite de la preuve (§ 5) dans l'état, l'AGENTS et le rapport, plutôt que « fiabilisé ». *Pour Ko* : rien à faire ; si la porte rougit encore sur ce fichier, on rouvre.
+- **S-500** : l'attente couvre les TROIS chargements, `DeletionSection` comprise (le troisième n'était pas nommé par la consigne ; c'est toujours le TEST seul). *Pour Ko* : rien.
+- **S-501** : `lancer-campagnes.py` ne désigne aucune campagne pour un test qui n'est cité que par une chaîne `_vitest(...)` ; `r32` et `fc6` jouées à la main (consigne : « désignée par `lancer-touchees.py` ET à la main »). Entrée de backlog : fiabiliser la désignation.
+- **S-502** : la seconde passe e2e a rougi sur `r62` (coïncidence PIN / page, « 0600 ») : lue, notée, hors lot (R-5), troisième passe jouée ; **fréquence au backlog** (seconde occurrence connue de la famille, après « 5273 »).
+- **S-503** : les balayages non concluants (`mordre.py`, verdict « NON CONFORME », `repeter.py`) sont versés tels quels, avec leurs sorties, pas retirés.
+- **S-504** : `_charge.txt` dit « 0 sur 12 » boucles démarrées : **faux** (13 processus `node` relevés pendant la passe) ; pièce non corrigée (D295), défaut écrit dans la conclusion de la mesure d'avant.
+- **S-505** : la session a utilisé **`git stash`** une fois (le test corrigé mis de côté pour rejouer l'original pendant les 20 cycles), `git stash pop` ensuite, `0` stash à la fin ; la consigne de départ disait « sans stash » comme état d'entrée, pas comme interdiction ; déclaré.
+
+### 7. Écarts de FORME déclarés
+Les extensions 3, 4 et 5 de la table sont entrées **dans le même commit que les pièces qu'elles couvrent** (`f3bbb73`, `bdee06e`, `5b7f858`), l'extension 1 avec le pilote de mesure (`6252adb`), l'extension 2 avec le pilote de charge (`cbebcf6`) : `git` ne montre pas leur ordre interne ; le contrôle de fin de lot le dit (§ 5). Trois fichiers (rectification, `compter-act.py`, `mesure.ps1`) sont entrés au commit de la règle avant d'être à la table : extension 1, « déclarée APRÈS coup ».
+
+### 8. Écritures sur la machine de Ko
+**Aucune** : ni sa base, ni un `.env`. Docker Desktop et `zwadj-db` constatés en marche, non démarrés par la session.
+
+### 9. Table d'ouverture
+Recopiée à l'identique dans l'ordre des rangs (bloc du rang 80).
+
 ## Session du 09/12/2026 — D377 · rang 79 CLOS SUR LE CODE, lot de CODE : MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte
 
 ⛔ **Arbitrage** : adoption par Ko de la consigne du relecteur « RANG 79 — MFA-5 : LE CODE DE LA MFA AVANT L'APPROBATION IRRÉVERSIBLE D'UNE SUPPRESSION DE COMPTE » (texte proposé par le relecteur le 09/12/2026) — verbatim : `docs/preuves/D377/consigne.md` ; bloc « ARBITRÉ PAR KO — LE RANG 79 (D377) » de l'ordre des rangs (première écriture d'autorité du lot, `cf9f0b2`, SEULE). **Numéro** : D377, pris en LISANT le registre (dernière ligne `^| D[0-9]+ |` : D376). **SHA de départ** : `ae25ba04ecf34bb447487518021943c24afd655d`.
@@ -15020,7 +15292,7 @@ Sur `50346c3` (code final, arbre propre) : **typecheck 0 · lint 0 · test 1 à 
 
 ### 10. Ce qui est écrit pour ne pas se lire comme tenu
 
-(1) **La fenêtre « rétrogradé pendant l'action » est ouverte** (§ 5) : un administrateur dont le code vient d'être vérifié et qui est rétrogradé juste après approuve quand même. (2) **Des codes FAUX peuvent mettre en pause le facteur du VRAI administrateur** (le même compteur que la connexion, c'est le sens de « le même vérificateur ») : la protection est la limite de débit, pas l'impossibilité. (3) **Un code est brûlé sur une demande déjà décidée** (S-494). (4) **Le coût d'un HMAC et d'une transaction de plus par approbation n'est pas mesuré.** (5) **La phrase « le champ paraît au premier refus » n'a jamais été vue par un humain** : l'e2e la joue dans un navigateur, Ko ne l'a pas regardée ; les textes français ne sont relus par personne (S-421). (6) **L'intermittence du plafond de console de `apps/client` est OUVERTE** (§ 7.3). (7) **`r45` reste à 1 garde sur 4**, antérieur au lot, hors lot (1 d). (8) **Aucun lecteur d'écran réel n'a été essayé sur la boîte.** (9) ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** : tant que Ko n'a pas joué les scénarios (lever le drapeau dans son `.env`, promouvoir, s'inscrire, approuver sans code puis avec un code), rien n'établit que la MFA fonctionne chez lui, et la production n'a ni son drapeau, ni sa clé, ni sa migration : **aucun déploiement n'est autorisé par ce lot**.
+(1) **La fenêtre « rétrogradé pendant l'action » est ouverte** (§ 5) : un administrateur dont le code vient d'être vérifié et qui est rétrogradé juste après approuve quand même. (2) **Des codes FAUX peuvent mettre en pause le facteur du VRAI administrateur** (le même compteur que la connexion, c'est le sens de « le même vérificateur ») : la protection est la limite de débit, pas l'impossibilité. (3) **Un code est brûlé sur une demande déjà décidée** (S-494). (4) **Le coût d'un HMAC et d'une transaction de plus par approbation n'est pas mesuré.** (5) **La phrase « le champ paraît au premier refus » n'a jamais été vue par un humain** : l'e2e la joue dans un navigateur, Ko ne l'a pas regardée ; les textes français ne sont relus par personne (S-421). (6) **L'intermittence du plafond de console de `apps/client` est OUVERTE** (§ 7.3). ⛔ *(D378, 09/12/2026 : **TRAITÉE par le rang 80** — mesurée et corrigée dans le test, fiabilité plausible mais non démontrée ; « OUVERTE » reste vrai de la garantie, pas de l'absence de correctif. Annoté, pas réécrit.)* (7) **`r45` reste à 1 garde sur 4**, antérieur au lot, hors lot (1 d). (8) **Aucun lecteur d'écran réel n'a été essayé sur la boîte.** (9) ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** : tant que Ko n'a pas joué les scénarios (lever le drapeau dans son `.env`, promouvoir, s'inscrire, approuver sans code puis avec un code), rien n'établit que la MFA fonctionne chez lui, et la production n'a ni son drapeau, ni sa clé, ni sa migration : **aucun déploiement n'est autorisé par ce lot**.
 
 ### 11. Écritures sur la machine de Ko
 
@@ -37412,3 +37684,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D375 | A | D375 — rang 77 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 77 — MFA-3 : L'INSCRIPTION D'UN ADMINISTRATEUR À LA MFA (DRAPEAU FERMÉ) », verbatim : `docs/preuves/D375/consigne.md` ; S-449 à S-464 ratifiées) et **CLOS SUR LE CODE le 08/12/2026**, lot de **CODE** à méthode RENFORCÉE (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-QUATRE → CINQUANTE-CINQ ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-3, l'inscription d'un administrateur à la MFA (drapeau FERMÉ)** — `POST /auth/mfa/enroll/start` (le secret tiré, scellé pour le compte, gardé non confirmé, rendu UNE fois en Base32 groupé et en lien `otpauth://`, `no-store`) et `POST /auth/mfa/enroll/confirm` (le premier code TOTP : sous le verrou du compte, rôle et statut relus, le facteur naît, dix codes de secours rendus UNE fois, le code d'inscription et le défi consommés, la session avec sa preuve, une ligne `mfa.enroll`, UNE transaction) ; le secret en attente LIÉ au défi qui l'a fait naître (échéance égale, aucune colonne) ; le MÊME 401 `MFA_INVALID` pour tout refus ; drapeau fermé : rien n'est écrit ; types et client d'API (`enrollStart`, `enrollConfirm` sur `AdminMfaAuthClient`) ; **aucune migration, aucun écran, aucune ligne d'`apps/pro` ni d'`apps/client`**. Rouges contre `c87e19e` (`7727b19`) AVANT le code (`ab1e246`) : intégration 39 `AssertionError` sur 40 — **par absence** (404) — ; la première passe avait trouvé 14 tests de ma main rouges par `TypeError`, corrigés avant. `neutralize-r77.py` **54 sur 54 mordues** ; touchées : r74 30/30, r76 37/37 (une ancre reportée), r72 19/19 (la garde ADMIN de D370 : mon adaptateur nomme ADMIN, trouvé par le pré-vol), r71 45/45, r58 106/106, r62 69/69, r44 236/236, **r33 94/95 : J-9 muette à la passe complète, mesurée, non rejouée en entier**. Mesures : `no-store` ; le journal réel, 22 valeurs cherchées, 0 trouvée. Portes sur secteur à 0 dès la première passe : api 113 / 2 047, client 48 / 585, pro 91 / 1 466, api-client 9 / 90, intégration 73 / 1 188, e2e 143 + 1 ignoré **deux fois**. Décisions **S-465 à S-480**, à ratifier ; « RANG 78 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-4) ; pièces : `docs/preuves/D375/` ; section D375. ⛔ La MFA (D-7) bloque toujours tout déploiement. |
 | D376 | A | D376 — rang 78 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 78 — MFA-4 : LES ÉCRANS DE LA MFA D'UN ADMINISTRATEUR SOUS `/admin`, ET LE DRAPEAU QUI DEVIENT UTILISABLE » et de sa réponse, verbatim : `docs/preuves/D376/consigne.md` ; S-465 à S-480 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE** (méthode normale, rouges d'abord ; il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-CINQ → CINQUANTE-SIX ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-4, les écrans de la MFA d'un administrateur, et le drapeau qui devient utilisable** — dans l'application Pro, rendus par la page de connexion sur un défi du login : l'étape du code (six chiffres ou un code de secours, le message des 30 s), l'inscription (le code d'inscription, la clé et le lien en texte, le premier code, les dix codes de secours montrés UNE fois) ; **SEUL le contexte adopte une session, la réponse de `enrollConfirm` est rendue à l'appelant** (R-8) ; textes en français seul (`admin-texts.ts`, S-421 confirmée) ; **`ADMIN_MFA_ENFORCEMENT_AVAILABLE = true`** et une SECONDE constante **`ADMIN_MFA_STEPUP_AVAILABLE = false`** exigée en production seulement (la production reste fermée jusqu'à MFA-5) ; **l'e2e joue le chemin levé** (assistant partagé, spec `r78`) ; **aucune migration, aucune route, aucun contrat neuf, aucune ligne d'`apps/client` ni de `packages/`**. Rouges contre `52a9c7f` (`e506df2`) AVANT le code (`5843954`) : api 3 `AssertionError`, application Pro 29 tests en échec (par absence). `neutralize-r78.py` **89 sur 89 mordues** (L-4 retirée, mutation équivalente ; C-2 et E-5 trouvées muettes, deux tests) ; touchées jouées en entier : r72, r74, r76, r29, r77, adm2, r58, r61, r62, r33 (**J-9 mord**), pub1 — toutes mordues ; **r45 1/4, écart antérieur au lot, mesuré, non corrigé**. **Un défaut du lot trouvé par la passe des portes** : `r50` M-2 expirait à 90 s (un pas TOTP ne sert qu'une fois), corrigé (`56f77a0`), portes et campagnes concernées rejouées. Six portes à 0 sur secteur : api 113 / 2 049, client 48 / 585, pro 99 / 1 564, api-client 9 / 90, intégration 73 / 1 188, e2e 147 + 1 ignoré **deux fois**. Décisions **S-481 à S-483 ratifiées, S-484 à S-491 à ratifier** ; « RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-5) ; pièces : `docs/preuves/D376/` ; section D376. ⛔ La MFA (D-7) bloque toujours tout déploiement. |
 | D377 | A | D377 — rang 79 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 79 — MFA-5 : LE CODE DE LA MFA AVANT L'APPROBATION IRRÉVERSIBLE D'UNE SUPPRESSION DE COMPTE », verbatim : `docs/preuves/D377/consigne.md` ; S-484 à S-491 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE** (méthode RENFORCÉE ; il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-SIX → CINQUANTE-SEPT ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte** — `POST /admin/deletion-requests/:id/approve` gagne `mfaCode` (UN champ), obligatoire drapeau levé, vérifié par le MÊME vérificateur que la connexion AVANT la transaction (R-2) ; un code absent refusé sans réservation (S-493) ; UNE formule du 401 `MFA_INVALID` (S-496) ; la ligne `mfa.stepup` DANS la transaction, seulement si un code a été vérifié (S-495) ; la boîte de l'application Pro montre le champ quand le serveur l'exige (S-492) ; **`ADMIN_MFA_STEPUP_AVAILABLE = true`** (la production démarre) ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** ; l'e2e joue le chemin levé ; **aucune migration, aucune route, aucun contrat au-delà de `mfaCode`, aucune ligne d'`apps/client`**. Rouges contre `ae25ba0` (`67504e6`) AVANT le code (`e481135`) : api 15 en échec, client 1, pro 10 + 2 fichiers par absence, intégration 21 `AssertionError` dont LE rouge de R-2. `neutralize-r79.py` **51 sur 51 mordues** ; onze campagnes touchées jouées en entier, toutes mordues (adm2 et r78 après report de leurs ancres). **Un défaut du lot trouvé par les campagnes** : `decideStepUp` nommait son paramètre `code` (la garde de source de MFA-1), corrigé. Mesuré, non corrigé : la fenêtre « rétrogradé pendant l'action » (200) ; un code consommé sur une demande déjà décidée (S-494). Six portes sur secteur : api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93, intégration 74 / 1 212, e2e 149 + 1 ignoré **deux fois** ; **la porte `test` a rougi à la passe sur un test de `apps/client` hors lot (plafond de console `act`) et passé au rejeu unique**. Décisions **S-492 à S-498 à ratifier** ; « RANG 80 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : `r45`) ; pièces : `docs/preuves/D377/` ; section D377. ⛔ La MFA (D-7) bloque toujours tout déploiement, jusqu'aux gestes de Ko. |
+| D378 | A | D378 — rang 80 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 80 — LA GARDE DES SORTIES CONSOLE D'`apps/client` QUI ROUGIT PAR INTERMITTENCE (`account-settings-view.test.tsx`) », verbatim : `docs/preuves/D378/consigne.md` ; S-492 à S-498 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-SEPT → CINQUANTE-HUIT ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : le fichier attend les TROIS chargements de sa page (réservations, rendez-vous, suppression) dans un `afterEach`, **un seul fichier de code, le test** ; **MESURÉ** : reproduit (0 sur 18 au repos, 1 sur 20 sous charge, identique à D377, 5 = 2 + 2 + 1, dont `DeletionSection` non nommée par la consigne) ; **INFÉRÉ** : le mécanisme ; ⛔ **la preuve ne discrimine pas** (taux de l'ordre de 2 %, vingt passes vertes sans correctif arrivent 2 fois sur 3) ; R-3 tenue (G1), `r32` 65/65 et `fc6` 12/12 à la main ; portes sur secteur, seconde passe e2e rouge sur `r62` hors lot (PIN « 0600 »), troisième verte ; S-499 à S-505 à ratifier ; pièces : `docs/preuves/D378/` ; section D378. |
