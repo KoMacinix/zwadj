@@ -81,3 +81,10 @@ docs/preuves/D379/portes/test-e2e-2.txt
 docs/preuves/D379/controle-fin-de-lot.txt
 ```
 `e2e/fixtures/pin-fuite.ts` est un fichier de SUPPORT de test (e2e), nouveau : la décision « où le PIN pourrait fuir » vit dans une fonction pure, appelée par la spec ET par la mesure d'après (D205 : une garde qui vit dans un test seul n'est pas mesurable). Il compte comme code de test (D283), au même titre que la spec.
+
+## G. Extension 3 (déclarée AVANT le commit des fichiers qu'elle couvre : le PIN forcé, les pièces des rouges JOUÉS contre l'ancienne spec). Chemins COMPLETS :
+```
+docs/preuves/D379/outils/forcer-pin.py
+docs/preuves/D379/neutralisation/pin-force.txt
+```
+Les rouges (la mesure d'avant, déjà commitée, et le PIN forcé joué contre l'ancienne spec `7bab89d`) entrent dans un commit ANTÉRIEUR au premier commit de code (D334, item 5).
