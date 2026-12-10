@@ -32,3 +32,19 @@ Expérience : une matrice 2 × 2, **méthode** (GET `/health` / POST `/auth/regi
 
 ## Ce qui n'est PAS mesuré ici
 L'état du pool n'est pas lu directement (aucun accès au pool d'undici) : on ne conclut que sur les issues observables de la matrice et sur la campagne. Le coût en durée d'une garde de plus n'est pas mesuré avant d'être écrite.
+
+---
+
+## Addendum 1 — écrit AVANT la matrice (la campagne M1 avait déjà démarré, la matrice jamais)
+
+**Pourquoi** : en écrivant les bras, une troisième différence entre les deux tests est apparue à la lecture du code, que la règle ci-dessus ne séparait pas. `createVerifiedAccount` n'enchaîne pas ses appels HTTP : entre deux inscriptions, il ouvre une connexion PostgreSQL, fait un `UPDATE`, la ferme (quelques millisecondes à dizaines de millisecondes de boucle libre) ; la boucle `apiCall` de l'autre test enchaîne ses trois appels sans pause. D343 a mesuré que l'état du pool après trois appels dépend de la façon dont ils s'enchaînent. Une matrice 2 × 2 qui ne varie pas cet écart ne distingue pas H0/H1 d'une troisième explication.
+
+- **H2** : le test `postJson` ne reproduit pas la condition parce que **ses appels sont espacés** (la connexion est déjà rendue au pool quand l'appel suivant part : le pool ne garde qu'UNE connexion, que D343 a mesurée comme non reprise) ; le test `apiCall`, sans espace, en laisse DEUX.
+- **Facteur ajouté** : écart entre les appels, **0 ms / 25 ms** (`setTimeout`). C'est un **substitut** de l'`UPDATE` PostgreSQL : il ne reproduit pas le travail d'E/S réel du fixture, et la conclusion ne dépasse pas ce qu'il mesure. La matrice devient 2 × 2 × 2 = 8 bras, 3 répétitions chacun (24 processus), séquentiels.
+- **Prédictions (écrites avant)** — échec = `ECONNRESET` au quatrième appel :
+  | | H0 (corps posté) | H1 (corps de réponse non lu) | H2 (écart entre appels) |
+  |---|---|---|---|
+  | échoue | GET, quels que soient corps lu et écart | corps lu, quels que soient méthode et écart | écart 0, quels que soient méthode et corps |
+  | réussit | POST, quels que soient corps lu et écart | corps non lu, quels que soient méthode et écart | écart 25, quels que soient méthode et corps |
+- **Conclusion permise** : une hypothèse n'est retenue que si SES prédictions (échoue ET réussit) tiennent sur les 8 bras, 3 répétitions sur 3 ; un tableau qui ne correspond à aucune est rapporté tel quel, sans cause écrite (D291) ; un tableau qui correspond à une combinaison est dit comme tel.
+- **Ce que la mesure de l'écart ne dit pas** : si un pool à une connexion non reprise vient d'une règle d'undici ou du hasard du ramasse-miettes ; seule l'issue observable est établie.
