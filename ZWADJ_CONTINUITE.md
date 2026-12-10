@@ -3177,6 +3177,113 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ (texte d'origine du rang 82, conservé) **RANG 82 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 81 (§ 1 e)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas) — **pas arbitré**. **Ce qui attend Ko avant** : les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; la ratification de **S-506 à S-516** ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501), **la famille « `DeletionSection` pas attendue » (deux occurrences : `apps/client` à D377 et D378, `apps/pro` à D379)**, le contrôle de l'historique et des stockages dans la spec `r62` (D360 les nomme), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
 
+⇒ **RANG 82 : CLOS SUR LE CODE (D380, 10/12/2026) — la page de compte (Pro) et la vue de compte (client) attendent la fin du chargement de leurs sections AVANT que le test ne commence : lot de CODE DE TEST, compteur POUR MÉMOIRE CINQUANTE-NEUF → SOIXANTE (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** **MESURÉ, fichier seul, au repos, sur secteur** : `account-settings-page.test.tsx` (Pro) **4 rouges sur 100**, toujours un avertissement `DeletionSection`, toujours un test qui ne l'attendait pas (4 sur 4 classés « ne l'attend pas » par le relevé R-1) ; `account-settings-view.test.tsx` (client, la correction de D378) **1 rouge sur 200** (5 avertissements : 2 `BookingsSection`, 2 `VisitBookingsSection`, 1 `DeletionSection`) ⇒ **R-4 : la correction de D378 n'a pas tenu, le fichier client est rouvert dans ce lot**. **CORRIGÉ dans le test seul** : l'aide de rendu attend d'abord le titre de la section de suppression, puis la disparition du texte de chargement (textes du CATALOGUE), AVANT le corps du test — l'attente de D378 était un `afterEach`, qui commence trop tard (INFÉRENCE) ; aucune exemption, aucun plafond relevé, aucun délai, aucun test ignoré, aucun `act` vide ; `test-setup.ts` et la garde ne bougent pas. **APRÈS, même protocole** : Pro **0 sur 100**, client **0 sur 200** ; probabilité d'un 0 sur 100 sans correction au taux d'avant : (1 − 0,04)^100 ≈ 0,017 (calcul) ; côté client (0,995)^200 ≈ 0,37 : **0 sur 200 n'est PAS une preuve**. ⚠ **La garde mord PARTIELLEMENT en fréquence** : la synchronisation entière retirée ⇒ 100 rouges sur 100 (mais par `AuthProvider`, pas `DeletionSection`) ; la seule attente de fin de chargement retirée ⇒ **0 sur 100** : **elle n'est pas démontrée nécessaire** ; un serveur lent (microtâches, minuteur) ne produit aucun rouge dans les quatre cas. Six portes sur secteur à 0 **dès la première passe** (api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93, intégration 74 / 1 212, e2e 149 passés + 1 ignoré **deux fois**) ; `neutralize-r32.py` 65 sur 65 ; aucun fichier de production au diff. Décisions **S-517 à S-528** à ratifier ; pièces : `docs/preuves/D380/` ; section D380.
+
+⇒ **RANG 83 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 82 (§ 1 d)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas) — **pas arbitré**. **Ce qui attend Ko avant** : les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; la ratification de **S-517 à S-528** ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501), **les 39 autres fichiers du relevé de D380 qui montent `AppProviders` ou `ProVenuesProvider` (non lus un à un) et `staff-team-section.test.tsx` (monte la page sans attendre)**, le contrôle de l'historique et des stockages dans la spec `r62` (D360 les nomme), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
+
+⛔ **TABLE D'OUVERTURE DU RANG 82 (D380), recopiée à l'IDENTIQUE de `docs/preuves/D380/table-ouverture.md`** (premier commit du lot, `4f0ef71`, SEUL ; extensions 1 à 6 : `aae21bc`, `c3a5fc0`, `8c348f6` (les extensions 3 et 4 ensemble), `5d0badb`, `66e21a8` — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : condition 5 du contrôle de fin de lot, `docs/preuves/D380/controle-fin-de-lot.txt`). Ce qui ne figure pas dans la table et existe quand même : rien (condition 2 du contrôle).
+
+~~~~markdown
+# D380 — rang 82 — table d'ouverture
+
+Lot : **la garde des sorties console ne fait plus rougir la porte `test` à cause d'une mise à jour de `DeletionSection` (et de `ProVenuesProvider`) qui tombe après la fin d'un test**, d'abord dans `apps/pro/src/account/account-settings-page.test.tsx` (la porte a rougi par cette famille à D338, D348, D374, D377, D378 et D379). Lot de CODE DE TEST (il compte, D283) : compteur POUR MÉMOIRE CINQUANTE-NEUF → SOIXANTE.
+
+## A. Le départ
+- **SHA de départ** : `257e5f076d9805a3e8866d63b4e36c0ba19d5b73` ; `origin/main` identique (vérifié après `git fetch`) ; branche `main` ; arbre propre ; 0 stash.
+- **Numéro** : D380, pris en LISANT le registre (dernière ligne `^| D[0-9]+ |` : D379).
+- **Poste à l'ouverture** (10/12/2026) : SECTEUR (`BatteryStatus` 2, charge 100 %), RAM libre ≈ 6,5 Go, `chrome` 0, `headless_shell` 0, `node` 0 ; Docker Desktop et `zwadj-db` en marche (« Up 39 hours »), non démarrés par la session.
+- **Ce que la consigne décide** (verbatim : `docs/preuves/D380/consigne.md`) : R-1 relever d'abord, sans rien modifier, tous les fichiers de test d'`apps/pro` et d'`apps/client` qui montent `DeletionSection` ou `ProVenuesProvider`, et dire pour chacun s'il attend la fin des chargements ; R-2 mesurer d'avant PAR LA FRÉQUENCE (fichier Pro seul × 100, fichier client de D378 seul × 200), compteur calibré sur deux bras, rouges lus ; zéro rouge sur 100 côté Pro ⇒ ARRÊT ; R-3 correction = synchronisation dans le TEST seul, textes tirés du catalogue, aucune exemption, plafond relevé, délai allongé, test ignoré ni `act` vide ; une mise à jour tardive qui vient du code de production ⇒ ARRÊT ; R-4 fichier client rouvert seulement si R-2 y trouve un rouge ; R-5 preuve d'après au même protocole + calcul de probabilité + la garde mord en fréquence (mutation versée, restaurée, prouvée) ; R-6 hors lot : `r45`, tout code de production, `test-setup.ts`.
+- **Règle d'arrêt** : un fichier de production ou `test-setup.ts` à modifier, une migration, un contrat ⇒ ARRÊT ; sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée dans un commit SEUL, AVANT le commit du fichier qu'elle couvre (règle de D328, item 4).
+- **Ordre des commits** : (1) ce fichier, SEUL ; (2) la consigne en pièce ; (3) la lecture adverse ; (4) le relevé R-1 (lecture) ; (5) la règle de la mesure et la règle des portes ; (6) l'instrument et la mesure d'avant ; (7) le test modifié ; (8) les pièces d'après ; (9) les écritures d'autorité (l'arbitrage de Ko en première écriture, seule) ; (10) le contrôle de fin de lot.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+```
+apps/pro/src/account/account-settings-page.test.tsx
+docs/preuves/D380/table-ouverture.md
+docs/preuves/D380/consigne.md
+docs/preuves/D380/lecture-adverse/lecture-adverse.md
+docs/preuves/D380/regle-mesure.md
+docs/preuves/D380/regle-portes.md
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+Le dossier `docs/preuves/D380/` recevra aussi le relevé R-1, l'instrument de mesure, les mesures, les journaux de neutralisation et des portes : leurs chemins COMPLETS sont déclarés en extension AVANT leur commit (un préfixe ne compare rien).
+
+## C. Conditionnels
+- `apps/client/src/components/account/account-settings-view.test.tsx` : modifié SEULEMENT si la mesure d'avant (R-2, 200 passes) y trouve au moins un rouge (R-4). Extension seule, AVANT la modification, le cas échéant.
+- Un autre fichier de test du relevé R-1 : modifié SEULEMENT s'il a rougi pendant R-2 (R-4), nommé en extension seule avant sa modification ; sinon il va au backlog, nommé.
+- Aucun fichier de production, aucun `test-setup.ts`, aucune migration, aucun contrat ne figure à cette table (R-3, R-6).
+
+## D. Écrit pour ne pas se lire comme tenu
+Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : le relevé R-1). Chemins COMPLETS :
+```
+docs/preuves/D380/releve/fichiers.txt
+docs/preuves/D380/releve/lecture.md
+```
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre : l'instrument, les mesures, la neutralisation, les audits, les portes, le contrôle). Chemins COMPLETS :
+```
+docs/preuves/D380/outils/compter-act.py
+docs/preuves/D380/outils/mesure.ps1
+docs/preuves/D380/outils/mutation-synchronisation.py
+docs/preuves/D380/outils/controle-fin-de-lot.sh
+docs/preuves/D380/mesure-avant/_index.txt
+docs/preuves/D380/mesure-avant/etat-machine.txt
+docs/preuves/D380/mesure-avant/rouges-P.txt
+docs/preuves/D380/mesure-avant/rouges-C.txt
+docs/preuves/D380/mesure-avant/comptes.txt
+docs/preuves/D380/mesure-avant/conclusion.md
+docs/preuves/D380/mesure-apres/_index.txt
+docs/preuves/D380/mesure-apres/rouges-P.txt
+docs/preuves/D380/mesure-apres/comptes.txt
+docs/preuves/D380/mesure-apres/conclusion.md
+docs/preuves/D380/neutralisation/mutation-frequence.txt
+docs/preuves/D380/audit-secrets-d380a.txt
+docs/preuves/D380/audit-secrets-d380b.txt
+docs/preuves/D380/audit-secrets-d380c.txt
+docs/preuves/D380/audit-secrets-d380d.txt
+docs/preuves/D380/tri-audit-d380a.txt
+docs/preuves/D380/tri-audit-d380b.txt
+docs/preuves/D380/tri-audit-d380c.txt
+docs/preuves/D380/tri-audit-d380d.txt
+docs/preuves/D380/portes/_index.txt
+docs/preuves/D380/portes/etat-machine-pendant.txt
+docs/preuves/D380/portes/typecheck.txt
+docs/preuves/D380/portes/lint.txt
+docs/preuves/D380/portes/test.txt
+docs/preuves/D380/portes/build.txt
+docs/preuves/D380/portes/test-int.txt
+docs/preuves/D380/portes/test-e2e.txt
+docs/preuves/D380/portes/test-e2e-2.txt
+docs/preuves/D380/controle-fin-de-lot.txt
+```
+Conditionnels (existent seulement si leur condition est remplie ; le rapport dit lesquels) : `mesure-avant/rouges-C.txt` (seulement si C rend un rouge ; sinon `comptes.txt` le dit), `mesure-apres/rouges-P.txt` (seulement si la série d'après rend un rouge), `docs/preuves/D380/portes/test-rejeu.txt` et `docs/preuves/D380/portes/lecture-test-rouge.md` (seulement si la porte `test` rougit), `docs/preuves/D380/mesure-apres/rouges-C.txt` et `mesure-apres/_index-C.txt` (seulement si R-4 rouvre le fichier client). Les sorties brutes des passes VERTES restent hors dépôt (une seule ligne d'index par passe) : déclaré.
+
+## G. Extension 3 (déclarée AVANT le commit du fichier qu'elle couvre : les empreintes des fichiers de test à l'état d'avant, D334 item 5). Chemin COMPLET :
+```
+docs/preuves/D380/mesure-avant/empreintes.txt
+```
+
+## H. Extension 4 (R-4 DÉCLENCHÉE : la mesure d'avant a trouvé 1 rouge sur 200 côté client, `docs/preuves/D380/mesure-avant/conclusion.md`). Déclarée AVANT la modification du fichier qu'elle couvre. Chemin COMPLET :
+```
+apps/client/src/components/account/account-settings-view.test.tsx
+```
+
+## I. Extension 5 (déclarée AVANT le commit des fichiers qu'elle couvre : le témoin à serveur lent, tenté pour R-5). Chemins COMPLETS :
+```
+docs/preuves/D380/outils/temoin-lent.py
+docs/preuves/D380/neutralisation/temoin-lent.txt
+```
+
+## J. Extension 6 (déclarée AVANT le commit du fichier qu'elle couvre : la campagne `r32`, qui joue `account-settings-page.test.tsx`, jouée à la main). Chemin COMPLET :
+```
+docs/preuves/D380/neutralisation/campagne-r32.txt
+```
+~~~~
+
 ⛔ **TABLE D'OUVERTURE DU RANG 81 (D379), recopiée à l'IDENTIQUE de `docs/preuves/D379/table-ouverture.md`** (premier commit du lot, `1f13929`, SEUL ; extensions 1 à 4 : `94360ab`, `2371d5f`, `86923bc`, `1498236` — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : contrôle de fin de lot, condition 5 ; le contrôle écrit son compte) :
 
 ~~~~markdown
@@ -10560,9 +10667,29 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
+## PROCHAIN LOT — rang 82 · `[CODE DE TEST]` **la famille « `DeletionSection` pas attendue » : la garde console qui fait rougir la porte `test` un lot sur deux** ⛔ **CLOS SUR LE CODE LE 10/12/2026 (D380)** *(la table d'ouverture seule, la consigne, la lecture adverse, le relevé, la règle de la mesure et celle des portes, l'instrument et la mesure d'avant, puis le code de test, puis les pièces d'après)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 82 (D380, 10/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : la porte `test` rougissait par `DeletionSection` parce que la page de compte laissait ses mises à jour tomber après la fin d'un test ; la mesure a trouvé 4 % côté Pro et un rouge côté client que D378 croyait réparé.** Les deux fichiers de test (`apps/pro/src/account/account-settings-page.test.tsx`, `apps/client/src/components/account/account-settings-view.test.tsx`) attendent maintenant, AVANT leur corps de test, que la page soit affichée (le titre de la section de suppression) puis que les textes de chargement aient disparu (catalogue). **MESURÉ** (`docs/preuves/D380/mesure-avant/` et `mesure-apres/`) : Pro **4 / 100 → 0 / 100**, client **1 / 200 → 0 / 200**, fichier seul, sur secteur. ⚠ **Ce que la preuve ne montre pas** : 0 sur 200 côté client n'est pas probant (probabilité 0,37 sans correction) ; la seule attente de fin de chargement n'est pas démontrée nécessaire (mutation b : 0 / 100) ; la mutation d'ensemble (100 / 100) rougit par `AuthProvider`. **L'état précédent (rang 81) reste vrai pour tout le reste.**
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **82 : CLOS SUR LE CODE** — lot de CODE DE TEST : deux fichiers de test (`apps/pro/src/account/account-settings-page.test.tsx`, `apps/client/src/components/account/account-settings-view.test.tsx`) ; **aucun fichier de production, aucune migration, aucun contrat, `test-setup.ts` intact** | `git diff 257e5f0..HEAD --name-only` |
+| rang suivant | **« RANG 83 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **le petit lot de test `r45`** (pas arbitré) | ordre des rangs |
+| numéros | **D380 est au registre** ; dernier numéro attribué : **D380** ; décisions de la session : **S-517 à S-528 à ratifier** ; **S-506 à S-516 (D379) RATIFIÉES par adoption** | registre |
+| compteur | POUR MÉMOIRE **SOIXANTE** (CINQUANTE-NEUF + ce lot de code de test) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| mesure d'avant | Pro **4 rouges sur 100** (`DeletionSection` ×4, 4 tests qui ne l'attendaient pas) ; client **1 sur 200** (5 avertissements) ; relevé R-1 : 3 fichiers montent `DeletionSection`, 39 autres montent `AppProviders` | `docs/preuves/D380/mesure-avant/`, `releve/` |
+| mesure d'après | Pro **0 sur 100**, client **0 sur 200** ; mutation a 100 / 100 (par `AuthProvider`), mutation b 0 / 100 ; témoin lent : 0 rouge ×4 | `docs/preuves/D380/mesure-apres/`, `neutralisation/` |
+| portes | typecheck 0 · lint 0 · **test 0 à la première passe** · build 0 · test:int 0 (74 / 1 212) · test:e2e 0 ×2 (149 + 1 ignoré) ; `neutralize-r32.py` 65 sur 65 | `docs/preuves/D380/portes/` |
+| ce que Ko verra | **RIEN** (aucune ligne de produit) | — |
+| ce qui attend Ko | la ratification de S-517 à S-528 ; ses gestes dus (D376, D377, son geste 0) ; le fournisseur des fonds de carte et la relecture juridique | ordre des rangs |
+
 ## PROCHAIN LOT — rang 81 · `[CODE DE TEST]` **la spec `r62` qui rougit quand un PIN tiré au hasard s'écrit comme un nombre de la page** ⛔ **CLOS SUR LE CODE LE 10/12/2026 (D379)** *(la table d'ouverture seule, la consigne, la lecture adverse, la règle de la mesure et celle des portes, l'instrument et la mesure d'avant, les rouges joués, puis le code de test, puis les pièces d'après)*
 
-### ⛔ ÉTAT À LA CLÔTURE DU RANG 81 (D379, 10/12/2026) — À LIRE EN PREMIER
+### ~~⛔ ÉTAT À LA CLÔTURE DU RANG 81 (D379, 10/12/2026) — À LIRE EN PREMIER~~ ⛔ *(D380, 10/12/2026 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 82 » plus haut ; le bloc du rang 81 qui suit garde sa date. Barré avec son motif, pas effacé.)*
 
 ⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
 
@@ -15344,6 +15471,53 @@ reflété en arabe. V-b · il efface les réponses. **Nouveau devis (Q)** — Q-
 vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du serveur. F-b · elle s'ouvre sur un échec. F-c · elle ne
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
+
+## Session du 10/12/2026 — D380 · rang 82 CLOS SUR LE CODE, lot de CODE DE TEST : la famille « `DeletionSection` pas attendue » — la page de compte (Pro) et la vue de compte (client) attendent la fin du chargement de leurs sections avant le test
+
+⛔ **Écrit à la clôture.** Consigne : `docs/preuves/D380/consigne.md` (verbatim). Pièces : `docs/preuves/D380/`. Arbitrage de Ko : bloc « ARBITRÉ PAR KO — LE RANG 82 (D380) » de l'ordre des rangs.
+
+### 1. Le départ
+`257e5f0`, `origin/main` identique, `main`, arbre propre, 0 stash. Poste sur SECTEUR (`BatteryStatus` 2, charge 100 %), RAM libre ≈ 6,5 Go, `chrome` 0, `headless_shell` 0, `node` 0, Docker Desktop et `zwadj-db` en marche (« Up 39 hours »), non démarrés par la session. Rang 81 CLOS SUR LE CODE, compteur POUR MÉMOIRE CINQUANTE-NEUF, « RANG 82 : EN ATTENTE DE CADRAGE DU RELECTEUR » : **aucun écart** avec la consigne. Numéro **D380**, pris en LISANT le registre (dernière ligne : D379). **Aucune écriture sur la base de développement de Ko** (le lot ne touche aucune base : fichiers de test et pièces).
+
+### 2. Le relevé (R-1), LU dans les sources
+`docs/preuves/D380/releve/` : 42 fichiers de test mentionnent `AppProviders`, `ProVenuesProvider`, `AccountSettingsPage` ou `AccountSettingsView` ; **3 montent `DeletionSection`** (le fichier Pro, `staff-team-section.test.tsx`, le fichier client). Les émetteurs d'une mise à jour tardive, LUS : `DeletionSection` (`getDeletionRequest` puis `setCurrent`/`setLoading`) et `ProVenuesProvider` (`listMine` puis `setSnap`) ; le fournisseur du personnel est remplacé par `test-setup.ts`. **14 tests sur 18** du fichier Pro n'attendent pas la fin du chargement. Les 39 autres fichiers : nommés, **non lus un à un**.
+
+### 3. La mesure d'avant (R-2), MESURÉE
+Pilote `outils/mesure.ps1` (secteur, `chrome` 0, `headless_shell` 0, état avant ET après chaque passe, lancé depuis `C:/…`), compteur `outils/compter-act.py` **calibré sur ses deux bras** (le journal rouge de D379, le vert de D379). **Pro seul × 100 : 4 rouges** (`P-015`, `P-049`, `P-056`, `P-081`), UN avertissement `DeletionSection` chacun, aucun `ProVenuesProvider` dans ce fichier ; les tests qui les portent (« Canaux de notification » ×2, « les deux numéros du pro » ×2) sont ceux que le relevé classait « ne l'attend pas ». **Client seul × 200 : 1 rouge** (`C-034`, 5 avertissements). Les empreintes des fichiers de test à l'état d'avant (`mesure-avant/empreintes.txt`) sont commitées avant le premier commit de code (D334 item 5).
+
+### 4. La correction (code de test)
+Dans les DEUX fichiers : une aide `pageStabilisee()` attend le titre de la section de suppression (sans lui, « le texte de chargement a disparu » serait vrai AVANT que la page n'existe : un faux vert) puis la disparition du texte de chargement ; elle est appelée par l'aide de rendu AVANT le corps du test. Côté Pro `renderPage` devient asynchrone (18 sites en `await`) ; côté client `renderView` aussi, et l'unique test « anonyme » appelle `monterVue` (montage synchrone) — rendre la main avant sa première attente laissait le `bootstrap` d'`AuthProvider` répondre hors `act` (mesuré : un avertissement dès la première passe). L'`afterEach` de D378 est conservé. Aucune exemption, aucun plafond relevé, aucun délai allongé, aucun test ignoré, aucun `act` vide ; `test-setup.ts` intact.
+
+### 5. La preuve d'après (R-5)
+**Pro 0 / 100, client 0 / 200**, même protocole, même instrument, secteur. Probabilité d'un 0 sur 100 sans correction : (1 − 0,04)^100 ≈ **0,017** ; côté client (1 − 0,005)^200 ≈ **0,37** (calculs, pas preuves). **La garde mord, mais pas de façon isolée** : mutation a (l'appel de l'attente retiré) **100 / 100 rouges**, mais par **`AuthProvider`** (3 600 avertissements) et non `DeletionSection` ; mutation b (seule l'attente de fin de chargement retirée) **0 / 100** ; témoin à serveur lent (microtâches N = 30, minuteur 25 ms, avec et sans l'attente) **0 rouge dans les quatre cas** — une mise à jour plus tardive tombe APRÈS le démontage de RTL, que `DeletionSection` ignore (`cancelled`). Restaurations prouvées par empreinte à chaque fois. La garde console du Pro lève une `Error` (`src/test-setup.ts:255`), celle du client une `AssertionError` : la consigne écrivait « `AssertionError` », l'écart est dit.
+
+### 6. Les six portes (sur secteur ; `portes/_index.txt`)
+`typecheck` 0 (14 s) · `lint` 0 (11 s) · **`test` 0 à la première passe** (108 s ; api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93) · `build` 0 (23 s) · `test:int` 0 (501 s ; 74 / 1 212) · `test:e2e` 0 (403 s) puis **deuxième passe 0** (149 passés + 1 ignoré chacune). Campagne : `neutralize-r32.py` (qui joue le fichier Pro) **65 sur 65**, arbre restitué ; `lancer-campagnes.py` ne désigne rien après un commit (S-515 de D379, même famille que S-501).
+
+### 7. Les décisions de la session (S-517 à S-528, à ratifier ; chacune dit ce qu'elle change pour Ko)
+- **S-517** — R-4 DÉCLENCHÉE : le fichier client est rouvert (1 rouge sur 200). *Pour Ko* : la correction de D378 n'avait pas tenu ; la garde console du client rougissait encore, environ une passe sur 200.
+- **S-518** — la fréquence du Pro seul est **4 %** ; D348 relevait « une sur cinq » sur une passe de portes. L'écart (fichier seul contre suite entière, charge) n'est pas expliqué. *Pour Ko* : la porte `test` rougissait par cette famille bien moins souvent qu'une fois sur cinq quand le fichier est joué seul.
+- **S-519** — l'attente est dans l'AIDE DE RENDU, avant le corps du test, et non dans un `afterEach` : un `afterEach` commence trop tard (INFÉRENCE). *Pour Ko* : chaque test du fichier paie quelques millisecondes de plus ; rien d'autre ne change.
+- **S-520** — le test « anonyme » du client appelle `monterVue` (synchrone) : mesuré, l'aide asynchrone y fait avertir `AuthProvider`. *Pour Ko* : une exception d'un test, écrite dans le fichier.
+- **S-521** — l'attente est en DEUX temps (le titre, puis la disparition du chargement) pour qu'elle ne soit jamais vraie avant que la page n'existe. *Pour Ko* : un faux vert évité.
+- **S-522** — **R-5, seconde moitié, PARTIELLE** (`neutralisation/mutation-frequence.txt`) : la mutation d'ensemble rougit à 100 % mais par `AuthProvider` ; la mutation ciblée (b) ne rougit pas en 100 passes ; la consigne demandait le rouge « avec le nom du composant » `DeletionSection`. *Pour Ko* : on ne sait pas montrer, en fréquence, que l'attente de fin de chargement est NÉCESSAIRE ; on sait que l'attente d'ensemble l'est.
+- **S-523** — le témoin à serveur lent (`neutralisation/temoin-lent.txt`) ne produit aucun rouge : pas de témoin déterministe, comme D378. *Pour Ko* : la preuve reste statistique.
+- **S-524** — `staff-team-section.test.tsx` monte la page Compte sans attendre la fin du chargement (un test) ; il n'a pas rougi pendant R-2 ni dans les entrées du backlog : **nommé au backlog, non corrigé** (R-4). *Pour Ko* : un fichier de plus pourrait rougir un jour.
+- **S-525** — aucun avertissement `ProVenuesProvider` dans le fichier Pro sur 100 passes : D338 et D348 le nommaient (autres fichiers ou autres charges) ; la synchronisation ne le couvre pas explicitement. *Pour Ko* : rien, mais la consigne le disait émetteur.
+- **S-526** — campagnes : `r32` jouée à la main (65 / 65) ; `fc6` n'est pas jouée (elle lit des sources de l'application Pro, aucune n'est au diff) ; `r45` hors lot.
+- **S-527** — les journaux e2e versés sont **sans leurs lignes `[WebServer]`** (jetons jetables de la base d'e2e, comptés en tête de fichier, comme D379) ; un premier audit sur les journaux bruts (jamais commités) avait rendu 404 alertes de jeton.
+- **S-528** — la lecture adverse d'ouverture est de la MÊME session (`lecture-adverse/`), pas à froid. *Pour Ko* : ce n'est pas une session adverse ; aucune ne remplace celle de la limite de cinq, suspendue.
+
+### 8. Écarts de forme, DÉCLARÉS
+- **Les extensions 3 et 4 de la table sont dans UN commit** (`8c348f6`, qui ne contient que la table) : le contrôle exige « chacune seule », il compte ce commit comme une extension.
+- **Le premier commit d'autorité (l'arbitrage de Ko) vient APRÈS le code et les mesures**, comme l'ordre écrit dans la table (lecture adverse avant tout `.md`, respecté) ; D379 l'avait mis plus tôt.
+- **Un seul arrêt de session** : aucun ; le lot s'est fait en une session.
+
+### 9. Écrit pour ne pas se lire comme tenu
+(1) **le mécanisme est une INFÉRENCE** (l'écart entre la fin du test et le démarrage du crochet ou du démontage) ; (2) **4 % et 0,5 % sont ceux de CE poste, ce jour, au repos** ; (3) **0 sur 200 côté client n'est pas une preuve** ; (4) **l'attente de fin de chargement n'est pas démontrée nécessaire** (S-522) ; (5) **39 fichiers qui montent `AppProviders` n'ont pas été lus un à un** et `staff-team-section.test.tsx` n'est pas corrigé ; (6) **UNE seule passe de la porte `test` complète** a été jouée sur le code corrigé : verte ; la fréquence de la porte entière n'est pas remesurée ; (7) la garde console du Pro lève une `Error`, pas une `AssertionError` ; (8) ⛔ **la MFA bloque toujours tout déploiement tant que Ko n'a pas joué ses gestes** (D-7).
+
+### 10. Pièces
+`docs/preuves/D380/` : `table-ouverture.md`, `consigne.md`, `lecture-adverse/`, `releve/` (`fichiers.txt`, `lecture.md`), `regle-mesure.md`, `regle-portes.md`, `outils/` (`compter-act.py`, `mesure.ps1`, `mutation-synchronisation.py`, `temoin-lent.py`, `controle-fin-de-lot.sh`), `mesure-avant/`, `mesure-apres/`, `neutralisation/` (`mutation-frequence.txt`, `temoin-lent.txt`, `campagne-r32.txt`), `portes/`, `audit-secrets-d380[a-d].txt` et `tri-audit-d380[a-d].txt`, `controle-fin-de-lot.txt`.
 
 ## Session du 10/12/2026 — D379 · rang 81 CLOS SUR LE CODE, lot de CODE DE TEST : la spec `r62` qui rougit quand un PIN tiré au hasard s'écrit comme un nombre de la page
 
@@ -37892,3 +38066,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D377 | A | D377 — rang 79 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 79 — MFA-5 : LE CODE DE LA MFA AVANT L'APPROBATION IRRÉVERSIBLE D'UNE SUPPRESSION DE COMPTE », verbatim : `docs/preuves/D377/consigne.md` ; S-484 à S-491 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE** (méthode RENFORCÉE ; il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-SIX → CINQUANTE-SEPT ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte** — `POST /admin/deletion-requests/:id/approve` gagne `mfaCode` (UN champ), obligatoire drapeau levé, vérifié par le MÊME vérificateur que la connexion AVANT la transaction (R-2) ; un code absent refusé sans réservation (S-493) ; UNE formule du 401 `MFA_INVALID` (S-496) ; la ligne `mfa.stepup` DANS la transaction, seulement si un code a été vérifié (S-495) ; la boîte de l'application Pro montre le champ quand le serveur l'exige (S-492) ; **`ADMIN_MFA_STEPUP_AVAILABLE = true`** (la production démarre) ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** ; l'e2e joue le chemin levé ; **aucune migration, aucune route, aucun contrat au-delà de `mfaCode`, aucune ligne d'`apps/client`**. Rouges contre `ae25ba0` (`67504e6`) AVANT le code (`e481135`) : api 15 en échec, client 1, pro 10 + 2 fichiers par absence, intégration 21 `AssertionError` dont LE rouge de R-2. `neutralize-r79.py` **51 sur 51 mordues** ; onze campagnes touchées jouées en entier, toutes mordues (adm2 et r78 après report de leurs ancres). **Un défaut du lot trouvé par les campagnes** : `decideStepUp` nommait son paramètre `code` (la garde de source de MFA-1), corrigé. Mesuré, non corrigé : la fenêtre « rétrogradé pendant l'action » (200) ; un code consommé sur une demande déjà décidée (S-494). Six portes sur secteur : api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93, intégration 74 / 1 212, e2e 149 + 1 ignoré **deux fois** ; **la porte `test` a rougi à la passe sur un test de `apps/client` hors lot (plafond de console `act`) et passé au rejeu unique**. Décisions **S-492 à S-498 à ratifier** ; « RANG 80 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : `r45`) ; pièces : `docs/preuves/D377/` ; section D377. ⛔ La MFA (D-7) bloque toujours tout déploiement, jusqu'aux gestes de Ko. |
 | D378 | A | D378 — rang 80 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 80 — LA GARDE DES SORTIES CONSOLE D'`apps/client` QUI ROUGIT PAR INTERMITTENCE (`account-settings-view.test.tsx`) », verbatim : `docs/preuves/D378/consigne.md` ; S-492 à S-498 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-SEPT → CINQUANTE-HUIT ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : le fichier attend les TROIS chargements de sa page (réservations, rendez-vous, suppression) dans un `afterEach`, **un seul fichier de code, le test** ; **MESURÉ** : reproduit (0 sur 18 au repos, 1 sur 20 sous charge, identique à D377, 5 = 2 + 2 + 1, dont `DeletionSection` non nommée par la consigne) ; **INFÉRÉ** : le mécanisme ; ⛔ **la preuve ne discrimine pas** (taux de l'ordre de 2 %, vingt passes vertes sans correctif arrivent 2 fois sur 3) ; R-3 tenue (G1), `r32` 65/65 et `fc6` 12/12 à la main ; portes sur secteur, seconde passe e2e rouge sur `r62` hors lot (PIN « 0600 »), troisième verte ; S-499 à S-505 à ratifier ; pièces : `docs/preuves/D378/` ; section D378. |
 | D379 | A | D379 — rang 81 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 81 — LA SPEC `r62` QUI ROUGIT QUAND UN PIN TIRÉ AU HASARD S'ÉCRIT COMME UN NOMBRE DE LA PAGE », verbatim : `docs/preuves/D379/consigne.md` ; S-499 à S-505 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-HUIT → CINQUANTE-NEUF ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la spec cherche le PIN neuf là où il pourrait fuir (chemin et requête de l'adresse, texte rendu, champs, attributs), jamais dans les `<style>` ni le port, par une fonction pure (`e2e/fixtures/pin-fuite.ts`) ; **MESURÉ** : 57 PIN sur 9 790 faisaient rougir la spec d'avant (≈ 0,58 % par passe, 56 dans les `<style>`, 1 dans le port), **0 sur 9 790** après (six captures) ; **JOUÉ** : PIN forcé à « 5273 » et « 0600 », ancienne spec rouge, corrigée verte ; garde : 4 mutations sur 4, `neutralize-r62.py --int --e2e` 69 sur 69 ; portes sur secteur, `test` rouge hors lot à la première passe (`DeletionSection`, Pro), vert au rejeu unique, deux passes e2e vertes ; aucun fichier de production au diff ; S-506 à S-516 à ratifier ; pièces : `docs/preuves/D379/` ; section D379. |
+| D380 | A | D380 — rang 82 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 82 — LA FAMILLE « DeletionSection PAS ATTENDUE » : LA GARDE CONSOLE QUI FAIT ROUGIR LA PORTE `test` UN LOT SUR DEUX », verbatim : `docs/preuves/D380/consigne.md` ; S-506 à S-516 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-NEUF → SOIXANTE ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la page de compte (Pro) et la vue de compte (client) attendent la fin du chargement de leurs sections AVANT le corps du test (deux fichiers de test) ; **MESURÉ** : Pro 4 rouges sur 100 (`DeletionSection`), client 1 sur 200 (R-4 : la correction de D378 n'avait pas tenu) ⇒ après : 0 sur 100 et 0 sur 200 (le client : non probant, 0,37) ; **la garde mord partiellement** (mutation d'ensemble 100 / 100 par `AuthProvider`, mutation ciblée 0 / 100, témoin à serveur lent 0) ; six portes à 0 dès la première passe, deux passes e2e vertes, `r32` 65 / 65 ; aucun fichier de production, `test-setup.ts` intact ; S-517 à S-528 à ratifier ; pièces : `docs/preuves/D380/` ; section D380. |
