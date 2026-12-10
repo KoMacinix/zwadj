@@ -29,3 +29,33 @@ Le dossier `docs/preuves/D378/` recevra aussi les journaux de mesure, de neutral
 
 ## D. Écrit pour ne pas se lire comme tenu
 Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## E. Extension 1 (déclarée APRÈS coup pour trois fichiers déjà commités, et AVANT le commit de tout le reste ; `git` montre l'ordre)
+Trois fichiers sont entrés au commit de la règle sans figurer à la table B : l'honnêteté est de le dire. Chemins COMPLETS :
+```
+docs/preuves/D378/lecture-adverse/rectification-deletion.md
+docs/preuves/D378/outils/compter-act.py
+docs/preuves/D378/outils/mesure.ps1
+docs/preuves/D378/mesures/avant/_index.txt
+docs/preuves/D378/mesures/avant/S1-01.txt
+docs/preuves/D378/mesures/avant/S1-02.txt
+docs/preuves/D378/mesures/avant/S1-03.txt
+docs/preuves/D378/mesures/avant/S1-04.txt
+docs/preuves/D378/mesures/avant/S1-05.txt
+docs/preuves/D378/mesures/avant/S1-06.txt
+docs/preuves/D378/mesures/avant/S1-07.txt
+docs/preuves/D378/mesures/avant/S1-08.txt
+docs/preuves/D378/mesures/avant/S1-09.txt
+docs/preuves/D378/mesures/avant/S1-10.txt
+docs/preuves/D378/mesures/avant/S2-01.txt
+docs/preuves/D378/mesures/avant/S2-02.txt
+docs/preuves/D378/mesures/avant/S2-03.txt
+docs/preuves/D378/mesures/avant/S2-04.txt
+docs/preuves/D378/mesures/avant/S2-05.txt
+docs/preuves/D378/mesures/avant/S3-01.txt
+docs/preuves/D378/mesures/avant/S3-02.txt
+docs/preuves/D378/mesures/avant/S3-03.txt
+docs/preuves/D378/mesures/avant/resume.txt
+docs/preuves/D378/lecture-adverse/lecture-attentes.md
+```
+(Les journaux S4 éventuels, d'après-correctif et de neutralisation seront déclarés en extension 2, avant leur commit.)
