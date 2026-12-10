@@ -1,0 +1,26 @@
+D340 — PASSE SUR SECTEUR (R-8) — départ 10/12/2026 17:10:21
+SHA: bafff90bd512cdc42705e7899d0a010a76c4e79f
+origin/main: 257e5f076d9805a3e8866d63b4e36c0ba19d5b73
+arbre (git status --short): []
+stash: []
+état machine JUSTE AVANT: 17:10:21 | SECTEUR | RAM libre 6,218 Mo | chrome 0 | headless_shell 0 | node 0
+docker: zwadj-db Up 40 hours
+ports d'e2e occupés (3100 3101 5273 5274): []
+=== typecheck — départ 17:10:24 — 17:10:25 | SECTEUR | RAM libre 6,155 Mo | chrome 0 | headless_shell 0 | node 0
+    typecheck : code de sortie 0 · durée 14 s · fin 17:10:39 — 17:10:40 | SECTEUR | RAM libre 6,194 Mo | chrome 0 | headless_shell 0 | node 0
+=== lint — départ 17:10:40 — 17:10:40 | SECTEUR | RAM libre 6,187 Mo | chrome 0 | headless_shell 0 | node 0
+    lint : code de sortie 0 · durée 11 s · fin 17:10:51 — 17:10:51 | SECTEUR | RAM libre 6,183 Mo | chrome 0 | headless_shell 0 | node 0
+=== test — départ 17:10:51 — 17:10:52 | SECTEUR | RAM libre 6,177 Mo | chrome 0 | headless_shell 0 | node 0
+    test : code de sortie 0 · durée 108 s · fin 17:12:40 — 17:12:41 | SECTEUR | RAM libre 6,205 Mo | chrome 0 | headless_shell 0 | node 0
+=== build — départ 17:12:41 — 17:12:41 | SECTEUR | RAM libre 6,211 Mo | chrome 0 | headless_shell 0 | node 0
+    build : code de sortie 0 · durée 23 s · fin 17:13:04 — 17:13:04 | SECTEUR | RAM libre 6,134 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-int — départ 17:13:04 — 17:13:05 | SECTEUR | RAM libre 6,147 Mo | chrome 0 | headless_shell 0 | node 0
+    test-int : code de sortie 0 · durée 501 s · fin 17:21:26 — 17:21:27 | SECTEUR | RAM libre 5,325 Mo | chrome 0 | headless_shell 0 | node 0
+=== test-e2e — départ 17:21:27 — 17:21:27 | SECTEUR | RAM libre 5,327 Mo | chrome 0 | headless_shell 0 | node 0
+    test-e2e : code de sortie 0 · durée 403 s · fin 17:28:10 — 17:28:11 | SECTEUR | RAM libre 5,639 Mo | chrome 0 | headless_shell 0 | node 0
+état machine JUSTE APRÈS: 17:28:11 | SECTEUR | RAM libre 5,637 Mo | chrome 0 | headless_shell 0 | node 0
+arbre après la passe (git status --short): []
+fin 10/12/2026 17:28:11
+PASSE TERMINEE — échantillons sur BATTERIE pendant la passe : 0 sur 35
+=== test-e2e-2 depart 17:28:26
+    test-e2e-2 : code de sortie 0 fin 17:34:42
