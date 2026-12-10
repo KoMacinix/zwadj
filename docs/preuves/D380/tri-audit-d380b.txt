@@ -1,0 +1,4 @@
+Tri de l'audit (b) de D380 (sortie scellee : audit-secrets-d380b.txt, execution du 10/12/2026 sur l'arbre avec la mesure d'apres, les mutations et le temoin non commites). Alertes ABSENTES de la sortie scellee precedente (D380 a) : 4, toutes de motif mot-de-passe, triees au contexte :
+(1) deux sur docs/preuves/D380/neutralisation/mutation-frequence.txt : des TITRES DE TESTS imprimes par vitest (« hasPassword=true : trois champs… », « hasPassword=false : AUCUN champ… ») ;
+(2) deux sur docs/preuves/D380/tri-audit-d380a.txt : la PROSE du tri (a), qui cite « hasPassword=true/false ».
+Verdict : 0 valeur reelle. Le nom d'utilisateur du poste est ABSENT des pieces neuves (`grep -ci` : 0 dans mesure-apres/ et neutralisation/).

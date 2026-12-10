@@ -1,0 +1,16 @@
+# D380 — la mesure d'après (même protocole, même instrument, mêmes conditions que `mesure-avant/`)
+
+**Poste** : SECTEUR avant ET après chaque passe (300 passes), RAM libre ≥ 6 319 Mo, `chrome` 0, `headless_shell` 0 (`comptes.txt`). Instrument : `outils/compter-act.py`, calibré sur ses deux bras en tête de `comptes.txt`.
+
+## Les deux séries d'après (R-5)
+- **P — `account-settings-page.test.tsx` seul × 100 : 0 rouge** (100 journaux parcourus sur 100). Avant : 4 sur 100.
+- **C — `account-settings-view.test.tsx` seul × 200 : 0 rouge** (200 sur 200). Avant : 1 sur 200.
+- **Probabilité d'un tel résultat si rien n'avait changé** (CALCUL, pas preuve) : P — avec le taux d'avant p = 4/100, (1 − p)^100 = 0,0169 (≈ 1,7 %). C — avec p = 1/200, (1 − p)^200 = 0,367 (≈ 37 %) : **0 sur 200 côté client n'est PAS une preuve** (un taux d'avant d'un seul rouge ne se distingue pas du hasard) ; ce que le client a pour lui, c'est la correction de même forme que celle du Pro et le mécanisme lu (`mesure-avant/conclusion.md`, INFÉRENCE).
+
+## La garde mord-elle EN FRÉQUENCE ? (R-5, seconde moitié) — réponse partielle, dite telle quelle
+- **Mutation a** (l'appel `await pageStabilisee();` retiré ; `outils/mutation-synchronisation.py appliquer a`, restaurée, empreinte prouvée) : **100 rouges sur 100** — mais le composant émetteur est **`AuthProvider`** (3 600 avertissements), pas `DeletionSection` (1) : l'aide de rendu, devenue asynchrone sans rien attendre, laisse la session s'hydrater hors `act`. Ce n'est PAS le rouge d'origine (4 % par `DeletionSection`) : **cette mutation prouve que l'attente d'ensemble est nécessaire, pas que l'attente de `DeletionSection` l'est.** Lue en erreur de la garde console (`Error: N avertissement(s) de console dans un fichier NON exempté`, nom du composant dans le message) — l'erreur du Pro est une `Error`, pas une `AssertionError` (`src/test-setup.ts:255`, non modifié : R-6).
+- **Mutation b** (seule l'attente « le texte de chargement a disparu » retirée, le titre restant attendu ; `appliquer b`) : **0 rouge sur 100**. Au taux d'avant (4 %), la probabilité de 0 sur 100 est 1,7 % : le résultat dit que **l'attente du seul titre suffit au niveau de précision de cette mesure**, ou que cette attente-là n'a pas d'effet mesurable à 4 %. **L'attente de fin de chargement n'est donc PAS démontrée nécessaire** ; elle est gardée parce qu'elle est le seul événement qui dit « la section a fini » (R-3) et qu'elle ne coûte rien.
+- **Témoin déterministe** (serveur lent, `outils/temoin-lent.py`, `neutralisation/temoin-lent.txt`) : avec ou sans l'attente, microtâches (N = 30) comme minuteur (25 ms) : **0 rouge** dans les quatre cas. Lecture : une mise à jour qui tombe plus tard que quelques tours de microtâches arrive APRÈS le démontage de RTL, que `DeletionSection` ignore (`cancelled`) : seul l'écart entre la fin du test et son démontage (quelques tours) la fait avertir, d'où un taux de 4 % et aucun témoin déterministe (D378 l'avait déjà dit).
+
+## Ce que cela ne dit pas
+Le mécanisme (l'écart entre la fin du test et le démarrage du crochet / du démontage) est une INFÉRENCE. Les 4 % sont ceux de CE poste, au repos, un jour. Aucune autre famille de fichiers n'a été mesurée (`releve/lecture.md`, § 3).

@@ -1,0 +1,17 @@
+# D380 - temoin a serveur lent (outils/temoin-lent.py) : pose un double lent, avec ou sans l'attente de fin de chargement ; microtaches N=30 ; minuteur 25 ms
+## temoin-N30--.txt
+PARCOURU : 13 lignes, 0 blocs stderr ; filtre 'account-settings-page.test.tsx' ; verdict {'tests_en_echec': 0, 'garde_console': 0, 'assertion_error': 0}
+TOTAL act = 0
+      Tests  31 passed (31)
+## temoin-N30-b.txt
+PARCOURU : 13 lignes, 0 blocs stderr ; filtre 'account-settings-page.test.tsx' ; verdict {'tests_en_echec': 0, 'garde_console': 0, 'assertion_error': 0}
+TOTAL act = 0
+      Tests  31 passed (31)
+## temoin-m25--.txt
+PARCOURU : 13 lignes, 0 blocs stderr ; filtre 'account-settings-page.test.tsx' ; verdict {'tests_en_echec': 0, 'garde_console': 0, 'assertion_error': 0}
+TOTAL act = 0
+      Tests  31 passed (31)
+## temoin-m25-b.txt
+PARCOURU : 13 lignes, 0 blocs stderr ; filtre 'account-settings-page.test.tsx' ; verdict {'tests_en_echec': 0, 'garde_console': 0, 'assertion_error': 0}
+TOTAL act = 0
+      Tests  31 passed (31)

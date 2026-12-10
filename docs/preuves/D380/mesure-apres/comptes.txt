@@ -1,0 +1,13 @@
+bras positif (D379 test.txt) : 805 lignes parcourues, 11 blocs stderr ; account-settings-page.test.tsx : 1 avertissement(s) ['DeletionSection'], verdict {'tests_en_echec': 1, 'garde_console': 2, 'assertion_error': 0} (attendu : 1 DeletionSection, 1 test en echec, 1 garde console)
+bras negatif (D379 test-rejeu.txt) : 732 lignes parcourues, 10 blocs stderr ; account-settings-page.test.tsx : 0 avertissement(s), verdict {'tests_en_echec': 0, 'garde_console': 0, 'assertion_error': 0} (attendu : 0, 0 test en echec, 0 garde)
+calibration : les DEUX bras tiennent
+
+## serie P d'apres (attendu : 100 journaux, 0 rouge)
+PARCOURU : 100 journaux (attendu : le nombre de passes de la serie) ; rouges : 0 ; avertissements act dans account-settings-page.test.tsx : 0 ; par composant : {}
+
+## serie C d'apres (attendu : 200 journaux, 0 rouge)
+PARCOURU : 200 journaux (attendu : le nombre de passes de la serie) ; rouges : 0 ; avertissements act dans account-settings-view.test.tsx : 0 ; par composant : {}
+
+etat machine PA : 100 passes (attendu 100) ; alimentation ['SECTEUR'] ; RAM libre min 6333 Mo ; chrome ['0'] ; headless_shell ['0']
+etat machine CA : 200 passes (attendu 200) ; alimentation ['SECTEUR'] ; RAM libre min 6319 Mo ; chrome ['0'] ; headless_shell ['0']
+probabilite d un 0 sur 100 passes SANS correction, au taux d avant p=4/100 : (1-p)^100 = 0.0169  | cote client p=1/200 : (1-p)^200 = 0.367 (calcul, pas preuve)
