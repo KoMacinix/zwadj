@@ -1,0 +1,50 @@
+D379 - controle de fin de lot · 10/12/2026 13:34:55 · HEAD a8470e9899b3849a7e54260be802a47b32c2d125
+== les commits du lot (--first-parent) : 19
+  1f13929 docs(rang-81): D379 - table d'ouverture, seule
+  6d87b65 docs(rang-81): D379 - la consigne du relecteur, verbatim, en piece
+  dfff7d0 docs(rang-81): D379 - lecture adverse d'ouverture, avant toute mesure et toute ecriture d'autorite
+  7876246 docs(rang-81): D379 - regle de la mesure et regle des portes, avant toute passe
+  94360ab docs(rang-81): D379 - extension 1 de la table (instrument et pieces de la mesure d'avant), seule
+  1510611 docs(rang-81): D379 - l'instrument de la mesure d'avant (ensemble des PIN, sonde, compteur); avant la mesure
+  2371d5f docs(rang-81): D379 - extension 2 de la table (assistant de la spec, mesure d'apres, audits, pieces, portes), seule
+  2bab047 docs(rang-81): D379 - la mesure d'avant (57 PIN sur 9790 font rougir la spec : 0,58 % par passe, 56 dans les style et 1 dans le port), son c
+  86923bc docs(rang-81): D379 - extension 3 de la table (le PIN force et ses pieces), seule
+  a6d69bb docs(rang-81): D379 - les rouges joues contre l'ancienne spec (PIN force a 5273 et 0600 : rouge par expect), avant le premier commit de code
+  8093bd3 test(rang-81): D379 - r62 : le PIN neuf se cherche ou il pourrait fuir (texte rendu, champs, attributs, chemin et requete), jamais dans les 
+  e32da00 docs(rang-81): D379 - pieces d'apres : 0 PIN sur 9790 fait rougir la spec corrigee (6 captures), la garde mord (4 sur 4), l'audit (b) et son
+  82e2593 docs(rang-81): D379 - neutralize-r62.py joue en entier (--int --e2e) : 69 gardes mordues sur 69, 0 muette, 0 non mesuree, arbre restaure
+  1498236 docs(rang-81): D379 - extension 4 de la table (le rejeu unique de test et la lecture de son rouge), seule
+  31d8503 docs(rang-81): D379 - les six portes sur secteur (test rouge hors lot a la premiere passe, verte au rejeu unique), deux passes e2e vertes, l
+  651dfd4 docs(rang-81): D379 - l'arbitrage de Ko (adoption de la consigne du relecteur), premiere ecriture d'autorite, seule
+  f5fef2d docs(rang-81): D379 - les ecritures de cloture (section D379, bloc d'etat, ordre des rangs, registre, table recopiee, annotations AGENTS et 
+  4ddd944 docs(rang-81): D379 - l'audit (d) et son tri, le script du controle de fin de lot
+  a8470e9 docs(rang-81): D379 - le script du controle : l'extraction de la table recopiee corrigee (elle lisait 7211 lignes)
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de 1f13929 : docs/preuves/D379/table-ouverture.md (attendu docs/preuves/D379/table-ouverture.md)
+== 2. tout fichier du diff est declare par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non declares sur 52 examines : 0 (attendu 0)
+== 3. le perimetre hors docs : deux fichiers de code de test, rien d'autre
+  ✓ fichiers hors docs et hors autorites : e2e/fixtures/pin-fuite.ts e2e/specs/r62-pin-verrouillage.e2e.ts (attendu e2e/fixtures/pin-fuite.ts e2e/specs/r62-pin-verrouillage.e2e.ts)
+  ✓ aucun fichier de production, de harnais, de paquet ni de migration : 0 (attendu 0)
+== 4. l'ordre
+  ✓ lecture adverse (dfff7d0) avant le premier .md d'autorite (651dfd4) : oui (attendu oui)
+  ✓ consigne versee (6d87b65) avant le premier .md d'autorite : oui (attendu oui)
+  ✓ regle de la mesure (7876246) avant la premiere passe (2bab047) : oui (attendu oui)
+  ✓ regle des portes (7876246) avant les portes (31d8503) : oui (attendu oui)
+  ✓ la mesure d'avant (conclusion 2bab047) commitee AVANT le test modifie (8093bd3) : oui (attendu oui)
+  ✓ D334 item 5 : les rouges joues (a6d69bb) AVANT le premier commit de code (8093bd3) : oui (attendu oui)
+  ✓ le fichier de support et la spec entrent dans le MEME commit de code (8093bd3) : oui (attendu oui)
+  ✓ le commit de code ne contient que ces deux fichiers : e2e/fixtures/pin-fuite.ts e2e/specs/r62-pin-verrouillage.e2e.ts (attendu e2e/fixtures/pin-fuite.ts e2e/specs/r62-pin-verrouillage.e2e.ts)
+  ✓ le code (8093bd3) avant les pieces d'apres (e32da00) : oui (attendu oui)
+  ✓ la premiere ecriture d'autorite est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 81 : 1 (attendu 1)
+  ✓ calibration, bras negatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ l'audit (a) (2bab047) commite avec ou avant les pieces de la mesure d'avant : oui (attendu oui)
+== 5. les extensions de la table : chacune SEULE (attendu : toutes ; les ecarts sont ECRITS au rapport, pas masques)
+  ✓ extensions (commits qui touchent la table apres le premier) SEULES : 4 (attendu 4)
+== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale
+  ✓ table recopiee (lignes 97 contre 97) : identique (attendu identique)
+== 7. bilan : 0 condition(s) manquee(s)
+== 8. l'arbre
+  ✓ lignes de git status --short : 0 (attendu 0)
+  ✓ stash : 0 (attendu 0)
