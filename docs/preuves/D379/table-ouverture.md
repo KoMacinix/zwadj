@@ -88,3 +88,10 @@ docs/preuves/D379/outils/forcer-pin.py
 docs/preuves/D379/neutralisation/pin-force.txt
 ```
 Les rouges (la mesure d'avant, déjà commitée, et le PIN forcé joué contre l'ancienne spec `7bab89d`) entrent dans un commit ANTÉRIEUR au premier commit de code (D334, item 5).
+
+## H. Extension 4 (déclarée AVANT le commit des fichiers qu'elle couvre : le rejeu unique de la porte `test` et la lecture de son rouge). Chemins COMPLETS :
+```
+docs/preuves/D379/portes/test-rejeu.txt
+docs/preuves/D379/portes/lecture-test-rouge.md
+```
+La première passe de `test` est rouge sur un test hors lot (`apps/pro/src/account/account-settings-page.test.tsx`) ; elle est versée telle quelle (`portes/test.txt`), lue, puis rejouée UNE fois (règle des portes, « un rouge d'un test hors lot »).
