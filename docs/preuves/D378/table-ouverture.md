@@ -189,3 +189,9 @@ docs/preuves/D378/tri-audit-d378d.txt
 docs/preuves/D378/outils/controle-fin-de-lot.sh
 ```
 (`docs/preuves/D378/portes/etat-machine-pendant.txt` figure aussi à la liste de l'extension 5 par son dossier ; il est déclaré ici par son chemin complet.)
+
+## K. Extension 7 (déclarée AVANT le commit du fichier qu'elle couvre)
+La consigne du relecteur, versée en pièce comme à D377 (`docs/preuves/D377/consigne.md`) — elle aurait dû figurer à la table B :
+```
+docs/preuves/D378/consigne.md
+```
