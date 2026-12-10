@@ -32,3 +32,19 @@ Les pièces de mesure, les journaux de neutralisation et des portes, les audits 
 
 ## D. Écrit pour ne pas se lire comme tenu
 Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit ni qu'une garde mord ni qu'une mesure a eu lieu, ni que l'hypothèse de D376 (« le test `postJson` poste un corps, le test `apiCall` non ») est la cause : elle se met à l'épreuve (R-1).
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : la mesure d'avant, R-1). Chemins COMPLETS :
+```
+docs/preuves/D381/mesure-avant/etat-machine.txt
+docs/preuves/D381/mesure-avant/campagne-r45-avant.txt
+docs/preuves/D381/mesure-avant/campagne-r45-avant-empreintes.txt
+docs/preuves/D381/mesure-avant/non-mute-x3.txt
+docs/preuves/D381/mesure-avant/matrice/bras.mjs
+docs/preuves/D381/mesure-avant/matrice/matrice.repro.ts
+docs/preuves/D381/mesure-avant/matrice/repro.config.ts
+docs/preuves/D381/mesure-avant/matrice/lancer.sh
+docs/preuves/D381/mesure-avant/matrice/matrice-sortie.txt
+docs/preuves/D381/mesure-avant/matrice/matrice-empreintes.txt
+docs/preuves/D381/mesure-avant/conclusion.md
+```
+Les pièces `matrice/` sont archivées comme preuve, jamais promues en instrument (D291).
