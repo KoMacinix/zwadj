@@ -1,0 +1,31 @@
+# D378 — rang 80 — table d'ouverture
+
+Lot : **rendre FIABLE la garde des sorties console sur `apps/client/src/components/account/account-settings-view.test.tsx`**, qui a fait rougir la porte `test` à D377 (5 avertissements `act(...)` de `BookingsSection` / `VisitBookingsSection`, contre 0) et dont D374 notait déjà l'intermittence. Lot de CODE DE TEST (il compte, D283) : compteur POUR MÉMOIRE CINQUANTE-SEPT → CINQUANTE-HUIT.
+
+## A. Le départ
+- **SHA de départ** : `ae8db98632a26bad671fecfec73b5eecf7ca13cb` ; `origin/main` identique après `git fetch` ; branche `main` ; arbre propre ; 0 stash.
+- **Numéro** : D378, pris en LISANT le registre (dernière ligne `^| D[0-9]+ |` : D377).
+- **Poste à l'ouverture** (09/12/2026) : SECTEUR (`PowerLineStatus` Online ; une première lecture, sur batterie, a arrêté la session avant toute écriture), RAM libre ≈ 7,5 Go, `chrome` 0, `headless_shell` 0 ; Docker Desktop et `zwadj-db` en marche, non démarrés par la session.
+- **Ce que la consigne décide** : R-1 mesurer avant de toucher ; R-2 synchronisation seule, dans le TEST, aucun fichier de production, aucune exemption, aucun plafond relevé ; R-3 la garde mord toujours ; R-4 fichier seul ×20 et porte `test` ×5 vertes ; R-5 hors lot : `account-settings-page.test.tsx` (Pro), `r45`, tout code de production.
+- **Règle d'arrêt** : un fichier de production à modifier, une migration, un contrat ⇒ ARRÊT ; un rouge de CE fichier à la preuve de fiabilité ⇒ ARRÊT ; sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée AVANT le commit du fichier qu'elle couvre.
+- **Ordre des commits** : (1) ce fichier, SEUL ; (2) la lecture adverse ; (3) la règle de la mesure et la règle des portes ; (4) la mesure d'avant ; (5) le test modifié ; (6) les pièces d'après ; (7) les écritures d'autorité ; (8) le contrôle de fin de lot.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+```
+apps/client/src/components/account/account-settings-view.test.tsx
+docs/preuves/D378/table-ouverture.md
+docs/preuves/D378/lecture-adverse/lecture-adverse.md
+docs/preuves/D378/regle-mesure.md
+docs/preuves/D378/regle-portes.md
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+Le dossier `docs/preuves/D378/` recevra aussi les journaux de mesure, de neutralisation et des portes : leurs chemins COMPLETS sont déclarés en extension AVANT leur commit (un préfixe ne compare rien).
+
+## C. Conditionnels
+- Une cible de neutralisation du lot (la provocation d'un avertissement `act` dans ce fichier) : sa pièce n'existe que si la mesure conclut à un correctif ; déclarée en extension le cas échéant.
+- Aucun fichier de `src/` de production, aucune migration, aucun harnais existant n'est modifié par la prévision de ce lot.
+
+## D. Écrit pour ne pas se lire comme tenu
+Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
