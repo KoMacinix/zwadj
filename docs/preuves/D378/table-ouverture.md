@@ -131,3 +131,21 @@ docs/preuves/D378/tri-audit-d378b.txt
 docs/preuves/D378/mesures/apres/_index.txt
 ```
 Les journaux de l'APRÈS (fichier seul ×20, porte `test` ×5 ou ×6, e2e, portes) seront déclarés en extension 5, chemins complets, avant leur commit.
+
+## I. Extension 5 (déclarée AVANT le commit des fichiers qu'elle couvre)
+```
+docs/preuves/D378/audit-secrets-d378c.txt
+docs/preuves/D378/tri-audit-d378c.txt
+docs/preuves/D378/mesures/apres/conclusion.md
+docs/preuves/D378/neutralisation/campagnes/r32.txt
+docs/preuves/D378/neutralisation/campagnes/fc6.txt
+docs/preuves/D378/portes/_index.txt
+docs/preuves/D378/portes/typecheck.txt
+docs/preuves/D378/portes/lint.txt
+docs/preuves/D378/portes/build.txt
+docs/preuves/D378/portes/test-int.txt
+docs/preuves/D378/portes/test-e2e.txt
+docs/preuves/D378/portes/test-e2e-2.txt
+docs/preuves/D378/controle-fin-de-lot.txt
+```
+et les 25 journaux `docs/preuves/D378/mesures/apres/S1-01.txt` à `S1-20.txt` et `S3-01.txt` à `S3-05.txt`, plus `docs/preuves/D378/mesures/apres/_index.txt` (déjà déclaré en extension 4).
