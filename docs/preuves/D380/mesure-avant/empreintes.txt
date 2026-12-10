@@ -1,0 +1,5 @@
+# D380 - empreintes sha256 (octets du depot) des fichiers de test AU MOMENT DE LA MESURE D'AVANT (HEAD = 872df01)
+09ec82b486f86d48502c297edf1f2f94b8189b2a4a4ab5c74d359ffa1ad9a187 *apps/pro/src/account/account-settings-page.test.tsx
+06419e48a38432a947cc5711b36f2dcc670f6709f85f7e9e952fa73600060796 *apps/client/src/components/account/account-settings-view.test.tsx
+b929ca671beb34cacc561fe8b14925ebc6fc89fe8995ebaa8f4352819b6eb8e4 *apps/pro/src/test-setup.ts
+fichiers modifies sous apps/ (attendu 0) : 0
