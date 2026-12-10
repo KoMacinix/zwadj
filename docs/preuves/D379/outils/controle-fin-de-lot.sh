@@ -57,7 +57,7 @@ for EXT in $(git log --first-parent --format=%H -- $T | tac | tail -n +2); do TO
 ok "$SEULES" "$TOT" "extensions (commits qui touchent la table apres le premier) SEULES"
 echo "== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale"
 git show HEAD:docs/preuves/D379/table-ouverture.md | tr -d '\r' > "${TMPDIR:-/tmp}/d379-table.txt"
-tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/^~~~~markdown$/ && ++n && 0; /TABLE D.OUVERTURE DU RANG 81 \(D379\)/ {on=1} on' | sed -n '/^~~~~markdown$/,/^~~~~$/p' | sed '1d;$d' > "${TMPDIR:-/tmp}/d379-table-recopiee.txt"
+tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/TABLE D.OUVERTURE DU RANG 81 \(D379\)/{f=1} f&&/^~~~~markdown$/{g=1;next} g&&/^~~~~$/{exit} g' > "${TMPDIR:-/tmp}/d379-table-recopiee.txt"
 ok "$(cmp -s "${TMPDIR:-/tmp}/d379-table.txt" "${TMPDIR:-/tmp}/d379-table-recopiee.txt" && echo identique || echo different)" "identique" "table recopiee (lignes $(wc -l < "${TMPDIR:-/tmp}/d379-table-recopiee.txt" | tr -d ' ') contre $(wc -l < "${TMPDIR:-/tmp}/d379-table.txt" | tr -d ' '))"
 echo "== 7. bilan : $KO condition(s) manquee(s)"
 echo "== 8. l'arbre"
