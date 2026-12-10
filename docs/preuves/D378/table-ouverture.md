@@ -93,3 +93,41 @@ docs/preuves/D378/mesures/avant/conclusion.md
 docs/preuves/D378/audit-secrets-d378a.txt
 docs/preuves/D378/tri-audit-d378a.txt
 ```
+
+## H. Extension 4 (déclarée AVANT le commit des fichiers qu'elle couvre)
+La mesure d'avant a trouvé 0 reproduction au repos (S1 à S3) et 1 sur 20 sous charge (S4) ; le mécanisme n'étant pas discriminé, des mesures complémentaires ont été jouées (cycles de charge, balayage d'un double à N tours de microtâches, provocation). Chemins COMPLETS :
+```
+docs/preuves/D378/outils/cycles.ps1
+docs/preuves/D378/outils/mordre.py
+docs/preuves/D378/outils/repeter.py
+docs/preuves/D378/outils/provoquer.py
+docs/preuves/D378/mesures/avant-cycles/_index.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-01.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-02.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-03.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-04.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-05.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-06.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-07.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-08.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-09.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-10.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-11.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-12.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-13.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-14.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-15.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-16.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-17.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-18.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-19.txt
+docs/preuves/D378/mesures/avant-cycles/S5avant-20.txt
+docs/preuves/D378/neutralisation/mordre-sortie.txt
+docs/preuves/D378/neutralisation/repeter-N3.txt
+docs/preuves/D378/neutralisation/G0.txt
+docs/preuves/D378/neutralisation/G1.txt
+docs/preuves/D378/audit-secrets-d378b.txt
+docs/preuves/D378/tri-audit-d378b.txt
+docs/preuves/D378/mesures/apres/_index.txt
+```
+Les journaux de l'APRÈS (fichier seul ×20, porte `test` ×5 ou ×6, e2e, portes) seront déclarés en extension 5, chemins complets, avant leur commit.

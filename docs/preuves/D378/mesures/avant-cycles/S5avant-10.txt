@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/client
+
+ ✓ src/components/account/account-settings-view.test.tsx (10 tests) 291ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  21:30:27
+   Duration  2.16s (transform 391ms, setup 96ms, collect 866ms, tests 291ms, environment 486ms, prepare 120ms)
+

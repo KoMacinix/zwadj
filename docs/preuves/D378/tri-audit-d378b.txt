@@ -1,0 +1,5 @@
+Tri de l'audit (b) de D378 (sortie scellee : audit-secrets-d378b.txt). Alertes nouvelles par rapport a (a), sur les pieces de ce lot, lues au contexte (lignes 32690-32704) :
+(1) neutralisation/G1.txt:8 : la ligne verte de vitest d'un titre de test (« hasPassword=false ») - un titre, pas une valeur (meme motif que l'alerte (2) de (a)).
+(2) tri-audit-d378a.txt:2-3 : mon propre tri RECITE le titre de test qu'il a trie - l'echo que D298 documente. Pas une valeur.
+Controle complementaire : le nom d'utilisateur est masque dans toutes les pieces neuves (0 occurrence hors la sortie scellee de l'audit, qui reprend des chemins de pieces anterieures comme celle de D377).
+Verdict : 0 valeur reelle.
