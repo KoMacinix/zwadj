@@ -3150,7 +3150,7 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ **RANG 81 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 80 (§ 1 d)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas) — **pas arbitré**. **Ce qui attend Ko avant** : les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501), la coïncidence PIN / page de `r62` (S-502), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
 
-⛔ **TABLE D'OUVERTURE DU RANG 80 (D378), recopiée à l'IDENTIQUE de `docs/preuves/D378/table-ouverture.md`** (premier commit du lot, `db8684c`, SEUL ; extensions 1 à 7 : `6252adb`, `cbebcf6`, `f3bbb73`, `bdee06e`, `5b7f858` (avec la liste explicite `c070e9b`), `7111a94`, `aa64a3d` — ⚠ les extensions 1 à 5 ne sont PAS chacune seules : écart de forme déclaré, section D378 § 7) :
+⛔ **TABLE D'OUVERTURE DU RANG 80 (D378), recopiée à l'IDENTIQUE de `docs/preuves/D378/table-ouverture.md`** (premier commit du lot, `db8684c`, SEUL ; extensions 1 à 8 : `6252adb`, `cbebcf6`, `f3bbb73`, `bdee06e`, `5b7f858` (avec la liste explicite `c070e9b`), `7111a94`, `aa64a3d`, `0427260` — ⚠ les extensions 1 à 5 ne sont PAS chacune seules : écart de forme déclaré, section D378 § 7) :
 
 ~~~~markdown
 # D378 — rang 80 — table d'ouverture
@@ -3349,6 +3349,12 @@ docs/preuves/D378/outils/controle-fin-de-lot.sh
 La consigne du relecteur, versée en pièce comme à D377 (`docs/preuves/D377/consigne.md`) — elle aurait dû figurer à la table B :
 ```
 docs/preuves/D378/consigne.md
+```
+
+## L. Extension 8 (déclarée APRÈS coup — constat du contrôle de fin de lot, qui l'a trouvé)
+Le journal de la porte `test` (`docs/preuves/D378/portes/test.txt`) a été commité avec les autres journaux de portes sans figurer aux extensions 5 et 6, qui listaient les autres. Chemin COMPLET :
+```
+docs/preuves/D378/portes/test.txt
 ```
 ~~~~
 
@@ -15221,7 +15227,7 @@ Le taux d'échec de l'original est de l'ordre de **2 %** (trois échecs observé
 - **S-505** : la session a utilisé **`git stash`** une fois (le test corrigé mis de côté pour rejouer l'original pendant les 20 cycles), `git stash pop` ensuite, `0` stash à la fin ; la consigne de départ disait « sans stash » comme état d'entrée, pas comme interdiction ; déclaré.
 
 ### 7. Écarts de FORME déclarés
-Les extensions 3, 4 et 5 de la table sont entrées **dans le même commit que les pièces qu'elles couvrent** (`f3bbb73`, `bdee06e`, `5b7f858`), l'extension 1 avec le pilote de mesure (`6252adb`), l'extension 2 avec le pilote de charge (`cbebcf6`) : `git` ne montre pas leur ordre interne ; le contrôle de fin de lot le dit (§ 5). Trois fichiers (rectification, `compter-act.py`, `mesure.ps1`) sont entrés au commit de la règle avant d'être à la table : extension 1, « déclarée APRÈS coup ».
+Les extensions 3, 4 et 5 de la table sont entrées **dans le même commit que les pièces qu'elles couvrent** (`f3bbb73`, `bdee06e`, `5b7f858`), l'extension 1 avec le pilote de mesure (`6252adb`), l'extension 2 avec le pilote de charge (`cbebcf6`) : `git` ne montre pas leur ordre interne ; le contrôle de fin de lot le dit (§ 5). Trois fichiers (rectification, `compter-act.py`, `mesure.ps1`) sont entrés au commit de la règle avant d'être à la table : extension 1, « déclarée APRÈS coup ». **Le contrôle de fin de lot a trouvé un fichier non déclaré** (`portes/test.txt`, le journal de la porte `test`, oublié aux extensions 5 et 6) : extension 8, table SEULE, déclarée APRÈS coup. Le contrôle rend **2 conditions manquées** (ce fichier, avant l'extension 8 ; et « extensions seules : 3 sur 8 »).
 
 ### 8. Écritures sur la machine de Ko
 **Aucune** : ni sa base, ni un `.env`. Docker Desktop et `zwadj-db` constatés en marche, non démarrés par la session.
