@@ -1,0 +1,9 @@
+D379 - etat machine a la mesure d'avant (10/12/2026, avant et pendant les trois captures)
+alimentation : SECTEUR (Win32_Battery BatteryStatus 2, charge 100 %)
+RAM libre    : ~6,9 Go (releve a l'ouverture)
+chrome       : 0
+headless_shell : 0
+docker       : zwadj-db "Up 35 hours" (non demarre par la session)
+ports e2e    : 3100 / 3101 / 5273 / 5274 libres avant chaque capture (netstat)
+poste        : tenu eveille (S-338) ; arbre propre hors mesure-avant/ ; la sonde copiee sous e2e/specs/zz-d379-sonde.e2e.ts le temps de 3 passes puis retiree (git status le confirme)
+Aucune duree n'est comparee ici : la mesure est un COMPTE de chaines, deterministe, pas une duree.

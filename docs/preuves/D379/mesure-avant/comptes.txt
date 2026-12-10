@@ -1,0 +1,38 @@
+✓ calibration : 5 cas (deux bras), tenus
+PIN examinés : 9790 (attendu 9790)
+
+=== capture-1.json
+présence RÉELLE du PIN neuf après acquittement (mesure confondue exclue : doit être tout faux) : {'html': False, 'url': False, 'cheminRequete': False, 'texte': False, 'champs': False, 'attributs': False, 'stockages': False, 'valueAttr': False}
+  html entier (page.content, :169)                 chaînes parcourues    1 (120468 car.) · PIN présents    56 / 9790 · différentiel > avant     0
+  adresse entière (page.url, :170)                 chaînes parcourues    1 (22 car.) · PIN présents     1 / 9790 · différentiel > avant     0
+  chemin + requête (sans hôte ni port)             chaînes parcourues    1 (1 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  texte rendu (corps sans script/style)            chaînes parcourues    1 (306 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  valeurs de champs                                chaînes parcourues    1 (0 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  valeurs de tous les attributs du corps           chaînes parcourues  101 (996 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  stockages + historique                           chaînes parcourues    1 (45 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  FAUX ROUGE DE LA SPEC D'AUJOURD'HUI (:169 ∪ :170 ∪ :134) : 57 PIN sur 9790 → probabilité par passe = 57/9790 = 0.0058 (1/9790 = 0.00010)
+      dont via le html seul : 56 · via l'adresse seule : 1
+
+=== capture-2.json
+présence RÉELLE du PIN neuf après acquittement (mesure confondue exclue : doit être tout faux) : {'html': False, 'url': False, 'cheminRequete': False, 'texte': False, 'champs': False, 'attributs': False, 'stockages': False, 'valueAttr': False}
+  html entier (page.content, :169)                 chaînes parcourues    1 (120468 car.) · PIN présents    56 / 9790 · différentiel > avant     0
+  adresse entière (page.url, :170)                 chaînes parcourues    1 (22 car.) · PIN présents     1 / 9790 · différentiel > avant     0
+  chemin + requête (sans hôte ni port)             chaînes parcourues    1 (1 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  texte rendu (corps sans script/style)            chaînes parcourues    1 (306 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  valeurs de champs                                chaînes parcourues    1 (0 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  valeurs de tous les attributs du corps           chaînes parcourues  101 (996 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  stockages + historique                           chaînes parcourues    1 (45 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  FAUX ROUGE DE LA SPEC D'AUJOURD'HUI (:169 ∪ :170 ∪ :134) : 57 PIN sur 9790 → probabilité par passe = 57/9790 = 0.0058 (1/9790 = 0.00010)
+      dont via le html seul : 56 · via l'adresse seule : 1
+
+=== capture-3.json
+présence RÉELLE du PIN neuf après acquittement (mesure confondue exclue : doit être tout faux) : {'html': False, 'url': False, 'cheminRequete': False, 'texte': False, 'champs': False, 'attributs': False, 'stockages': False, 'valueAttr': False}
+  html entier (page.content, :169)                 chaînes parcourues    1 (120469 car.) · PIN présents    55 / 9790 · différentiel > avant     0
+  adresse entière (page.url, :170)                 chaînes parcourues    1 (22 car.) · PIN présents     1 / 9790 · différentiel > avant     0
+  chemin + requête (sans hôte ni port)             chaînes parcourues    1 (1 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  texte rendu (corps sans script/style)            chaînes parcourues    1 (306 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  valeurs de champs                                chaînes parcourues    1 (0 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  valeurs de tous les attributs du corps           chaînes parcourues  101 (996 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  stockages + historique                           chaînes parcourues    1 (45 car.) · PIN présents     0 / 9790 · différentiel > avant     0
+  FAUX ROUGE DE LA SPEC D'AUJOURD'HUI (:169 ∪ :170 ∪ :134) : 56 PIN sur 9790 → probabilité par passe = 56/9790 = 0.0057 (1/9790 = 0.00010)
+      dont via le html seul : 55 · via l'adresse seule : 1
