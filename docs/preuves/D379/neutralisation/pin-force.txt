@@ -1,0 +1,57 @@
+D379 · le PIN forcé · ancienne spec = e2e/specs/r62-pin-verrouillage.e2e.ts à 7bab89d (sha256 d69ec8ad362f24fd…) · spec corrigée sha256 5a2882a09c8e7f76… · apps/api/src/staff/staff-pin.ts au départ 3f3998f55e884e78…
+
+== SANS forçage · ancienne : code 0 · ligne « ok … E-1 » lue → passe (attendu)
+
+== SANS forçage · corrigée : code 0 · ligne « ok … E-1 » lue → passe (attendu)
+
+== mutation posée : ancre B 1 → 0 (attendu 0) · marqueur « __d379 » 0 → 4 (attendu 4) : OUI
+   appels de generatePin lus : 5 (1 2 3 4 5) · forcé au rang —
+
+== rang du PIN neuf = le dernier des 5 appels de generatePin lus sur un E-1 non forcé
+   appels de generatePin lus : 5 (1 2 3 4 5) · forcé au rang 5
+
+== PIN neuf FORCÉ = « 5273 » · spec ANCIENNE : code 1 · ROUGE par l'appel expect(received).not.toContain(expected) → conforme à l attendu
+   | 1) [chromium] › specs\zz-d379-ancienne-r62.e2e.ts:113:5 › E-1 — le choix du membre, le PIN, trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe et le PIN neuf rendu UNE fois
+   | 
+   |     Error: expect(received).not.toContain(expected) // indexOf
+   | 
+   |     Expected substring: not "5273"
+   |     Received string:        "http://localhost:5273/"
+   | 
+   |       168 |     await expect(page.locator(ENTETE)).toBeVisible({ timeout: 30_000 });
+   |       169 |     expect(await page.content()).not.toContain(pinNeuf);
+   |     > 170 |     expect(page.url()).not.toContain(pinNeuf);
+   |           |                            ^
+   |       171 |
+   |       172 |     // le PIN neuf ouvre, et l'ancien (verrouillé puis remplacé) n'ouvre plus
+   |       173 |     await page.getByRole("button", { name: fr.account.ui.menu.trigger }).click();
+   |         at C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\e2e\specs\zz-d379-ancienne-r62.e2e.ts:170:28
+   | 
+   appels de generatePin lus : 5 (1 2 3 4 5) · forcé au rang 5
+
+== PIN neuf FORCÉ = « 5273 » · spec CORRIGÉE : code 0 · passe → conforme à l attendu
+   appels de generatePin lus : 5 (1 2 3 4 5) · forcé au rang 5
+
+== PIN neuf FORCÉ = « 0600 » · spec ANCIENNE : code 1 · ROUGE par l'appel expect(received).not.toContain(expected) → conforme à l attendu
+   | 1) [chromium] › specs\zz-d379-ancienne-r62.e2e.ts:113:5 › E-1 — le choix du membre, le PIN, trois PIN faux, l'aide permanente, le verrou, le déblocage par le mot de passe et le PIN neuf rendu UNE fois
+   | 
+   |     Error: expect(received).not.toContain(expected) // indexOf
+   | 
+   |     Expected substring: not "0600"
+   |     Received string:        "<!DOCTYPE html><html lang=\"fr\" dir=\"ltr\"><head>
+   |         <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";
+   |     injectIntoGlobalHook(window);
+   |     window.$RefreshReg$ = () => {};
+   |     window.$RefreshSig$ = () => (type) => type;</script>
+   | 
+   |         <script type=\"module\" src=\"/@vite/client\"></script>
+   | 
+   |         <meta charset=\"UTF-8\">
+   |         <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">
+   |         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+   appels de generatePin lus : 5 (1 2 3 4 5) · forcé au rang 5
+
+== PIN neuf FORCÉ = « 0600 » · spec CORRIGÉE : code 0 · passe → conforme à l attendu
+
+== RESTAURATION : apps/api/src/staff/staff-pin.ts 3f3998f55e884e78… = départ 3f3998f55e884e78… : True · `git diff` vide : True · spec temporaire retirée : True
+== BILAN : TOUT CONFORME
