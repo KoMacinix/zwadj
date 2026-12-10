@@ -1,0 +1,46 @@
+# D380 R-1 - fichiers de test d'apps/pro et d'apps/client qui mentionnent AppProviders, ProVenuesProvider, AccountSettingsPage ou AccountSettingsView
+# Derive par recherche dans les sources (chemins complets). Colonnes : <lignes de montage JSX reel> | <monte DeletionSection> | chemin
+# Une ligne de montage reel contient <AppProviders, <ProVenuesProvider, <AccountSettingsPage|View, <App, <ProRoutes ou <AppRoutes (lecture, pas mesure).
+1|OUI|apps/client/src/components/account/account-settings-view.test.tsx
+2|non|apps/pro/src/App.test.tsx
+2|OUI|apps/pro/src/account/account-settings-page.test.tsx
+2|non|apps/pro/src/admin/admin-shell.test.tsx
+1|non|apps/pro/src/admin/session-switch.test.tsx
+2|non|apps/pro/src/admin/use-no-index.test.tsx
+2|non|apps/pro/src/auth/login-page-mfa.test.tsx
+2|non|apps/pro/src/auth/require-admin.test.tsx
+2|non|apps/pro/src/dashboard/dashboard-aside.test.tsx
+1|non|apps/pro/src/dashboard/walkin-draft.test.tsx
+1|non|apps/pro/src/dashboard/walkin-journey.test.tsx
+6|non|apps/pro/src/routes.test.tsx
+3|non|apps/pro/src/shell/pro-venues-context.test.tsx
+0|non|apps/pro/src/staff/staff-default-client.test.ts
+0|non|apps/pro/src/staff/staff-layer-context.test.tsx
+0|non|apps/pro/src/staff/staff-lock-secrets.test.tsx
+0|non|apps/pro/src/staff/staff-members-section.test.tsx
+1|non|apps/pro/src/staff/staff-source-guard.test.ts
+1|OUI|apps/pro/src/staff/staff-team-section.test.tsx
+0|non|apps/pro/src/staff/staff-venues-gate.test.tsx
+4|non|apps/pro/src/venues/a3-unexpected-responses.test.tsx
+1|non|apps/pro/src/venues/blocks-section.test.tsx
+1|non|apps/pro/src/venues/booking-requests-refusal.test.tsx
+1|non|apps/pro/src/venues/booking-requests-section.test.tsx
+2|non|apps/pro/src/venues/calendar-day-blocks.test.tsx
+2|non|apps/pro/src/venues/calendar-link.test.tsx
+1|non|apps/pro/src/venues/calendar-marks.test.tsx
+1|non|apps/pro/src/venues/calendar-source.test.tsx
+1|non|apps/pro/src/venues/create-venue-page.test.tsx
+2|non|apps/pro/src/venues/edit-venue-save.test.tsx
+1|non|apps/pro/src/venues/ma-salle-relecture.test.tsx
+1|non|apps/pro/src/venues/photos-section.test.tsx
+1|non|apps/pro/src/venues/pricing-rules-editor.test.tsx
+2|non|apps/pro/src/venues/publication-review.test.tsx
+1|non|apps/pro/src/venues/quotes-section.test.tsx
+1|non|apps/pro/src/venues/request-scope.test.tsx
+1|non|apps/pro/src/venues/services-section.test.tsx
+1|non|apps/pro/src/venues/slots-section.test.tsx
+2|non|apps/pro/src/venues/venue-form.test.tsx
+1|non|apps/pro/src/venues/venue-list.test.tsx
+2|non|apps/pro/src/venues/venue-wizard.test.tsx
+1|non|apps/pro/src/venues/visits-section.test.tsx
+# parcouru : 42 fichiers ; montent DeletionSection : 3
