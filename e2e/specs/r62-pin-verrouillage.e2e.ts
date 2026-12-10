@@ -3,6 +3,7 @@ import { Client } from "pg";
 import fr from "../../packages/i18n/messages/fr.json";
 import { API, DATABASE_URL, PRO } from "../playwright.config";
 import { accessTokenOf, createPublishedVenue, createVerifiedAccount, loginContext, NetworkCounter, seedReferentials, type Account } from "../fixtures/harness";
+import { capturePage, endroitsOuLePinFuit } from "../fixtures/pin-fuite";
 
 /**
  * RANG 62 (D360), LOT L36-4b — LE PIN ET LE VERROUILLAGE : LE CHEMIN RÉEL, DANS UN VRAI NAVIGATEUR, SUR LA BASE JETABLE `zwadj_e2e`.
@@ -166,8 +167,9 @@ test("E-1 — le choix du membre, le PIN, trois PIN faux, l'aide permanente, le 
     await expect(page.locator("main button")).toHaveCount(1);
     await page.getByRole("button", { name: T.secret.ack }).click();
     await expect(page.locator(ENTETE)).toBeVisible({ timeout: 30_000 });
-    expect(await page.content()).not.toContain(pinNeuf);
-    expect(page.url()).not.toContain(pinNeuf);
+    // le PIN neuf n'est NULLE PART où il pourrait fuir : ni dans le texte rendu, ni dans un champ, ni dans un attribut, ni dans l'adresse (chemin et requête). D379 : JAMAIS dans le contenu des balises `style` ni dans le port, où un
+    // nombre de quatre chiffres identique au PIN n'est pas une fuite (« 5273 », le port ; « 0600 », un `unicode-range` : 57 PIN sur 9 790). Le message de `toEqual([])` nomme l'endroit.
+    expect(endroitsOuLePinFuit(await capturePage(page), pinNeuf)).toEqual([]);
 
     // le PIN neuf ouvre, et l'ancien (verrouillé puis remplacé) n'ouvre plus
     await page.getByRole("button", { name: fr.account.ui.menu.trigger }).click();
