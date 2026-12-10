@@ -1,0 +1,49 @@
+D378 - controle de fin de lot · 09/12/2026 22:57:58 · HEAD a8f3a7c13d964e00800e99a0b649eec43a418b86
+== les commits du lot (--first-parent) : 17
+  db8684c docs(rang-80): D378 - table d'ouverture, seule
+  f6de286 docs(rang-80): D378 - lecture adverse d'ouverture, avant toute mesure et toute ecriture d'autorite
+  154ab04 docs(rang-80): D378 - rectification (DeletionSection), regle de la mesure, regle des portes, instrument calibre; avant toute passe
+  6252adb docs(rang-80): D378 - extension 1 de la table, pilote de mesure, lecture des attentes; avant la mesure d'avant
+  cbebcf6 docs(rang-80): D378 - extension 2 de la table et pilote de charge S4 (declenche par la regle : 0 sur 18 au repos)
+  f3bbb73 docs(rang-80): D378 - la mesure d'avant (S1 0/10, S2 0/5, S3 0/3 au repos ; S4 1/20 sous charge, identique a D377), sa conclusion, l'audit d
+  bdee06e docs(rang-80): D378 - extension 4, les 20 cycles de charge avant correction (0 sur 20), audit de secrets (b) et son tri; avant le test modif
+  8a8c2e6 test(rang-80): D378 - account-settings-view : attendre les trois chargements de la page (reservations, rendez-vous, suppression) avant la ga
+  5b7f858 docs(rang-80): D378 - pieces d'apres : fichier seul x20 et porte test x5 a 0, provocation de la garde (G0/G1), campagnes r32 65/65 et fc6 12
+  c070e9b docs(rang-80): D378 - la liste explicite des journaux de l'apres, dans la table
+  7111a94 docs(rang-80): D378 - extension 6 de la table (troisieme passe e2e, audit d, controle), seule
+  aa64a3d docs(rang-80): D378 - extension 7 de la table (la consigne en piece), seule
+  14c9065 docs(rang-80): D378 - la consigne du relecteur, verbatim, en piece
+  c98c1a6 docs(rang-80): D378 - l'arbitrage de Ko (adoption de la consigne du relecteur), premiere ecriture d'autorite, seule
+  63bb9fe docs(rang-80): D378 - les ecritures de cloture (section D378, bloc d'etat, ordre des rangs, registre, table recopiee, annotations AGENTS et 
+  0427260 docs(rang-80): D378 - extension 8 de la table (le journal de la porte test, oublie), seule, declaree apres coup
+  a8f3a7c docs(rang-80): D378 - la table recopiee a jour (extension 8) et l'ecart de forme ecrit
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de db8684c : docs/preuves/D378/table-ouverture.md (attendu docs/preuves/D378/table-ouverture.md)
+== 2. tout fichier du diff est declare par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non declares sur 133 examines : 0 (attendu 0)
+== 3. le perimetre hors docs : le seul fichier de code est le test
+  ✓ fichiers hors docs et hors autorites : apps/client/src/components/account/account-settings-view.test.tsx (attendu apps/client/src/components/account/account-settings-view.test.tsx)
+  ✓ aucun fichier de production, de harnais, de la garde console ni de configuration : 0 (attendu 0)
+== 4. l'ordre
+  ✓ lecture adverse (f6de286) avant le premier .md d'autorite (c98c1a6) : oui (attendu oui)
+  ✓ consigne versee (14c9065) avant le premier .md d'autorite : oui (attendu oui)
+  ✓ regle de la mesure (154ab04) avant la premiere passe (f3bbb73) : oui (attendu oui)
+  ✓ regle des portes (154ab04) avant les passes d'apres (5b7f858) : oui (attendu oui)
+  ✓ la mesure d'avant (conclusion f3bbb73) commitee AVANT le test modifie (8a8c2e6) : oui (attendu oui)
+  ✓ le commit du test est SEUL, un seul fichier : apps/client/src/components/account/account-settings-view.test.tsx (attendu apps/client/src/components/account/account-settings-view.test.tsx)
+  ✓ le test modifie (8a8c2e6) avant les pieces d'apres (5b7f858) : oui (attendu oui)
+  ✓ la premiere ecriture d'autorite est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 80 : 1 (attendu 1)
+  ✓ calibration, bras negatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ l'audit (a) (f3bbb73) commite avec ou avant les pieces de la mesure d'avant : oui (attendu oui)
+== 5. les extensions de la table : chacune seule ? (attendu 7 sur 7 ; les ecarts sont ECRITS au rapport, pas masques)
+    ecart : 6252adb ne contient pas que la table : 3 fichiers
+    ecart : cbebcf6 ne contient pas que la table : 2 fichiers
+    ecart : f3bbb73 ne contient pas que la table : 45 fichiers
+    ecart : bdee06e ne contient pas que la table : 25 fichiers
+    ecart : 5b7f858 ne contient pas que la table : 39 fichiers
+  ✗ extensions (commits qui touchent la table apres le premier) SEULES : 4 (attendu 9)
+== 6. bilan : 1 condition(s) manquee(s)
+== 7. l'arbre
+  ✗ lignes de git status --short : 1 (attendu 0)
+  ✓ stash : 0 (attendu 0)
