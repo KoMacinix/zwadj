@@ -3162,6 +3162,112 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ (texte d'origine du rang 81, conservé) **RANG 81 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 80 (§ 1 d)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas) — **pas arbitré**. **Ce qui attend Ko avant** : les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501), la coïncidence PIN / page de `r62` (S-502), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
 
+⇒ **RANG 81 : CLOS SUR LE CODE (D379, 10/12/2026) — la spec `r62` ne rougit plus parce qu'un PIN tiré au hasard s'écrit comme un nombre de la page : lot de CODE DE TEST, compteur POUR MÉMOIRE CINQUANTE-HUIT → CINQUANTE-NEUF (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** **MESURÉ** : sur les 9 790 PIN que `generatePin` peut tirer, **57 faisaient rougir la spec** (56 dans le texte des balises `<style>` de la page, 1 dans le port de l'adresse) : **≈ 0,58 % par passe, une passe sur 172 environ**, et non « une sur 9 790 » (D363, dérivation). La spec cherche désormais le PIN neuf **là où il pourrait fuir** — le texte rendu, la valeur d'un champ, la valeur d'un attribut, le chemin ET la requête de l'adresse — par une fonction pure d'un fichier de support neuf (`e2e/fixtures/pin-fuite.ts`), jamais dans les balises `style`/`script` ni dans le port : **0 PIN sur 9 790 la fait rougir (sur six captures), pour 57 avant**. **JOUÉ** : le PIN neuf forcé à « 5273 » puis « 0600 », l'ancienne spec (`7bab89d`) rougit par l'appel `expect`, la corrigée passe. **La garde mord** : quatre mutations de l'écran du secret (le PIN laissé dans l'adresse, le texte, un champ, un attribut) font rougir la spec corrigée par `expect(received).toEqual(expected)`, attendu `[]`, reçu lu ; **`neutralize-r62.py` joué EN ENTIER (`--int --e2e`) : 69 gardes mordues sur 69, 0 muette, 0 non mesurée**. Deux fichiers de code de test (la spec et le fichier de support) ; **aucun fichier de production au diff**. Les six portes sur secteur : **`test` rouge à la première passe sur un test hors lot** (`apps/pro`, `account-settings-page.test.tsx`, un `act` de `DeletionSection`), **verte au rejeu unique** ; les cinq autres à 0 ; **deux passes e2e vertes de suite** (149 + 1 ignoré). Pièces : `docs/preuves/D379/` ; section D379.
+
+⇒ **RANG 82 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 81 (§ 1 e)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas) — **pas arbitré**. **Ce qui attend Ko avant** : les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; la ratification de **S-506 à S-516** ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501), **la famille « `DeletionSection` pas attendue » (deux occurrences : `apps/client` à D377 et D378, `apps/pro` à D379)**, le contrôle de l'historique et des stockages dans la spec `r62` (D360 les nomme), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
+
+⛔ **TABLE D'OUVERTURE DU RANG 81 (D379), recopiée à l'IDENTIQUE de `docs/preuves/D379/table-ouverture.md`** (premier commit du lot, `1f13929`, SEUL ; extensions 1 à 4 : `94360ab`, `2371d5f`, `86923bc`, `1498236` — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : contrôle de fin de lot, condition 5 ; le contrôle écrit son compte) :
+
+~~~~markdown
+# D379 — rang 81 — table d'ouverture
+
+Lot : **la spec `e2e/specs/r62-pin-verrouillage.e2e.ts` ne rougit plus parce qu'un PIN tiré au hasard s'écrit comme un nombre déjà présent dans la page ou dans l'adresse** (« 5273 », le port, D363 ; « 0600 », `unicode-range: U+0600-06FF`, D378), **sans affaiblir ce qu'elle garde** : le PIN n'est ni dans le DOM rendu après l'envoi, ni dans l'adresse, ni dans l'historique, ni dans un stockage (D360). Lot de CODE DE TEST (il compte, D283) : compteur POUR MÉMOIRE CINQUANTE-HUIT → CINQUANTE-NEUF.
+
+## A. Le départ
+- **SHA de départ** : `7bab89d150093e6008fa6f7c58bd37fad5d65af6` ; `origin/main` identique (vérifié) ; branche `main` ; arbre propre ; 0 stash.
+- **Numéro** : D379, pris en LISANT le registre (dernière ligne `^| D[0-9]+ |` : D378 ; « D379 » : 0 occurrence dans les trois fichiers d'autorité).
+- **Poste à l'ouverture** (10/12/2026) : SECTEUR (`BatteryStatus` 2, charge 100 %), RAM libre ≈ 6,9 Go, `chrome` 0, `headless_shell` 0 ; Docker Desktop et `zwadj-db` en marche (« Up 35 hours »), non démarrés par la session.
+- **Ce que la consigne décide** (verbatim : `docs/preuves/D379/consigne.md`) : R-1 mesurer d'abord, sur l'ensemble EXACT des PIN que `generatePin` peut tirer, la probabilité de faux rouge ; R-2 chercher le PIN là où il pourrait fuir, jamais dans les balises style/script ni le port, aucune assertion retirée sans une plus ciblée, aucun délai allongé, aucun test ignoré ; R-3 la garde mord toujours (l'écran neutralisé laisse le PIN dans le champ et dans l'adresse), `neutralize-r62.py` joué EN ENTIER ; R-4 probabilité de faux rouge 0 (pas « faible »), puis deux passes e2e vertes ; R-5 hors lot : `r45`, la garde console d'`apps/client`, tout code de production (ARRÊT et rapport si la correction l'exige).
+- **Règle d'arrêt** : un fichier de production à modifier, une migration, un contrat ⇒ ARRÊT ; sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée dans un commit SEUL, AVANT le commit du fichier qu'elle couvre (règle de D328, item 4).
+- **Ordre des commits** : (1) ce fichier, SEUL ; (2) la consigne en pièce ; (3) la lecture adverse ; (4) la règle de la mesure et la règle des portes ; (5) l'instrument de mesure (extension) ; (6) la mesure d'avant ; (7) la spec modifiée ; (8) les pièces d'après ; (9) les écritures d'autorité (l'arbitrage de Ko en première écriture, seule) ; (10) le contrôle de fin de lot.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+```
+e2e/specs/r62-pin-verrouillage.e2e.ts
+docs/preuves/D379/table-ouverture.md
+docs/preuves/D379/consigne.md
+docs/preuves/D379/lecture-adverse/lecture-adverse.md
+docs/preuves/D379/regle-mesure.md
+docs/preuves/D379/regle-portes.md
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+Le dossier `docs/preuves/D379/` recevra aussi l'instrument de mesure, les mesures, les journaux de neutralisation et des portes : leurs chemins COMPLETS sont déclarés en extension AVANT leur commit (un préfixe ne compare rien).
+
+## C. Conditionnels
+- `neutralisation/neutralize-r62.py` : modifié SEULEMENT si une ancre de cible est périmée par la correction de la spec (la spec n'est mutée par aucune cible : elles mutent le code de l'application ; la prévision est donc « non modifié »). Extension seule, AVANT la modification, le cas échéant.
+- Une cible neuve de `neutralize-r62.py` pour R-3 : conditionnelle, seulement si la neutralisation de R-3 ne peut pas se jouer par une cible existante ; sinon R-3 se joue par un script d'outils versé sous `docs/preuves/D379/`.
+- Aucun fichier de `apps/`, `packages/`, aucune migration, aucun contrat ne figure à cette table.
+
+## D. Écrit pour ne pas se lire comme tenu
+Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : l'instrument de la mesure d'avant et les pièces de cette mesure). Chemins COMPLETS :
+```
+docs/preuves/D379/outils/pins-possibles.ts
+docs/preuves/D379/outils/sonde-r62.e2e.ts
+docs/preuves/D379/outils/compter-pins.py
+docs/preuves/D379/mesure-avant/etat-machine.txt
+docs/preuves/D379/mesure-avant/pins-possibles.txt
+docs/preuves/D379/mesure-avant/capture-1.json
+docs/preuves/D379/mesure-avant/capture-2.json
+docs/preuves/D379/mesure-avant/capture-3.json
+docs/preuves/D379/mesure-avant/comptes.txt
+docs/preuves/D379/mesure-avant/conclusion.md
+```
+La sonde est copiée temporairement sous `e2e/specs/` le temps de la mesure et RETIRÉE ensuite (jamais commitée à cet endroit : `git status` le vérifie).
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre : l'assistant de la spec, l'instrument de la mesure d'après, les audits, les pièces d'après, les portes, le contrôle). Chemins COMPLETS :
+```
+e2e/fixtures/pin-fuite.ts
+docs/preuves/D379/outils/sonde-r62-apres.e2e.ts
+docs/preuves/D379/outils/mesure-apres.ts
+docs/preuves/D379/outils/neutraliser-r3.py
+docs/preuves/D379/outils/controle-fin-de-lot.sh
+docs/preuves/D379/audit-secrets-d379a.txt
+docs/preuves/D379/audit-secrets-d379b.txt
+docs/preuves/D379/audit-secrets-d379c.txt
+docs/preuves/D379/audit-secrets-d379d.txt
+docs/preuves/D379/tri-audit-d379a.txt
+docs/preuves/D379/tri-audit-d379b.txt
+docs/preuves/D379/tri-audit-d379c.txt
+docs/preuves/D379/tri-audit-d379d.txt
+docs/preuves/D379/mesure-apres/capture-1.json
+docs/preuves/D379/mesure-apres/capture-2.json
+docs/preuves/D379/mesure-apres/capture-3.json
+docs/preuves/D379/mesure-apres/comptes.txt
+docs/preuves/D379/mesure-apres/conclusion.md
+docs/preuves/D379/neutralisation/r3-garde-mord.txt
+docs/preuves/D379/neutralisation/campagne-r62.txt
+docs/preuves/D379/portes/_index.txt
+docs/preuves/D379/portes/etat-machine-pendant.txt
+docs/preuves/D379/portes/typecheck.txt
+docs/preuves/D379/portes/lint.txt
+docs/preuves/D379/portes/test.txt
+docs/preuves/D379/portes/build.txt
+docs/preuves/D379/portes/test-int.txt
+docs/preuves/D379/portes/test-e2e.txt
+docs/preuves/D379/portes/test-e2e-2.txt
+docs/preuves/D379/controle-fin-de-lot.txt
+```
+`e2e/fixtures/pin-fuite.ts` est un fichier de SUPPORT de test (e2e), nouveau : la décision « où le PIN pourrait fuir » vit dans une fonction pure, appelée par la spec ET par la mesure d'après (D205 : une garde qui vit dans un test seul n'est pas mesurable). Il compte comme code de test (D283), au même titre que la spec.
+
+## G. Extension 3 (déclarée AVANT le commit des fichiers qu'elle couvre : le PIN forcé, les pièces des rouges JOUÉS contre l'ancienne spec). Chemins COMPLETS :
+```
+docs/preuves/D379/outils/forcer-pin.py
+docs/preuves/D379/neutralisation/pin-force.txt
+```
+Les rouges (la mesure d'avant, déjà commitée, et le PIN forcé joué contre l'ancienne spec `7bab89d`) entrent dans un commit ANTÉRIEUR au premier commit de code (D334, item 5).
+
+## H. Extension 4 (déclarée AVANT le commit des fichiers qu'elle couvre : le rejeu unique de la porte `test` et la lecture de son rouge). Chemins COMPLETS :
+```
+docs/preuves/D379/portes/test-rejeu.txt
+docs/preuves/D379/portes/lecture-test-rouge.md
+```
+La première passe de `test` est rouge sur un test hors lot (`apps/pro/src/account/account-settings-page.test.tsx`) ; elle est versée telle quelle (`portes/test.txt`), lue, puis rejouée UNE fois (règle des portes, « un rouge d'un test hors lot »).
+~~~~
+
 ⛔ **TABLE D'OUVERTURE DU RANG 80 (D378), recopiée à l'IDENTIQUE de `docs/preuves/D378/table-ouverture.md`** (premier commit du lot, `db8684c`, SEUL ; extensions 1 à 8 : `6252adb`, `cbebcf6`, `f3bbb73`, `bdee06e`, `5b7f858` (avec la liste explicite `c070e9b`), `7111a94`, `aa64a3d`, `0427260` — ⚠ les extensions 1 à 5 ne sont PAS chacune seules : écart de forme déclaré, section D378 § 7) :
 
 ~~~~markdown
@@ -10443,9 +10549,33 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
-## PROCHAIN LOT — rang 80 · `[CODE DE TEST]` **la garde des sorties console d'`apps/client` sur `account-settings-view.test.tsx`** ⛔ **CLOS SUR LE CODE LE 09/12/2026 (D378)** *(la table d'ouverture seule, la lecture adverse, la règle de la mesure et celle des portes, la mesure d'avant, puis le test, puis les pièces d'après)*
+## PROCHAIN LOT — rang 81 · `[CODE DE TEST]` **la spec `r62` qui rougit quand un PIN tiré au hasard s'écrit comme un nombre de la page** ⛔ **CLOS SUR LE CODE LE 10/12/2026 (D379)** *(la table d'ouverture seule, la consigne, la lecture adverse, la règle de la mesure et celle des portes, l'instrument et la mesure d'avant, les rouges joués, puis le code de test, puis les pièces d'après)*
 
-### ⛔ ÉTAT À LA CLÔTURE DU RANG 80 (D378, 09/12/2026) — À LIRE EN PREMIER
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 81 (D379, 10/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : la spec `e2e/specs/r62-pin-verrouillage.e2e.ts` ne rougit plus sur une coïncidence de chiffres ; la mesure d'avant a montré que le défaut était 57 fois plus fréquent qu'écrit.** La spec cherchait le PIN neuf dans `page.content()` (le HTML entier : les balises `<style>`, leurs `unicode-range`, leurs couleurs, leurs tailles) et dans `page.url()` (l'hôte et le port). **MESURÉ** (`docs/preuves/D379/mesure-avant/`, trois captures, 9 790 PIN dérivés de `generatePin`) : **57 PIN sur 9 790 la faisaient rougir sans qu'aucune fuite ait eu lieu — 56 par les `<style>`, 1 par le port « 5273 » : ≈ 0,58 % par passe**. Elle appelle maintenant `endroitsOuLePinFuit(await capturePage(page), pinNeuf)` (`e2e/fixtures/pin-fuite.ts`) et attend `[]` : le chemin et la requête de l'adresse, le texte rendu, les valeurs de champs, les valeurs d'attributs ; **0 PIN sur 9 790** la fait rougir (six captures). ⚠ **La mesure vaut pour l'écran de `:168`** (le tableau de bord après « Je l'ai noté »).
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **81 : CLOS SUR LE CODE** — lot de CODE DE TEST : `e2e/specs/r62-pin-verrouillage.e2e.ts` (deux lignes remplacées par une, un import) et `e2e/fixtures/pin-fuite.ts` (neuf, pur) ; **aucun fichier de production, aucune migration, aucun contrat** | `git diff 7bab89d..HEAD --name-only` |
+| rang suivant | **« RANG 82 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — candidat proposé : **le petit lot de test `r45`** (pas arbitré) | ordre des rangs |
+| numéros | **D379 est au registre** ; dernier numéro attribué : **D379** ; décisions de la session : **S-506 à S-516 à ratifier** ; **S-499 à S-505 (D378) RATIFIÉES par adoption** | registre |
+| compteur | POUR MÉMOIRE **CINQUANTE-NEUF** (CINQUANTE-HUIT + ce lot de code de test) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| mesure d'avant | **57 / 57 / 56 PIN sur 9 790** font rougir la spec d'avant (`:169` ∪ `:170`), sur trois captures ; les périmètres ciblés : 0 ; le PIN neuf n'est présent nulle part (mesure confondue exclue) | `docs/preuves/D379/mesure-avant/` |
+| mesure d'après | **0 sur 9 790** sur SIX captures, avec la VRAIE fonction de la spec ; compteur calibré sur deux bras | `docs/preuves/D379/mesure-apres/` |
+| rouge JOUÉ | PIN neuf forcé à « 5273 » et « 0600 » (mutation de mesure de `staff-pin.ts`, restaurée, prouvée) : **ancienne spec ROUGE par `expect(received).not.toContain(expected)`, corrigée VERTE** ; sans forçage, les deux vertes | `docs/preuves/D379/neutralisation/pin-force.txt` |
+| garde | **4 mutations de l'écran du secret sur 4 mordent** (adresse, texte, champ, attribut), lues en `expect(received).toEqual(expected)` ; **`neutralize-r62.py --int --e2e` : 69 sur 69**, 0 muette, 0 non mesurée, arbre restauré | `r3-garde-mord.txt`, `campagne-r62.txt` |
+| portes | sur secteur (0 échantillon sur batterie sur 35) : typecheck 0 · lint 0 · **test 1 à la première passe (hors lot : `apps/pro` `account-settings-page.test.tsx`, `DeletionSection`), puis 0 au rejeu unique** (api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93) · build 0 · test:int 0 (74 fichiers / 1 212) · test:e2e 0 **deux fois de suite** (149 + 1 ignoré) | `docs/preuves/D379/portes/` |
+| audits de secrets | (a), (b), (c), (d) : 0 valeur réelle (les alertes sont le NOM d'une constante de test et l'écho des tris) | `tri-audit-d379*.txt` |
+| écritures sur la machine de Ko | **aucune** : ni sa base, ni un `.env` ; Docker Desktop et `zwadj-db` constatés en marche, non démarrés par la session | section D379 |
+| gestes de Ko | **aucun pour ce lot** ; ceux de D376 et D377 restent dus | — |
+| ce qui RESTE | (1) le rang 82 (candidat : `r45`) ; (2) les gestes de Ko ; (3) la ratification de S-506 à S-516 ; (4) **D-7 : la MFA bloque toujours tout déploiement** ; (5) **la famille « `DeletionSection` pas attendue » : une seconde occurrence côté Pro (porte `test`, hors lot)** ; (6) les entrées de backlog neuves (« Reports du 10/12/2026 — rang 81 ») ; (7) le fournisseur des fonds de carte et la relecture juridique ; (8) la pause du paiement en ligne (E3 et R1) | — |
+
+## ~~PROCHAIN LOT — rang 80~~ ⛔ *(D379 : le rang 80 est clos ; le bloc qui suit garde sa date.)* · `[CODE DE TEST]` **la garde des sorties console d'`apps/client` sur `account-settings-view.test.tsx`** ⛔ **CLOS SUR LE CODE LE 09/12/2026 (D378)** *(la table d'ouverture seule, la lecture adverse, la règle de la mesure et celle des portes, la mesure d'avant, puis le test, puis les pièces d'après)*
+
+### ~~⛔ ÉTAT À LA CLÔTURE DU RANG 80 (D378, 09/12/2026) — À LIRE EN PREMIER~~ ⛔ *(D379, 10/12/2026 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 81 » juste au-dessus ; le bloc du rang 80 qui suit garde sa date. Barré avec son motif, pas effacé.)*
 
 ⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
 
@@ -15203,6 +15333,53 @@ reflété en arabe. V-b · il efface les réponses. **Nouveau devis (Q)** — Q-
 vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du serveur. F-b · elle s'ouvre sur un échec. F-c · elle ne
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
+
+## Session du 10/12/2026 — D379 · rang 81 CLOS SUR LE CODE, lot de CODE DE TEST : la spec `r62` qui rougit quand un PIN tiré au hasard s'écrit comme un nombre de la page
+
+⛔ **Écrit à la clôture.** Consigne : `docs/preuves/D379/consigne.md` (verbatim). Pièces : `docs/preuves/D379/`. Arbitrage de Ko : bloc « ARBITRÉ PAR KO — LE RANG 81 (D379) » de l'ordre des rangs.
+
+### 1. Le départ
+`7bab89d`, `origin/main` identique, `main`, arbre propre, 0 stash. Poste sur SECTEUR (`BatteryStatus` 2, charge 100 %), RAM libre ≈ 6,9 Go, `chrome` 0, `headless_shell` 0, Docker Desktop et `zwadj-db` en marche (« Up 35 hours »), non démarrés par la session. Rang 80 CLOS SUR LE CODE, compteur POUR MÉMOIRE CINQUANTE-HUIT, « RANG 81 : EN ATTENTE DE CADRAGE DU RELECTEUR » : **aucun écart** avec la consigne. Numéro D379 pris en LISANT le registre (dernière ligne : D378).
+
+### 2. La mesure d'avant (R-1), MESURÉE
+- **Instrument** (`outils/`, commité AVANT la mesure) : `pins-possibles.ts` dérive l'ensemble des PIN tirables de `generatePin` elle-même (9 790 sur 10 000, attendu 10 000 − 210) ; `sonde-r62.e2e.ts` rejoue le parcours de l'E-1 jusqu'à `:168` et relève, à deux moments, le HTML entier, l'adresse, son chemin et sa requête, le texte rendu (le corps cloné, sans `script`/`style`/`noscript`/`template`), les champs, les attributs, les stockages ; `compter-pins.py` compte, calibré sur deux bras, avec ce qu'il a parcouru.
+- **Résultat** (trois captures) : le HTML entier contient **56, 56, 55 PIN** — **tous dans le texte des balises `<style>`** (les `unicode-range` des polices, des couleurs `#f0736b`, des tailles `1080px`, `z-index 1000`, « 2026 » d'un commentaire, « 3642 » de `#DA3642`) ; l'adresse entière **1** (le port « 5273 ») ; **0** dans le chemin et la requête, le texte rendu (306 caractères), les champs, les 101 attributs, les stockages ; `value="…"` (`:134`) **0**. **Faux rouge de la spec d'avant : 57, 57, 56 PIN sur 9 790 : ≈ 0,58 % par passe — une passe sur 172, et non « une sur 9 790 »** (D363 : dérivation, le port seul). À la troisième passe le PIN du Manager (tiré au hasard) était LUI-MÊME présent dans le HTML : la coïncidence se voit dans la mesure.
+- Le différentiel (« plus d'occurrences après qu'avant ») est 0 partout : **il n'était pas nécessaire**.
+
+### 3. La correction (code de test)
+`e2e/fixtures/pin-fuite.ts` (neuf, **fonction pure** `endroitsOuLePinFuit` + `capturePage`) ; dans la spec, `expect(await page.content()).not.toContain(pinNeuf)` et `expect(page.url()).not.toContain(pinNeuf)` deviennent `expect(endroitsOuLePinFuit(await capturePage(page), pinNeuf)).toEqual([])` — le message de l'échec NOMME l'endroit. `:134` est inchangée. Aucune assertion retirée sans une plus ciblée, aucun délai, aucun test ignoré. **Les rouges avant le code** (D334, item 5) : la mesure d'avant (`2bab047`) et le PIN forcé joué contre l'ancienne spec (`a6d69bb`, avec les empreintes sha256 des deux specs) sont commités **avant** le premier commit de code.
+
+### 4. La preuve (R-3, R-4)
+- **0 PIN sur 9 790** sur six captures, avec la VRAIE fonction de la spec (`mesure-apres.ts`, calibré sur six cas) : avant 57.
+- **Le PIN forcé** (`forcer-pin.py` : `staff-pin.ts` muté le temps de la passe, ancre prouvée posée, rang du tirage LU — le cinquième appel — restauration prouvée) : « 5273 » ⇒ ancienne spec **rouge** (`expect(received).not.toContain(expected)`, reçu `"http://localhost:5273/"`), corrigée **verte** ; « 0600 » ⇒ ancienne **rouge** (reçu le HTML entier), corrigée **verte** ; sans forçage, les deux vertes.
+- **La garde mord** (`neutraliser-r3.py` : l'écran du secret laisse le PIN à « Je l'ai noté ») : adresse, texte, champ, attribut — **4 sur 4**, `Error: expect(received).toEqual(expected)`, attendu `Array []`, reçu lu, ligne 172 ; lecteur calibré (un délai et un plantage ne sont PAS lus comme morsures) ; restauration prouvée.
+- **`neutralize-r62.py --int --e2e` joué EN ENTIER** : **69 mordues sur 69, 0 muette, 0 non mesurée, 0 non jouée** ; arbre restauré. C'est la seule campagne qui cite la spec ou le fichier de support (désignation rejouée à la main sur la plage close `7bab89d..HEAD`, `lancer-campagnes.py` ne regardant que `git diff HEAD`).
+
+### 5. Les six portes (sur secteur ; `portes/_index.txt`)
+`typecheck` 0 (14 s) · `lint` 0 (10 s) · **`test` 1 à la première passe, hors lot** : `apps/pro` `account-settings-page.test.tsx` « ⚠ des lettres, un dixième chiffre… », « 1 avertissement de console : An update to `DeletionSection` … not wrapped in act(...) » (1 test sur 1 597) ; lu (`portes/lecture-test-rouge.md`) puis **rejeu unique : 0** (api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93) · `build` 0 (23 s) · `test:int` 0 (74 fichiers / 1 212 ; 502 s) · `test:e2e` 0 **deux fois de suite** (149 passés + 1 ignoré ; 6,6 puis 6,3 min). **Aucun échantillon sur batterie sur 35.**
+
+### 6. Les décisions de la session (S-506 à S-516, à ratifier ; chacune dit ce qu'elle change pour Ko)
+- **S-506** — la fréquence du faux rouge est **≈ 0,58 % par passe (57 PIN sur 9 790)**, pas une sur 9 790 : la dérivation de D363 sous-estimait d'un facteur ≈ 57, parce que `page.content()` porte toute la feuille de style. *Pour Ko* : la porte e2e rougissait environ une passe sur 172 sur ce test ; ce n'est plus le cas.
+- **S-507** — la décision « où le PIN pourrait fuir » vit dans **une fonction pure d'un fichier de support neuf** (`e2e/fixtures/pin-fuite.ts`), appelée par la spec ET par la mesure d'après (D205). *Pour Ko* : un fichier de test de plus ; aucune ligne de produit.
+- **S-508** — périmètres retenus : chemin et requête de l'adresse, texte rendu, valeurs de champs, valeurs d'attributs. **L'historique et les stockages ne sont PAS ajoutés** : la spec ne les lisait pas (R-2) ; mesuré : aucun PIN tirable dans les stockages de cet écran. *Pour Ko* : D360 dit « ni dans l'historique, ni dans un stockage » ; aucun test e2e ne le regarde (la garde de source du Pro l'interdit au code) — à ordonner si tu le veux.
+- **S-509** — `:134` (`value="…"`) est inchangée : 0 coïncidence sur 9 790 (le HTML n'a aucune balise `value=`).
+- **S-510** — la coïncidence est **jouée**, pas seulement comptée, par une mutation de MESURE de `apps/api/src/staff/staff-pin.ts` (code de production, le temps de la passe, restaurée et prouvée : empreinte identique, `git diff` vide). Lecture de R-5 (« hors lot : tout code de production ») : une neutralisation de mesure n'est pas un changement (D318) ; **aucun fichier de production n'est au diff**. *Pour Ko* : l'ancienne spec rougit réellement avec les deux PIN, la nouvelle passe.
+- **S-511** — R-3 est jouée par un script versé (quatre mutations de l'écran du secret, une par périmètre), **pas par de nouvelles cibles de `neutralize-r62.py`** (laissée INCHANGÉE : 69 sur 69). *Pour Ko* : la garde du nouveau test se rejoue à la main ; l'entrer dans la campagne est un lot de code (backlog).
+- **S-512** — `test` rouge à la première passe sur un test hors lot (`DeletionSection`, côté Pro) : lu, rejeu unique, vert ; au backlog. *Pour Ko* : c'est la **seconde occurrence de la famille de D378 dans un autre fichier** : la garde console a un défaut de fond sur cette section, pas un fichier.
+- **S-513** — les trois premières captures portaient le NOM D'UTILISATEUR du poste (chemins `/@fs/C:/Users/<nom>/…` du HTML de développement) : masqué avant le commit, comptes refaits identiques ; la capture 3 avait masqué UNE coïncidence (le PIN du Manager) : la référence est les captures 1 et 2.
+- **S-514** — D334, item 5, lu pour un lot de TEST : « les rouges » = la mesure d'avant (un compte déterministe sur des captures réelles) et le PIN forcé joué contre l'ancienne spec, commités avant le premier commit de code.
+- **S-515** — `lancer-campagnes.py` ne désigne rien après un commit (il lit `git diff HEAD`) : la campagne concernée est désignée par le même critère rejoué sur la plage close (même famille que S-501, au backlog).
+- **S-516** — la sortie scellée des audits porte 68 fois le nom d'utilisateur, **dans des chemins de journaux d'AUTRES rangs** que l'audit cite (D378 (d) en portait autant) ; aucune pièce NEUVE de D379 ne le porte (grep : 0).
+
+### 7. Écarts de forme, DÉCLARÉS
+- **Les trois premières captures ont été commitées par un premier commit, défait avant tout push** (`git reset --soft`, local seulement) parce qu'elles portaient le nom d'utilisateur : le commit a été refait masqué. L'historique poussé n'est pas touché ; **rien n'était poussé**.
+- **La table recopiée dans ce fichier (plus haut) est celle de la CLÔTURE** : les extensions 1 à 4 sont entrées chacune dans un commit qui ne contient que la table (`git` le prouve ; condition 5 du contrôle de fin de lot).
+
+### 8. Écrit pour ne pas se lire comme tenu
+(1) **la mesure vaut pour l'écran de `:168`** : un autre écran qui afficherait un nombre de quatre chiffres (une date, un prix) ferait rougir la recherche dans le texte pour ce PIN-là — à refaire si la spec change d'écran ; (2) **la spec ne regarde toujours NI l'historique NI un stockage** (S-508) ; (3) **la porte `test` a rougi une fois hors lot** (S-512) : rejouée une fois, verte — ce n'est pas expliqué ; (4) la preuve « corrigée verte sous PIN forcé » ne dit, seule, pas que le PIN forcé était le PIN neuf : c'est l'ancienne spec rouge, au MÊME rang de tirage, qui le dit ; (5) R-3 n'est pas dans la campagne `neutralize-r62.py` (S-511) ; (6) le PIN forcé est joué pour DEUX valeurs, pas pour les 57 ; (7) aucun humain n'a rien à voir (« Ce que Ko verra : RIEN ») ; (8) ⛔ **D-7 : la MFA bloque toujours tout déploiement.**
+
+### 9. Pièces
+`docs/preuves/D379/` : `table-ouverture.md`, `consigne.md`, `lecture-adverse/`, `regle-mesure.md`, `regle-portes.md`, `outils/`, `mesure-avant/`, `mesure-apres/`, `neutralisation/` (`pin-force.txt`, `r3-garde-mord.txt`, `campagne-r62.txt`), `portes/`, `audit-secrets-d379[a-d].txt` et `tri-audit-d379[a-d].txt`, `controle-fin-de-lot.txt`.
 
 ## Session du 09/12/2026 — D378 · rang 80 CLOS SUR LE CODE, lot de CODE DE TEST : la garde des sorties console d'`apps/client` sur `account-settings-view.test.tsx`
 
@@ -37703,3 +37880,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D376 | A | D376 — rang 78 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 78 — MFA-4 : LES ÉCRANS DE LA MFA D'UN ADMINISTRATEUR SOUS `/admin`, ET LE DRAPEAU QUI DEVIENT UTILISABLE » et de sa réponse, verbatim : `docs/preuves/D376/consigne.md` ; S-465 à S-480 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE** (méthode normale, rouges d'abord ; il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-CINQ → CINQUANTE-SIX ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-4, les écrans de la MFA d'un administrateur, et le drapeau qui devient utilisable** — dans l'application Pro, rendus par la page de connexion sur un défi du login : l'étape du code (six chiffres ou un code de secours, le message des 30 s), l'inscription (le code d'inscription, la clé et le lien en texte, le premier code, les dix codes de secours montrés UNE fois) ; **SEUL le contexte adopte une session, la réponse de `enrollConfirm` est rendue à l'appelant** (R-8) ; textes en français seul (`admin-texts.ts`, S-421 confirmée) ; **`ADMIN_MFA_ENFORCEMENT_AVAILABLE = true`** et une SECONDE constante **`ADMIN_MFA_STEPUP_AVAILABLE = false`** exigée en production seulement (la production reste fermée jusqu'à MFA-5) ; **l'e2e joue le chemin levé** (assistant partagé, spec `r78`) ; **aucune migration, aucune route, aucun contrat neuf, aucune ligne d'`apps/client` ni de `packages/`**. Rouges contre `52a9c7f` (`e506df2`) AVANT le code (`5843954`) : api 3 `AssertionError`, application Pro 29 tests en échec (par absence). `neutralize-r78.py` **89 sur 89 mordues** (L-4 retirée, mutation équivalente ; C-2 et E-5 trouvées muettes, deux tests) ; touchées jouées en entier : r72, r74, r76, r29, r77, adm2, r58, r61, r62, r33 (**J-9 mord**), pub1 — toutes mordues ; **r45 1/4, écart antérieur au lot, mesuré, non corrigé**. **Un défaut du lot trouvé par la passe des portes** : `r50` M-2 expirait à 90 s (un pas TOTP ne sert qu'une fois), corrigé (`56f77a0`), portes et campagnes concernées rejouées. Six portes à 0 sur secteur : api 113 / 2 049, client 48 / 585, pro 99 / 1 564, api-client 9 / 90, intégration 73 / 1 188, e2e 147 + 1 ignoré **deux fois**. Décisions **S-481 à S-483 ratifiées, S-484 à S-491 à ratifier** ; « RANG 79 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : MFA-5) ; pièces : `docs/preuves/D376/` ; section D376. ⛔ La MFA (D-7) bloque toujours tout déploiement. |
 | D377 | A | D377 — rang 79 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 79 — MFA-5 : LE CODE DE LA MFA AVANT L'APPROBATION IRRÉVERSIBLE D'UNE SUPPRESSION DE COMPTE », verbatim : `docs/preuves/D377/consigne.md` ; S-484 à S-491 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE** (méthode RENFORCÉE ; il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-SIX → CINQUANTE-SEPT ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : **MFA-5, le code de la MFA avant l'approbation irréversible d'une suppression de compte** — `POST /admin/deletion-requests/:id/approve` gagne `mfaCode` (UN champ), obligatoire drapeau levé, vérifié par le MÊME vérificateur que la connexion AVANT la transaction (R-2) ; un code absent refusé sans réservation (S-493) ; UNE formule du 401 `MFA_INVALID` (S-496) ; la ligne `mfa.stepup` DANS la transaction, seulement si un code a été vérifié (S-495) ; la boîte de l'application Pro montre le champ quand le serveur l'exige (S-492) ; **`ADMIN_MFA_STEPUP_AVAILABLE = true`** (la production démarre) ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko** ; l'e2e joue le chemin levé ; **aucune migration, aucune route, aucun contrat au-delà de `mfaCode`, aucune ligne d'`apps/client`**. Rouges contre `ae25ba0` (`67504e6`) AVANT le code (`e481135`) : api 15 en échec, client 1, pro 10 + 2 fichiers par absence, intégration 21 `AssertionError` dont LE rouge de R-2. `neutralize-r79.py` **51 sur 51 mordues** ; onze campagnes touchées jouées en entier, toutes mordues (adm2 et r78 après report de leurs ancres). **Un défaut du lot trouvé par les campagnes** : `decideStepUp` nommait son paramètre `code` (la garde de source de MFA-1), corrigé. Mesuré, non corrigé : la fenêtre « rétrogradé pendant l'action » (200) ; un code consommé sur une demande déjà décidée (S-494). Six portes sur secteur : api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93, intégration 74 / 1 212, e2e 149 + 1 ignoré **deux fois** ; **la porte `test` a rougi à la passe sur un test de `apps/client` hors lot (plafond de console `act`) et passé au rejeu unique**. Décisions **S-492 à S-498 à ratifier** ; « RANG 80 : EN ATTENTE DE CADRAGE DU RELECTEUR » (candidat : `r45`) ; pièces : `docs/preuves/D377/` ; section D377. ⛔ La MFA (D-7) bloque toujours tout déploiement, jusqu'aux gestes de Ko. |
 | D378 | A | D378 — rang 80 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 80 — LA GARDE DES SORTIES CONSOLE D'`apps/client` QUI ROUGIT PAR INTERMITTENCE (`account-settings-view.test.tsx`) », verbatim : `docs/preuves/D378/consigne.md` ; S-492 à S-498 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-SEPT → CINQUANTE-HUIT ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : le fichier attend les TROIS chargements de sa page (réservations, rendez-vous, suppression) dans un `afterEach`, **un seul fichier de code, le test** ; **MESURÉ** : reproduit (0 sur 18 au repos, 1 sur 20 sous charge, identique à D377, 5 = 2 + 2 + 1, dont `DeletionSection` non nommée par la consigne) ; **INFÉRÉ** : le mécanisme ; ⛔ **la preuve ne discrimine pas** (taux de l'ordre de 2 %, vingt passes vertes sans correctif arrivent 2 fois sur 3) ; R-3 tenue (G1), `r32` 65/65 et `fc6` 12/12 à la main ; portes sur secteur, seconde passe e2e rouge sur `r62` hors lot (PIN « 0600 »), troisième verte ; S-499 à S-505 à ratifier ; pièces : `docs/preuves/D378/` ; section D378. |
+| D379 | A | D379 — rang 81 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 81 — LA SPEC `r62` QUI ROUGIT QUAND UN PIN TIRÉ AU HASARD S'ÉCRIT COMME UN NOMBRE DE LA PAGE », verbatim : `docs/preuves/D379/consigne.md` ; S-499 à S-505 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-HUIT → CINQUANTE-NEUF ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la spec cherche le PIN neuf là où il pourrait fuir (chemin et requête de l'adresse, texte rendu, champs, attributs), jamais dans les `<style>` ni le port, par une fonction pure (`e2e/fixtures/pin-fuite.ts`) ; **MESURÉ** : 57 PIN sur 9 790 faisaient rougir la spec d'avant (≈ 0,58 % par passe, 56 dans les `<style>`, 1 dans le port), **0 sur 9 790** après (six captures) ; **JOUÉ** : PIN forcé à « 5273 » et « 0600 », ancienne spec rouge, corrigée verte ; garde : 4 mutations sur 4, `neutralize-r62.py --int --e2e` 69 sur 69 ; portes sur secteur, `test` rouge hors lot à la première passe (`DeletionSection`, Pro), vert au rejeu unique, deux passes e2e vertes ; aucun fichier de production au diff ; S-506 à S-516 à ratifier ; pièces : `docs/preuves/D379/` ; section D379. |
