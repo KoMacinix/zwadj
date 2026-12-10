@@ -59,3 +59,30 @@ docs/preuves/D378/mesures/avant/resume.txt
 docs/preuves/D378/lecture-adverse/lecture-attentes.md
 ```
 (Les journaux S4 éventuels, d'après-correctif et de neutralisation seront déclarés en extension 2, avant leur commit.)
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre)
+La règle de la mesure (point 2) a été DÉCLENCHÉE : S1 à S3, 0 avertissement sur 18 passes au repos ⇒ S4. Chemins COMPLETS :
+```
+docs/preuves/D378/outils/charge.ps1
+docs/preuves/D378/mesures/avant/_charge.txt
+docs/preuves/D378/mesures/avant/S4-S1-01.txt
+docs/preuves/D378/mesures/avant/S4-S1-02.txt
+docs/preuves/D378/mesures/avant/S4-S1-03.txt
+docs/preuves/D378/mesures/avant/S4-S1-04.txt
+docs/preuves/D378/mesures/avant/S4-S1-05.txt
+docs/preuves/D378/mesures/avant/S4-S1-06.txt
+docs/preuves/D378/mesures/avant/S4-S1-07.txt
+docs/preuves/D378/mesures/avant/S4-S1-08.txt
+docs/preuves/D378/mesures/avant/S4-S1-09.txt
+docs/preuves/D378/mesures/avant/S4-S1-10.txt
+docs/preuves/D378/mesures/avant/S4-S1-11.txt
+docs/preuves/D378/mesures/avant/S4-S1-12.txt
+docs/preuves/D378/mesures/avant/S4-S1-13.txt
+docs/preuves/D378/mesures/avant/S4-S1-14.txt
+docs/preuves/D378/mesures/avant/S4-S1-15.txt
+docs/preuves/D378/mesures/avant/S4-S1-16.txt
+docs/preuves/D378/mesures/avant/S4-S1-17.txt
+docs/preuves/D378/mesures/avant/S4-S1-18.txt
+docs/preuves/D378/mesures/avant/S4-S1-19.txt
+docs/preuves/D378/mesures/avant/S4-S1-20.txt
+```
