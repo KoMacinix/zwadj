@@ -1,0 +1,111 @@
+# D380 - la passe ROUGE de la serie C (1), sortie brute masquee
+
+=================== C-034 ===================
+
+ RUN  v3.2.7 C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/client
+
+stderr | src/components/account/account-settings-view.test.tsx > profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement > ⚠ un premier chiffre refusé reste SEUL avec son message — un fixe ne se tape pas
+An update to BookingsSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to BookingsSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to VisitBookingsSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to VisitBookingsSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to DeletionSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ❯ src/components/account/account-settings-view.test.tsx (10 tests | 1 failed) 414ms
+   ✓ garde de session — première page protégée du site client > anonyme : pas de formulaire, un lien de connexion 37ms
+   ✓ profil CLIENT — porté par User, pas par un ProProfile > affiche prénom/nom/téléphone, et AUCUN champ d'établissement 60ms
+   ✓ profil CLIENT — porté par User, pas par un ProProfile > téléphone vidé ⇒ null EXPLICITE (il est facultatif à l'inscription client) 62ms
+   ✓ mot de passe — le compte Google-only est ici le cas COURANT (D42) > hasPassword=false : « Définir », deux champs, aucun « Mot de passe actuel » 24ms
+   ✓ mot de passe — le compte Google-only est ici le cas COURANT (D42) > mode « définir » : currentPassword absent du corps, session rechargée via /me 63ms
+   ✓ suppression — pas de promesse d'archivage côté client > les conséquences sont affichées, mais RIEN sur des salles conservées 46ms
+   ✓ profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement > un numéro enregistré s'affiche en chiffres NATIONAUX, l'indicatif et le drapeau devant 15ms
+   ✓ profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement > ⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : l'indicatif puis les chiffres saisis 26ms
+   × profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement > ⚠ un premier chiffre refusé reste SEUL avec son message — un fixe ne se tape pas 36ms
+     → 5 avertissement(s) de console dans un fichier NON exempté.
+  · An update to BookingsSection inside a test was not wrapped in act(...).
+  · An update to BookingsSection inside a test was not wrapped in act(...).
+  · An update to VisitBookingsSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.: expected 5 to be +0 // Object.is equality
+   ✓ profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement > un numéro INCOMPLET est refusé par le schéma partagé : aucun appel 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/account/account-settings-view.test.tsx > profil CLIENT — le téléphone (facultatif) est le champ partagé : mobile seulement > ⚠ un premier chiffre refusé reste SEUL avec son message — un fixe ne se tape pas
+AssertionError: 5 avertissement(s) de console dans un fichier NON exempté.
+  · An update to BookingsSection inside a test was not wrapped in act(...).
+  · An update to BookingsSection inside a test was not wrapped in act(...).
+  · An update to VisitBookingsSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.: expected 5 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 5
+
+ ❯ src/test-setup.ts:168:5
+    166|       "mises à jour tomber dans le suivant. Corrigez l'échec d'abord, …
+    167|       "ne jugez ce message que sur une suite par ailleurs verte."
+    168|   ).toBe(0);
+       |     ^
+    169| });
+    170| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  16:14:29
+   Duration  2.18s (transform 357ms, setup 99ms, collect 810ms, tests 414ms, environment 446ms, prepare 129ms)
+
+undefined
+C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\apps\client:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/components/account/account-settings-view.test.tsx

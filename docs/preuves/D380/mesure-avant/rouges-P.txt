@@ -1,0 +1,333 @@
+# D380 - les passes ROUGES de la serie P (4), sorties brutes masquees (nom d'utilisateur remplace)
+
+=================== P-015 ===================
+
+ RUN  v3.2.7 C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/account/account-settings-page.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stderr | src/account/account-settings-page.test.tsx > Canaux de notification — D60 > décocher LES DEUX annonce le refus AVANT d'envoyer
+An update to DeletionSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ❯ src/account/account-settings-page.test.tsx (31 tests | 1 failed) 773ms
+   ✓ initialsOf > initialsOf(Salle El Ryad, aya@example.dz) → SE 1ms
+   ✓ initialsOf > initialsOf(El-Ferdous, x@y.dz) → EF 0ms
+   ✓ initialsOf > initialsOf(Zwadj, x@y.dz) → Z 0ms
+   ✓ initialsOf > initialsOf(قاعة الفردوس, x@y.dz) → قا 0ms
+   ✓ initialsOf > initialsOf(null, aya@example.dz) → A 0ms
+   ✓ initialsOf > initialsOf(, aya@example.dz) → A 0ms
+   ✓ initialsOf > initialsOf(null, ) → ? 0ms
+   ✓ initialsOf > ne coupe PAS un caractère hors BMP en deux (indexation par point de code) 0ms
+   ✓ AccountMenu — accessibilité > fermé par défaut : aria-expanded=false et aucun menu dans l'arbre 46ms
+   ✓ AccountMenu — accessibilité > ouvre, expose role=menu, et donne le focus à la première entrée 26ms
+   ✓ AccountMenu — accessibilité > Escape ferme ET rend le focus au déclencheur 31ms
+   ✓ AccountMenu — accessibilité > le focus qui QUITTE le menu le ferme (clic-extérieur) 31ms
+   ✓ AccountMenu — accessibilité > sélectionner une entrée ferme le menu PUIS déclenche l'action 31ms
+   ✓ écran mot de passe — D42, deux modes > hasPassword=true : trois champs, dont « Mot de passe actuel » 52ms
+   ✓ écran mot de passe — D42, deux modes > hasPassword=false : AUCUN champ « actuel » — le demander serait un cul-de-sac 27ms
+   ✓ écran mot de passe — D42, deux modes > mode « définir » : currentPassword n'est PAS envoyé, et la session est rechargée 56ms
+   ✓ écran mot de passe — D42, deux modes > confirmation différente : erreur locale, AUCUN appel API 33ms
+   ✓ écran suppression — trois états (D37/D41) > aucune demande : conséquences + promesse d'archivage AVANT le bouton 37ms
+   ✓ écran suppression — trois états (D37/D41) > demande en cours : « validée par Zwadj », jamais « compte supprimé », + bouton d'annulation 53ms
+   ✓ écran suppression — trois états (D37/D41) > demande refusée : le motif de l'admin est affiché, et on peut re-demander 25ms
+   ✓ écran suppression — trois états (D37/D41) > échec de LECTURE : pas de formulaire de demande (sinon on taperait dans l'index unique) 41ms
+   ✓ écran e-mail > après envoi : annonce que l'ANCIENNE adresse reste active 28ms
+   ✓ écran profil > second téléphone vidé ⇒ null EXPLICITE (effacement D38), pas une chaîne vide 36ms
+   ✓ Canaux de notification — D60 > les deux cases reflètent l'état du compte 21ms
+   × Canaux de notification — D60 > décocher LES DEUX annonce le refus AVANT d'envoyer 21ms
+     → 1 avertissement(s) de console dans un fichier NON exempté.
+  · An update to DeletionSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ Canaux de notification — D60 > garder UN seul canal reste permis 19ms
+   ✓ Canaux de notification — D60 > les canaux partent avec le profil, jamais dans un appel séparé 31ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > les numéros enregistrés s'affichent en chiffres NATIONAUX, l'indicatif et le drapeau devant — chaque champ a les siens 18ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ 44ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : l'indicatif puis les chiffres saisis, pour les deux numéros 26ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ un numéro INCOMPLET est refusé AVANT l'envoi, par le schéma partagé : aucun appel 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/account/account-settings-page.test.tsx > Canaux de notification — D60 > décocher LES DEUX annonce le refus AVANT d'envoyer
+Error: 1 avertissement(s) de console dans un fichier NON exempté.
+  · An update to DeletionSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  16:06:26
+   Duration  3.01s (transform 727ms, setup 110ms, collect 1.41s, tests 773ms, environment 427ms, prepare 75ms)
+
+undefined
+C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/account/account-settings-page.test.tsx
+
+=================== P-049 ===================
+
+ RUN  v3.2.7 C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/account/account-settings-page.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stderr | src/account/account-settings-page.test.tsx > écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ
+An update to DeletionSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ❯ src/account/account-settings-page.test.tsx (31 tests | 1 failed) 772ms
+   ✓ initialsOf > initialsOf(Salle El Ryad, aya@example.dz) → SE 1ms
+   ✓ initialsOf > initialsOf(El-Ferdous, x@y.dz) → EF 0ms
+   ✓ initialsOf > initialsOf(Zwadj, x@y.dz) → Z 0ms
+   ✓ initialsOf > initialsOf(قاعة الفردوس, x@y.dz) → قا 0ms
+   ✓ initialsOf > initialsOf(null, aya@example.dz) → A 0ms
+   ✓ initialsOf > initialsOf(, aya@example.dz) → A 0ms
+   ✓ initialsOf > initialsOf(null, ) → ? 0ms
+   ✓ initialsOf > ne coupe PAS un caractère hors BMP en deux (indexation par point de code) 0ms
+   ✓ AccountMenu — accessibilité > fermé par défaut : aria-expanded=false et aucun menu dans l'arbre 44ms
+   ✓ AccountMenu — accessibilité > ouvre, expose role=menu, et donne le focus à la première entrée 29ms
+   ✓ AccountMenu — accessibilité > Escape ferme ET rend le focus au déclencheur 15ms
+   ✓ AccountMenu — accessibilité > le focus qui QUITTE le menu le ferme (clic-extérieur) 18ms
+   ✓ AccountMenu — accessibilité > sélectionner une entrée ferme le menu PUIS déclenche l'action 35ms
+   ✓ écran mot de passe — D42, deux modes > hasPassword=true : trois champs, dont « Mot de passe actuel » 44ms
+   ✓ écran mot de passe — D42, deux modes > hasPassword=false : AUCUN champ « actuel » — le demander serait un cul-de-sac 29ms
+   ✓ écran mot de passe — D42, deux modes > mode « définir » : currentPassword n'est PAS envoyé, et la session est rechargée 69ms
+   ✓ écran mot de passe — D42, deux modes > confirmation différente : erreur locale, AUCUN appel API 43ms
+   ✓ écran suppression — trois états (D37/D41) > aucune demande : conséquences + promesse d'archivage AVANT le bouton 30ms
+   ✓ écran suppression — trois états (D37/D41) > demande en cours : « validée par Zwadj », jamais « compte supprimé », + bouton d'annulation 50ms
+   ✓ écran suppression — trois états (D37/D41) > demande refusée : le motif de l'admin est affiché, et on peut re-demander 36ms
+   ✓ écran suppression — trois états (D37/D41) > échec de LECTURE : pas de formulaire de demande (sinon on taperait dans l'index unique) 31ms
+   ✓ écran e-mail > après envoi : annonce que l'ANCIENNE adresse reste active 45ms
+   ✓ écran profil > second téléphone vidé ⇒ null EXPLICITE (effacement D38), pas une chaîne vide 36ms
+   ✓ Canaux de notification — D60 > les deux cases reflètent l'état du compte 16ms
+   ✓ Canaux de notification — D60 > décocher LES DEUX annonce le refus AVANT d'envoyer 20ms
+   ✓ Canaux de notification — D60 > garder UN seul canal reste permis 20ms
+   ✓ Canaux de notification — D60 > les canaux partent avec le profil, jamais dans un appel séparé 35ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > les numéros enregistrés s'affichent en chiffres NATIONAUX, l'indicatif et le drapeau devant — chaque champ a les siens 24ms
+   × écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ 45ms
+     → 1 avertissement(s) de console dans un fichier NON exempté.
+  · An update to DeletionSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : l'indicatif puis les chiffres saisis, pour les deux numéros 24ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ un numéro INCOMPLET est refusé AVANT l'envoi, par le schéma partagé : aucun appel 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/account/account-settings-page.test.tsx > écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ
+Error: 1 avertissement(s) de console dans un fichier NON exempté.
+  · An update to DeletionSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  16:08:49
+   Duration  3.11s (transform 769ms, setup 109ms, collect 1.46s, tests 772ms, environment 500ms, prepare 85ms)
+
+undefined
+C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/account/account-settings-page.test.tsx
+
+=================== P-056 ===================
+
+ RUN  v3.2.7 C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/account/account-settings-page.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stderr | src/account/account-settings-page.test.tsx > écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ
+An update to DeletionSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ❯ src/account/account-settings-page.test.tsx (31 tests | 1 failed) 793ms
+   ✓ initialsOf > initialsOf(Salle El Ryad, aya@example.dz) → SE 1ms
+   ✓ initialsOf > initialsOf(El-Ferdous, x@y.dz) → EF 0ms
+   ✓ initialsOf > initialsOf(Zwadj, x@y.dz) → Z 0ms
+   ✓ initialsOf > initialsOf(قاعة الفردوس, x@y.dz) → قا 0ms
+   ✓ initialsOf > initialsOf(null, aya@example.dz) → A 0ms
+   ✓ initialsOf > initialsOf(, aya@example.dz) → A 0ms
+   ✓ initialsOf > initialsOf(null, ) → ? 0ms
+   ✓ initialsOf > ne coupe PAS un caractère hors BMP en deux (indexation par point de code) 0ms
+   ✓ AccountMenu — accessibilité > fermé par défaut : aria-expanded=false et aucun menu dans l'arbre 43ms
+   ✓ AccountMenu — accessibilité > ouvre, expose role=menu, et donne le focus à la première entrée 19ms
+   ✓ AccountMenu — accessibilité > Escape ferme ET rend le focus au déclencheur 36ms
+   ✓ AccountMenu — accessibilité > le focus qui QUITTE le menu le ferme (clic-extérieur) 33ms
+   ✓ AccountMenu — accessibilité > sélectionner une entrée ferme le menu PUIS déclenche l'action 18ms
+   ✓ écran mot de passe — D42, deux modes > hasPassword=true : trois champs, dont « Mot de passe actuel » 44ms
+   ✓ écran mot de passe — D42, deux modes > hasPassword=false : AUCUN champ « actuel » — le demander serait un cul-de-sac 26ms
+   ✓ écran mot de passe — D42, deux modes > mode « définir » : currentPassword n'est PAS envoyé, et la session est rechargée 36ms
+   ✓ écran mot de passe — D42, deux modes > confirmation différente : erreur locale, AUCUN appel API 58ms
+   ✓ écran suppression — trois états (D37/D41) > aucune demande : conséquences + promesse d'archivage AVANT le bouton 34ms
+   ✓ écran suppression — trois états (D37/D41) > demande en cours : « validée par Zwadj », jamais « compte supprimé », + bouton d'annulation 52ms
+   ✓ écran suppression — trois états (D37/D41) > demande refusée : le motif de l'admin est affiché, et on peut re-demander 37ms
+   ✓ écran suppression — trois états (D37/D41) > échec de LECTURE : pas de formulaire de demande (sinon on taperait dans l'index unique) 30ms
+   ✓ écran e-mail > après envoi : annonce que l'ANCIENNE adresse reste active 27ms
+   ✓ écran profil > second téléphone vidé ⇒ null EXPLICITE (effacement D38), pas une chaîne vide 42ms
+   ✓ Canaux de notification — D60 > les deux cases reflètent l'état du compte 24ms
+   ✓ Canaux de notification — D60 > décocher LES DEUX annonce le refus AVANT d'envoyer 21ms
+   ✓ Canaux de notification — D60 > garder UN seul canal reste permis 17ms
+   ✓ Canaux de notification — D60 > les canaux partent avec le profil, jamais dans un appel séparé 30ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > les numéros enregistrés s'affichent en chiffres NATIONAUX, l'indicatif et le drapeau devant — chaque champ a les siens 21ms
+   × écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ 64ms
+     → 1 avertissement(s) de console dans un fichier NON exempté.
+  · An update to DeletionSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : l'indicatif puis les chiffres saisis, pour les deux numéros 28ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ un numéro INCOMPLET est refusé AVANT l'envoi, par le schéma partagé : aucun appel 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/account/account-settings-page.test.tsx > écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ
+Error: 1 avertissement(s) de console dans un fichier NON exempté.
+  · An update to DeletionSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  16:09:18
+   Duration  2.99s (transform 724ms, setup 108ms, collect 1.40s, tests 793ms, environment 434ms, prepare 79ms)
+
+undefined
+C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/account/account-settings-page.test.tsx
+
+=================== P-081 ===================
+
+ RUN  v3.2.7 C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/pro
+
+stdout | src/account/account-settings-page.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stderr | src/account/account-settings-page.test.tsx > Canaux de notification — D60 > garder UN seul canal reste permis
+An update to DeletionSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ❯ src/account/account-settings-page.test.tsx (31 tests | 1 failed) 792ms
+   ✓ initialsOf > initialsOf(Salle El Ryad, aya@example.dz) → SE 1ms
+   ✓ initialsOf > initialsOf(El-Ferdous, x@y.dz) → EF 0ms
+   ✓ initialsOf > initialsOf(Zwadj, x@y.dz) → Z 0ms
+   ✓ initialsOf > initialsOf(قاعة الفردوس, x@y.dz) → قا 0ms
+   ✓ initialsOf > initialsOf(null, aya@example.dz) → A 0ms
+   ✓ initialsOf > initialsOf(, aya@example.dz) → A 0ms
+   ✓ initialsOf > initialsOf(null, ) → ? 0ms
+   ✓ initialsOf > ne coupe PAS un caractère hors BMP en deux (indexation par point de code) 0ms
+   ✓ AccountMenu — accessibilité > fermé par défaut : aria-expanded=false et aucun menu dans l'arbre 43ms
+   ✓ AccountMenu — accessibilité > ouvre, expose role=menu, et donne le focus à la première entrée 20ms
+   ✓ AccountMenu — accessibilité > Escape ferme ET rend le focus au déclencheur 28ms
+   ✓ AccountMenu — accessibilité > le focus qui QUITTE le menu le ferme (clic-extérieur) 24ms
+   ✓ AccountMenu — accessibilité > sélectionner une entrée ferme le menu PUIS déclenche l'action 32ms
+   ✓ écran mot de passe — D42, deux modes > hasPassword=true : trois champs, dont « Mot de passe actuel » 45ms
+   ✓ écran mot de passe — D42, deux modes > hasPassword=false : AUCUN champ « actuel » — le demander serait un cul-de-sac 28ms
+   ✓ écran mot de passe — D42, deux modes > mode « définir » : currentPassword n'est PAS envoyé, et la session est rechargée 90ms
+   ✓ écran mot de passe — D42, deux modes > confirmation différente : erreur locale, AUCUN appel API 42ms
+   ✓ écran suppression — trois états (D37/D41) > aucune demande : conséquences + promesse d'archivage AVANT le bouton 46ms
+   ✓ écran suppression — trois états (D37/D41) > demande en cours : « validée par Zwadj », jamais « compte supprimé », + bouton d'annulation 50ms
+   ✓ écran suppression — trois états (D37/D41) > demande refusée : le motif de l'admin est affiché, et on peut re-demander 26ms
+   ✓ écran suppression — trois états (D37/D41) > échec de LECTURE : pas de formulaire de demande (sinon on taperait dans l'index unique) 32ms
+   ✓ écran e-mail > après envoi : annonce que l'ANCIENNE adresse reste active 42ms
+   ✓ écran profil > second téléphone vidé ⇒ null EXPLICITE (effacement D38), pas une chaîne vide 31ms
+   ✓ Canaux de notification — D60 > les deux cases reflètent l'état du compte 21ms
+   ✓ Canaux de notification — D60 > décocher LES DEUX annonce le refus AVANT d'envoyer 18ms
+   × Canaux de notification — D60 > garder UN seul canal reste permis 23ms
+     → 1 avertissement(s) de console dans un fichier NON exempté.
+  · An update to DeletionSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+   ✓ Canaux de notification — D60 > les canaux partent avec le profil, jamais dans un appel séparé 30ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > les numéros enregistrés s'affichent en chiffres NATIONAUX, l'indicatif et le drapeau devant — chaque champ a les siens 17ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ 44ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : l'indicatif puis les chiffres saisis, pour les deux numéros 24ms
+   ✓ écran profil — les deux numéros du pro (D38) sont le champ de téléphone PARTAGÉ > ⚠ un numéro INCOMPLET est refusé AVANT l'envoi, par le schéma partagé : aucun appel 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/account/account-settings-page.test.tsx > Canaux de notification — D60 > garder UN seul canal reste permis
+Error: 1 avertissement(s) de console dans un fichier NON exempté.
+  · An update to DeletionSection inside a test was not wrapped in act(...).
+Un « not wrapped in act(...) » signale un état mis à jour APRÈS la fin du test — corrigez-le, ou justifiez une exemption datée dans le fichier de préparation.
+⚠ SI UN TEST DE CE FICHIER VIENT D'ÉCHOUER OU D'EXPIRER, ce bruit en est probablement la CONSÉQUENCE et non la cause : un test interrompu laisse ses mises à jour tomber dans le suivant. Corrigez l'échec d'abord, relancez, et ne jugez ce message que sur une suite par ailleurs verte.
+ ❯ src/test-setup.ts:255:9
+    253| 
+    254|   const apercu = captures.slice(0, 3).map((c) => `  · ${c.split("\n")[…
+    255|   throw new Error(
+       |         ^
+    256|     `${captures.length} avertissement(s) de console dans un fichier NO…
+    257|       `${apercu}\n` +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  16:11:02
+   Duration  2.98s (transform 718ms, setup 110ms, collect 1.38s, tests 792ms, environment 440ms, prepare 89ms)
+
+undefined
+C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/account/account-settings-page.test.tsx

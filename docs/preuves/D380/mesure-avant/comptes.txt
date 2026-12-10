@@ -1,0 +1,14 @@
+bras positif (D379 test.txt) : 805 lignes parcourues, 11 blocs stderr ; account-settings-page.test.tsx : 1 avertissement(s) ['DeletionSection'], verdict {'tests_en_echec': 1, 'garde_console': 2, 'assertion_error': 0} (attendu : 1 DeletionSection, 1 test en echec, 1 garde console)
+bras negatif (D379 test-rejeu.txt) : 732 lignes parcourues, 10 blocs stderr ; account-settings-page.test.tsx : 0 avertissement(s), verdict {'tests_en_echec': 0, 'garde_console': 0, 'assertion_error': 0} (attendu : 0, 0 test en echec, 0 garde)
+calibration : les DEUX bras tiennent
+
+## serie P (attendu : autant de journaux que de passes = 100)
+P-015.txt | ROUGE=True | act dans le fichier=1 | {'tests_en_echec': 1, 'garde_console': 2, 'assertion_error': 0} | 1 x DeletionSection > Canaux de notification — D60 > décocher LES DEUX annonce le refus AVAN
+P-049.txt | ROUGE=True | act dans le fichier=1 | {'tests_en_echec': 1, 'garde_console': 2, 'assertion_error': 0} | 1 x DeletionSection > écran profil — les deux numéros du pro (D38) sont le champ de téléphon
+P-056.txt | ROUGE=True | act dans le fichier=1 | {'tests_en_echec': 1, 'garde_console': 2, 'assertion_error': 0} | 1 x DeletionSection > écran profil — les deux numéros du pro (D38) sont le champ de téléphon
+P-081.txt | ROUGE=True | act dans le fichier=1 | {'tests_en_echec': 1, 'garde_console': 2, 'assertion_error': 0} | 1 x DeletionSection > Canaux de notification — D60 > garder UN seul canal reste permis
+PARCOURU : 100 journaux (attendu : le nombre de passes de la serie) ; rouges : 4 ; avertissements act dans account-settings-page.test.tsx : 4 ; par composant : {'DeletionSection': 4}
+
+## serie C (attendu : 200)
+C-034.txt | ROUGE=True | act dans le fichier=5 | {'tests_en_echec': 1, 'garde_console': 2, 'assertion_error': 1} | 2 x BookingsSection > profil CLIENT — le téléphone (facultatif) est le champ partagé : mobil; 2 x VisitBookingsSection > profil CLIENT — le téléphone (facultatif) est le champ partagé : mobil; 1 x DeletionSection > profil CLIENT — le téléphone (facultatif) est le champ partagé : mobil
+PARCOURU : 200 journaux (attendu : le nombre de passes de la serie) ; rouges : 1 ; avertissements act dans account-settings-view.test.tsx : 5 ; par composant : {'BookingsSection': 2, 'VisitBookingsSection': 2, 'DeletionSection': 1}

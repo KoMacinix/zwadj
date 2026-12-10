@@ -1,0 +1,2 @@
+serie P : 100 passes parcourues ; alimentation ['SECTEUR'] (avant ET apres chaque passe, attendu SECTEUR) ; RAM libre min 6321 Mo, max 6420 Mo ; chrome ['0'] ; headless_shell ['0'] ; duree par passe min 4 s, max 5 s
+serie C : 200 passes parcourues ; alimentation ['SECTEUR'] (avant ET apres chaque passe, attendu SECTEUR) ; RAM libre min 6314 Mo, max 6518 Mo ; chrome ['0'] ; headless_shell ['0'] ; duree par passe min 3 s, max 4 s
