@@ -31,3 +31,18 @@ Le dossier `docs/preuves/D379/` recevra aussi l'instrument de mesure, les mesure
 
 ## D. Écrit pour ne pas se lire comme tenu
 Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas qu'une garde mord ni qu'une mesure a eu lieu.
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : l'instrument de la mesure d'avant et les pièces de cette mesure). Chemins COMPLETS :
+```
+docs/preuves/D379/outils/pins-possibles.ts
+docs/preuves/D379/outils/sonde-r62.e2e.ts
+docs/preuves/D379/outils/compter-pins.py
+docs/preuves/D379/mesure-avant/etat-machine.txt
+docs/preuves/D379/mesure-avant/pins-possibles.txt
+docs/preuves/D379/mesure-avant/capture-1.json
+docs/preuves/D379/mesure-avant/capture-2.json
+docs/preuves/D379/mesure-avant/capture-3.json
+docs/preuves/D379/mesure-avant/comptes.txt
+docs/preuves/D379/mesure-avant/conclusion.md
+```
+La sonde est copiée temporairement sous `e2e/specs/` le temps de la mesure et RETIRÉE ensuite (jamais commitée à cet endroit : `git status` le vérifie).
