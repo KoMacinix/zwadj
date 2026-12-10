@@ -46,3 +46,38 @@ docs/preuves/D379/mesure-avant/comptes.txt
 docs/preuves/D379/mesure-avant/conclusion.md
 ```
 La sonde est copiée temporairement sous `e2e/specs/` le temps de la mesure et RETIRÉE ensuite (jamais commitée à cet endroit : `git status` le vérifie).
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre : l'assistant de la spec, l'instrument de la mesure d'après, les audits, les pièces d'après, les portes, le contrôle). Chemins COMPLETS :
+```
+e2e/fixtures/pin-fuite.ts
+docs/preuves/D379/outils/sonde-r62-apres.e2e.ts
+docs/preuves/D379/outils/mesure-apres.ts
+docs/preuves/D379/outils/neutraliser-r3.py
+docs/preuves/D379/outils/controle-fin-de-lot.sh
+docs/preuves/D379/audit-secrets-d379a.txt
+docs/preuves/D379/audit-secrets-d379b.txt
+docs/preuves/D379/audit-secrets-d379c.txt
+docs/preuves/D379/audit-secrets-d379d.txt
+docs/preuves/D379/tri-audit-d379a.txt
+docs/preuves/D379/tri-audit-d379b.txt
+docs/preuves/D379/tri-audit-d379c.txt
+docs/preuves/D379/tri-audit-d379d.txt
+docs/preuves/D379/mesure-apres/capture-1.json
+docs/preuves/D379/mesure-apres/capture-2.json
+docs/preuves/D379/mesure-apres/capture-3.json
+docs/preuves/D379/mesure-apres/comptes.txt
+docs/preuves/D379/mesure-apres/conclusion.md
+docs/preuves/D379/neutralisation/r3-garde-mord.txt
+docs/preuves/D379/neutralisation/campagne-r62.txt
+docs/preuves/D379/portes/_index.txt
+docs/preuves/D379/portes/etat-machine-pendant.txt
+docs/preuves/D379/portes/typecheck.txt
+docs/preuves/D379/portes/lint.txt
+docs/preuves/D379/portes/test.txt
+docs/preuves/D379/portes/build.txt
+docs/preuves/D379/portes/test-int.txt
+docs/preuves/D379/portes/test-e2e.txt
+docs/preuves/D379/portes/test-e2e-2.txt
+docs/preuves/D379/controle-fin-de-lot.txt
+```
+`e2e/fixtures/pin-fuite.ts` est un fichier de SUPPORT de test (e2e), nouveau : la décision « où le PIN pourrait fuir » vit dans une fonction pure, appelée par la spec ET par la mesure d'après (D205 : une garde qui vit dans un test seul n'est pas mesurable). Il compte comme code de test (D283), au même titre que la spec.
