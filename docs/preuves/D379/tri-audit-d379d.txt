@@ -1,0 +1,4 @@
+Tri de l'audit (d) de D379 (sortie scellee : audit-secrets-d379d.txt, execution du 10/12/2026 sur l'arbre APRES les ecritures de cloture des trois fichiers d'autorite, avant le commit de ses pieces). Alertes ABSENTES de la sortie scellee precedente (c) : 2, lues au contexte (lignes 33965 et 33967 de la sortie), par alertes-nouvelles.py.
+(1) docs/preuves/D379/tri-audit-d379c.txt (deux lignes) : la PROSE du tri (c), qui recite les motifs « hasPassword=... » et « token= restant » — pieces de CE lot, deja triees. Aucune valeur.
+Les trois fichiers d'autorite (ZWADJ_CONTINUITE.md, ZWADJ_BACKLOG.md, AGENTS.md), ecrits entre (c) et (d), ne produisent AUCUNE alerte nouvelle.
+Verdict : 0 valeur reelle.
