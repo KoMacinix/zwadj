@@ -3181,7 +3181,7 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ **RANG 83 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 82 (§ 1 d)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas) — **pas arbitré**. **Ce qui attend Ko avant** : les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; la ratification de **S-517 à S-528** ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501), **les 39 autres fichiers du relevé de D380 qui montent `AppProviders` ou `ProVenuesProvider` (non lus un à un) et `staff-team-section.test.tsx` (monte la page sans attendre)**, le contrôle de l'historique et des stockages dans la spec `r62` (D360 les nomme), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
 
-⛔ **TABLE D'OUVERTURE DU RANG 82 (D380), recopiée à l'IDENTIQUE de `docs/preuves/D380/table-ouverture.md`** (premier commit du lot, `4f0ef71`, SEUL ; extensions 1 à 6 : `aae21bc`, `c3a5fc0`, `8c348f6` (les extensions 3 et 4 ensemble), `5d0badb`, `66e21a8` — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : condition 5 du contrôle de fin de lot, `docs/preuves/D380/controle-fin-de-lot.txt`). Ce qui ne figure pas dans la table et existe quand même : rien (condition 2 du contrôle).
+⛔ **TABLE D'OUVERTURE DU RANG 82 (D380), recopiée à l'IDENTIQUE de `docs/preuves/D380/table-ouverture.md`** (premier commit du lot, `4f0ef71`, SEUL ; extensions 1 à 7 : `aae21bc`, `c3a5fc0`, `8c348f6` (les extensions 3 et 4 ensemble), `5d0badb`, `66e21a8`, et l'extension 7 déclarée APRÈS son fichier (écart, § 8 de la section D380) — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : condition 5 du contrôle de fin de lot, `docs/preuves/D380/controle-fin-de-lot.txt`). Ce qui ne figure pas dans la table et existe quand même : rien (condition 2 du contrôle).
 
 ~~~~markdown
 # D380 — rang 82 — table d'ouverture
@@ -3281,6 +3281,11 @@ docs/preuves/D380/neutralisation/temoin-lent.txt
 ## J. Extension 6 (déclarée AVANT le commit du fichier qu'elle couvre : la campagne `r32`, qui joue `account-settings-page.test.tsx`, jouée à la main). Chemin COMPLET :
 ```
 docs/preuves/D380/neutralisation/campagne-r32.txt
+```
+
+## K. Extension 7 (déclarée APRÈS le commit du fichier qu'elle couvre — ÉCART DE FORME, nommé ici et dans la section D380 de `ZWADJ_CONTINUITE.md`, § 8 : le contrôle de fin de lot a trouvé que l'extension 2 nommait ce fichier par un chemin abrégé (« `mesure-apres/_index-C.txt` ») et non COMPLET ; il est entré dans le commit `bafff90`, avant cette déclaration). Chemin COMPLET :
+```
+docs/preuves/D380/mesure-apres/_index-C.txt
 ```
 ~~~~
 
@@ -15511,6 +15516,7 @@ Dans les DEUX fichiers : une aide `pageStabilisee()` attend le titre de la secti
 ### 8. Écarts de forme, DÉCLARÉS
 - **Les extensions 3 et 4 de la table sont dans UN commit** (`8c348f6`, qui ne contient que la table) : le contrôle exige « chacune seule », il compte ce commit comme une extension.
 - **Le premier commit d'autorité (l'arbitrage de Ko) vient APRÈS le code et les mesures**, comme l'ordre écrit dans la table (lecture adverse avant tout `.md`, respecté) ; D379 l'avait mis plus tôt.
+- **L'extension 7 de la table est déclarée APRÈS le fichier qu'elle couvre** : `mesure-apres/_index-C.txt` était nommé dans l'extension 2 par un chemin ABRÉGÉ (« `mesure-apres/_index-C.txt` ») ; le contrôle de fin de lot (condition 2, qui cherche le chemin complet) l'a trouvé ; la correction est un commit SEUL qui ajoute le chemin complet, après coup. L'historique poussé ne se réécrit pas.
 - **Un seul arrêt de session** : aucun ; le lot s'est fait en une session.
 
 ### 9. Écrit pour ne pas se lire comme tenu

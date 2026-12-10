@@ -35,7 +35,7 @@ RG=$(premier_touchant docs/preuves/D380/mesure-avant/empreintes.txt)
 TE=$(premier_touchant $SPEC)
 SU=$(premier_touchant $SUPPORT)
 MD=""; for c in $LISTE; do git show --name-only --format= $c | grep -qE '^(ZWADJ_CONTINUITE|ZWADJ_BACKLOG|AGENTS)\.md$' && { MD=$c; break; }; done
-AA=$(premier_touchant docs/preuves/D380/audit-secrets-d379a.txt)
+AA=$(premier_touchant docs/preuves/D380/audit-secrets-d380a.txt)
 AP=$(premier_touchant docs/preuves/D380/mesure-apres/conclusion.md)
 PT=$(premier_touchant docs/preuves/D380/portes/_index.txt)
 ok "$([ $(pos $LA) -lt $(pos $MD) ] && echo oui || echo non)" "oui" "lecture adverse (${LA:0:7}) avant le premier .md d'autorite (${MD:0:7})"
@@ -56,9 +56,9 @@ SEULES=0; TOT=0
 for EXT in $(git log --first-parent --format=%H -- $T | tac | tail -n +2); do TOT=$((TOT+1)); [ "$(git show --name-only --format= $EXT | tr '\n' ' ' | sed 's/ $//')" = "$T" ] && SEULES=$((SEULES+1)) || echo "    ecart : ${EXT:0:7} ne contient pas que la table"; done
 ok "$SEULES" "$TOT" "extensions (commits qui touchent la table apres le premier) SEULES"
 echo "== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale"
-git show HEAD:docs/preuves/D380/table-ouverture.md | tr -d '\r' > "${TMPDIR:-/tmp}/d379-table.txt"
-tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/TABLE D.OUVERTURE DU RANG 82 \(D380\)/{f=1} f&&/^~~~~markdown$/{g=1;next} g&&/^~~~~$/{exit} g' > "${TMPDIR:-/tmp}/d379-table-recopiee.txt"
-ok "$(cmp -s "${TMPDIR:-/tmp}/d379-table.txt" "${TMPDIR:-/tmp}/d379-table-recopiee.txt" && echo identique || echo different)" "identique" "table recopiee (lignes $(wc -l < "${TMPDIR:-/tmp}/d379-table-recopiee.txt" | tr -d ' ') contre $(wc -l < "${TMPDIR:-/tmp}/d379-table.txt" | tr -d ' '))"
+git show HEAD:docs/preuves/D380/table-ouverture.md | tr -d '\r' > "${TMPDIR:-/tmp}/d380-table.txt"
+tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/TABLE D.OUVERTURE DU RANG 82 \(D380\)/{f=1} f&&/^~~~~markdown$/{g=1;next} g&&/^~~~~$/{exit} g' > "${TMPDIR:-/tmp}/d380-table-recopiee.txt"
+ok "$(cmp -s "${TMPDIR:-/tmp}/d380-table.txt" "${TMPDIR:-/tmp}/d380-table-recopiee.txt" && echo identique || echo different)" "identique" "table recopiee (lignes $(wc -l < "${TMPDIR:-/tmp}/d380-table-recopiee.txt" | tr -d ' ') contre $(wc -l < "${TMPDIR:-/tmp}/d380-table.txt" | tr -d ' '))"
 echo "== 7. bilan : $KO condition(s) manquee(s)"
 echo "== 8. l'arbre"
 ok "$(git status --short | wc -l | tr -d ' ')" "0" "lignes de git status --short"
