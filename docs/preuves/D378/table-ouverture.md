@@ -149,3 +149,32 @@ docs/preuves/D378/portes/test-e2e-2.txt
 docs/preuves/D378/controle-fin-de-lot.txt
 ```
 et les 25 journaux `docs/preuves/D378/mesures/apres/S1-01.txt` à `S1-20.txt` et `S3-01.txt` à `S3-05.txt`, plus `docs/preuves/D378/mesures/apres/_index.txt` (déjà déclaré en extension 4).
+
+Liste explicite des 25 journaux de l'apres (chemins COMPLETS) :
+```
+docs/preuves/D378/mesures/apres/S1-01.txt
+docs/preuves/D378/mesures/apres/S1-02.txt
+docs/preuves/D378/mesures/apres/S1-03.txt
+docs/preuves/D378/mesures/apres/S1-04.txt
+docs/preuves/D378/mesures/apres/S1-05.txt
+docs/preuves/D378/mesures/apres/S1-06.txt
+docs/preuves/D378/mesures/apres/S1-07.txt
+docs/preuves/D378/mesures/apres/S1-08.txt
+docs/preuves/D378/mesures/apres/S1-09.txt
+docs/preuves/D378/mesures/apres/S1-10.txt
+docs/preuves/D378/mesures/apres/S1-11.txt
+docs/preuves/D378/mesures/apres/S1-12.txt
+docs/preuves/D378/mesures/apres/S1-13.txt
+docs/preuves/D378/mesures/apres/S1-14.txt
+docs/preuves/D378/mesures/apres/S1-15.txt
+docs/preuves/D378/mesures/apres/S1-16.txt
+docs/preuves/D378/mesures/apres/S1-17.txt
+docs/preuves/D378/mesures/apres/S1-18.txt
+docs/preuves/D378/mesures/apres/S1-19.txt
+docs/preuves/D378/mesures/apres/S1-20.txt
+docs/preuves/D378/mesures/apres/S3-01.txt
+docs/preuves/D378/mesures/apres/S3-02.txt
+docs/preuves/D378/mesures/apres/S3-03.txt
+docs/preuves/D378/mesures/apres/S3-04.txt
+docs/preuves/D378/mesures/apres/S3-05.txt
+```
