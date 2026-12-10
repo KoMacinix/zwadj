@@ -178,3 +178,14 @@ docs/preuves/D378/mesures/apres/S3-03.txt
 docs/preuves/D378/mesures/apres/S3-04.txt
 docs/preuves/D378/mesures/apres/S3-05.txt
 ```
+
+## J. Extension 6 (déclarée AVANT le commit des fichiers qu'elle couvre)
+La seconde passe e2e a rougi sur `r62` (hors lot, famille d'intermittence connue) : une troisième passe a été jouée, d'où un journal de plus. Chemins COMPLETS :
+```
+docs/preuves/D378/portes/test-e2e-3.txt
+docs/preuves/D378/portes/etat-machine-pendant.txt
+docs/preuves/D378/audit-secrets-d378d.txt
+docs/preuves/D378/tri-audit-d378d.txt
+docs/preuves/D378/outils/controle-fin-de-lot.sh
+```
+(`docs/preuves/D378/portes/etat-machine-pendant.txt` figure aussi à la liste de l'extension 5 par son dossier ; il est déclaré ici par son chemin complet.)
