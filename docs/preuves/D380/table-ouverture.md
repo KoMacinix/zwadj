@@ -96,3 +96,8 @@ docs/preuves/D380/neutralisation/temoin-lent.txt
 ```
 docs/preuves/D380/neutralisation/campagne-r32.txt
 ```
+
+## K. Extension 7 (déclarée APRÈS le commit du fichier qu'elle couvre — ÉCART DE FORME, nommé ici et dans la section D380 de `ZWADJ_CONTINUITE.md`, § 8 : le contrôle de fin de lot a trouvé que l'extension 2 nommait ce fichier par un chemin abrégé (« `mesure-apres/_index-C.txt` ») et non COMPLET ; il est entré dans le commit `bafff90`, avant cette déclaration). Chemin COMPLET :
+```
+docs/preuves/D380/mesure-apres/_index-C.txt
+```
