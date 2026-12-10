@@ -85,7 +85,23 @@ afterEach(async () => {
   await chargementsTermines();
 });
 
-function renderView(client: AccountClient, user: AuthUserDTO | null = USER) {
+// ⛔ D380 (rang 82, R-4) — L'ATTENTE DE D378 COMMENÇAIT TROP TARD : ELLE EST AUSSI AU DÉBUT DU TEST.
+// MESURÉ (docs/preuves/D380/mesure-avant/) : 1 passe rouge sur 200 du fichier seul, cinq avertissements (2 `BookingsSection`,
+// 2 `VisitBookingsSection`, 1 `DeletionSection`) sous le test « un premier chiffre refusé reste SEUL » — un test qui finit sur des
+// événements synchrones juste après `findByLabelText`. Les trois sections ne démarrent leurs lectures qu'au MONTAGE de la page,
+// APRÈS la session hydratée : leurs `setState` peuvent tomber dans l'écart entre la fin du test et le démarrage du `afterEach`
+// ci-dessus (INFÉRENCE, non démontrée). On attend donc AUSSI avant le corps du test : le titre de la section de suppression est
+// là (sans lui, « les textes de chargement ont disparu » serait vrai AVANT que la page n'existe), puis les trois textes de
+// chargement ont disparu. Pas d'`act` vide, pas de délai, pas de plafond ; `afterEach` conservé. Sans utilisateur (garde de
+// session, la page ne s'affiche jamais) il n'y a rien à attendre : le test appelle `monterVue`.
+async function pageStabilisee() {
+  await screen.findByRole("heading", { name: messages.fr.account.ui.deletion.title });
+  await chargementsTermines();
+}
+
+// Le montage seul, SYNCHRONE : le test « anonyme » l'appelle directement — rendre la main avant sa première attente laisserait
+// le `bootstrap` de `AuthProvider` répondre hors `act` (mesuré : un avertissement `AuthProvider` dès la première passe).
+function monterVue(client: AccountClient, user: AuthUserDTO | null) {
   const auth = makeAuth(user);
   return {
     auth,
@@ -99,9 +115,15 @@ function renderView(client: AccountClient, user: AuthUserDTO | null = USER) {
   };
 }
 
+async function renderView(client: AccountClient, user: AuthUserDTO = USER) {
+  const rendu = monterVue(client, user);
+  await pageStabilisee();
+  return rendu;
+}
+
 describe("garde de session — première page protégée du site client", () => {
   it("anonyme : pas de formulaire, un lien de connexion", async () => {
-    renderView(makeClient(), null);
+    monterVue(makeClient(), null);
     expect(await screen.findByText(/Connectez-vous pour accéder/)).toBeInTheDocument();
     expect(screen.queryByLabelText("Prénom")).not.toBeInTheDocument();
   });
@@ -109,7 +131,7 @@ describe("garde de session — première page protégée du site client", () => 
 
 describe("profil CLIENT — porté par User, pas par un ProProfile", () => {
   it("affiche prénom/nom/téléphone, et AUCUN champ d'établissement", async () => {
-    renderView(makeClient());
+    await renderView(makeClient());
     expect(await screen.findByLabelText("Prénom")).toHaveValue("Aya");
     expect(screen.getByLabelText("Nom")).toHaveValue("Boudiaf");
     expect(screen.getByLabelText("Téléphone (facultatif)")).toBeInTheDocument();
@@ -121,7 +143,7 @@ describe("profil CLIENT — porté par User, pas par un ProProfile", () => {
 
   it("téléphone vidé ⇒ null EXPLICITE (il est facultatif à l'inscription client)", async () => {
     const client = makeClient();
-    renderView(client, { ...USER, phone: "+213770000001" });
+    await renderView(client, { ...USER, phone: "+213770000001" });
 
     fireEvent.change(await screen.findByLabelText("Téléphone (facultatif)"), { target: { value: "" } });
     fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
@@ -134,14 +156,14 @@ describe("profil CLIENT — porté par User, pas par un ProProfile", () => {
 
 describe("mot de passe — le compte Google-only est ici le cas COURANT (D42)", () => {
   it("hasPassword=false : « Définir », deux champs, aucun « Mot de passe actuel »", async () => {
-    renderView(makeClient(), { ...USER, hasPassword: false, hasGoogle: true });
+    await renderView(makeClient(), { ...USER, hasPassword: false, hasGoogle: true });
     expect(await screen.findByRole("heading", { name: "Définir un mot de passe" })).toBeInTheDocument();
     expect(screen.queryByLabelText("Mot de passe actuel")).not.toBeInTheDocument();
   });
 
   it("mode « définir » : currentPassword absent du corps, session rechargée via /me", async () => {
     const client = makeClient();
-    const { auth } = renderView(client, { ...USER, hasPassword: false, hasGoogle: true });
+    const { auth } = await renderView(client, { ...USER, hasPassword: false, hasGoogle: true });
 
     fireEvent.change(await screen.findByLabelText("Nouveau mot de passe"), { target: { value: "Motdepasse1" } });
     fireEvent.change(screen.getByLabelText("Confirmer le mot de passe"), { target: { value: "Motdepasse1" } });
@@ -156,7 +178,7 @@ describe("mot de passe — le compte Google-only est ici le cas COURANT (D42)", 
 
 describe("suppression — pas de promesse d'archivage côté client", () => {
   it("les conséquences sont affichées, mais RIEN sur des salles conservées", async () => {
-    renderView(makeClient());
+    await renderView(makeClient());
     expect(await screen.findByRole("button", { name: "Demander la suppression" })).toBeInTheDocument();
     // Un client n'a pas de salle : lui promettre qu'elles sont conservées
     // serait incompréhensible.
@@ -170,7 +192,7 @@ describe("profil CLIENT — le téléphone (facultatif) est le champ partagé : 
   const FR_PHONE = messages.fr.common.phone;
 
   it("un numéro enregistré s'affiche en chiffres NATIONAUX, l'indicatif et le drapeau devant", async () => {
-    renderView(makeClient(), { ...USER, phone: "+213770000001" });
+    await renderView(makeClient(), { ...USER, phone: "+213770000001" });
     const champ = (await screen.findByLabelText("Téléphone (facultatif)")) as HTMLInputElement;
     expect(champ.value).toBe("770000001");
     expect(screen.getByRole("img", { name: `${FR_PHONE.country[DEFAULT_PHONE_COUNTRY]}, ${PAYS.dialCode}` })).toBeInTheDocument();
@@ -178,7 +200,7 @@ describe("profil CLIENT — le téléphone (facultatif) est le champ partagé : 
 
   it("⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : l'indicatif puis les chiffres saisis", async () => {
     const client = makeClient();
-    renderView(client);
+    await renderView(client);
     fireEvent.change(await screen.findByLabelText("Téléphone (facultatif)"), { target: { value: "0770 00 00 01" } });
     fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
     await waitFor(() =>
@@ -187,7 +209,7 @@ describe("profil CLIENT — le téléphone (facultatif) est le champ partagé : 
   });
 
   it("⚠ un premier chiffre refusé reste SEUL avec son message — un fixe ne se tape pas", async () => {
-    renderView(makeClient());
+    await renderView(makeClient());
     const champ = (await screen.findByLabelText("Téléphone (facultatif)")) as HTMLInputElement;
     for (const caractere of "0212") fireEvent.change(champ, { target: { value: champ.value + caractere } });
     expect(champ.value).toBe("0");
@@ -196,7 +218,7 @@ describe("profil CLIENT — le téléphone (facultatif) est le champ partagé : 
 
   it("un numéro INCOMPLET est refusé par le schéma partagé : aucun appel", async () => {
     const client = makeClient();
-    renderView(client);
+    await renderView(client);
     const champ = (await screen.findByLabelText("Téléphone (facultatif)")) as HTMLInputElement;
     for (const caractere of PAYS.leadingDigits.charAt(0) + "12") fireEvent.change(champ, { target: { value: champ.value + caractere } });
     fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));

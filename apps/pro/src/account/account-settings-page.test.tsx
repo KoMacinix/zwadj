@@ -163,35 +163,50 @@ function makeAuth(user: AuthUserDTO): AuthClient & { authedRequest: ReturnType<t
   } as unknown as AuthClient & { authedRequest: ReturnType<typeof vi.fn> };
 }
 
-function renderPage(client: AccountClient, user: AuthUserDTO = PRO_USER) {
+// ⛔ D380 (rang 82) — LA PAGE S'ATTEND JUSQU'À CE QUE SA SECTION DE SUPPRESSION AIT FINI DE CHARGER, AVANT QUE LE TEST NE COMMENCE.
+// `DeletionSection` ne démarre sa lecture (`getDeletionRequest`) qu'au MONTAGE de la page, c'est-à-dire APRÈS la session hydratée
+// par la garde : un test qui finissait sur la première chose affichée (un champ, un titre) laissait ses `setState` tomber APRÈS
+// sa dernière ligne — dans le crochet de la garde console, qui y lisait un « not wrapped in act(...) ». MESURÉ (docs/preuves/D380/
+// mesure-avant/) : 4 passes rouges sur 100 du fichier seul, toujours `DeletionSection`, toujours un test qui ne l'attendait pas.
+// ⚠ ON ATTEND L'ÉVÉNEMENT, PAS UN DÉLAI, EN DEUX TEMPS : (1) le titre de la section est là — sans lui, « le texte de chargement a
+// disparu » serait vrai AVANT que la page n'existe (un faux vert) ; (2) le texte de chargement a disparu. Les deux textes viennent
+// du CATALOGUE, jamais recopiés (D209-6). L'attente est placée au DÉBUT du test (dans l'aide de rendu), pas dans un `afterEach` :
+// un `afterEach` commence trop tard, la mise à jour peut tomber dans l'écart entre la fin du test et son démarrage (ce que D378
+// n'avait pas vu côté client : 1 passe sur 200). `waitFor` suspend l'environnement `act` le temps de l'attente : rien ne tombe
+// « hors act ». Pas d'`act` vide, pas de délai allongé, pas de plafond relevé, la garde console n'est pas touchée.
+async function pageStabilisee() {
+  await screen.findByRole("heading", { name: messages.fr.account.ui.deletion.title });
+  await waitFor(() => expect(screen.queryByText(messages.fr.common.loading)).toBeNull());
+}
+
+async function renderPage(client: AccountClient, user: AuthUserDTO = PRO_USER) {
   const auth = makeAuth(user);
-  return {
-    auth,
-    ...render(
-      <MemoryRouter initialEntries={["/compte"]}>
-        <AppProviders client={auth}>
-          {/* Monte la page comme en production : sous la garde, donc JAMAIS
-              avant que la session soit hydratee. Le formulaire profil
-              initialise son etat au montage (useState), il exige donc un
-              `user` deja present. */}
-          <RequireProSession>
-            <AccountSettingsPage client={client} />
-          </RequireProSession>
-        </AppProviders>
-      </MemoryRouter>
-    )
-  };
+  const rendu = render(
+    <MemoryRouter initialEntries={["/compte"]}>
+      <AppProviders client={auth}>
+        {/* Monte la page comme en production : sous la garde, donc JAMAIS
+            avant que la session soit hydratee. Le formulaire profil
+            initialise son etat au montage (useState), il exige donc un
+            `user` deja present. */}
+        <RequireProSession>
+          <AccountSettingsPage client={client} />
+        </RequireProSession>
+      </AppProviders>
+    </MemoryRouter>
+  );
+  await pageStabilisee();
+  return { auth, ...rendu };
 }
 
 describe("écran mot de passe — D42, deux modes", () => {
   it("hasPassword=true : trois champs, dont « Mot de passe actuel »", async () => {
-    renderPage(makeClient(), PRO_USER);
+    await renderPage(makeClient(), PRO_USER);
     expect(await screen.findByLabelText("Mot de passe actuel")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Modifier le mot de passe" })).toBeInTheDocument();
   });
 
   it("hasPassword=false : AUCUN champ « actuel » — le demander serait un cul-de-sac", async () => {
-    renderPage(makeClient(), { ...PRO_USER, hasPassword: false, hasGoogle: true });
+    await renderPage(makeClient(), { ...PRO_USER, hasPassword: false, hasGoogle: true });
     expect(await screen.findByRole("heading", { name: "Définir un mot de passe" })).toBeInTheDocument();
     expect(screen.queryByLabelText("Mot de passe actuel")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Nouveau mot de passe")).toBeInTheDocument();
@@ -200,7 +215,7 @@ describe("écran mot de passe — D42, deux modes", () => {
 
   it("mode « définir » : currentPassword n'est PAS envoyé, et la session est rechargée", async () => {
     const client = makeClient();
-    const { auth } = renderPage(client, { ...PRO_USER, hasPassword: false, hasGoogle: true });
+    const { auth } = await renderPage(client, { ...PRO_USER, hasPassword: false, hasGoogle: true });
 
     fireEvent.change(await screen.findByLabelText("Nouveau mot de passe"), { target: { value: "Motdepasse1" } });
     fireEvent.change(screen.getByLabelText("Confirmer le mot de passe"), { target: { value: "Motdepasse1" } });
@@ -216,7 +231,7 @@ describe("écran mot de passe — D42, deux modes", () => {
 
   it("confirmation différente : erreur locale, AUCUN appel API", async () => {
     const client = makeClient();
-    renderPage(client, PRO_USER);
+    await renderPage(client, PRO_USER);
 
     fireEvent.change(await screen.findByLabelText("Mot de passe actuel"), { target: { value: "Motdepasse1" } });
     fireEvent.change(screen.getByLabelText("Nouveau mot de passe"), { target: { value: "Motdepasse1" } });
@@ -239,7 +254,7 @@ describe("écran suppression — trois états (D37/D41)", () => {
   };
 
   it("aucune demande : conséquences + promesse d'archivage AVANT le bouton", async () => {
-    renderPage(makeClient());
+    await renderPage(makeClient());
     expect(await screen.findByRole("button", { name: "Demander la suppression" })).toBeInTheDocument();
     // Formulation verrouillée : on promet la récupération des SALLES.
     expect(screen.getByText(/conservées en archive/)).toBeInTheDocument();
@@ -248,14 +263,14 @@ describe("écran suppression — trois états (D37/D41)", () => {
   });
 
   it("demande en cours : « validée par Zwadj », jamais « compte supprimé », + bouton d'annulation", async () => {
-    renderPage(makeClient({ getDeletionRequest: vi.fn().mockResolvedValue(PENDING) }));
+    await renderPage(makeClient({ getDeletionRequest: vi.fn().mockResolvedValue(PENDING) }));
     expect(await screen.findByText(/validée par Zwadj/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Annuler ma demande" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Demander la suppression" })).not.toBeInTheDocument();
   });
 
   it("demande refusée : le motif de l'admin est affiché, et on peut re-demander", async () => {
-    renderPage(
+    await renderPage(
       makeClient({
         getDeletionRequest: vi
           .fn()
@@ -267,7 +282,7 @@ describe("écran suppression — trois états (D37/D41)", () => {
   });
 
   it("échec de LECTURE : pas de formulaire de demande (sinon on taperait dans l'index unique)", async () => {
-    renderPage(makeClient({ getDeletionRequest: vi.fn().mockRejectedValue(new Error("boom")) }));
+    await renderPage(makeClient({ getDeletionRequest: vi.fn().mockRejectedValue(new Error("boom")) }));
     expect(await screen.findByText(/Impossible de vérifier l'état/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Demander la suppression" })).not.toBeInTheDocument();
   });
@@ -276,7 +291,7 @@ describe("écran suppression — trois états (D37/D41)", () => {
 describe("écran e-mail", () => {
   it("après envoi : annonce que l'ANCIENNE adresse reste active", async () => {
     const client = makeClient();
-    renderPage(client);
+    await renderPage(client);
 
     fireEvent.change(await screen.findByLabelText("Nouvelle adresse email"), {
       target: { value: "neuf@example.dz" }
@@ -292,7 +307,7 @@ describe("écran e-mail", () => {
 describe("écran profil", () => {
   it("second téléphone vidé ⇒ null EXPLICITE (effacement D38), pas une chaîne vide", async () => {
     const client = makeClient();
-    renderPage(client, {
+    await renderPage(client, {
       ...PRO_USER,
       proProfile: { businessName: "Salle El Ryad", phone: "+213551234567", phone2: "+213770000001", notifyByEmail: true, notifyBySms: false }
     });
@@ -317,27 +332,27 @@ describe("Canaux de notification — D60", () => {
   };
 
   it("les deux cases reflètent l'état du compte", async () => {
-    renderPage(makeClient(), bothOn);
+    await renderPage(makeClient(), bothOn);
     expect(await screen.findByLabelText("Par e-mail")).toBeChecked();
     expect(screen.getByLabelText("Par WhatsApp")).toBeChecked();
   });
 
   it("décocher LES DEUX annonce le refus AVANT d'envoyer", async () => {
-    renderPage(makeClient());
+    await renderPage(makeClient());
     // Le SMS est déjà décoché sur PRO_USER : couper l'e-mail coupe tout.
     fireEvent.click(await screen.findByLabelText("Par e-mail"));
     expect(screen.getByText(/^Gardez au moins un canal/)).toBeInTheDocument();
   });
 
   it("garder UN seul canal reste permis", async () => {
-    renderPage(makeClient(), bothOn);
+    await renderPage(makeClient(), bothOn);
     fireEvent.click(await screen.findByLabelText("Par e-mail"));
     expect(screen.queryByText(/^Gardez au moins un canal/)).toBeNull();
   });
 
   it("les canaux partent avec le profil, jamais dans un appel séparé", async () => {
     const client = makeClient();
-    renderPage(client, bothOn);
+    await renderPage(client, bothOn);
     fireEvent.click(await screen.findByLabelText("Par WhatsApp"));
     fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
     await waitFor(() =>
@@ -356,7 +371,7 @@ describe("écran profil — les deux numéros du pro (D38) sont le champ de tél
   const mauvaisPremier = [..."0123456789"].find((c) => !PAYS.leadingDigits.includes(c)) as string;
 
   it("les numéros enregistrés s'affichent en chiffres NATIONAUX, l'indicatif et le drapeau devant — chaque champ a les siens", async () => {
-    renderPage(makeClient(), {
+    await renderPage(makeClient(), {
       ...PRO_USER,
       proProfile: { businessName: "Salle El Ryad", phone: "+213551234567", phone2: "+213770000001", notifyByEmail: true, notifyBySms: false }
     });
@@ -368,7 +383,7 @@ describe("écran profil — les deux numéros du pro (D38) sont le champ de tél
   });
 
   it("⚠ des lettres, un dixième chiffre, un premier chiffre refusé : rien de tout cela n'entre dans l'un ni l'autre champ", async () => {
-    renderPage(makeClient(), { ...PRO_USER, proProfile: { businessName: "Salle El Ryad", phone: "+213551234567", phone2: null, notifyByEmail: true, notifyBySms: false } });
+    await renderPage(makeClient(), { ...PRO_USER, proProfile: { businessName: "Salle El Ryad", phone: "+213551234567", phone2: null, notifyByEmail: true, notifyBySms: false } });
     const second = (await screen.findByLabelText("Second téléphone (facultatif)")) as HTMLInputElement;
     for (const caractere of `${PAYS.leadingDigits.charAt(0)}ab12345678901`) fireEvent.change(second, { target: { value: second.value + caractere } });
     expect(second.value).toMatch(new RegExp(`^\\d{${PAYS.nationalLength}}$`));
@@ -380,7 +395,7 @@ describe("écran profil — les deux numéros du pro (D38) sont le champ de tél
 
   it("⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : l'indicatif puis les chiffres saisis, pour les deux numéros", async () => {
     const client = makeClient();
-    renderPage(client);
+    await renderPage(client);
     const second = (await screen.findByLabelText("Second téléphone (facultatif)")) as HTMLInputElement;
     fireEvent.change(second, { target: { value: "0770 00 00 01" } });
     fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
@@ -397,7 +412,7 @@ describe("écran profil — les deux numéros du pro (D38) sont le champ de tél
 
   it("⚠ un numéro INCOMPLET est refusé AVANT l'envoi, par le schéma partagé : aucun appel", async () => {
     const client = makeClient();
-    renderPage(client);
+    await renderPage(client);
     const premier = (await screen.findByLabelText("Téléphone")) as HTMLInputElement;
     fireEvent.change(premier, { target: { value: "" } });
     for (const caractere of PAYS.leadingDigits.charAt(0) + "123") fireEvent.change(premier, { target: { value: premier.value + caractere } });
