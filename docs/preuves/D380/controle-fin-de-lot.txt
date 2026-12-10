@@ -1,0 +1,52 @@
+D380 - controle de fin de lot · 10/12/2026 18:03:30 · HEAD d798a5cafde2c066de391c7dbeae36c7bdf9549b
+== les commits du lot (--first-parent) : 21
+  4f0ef71 docs(rang-82): D380 - table d'ouverture, seule
+  ddc9d39 docs(rang-82): D380 - la consigne du relecteur, verbatim, en piece
+  8547087 docs(rang-82): D380 - lecture adverse d'ouverture, avant toute mesure et toute ecriture d'autorite
+  aae21bc docs(rang-82): D380 - table d'ouverture, extension 1 (le releve R-1), seule
+  14bc75a docs(rang-82): D380 - le releve R-1 (lecture des sources, rien de mesure)
+  c3a5fc0 docs(rang-82): D380 - table d'ouverture, extension 2 (outils, mesures, neutralisation, audits, portes), seule
+  d6aac2c docs(rang-82): D380 - regle de la mesure et regle des portes, avant toute passe
+  0e34ef2 docs(rang-82): D380 - l'instrument de la mesure d'avant (compteur calibre sur deux bras, pilote)
+  872df01 docs(rang-82): D380 - la mesure d'avant (P 4/100, C 1/200), son audit de secrets (a) et son tri
+  8c348f6 docs(rang-82): D380 - table d'ouverture, extensions 3 (empreintes d'avant) et 4 (R-4 declenchee : le fichier client), seules
+  a62186d docs(rang-82): D380 - les empreintes des fichiers de test a l'etat d'avant (rouges avant le code)
+  4b1b183 test(rang-82): D380 - la page de compte s'attend jusqu'a la fin du chargement de sa section de suppression AVANT le test (Pro et client), sa
+  5d0badb docs(rang-82): D380 - table d'ouverture, extension 5 (le temoin a serveur lent), seule
+  bafff90 docs(rang-82): D380 - la mesure d'apres (P 0/100, C 0/200), les mutations, le temoin lent, l'audit (b) et son tri
+  66e21a8 docs(rang-82): D380 - table d'ouverture, extension 6 (la campagne r32), seule
+  9bf3d2c docs(rang-82): D380 - les six portes (0, deux passes e2e), la campagne r32 (65/65), l'audit (c) et son tri
+  fb1158b docs(rang-82): D380 - l'arbitrage de Ko (adoption de la consigne du relecteur), premiere ecriture d'autorite, seule
+  b6d09ae docs(rang-82): D380 - les ecritures de cloture (section D380, bloc d'etat, ordre des rangs, registre, table recopiee, annotations AGENTS et 
+  b7cc3f4 docs(rang-82): D380 - l'audit (d) et son tri, le script du controle de fin de lot
+  f295abf docs(rang-82): D380 - table d'ouverture, extension 7 (ECART : declaree apres le fichier qu'elle couvre, le chemin etait abrege), seule
+  d798a5c docs(rang-82): D380 - la table recopiee a jour (extension 7), l'ecart declare, le script du controle corrige (d380a)
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de 4f0ef71 : docs/preuves/D380/table-ouverture.md (attendu docs/preuves/D380/table-ouverture.md)
+== 2. tout fichier du diff est declare par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non declares sur 48 examines : 0 (attendu 0)
+== 3. le perimetre hors docs : deux fichiers de code de test, rien d'autre
+  ✓ fichiers hors docs et hors autorites : apps/client/src/components/account/account-settings-view.test.tsx apps/pro/src/account/account-settings-page.test.tsx (attendu apps/client/src/components/account/account-settings-view.test.tsx apps/pro/src/account/account-settings-page.test.tsx)
+  ✓ aucun fichier de production, de harnais, de paquet ni de migration : 0 (attendu 0)
+== 4. l'ordre
+  ✓ lecture adverse (8547087) avant le premier .md d'autorite (fb1158b) : oui (attendu oui)
+  ✓ consigne versee (ddc9d39) avant le premier .md d'autorite : oui (attendu oui)
+  ✓ regle de la mesure (d6aac2c) avant la premiere passe (872df01) : oui (attendu oui)
+  ✓ regle des portes (d6aac2c) avant les portes (9bf3d2c) : oui (attendu oui)
+  ✓ la mesure d'avant (conclusion 872df01) commitee AVANT le test modifie (4b1b183) : oui (attendu oui)
+  ✓ D334 item 5 : les rouges joues (a62186d) AVANT le premier commit de code (4b1b183) : oui (attendu oui)
+  ✓ les deux fichiers de test entrent dans le MEME commit de code (4b1b183) : oui (attendu oui)
+  ✓ le commit de code ne contient que ces deux fichiers : apps/client/src/components/account/account-settings-view.test.tsx apps/pro/src/account/account-settings-page.test.tsx (attendu apps/client/src/components/account/account-settings-view.test.tsx apps/pro/src/account/account-settings-page.test.tsx)
+  ✓ le code (4b1b183) avant les pieces d'apres (bafff90) : oui (attendu oui)
+  ✓ la premiere ecriture d'autorite est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 82 : 1 (attendu 1)
+  ✓ calibration, bras negatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ l'audit (a) (872df01) commite avec ou avant les pieces de la mesure d'avant : oui (attendu oui)
+== 5. les extensions de la table : chacune SEULE (attendu : toutes ; les ecarts sont ECRITS au rapport, pas masques)
+  ✓ extensions (commits qui touchent la table apres le premier) SEULES : 6 (attendu 6)
+== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale
+  ✓ table recopiee (lignes 103 contre 103) : identique (attendu identique)
+== 7. bilan : 0 condition(s) manquee(s)
+== 8. l'arbre
+  ✓ lignes de git status --short : 0 (attendu 0)
+  ✓ stash : 0 (attendu 0)
