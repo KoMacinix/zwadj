@@ -5,7 +5,7 @@
 //  - la garde de session, première page protégée du site client ;
 //  - le cas Google-only, qui est ICI l'état par défaut d'une part réelle des
 //    comptes (tout compte créé via « Continuer avec Google »).
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { messages } from "@zwadj/i18n";
@@ -58,6 +58,32 @@ function makeClient(overrides: Partial<AccountClient> = {}): AccountClient {
     ...overrides
   };
 }
+
+// ⛔ D378 (rang 80) — LES TROIS CHARGEMENTS DE LA PAGE S'ATTENDENT, ILS NE SE DEVINENT PAS.
+// La vue monte TROIS composants qui chargent en arrière-plan : « Mes réservations » (`BookingsSection`),
+// « Mes rendez-vous » (`VisitBookingsSection`) et la suppression (`DeletionSection`). Aucun test de ce
+// fichier ne les attendait : un test qui finissait sur une assertion synchrone laissait leurs `setState`
+// tomber APRÈS sa dernière ligne — dans le crochet de la garde console, qui y lisait un « not wrapped
+// in act(...) » (mesuré : 1 passe sur 20 sous charge, 0 sur 18 au repos ; D377 l'avait vu rougir).
+// ⚠ On attend l'ÉVÉNEMENT (les trois textes « chargement » ont disparu), pas un délai. Les textes viennent du
+// CATALOGUE, jamais recopiés (D209-6). Ce crochet est enregistré APRÈS le nettoyage de RTL : vitest rejoue les
+// `afterEach` en ordre inverse, il passe donc AVANT le démontage — ce que la mesure de `docs/preuves/D378/`
+// vérifie par un double de serveur LENT (sans lui, les mêmes tests émettent leurs avertissements à coup sûr).
+const TEXTES_DE_CHARGEMENT = [
+  messages.fr.account.ui.bookings.loading,
+  messages.fr.account.ui.visits.loading,
+  messages.fr.common.loading
+];
+
+async function chargementsTermines() {
+  await waitFor(() => {
+    for (const texte of TEXTES_DE_CHARGEMENT) expect(screen.queryByText(texte)).toBeNull();
+  });
+}
+
+afterEach(async () => {
+  await chargementsTermines();
+});
 
 function renderView(client: AccountClient, user: AuthUserDTO | null = USER) {
   const auth = makeAuth(user);
