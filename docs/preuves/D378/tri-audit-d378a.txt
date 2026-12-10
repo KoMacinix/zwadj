@@ -1,0 +1,4 @@
+Tri de l'audit (a) de D378 (sortie scellee : audit-secrets-d378a.txt, 8 659 fichiers audites). Alertes sur les pieces de CE lot : 3, toutes lues au contexte (lignes 32687-32691 de la sortie).
+(1) lecture-adverse.md:10 et lecture-attentes.md:10 : le NOM d'un test (« hasPassword=false… ») cite dans ma prose ; motif mot-de-passe = « password=<valeur> » vu dans « hasPassword=false ». Un titre de test, pas une valeur.
+(2) mesures/avant/S4-S1-01.txt:60 : la ligne verte de vitest du MEME titre de test (« ✓ mot de passe — … > hasPassword=false : « Définir »… »). Un titre, pas une valeur.
+Verdict : 0 valeur reelle. Les alertes des autres rangs sont celles de la sortie scellee precedente (non nouvelles pour ce lot).

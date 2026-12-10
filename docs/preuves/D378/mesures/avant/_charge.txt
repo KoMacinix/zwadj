@@ -1,0 +1,2 @@
+boucles demarrees : 0 sur 12
+boucles restantes apres arret : 0

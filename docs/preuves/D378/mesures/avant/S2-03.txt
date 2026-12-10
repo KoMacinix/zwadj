@@ -1,0 +1,94 @@
+
+> @zwadj/client@0.0.0 test C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\apps\client
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/client
+
+ ✓ src/lib/contact-channel-guard.test.ts (7 tests) 1661ms
+   ✓ ML-6 — aucun geste d'appel ni de SMS n'existe : rien ne suppose un numéro > ⚠ AUCUNE source de l'application Client, de l'application Pro ni de `@zwadj/ui` n'écrit un lien d'appel, de SMS ou de conversation (et la garde a PARCOURU de vrais fichiers)  1461ms
+ ✓ src/lib/phone-literal-guard.test.ts (4 tests) 1910ms
+   ✓ L'indicatif d'un pays n'est écrit que dans le modèle de pays — jamais dans un composant > ⚠ AUCUNE source de l'application Client, de l'application Pro ni de `@zwadj/ui` n'écrit un indicatif en dur (et la garde a PARCOURU de vrais fichiers)  1834ms
+ ✓ src/components/filter-wizard.test.tsx (34 tests) 1345ms
+ ✓ src/components/venue/availability-calendar.test.tsx (11 tests) 1455ms
+ ✓ src/components/venue/booking-request-panel-demande.test.tsx (7 tests) 1756ms
+   ✓ FC-4 — le JOUR seulement demandé se choisit, et son nom le dit > le 16 (un créneau demandé, un fermé) : choisissable, nommé « demandes en attente »  386ms
+   ✓ FC-4 — le CRÉNEAU demandé se choisit (il suit le jour), avec un avis > le choisir fait paraître l'AVIS : d'autres demandes sont en attente  370ms
+ ✓ src/components/venue/booking-request-panel-langue.test.tsx (8 tests) 1994ms
+   ✓ FC-3 — en arabe, les noms viennent des champs ARABES > le créneau : « سهرة », jamais « Soirée »  479ms
+ ✓ src/app/[locale]/page.test.tsx (29 tests) 2117ms
+ ✓ src/lib/leaflet-import-guard.test.ts (4 tests) 3561ms
+   ✓ La bibliothèque de carte ne s'importe qu'à un endroit, chargé à la demande > ⛔ UN SEUL fichier importe Leaflet, et il existe (la garde a PARCOURU de vrais fichiers)  1108ms
+   ✓ La bibliothèque de carte ne s'importe qu'à un endroit, chargé à la demande > ⛔ le canevas n'est chargé que par `import()`, et seulement depuis le cadre ; ailleurs, au plus ses TYPES  2429ms
+ ✓ src/components/search/search-view.test.tsx (58 tests) 3709ms
+ ✓ src/components/venue/venue-detail-view.test.tsx (32 tests) 3759ms
+   ✓ Détail salle — contenu > nom, commune, accroche, prix formaté et capacité  379ms
+ ✓ src/components/map/venue-points-map.test.tsx (16 tests) 767ms
+ ✓ src/components/account/account-settings-view.test.tsx (10 tests) 966ms
+ ✓ src/components/venue/booking-request-panel-montants.test.tsx (5 tests) 1092ms
+   ✓ FC-6 — page ARABE : les montants du serveur, en ar-DZ > le prix du créneau  432ms
+ ✓ src/components/auth/google-signin.test.tsx (7 tests) 689ms
+ ✓ src/components/auth/register-form.test.tsx (5 tests) 837ms
+ ✓ src/lib/intl-locale-guard.test.ts (4 tests) 2334ms
+   ✓ FC-6 — la langue de la page passe à chaque formateur de date et de nombre > aucun formateur de date ou de nombre ne choisit sa langue — ni son fuseau — tout seul  2306ms
+ ✓ src/components/venue/visit-booking-panel.test.tsx (5 tests) 567ms
+ ✓ src/components/venue/booking-date-picker.test.tsx (11 tests) 681ms
+   ✓ Calendrier du panneau — les noms dans la LANGUE DE LA PAGE (rang 30, D322, N-a à N-d) > fr : le mois, les sept en-têtes et le nom d'un jour sortent dans la langue de la page  312ms
+ ✓ src/components/auth/login-form.test.tsx (4 tests) 485ms
+ ✓ src/components/account/visit-bookings-section.test.tsx (6 tests) 321ms
+ ✓ src/components/map/venue-map-loader.test.tsx (5 tests) 421ms
+ ✓ src/components/account/bookings-section.test.tsx (6 tests) 413ms
+ ✓ src/components/lost-word-cloud.test.tsx (16 tests) 362ms
+ ✓ src/components/site-nav.test.tsx (8 tests) 328ms
+ ✓ src/components/map/near-viewport-map.test.tsx (10 tests) 503ms
+ ✓ src/app/[locale]/not-found.test.tsx (14 tests) 320ms
+ ✓ src/components/ui-phone-field.test.tsx (4 tests) 364ms
+ ✓ src/components/venue/booking-request-panel.test.tsx (32 tests) 10665ms
+   ✓ Demande de réservation — les dates > une date PRISE reste affichée, désactivée : ça aide à en choisir une autre  377ms
+   ✓ Demande de réservation — un calendrier, pas une liste (rang 29, D321) > C-c : la navigation parcourt la fenêtre de six mois, et n'en sort pas  437ms
+   ✓ Demande de réservation — un calendrier, pas une liste (rang 29, D321) > C-d : le jour REGARDÉ est celui qu'on envoie, au créneau cliqué — et un créneau pris de ce jour reste affiché, inactif  715ms
+   ✓ Demande de réservation — D135 : l'e-mail est facultatif quand il y a un numéro (L36-1 : l'un OU l'autre) > ⚠ sans e-mail, la demande PART et la clé est ABSENTE du corps  548ms
+   ✓ Demande de réservation — D135 : l'e-mail est facultatif quand il y a un numéro (L36-1 : l'un OU l'autre) > avec un e-mail, il est transmis tel quel  482ms
+   ✓ Prestations — E2d > PER_GUEST : le total suit le nombre d'INVITÉS, pas une quantité saisie  306ms
+   ✓ Prestations — E2d > l'ACOMPTE suit le total prestations comprises  322ms
+   ✓ Prestations — E2d > décocher retire la prestation du total  380ms
+   ✓ Demande de réservation — le téléphone est le champ partagé (rang 32) > l'indicatif et le drapeau sont devant ; le gabarit d'exemple n'est pas un numéro  383ms
+   ✓ Demande de réservation — le téléphone est le champ partagé (rang 32) > ⚠ LE FORMAT ENVOYÉ N'A PAS CHANGÉ : un numéro collé à la locale part en forme canonique  488ms
+   ✓ Demande de réservation — le téléphone est le champ partagé (rang 32) > ⚠ un numéro INCOMPLET laisse « Envoyer » inerte — « non vide » ne suffit plus  705ms
+   ✓ Demande de réservation — le téléphone est le champ partagé (rang 32) > ⚠ un fixe ne se tape pas : le premier chiffre refusé reste seul, avec son message  527ms
+   ✓ ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1) > ML-2 — l'e-mail SEUL suffit : « Envoyer » s'active, et le corps NE PORTE PAS `contactPhone` (clé absente, ni "" ni null)  513ms
+   ✓ ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1) > ML-1 — NI numéro NI e-mail : « Envoyer » reste inerte, et un texte VISIBLE dit « l'un des deux »  413ms
+   ✓ ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1) > ML-19 (D32) — ni l'un ni l'autre ne porte `required` ni astérisque, et les DEUX champs sont reliés au texte par `aria-describedby`  399ms
+   ✓ ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1) > ML-8 — un e-mail SAISI et invalide retient, même avec un numéro valide : message d'erreur visible, bouton inerte  582ms
+   ✓ ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1) > ML-8 — un numéro SAISI et incomplet retient, même avec un e-mail valide  619ms
+   ✓ ⛔ Demande de réservation — un numéro OU une adresse e-mail (L36-1) > le numéro seul part toujours (le parcours d'avant), et la clé de l'e-mail est absente  538ms
+ ✓ src/components/venue/venue-location-map.test.tsx (4 tests) 300ms
+ ✓ src/components/locale-switch.test.tsx (3 tests) 169ms
+ ✓ src/components/theme-toggle.test.tsx (6 tests) 241ms
+ ✓ src/lib/calendar.spec.ts (21 tests) 51ms
+ ✓ src/lib/auth/auth-context-mfa.test.tsx (2 tests) 130ms
+ ✓ src/lib/intl-locale.test.ts (7 tests) 41ms
+ ✓ src/lib/semaine-source-unique.test.ts (6 tests) 134ms
+ ✓ src/lib/search-query.test.ts (42 tests) 35ms
+ ✓ src/lib/api.test.ts (32 tests) 38ms
+ ✓ src/app/theme-contrast.test.ts (14 tests) 22ms
+ ✓ src/lib/routes.test.ts (8 tests) 22ms
+ ✓ src/lib/booking-calendar.test.ts (16 tests) 45ms
+ ✓ src/lib/seo.test.ts (11 tests) 16ms
+ ✓ src/lib/availability-windows.test.ts (16 tests) 22ms
+ ✓ src/lib/nom-localise.test.ts (6 tests) 8ms
+stderr | src/test-setup-calibration.test.ts > étalon du plafond de console (`test-setup.ts`) > émet exactement DEUX lignes de console — le compte sous lequel ce fichier est exempté
+étalon du plafond de console (FC-9) — ligne 1 sur 2, émise exprès
+étalon du plafond de console (FC-9) — ligne 2 sur 2, émise exprès
+
+ ✓ src/test-setup-calibration.test.ts (1 test) 5ms
+ ✓ src/components/ui-map-tiles.test.ts (12 tests) 9ms
+ ✓ src/lib/structured-data.test.ts (6 tests) 9ms
+ ✓ src/lib/adresses-guard.test.ts (5 tests) 8ms
+ ✓ src/lib/login-path-guard.test.ts (5 tests) 7ms
+
+ Test Files  48 passed (48)
+      Tests  585 passed (585)
+   Start at  21:13:23
+   Duration  20.41s (transform 4.37s, setup 12.28s, collect 41.35s, tests 46.70s, environment 74.44s, prepare 14.31s)
+

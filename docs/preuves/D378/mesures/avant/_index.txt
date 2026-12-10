@@ -1,0 +1,42 @@
+S1-01 | code 0 | 4 s | avant: 21:12:04 | SECTEUR | RAM libre 7413 Mo | chrome 0 | headless_shell 0 | apres: 21:12:08 | SECTEUR | RAM libre 7375 Mo | chrome 0 | headless_shell 0
+S1-02 | code 0 | 3 s | avant: 21:12:08 | SECTEUR | RAM libre 7376 Mo | chrome 0 | headless_shell 0 | apres: 21:12:11 | SECTEUR | RAM libre 7356 Mo | chrome 0 | headless_shell 0
+S1-03 | code 0 | 3 s | avant: 21:12:12 | SECTEUR | RAM libre 7353 Mo | chrome 0 | headless_shell 0 | apres: 21:12:15 | SECTEUR | RAM libre 7369 Mo | chrome 0 | headless_shell 0
+S1-04 | code 0 | 3 s | avant: 21:12:15 | SECTEUR | RAM libre 7367 Mo | chrome 0 | headless_shell 0 | apres: 21:12:18 | SECTEUR | RAM libre 7417 Mo | chrome 0 | headless_shell 0
+S1-05 | code 0 | 3 s | avant: 21:12:18 | SECTEUR | RAM libre 7418 Mo | chrome 0 | headless_shell 0 | apres: 21:12:21 | SECTEUR | RAM libre 7406 Mo | chrome 0 | headless_shell 0
+S1-06 | code 0 | 3 s | avant: 21:12:22 | SECTEUR | RAM libre 7407 Mo | chrome 0 | headless_shell 0 | apres: 21:12:25 | SECTEUR | RAM libre 7411 Mo | chrome 0 | headless_shell 0
+S1-07 | code 0 | 3 s | avant: 21:12:25 | SECTEUR | RAM libre 7420 Mo | chrome 0 | headless_shell 0 | apres: 21:12:28 | SECTEUR | RAM libre 7444 Mo | chrome 0 | headless_shell 0
+S1-08 | code 0 | 3 s | avant: 21:12:28 | SECTEUR | RAM libre 7427 Mo | chrome 0 | headless_shell 0 | apres: 21:12:31 | SECTEUR | RAM libre 7460 Mo | chrome 0 | headless_shell 0
+S1-09 | code 0 | 4 s | avant: 21:12:31 | SECTEUR | RAM libre 7463 Mo | chrome 0 | headless_shell 0 | apres: 21:12:35 | SECTEUR | RAM libre 7447 Mo | chrome 0 | headless_shell 0
+S1-10 | code 0 | 4 s | avant: 21:12:35 | SECTEUR | RAM libre 7442 Mo | chrome 0 | headless_shell 0 | apres: 21:12:39 | SECTEUR | RAM libre 7441 Mo | chrome 0 | headless_shell 0
+relache
+S2-01 | code 0 | 21 s | avant: 21:12:39 | SECTEUR | RAM libre 7442 Mo | chrome 0 | headless_shell 0 | apres: 21:13:01 | SECTEUR | RAM libre 7304 Mo | chrome 0 | headless_shell 0
+S2-02 | code 0 | 21 s | avant: 21:13:01 | SECTEUR | RAM libre 7302 Mo | chrome 0 | headless_shell 0 | apres: 21:13:22 | SECTEUR | RAM libre 7241 Mo | chrome 0 | headless_shell 0
+S2-03 | code 0 | 21 s | avant: 21:13:22 | SECTEUR | RAM libre 7243 Mo | chrome 0 | headless_shell 0 | apres: 21:13:44 | SECTEUR | RAM libre 7226 Mo | chrome 0 | headless_shell 0
+S2-04 | code 0 | 23 s | avant: 21:13:44 | SECTEUR | RAM libre 7218 Mo | chrome 0 | headless_shell 0 | apres: 21:14:07 | SECTEUR | RAM libre 7383 Mo | chrome 0 | headless_shell 0
+S2-05 | code 0 | 23 s | avant: 21:14:07 | SECTEUR | RAM libre 7390 Mo | chrome 0 | headless_shell 0 | apres: 21:14:30 | SECTEUR | RAM libre 7368 Mo | chrome 0 | headless_shell 0
+relache
+S3-01 | code 0 | 116 s | avant: 21:14:30 | SECTEUR | RAM libre 7378 Mo | chrome 0 | headless_shell 0 | apres: 21:16:26 | SECTEUR | RAM libre 7362 Mo | chrome 0 | headless_shell 0
+S3-02 | code 0 | 117 s | avant: 21:16:26 | SECTEUR | RAM libre 7367 Mo | chrome 0 | headless_shell 0 | apres: 21:18:24 | SECTEUR | RAM libre 7300 Mo | chrome 0 | headless_shell 0
+S3-03 | code 0 | 117 s | avant: 21:18:24 | SECTEUR | RAM libre 7300 Mo | chrome 0 | headless_shell 0 | apres: 21:20:21 | SECTEUR | RAM libre 7171 Mo | chrome 0 | headless_shell 0
+relache
+S4-S1-01 | code 1 | 3 s | avant: 21:21:08 | SECTEUR | RAM libre 6985 Mo | chrome 0 | headless_shell 0 | apres: 21:21:12 | SECTEUR | RAM libre 6952 Mo | chrome 0 | headless_shell 0
+S4-S1-02 | code 0 | 3 s | avant: 21:21:12 | SECTEUR | RAM libre 6953 Mo | chrome 0 | headless_shell 0 | apres: 21:21:15 | SECTEUR | RAM libre 6991 Mo | chrome 0 | headless_shell 0
+S4-S1-03 | code 0 | 3 s | avant: 21:21:15 | SECTEUR | RAM libre 6990 Mo | chrome 0 | headless_shell 0 | apres: 21:21:19 | SECTEUR | RAM libre 6986 Mo | chrome 0 | headless_shell 0
+S4-S1-04 | code 0 | 3 s | avant: 21:21:19 | SECTEUR | RAM libre 6976 Mo | chrome 0 | headless_shell 0 | apres: 21:21:22 | SECTEUR | RAM libre 6933 Mo | chrome 0 | headless_shell 0
+S4-S1-05 | code 0 | 3 s | avant: 21:21:22 | SECTEUR | RAM libre 6933 Mo | chrome 0 | headless_shell 0 | apres: 21:21:26 | SECTEUR | RAM libre 6953 Mo | chrome 0 | headless_shell 0
+S4-S1-06 | code 0 | 3 s | avant: 21:21:26 | SECTEUR | RAM libre 6947 Mo | chrome 0 | headless_shell 0 | apres: 21:21:29 | SECTEUR | RAM libre 6932 Mo | chrome 0 | headless_shell 0
+S4-S1-07 | code 0 | 3 s | avant: 21:21:29 | SECTEUR | RAM libre 6933 Mo | chrome 0 | headless_shell 0 | apres: 21:21:33 | SECTEUR | RAM libre 7017 Mo | chrome 0 | headless_shell 0
+S4-S1-08 | code 0 | 3 s | avant: 21:21:33 | SECTEUR | RAM libre 7023 Mo | chrome 0 | headless_shell 0 | apres: 21:21:36 | SECTEUR | RAM libre 7001 Mo | chrome 0 | headless_shell 0
+S4-S1-09 | code 0 | 3 s | avant: 21:21:36 | SECTEUR | RAM libre 7005 Mo | chrome 0 | headless_shell 0 | apres: 21:21:39 | SECTEUR | RAM libre 7000 Mo | chrome 0 | headless_shell 0
+S4-S1-10 | code 0 | 3 s | avant: 21:21:39 | SECTEUR | RAM libre 6998 Mo | chrome 0 | headless_shell 0 | apres: 21:21:43 | SECTEUR | RAM libre 7046 Mo | chrome 0 | headless_shell 0
+S4-S1-11 | code 0 | 3 s | avant: 21:21:43 | SECTEUR | RAM libre 7052 Mo | chrome 0 | headless_shell 0 | apres: 21:21:46 | SECTEUR | RAM libre 7143 Mo | chrome 0 | headless_shell 0
+S4-S1-12 | code 0 | 3 s | avant: 21:21:46 | SECTEUR | RAM libre 7149 Mo | chrome 0 | headless_shell 0 | apres: 21:21:49 | SECTEUR | RAM libre 7158 Mo | chrome 0 | headless_shell 0
+S4-S1-13 | code 0 | 3 s | avant: 21:21:49 | SECTEUR | RAM libre 7156 Mo | chrome 0 | headless_shell 0 | apres: 21:21:53 | SECTEUR | RAM libre 7169 Mo | chrome 0 | headless_shell 0
+S4-S1-14 | code 0 | 3 s | avant: 21:21:53 | SECTEUR | RAM libre 7170 Mo | chrome 0 | headless_shell 0 | apres: 21:21:56 | SECTEUR | RAM libre 7172 Mo | chrome 0 | headless_shell 0
+S4-S1-15 | code 0 | 3 s | avant: 21:21:56 | SECTEUR | RAM libre 7162 Mo | chrome 0 | headless_shell 0 | apres: 21:21:59 | SECTEUR | RAM libre 7146 Mo | chrome 0 | headless_shell 0
+S4-S1-16 | code 0 | 3 s | avant: 21:21:59 | SECTEUR | RAM libre 7144 Mo | chrome 0 | headless_shell 0 | apres: 21:22:02 | SECTEUR | RAM libre 7154 Mo | chrome 0 | headless_shell 0
+S4-S1-17 | code 0 | 3 s | avant: 21:22:03 | SECTEUR | RAM libre 7151 Mo | chrome 0 | headless_shell 0 | apres: 21:22:06 | SECTEUR | RAM libre 7150 Mo | chrome 0 | headless_shell 0
+S4-S1-18 | code 0 | 3 s | avant: 21:22:06 | SECTEUR | RAM libre 7151 Mo | chrome 0 | headless_shell 0 | apres: 21:22:09 | SECTEUR | RAM libre 7154 Mo | chrome 0 | headless_shell 0
+S4-S1-19 | code 0 | 3 s | avant: 21:22:09 | SECTEUR | RAM libre 7155 Mo | chrome 0 | headless_shell 0 | apres: 21:22:13 | SECTEUR | RAM libre 7148 Mo | chrome 0 | headless_shell 0
+S4-S1-20 | code 0 | 3 s | avant: 21:22:13 | SECTEUR | RAM libre 7148 Mo | chrome 0 | headless_shell 0 | apres: 21:22:16 | SECTEUR | RAM libre 7141 Mo | chrome 0 | headless_shell 0
+relache

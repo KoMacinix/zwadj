@@ -86,3 +86,10 @@ docs/preuves/D378/mesures/avant/S4-S1-18.txt
 docs/preuves/D378/mesures/avant/S4-S1-19.txt
 docs/preuves/D378/mesures/avant/S4-S1-20.txt
 ```
+
+## G. Extension 3 (déclarée AVANT le commit des pièces qu'elle couvre)
+```
+docs/preuves/D378/mesures/avant/conclusion.md
+docs/preuves/D378/audit-secrets-d378a.txt
+docs/preuves/D378/tri-audit-d378a.txt
+```
