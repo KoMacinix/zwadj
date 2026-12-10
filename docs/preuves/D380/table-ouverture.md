@@ -85,3 +85,9 @@ docs/preuves/D380/mesure-avant/empreintes.txt
 ```
 apps/client/src/components/account/account-settings-view.test.tsx
 ```
+
+## I. Extension 5 (déclarée AVANT le commit des fichiers qu'elle couvre : le témoin à serveur lent, tenté pour R-5). Chemins COMPLETS :
+```
+docs/preuves/D380/outils/temoin-lent.py
+docs/preuves/D380/neutralisation/temoin-lent.txt
+```
