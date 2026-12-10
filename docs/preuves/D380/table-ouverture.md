@@ -75,3 +75,13 @@ docs/preuves/D380/portes/test-e2e-2.txt
 docs/preuves/D380/controle-fin-de-lot.txt
 ```
 Conditionnels (existent seulement si leur condition est remplie ; le rapport dit lesquels) : `mesure-avant/rouges-C.txt` (seulement si C rend un rouge ; sinon `comptes.txt` le dit), `mesure-apres/rouges-P.txt` (seulement si la série d'après rend un rouge), `docs/preuves/D380/portes/test-rejeu.txt` et `docs/preuves/D380/portes/lecture-test-rouge.md` (seulement si la porte `test` rougit), `docs/preuves/D380/mesure-apres/rouges-C.txt` et `mesure-apres/_index-C.txt` (seulement si R-4 rouvre le fichier client). Les sorties brutes des passes VERTES restent hors dépôt (une seule ligne d'index par passe) : déclaré.
+
+## G. Extension 3 (déclarée AVANT le commit du fichier qu'elle couvre : les empreintes des fichiers de test à l'état d'avant, D334 item 5). Chemin COMPLET :
+```
+docs/preuves/D380/mesure-avant/empreintes.txt
+```
+
+## H. Extension 4 (R-4 DÉCLENCHÉE : la mesure d'avant a trouvé 1 rouge sur 200 côté client, `docs/preuves/D380/mesure-avant/conclusion.md`). Déclarée AVANT la modification du fichier qu'elle couvre. Chemin COMPLET :
+```
+apps/client/src/components/account/account-settings-view.test.tsx
+```
