@@ -71,3 +71,8 @@ docs/preuves/D381/mesure-apres/essai-1-simultane.txt
 docs/preuves/D381/mesure-apres/essai-1-simultane-empreintes.txt
 ```
 Les pièces `reel/` sont archivées comme preuve, jamais promues en instrument (D291). `mesure-apres/essai-1-simultane.txt` est la campagne M4 jouée sur le premier essai de la spec modifiée (R45-1, R45-2 `SANS-TITRE`, R45-4 `VERT` : l'essai n'a pas tenu).
+
+## I. Extension 5 (déclarée AVANT la modification du fichier qu'elle couvre : le harnais de la campagne, condition C de la section C — la cible R45-4 doit être lue par une garde de SOURCE, dont la cause n'est pas `ECONNRESET`, et le lecteur doit lire une cause PAR titre). Chemin COMPLET :
+```
+neutralisation/neutralize-r45.py
+```
