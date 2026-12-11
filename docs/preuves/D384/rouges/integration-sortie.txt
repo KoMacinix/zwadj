@@ -1,0 +1,252 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/api[39m
+
+(node:20184) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [31m❯[39m test/int/quote-event-date.int-spec.ts [2m([22m[2m16 tests[22m[2m | [22m[31m10 failed[39m[2m)[22m[33m 8188[2mms[22m[39m
+[31m   [31m×[31m la création : hier refusé, aujourd'hui et demain admis (à Alger)[2m > [22m⛔ un devis daté d'HIER : 400 `QUOTE_EVENT_DATE_PAST`, le corps est { code, message } et rien de plus[39m[33m 731[2mms[22m[39m
+[31m     → {"id":"01a26771-2f10-7cc8-ad7d-4fb04c870fa8","venueId":"01a26771-2dc1-7d32-b09d-78287e66d8b7","clientId":null,"status":"DRAFT","isOfficial":true,"version":1,"reference":"DEVIS-2026-0001-0001 v1","chainId":"01a26771-2f10-7cc8-ad7d-4fb04c870f: expected 201 to be 400 // Object.is equality[39m
+   [33m[2m✓[22m[39m la création : hier refusé, aujourd'hui et demain admis (à Alger)[2m > [22m⛔ un devis daté d'AUJOURD'HUI (à Alger) passe ; demain passe [33m 505[2mms[22m[39m
+[31m   [31m×[31m la création : hier refusé, aujourd'hui et demain admis (à Alger)[2m > [22m⛔ un BROUILLON (`isOfficial: false`) daté d'hier est refusé de la même façon ; daté d'aujourd'hui, il passe[39m[33m 456[2mms[22m[39m
+[31m     → {"id":"01a26771-32d9-72ce-a6f9-2f63760ffacc","venueId":"01a26771-31c7-7ce5-99aa-79ac22502305","clientId":null,"status":"DRAFT","isOfficial":false,"version":1,"reference":"BROUILLON-2026-0001-0001 v1","chainId":"01a26771-32d9-72ce-a6f9-2f637: expected 201 to be 400 // Object.is equality[39m
+[31m   [31m×[31m la création : hier refusé, aujourd'hui et demain admis (à Alger)[2m > [22m⛔ un refus N'ÉCRIT RIEN : aucune ligne de devis, aucun compteur de numérotation avancé[39m[33m 460[2mms[22m[39m
+[31m     → {"id":"01a26771-34a4-79aa-9550-18ce7ba7ae17","venueId":"01a26771-3397-7e2d-862e-f5ad7b5bd92a","clientId":null,"status":"DRAFT","isOfficial":true,"version":1,"reference":"DEVIS-2026-0001-0001 v1","chainId":"01a26771-34a4-79aa-9550-18ce7ba7ae: expected 201 to be 400 // Object.is equality[39m
+   [33m[2m✓[22m[39m ⛔ minuit à Alger et minuit UTC[2m > [22m22 h 59 min 59 s UTC (23 h 59 min 59 s à Alger) : le 10/12 est encore aujourd'hui, il passe [33m 457[2mms[22m[39m
+[31m   [31m×[31m ⛔ minuit à Alger et minuit UTC[2m > [22m23 h 00 min 00 s UTC (minuit à Alger) : le 10/12 est passé[39m[33m 455[2mms[22m[39m
+[31m     → {"id":"01a26771-3835-7803-b275-9cbd356a1107","venueId":"01a26771-372d-7397-8aac-40392b1b5699","clientId":null,"status":"DRAFT","isOfficial":true,"version":1,"reference":"DEVIS-2026-0001-0001 v1","chainId":"01a26771-3835-7803-b275-9cbd356a11: expected 201 to be 400 // Object.is equality[39m
+[31m   [31m×[31m ⛔ minuit à Alger et minuit UTC[2m > [22m⛔ 23 h 30 UTC (0 h 30 à Alger le lendemain) : la date du jour UTC est DÉJÀ passée à Alger — refusée, alors qu'un calcul en UTC la laisserait passer[39m[33m 476[2mms[22m[39m
+[31m     → {"id":"01a26771-3a0f-7812-8859-a23e08367b1e","venueId":"01a26771-38f7-711f-b263-de53150a98b7","clientId":null,"status":"DRAFT","isOfficial":true,"version":1,"reference":"DEVIS-2026-0001-0001 v1","chainId":"01a26771-3a0f-7812-8859-a23e08367b: expected 201 to be 400 // Object.is equality[39m
+[31m   [31m×[31m la révision : le même refus, la même borne[2m > [22m⛔ réviser avec une date d'hier : 400 `QUOTE_EVENT_DATE_PAST` ; avec la date d'aujourd'hui : 201 (la version suivante)[39m[33m 486[2mms[22m[39m
+[31m     → {"id":"01a26771-3bf4-734c-9bca-69dc2dacebee","venueId":"01a26771-3aca-7aaf-a4ac-02ad8ef18919","clientId":null,"status":"DRAFT","isOfficial":true,"version":2,"reference":"DEVIS-2026-0001-0001 v2","chainId":"01a26771-3bce-79c4-9d13-e635dd8fca: expected 201 to be 400 // Object.is equality[39m
+[31m   [31m×[31m la révision : le même refus, la même borne[2m > [22m⛔ la révision d'un BROUILLON daté d'hier est refusée aussi[39m[33m 468[2mms[22m[39m
+[31m     → {"id":"01a26771-3dcd-73a2-9b0b-fe596eb9ff3e","venueId":"01a26771-3cb6-787d-aadc-38d60e4b3202","clientId":null,"status":"DRAFT","isOfficial":false,"version":2,"reference":"BROUILLON-2026-0001-0001 v2","chainId":"01a26771-3db8-7a75-80a4-730ac: expected 201 to be 400 // Object.is equality[39m
+[31m   [31m×[31m la révision : le même refus, la même borne[2m > [22m⛔ un refus de révision N'ÉCRIT RIEN[39m[33m 461[2mms[22m[39m
+[31m     → {"id":"01a26771-3f9a-73a6-91c3-e40e75cac9a7","venueId":"01a26771-3e84-7034-a497-c6faa048d09d","clientId":null,"status":"DRAFT","isOfficial":true,"version":2,"reference":"DEVIS-2026-0001-0001 v2","chainId":"01a26771-3f85-76cb-8405-b17120cb8c: expected 201 to be 400 // Object.is equality[39m
+   [33m[2m✓[22m[39m ⛔ L'ORDRE DES REFUS (R-3), mesuré sur des cas doublement fautifs[2m > [22mcréation — date passée ET salle d'un AUTRE pro : 404 (la propriété passe avant la date : on ne révèle rien d'une salle d'autrui) [33m 438[2mms[22m[39m
+[31m   [31m×[31m ⛔ L'ORDRE DES REFUS (R-3), mesuré sur des cas doublement fautifs[2m > [22mcréation — date passée ET créneau inconnu : 400 date (la date passe avant tout chiffrage, donc avant la lecture du créneau)[39m[33m 536[2mms[22m[39m
+[31m     → {"statusCode":404,"message":{"code":"QUOTE_NOT_FOUND","message":"quote.errors.notFound"},"path":"/api/v1/venues/01a26771-4241-7fa0-a875-b41e8a433a04/quotes","timestamp":"2026-12-11T12:00:00.000Z"}: expected 404 to be 400 // Object.is equality[39m
+[31m   [31m×[31m ⛔ L'ORDRE DES REFUS (R-3), mesuré sur des cas doublement fautifs[2m > [22mcréation — date passée ET fiche d'un AUTRE pro : 400 date (la date passe avant la fiche)[39m[33m 514[2mms[22m[39m
+[31m     → {"statusCode":404,"message":{"code":"CLIENT_RECORD_NOT_FOUND","message":"clientRecord.errors.notFound"},"path":"/api/v1/venues/01a26771-4420-7136-81bd-72b32711fdac/quotes","timestamp":"2026-12-11T12:00:00.000Z"}: expected 404 to be 400 // Object.is equality[39m
+   [33m[2m✓[22m[39m ⛔ L'ORDRE DES REFUS (R-3), mesuré sur des cas doublement fautifs[2m > [22mrévision — date passée ET devis clos (annulé) : 409 `QUOTE_STATUS_CONFLICT` (le statut passe avant la date) [33m 465[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ L'ORDRE DES REFUS (R-3), mesuré sur des cas doublement fautifs[2m > [22mrévision — date passée ET devis d'un AUTRE pro : 404 [33m 525[2mms[22m[39m
+   [33m[2m✓[22m[39m ⛔ HORS de la règle : un devis déjà en base dont la date est devenue passée ne change pas (remise, conversion)[2m > [22mcréé le 11/12 pour le 12/12 ; le 20/12 il est remis au client puis converti en demande : 201 et 201 [33m 567[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22mla création : hier refusé, aujourd'hui et demain admis (à Alger)[2m > [22m⛔ un devis daté d'HIER : 400 `QUOTE_EVENT_DATE_PAST`, le corps est { code, message } et rien de plus
+[31m[1mAssertionError[22m: {"id":"01a26771-2f10-7cc8-ad7d-4fb04c870fa8","venueId":"01a26771-2dc1-7d32-b09d-78287e66d8b7","clientId":null,"status":"DRAFT","isOfficial":true,"version":1,"reference":"DEVIS-2026-0001-0001 v1","chainId":"01a26771-2f10-7cc8-ad7d-4fb04c870f: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m105:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22mla création : hier refusé, aujourd'hui et demain admis (à Alger)[2m > [22m⛔ un BROUILLON (`isOfficial: false`) daté d'hier est refusé de la même façon ; daté d'aujourd'hui, il passe
+[31m[1mAssertionError[22m: {"id":"01a26771-32d9-72ce-a6f9-2f63760ffacc","venueId":"01a26771-31c7-7ce5-99aa-79ac22502305","clientId":null,"status":"DRAFT","isOfficial":false,"version":1,"reference":"BROUILLON-2026-0001-0001 v1","chainId":"01a26771-32d9-72ce-a6f9-2f637: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m116:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22mla création : hier refusé, aujourd'hui et demain admis (à Alger)[2m > [22m⛔ un refus N'ÉCRIT RIEN : aucune ligne de devis, aucun compteur de numérotation avancé
+[31m[1mAssertionError[22m: {"id":"01a26771-34a4-79aa-9550-18ce7ba7ae17","venueId":"01a26771-3397-7e2d-862e-f5ad7b5bd92a","clientId":null,"status":"DRAFT","isOfficial":true,"version":1,"reference":"DEVIS-2026-0001-0001 v1","chainId":"01a26771-34a4-79aa-9550-18ce7ba7ae: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m123:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22m⛔ minuit à Alger et minuit UTC[2m > [22m23 h 00 min 00 s UTC (minuit à Alger) : le 10/12 est passé
+[31m[1mAssertionError[22m: {"id":"01a26771-3835-7803-b275-9cbd356a1107","venueId":"01a26771-372d-7397-8aac-40392b1b5699","clientId":null,"status":"DRAFT","isOfficial":true,"version":1,"reference":"DEVIS-2026-0001-0001 v1","chainId":"01a26771-3835-7803-b275-9cbd356a11: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m137:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22m⛔ minuit à Alger et minuit UTC[2m > [22m⛔ 23 h 30 UTC (0 h 30 à Alger le lendemain) : la date du jour UTC est DÉJÀ passée à Alger — refusée, alors qu'un calcul en UTC la laisserait passer
+[31m[1mAssertionError[22m: {"id":"01a26771-3a0f-7812-8859-a23e08367b1e","venueId":"01a26771-38f7-711f-b263-de53150a98b7","clientId":null,"status":"DRAFT","isOfficial":true,"version":1,"reference":"DEVIS-2026-0001-0001 v1","chainId":"01a26771-3a0f-7812-8859-a23e08367b: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m143:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22mla révision : le même refus, la même borne[2m > [22m⛔ réviser avec une date d'hier : 400 `QUOTE_EVENT_DATE_PAST` ; avec la date d'aujourd'hui : 201 (la version suivante)
+[31m[1mAssertionError[22m: {"id":"01a26771-3bf4-734c-9bca-69dc2dacebee","venueId":"01a26771-3aca-7aaf-a4ac-02ad8ef18919","clientId":null,"status":"DRAFT","isOfficial":true,"version":2,"reference":"DEVIS-2026-0001-0001 v2","chainId":"01a26771-3bce-79c4-9d13-e635dd8fca: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m152:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22mla révision : le même refus, la même borne[2m > [22m⛔ la révision d'un BROUILLON daté d'hier est refusée aussi
+[31m[1mAssertionError[22m: {"id":"01a26771-3dcd-73a2-9b0b-fe596eb9ff3e","venueId":"01a26771-3cb6-787d-aadc-38d60e4b3202","clientId":null,"status":"DRAFT","isOfficial":false,"version":2,"reference":"BROUILLON-2026-0001-0001 v2","chainId":"01a26771-3db8-7a75-80a4-730ac: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m160:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22mla révision : le même refus, la même borne[2m > [22m⛔ un refus de révision N'ÉCRIT RIEN
+[31m[1mAssertionError[22m: {"id":"01a26771-3f9a-73a6-91c3-e40e75cac9a7","venueId":"01a26771-3e84-7034-a497-c6faa048d09d","clientId":null,"status":"DRAFT","isOfficial":true,"version":2,"reference":"DEVIS-2026-0001-0001 v2","chainId":"01a26771-3f85-76cb-8405-b17120cb8c: expected 201 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m167:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22m⛔ L'ORDRE DES REFUS (R-3), mesuré sur des cas doublement fautifs[2m > [22mcréation — date passée ET créneau inconnu : 400 date (la date passe avant tout chiffrage, donc avant la lecture du créneau)
+[31m[1mAssertionError[22m: {"statusCode":404,"message":{"code":"QUOTE_NOT_FOUND","message":"quote.errors.notFound"},"path":"/api/v1/venues/01a26771-4241-7fa0-a875-b41e8a433a04/quotes","timestamp":"2026-12-11T12:00:00.000Z"}: expected 404 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m182:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/int/quote-event-date.int-spec.ts[2m > [22m⛔ L'ORDRE DES REFUS (R-3), mesuré sur des cas doublement fautifs[2m > [22mcréation — date passée ET fiche d'un AUTRE pro : 400 date (la date passe avant la fiche)
+[31m[1mAssertionError[22m: {"statusCode":404,"message":{"code":"CLIENT_RECORD_NOT_FOUND","message":"clientRecord.errors.notFound"},"path":"/api/v1/venues/01a26771-4420-7136-81bd-72b32711fdac/quotes","timestamp":"2026-12-11T12:00:00.000Z"}: expected 404 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m attendu test/int/quote-event-date.int-spec.ts:[2m89:62[22m[39m
+    [90m 87| [39masync function attendu(requete: PromiseLike<request.Response>, statut:…
+    [90m 88| [39m  [35mconst[39m res [33m=[39m [35mawait[39m requete[33m;[39m
+    [90m 89| [39m  expect(res.status, JSON.stringify(res.body).slice(0, 240)).toBe(stat…
+    [90m   | [39m                                                             [31m^[39m
+    [90m 90| [39m  [35mreturn[39m res[33m;[39m
+    [90m 91| [39m}
+[90m [2m❯[22m refuse test/int/quote-event-date.int-spec.ts:[2m93:15[22m[39m
+[90m [2m❯[22m test/int/quote-event-date.int-spec.ts:[2m192:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 18:29:55
+[2m   Duration [22m 11.98s[2m (transform 1.07s, setup 34ms, collect 3.07s, tests 8.19s, environment 0ms, prepare 91ms)[22m
+
+exit=1

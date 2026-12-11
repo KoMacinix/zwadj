@@ -1,0 +1,28 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/api[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/venues/quote-event-date.spec.ts[2m [ src/venues/quote-event-date.spec.ts ][22m
+[31m[1mError[22m: Cannot find module './quote-event-date' imported from 'C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/api/src/venues/quote-event-date.spec.ts'[39m
+[36m [2m❯[22m src/venues/quote-event-date.spec.ts:[2m7:1[22m[39m
+    [90m  5| [39m[35mimport[39m { afterAll[33m,[39m beforeAll[33m,[39m describe[33m,[39m expect[33m,[39m it } [35mfrom[39m [32m"vitest"[39m[33m;[39m
+    [90m  6| [39mimport { civilTodayAt, formatCivilDate, parseCivilDate, type CivilDate…
+    [90m  7| [39m[35mimport[39m { decideQuoteEventDate } [35mfrom[39m [32m"./quote-event-date"[39m[33m;[39m
+    [90m   | [39m[31m^[39m
+    [90m  8| [39m
+    [90m  9| [39mconst civil = (valeur: string): CivilDate => parseCivilDate(valeur) as…
+
+[31m[1mCaused by: Error[22m: Failed to load url ./quote-event-date (resolved id: ./quote-event-date) in C:/Users/<utilisateur>/Desktop/MyProjct/Zwadj/apps/api/src/venues/quote-event-date.spec.ts. Does the file exist?[39m
+[90m [2m❯[22m loadAndTransform ../../node_modules/.pnpm/vite@6.4.3_@types+node@22.2_d646538f10c8ad153ed4751b72435cb0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:[2m35835:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 18:29:29
+[2m   Duration [22m 713ms[2m (transform 182ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 186ms)[22m
+
+exit=1
