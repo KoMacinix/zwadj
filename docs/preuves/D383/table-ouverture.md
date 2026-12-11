@@ -94,3 +94,9 @@ docs/preuves/D383/tri-audit-d383d.txt
 docs/preuves/D383/rapport-final.md
 ```
 `docs/preuves/D383/outils/controle-fin-de-lot.sh` est une PIÈCE (D291) : adaptation de celle de D382 au lot D383 (départ `3a627e5`, S-n à partir de S-559, pièces D383). `docs/preuves/D383/rapport-final.md` est le texte du rapport rendu à Ko, versé AVANT la poussée pour que la règle 1 d) soit contrôlable ; il est écrit après la section D383 de `ZWADJ_CONTINUITE.md`.
+
+## J. Extension 6 (déclarée AVANT le commit du fichier qu'elle couvre : la passe D277 des écritures de clôture). Chemin COMPLET :
+```
+CLAUDE.md
+```
+Motif : `CLAUDE.md` porte une phrase de D382 que ce lot invalide (« **Il ne voit toujours pas** une campagne choisie pour un fichier VOISIN que nulle chaîne citée ne désigne (mesuré : 2 désignations sur 16) ») : `r72` est retrouvée par ce lot et `fc6` n'était pas un manque. La table du départ ne le prévoyait pas (« CLAUDE.md n'est pas prévu ») ; la recherche D277 l'a trouvé. Annotation seule (ajout), la phrase n'est pas réécrite.
