@@ -1,0 +1,282 @@
+D382 — les ROUGES (D334 item 5) : la calibration jouée contre l'outil de 117a692, AVANT le premier commit de code
+commande : python neutralisation/calibrer-lancer-campagnes.py <copie de git show 117a692:neutralisation/lancer-campagnes.py>   (sortie 1)
+date : 11/12/2026 10:26:32 ; secteur (relevé de session) ; HEAD 9caf022 ; interpréteur : python 3.15.2 (python3 : alias du Store, S-540)
+masquage : le nom d'utilisateur Windows des chemins temporaires est remplacé par <utilisateur> (règle du rang 62, 1 c)
+lecture : 2 bras tenus sur 19 (la référence « sans option, arbre propre » et la campagne e signalée : comportements D'AVANT, qui doivent rester) ; 17 bras manqués, chacun par une comparaison du mesuré à l'attendu imprimée plus bas (« mesuré : … désignées [] · fichiers examinés None », attendu autre chose) — l'ancien outil ignore --plage (il lit « 0 fichier(s) modifié(s) depuis HEAD »), ne rend aucun en-tête « examiné(s) », et ne refuse aucune plage.
+NON une panne : la calibration s'est MONTÉE (dépôt jetable, 12 commits) et a JUGÉ ; sortie 1, pas 2.
+----- sortie brute (masquée) -----
+calibration de : C:\Users\<utilisateur>\AppData\Local\Temp\d382\ancien-117a692.py
+dépôt jetable  : C:\Users\<utilisateur>\AppData\Local\Temp\d382-calib-depot-p4j46bv8
+
+Bras de la PLAGE (l'arbre est propre : sans l'option l'outil ne voit rien) :
+  ✓ référence : sans option, arbre propre → 0 campagne (comportement d'avant, inchangé)
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées [] · fichiers examinés non exigé
+  ✗ plage connue SANS campagne touchée : un commit de docs → 0
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées [] · fichiers examinés 1
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ plage connue AVEC une campagne : un chemin depuis la racine → a
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-a.py'] · fichiers examinés 1
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ un fichier .py cité par une campagne → b
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-b.py'] · fichiers examinés 1
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ une spec relative à e2e/ (`specs/…`) → c
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-c.py'] · fichiers examinés 1
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ un test relatif à une application (`src/dir/d.test.tsx`) → d
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-d.py'] · fichiers examinés 1
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ le script de la campagne elle-même, quand il change → e
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-e.py'] · fichiers examinés 1
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ plusieurs commits dans une plage → l'union (a, b, c, d)
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-a.py', 'neutralize-b.py', 'neutralize-c.py', 'neutralize-d.py'] · fichiers examinés 4
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ un fichier modifié puis rétabli dans la plage : le diff des deux bouts → 0 (limite écrite : lecture adverse LA-5)
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées [] · fichiers examinés 0
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ le leurre (f) n'est jamais désigné par une plage qui ne touche pas son fichier
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-a.py', 'neutralize-b.py', 'neutralize-c.py', 'neutralize-d.py', 'neutralize-e.py'] · fichiers examinés non exigé · absent ['neutralize-f.py  (']
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+
+Bras de l'EN-TÊTE (D290 : un compteur rend ce qu'il a parcouru) :
+  ✗ l'en-tête imprime la plage lue ET le nombre de fichiers examinés
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-a.py'] · fichiers examinés 1 · contient ['a61011966f387be53f189f4e28d181d39b61bb98..ac79827216c0b91392a394f749035392fbd53007', 'plage lue']
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ plage vide : 0 fichier examiné, dit comme tel (jamais un silence)
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 0 · désignées [] · fichiers examinés 0 · contient ['0 fichier(s) examiné(s)']
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+
+Bras du REFUS (une plage invalide ne rend pas « 0 campagne ») :
+  ✗ référence inconnue → sortie 2
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 2 · désignées [] · fichiers examinés non exigé · contient ['plage']
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ trois points `A...B` refusé → sortie 2
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 2 · désignées [] · fichiers examinés non exigé · contient ['plage']
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ sans `..` → sortie 2
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 2 · désignées [] · fichiers examinés non exigé · contient ['plage']
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+  ✗ borne vide `A..` → sortie 2
+      mesuré  : sortie 0 · désignées [] · fichiers examinés None
+      attendu : sortie 2 · désignées [] · fichiers examinés non exigé · contient ['plage']
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 0 fichier(s) modifié(s) depuis HEAD → 0 campagne(s) concernée(s) sur 6.
+        |   (aucune — mais ce n'est PAS une preuve de livraison :
+        |    avant de livrer, relancer avec --tout.)
+
+Bras de l'ARBRE MODIFIÉ (le comportement sans option) :
+  ✗ sans option, un fichier modifié non commité → f (comportement d'avant : arbre depuis HEAD)
+      mesuré  : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés 1
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 1 fichier(s) modifié(s) depuis HEAD → 1 campagne(s) concernée(s) sur 6.
+        |   · neutralize-f.py  (1 fichier(s) en commun)
+        |       apps/pro/src/b.ts
+  ✗ avec une plage ET un arbre modifié : l'union → a, f
+      mesuré  : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-a.py', 'neutralize-f.py'] · fichiers examinés 2
+      sortie brute :
+        | ⛔ neutralisation\neutralize-b.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-c.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-d.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | ⛔ neutralisation\neutralize-e.py : AUCUN fichier détecté — cette campagne ne sera JAMAIS
+        |    sélectionnée automatiquement. Corriger le script ou le tri.
+        | 1 fichier(s) modifié(s) depuis HEAD → 1 campagne(s) concernée(s) sur 6.
+        |   · neutralize-f.py  (1 fichier(s) en commun)
+        |       apps/pro/src/b.ts
+
+Bras de la campagne qui ne lit rien (jamais ignorée en silence) :
+  ✓ la campagne e ne lit aucun fichier hors d'elle-même : signalée
+      mesuré  : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés None
+      attendu : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés non exigé · contient ['neutralize-e.py', 'AUCUN fichier']
+
+CALIBRATION : 2 bras tenus sur 19 examinés (attendu : 19 sur 19), 17 manqué(s)
