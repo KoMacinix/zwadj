@@ -3193,6 +3193,121 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ (texte d'origine du rang 83, conservé) **RANG 83 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* Candidat **proposé par la consigne du rang 82 (§ 1 d)** : **le petit lot de test `r45`** (1 garde sur 4, écart antérieur au rang 78 : la garde de `postJson` de D343 ne mord pas) — **pas arbitré**. **Ce qui attend Ko avant** : les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; la ratification de **S-517 à S-528** ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.** Autres candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501), **les 39 autres fichiers du relevé de D380 qui montent `AppProviders` ou `ProVenuesProvider` (non lus un à un) et `staff-team-section.test.tsx` (monte la page sans attendre)**, le contrôle de l'historique et des stockages dans la spec `r62` (D360 les nomme), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session.
 
+⇒ **RANG 83 : CLOS SUR LE CODE (D381, 10/12/2026) — la campagne `neutralize-r45.py` mord ses QUATRE gardes (avant : une sur quatre) : le test `postJson` de la spec de garde de D265 réchauffe le pool par `apiCall`, une garde de SOURCE lit le contournement de l'appel commun, le lecteur de la campagne lit une cause PAR titre : lot de CODE DE TEST, compteur POUR MÉMOIRE SOIXANTE → SOIXANTE ET UN (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** **MESURÉ d'abord, sans rien modifier** : la campagne rejouée en entier sur `0f011bf` rend ce que D376 annonçait — R45-3 mord, R45-1 et R45-2 « SANS-TITRE » (le test `postJson` y est `ok` : il passe sous la mutation), R45-4 « VERT ». **POURQUOI, par la mesure** : une matrice de 24 bras (méthode × corps de réponse lu ou non × écart entre les appels, trois répétitions, `fetch` global brut, fermeture serveur mesurée à 6 016 ms) réfute l'hypothèse de D376 (le corps posté) **et** celle de la lecture adverse (le corps de réponse non lu) : **l'échec ne dépend QUE de l'écart entre les appels** (0 ms : `ECONNRESET` ; 25 ms : réussi), jamais de la méthode ni de la lecture du corps. **Mais** l'essai le plus naturel — trois inscriptions simultanées — n'a PAS tenu (campagne rejouée : R45-1 et R45-2 « SANS-TITRE », R45-4 « VERT »), et l'épreuve sur le VRAI harnais le dit : sous keep-alive, `apiCall` laisse 2 sockets et son 4ᵉ appel prend une connexion morte (`ECONNRESET` ×2), `createVerifiedAccount` successif laisse 1 socket et simultané 3 sockets **et le 4ᵉ appel réussit quand même** (×2 chacun) ; avec la correction : 0 socket, réussi. **La cause pour laquelle un 4ᵉ `createVerifiedAccount` ne reprend pas une connexion morte n'est PAS établie.** **CORRIGÉ dans le test et le harnais de la campagne seuls** : le test `postJson` réchauffe le pool par trois `apiCall` sans pause avant le blocage (là où la condition se reproduit), puis appelle `createVerifiedAccount` ; un test neuf « source » lit le code de `e2e/fixtures/harness.ts` (commentaires retirés) et exige un seul site d'appel du `fetch` global, l'appel commun, que `postJson` et `apiCall` appellent ; `neutralize-r45.py` lit une cause PAR titre (la garde de source rougit par sa phrase, pas par `ECONNRESET`), sa calibration passe de 7 à 9 bras (le neuvième cas a d'abord échoué : mon exemple n'avait pas la forme d'une assertion Playwright ; il a été corrigé avant toute mesure). **APRÈS** : `neutralize-r45.py --e2e` en entier **4 gardes mordues sur 4, 0 muette, 0 non mesurée, code 0** (R45-1 et R45-2 : `postJson` et `apiCall` par `ECONNRESET` ; R45-3 : `apiCall`, la garde de source et `postJson` ; **R45-4 : la garde de source seule**, par `expect(received).toBe(expected)`, attendu 1, reçu 2) ; la spec non mutée verte trois fois de suite ; **`e2e/fixtures/harness.ts` et `e2e/playwright.config.ts` : empreintes identiques avant et après**, aucune ligne d'`apps/` ni de `packages/`. Deux fichiers de code de test au diff (`e2e/specs/d265-socket-perimee.e2e.ts`, `neutralisation/neutralize-r45.py`). Les six portes sur secteur : **toutes à 0 dès la première passe** (api-client 9 / 93, api 113 / 2 065, client 48 / 585, pro 101 / 1 597, intégration 74 / 1 212, e2e **150 passés + 1 ignoré, deux passes vertes de suite**) ; une seule campagne touchée (`r45`). ⚠ **Écrit pour ne pas se lire comme tenu** : R45-4 n'a toujours AUCUNE issue observable de comportement (elle est lue par une lecture de source) ; le test `postJson` mord quand la correction manque à `apiCall` ET à `postJson`, pas quand elle manque à `postJson` seule ; la cause du 4ᵉ appel qui ne reprend pas n'est pas établie. Pièces : `docs/preuves/D381/` ; section D381.
+
+⇒ **RANG 84 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* **Aucun candidat n'est désigné par la session** (le relecteur cadrera) ; candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501 de D377 ; D381 y ajoute que `lancer-campagnes.py` ne regarde que l'arbre modifié et ignore les fichiers `.py`), **la cause non établie du 4ᵉ appel de `createVerifiedAccount` (D381)**, les 39 autres fichiers du relevé de D380 qui montent `AppProviders` ou `ProVenuesProvider` (non lus un à un) et `staff-team-section.test.tsx`, le contrôle de l'historique et des stockages dans la spec `r62` (D360 les nomme), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session. **Ce qui attend Ko avant** : la ratification de **S-531 à S-543** ; une réponse à **la question du rapport de D381** (le texte de S-530) ; les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.**
+
+⛔ **TABLE D'OUVERTURE DU RANG 83 (D381), recopiée à l'IDENTIQUE de `docs/preuves/D381/table-ouverture.md`** (premier commit du lot, `9e4b80f`, SEUL ; extensions 1 à 6 : `bc29af5`, `d86157d`, `e960dd8`, `6a7feb0`, `c4e17d5`, `1508348` — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : condition 5 du contrôle de fin de lot, `docs/preuves/D381/controle-fin-de-lot.txt`). Ce qui ne figure pas dans la table et existe quand même : rien (condition 2 du contrôle).
+
+~~~~markdown
+# D381 — rang 83 — table d'ouverture
+
+Lot : **la campagne `neutralisation/neutralize-r45.py` mord ses quatre gardes** : retirer la réparation de D343 (`connection: close` de l'appel commun `appelHttp`) ou faire contourner l'appel commun par `postJson` fait rougir une spec, lue par l'appel `expect` (D323). Lot de CODE DE TEST (il compte, D283) : compteur POUR MÉMOIRE SOIXANTE → SOIXANTE ET UN. Entrée de backlog traitée : « `r45` MORD 1 GARDE SUR 4 » (D376, annotée D377).
+
+## A. Le départ
+- **SHA de départ** : `0f011bf4f9b7b6ba102f2368851fa471821a5838` ; `origin/main` identique (vérifié après `git fetch`) ; branche `main` ; arbre propre ; 0 stash.
+- **Numéro** : D381, pris en LISANT le registre (dernière ligne `^| D[0-9]+ |` : D380).
+- **Poste à l'ouverture** (10/12/2026) : SECTEUR (`BatteryStatus` 2), RAM libre ≈ 6,3 Go, `chrome` 0, `headless_shell` 0, `node` 0 ; Docker Desktop et `zwadj-db` en marche (« Up 42 hours »), non démarrés par la session ; ports 3100, 3101, 5273, 3000, 3001, 5173 libres.
+- **Périmètre du rang 82 vérifié** (`git diff --name-only 257e5f0..0f011bf`, hors `docs/preuves/`) : les trois `.md` d'autorité, `apps/pro/src/account/account-settings-page.test.tsx`, `apps/client/src/components/account/account-settings-view.test.tsx` — aucune ligne de production, `test-setup.ts` intact : conforme à la consigne.
+- **Ce que la consigne décide** (verbatim : `docs/preuves/D381/consigne.md`) : R-1 mesurer d'abord (la campagne rejouée en entier, puis POURQUOI par la mesure), R-2 la correction est dans la spec de garde ou dans les cibles du harnais, jamais dans `e2e/fixtures/harness.ts` ni `e2e/playwright.config.ts` ; aucune nouvelle tentative, aucun délai allongé, aucun test ignoré ; R-3 la preuve ; R-4 arrêt si la réparation de D343 ne tient pas pour `postJson` sans mutation ; R-5 hors lot.
+- **Règle d'arrêt** : un fichier de production, `e2e/fixtures/harness.ts`, `e2e/playwright.config.ts`, `apps/` ou `packages/` à modifier, une migration, un contrat ⇒ ARRÊT ; un `ECONNRESET` sans mutation ⇒ ARRÊT (R-4) ; sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée dans un commit SEUL, AVANT le commit du fichier qu'elle couvre (D328, item 4).
+- **Ordre des commits** : (1) ce fichier, SEUL ; (2) la consigne en pièce ; (3) la lecture adverse ; (4) la règle de la mesure ; (5) la mesure d'avant (R-1), versée AVANT tout commit de test modifié ; (6) la règle des portes ; (7) le ou les fichiers de test/harnais modifiés ; (8) les pièces d'après ; (9) le contrôle de fin de lot, JOUÉ UNE PREMIÈRE FOIS avant les écritures de clôture ; (10) les écritures d'autorité (l'arbitrage de Ko en première écriture) ; (11) le contrôle de fin de lot, rendu avec ses résultats.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+```
+docs/preuves/D381/table-ouverture.md
+docs/preuves/D381/consigne.md
+docs/preuves/D381/lecture-adverse/lecture-adverse.md
+docs/preuves/D381/regle-mesure.md
+docs/preuves/D381/regle-portes.md
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+```
+Les pièces de mesure, les journaux de neutralisation et des portes, les audits et le contrôle de fin de lot entrent en extensions, chacune nommée par son chemin COMPLET et déclarée AVANT son commit (un préfixe ne compare rien).
+
+## C. Conditionnels — modifiés SEULEMENT si la mesure R-1 le commande, chacun nommé en extension seule avant sa modification
+- `e2e/specs/d265-socket-perimee.e2e.ts` : la spec de garde (le test `postJson`).
+- `neutralisation/neutralize-r45.py` : les cibles et le lecteur du harnais.
+- Un fichier de spec neuf sous `e2e/specs/` (garde de SOURCE, R-2) : son chemin complet sera déclaré en extension avant sa création.
+- Interdits, jamais au diff : `e2e/fixtures/harness.ts`, `e2e/playwright.config.ts`, tout fichier sous `apps/` et `packages/`, `test-setup.ts`, toute migration.
+
+## D. Écrit pour ne pas se lire comme tenu
+Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit ni qu'une garde mord ni qu'une mesure a eu lieu, ni que l'hypothèse de D376 (« le test `postJson` poste un corps, le test `apiCall` non ») est la cause : elle se met à l'épreuve (R-1).
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : la mesure d'avant, R-1). Chemins COMPLETS :
+```
+docs/preuves/D381/mesure-avant/etat-machine.txt
+docs/preuves/D381/mesure-avant/campagne-r45-avant.txt
+docs/preuves/D381/mesure-avant/campagne-r45-avant-empreintes.txt
+docs/preuves/D381/mesure-avant/non-mute-x3.txt
+docs/preuves/D381/mesure-avant/matrice/bras.mjs
+docs/preuves/D381/mesure-avant/matrice/matrice.repro.ts
+docs/preuves/D381/mesure-avant/matrice/repro.config.ts
+docs/preuves/D381/mesure-avant/matrice/lancer.sh
+docs/preuves/D381/mesure-avant/matrice/matrice-sortie.txt
+docs/preuves/D381/mesure-avant/matrice/matrice-empreintes.txt
+docs/preuves/D381/mesure-avant/conclusion.md
+```
+Les pièces `matrice/` sont archivées comme preuve, jamais promues en instrument (D291).
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre : l'audit de secrets « a » et son tri, sortis après l'extension 1). Chemins COMPLETS :
+```
+docs/preuves/D381/audit-secrets-d381a.txt
+docs/preuves/D381/tri-audit-d381a.txt
+```
+
+## G. Extension 3 (déclarée AVANT la modification du fichier qu'elle couvre : la spec de garde, condition C de la section C, la mesure d'avant l'a commandée). Chemin COMPLET :
+```
+e2e/specs/d265-socket-perimee.e2e.ts
+```
+
+## H. Extension 4 (déclarée AVANT le commit des fichiers qu'elle couvre : l'épreuve sur le vrai harnais et l'essai « simultané » de la spec). Chemins COMPLETS :
+```
+docs/preuves/D381/mesure-avant/reel/reel.repro.ts
+docs/preuves/D381/mesure-avant/reel/repro.config.ts
+docs/preuves/D381/mesure-avant/reel/lancer-reel.py
+docs/preuves/D381/mesure-avant/reel/reel-sortie.txt
+docs/preuves/D381/mesure-avant/reel/reel-empreintes.txt
+docs/preuves/D381/mesure-apres/essai-1-simultane.txt
+docs/preuves/D381/mesure-apres/essai-1-simultane-empreintes.txt
+```
+Les pièces `reel/` sont archivées comme preuve, jamais promues en instrument (D291). `mesure-apres/essai-1-simultane.txt` est la campagne M4 jouée sur le premier essai de la spec modifiée (R45-1, R45-2 `SANS-TITRE`, R45-4 `VERT` : l'essai n'a pas tenu).
+
+## I. Extension 5 (déclarée AVANT la modification du fichier qu'elle couvre : le harnais de la campagne, condition C de la section C — la cible R45-4 doit être lue par une garde de SOURCE, dont la cause n'est pas `ECONNRESET`, et le lecteur doit lire une cause PAR titre). Chemin COMPLET :
+```
+neutralisation/neutralize-r45.py
+```
+
+## J. Extension 6 (déclarée AVANT le commit des fichiers qu'elle couvre : les pièces d'après, les audits (b) à (d), les portes, le contrôle de fin de lot et l'outil qui le joue). Chemins COMPLETS :
+```
+docs/preuves/D381/mesure-apres/campagne-r45-apres.txt
+docs/preuves/D381/mesure-apres/campagne-r45-apres-empreintes.txt
+docs/preuves/D381/mesure-apres/non-mute-x3-apres.txt
+docs/preuves/D381/mesure-apres/conclusion.md
+docs/preuves/D381/outils/controle-fin-de-lot.sh
+docs/preuves/D381/audit-secrets-d381b.txt
+docs/preuves/D381/tri-audit-d381b.txt
+docs/preuves/D381/audit-secrets-d381c.txt
+docs/preuves/D381/tri-audit-d381c.txt
+docs/preuves/D381/audit-secrets-d381d.txt
+docs/preuves/D381/tri-audit-d381d.txt
+docs/preuves/D381/portes/_index.txt
+docs/preuves/D381/portes/etat-machine-pendant.txt
+docs/preuves/D381/portes/typecheck.txt
+docs/preuves/D381/portes/lint.txt
+docs/preuves/D381/portes/test.txt
+docs/preuves/D381/portes/build.txt
+docs/preuves/D381/portes/test-int.txt
+docs/preuves/D381/portes/test-e2e.txt
+docs/preuves/D381/portes/test-e2e-2.txt
+docs/preuves/D381/portes/campagnes-touchees.txt
+docs/preuves/D381/controle-fin-de-lot-avant-clotures.txt
+docs/preuves/D381/controle-fin-de-lot.txt
+```
+Conditionnels (existent seulement si leur condition est remplie ; le rapport dit lesquels) : `docs/preuves/D381/portes/test-rejeu.txt` et `docs/preuves/D381/portes/lecture-test-rouge.md` (seulement si une porte rougit).
+~~~~
+
 ⛔ **TABLE D'OUVERTURE DU RANG 82 (D380), recopiée à l'IDENTIQUE de `docs/preuves/D380/table-ouverture.md`** (premier commit du lot, `4f0ef71`, SEUL ; extensions 1 à 7 : `aae21bc`, `c3a5fc0`, `8c348f6` (les extensions 3 et 4 ensemble), `5d0badb`, `66e21a8`, et l'extension 7 déclarée APRÈS son fichier (écart, § 8 de la section D380) — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : condition 5 du contrôle de fin de lot, `docs/preuves/D380/controle-fin-de-lot.txt`). Ce qui ne figure pas dans la table et existe quand même : rien (condition 2 du contrôle).
 
 ~~~~markdown
@@ -10684,9 +10799,29 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
+## PROCHAIN LOT — rang 83 · `[CODE DE TEST]` **la garde de D343 pour `postJson` : la campagne `r45` mord ses quatre gardes** ⛔ **CLOS SUR LE CODE LE 10/12/2026 (D381)** *(la table d'ouverture seule, la consigne, la lecture adverse, la règle de la mesure, la mesure d'avant — campagne, matrice, épreuve —, la règle des portes, le code de test, puis les pièces d'après)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 83 (D381, 10/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : la garde de D343 ne gardait pas `postJson` — la mesure dit pourquoi on ne peut pas encore l'expliquer, et ce qui la fait mordre.** La campagne `r45` mord maintenant **4 gardes sur 4** (avant : 1). **MESURÉ** (`docs/preuves/D381/mesure-avant/` et `mesure-apres/`) : (a) le test `postJson` passait SOUS la mutation ; (b) l'hypothèse de D376 (le corps posté) est RÉFUTÉE par une matrice de 24 bras (l'échec ne dépend que de l'écart entre les appels) ; (c) trois inscriptions simultanées ne font pas mordre non plus (essai 1, versé) : sur le vrai harnais, sous keep-alive, un 4ᵉ `createVerifiedAccount` ne reprend PAS une connexion morte du pool, alors qu'un 4ᵉ `apiCall` en reprend une — **cause NON établie** ; (d) ce qui se reproduit est l'échauffement par `apiCall` : le test `postJson` s'y appuie ; (e) un `postJson` qui contourne l'appel commun n'a aucune issue observable : il est gardé par une lecture de SOURCE. Deux fichiers de code de test ; `harness.ts` et la configuration e2e intacts (empreintes).
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **83 : CLOS SUR LE CODE** — lot de CODE DE TEST : `e2e/specs/d265-socket-perimee.e2e.ts` et `neutralisation/neutralize-r45.py` ; **aucun fichier de production, aucune migration, aucun contrat, `e2e/fixtures/harness.ts` et `e2e/playwright.config.ts` intacts** | `git diff 0f011bf..HEAD --name-only` |
+| rang suivant | **« RANG 84 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — aucun candidat désigné par la session | ordre des rangs |
+| numéros | **D381 est au registre** ; dernier numéro attribué : **D381** ; décisions de la session : **S-531 à S-543 à ratifier** ; **S-517 à S-530 (D380) RATIFIÉES par adoption** (S-530 sans texte au dépôt : question du rapport) | registre |
+| compteur | POUR MÉMOIRE **SOIXANTE ET UN** (SOIXANTE + ce lot de code de test) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| mesure d'avant | campagne `r45` **1 sur 4** (comme D376) ; matrice **24 bras sur 24** (échec ssi écart 0) ; épreuve sur le vrai harnais (apiCall 2 sockets `ECONNRESET`, createVerifiedAccount 1 ou 3 sockets, réussi) ; spec non mutée ×3 verte | `docs/preuves/D381/mesure-avant/` |
+| mesure d'après | campagne `r45` **4 sur 4**, 0 muette, 0 non mesurée ; spec non mutée ×3 verte ; `harness.ts` et config : empreintes identiques | `docs/preuves/D381/mesure-apres/` |
+| portes | typecheck 0 · lint 0 · test 0 (api-client 9 / 93, api 113 / 2 065, client 48 / 585, pro 101 / 1 597) · build 0 · test:int 0 (74 / 1 212) · test:e2e 0 ×2 (150 passés + 1 ignoré) — **toutes à 0 dès la première passe** ; campagne touchée : `r45` | `docs/preuves/D381/portes/` |
+| ce que Ko verra | **RIEN** (aucune ligne de produit) | — |
+| ce qui attend Ko | la ratification de S-531 à S-543 ; **la question du rapport** (le texte de S-530) ; ses gestes dus (D376, D377, son geste 0) ; le fournisseur des fonds de carte et la relecture juridique | ordre des rangs |
+
 ## PROCHAIN LOT — rang 82 · `[CODE DE TEST]` **la famille « `DeletionSection` pas attendue » : la garde console qui fait rougir la porte `test` un lot sur deux** ⛔ **CLOS SUR LE CODE LE 10/12/2026 (D380)** *(la table d'ouverture seule, la consigne, la lecture adverse, le relevé, la règle de la mesure et celle des portes, l'instrument et la mesure d'avant, puis le code de test, puis les pièces d'après)*
 
-### ⛔ ÉTAT À LA CLÔTURE DU RANG 82 (D380, 10/12/2026) — À LIRE EN PREMIER
+### ~~⛔ ÉTAT À LA CLÔTURE DU RANG 82 (D380, 10/12/2026) — À LIRE EN PREMIER~~ ⛔ *(D381, 10/12/2026 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 83 » plus haut ; le bloc du rang 82 qui suit garde sa date. Barré avec son motif, pas effacé.)*
 
 ⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
 
@@ -15488,6 +15623,57 @@ reflété en arabe. V-b · il efface les réponses. **Nouveau devis (Q)** — Q-
 vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du serveur. F-b · elle s'ouvre sur un échec. F-c · elle ne
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
+
+## Session du 10/12/2026 — D381 · rang 83 CLOS SUR LE CODE, lot de CODE DE TEST : la garde de D343 pour `postJson` — la campagne `r45` mord ses quatre gardes
+
+⛔ **Écrit à la clôture.** Consigne : `docs/preuves/D381/consigne.md` (verbatim). Pièces : `docs/preuves/D381/`. Arbitrage de Ko : bloc « ARBITRÉ PAR KO — LE RANG 83 (D381) » de l'ordre des rangs.
+
+### 1. Le départ
+`origin/main` = `0f011bf` = HEAD (vérifié après `git fetch`), `main`, arbre propre, 0 stash ; rang 82 clos sur le code (D380), compteur POUR MÉMOIRE SOIXANTE ; périmètre hors docs du rang 82 relu (deux fichiers de test, trois `.md`, aucune ligne de production, `test-setup.ts` intact). Poste : SECTEUR, RAM libre ≈ 6,3 Go, `chrome` 0, `headless_shell` 0, `node` 0, Docker et `zwadj-db` en marche, ports e2e libres. Numéro D381 pris en lisant le registre. **`python3` ne résout pas sur ce poste** (raccourci du Store) : les commandes ont été jouées par `python` (3.15.2) ; une première tentative par `python3` n'a RIEN exécuté (« Python was not found », EXIT 49).
+
+### 2. La mesure d'avant (R-1), MESURÉE — `mesure-avant/`
+- **M1** : `neutralize-r45.py --e2e` en entier sur `0f011bf` : **1 sur 4**, exactement ce que D376 annonçait. Lecture de la sortie brute : sous R45-1 et R45-2 le test `postJson` est **`ok`** (il passe : il ne reproduit pas la condition) et le test `apiCall` rougit par `ECONNRESET` ; sous R45-4 les deux sont `ok`.
+- **M3 (R-4)** : la spec non mutée trois fois de suite, 3 passés chacune, **0 `ECONNRESET`** : la réparation de D343 tient, R-4 ne s'applique pas.
+- **M2, la matrice** (règle de la mesure et ses deux addendums, commités avant) : 2 × 2 × 2 bras (méthode × corps de réponse lu ou non × écart 0 ou 25 ms), trois répétitions, un processus Node frais par bras, `fetch` global SANS en-tête `connection: close`, fermeture serveur mesurée à 6 016 ms : **24 bras sur 24** — écart 0 : `ECONNRESET` ; écart 25 : réussi, dans les huit combinaisons. **H0 (D376) et H1 (corps non lu) sont réfutées ; H2 (l'écart) tient.** ⚠ L'écart de 25 ms est un SUBSTITUT du travail PostgreSQL du fixture.
+- **L'essai 1** (trois inscriptions simultanées) joué par la campagne : **n'a pas tenu**. **L'épreuve sur le vrai harnais** (addendum 2 ; sept exécutions, harnais muté puis restauré et prouvé par empreinte ET `git diff`) : sous keep-alive, `apiCall` ×3 laisse 2 sockets et le 4ᵉ appel rend `ECONNRESET` (×2) ; `createVerifiedAccount` successif laisse 1 socket, simultané 3, et **le 4ᵉ réussit** (×2 chacun) ; avec la correction : 0 socket, réussi.
+
+### 3. La correction (code de test) — deux fichiers
+- `e2e/specs/d265-socket-perimee.e2e.ts` : le test `postJson` (titre inchangé) réchauffe le pool par trois `apiCall("GET", "/health")` sans pause, bloque, puis appelle `createVerifiedAccount` ; un test neuf « source » lit `e2e/fixtures/harness.ts` sans ses commentaires et exige un seul `fetch(` (l'appel commun) et `appelHttp(` dans `postJson` et `apiCall` ; l'en-tête dit ce que D381 a mesuré et retire l'affirmation « trois appels successifs laissent deux connexions libres » (fausse pour `createVerifiedAccount`).
+- `neutralisation/neutralize-r45.py` : les titres portent leur cause (`ECONNRESET`, ou la phrase de la garde de source) ; calibration 7 → 9 bras ; R45-3 exige aussi le titre « source » ; R45-4 est lue par la garde de source. Interdits et tenus : `e2e/fixtures/harness.ts`, `e2e/playwright.config.ts`, `apps/`, `packages/`.
+
+### 4. La preuve d'après (R-3) — `mesure-apres/`
+`neutralize-r45.py --e2e` en entier : **4 sur 4, 0 muette, 0 non mesurée, code 0**, chaque morsure lue (`expect(` ET la cause du titre dans son bloc) ; spec non mutée verte ×3 (4 passés chacune) ; `harness.ts` et config : empreintes identiques à celles d'avant.
+
+### 5. Les six portes (sur secteur ; `portes/_index.txt`)
+typecheck 0 · lint 0 · test 0 · build 0 · test:int 0 (74 / 1 212) · test:e2e 0 ×2 (150 passés + 1 ignoré, le +1 est la garde de source) — **toutes à 0 dès la première passe** ; une campagne touchée (`r45`, rejouée en entier après la dernière modification) ; audits de secrets (a), (b), (c) triés (0 valeur réelle).
+
+### 6. Les décisions de la session (S-531 à S-543, à ratifier ; chacune dit ce qu'elle change pour Ko)
+- **S-531** — mesurer d'abord, sans rien modifier (R-1). *Pour Ko* : rien ; la campagne ne mordait bien que 1 garde sur 4.
+- **S-532** — l'hypothèse de D376 (« le corps posté ») est RÉFUTÉE. *Pour Ko* : l'explication écrite au backlog était fausse ; la correction ne s'appuie plus sur elle.
+- **S-533** — un addendum à la règle de la mesure (le facteur « écart », H2), écrit AVANT la matrice, après avoir lu le code en écrivant les bras. *Pour Ko* : un écart de forme déclaré ; la règle commitée d'abord n'avait que deux facteurs.
+- **S-534** — la matrice mesure le `fetch` brut avec un écart simulé, pas le fixture. *Pour Ko* : c'est une mesure partielle, écrite comme telle.
+- **S-535** — l'essai 1 (simultané) a été joué, versé, et abandonné ; l'épreuve sur le vrai harnais (addendum 2) conclut que la cause du 4ᵉ appel de `createVerifiedAccount` n'est PAS établie. *Pour Ko* : la garde livrée s'appuie sur ce qui se reproduit, pas sur une explication.
+- **S-536** — le test `postJson` réchauffe le pool par `apiCall`. *Pour Ko* : il garde « `postJson` ne prend pas une connexion morte que `apiCall` a laissée » (R45-1, R45-2, R45-3), pas une qualité propre à `postJson`.
+- **S-537** — R45-4 est lue par une garde de SOURCE (R-2 l'admet). *Pour Ko* : une lecture de texte (un seul `fetch(`, `appelHttp(` dans les deux fonctions) ; elle ne voit pas un autre client HTTP.
+- **S-538** — le lecteur de la campagne lit une cause PAR titre ; calibration 9 bras. *Pour Ko* : la garde de source n'est pas classée « muette » parce qu'elle ne rougit pas par `ECONNRESET`.
+- **S-539** — `harness.ts` et la configuration e2e ne bougent pas (empreintes comparées, contrôle de périmètre du contrôle de fin de lot). *Pour Ko* : la réparation de D343 est intacte.
+- **S-540** — `python3` ne résout pas sur ce poste ; les campagnes se jouent par `python`. *Pour Ko* : les fichiers d'autorité écrivent `python3` ; ici cette commande ne fait rien (entrée de backlog).
+- **S-541** — les campagnes touchées sont désignées à la main (`lancer-campagnes.py` ne regarde que l'arbre modifié et ignore les `.py`) : seule `r45`. *Pour Ko* : une seule campagne à rejouer, déjà rejouée.
+- **S-542** — le contrôle de fin de lot est joué une première fois AVANT les écritures de clôture (consigne). *Pour Ko* : il rend 0 condition manquée ; sa seule ligne rouge était son propre fichier de sortie, non suivi à l'instant du relevé.
+- **S-543** — la consigne ratifie « S-517 à S-530 » ; la section D380 ne définit que S-517 à S-528, et S-529 est décrite par la consigne elle-même. *Pour Ko* : **le texte de S-530 n'est écrit nulle part dans ce dépôt** (la question du rapport).
+
+### 7. Écarts de forme, DÉCLARÉS
+- **La règle de la mesure a deux addendums**, écrits après sa première version et AVANT la mesure qu'ils couvrent (l'addendum 1 pendant que la campagne M1 tournait, la matrice n'ayant pas démarré ; l'addendum 2 après l'essai 1) ; le premier commit de la règle ne les contient pas.
+- **`mesure-avant/conclusion.md` a une section « Suite » ajoutée APRÈS le premier commit de code** (commit `bd5a089`, qui verse l'essai 1 et l'épreuve) : la conclusion d'avant l'essai est restée celle du commit `c9f644f`, la suite est datée comme telle.
+- **Trois commits de code de test** (l'essai 1, la correction retenue, la correction de l'exemple de calibration) : le contrôle exige que les commits de code ne touchent que les deux fichiers de la table, ce qu'ils font ; D334 item 5 est tenu (les rouges de `c9f644f` précèdent le premier ; l'essai 1, rouge, précède le deuxième).
+- **Le contrôle de fin de lot « avant clôtures » rend son propre fichier de sortie comme une ligne non suivie** (condition 8) : sa seule ligne ✗.
+- **Une tentative de campagne par `python3` n'a rien exécuté** (voir 1).
+
+### 8. Écrit pour ne pas se lire comme tenu
+(1) **la cause du 4ᵉ appel de `createVerifiedAccount` n'est pas établie** (le travail PostgreSQL du fixture, le corps de réponse jamais lu et la simultanéité ne sont pas séparés sur le vrai harnais) ; (2) **la matrice mesure le `fetch` brut et un écart SIMULÉ** ; (3) **R45-4 n'a aucune issue observable de comportement** : seule une lecture de source la garde ; (4) le test `postJson` ne mord pas quand seule `postJson` perd `connection: close` ; (5) `loginContext` (`context.request`, client HTTP de Playwright) n'est toujours pas couvert (D343) ; (6) le coût en durée d'une garde de plus n'a pas été comparé à l'état machine (13 ms mesurées pour la garde de source) ; (7) la lecture adverse d'ouverture est de la MÊME session (`lecture-adverse/`), pas à froid ; (8) `python3` ; (9) ⛔ **la MFA (D-7) bloque toujours tout déploiement tant que Ko n'a pas joué ses gestes**.
+
+### 9. Pièces
+`docs/preuves/D381/` : `table-ouverture.md`, `consigne.md`, `lecture-adverse/`, `regle-mesure.md` (et ses addendums), `regle-portes.md`, `mesure-avant/` (campagne, matrice, épreuve, non mutée ×3, conclusion), `mesure-apres/` (essai 1, campagne, non mutée ×3, conclusion), `portes/`, `outils/controle-fin-de-lot.sh`, `audit-secrets-d381a` à `d381d` et leurs tris, `controle-fin-de-lot-avant-clotures.txt`, `controle-fin-de-lot.txt`.
 
 ## Session du 10/12/2026 — D380 · rang 82 CLOS SUR LE CODE, lot de CODE DE TEST : la famille « `DeletionSection` pas attendue » — la page de compte (Pro) et la vue de compte (client) attendent la fin du chargement de leurs sections avant le test
 
@@ -38085,3 +38271,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D378 | A | D378 — rang 80 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 80 — LA GARDE DES SORTIES CONSOLE D'`apps/client` QUI ROUGIT PAR INTERMITTENCE (`account-settings-view.test.tsx`) », verbatim : `docs/preuves/D378/consigne.md` ; S-492 à S-498 ratifiées) et **CLOS SUR LE CODE le 09/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-SEPT → CINQUANTE-HUIT ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : le fichier attend les TROIS chargements de sa page (réservations, rendez-vous, suppression) dans un `afterEach`, **un seul fichier de code, le test** ; **MESURÉ** : reproduit (0 sur 18 au repos, 1 sur 20 sous charge, identique à D377, 5 = 2 + 2 + 1, dont `DeletionSection` non nommée par la consigne) ; **INFÉRÉ** : le mécanisme ; ⛔ **la preuve ne discrimine pas** (taux de l'ordre de 2 %, vingt passes vertes sans correctif arrivent 2 fois sur 3) ; R-3 tenue (G1), `r32` 65/65 et `fc6` 12/12 à la main ; portes sur secteur, seconde passe e2e rouge sur `r62` hors lot (PIN « 0600 »), troisième verte ; S-499 à S-505 à ratifier ; pièces : `docs/preuves/D378/` ; section D378. |
 | D379 | A | D379 — rang 81 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 81 — LA SPEC `r62` QUI ROUGIT QUAND UN PIN TIRÉ AU HASARD S'ÉCRIT COMME UN NOMBRE DE LA PAGE », verbatim : `docs/preuves/D379/consigne.md` ; S-499 à S-505 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-HUIT → CINQUANTE-NEUF ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la spec cherche le PIN neuf là où il pourrait fuir (chemin et requête de l'adresse, texte rendu, champs, attributs), jamais dans les `<style>` ni le port, par une fonction pure (`e2e/fixtures/pin-fuite.ts`) ; **MESURÉ** : 57 PIN sur 9 790 faisaient rougir la spec d'avant (≈ 0,58 % par passe, 56 dans les `<style>`, 1 dans le port), **0 sur 9 790** après (six captures) ; **JOUÉ** : PIN forcé à « 5273 » et « 0600 », ancienne spec rouge, corrigée verte ; garde : 4 mutations sur 4, `neutralize-r62.py --int --e2e` 69 sur 69 ; portes sur secteur, `test` rouge hors lot à la première passe (`DeletionSection`, Pro), vert au rejeu unique, deux passes e2e vertes ; aucun fichier de production au diff ; S-506 à S-516 à ratifier ; pièces : `docs/preuves/D379/` ; section D379. |
 | D380 | A | D380 — rang 82 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 82 — LA FAMILLE « DeletionSection PAS ATTENDUE » : LA GARDE CONSOLE QUI FAIT ROUGIR LA PORTE `test` UN LOT SUR DEUX », verbatim : `docs/preuves/D380/consigne.md` ; S-506 à S-516 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-NEUF → SOIXANTE ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la page de compte (Pro) et la vue de compte (client) attendent la fin du chargement de leurs sections AVANT le corps du test (deux fichiers de test) ; **MESURÉ** : Pro 4 rouges sur 100 (`DeletionSection`), client 1 sur 200 (R-4 : la correction de D378 n'avait pas tenu) ⇒ après : 0 sur 100 et 0 sur 200 (le client : non probant, 0,37) ; **la garde mord partiellement** (mutation d'ensemble 100 / 100 par `AuthProvider`, mutation ciblée 0 / 100, témoin à serveur lent 0) ; six portes à 0 dès la première passe, deux passes e2e vertes, `r32` 65 / 65 ; aucun fichier de production, `test-setup.ts` intact ; S-517 à S-528 à ratifier ; pièces : `docs/preuves/D380/` ; section D380. |
+| D381 | A | D381 — rang 83 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 83 — LA GARDE DE D343 POUR `postJson` NE MORD PAS (`r45` : 1 garde sur 4) », verbatim : `docs/preuves/D381/consigne.md` ; S-517 à S-530 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE SOIXANTE → SOIXANTE ET UN ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la campagne `neutralize-r45.py` mord ses quatre gardes (avant : une) — le test `postJson` de la spec de garde réchauffe le pool par `apiCall`, une garde de SOURCE lit le contournement de l'appel commun, le lecteur de la campagne lit une cause par titre (deux fichiers de code de test) ; **MESURÉ** : l'hypothèse de D376 (le corps posté) est RÉFUTÉE par une matrice de 24 bras (l'échec ne dépend que de l'écart entre les appels), l'essai « trois inscriptions simultanées » n'a pas tenu et la cause du 4ᵉ appel de `createVerifiedAccount` n'est PAS établie ; `e2e/fixtures/harness.ts` et la configuration e2e intacts (empreintes) ; six portes à 0 dès la première passe, deux passes e2e vertes (150 + 1 ignoré) ; décisions S-531 à S-543 à ratifier ; **question du rapport : le texte de S-530** ; « RANG 84 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; section D381 ; pièces : `docs/preuves/D381/` |
