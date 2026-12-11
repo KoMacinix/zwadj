@@ -1,0 +1,5 @@
+D381 — empreintes sha256 des fichiers joués par la campagne d'après, à l'état de HEAD (D334, item 5)
+0c88ca10adc712ac891e7c17df969b9e5b19ba22ea8e490a8e3cbbe7ea9a60fb  e2e/specs/d265-socket-perimee.e2e.ts
+ac0b267f7d5c51e1e35578ec0fcae67c1429698abe3ddc35ec9ef87895e6e18e  e2e/fixtures/harness.ts
+9c7ac96fec10d02d06ed33a6e1e244b371cc0578c8e62be848c3dfe8647945f1  e2e/playwright.config.ts
+c915a1c520fcdba69ccc367281c22895a8e6d383f7445ba079e5412114ccbbe4  neutralisation/neutralize-r45.py
