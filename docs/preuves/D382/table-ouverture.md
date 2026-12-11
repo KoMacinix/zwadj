@@ -61,3 +61,21 @@ docs/preuves/D382/audit-secrets-d382b.txt
 docs/preuves/D382/tri-audit-d382b.txt
 ```
 Les trois fichiers de `docs/preuves/D382/outils/` sont des PIÈCES (D291), jamais des instruments promus : aucun n'exécute une campagne ni ne modifie l'arbre (la mutation joue des COPIES de l'outil).
+
+## G. Extension 3 (déclarée AVANT le commit des fichiers qu'elle couvre : les journaux des portes et leur préparation, la désignation des campagnes par l'outil corrigé, l'audit de secrets « c » et son tri). Chemins COMPLETS :
+```
+docs/preuves/D382/outils/filtrer-portes.py
+docs/preuves/D382/portes/_index.txt
+docs/preuves/D382/portes/campagnes-touchees.txt
+docs/preuves/D382/portes/typecheck.txt
+docs/preuves/D382/portes/lint.txt
+docs/preuves/D382/portes/test.txt
+docs/preuves/D382/portes/build.txt
+docs/preuves/D382/portes/test-int.txt
+docs/preuves/D382/portes/test-e2e.txt
+docs/preuves/D382/portes/test-e2e-2.txt
+docs/preuves/D382/portes/etat-machine-pendant.txt
+docs/preuves/D382/audit-secrets-d382c.txt
+docs/preuves/D382/tri-audit-d382c.txt
+```
+`docs/preuves/D382/outils/filtrer-portes.py` est une PIÈCE (D291) : elle ne rejoue aucune porte. Les journaux sont versés par `docs/preuves/D370/outils/verser.py` (jetons et nom d'utilisateur masqués ; lignes `[WebServer]` retirées et comptées en tête).
