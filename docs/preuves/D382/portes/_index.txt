@@ -1,0 +1,15 @@
+D382 — les six portes, sur secteur, sur le code de 25965d8 (HEAD au lancement ; aucun commit de code ne suit : les suivants sont des pieces et des .md), arbre propre, 11/12/2026
+Regle : docs/preuves/D382/regle-portes.md (commitee avant). Chaque compte s'imprime avec ce qu'il a parcouru et son attendu (D290).
+Pilote : docs/preuves/D340/portes/passe-secteur.sh (une piece de D340, rejouee telle quelle : refuse sur batterie, sans demon Docker, sans zwadj-db, avec un port d'e2e occupe ou un arbre sale) ; le brut reste HORS depot, la copie versee est masquee par docs/preuves/D370/outils/verser.py apres docs/preuves/D382/outils/filtrer-portes.py.
+porte                 code  duree   parcouru (attendu = tous verts, 0 echec)
+pnpm typecheck        0     20 s    tous les paquets
+pnpm lint             0     14 s    tous les paquets
+pnpm test             0     125 s   api-client 9 fichiers / 93 · api 113 / 2 065 · client 48 / 585 · pro 101 / 1 597 (0 echec)
+pnpm build            0     28 s    tous les paquets
+pnpm test:int         0     543 s   74 fichiers / 1 212 tests (0 echec)
+pnpm test:e2e (1)     0     430 s   150 passes + 1 ignore (0 echec)
+pnpm test:e2e (2)     0     456 s   150 passes + 1 ignore (0 echec ; « 7,6 min » dans le journal)
+Avant le lot (D381) : memes comptes a l'identique (api-client 9 / 93, api 113 / 2 065, client 48 / 585, pro 101 / 1 597, test:int 74 / 1 212, e2e 150 + 1 ignore) : ce lot n'ajoute aucun test que ces portes jouent (la calibration est un script Python de neutralisation/, que aucune porte ne lit).
+Aucune porte n'a rougi : pas de rejeu, pas de lecture de test rouge. Echantillons sur BATTERIE pendant la premiere passe : 0 sur 39 (etat-machine-pendant.txt).
+Ce que ces portes ne mesurent PAS (ecrit pour ne pas se lire comme tenu) : le lot (un outil de tri et sa calibration) ; elles prouvent seulement que l'arbre n'a pas regresse. La mesure du lot est la calibration, les cinq plages et la mutation (mesure-apres/).
+Avant la passe : Docker Desktop etait ETEINT (lance par la session) ; `docker compose up -d` a RECREE le conteneur zwadj-db (« Container zwadj-db Recreated », volume nomme conserve, D292) — declare au rapport comme ecriture sur l'environnement de Ko ; aucune donnee de la base de developpement n'a ete lue ni ecrite par ce lot (test:int travaille sur sa propre base).

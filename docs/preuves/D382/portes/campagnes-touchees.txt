@@ -1,0 +1,10 @@
+D382 — les campagnes TOUCHEES par le lot, designees PAR L'OUTIL CORRIGE sur la plage du lot (consigne § 4 ; regle des portes de D382)
+Commande : python neutralisation/lancer-campagnes.py --plage 117a692..25965d8 --liste   (l'outil de l'arbre, sha256 6019efd0114c8061545e2c1ddef00a718ee52886d8b29e77671b1dbbae7e6cab ; arbre propre au lancement)
+Sortie lue (copie) :
+  | plage lue : 117a692..HEAD (26 fichier(s)) ; arbre : 0 fichier(s) modifié(s) ou non suivi(s) depuis HEAD
+  | 26 fichier(s) examiné(s) → 0 campagne(s) concernée(s) sur 92.
+  |   (aucune — mais ce n'est PAS une preuve de livraison :
+  |    avant de livrer, relancer avec --tout.)
+Lecture : 26 fichiers examines (la plage seule : l'arbre etait propre), 0 campagne concernee sur 92. Les fichiers du lot hors docs et hors .md d'autorite sont neutralisation/lancer-campagnes.py et neutralisation/calibrer-lancer-campagnes.py.
+Confrontation du zero (S-448, pas une verite sur l'outil) : la recherche du nom des deux fichiers entre guillemets dans les 92 scripts neutralisation/neutralize-*.py rend 0 ; les 4 scripts qui nomment « lancer-campagnes » (neutralize-argon2.py, neutralize-available-on-api.py, neutralize-budgets.py, neutralize-s11b.py) le font dans des commentaires et des docstrings, jamais dans une chaine citee.
+Aucune campagne n'est donc jouee pour la preuve (R-4) ; --tout n'est pas joue (les certifications sont en pause, D336) ; ce zero n'est PAS une preuve de livraison (regle de lancer-campagnes.py).
