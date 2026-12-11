@@ -1,0 +1,9 @@
+# D381 — règle des portes (écrite et commitée AVANT leur passe)
+
+- **Quand** : après la dernière modification, sur secteur (sinon aucune commande : R-9 de D340), poste tenu éveillé (S-338), arbre propre, `C:/…`. `chrome`, `headless_shell` et `node` à 0 avant ; ports e2e libres ; `zwadj-db` en marche. L'interpréteur est `python` (le raccourci `python3` ne résout pas sur ce poste ; constaté, D381).
+- **Ordre** : `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `pnpm test:int`, `pnpm test:e2e` (deux passes complètes de suite : le lot touche un chemin e2e).
+- **Preuve du lot (R-3)** : `neutralize-r45.py --e2e` joué EN ENTIER après la modification : quatre gardes sur quatre mordues (trois si une cible est retirée par écrit, avec sa preuve), chacune lue par l'appel `expect` avec l'attendu et le reçu (`expect(` ET `ECONNRESET` dans le bloc d'erreur du titre attendu) ; la spec non mutée verte trois fois de suite ; restauration prouvée (arbre propre, empreintes identiques) ; puis deux passes e2e complètes vertes de suite.
+- **La porte `test`** : un rouge est lu AVANT tout rejeu ; un rouge d'un test HORS lot se rapporte, un seul rejeu décidé après lecture, déclaré (règle de D379 et D380). Ce lot ne touche aucun fichier que `pnpm test` joue (aucun fichier sous `apps/` ni `packages/`) : un rouge de `test` n'est donc pas le sien par construction, et se dit tel.
+- **Arrêts** : un `ECONNRESET` SANS mutation (R-4) ; un fichier interdit au diff (`e2e/fixtures/harness.ts`, `e2e/playwright.config.ts`, `apps/`, `packages/`) ; un rouge e2e HORS lot se lit avant tout rejeu et se rapporte.
+- **Campagnes** : celles que désigne `neutralisation/lancer-campagnes.py` (croisement avec `git diff --name-only`, aveugle aux `.py` : S-448) ET, à la main, `neutralize-r45.py` (le harnais du lot, déclaré par son chemin complet) ; dire lesquelles ont été jouées.
+- **Chaque compte s'imprime avec ce qu'il a parcouru et son attendu** (D290).
