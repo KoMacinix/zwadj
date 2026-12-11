@@ -1,0 +1,48 @@
+D383 - controle de fin de lot (avant-clotures) · 11/12/2026 15:56:07 · HEAD c96054d7036ec6f4f3f3168c5c0f6a7aabc9e121
+== les commits du lot (--first-parent) : 16
+  e43a9b1 docs(rang-85): D383 - table d'ouverture, seule
+  8bdd448 docs(rang-85): D383 - la consigne du relecteur, verbatim, en piece
+  a32d044 docs(rang-85): D383 - lecture adverse d'ouverture, avant toute mesure et tout .md d'autorite
+  3882305 docs(rang-85): D383 - regle de la mesure et regle des portes, avant toute passe
+  e129810 docs(rang-85): D383 - table d'ouverture, extension 1 (l'instrument, la mesure d'avant, les rouges, l'audit a), seule
+  e64234e test(rang-85): D383 - la calibration de lancer-campagnes.py etendue (24 bras : 5 bras du second niveau), ecrite AVANT le code
+  53470b0 docs(rang-85): D383 - la mesure d'avant (fc6 confirme non-manque ; 14 attendues sur 15 retrouvees, r72 manque ; la regle R-2 en lecture : 15
+  e03b05f feat(rang-85): D383 - lancer-campagnes.py retient aussi ce que citent les MESURES d'une campagne (un niveau, par suffixe, chaines avec « / 
+  31e72d2 docs(rang-85): D383 - table d'ouverture, extension 2 (les pieces d'apres, l'audit b), seule
+  2f45c49 docs(rang-85): D383 - table d'ouverture, extension 3 (la calibration corrigee rejouee contre l'outil de 3a627e5), seule
+  1030c6b test(rang-85): D383 - la calibration : le bras « nom nu » vise un fichier de la racine (la mutation M4 etait muette)
+  3d49738 docs(rang-85): D383 - la mesure d'apres (15 attendues sur 15 retrouvees, 4 en plus ; calibration 24/24 ; 6 mutations sur 6 mordent, M4 trouv
+  ebbb614 docs(rang-85): D383 - table d'ouverture, extensions 4 et 5 (portes, designation, audit c ; controle de fin de lot, audit d, rapport), seule
+  f346802 docs(rang-85): D383 - les six portes (0, deux passes e2e vertes), la designation des campagnes par l'outil corrige (0 sur la plage du lot), 
+  1b0717a docs(rang-85): D383 - le script du controle de fin de lot (avec la regle 1 d))
+  c96054d docs(rang-85): D383 - le script du controle de fin de lot : les noms des audits (d383a, d383b)
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de e43a9b1 : docs/preuves/D383/table-ouverture.md (attendu docs/preuves/D383/table-ouverture.md)
+== 2. tout fichier du diff est declare par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non declares sur 41 examines : 0 (attendu 0)
+== 3. le perimetre hors docs : l'outil et sa calibration, rien d'autre
+  ✓ fichiers hors docs et hors autorites : neutralisation/calibrer-lancer-campagnes.py neutralisation/lancer-campagnes.py (attendu neutralisation/calibrer-lancer-campagnes.py neutralisation/lancer-campagnes.py)
+  ✓ aucun fichier de production, aucune campagne, aucun e2e, aucune migration : 0 (attendu 0)
+== 4. l'ordre
+  ✓ regle de la mesure (3882305) avant la mesure d'avant (53470b0) : oui (attendu oui)
+  ✓ la mesure d'avant (conclusion 53470b0) commitee AVANT le premier commit de code (e03b05f) : oui (attendu oui)
+  ✓ la calibration (e64234e) ecrite AVANT ses rouges (53470b0) : oui (attendu oui)
+  ✓ D334 item 5 : les rouges joues (53470b0) AVANT le premier commit de code (e03b05f) : oui (attendu oui)
+  ✓ les rouges et leurs empreintes dans le MEME commit : oui (attendu oui)
+  ✓ le code (e03b05f) avant les pieces d'apres (3d49738) : oui (attendu oui)
+  ✓ les commits qui touchent l'outil ne touchent que lui : neutralisation/lancer-campagnes.py (attendu neutralisation/lancer-campagnes.py)
+  ✓ l'audit (a) (53470b0) commite avec ou avant les pieces de la mesure d'avant : oui (attendu oui)
+  ✓ l'audit (b) (3d49738) commite avec ou avant les pieces d'apres : oui (attendu oui)
+  ✓ regle des portes (3882305) avant les portes (f346802) : oui (attendu oui)
+  (ecritures d'autorite : non encore ecrites — mode avant-clotures ; elles se verifieront au controle final)
+  ✓ la lecture adverse (a32d044) est deja commitee : oui (attendu oui)
+== 5. les extensions de la table : chacune SEULE (attendu : toutes ; les ecarts sont ECRITS au rapport, pas masques)
+  ✓ extensions (commits qui touchent la table apres le premier) SEULES : 4 (attendu 4)
+== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale
+  (non encore applicable : la table se recopie aux ecritures de cloture)
+== 7. regle 1 d) : les S-n de la session (a partir de S-559) du rapport et de la section D383 sont deux listes egales
+  (non encore applicable : la section et le rapport s'ecrivent aux ecritures de cloture)
+== 8. bilan : 0 condition(s) manquee(s)
+== 9. l'arbre
+  ✓ lignes de git status --short : 0 (attendu 0)
+  ✓ stash : 0 (attendu 0)
