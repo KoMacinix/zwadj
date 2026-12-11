@@ -67,6 +67,7 @@ python3 neutralisation/lancer-campagnes.py       # les campagnes que le lot TOUC
 Le second croise `git diff --name-only HEAD` avec les fichiers que lit chaque
 campagne, et ne joue que les concernées — un lot peut périmer l'ancre d'une cible
 sans qu'aucune porte ne le dise. `--tout` avant une LIVRAISON.
+⛔ *(D382, 11/12/2026 — annoté, pas réécrit : le tri ne se limite plus à l'arbre modifié. **Pour un lot déjà COMMITÉ : `python neutralisation/lancer-campagnes.py --plage <SHA de départ>..HEAD`** — le diff des deux bouts, en plus de l'arbre ; il retient aussi les `.py`, les tests et specs donnés relativement à leur application ou à `e2e/`, et le script de la campagne elle-même. **Il ne voit toujours pas** une campagne choisie pour un fichier VOISIN que nulle chaîne citée ne désigne (mesuré : 2 désignations sur 16, `docs/preuves/D382/mesure-apres/`). Sur le poste de Ko, `python` ; `python3` y est l'alias du Store.)*
 
 ⛔ Une garde qui ne mord pas n'est pas une garde. Un test vert qui ne mesure
 rien est pire que pas de test : il donne une assurance fausse.
@@ -88,6 +89,7 @@ exécuté (D262).
 
 Présenter : le `git diff`, les portes exécutées AVEC leurs chiffres, et les
 limites restantes. Puis s'arrêter.
+⛔ *(D382, règle de Ko du 11/12/2026 — D276 appliqué au rapport)* : **toute décision S-n que le rapport cite est écrite dans la section de son lot AVANT le push** ; le contrôle de fin de lot compte les deux listes et elles doivent être égales (`AGENTS.md`, bullet « UNE DÉCISION S-n QUE LE RAPPORT CITE… »).
 
 ⛔ **UN LOT PAR SESSION.** Quand un lot est clos ou livré, **dire à Ko d'ouvrir une
 nouvelle session, et s'arrêter**. Un lot découvert en cours de route se **REPORTE au
