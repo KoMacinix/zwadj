@@ -1,0 +1,5 @@
+D381 — empreintes sha256 des fichiers JOUÉS par M1, M3 et la matrice, à l'état de la mesure d'avant (D334, item 5)
+1f11ca3d556cc6effc6a4d0d83ea2bab74ad96c2970635d8eff6a728908c1848  e2e/specs/d265-socket-perimee.e2e.ts
+ac0b267f7d5c51e1e35578ec0fcae67c1429698abe3ddc35ec9ef87895e6e18e  e2e/fixtures/harness.ts
+9c7ac96fec10d02d06ed33a6e1e244b371cc0578c8e62be848c3dfe8647945f1  e2e/playwright.config.ts
+9a0a7ed08d47375d04922e085740a67c846a4caf15f2489d5c68ccf6edffbd8f  neutralisation/neutralize-r45.py

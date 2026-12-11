@@ -1,0 +1,4 @@
+D381 — état machine relevé autour de la campagne M1 (relevés de session, une ligne chacun)
+M1 AVANT  : 10-12-2026 18:54:35 | SECTEUR | RAM libre 6,268 Mo | chrome 0 | headless_shell 0 | node 0
+M1 APRÈS  : 10-12-2026 18:53:59 | SECTEUR | RAM libre 6,341 Mo | chrome 0 | headless_shell 0 | node 0
+(la matrice relève son état dans sa propre sortie ; M3 : même poste, secteur, mêmes processus à 0)
