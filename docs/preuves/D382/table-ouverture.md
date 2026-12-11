@@ -46,3 +46,18 @@ docs/preuves/D382/audit-secrets-d382a.txt
 docs/preuves/D382/tri-audit-d382a.txt
 ```
 `docs/preuves/D382/outils/mesure-avant.py` est une PIÈCE (D291), jamais un instrument promu : il extrait l'outil de `117a692` par `git show`, n'exécute aucune campagne et n'écrit que sous `--sortie`. Les rouges sont la calibration `neutralisation/calibrer-lancer-campagnes.py` (section B) jouée contre l'outil de `117a692` : elle doit rougir, par une assertion lue, AVANT le premier commit de code.
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre : les instruments et les pièces d'APRÈS le code, l'audit de secrets « b » et son tri). Chemins COMPLETS :
+```
+docs/preuves/D382/outils/mesure-apres.py
+docs/preuves/D382/outils/mesure-voisinage.py
+docs/preuves/D382/outils/mutation-outil.py
+docs/preuves/D382/mesure-apres/plages.txt
+docs/preuves/D382/mesure-apres/voisinage.txt
+docs/preuves/D382/mesure-apres/mutations.txt
+docs/preuves/D382/mesure-apres/calibration-verte.txt
+docs/preuves/D382/mesure-apres/conclusion.md
+docs/preuves/D382/audit-secrets-d382b.txt
+docs/preuves/D382/tri-audit-d382b.txt
+```
+Les trois fichiers de `docs/preuves/D382/outils/` sont des PIÈCES (D291), jamais des instruments promus : aucun n'exécute une campagne ni ne modifie l'arbre (la mutation joue des COPIES de l'outil).
