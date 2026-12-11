@@ -110,13 +110,13 @@ def main():
         # D383 (rang 85) : le SECOND NIVEAU. g cite une MESURE (un test) ; h cite une CIBLE (un fichier qui n'est pas un test).
         ("neutralisation/neutralize-g.py", camp(['TEST = "src/dir/g.test.tsx"'])),
         ("neutralisation/neutralize-h.py", camp(['CIBLE = "apps/pro/src/lib/h-cible.ts"'])),
-        ("apps/pro/src/dir/g.test.tsx", 'const A = "lib/commun.ts";\nconst B = "nu.ts";\nconst C = "lib/g-dep.ts";\n'),   # une mesure : cite commun, un nom nu, g-dep
+        ("apps/pro/src/dir/g.test.tsx", 'const A = "lib/commun.ts";\nconst B = "racine.json";\nconst C = "lib/g-dep.ts";\n'),   # une mesure : cite commun, un nom nu (de la racine), g-dep
         ("apps/pro/src/lib/h-cible.ts", 'const A = "lib/commun.ts";\nconst B = "lib/h-dep.ts";\n'),                       # PAS une mesure : cite commun, h-dep
         ("apps/pro/src/lib/commun.ts", "export const commun = 0;\n"),
         ("apps/pro/src/lib/h-dep.ts", "export const hDep = 0;\n"),
         ("apps/pro/src/lib/g-dep.ts", 'const A = "lib/g-deep.ts";\n'),                                                  # cité par la mesure ; cite lui-même g-deep (3e niveau)
         ("apps/pro/src/lib/g-deep.ts", "export const gDeep = 0;\n"),
-        ("apps/pro/src/nu.ts", "export const nu = 0;\n"),
+        ("racine.json", "{}\n"),                                                                                      # un fichier de la RACINE cité par un nom nu (comme package.json)
         ("apps/api/src/a.ts", "export const a = 0;\n"),
         ("neutralisation/outil.py", "x = 0\n"),
         ("e2e/specs/c.e2e.ts", "export const c = 0;\n"),
@@ -135,7 +135,7 @@ def main():
     q1 = valider("commun", ("apps/pro/src/lib/commun.ts", "export const commun = 1;\n"))
     q2 = valider("h-dep", ("apps/pro/src/lib/h-dep.ts", "export const hDep = 1;\n"))
     q3 = valider("g-deep", ("apps/pro/src/lib/g-deep.ts", "export const gDeep = 1;\n"))
-    q4 = valider("nu", ("apps/pro/src/nu.ts", "export const nu = 1;\n"))
+    q4 = valider("racine", ("racine.json", '{"v": 1}\n'))
     q5 = valider("g-dep", ("apps/pro/src/lib/g-dep.ts", 'const A = "lib/g-deep.ts"; // modifié\n'))
 
     print("\nBras de la PLAGE (l'arbre est propre : sans l'option l'outil ne voit rien) :")
@@ -172,7 +172,7 @@ def main():
     bras("un fichier cité SEULEMENT par un fichier qui n'est pas une mesure ne désigne pas la campagne (h) → 0",
          ["--plage", f"{q1}..{q2}", "--liste"], [], examines=1)
     bras("un seul niveau : ce que cite un fichier cité par une mesure ne désigne pas → 0", ["--plage", f"{q2}..{q3}", "--liste"], [], examines=1)
-    bras("un nom nu (sans « / ») cité par une mesure n'est pas rapproché (limite écrite : « migration.sql » désignerait tout) → 0",
+    bras("un nom nu (sans « / ») cité par une mesure n'est pas lu au second niveau, même s'il existe à la racine (`package.json` désignerait tout) → 0",
          ["--plage", f"{q3}..{q4}", "--liste"], [], examines=1)
     bras("un AUTRE fichier cité par la même mesure (g-dep.ts) désigne aussi la campagne → g",
          ["--plage", f"{q4}..{q5}", "--liste"], ["neutralize-g.py"], examines=1, contient=["cité par apps/pro/src/dir/g.test.tsx"])
