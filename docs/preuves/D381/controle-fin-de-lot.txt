@@ -1,0 +1,60 @@
+D381 - controle de fin de lot (final) · 10/12/2026 20:14:10 · HEAD a3588c34b9b00f7815c1e41c2ef12d162ec8a01c
+== les commits du lot (--first-parent) : 28
+  9e4b80f docs(rang-83): D381 - table d'ouverture, seule
+  0d69bb5 docs(rang-83): D381 - la consigne du relecteur, verbatim
+  7e6ec1a docs(rang-83): D381 - la lecture adverse d'ouverture (avant toute mesure et tout .md d'autorite)
+  afc814a docs(rang-83): D381 - la regle de la mesure (M1 campagne, M2 matrice H0/H1, M3 sans mutation), avant la mesure
+  bc29af5 docs(rang-83): D381 - table d'ouverture, extension 1 (la mesure d'avant), seule
+  ed394a5 docs(rang-83): D381 - addendum 1 a la regle de la mesure (H2 : l'ecart entre appels), avant la matrice
+  699de3e docs(rang-83): D381 - la matrice (methode x corps x ecart) : instrument fige avant sa passe
+  d86157d docs(rang-83): D381 - table d'ouverture, extension 2 (audit de secrets a et son tri), seule
+  c9f644f docs(rang-83): D381 - la mesure d'avant (R-1) : campagne r45 1 sur 4, matrice 24/24 (H2 : l'ecart entre appels), spec non mutee x3 verte ; a
+  2cf37a4 docs(rang-83): D381 - la regle des portes, avant leur passe
+  e960dd8 docs(rang-83): D381 - table d'ouverture, extension 3 (la spec de garde), seule
+  88d2297 test(e2e): D381 - la garde postJson de D265 fait trois inscriptions SIMULTANEES (successives, elle passait sans la correction)
+  ff0f0e1 docs(rang-83): D381 - addendum 2 a la regle de la mesure (l'epreuve sur le vrai harnais), avant sa passe
+  6a7feb0 docs(rang-83): D381 - table d'ouverture, extension 4 (l'epreuve sur le vrai harnais, l'essai simultane), seule
+  b709e8e docs(rang-83): D381 - l'epreuve sur le vrai harnais : instrument fige avant sa passe
+  bd5a089 docs(rang-83): D381 - l'essai 1 (simultane) n'a pas tenu ; l'epreuve sur le vrai harnais (7 executions, harnais restaure et prouve)
+  c4e17d5 docs(rang-83): D381 - table d'ouverture, extension 5 (neutralize-r45.py), seule
+  3becddd test(e2e): D381 - la garde postJson rechauffe le pool par apiCall (mesure), garde de SOURCE pour le contournement de postJson ; neutralize-r
+  bf7be29 test(e2e): D381 - neutralize-r45 : l'exemple de calibration de la garde de SOURCE a la forme d'une assertion Playwright
+  1508348 docs(rang-83): D381 - table d'ouverture, extension 6 (pieces d'apres, audits, portes, controle), seule
+  85d4755 docs(rang-83): D381 - la mesure d'apres : campagne r45 4 sur 4, spec non mutee x3 verte, harnais et config intacts (empreintes) ; audit (b) 
+  b7e67a9 docs(rang-83): D381 - les six portes (0, deux passes e2e vertes), la campagne touchee (r45, 4 sur 4), l'audit (c) et son tri
+  3307d91 docs(rang-83): D381 - le controle de fin de lot, joue AVANT les ecritures de cloture (0 condition manquee ; la seule ligne rouge est son pro
+  ca9534c docs(rang-83): D381 - l'arbitrage de Ko (adoption de la consigne du rang 83) en premiere ecriture d'autorite, seul
+  989c3ca docs(rang-83): D381 - ecritures de cloture de ZWADJ_CONTINUITE.md (ordre des rangs, table recopiee, etat de cloture, section D381, registre)
+  50efe7b docs(rang-83): D381 - ecritures de cloture de ZWADJ_BACKLOG.md (l'entree r45 fermee et annotee, cinq entrees neuves)
+  a6190a6 docs(rang-83): D381 - ecritures de cloture d'AGENTS.md (entree de chaine du rang 83, l'invariant de D343 precise, les mentions r45 1 sur 4 a
+  a3588c3 docs(rang-83): D381 - l'audit de secrets (d) et son tri
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de 9e4b80f : docs/preuves/D381/table-ouverture.md (attendu docs/preuves/D381/table-ouverture.md)
+== 2. tout fichier du diff est declare par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non declares sur 52 examines : 0 (attendu 0)
+== 3. le perimetre hors docs : la spec de garde et le harnais de la campagne, rien d'autre
+  ✓ fichiers hors docs et hors autorites : e2e/specs/d265-socket-perimee.e2e.ts neutralisation/neutralize-r45.py (attendu e2e/specs/d265-socket-perimee.e2e.ts neutralisation/neutralize-r45.py)
+  ✓ aucun fichier de production, aucun harnais e2e (fixtures), aucune config, aucune migration : 0 (attendu 0)
+== 4. l'ordre
+  ✓ regle de la mesure (afc814a) avant la premiere mesure (c9f644f) : oui (attendu oui)
+  ✓ l'instrument de la matrice (699de3e) fige AVANT sa passe (c9f644f) : oui (attendu oui)
+  ✓ la mesure d'avant (conclusion c9f644f) commitee AVANT le premier fichier de test modifie (88d2297) : oui (attendu oui)
+  ✓ D334 item 5 : les rouges joues (c9f644f) AVANT le premier commit de code (88d2297) : oui (attendu oui)
+  ✓ le code (88d2297) avant les pieces d'apres (85d4755) : oui (attendu oui)
+  ✓ le harnais de campagne modifie (3becddd) avant les pieces d'apres : oui (attendu oui)
+  ✓ les commits de code ne touchent que la spec et le harnais de la campagne : e2e/specs/d265-socket-perimee.e2e.ts neutralisation/neutralize-r45.py (attendu e2e/specs/d265-socket-perimee.e2e.ts neutralisation/neutralize-r45.py)
+  ✓ l'audit (a) (c9f644f) commite avec ou avant les pieces de la mesure d'avant : oui (attendu oui)
+  ✓ regle des portes (2cf37a4) avant les portes (b7e67a9) : oui (attendu oui)
+  ✓ lecture adverse (7e6ec1a) avant le premier .md d'autorite (ca9534c) : oui (attendu oui)
+  ✓ consigne versee (0d69bb5) avant le premier .md d'autorite : oui (attendu oui)
+  ✓ la premiere ecriture d'autorite est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 83 : 1 (attendu 1)
+  ✓ calibration, bras negatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+== 5. les extensions de la table : chacune SEULE (attendu : toutes ; les ecarts sont ECRITS au rapport, pas masques)
+  ✓ extensions (commits qui touchent la table apres le premier) SEULES : 6 (attendu 6)
+== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale
+  ✓ table recopiee (lignes 106 contre 106) : identique (attendu identique)
+== 7. bilan : 0 condition(s) manquee(s)
+== 8. l'arbre
+  ✓ lignes de git status --short : 0 (attendu 0)
+  ✓ stash : 0 (attendu 0)
