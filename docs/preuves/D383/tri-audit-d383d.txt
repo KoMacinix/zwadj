@@ -1,0 +1,5 @@
+Tri de l'audit (d) de D383 (sortie scellee : audit-secrets-d383d.txt, execution du 11/12/2026 sur l'arbre avec le rapport final non commite). Alertes ABSENTES de la sortie scellee precedente (D383 c, 15 713 contextes ; celle-ci en lit 15 715) : 2 (ventilation : mot-de-passe 1 · jeton 1).
+(1) [mot-de-passe] docs/preuves/D383/tri-audit-d383c.txt : MA PROSE du tri de l'audit (c), qui recite le NOM d'un champ de test (`mustChangePassword`) ; un nom, aucune valeur. Entre au depot (commit f346802) apres la sortie scellee precedente : c'est pourquoi l'alerte est nouvelle.
+(2) [jeton] docs/preuves/D383/tri-audit-d383c.txt : MA PROSE du tri (c), qui rappelle le MOTIF de recherche `token=` ; un motif, aucune valeur. Meme cause.
+Verdict : 0 valeur reelle. Le rapport final ne contient aucune cle, aucun secret, aucun identifiant ; aucun journal a valeurs reelles dans cette session.
+Calibration du tri (deux bras, rejouee a chaque lancement) : negatif « D298 contre elle-meme : 0 nouvelle », positif « D298 contre D297 : 2 nouvelles ».
