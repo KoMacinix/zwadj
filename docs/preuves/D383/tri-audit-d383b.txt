@@ -1,0 +1,4 @@
+Tri de l'audit (b) de D383 (sortie scellee : audit-secrets-d383b.txt, execution du 11/12/2026 sur l'arbre avec les pieces d'apres non commitees). Alertes ABSENTES de la sortie scellee precedente (D383 a, 15 710 contextes ; celle-ci en lit 15 711) : 1 (ventilation : jeton 1).
+(1) [jeton] docs/preuves/D383/tri-audit-d383a.txt : MA PROSE du tri de l'audit (a), qui rappelle le MOTIF de recherche `token=` ; un motif, aucune valeur. Entre au depot (commit 53470b0) apres la sortie scellee precedente : c'est pourquoi l'alerte est nouvelle.
+Verdict : 0 valeur reelle. Aucun journal a valeurs reelles dans cette session (aucune campagne, aucune porte lancee ; les mutations et la calibration jouent des COPIES de l'outil et un depot jetable ; le nom d'utilisateur est masque dans les sorties versees).
+Calibration du tri (deux bras, rejouee a chaque lancement) : negatif « D298 contre elle-meme : 0 nouvelle », positif « D298 contre D297 : 2 nouvelles ».

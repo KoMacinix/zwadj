@@ -1,0 +1,91 @@
+D383 — la calibration (24 bras) sur l'outil CORRIGÉ de l'arbre, le 11/12/2026, secteur (python neutralisation/calibrer-lancer-campagnes.py)
+outil sha256 : f59434d404a9f79800988ee1eca782b36ae7e6cc0f411658baab04d3269ed7d1 ; calibration sha256 : 5788cc1ace4f5ee0ac322fa7399ccbfe9db4e17ea0002bef035a438d7acdd958
+
+calibration de : C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\neutralisation\lancer-campagnes.py
+dépôt jetable  : C:\Users\<utilisateur>\AppData\Local\Temp\d382-calib-depot-8z54rdlx
+
+Bras de la PLAGE (l'arbre est propre : sans l'option l'outil ne voit rien) :
+  ✓ référence : sans option, arbre propre → 0 campagne (comportement d'avant, inchangé)
+      mesuré  : sortie 0 · désignées [] · fichiers examinés 0
+      attendu : sortie 0 · désignées [] · fichiers examinés non exigé
+  ✓ plage connue SANS campagne touchée : un commit de docs → 0
+      mesuré  : sortie 0 · désignées [] · fichiers examinés 1
+      attendu : sortie 0 · désignées [] · fichiers examinés 1
+  ✓ plage connue AVEC une campagne : un chemin depuis la racine → a
+      mesuré  : sortie 0 · désignées ['neutralize-a.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-a.py'] · fichiers examinés 1
+  ✓ un fichier .py cité par une campagne → b
+      mesuré  : sortie 0 · désignées ['neutralize-b.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-b.py'] · fichiers examinés 1
+  ✓ une spec relative à e2e/ (`specs/…`) → c
+      mesuré  : sortie 0 · désignées ['neutralize-c.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-c.py'] · fichiers examinés 1
+  ✓ un test relatif à une application (`src/dir/d.test.tsx`) → d
+      mesuré  : sortie 0 · désignées ['neutralize-d.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-d.py'] · fichiers examinés 1
+  ✓ le script de la campagne elle-même, quand il change → e
+      mesuré  : sortie 0 · désignées ['neutralize-e.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-e.py'] · fichiers examinés 1
+  ✓ plusieurs commits dans une plage → l'union (a, b, c, d)
+      mesuré  : sortie 0 · désignées ['neutralize-a.py', 'neutralize-b.py', 'neutralize-c.py', 'neutralize-d.py'] · fichiers examinés 4
+      attendu : sortie 0 · désignées ['neutralize-a.py', 'neutralize-b.py', 'neutralize-c.py', 'neutralize-d.py'] · fichiers examinés 4
+  ✓ un fichier modifié puis rétabli dans la plage : le diff des deux bouts → 0 (limite écrite : lecture adverse LA-5)
+      mesuré  : sortie 0 · désignées [] · fichiers examinés 0
+      attendu : sortie 0 · désignées [] · fichiers examinés 0
+  ✓ le leurre (f) n'est jamais désigné par une plage qui ne touche pas son fichier
+      mesuré  : sortie 0 · désignées ['neutralize-a.py', 'neutralize-b.py', 'neutralize-c.py', 'neutralize-d.py', 'neutralize-e.py'] · fichiers examinés 6
+      attendu : sortie 0 · désignées ['neutralize-a.py', 'neutralize-b.py', 'neutralize-c.py', 'neutralize-d.py', 'neutralize-e.py'] · fichiers examinés non exigé · absent ['neutralize-f.py  (']
+
+Bras de l'EN-TÊTE (D290 : un compteur rend ce qu'il a parcouru) :
+  ✓ l'en-tête imprime la plage lue ET le nombre de fichiers examinés
+      mesuré  : sortie 0 · désignées ['neutralize-a.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-a.py'] · fichiers examinés 1 · contient ['928a2c2ed73034836aba5c800256a4ac19b7213b..5b52c23466760c64a2144d43f086a4b236572767', 'plage lue']
+  ✓ plage vide : 0 fichier examiné, dit comme tel (jamais un silence)
+      mesuré  : sortie 0 · désignées [] · fichiers examinés 0
+      attendu : sortie 0 · désignées [] · fichiers examinés 0 · contient ['0 fichier(s) examiné(s)']
+
+Bras du REFUS (une plage invalide ne rend pas « 0 campagne ») :
+  ✓ référence inconnue → sortie 2
+      mesuré  : sortie 2 · désignées [] · fichiers examinés None
+      attendu : sortie 2 · désignées [] · fichiers examinés non exigé · contient ['plage']
+  ✓ trois points `A...B` refusé → sortie 2
+      mesuré  : sortie 2 · désignées [] · fichiers examinés None
+      attendu : sortie 2 · désignées [] · fichiers examinés non exigé · contient ['plage']
+  ✓ sans `..` → sortie 2
+      mesuré  : sortie 2 · désignées [] · fichiers examinés None
+      attendu : sortie 2 · désignées [] · fichiers examinés non exigé · contient ['plage']
+  ✓ borne vide `A..` → sortie 2
+      mesuré  : sortie 2 · désignées [] · fichiers examinés None
+      attendu : sortie 2 · désignées [] · fichiers examinés non exigé · contient ['plage']
+
+Bras du SECOND NIVEAU (D383 : ce que citent les MESURES d'une campagne, un niveau, chaînes avec « / ») :
+  ✓ un fichier cité par une MESURE désigne la campagne (le même fichier est cité par la cible de h : h non désignée) → g
+      mesuré  : sortie 0 · désignées ['neutralize-g.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-g.py'] · fichiers examinés 1 · contient ['cité par apps/pro/src/dir/g.test.tsx'] · absent ['neutralize-h.py  (']
+  ✓ un fichier cité SEULEMENT par un fichier qui n'est pas une mesure ne désigne pas la campagne (h) → 0
+      mesuré  : sortie 0 · désignées [] · fichiers examinés 1
+      attendu : sortie 0 · désignées [] · fichiers examinés 1
+  ✓ un seul niveau : ce que cite un fichier cité par une mesure ne désigne pas → 0
+      mesuré  : sortie 0 · désignées [] · fichiers examinés 1
+      attendu : sortie 0 · désignées [] · fichiers examinés 1
+  ✓ un nom nu (sans « / ») cité par une mesure n'est pas lu au second niveau, même s'il existe à la racine (`package.json` désignerait tout) → 0
+      mesuré  : sortie 0 · désignées [] · fichiers examinés 1
+      attendu : sortie 0 · désignées [] · fichiers examinés 1
+  ✓ un AUTRE fichier cité par la même mesure (g-dep.ts) désigne aussi la campagne → g
+      mesuré  : sortie 0 · désignées ['neutralize-g.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-g.py'] · fichiers examinés 1 · contient ['cité par apps/pro/src/dir/g.test.tsx']
+
+Bras de l'ARBRE MODIFIÉ (le comportement sans option) :
+  ✓ sans option, un fichier modifié non commité → f (comportement d'avant : arbre depuis HEAD)
+      mesuré  : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés 1
+  ✓ avec une plage ET un arbre modifié : l'union → a, f
+      mesuré  : sortie 0 · désignées ['neutralize-a.py', 'neutralize-f.py'] · fichiers examinés 2
+      attendu : sortie 0 · désignées ['neutralize-a.py', 'neutralize-f.py'] · fichiers examinés 2
+
+Bras de la campagne qui ne lit rien (jamais ignorée en silence) :
+  ✓ la campagne e ne lit aucun fichier hors d'elle-même : signalée
+      mesuré  : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés 1
+      attendu : sortie 0 · désignées ['neutralize-f.py'] · fichiers examinés non exigé · contient ['neutralize-e.py', 'AUCUN fichier']
+
+CALIBRATION : 24 bras tenus sur 24 examinés (attendu : 24 sur 24), 0 manqué(s)

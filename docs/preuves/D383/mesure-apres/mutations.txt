@@ -1,0 +1,25 @@
+D383 — R-3 (3) : la calibration jouée sur des COPIES mutées de l'outil (l'arbre n'est jamais modifié)
+outil de l'arbre, sha256 avant : f59434d404a9f79800988ee1eca782b36ae7e6cc0f411658baab04d3269ed7d1
+
+TÉMOIN non muté : sortie 0 (attendu 0) · CALIBRATION : 24 bras tenus sur 24 examinés (attendu : 24 sur 24), 0 manqué(s)
+M1 le niveau « mesure » est retiré (R-3 (3)) : ancre 1 → 0 · sortie 1 (attendu 1) · 2 bras manqué(s) · MORD
+     ✗ un fichier cité par une MESURE désigne la campagne (le même fichier est cité par la cible de h : h non désignée) → g
+     ✗ un AUTRE fichier cité par la même mesure (g-dep.ts) désigne aussi la campagne → g
+M2 la reconnaissance d'une mesure ne reconnaît plus rien : ancre 1 → 0 · sortie 1 (attendu 1) · 2 bras manqué(s) · MORD
+     ✗ un fichier cité par une MESURE désigne la campagne (le même fichier est cité par la cible de h : h non désignée) → g
+     ✗ un AUTRE fichier cité par la même mesure (g-dep.ts) désigne aussi la campagne → g
+M3 ce que cite une CIBLE (un fichier qui n'est pas une mesure) est lu aussi : ancre 1 → 0 · sortie 1 (attendu 1) · 2 bras manqué(s) · MORD
+     ✗ un fichier cité par une MESURE désigne la campagne (le même fichier est cité par la cible de h : h non désignée) → g
+     ✗ un fichier cité SEULEMENT par un fichier qui n'est pas une mesure ne désigne pas la campagne (h) → 0
+M4 les noms nus sont rapprochés au second niveau : ancre 1 → 0 · sortie 1 (attendu 1) · 1 bras manqué(s) · MORD
+     ✗ un nom nu (sans « / ») cité par une mesure n'est pas lu au second niveau, même s'il existe à la racine (`package.json` désignerait tout) → 0
+M5 le troisième niveau est lu (les fichiers cités sont lus à leur tour) : ancre 1 → 0 · sortie 1 (attendu 1) · 3 bras manqué(s) · MORD
+     ✗ un fichier cité par une MESURE désigne la campagne (le même fichier est cité par la cible de h : h non désignée) → g
+     ✗ un fichier cité SEULEMENT par un fichier qui n'est pas une mesure ne désigne pas la campagne (h) → 0
+     ✗ un seul niveau : ce que cite un fichier cité par une mesure ne désigne pas → 0
+M6 la sortie ne dit plus « cité par <la mesure> » : ancre 1 → 0 · sortie 1 (attendu 1) · 2 bras manqué(s) · MORD
+     ✗ un fichier cité par une MESURE désigne la campagne (le même fichier est cité par la cible de h : h non désignée) → g
+     ✗ un AUTRE fichier cité par la même mesure (g-dep.ts) désigne aussi la campagne → g
+
+outil de l'arbre, sha256 après : f59434d404a9f79800988ee1eca782b36ae7e6cc0f411658baab04d3269ed7d1 (identique)
+BILAN : 6 mutation(s) sur 6 font rougir la calibration (attendu 6 sur 6)

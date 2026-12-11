@@ -1,0 +1,42 @@
+D383 — mesure d'après — outil de l'arbre (sha256 f59434d404a9f79800988ee1eca782b36ae7e6cc0f411658baab04d3269ed7d1) ; `--plage <parent>..<dernier> --liste` (n'exécute AUCUNE campagne)
+
+== Rang 79 — plage `ae25ba0..ae8db98` — sortie 0 ; plage lue 90 fichier(s) ; fichiers examinés 91 (arbre non commité du moment inclus) ; 15 campagne(s) désignée(s)
+   ATTENDU (désignations humaines corrigées) : adm1, adm2, pub1, r33, r58, r72, r74, r76, r77, r78, r79 (11)
+   DÉSIGNÉES : adm1, adm2, pub1, r33, r44, r56, r58, r59, r71, r72, r74, r76, r77, r78, r79
+   attendues NON retrouvées : aucune (0 sur 11)
+   désignées EN PLUS : ['r44', 'r56', 'r59', 'r71'] (4) — chacune avec son fichier commun :
+      r44 ← apps/api/src/config/env.ts  (cité par apps/api/src/staff/staff-source-guards.spec.ts)
+      r56 ← apps/api/src/config/env.ts  (cité par apps/api/src/staff/staff-source-guards.spec.ts)
+      r59 ← apps/api/src/config/env.ts  (cité par apps/api/src/staff/staff-source-guards.spec.ts)
+      r71 ← apps/api/src/config/env.ts  (cité par apps/api/src/staff/staff-source-guards.spec.ts)
+   r72 (retrouvée par le second niveau) :
+      r72 ← apps/api/src/account/account-admin.controller.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 ← apps/api/src/account/account-deletion.service.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 ← apps/api/src/auth/auth.module.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+
+== Rang 80 — plage `ae8db98..7bab89d` — sortie 0 ; plage lue 134 fichier(s) ; fichiers examinés 135 (arbre non commité du moment inclus) ; 1 campagne(s) désignée(s)
+   ATTENDU (désignations humaines corrigées) : r32 (1)
+   DÉSIGNÉES : r32
+   attendues NON retrouvées : aucune (0 sur 1)
+   désignées EN PLUS : aucune (0) — chacune avec son fichier commun :
+
+== Rang 81 — plage `7bab89d..257e5f0` — sortie 0 ; plage lue 53 fichier(s) ; fichiers examinés 54 (arbre non commité du moment inclus) ; 1 campagne(s) désignée(s)
+   ATTENDU (désignations humaines corrigées) : r62 (1)
+   DÉSIGNÉES : r62
+   attendues NON retrouvées : aucune (0 sur 1)
+   désignées EN PLUS : aucune (0) — chacune avec son fichier commun :
+
+== Rang 82 — plage `257e5f0..0f011bf` — sortie 0 ; plage lue 49 fichier(s) ; fichiers examinés 50 (arbre non commité du moment inclus) ; 1 campagne(s) désignée(s)
+   ATTENDU (désignations humaines corrigées) : r32 (1)
+   DÉSIGNÉES : r32
+   attendues NON retrouvées : aucune (0 sur 1)
+   désignées EN PLUS : aucune (0) — chacune avec son fichier commun :
+
+== Rang 83 — plage `0f011bf..117a692` — sortie 0 ; plage lue 53 fichier(s) ; fichiers examinés 54 (arbre non commité du moment inclus) ; 1 campagne(s) désignée(s)
+   ATTENDU (désignations humaines corrigées) : r45 (1)
+   DÉSIGNÉES : r45
+   attendues NON retrouvées : aucune (0 sur 1)
+   désignées EN PLUS : aucune (0) — chacune avec son fichier commun :
+
+TOTAL sur les 5 plages : attendues 15 (attendu 15) · retrouvées 15 (attendu 15) · non retrouvées 0 (attendu 0) · désignées en plus 4 (plafond 15)
+`--liste` à HEAD : sortie 0 ; lignes « AUCUN fichier détecté » : 0 ; fichiers examinés 1
