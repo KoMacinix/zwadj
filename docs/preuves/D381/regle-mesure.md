@@ -48,3 +48,19 @@ L'état du pool n'est pas lu directement (aucun accès au pool d'undici) : on ne
   | réussit | POST, quels que soient corps lu et écart | corps non lu, quels que soient méthode et écart | écart 25, quels que soient méthode et corps |
 - **Conclusion permise** : une hypothèse n'est retenue que si SES prédictions (échoue ET réussit) tiennent sur les 8 bras, 3 répétitions sur 3 ; un tableau qui ne correspond à aucune est rapporté tel quel, sans cause écrite (D291) ; un tableau qui correspond à une combinaison est dit comme tel.
 - **Ce que la mesure de l'écart ne dit pas** : si un pool à une connexion non reprise vient d'une règle d'undici ou du hasard du ramasse-miettes ; seule l'issue observable est établie.
+
+---
+
+## Addendum 2 — écrit AVANT l'épreuve sur le fixture réel (la campagne M4 sur la spec modifiée était jouée, le fixture réel jamais mesuré)
+
+**Pourquoi** : la spec modifiée (trois inscriptions SIMULTANÉES, commit `test(e2e): D381 …`) a été rejouée par `neutralize-r45.py --e2e` (M4) : **R45-1 et R45-2 restent `SANS-TITRE`, R45-4 reste `VERT`** — le test `postJson` passe encore sous la mutation. La piste « trois connexions ouvertes ensemble sont libres ensemble » (conclusion de la mesure d'avant, point 1, marquée NON ÉTABLIE) est donc FAUSSE ou incomplète. La matrice portait sur le `fetch` global brut, avec un écart simulé par `setTimeout` : elle n'explique pas ce que le vrai `createVerifiedAccount` laisse dans le pool.
+
+**Ce qu'on mesure** : sur le VRAI harnais (`e2e/fixtures/harness.ts`, importé, jamais recopié), trois armes — (S) `createVerifiedAccount` ×3 SIMULTANÉS, (E) `createVerifiedAccount` ×3 SUCCESSIFS, (A) `apiCall("GET", "/health")` ×3 sans pause (le témoin, connu pour échouer sous keep-alive) — chacune suivie de : le NOMBRE de sockets TCP établies du processus du worker vers le port de l'API (relevé par `Get-NetTCPConnection`, avant le blocage), le blocage (fermeture serveur mesurée + 1 000 ms), un quatrième appel de la même fonction, et son issue. Mutation (la même que R45-2, posée par le lanceur, restaurée et prouvée par empreinte et `git diff`) : `connection: "keep-alive"` ; témoin sans mutation : l'arme (S) sur le harnais intact.
+- **Prédictions (écrites avant)** — aucune hypothèse nouvelle n'est avancée ; on lit :
+  | | issue du 4ᵉ appel sous keep-alive | sockets établies avant le blocage |
+  |---|---|---|
+  | (A) témoin | `ECONNRESET` (connu : R45-3 et la spec, D343) | ≥ 1 |
+  | (E), (S) | ce que la mesure dit | ce que la mesure dit |
+  | (S) sans mutation | réussi (la réparation tient, R-4) | 0 (chaque appel ferme sa connexion) |
+- **Conclusions permises** : une arme qui échoue (`ECONNRESET`) prouve que le fixture réel PEUT reproduire la condition sous cette forme d'appel ; une arme qui réussit avec ≥ 1 socket établie dit que la socket n'est pas reprise (la cause reste à chercher) ; une arme qui réussit avec 0 socket dit que rien n'est resté dans le pool. **Aucune cause n'est écrite sans pièce** (D291). Deux répétitions par arme sous keep-alive, une pour le témoin sans mutation.
+- **Ce qui ne se mesure pas ici** : l'état interne du pool d'undici ; seuls le nombre de sockets de l'OS et l'issue d'un appel sont lus.
