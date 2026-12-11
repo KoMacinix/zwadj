@@ -75,7 +75,9 @@ async function monde(): Promise<{ a: Salle; b: Salle }> {
 
 /** Fige l'horloge puis RELIT une session : un jeton émis à l'horloge réelle n'est pas jugé à l'horloge figée. */
 async function figer(instant: string, compte: typeof PRO = PRO): Promise<string> {
-  vi.useFakeTimers({ toFake: ["Date"], now: new Date(instant) });
+  // ⚠ Un second `vi.useFakeTimers` sur une horloge DÉJÀ figée ne l'avance pas (mesuré : la campagne `neutralize-r86.py`, cible N-14, a trouvé « HORS de la règle » creux — la conversion se faisait encore le 11/12). On AVANCE par `setSystemTime`.
+  if (vi.isFakeTimers()) vi.setSystemTime(new Date(instant));
+  else vi.useFakeTimers({ toFake: ["Date"], now: new Date(instant) });
   return loginAs(ctx, compte.email, compte.password);
 }
 
