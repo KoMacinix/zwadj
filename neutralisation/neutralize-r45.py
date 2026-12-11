@@ -146,7 +146,7 @@ _C12 = [(_T1, CAUSE), (_T2, CAUSE)]
 _X = lambda n, t, d="(1.0s)": f"  x  {n} [chromium] › specs\\a.e2e.ts:1:1 › {t} {d}\n"  # noqa: E731
 _B = lambda n, t, corps: f"\n  {n}) [chromium] › specs\\a.e2e.ts:1:1 › {t} \n\n{corps}\n    attachment #1: trace\n"  # noqa: E731
 _RESET = "    Error: expect(received).resolves.toMatchObject()\n\n    Received promise rejected instead of resolved\n    Rejected to value: [Error: POST … a échoué après 5 ms.\n      Error [ECONNRESET]: read ECONNRESET]\n"
-_COUNT = "    Error: UN SEUL site d'appel du fetch global dans le harnais (l'appel commun `appelHttp`) : un second contourne la correction de D343\n\n    Expected: 1\n    Received: 2\n"
+_COUNT = "    Error: UN SEUL site d'appel du fetch global dans le harnais (l'appel commun `appelHttp`) : un second contourne la correction de D343\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 1\n    Received: 2\n"
 _AUTRE = "    Error: expect(received).resolves.toMatchObject()\n\n    Received promise rejected instead of resolved\n    Rejected to value: [Error: POST … a échoué après 30000 ms.\n      Error [ECONNREFUSED]: connect ECONNREFUSED]\n"
 CALIBRATION = [
     ("deux titres, deux assertions par ECONNRESET", _X(2, _T1) + _X(3, _T2) + _B(1, _T1, _RESET) + _B(2, _T2, _RESET) + "  2 failed\n", _C12, "MORD"),
