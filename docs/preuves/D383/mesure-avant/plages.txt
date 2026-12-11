@@ -1,0 +1,12 @@
+== M2 — l'outil de 3a627e5 sur les cinq plages (`--plage A..B --liste`, lancé pour de vrai), attendus corrigés
+Rang 79 — plage ae25ba0..ae8db98 — sortie 0 — 10 désignée(s) : ['adm1', 'adm2', 'pub1', 'r33', 'r58', 'r74', 'r76', 'r77', 'r78', 'r79']
+   attendues 11 : ['adm1', 'adm2', 'pub1', 'r33', 'r58', 'r72', 'r74', 'r76', 'r77', 'r78', 'r79'] ; retrouvées 10 ; NON retrouvées ['r72'] ; en plus []
+Rang 80 — plage ae8db98..7bab89d — sortie 0 — 1 désignée(s) : ['r32']
+   attendues 1 : ['r32'] ; retrouvées 1 ; NON retrouvées [] ; en plus []
+Rang 81 — plage 7bab89d..257e5f0 — sortie 0 — 1 désignée(s) : ['r62']
+   attendues 1 : ['r62'] ; retrouvées 1 ; NON retrouvées [] ; en plus []
+Rang 82 — plage 257e5f0..0f011bf — sortie 0 — 1 désignée(s) : ['r32']
+   attendues 1 : ['r32'] ; retrouvées 1 ; NON retrouvées [] ; en plus []
+Rang 83 — plage 0f011bf..117a692 — sortie 0 — 1 désignée(s) : ['r45']
+   attendues 1 : ['r45'] ; retrouvées 1 ; NON retrouvées [] ; en plus []
+TOTAL : attendues 15 (attendu 15) · retrouvées 14 (attendu 14, il manque r72)

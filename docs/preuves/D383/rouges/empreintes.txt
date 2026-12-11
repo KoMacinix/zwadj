@@ -1,0 +1,4 @@
+D383 — empreintes sha256 des fichiers JOUÉS par les rouges (D334 item 5)
+8c94f09d8431371f496fe0d42aa42c5990cc6b22ace0ff6cca2733df268d2f6e  neutralisation/calibrer-lancer-campagnes.py
+6019efd0114c8061545e2c1ddef00a718ee52886d8b29e77671b1dbbae7e6cab  (sortie de : git show 3a627e5:neutralisation/lancer-campagnes.py)
+6019efd0114c8061545e2c1ddef00a718ee52886d8b29e77671b1dbbae7e6cab  neutralisation/lancer-campagnes.py (arbre, identique à l'objet de 3a627e5 : git diff 3a627e5 -- ce fichier = 0 ligne)

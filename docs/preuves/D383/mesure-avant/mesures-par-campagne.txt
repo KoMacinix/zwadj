@@ -1,0 +1,576 @@
+== M1 — pour chaque campagne : ses fichiers de MESURE et ce que ces fichiers citent (un niveau)
+définition de « mesure » : un fichier que l'outil de 3a627e5 retient déjà pour la campagne ET dont le nom finit par .test.ts(x) .spec.ts(x) .int-spec.ts .e2e.ts
+404            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :  15
+      mesure : apps/client/src/app/[locale]/not-found.test.tsx
+act-plafonds   mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+adm1           mesures 15 · cités au 2e niveau avec « / » :   1 · avec noms nus :   2
+      mesure : apps/api/src/account/account-deletion.service.spec.ts
+      mesure : apps/api/src/admin/first-admin.spec.ts
+      mesure : apps/api/src/common/admin-audit.spec.ts
+      mesure : apps/api/src/venues/venue-moderation.schemas.spec.ts
+      mesure : apps/api/src/venues/venue-review-queue.spec.ts
+      mesure : apps/api/src/venues/venue-store.prisma.spec.ts
+      mesure : apps/api/src/venues/venues-admin.service.spec.ts
+      mesure : apps/api/src/venues/venues.service.spec.ts
+      mesure : apps/api/test/int/admin-audit.int-spec.ts
+      mesure : apps/api/test/int/admin-moderation.int-spec.ts
+      mesure : apps/api/test/int/contract-api-client.int-spec.ts
+      mesure : apps/api/test/int/first-admin.int-spec.ts
+      mesure : apps/api/test/int/rbac-all-routes.int-spec.ts
+      mesure : packages/api-client/src/admin-client.test.ts
+      mesure : packages/api-client/src/venue-publication-client.test.ts
+adm2           mesures 17 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/account/account-deletion.service.spec.ts
+      mesure : apps/api/src/common/admin-audit.spec.ts
+      mesure : apps/api/src/common/i18n-parity.spec.ts
+      mesure : apps/api/src/venues/venues-admin.service.spec.ts
+      mesure : apps/api/test/int/account-deletion-race.int-spec.ts
+      mesure : apps/api/test/int/admin-moderation.int-spec.ts
+      mesure : apps/pro/src/admin/admin-shell.test.tsx
+      mesure : apps/pro/src/admin/admin-texts.test.ts
+      mesure : apps/pro/src/admin/deletion-requests-page.test.tsx
+      mesure : apps/pro/src/admin/session-switch.test.tsx
+      mesure : apps/pro/src/admin/use-no-index.test.tsx
+      mesure : apps/pro/src/admin/venue-queue-page.test.tsx
+      mesure : apps/pro/src/admin/venue-review-page.test.tsx
+      mesure : apps/pro/src/auth/require-admin.test.tsx
+      mesure : apps/pro/src/routes.test.tsx
+      mesure : apps/pro/src/venues/publication-review.test.tsx
+      mesure : e2e/specs/r52-administration.e2e.ts
+argon2         mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/auth/password.service.dummy.spec.ts
+available-on-api mesures  3 · cités au 2e niveau avec « / » :   1 · avec noms nus :   1
+      mesure : apps/api/src/common/filters/all-exceptions.filter.spec.ts
+      mesure : apps/api/src/venues/availability-engine.spec.ts
+      mesure : apps/api/src/venues/venues-public.service.spec.ts
+available-on   mesures  4 · cités au 2e niveau avec « / » :   0 · avec noms nus :  12
+      mesure : apps/client/src/components/search/search-view.test.tsx
+      mesure : apps/client/src/lib/api.test.ts
+      mesure : apps/client/src/lib/search-query.test.ts
+      mesure : apps/client/src/lib/seo.test.ts
+b7             mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : e2e/specs/b7-token-contract.e2e.ts
+booking-status mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   2
+      mesure : apps/api/src/venues/quote-store.prisma.spec.ts
+      mesure : apps/api/test/int/quotes.int-spec.ts
+budgets        mesures  0 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+ca1            mesures  3 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/venues/venue-map.spec.ts
+      mesure : apps/api/src/venues/venues-public.service.spec.ts
+      mesure : apps/api/test/int/venue-map.int-spec.ts
+ca2            mesures  7 · cités au 2e niveau avec « / » :   2 · avec noms nus :  14
+      mesure : apps/client/src/components/map/venue-map-loader.test.tsx
+      mesure : apps/client/src/components/map/venue-points-map.test.tsx
+      mesure : apps/client/src/components/search/search-view.test.tsx
+      mesure : apps/client/src/components/ui-map-tiles.test.ts
+      mesure : apps/client/src/lib/api.test.ts
+      mesure : apps/client/src/lib/leaflet-import-guard.test.ts
+      mesure : apps/client/src/lib/search-query.test.ts
+ca3            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/app/[locale]/page.test.tsx
+      mesure : apps/client/src/components/map/near-viewport-map.test.tsx
+ca4            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/components/venue/venue-detail-view.test.tsx
+      mesure : apps/client/src/components/venue/venue-location-map.test.tsx
+ca5            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/pro/src/venues/place-fields-map.test.tsx
+      mesure : apps/pro/src/venues/venue-pin-map.test.tsx
+ca6            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : e2e/specs/ca6-carte.e2e.ts
+e3d1-s8        mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :  35
+      mesure : apps/api/test/int/payment-intent-race.int-spec.ts
+      mesure : apps/client/src/test-setup-calibration.test.ts
+fc1            mesures  2 · cités au 2e niveau avec « / » :   2 · avec noms nus :   2
+      mesure : apps/client/src/app/theme-contrast.test.ts
+      mesure : e2e/specs/b8-accessibility.e2e.ts
+fc10           mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/lib/structured-data.test.ts
+      mesure : e2e/specs/fc10-donnees-structurees.e2e.ts
+fc12           mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/components/venue/venue-detail-view.test.tsx
+fc2            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : e2e/specs/fc2-debordement-360.e2e.ts
+fc3            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/components/venue/booking-request-panel-langue.test.tsx
+      mesure : apps/client/src/lib/nom-localise.test.ts
+fc4            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/components/venue/booking-request-panel-demande.test.tsx
+      mesure : apps/client/src/lib/booking-calendar.test.ts
+fc5            mesures  6 · cités au 2e niveau avec « / » :   6 · avec noms nus :  18
+      mesure : apps/client/src/lib/adresses-guard.test.ts
+      mesure : apps/client/src/lib/calendar.spec.ts
+      mesure : apps/client/src/lib/routes.test.ts
+      mesure : apps/client/src/lib/semaine-source-unique.test.ts
+      mesure : apps/pro/src/routes.test.tsx
+      mesure : apps/pro/src/venues/pro-calendar.spec.ts
+fc6            mesures  5 · cités au 2e niveau avec « / » :   3 · avec noms nus :   3
+      mesure : apps/client/src/components/venue/booking-request-panel-montants.test.tsx
+      mesure : apps/client/src/lib/intl-locale-guard.test.ts
+      mesure : apps/client/src/lib/intl-locale.test.ts
+      mesure : apps/pro/src/venues/intl-locale-pro.test.ts
+      mesure : apps/pro/src/venues/quote-amount.test.ts
+fc7            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :  12
+      mesure : apps/client/src/lib/search-query.test.ts
+fc8            mesures  5 · cités au 2e niveau avec « / » :   0 · avec noms nus :  12
+      mesure : apps/client/src/app/[locale]/page.test.tsx
+      mesure : apps/client/src/components/filter-wizard.test.tsx
+      mesure : apps/client/src/lib/search-query.test.ts
+      mesure : apps/client/src/lib/seo.test.ts
+      mesure : e2e/specs/fc8-mode-guide.e2e.ts
+fc9            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/components/auth/google-signin.test.tsx
+      mesure : apps/client/src/components/venue/venue-detail-view.test.tsx
+fp1            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+      mesure : apps/pro/src/dashboard/walkin-services.test.ts
+fp2            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+fp3            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+      mesure : apps/pro/src/dashboard/walkin-revision.test.ts
+horizon        mesures  3 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/venues/venues-public.service.spec.ts
+      mesure : apps/client/src/components/search/search-view.test.tsx
+      mesure : apps/client/src/lib/api.test.ts
+horloge        mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+journey        mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/client/src/components/filter-wizard.test.tsx
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+maxprice       mesures  3 · cités au 2e niveau avec « / » :   0 · avec noms nus :  12
+      mesure : apps/client/src/app/[locale]/page.test.tsx
+      mesure : apps/client/src/components/filter-wizard.test.tsx
+      mesure : apps/client/src/lib/search-query.test.ts
+pub1           mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : e2e/specs/r50-salle-publiee.e2e.ts
+r25            mesures  7 · cités au 2e niveau avec « / » :   0 · avec noms nus :  12
+      mesure : apps/api/test/int/account.int-spec.ts
+      mesure : apps/client/src/components/venue/booking-request-panel.test.tsx
+      mesure : apps/client/src/lib/availability-windows.test.ts
+      mesure : apps/client/src/lib/routes.test.ts
+      mesure : e2e/specs/r25-demande-reservation.e2e.ts
+      mesure : e2e/specs/r25-lien-connexion.e2e.ts
+      mesure : e2e/specs/r25-suppression-compte.e2e.ts
+r26            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : e2e/specs/r26-parcours-reservation.e2e.ts
+r29            mesures  5 · cités au 2e niveau avec « / » :   2 · avec noms nus :  13
+      mesure : apps/api/src/common/e2e-api-sans-surveillance.spec.ts
+      mesure : apps/client/src/components/venue/booking-request-panel.test.tsx
+      mesure : apps/client/src/lib/booking-calendar.test.ts
+      mesure : apps/client/src/lib/login-path-guard.test.ts
+      mesure : apps/pro/src/routes.test.tsx
+r30            mesures  2 · cités au 2e niveau avec « / » :   5 · avec noms nus :   5
+      mesure : apps/client/src/components/venue/booking-date-picker.test.tsx
+      mesure : apps/pro/src/venues/calendar-link.test.tsx
+r32            mesures 15 · cités au 2e niveau avec « / » :   3 · avec noms nus :   4
+      mesure : apps/api/src/common/contact.spec.ts
+      mesure : apps/api/src/common/phone.spec.ts
+      mesure : apps/api/src/venues/bookings.schemas.spec.ts
+      mesure : apps/client/src/components/account/account-settings-view.test.tsx
+      mesure : apps/client/src/components/filter-wizard.test.tsx
+      mesure : apps/client/src/components/ui-phone-field.test.tsx
+      mesure : apps/client/src/components/venue/booking-request-panel.test.tsx
+      mesure : apps/client/src/components/venue/visit-booking-panel.test.tsx
+      mesure : apps/client/src/lib/phone-literal-guard.test.ts
+      mesure : apps/pro/src/account/account-settings-page.test.tsx
+      mesure : apps/pro/src/dashboard/walkin-contact.test.ts
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+      mesure : apps/pro/src/ui-phone-field.test.tsx
+      mesure : apps/pro/src/venues/calendar-style.test.ts
+      mesure : apps/pro/src/venues/edit-venue-save.test.tsx
+r33            mesures 15 · cités au 2e niveau avec « / » :   0 · avec noms nus :   8
+      mesure : apps/api/src/common/i18n-parity.spec.ts
+      mesure : apps/api/src/documents/html.spec.ts
+      mesure : apps/api/src/documents/playwright-pdf.renderer.spec.ts
+      mesure : apps/api/src/documents/quote-document-policy.spec.ts
+      mesure : apps/api/src/documents/quote-document.service.spec.ts
+      mesure : apps/api/src/documents/quote-document.spec.ts
+      mesure : apps/api/test/int/pdf-renderer.int-spec.ts
+      mesure : apps/api/test/int/quote-document.int-spec.ts
+      mesure : apps/pro/src/dashboard/remittance.test.ts
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+      mesure : apps/pro/src/venues/create-venue-page.test.tsx
+      mesure : apps/pro/src/venues/layout-style.test.ts
+      mesure : apps/pro/src/venues/venue-wizard.test.tsx
+      mesure : packages/api-client/src/auth-client.test.ts
+      mesure : packages/api-client/src/quotes-client.test.ts
+r37            mesures  3 · cités au 2e niveau avec « / » :   3 · avec noms nus :   3
+      mesure : apps/pro/src/shell/pro-venues-context.test.tsx
+      mesure : apps/pro/src/venues/create-venue-page.test.tsx
+      mesure : apps/pro/src/venues/ma-salle-relecture.test.tsx
+r38            mesures  7 · cités au 2e niveau avec « / » :   2 · avec noms nus :   8
+      mesure : apps/api/src/documents/quote-document.service.spec.ts
+      mesure : apps/api/src/documents/quote-document.spec.ts
+      mesure : apps/pro/src/App.test.tsx
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+      mesure : apps/pro/src/shell/venues-label.test.ts
+      mesure : apps/pro/src/ui-choice-dialog.test.tsx
+      mesure : apps/pro/src/venues/venue-list.test.tsx
+r39            mesures 11 · cités au 2e niveau avec « / » :   0 · avec noms nus :  44
+      mesure : apps/api/src/common/quote-reference.spec.ts
+      mesure : apps/api/src/documents/quote-document.service.spec.ts
+      mesure : apps/api/src/documents/quote-document.spec.ts
+      mesure : apps/api/src/venues/quote-reference.spec.ts
+      mesure : apps/api/src/venues/quote-store.prisma.spec.ts
+      mesure : apps/api/src/venues/quotes.service.spec.ts
+      mesure : apps/api/test/int/migration-non-empty.int-spec.ts
+      mesure : apps/api/test/int/quote-document.int-spec.ts
+      mesure : apps/api/test/int/quote-numbering.int-spec.ts
+      mesure : apps/pro/src/dashboard/remittance.test.ts
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+r4             mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :  35
+      mesure : apps/api/test/int/migration-non-empty.int-spec.ts
+      mesure : apps/api/test/int/quotes.int-spec.ts
+r41            mesures 15 · cités au 2e niveau avec « / » :   0 · avec noms nus :  46
+      mesure : apps/api/src/clients/pro-client-policy.spec.ts
+      mesure : apps/api/src/clients/pro-clients.service.spec.ts
+      mesure : apps/api/src/common/client-record.spec.ts
+      mesure : apps/api/src/documents/quote-document.spec.ts
+      mesure : apps/api/src/venues/quote-store.prisma.spec.ts
+      mesure : apps/api/src/venues/quotes.service.spec.ts
+      mesure : apps/api/test/int/migration-non-empty.int-spec.ts
+      mesure : apps/api/test/int/pro-clients.int-spec.ts
+      mesure : apps/api/test/int/quote-document.int-spec.ts
+      mesure : apps/api/test/int/quotes.int-spec.ts
+      mesure : apps/pro/src/dashboard/walkin-client.test.ts
+      mesure : apps/pro/src/dashboard/walkin-contact.test.ts
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+      mesure : packages/api-client/src/clients-client.test.ts
+      mesure : packages/api-client/src/quotes-client.test.ts
+r42            mesures 11 · cités au 2e niveau avec « / » :   4 · avec noms nus :  40
+      mesure : apps/api/src/common/contact.spec.ts
+      mesure : apps/api/src/venues/booking-notification-input.spec.ts
+      mesure : apps/api/src/venues/bookings.schemas.spec.ts
+      mesure : apps/api/test/int/bookings.int-spec.ts
+      mesure : apps/api/test/int/migration-non-empty.int-spec.ts
+      mesure : apps/api/test/int/quotes.int-spec.ts
+      mesure : apps/client/src/components/venue/booking-request-panel.test.tsx
+      mesure : apps/client/src/lib/contact-channel-guard.test.ts
+      mesure : apps/pro/src/dashboard/walkin-contact.test.ts
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+      mesure : apps/pro/src/venues/booking-requests-section.test.tsx
+r43            mesures 15 · cités au 2e niveau avec « / » :   0 · avec noms nus :  43
+      mesure : apps/api/src/common/quote-draft.spec.ts
+      mesure : apps/api/src/common/quote-reference.spec.ts
+      mesure : apps/api/src/documents/quote-document.service.spec.ts
+      mesure : apps/api/src/documents/quote-document.spec.ts
+      mesure : apps/api/src/venues/quote-store.prisma.spec.ts
+      mesure : apps/api/src/venues/quote-transitions.spec.ts
+      mesure : apps/api/src/venues/quotes.service.spec.ts
+      mesure : apps/api/test/int/contract-api-client.int-spec.ts
+      mesure : apps/api/test/int/migration-non-empty.int-spec.ts
+      mesure : apps/api/test/int/quote-document.int-spec.ts
+      mesure : apps/api/test/int/quote-numbering.int-spec.ts
+      mesure : apps/api/test/int/quotes.int-spec.ts
+      mesure : apps/pro/src/dashboard/walkin-contact.test.ts
+      mesure : apps/pro/src/dashboard/walkin-journey.test.tsx
+      mesure : packages/api-client/src/quotes-client.test.ts
+r44            mesures 19 · cités au 2e niveau avec « / » :  25 · avec noms nus :  74
+      mesure : apps/api/src/common/staff-account-name.spec.ts
+      mesure : apps/api/src/common/staff-contract.spec.ts
+      mesure : apps/api/src/staff/staff-cookies.spec.ts
+      mesure : apps/api/src/staff/staff-password-policy.spec.ts
+      mesure : apps/api/src/staff/staff-session-policy.spec.ts
+      mesure : apps/api/src/staff/staff-session.guard.spec.ts
+      mesure : apps/api/src/staff/staff-session.service.spec.ts
+      mesure : apps/api/src/staff/staff-source-guards.spec.ts
+      mesure : apps/api/src/staff/staff-store.prisma.spec.ts
+      mesure : apps/api/test/int/contract-api-client.int-spec.ts
+      mesure : apps/api/test/int/log-set-cookie.int-spec.ts
+      mesure : apps/api/test/int/migration-non-empty.int-spec.ts
+      mesure : apps/api/test/int/staff-activation.int-spec.ts
+      mesure : apps/api/test/int/staff-login.int-spec.ts
+      mesure : apps/api/test/int/staff-password.int-spec.ts
+      mesure : apps/api/test/int/staff-schema.int-spec.ts
+      mesure : apps/api/test/int/staff-session-guard.int-spec.ts
+      mesure : apps/api/test/int/throttle.int-spec.ts
+      mesure : packages/api-client/src/staff-client.test.ts
+r45            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : e2e/specs/d265-socket-perimee.e2e.ts
+r47            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   3
+      mesure : apps/pro/src/dashboard/walkin-draft.test.tsx
+r48            mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/components/search/search-view.test.tsx
+      mesure : e2e/specs/r48-assistant-choix.e2e.ts
+r49            mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : e2e/specs/r49-nouvelle-reservation.e2e.ts
+r54            mesures  1 · cités au 2e niveau avec « / » :   2 · avec noms nus :   2
+      mesure : apps/pro/src/venues/venue-list.test.tsx
+r55            mesures  3 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/test/int/venue-map.int-spec.ts
+      mesure : apps/client/src/lib/api.test.ts
+      mesure : e2e/specs/r48-assistant-choix.e2e.ts
+r56            mesures 19 · cités au 2e niveau avec « / » :  25 · avec noms nus :  74
+      mesure : apps/api/src/common/staff-capabilities.spec.ts
+      mesure : apps/api/src/common/staff-contract.spec.ts
+      mesure : apps/api/src/staff/staff-access-policy.spec.ts
+      mesure : apps/api/src/staff/staff-account-state.spec.ts
+      mesure : apps/api/src/staff/staff-members-policy.spec.ts
+      mesure : apps/api/src/staff/staff-members.service.spec.ts
+      mesure : apps/api/src/staff/staff-session.guard.spec.ts
+      mesure : apps/api/src/staff/staff-session.service.spec.ts
+      mesure : apps/api/src/staff/staff-source-guards.spec.ts
+      mesure : apps/api/src/staff/staff-store.prisma.spec.ts
+      mesure : apps/api/src/staff/staff-temporary-password.spec.ts
+      mesure : apps/api/test/int/contract-api-client.int-spec.ts
+      mesure : apps/api/test/int/log-temporary-password.int-spec.ts
+      mesure : apps/api/test/int/staff-capabilities.int-spec.ts
+      mesure : apps/api/test/int/staff-last-manager.int-spec.ts
+      mesure : apps/api/test/int/staff-members.int-spec.ts
+      mesure : apps/api/test/int/staff-password-expiry.int-spec.ts
+      mesure : apps/api/test/int/staff-session-guard.int-spec.ts
+      mesure : packages/api-client/src/staff-client.test.ts
+r57            mesures  9 · cités au 2e niveau avec « / » :   4 · avec noms nus :   7
+      mesure : apps/api/src/clients/client-record-audit.spec.ts
+      mesure : apps/api/src/clients/client-record-writes.spec.ts
+      mesure : apps/api/src/clients/pro-clients.service.spec.ts
+      mesure : apps/api/src/staff/staff-session.service.spec.ts
+      mesure : apps/api/src/staff/staff-store.prisma.spec.ts
+      mesure : apps/api/src/venues/quote-store.prisma.spec.ts
+      mesure : apps/api/src/venues/quotes.service.spec.ts
+      mesure : apps/api/test/int/client-record-audit.int-spec.ts
+      mesure : apps/api/test/int/staff-login-race.int-spec.ts
+r58            mesures 20 · cités au 2e niveau avec « / » :  25 · avec noms nus :  76
+      mesure : apps/api/src/common/i18n-parity.spec.ts
+      mesure : apps/api/src/common/staff-contract.spec.ts
+      mesure : apps/api/src/config/env.spec.ts
+      mesure : apps/api/src/staff/staff-account-state.spec.ts
+      mesure : apps/api/src/staff/staff-pin-hasher.spec.ts
+      mesure : apps/api/src/staff/staff-pin.spec.ts
+      mesure : apps/api/src/staff/staff-session.service.spec.ts
+      mesure : apps/api/src/staff/staff-source-guards.spec.ts
+      mesure : apps/api/src/staff/staff-store.prisma.spec.ts
+      mesure : apps/api/src/venues/quote-store.prisma.spec.ts
+      mesure : apps/api/src/venues/quotes.service.spec.ts
+      mesure : apps/api/test/int/contract-api-client.int-spec.ts
+      mesure : apps/api/test/int/quote-promote-actor.int-spec.ts
+      mesure : apps/api/test/int/staff-pin-audit.int-spec.ts
+      mesure : apps/api/test/int/staff-pin-issue.int-spec.ts
+      mesure : apps/api/test/int/staff-pin-race.int-spec.ts
+      mesure : apps/api/test/int/staff-pin.int-spec.ts
+      mesure : apps/api/test/int/staff-session-guard.int-spec.ts
+      mesure : apps/api/test/int/throttle.int-spec.ts
+      mesure : packages/api-client/src/staff-client.test.ts
+r59            mesures  8 · cités au 2e niveau avec « / » :  26 · avec noms nus :  40
+      mesure : apps/api/src/staff/staff-pin-hasher.spec.ts
+      mesure : apps/api/src/staff/staff-pin-rotation.spec.ts
+      mesure : apps/api/src/staff/staff-session.service.spec.ts
+      mesure : apps/api/src/staff/staff-source-guards.spec.ts
+      mesure : apps/api/src/staff/staff-store.prisma.spec.ts
+      mesure : apps/api/test/int/staff-pin-binding.int-spec.ts
+      mesure : apps/api/test/int/staff-pin-issue.int-spec.ts
+      mesure : apps/api/test/int/staff-pin-rotation.int-spec.ts
+r61            mesures 16 · cités au 2e niveau avec « / » :  19 · avec noms nus :  22
+      mesure : apps/pro/src/dashboard/walkin-draft.test.tsx
+      mesure : apps/pro/src/staff/staff-catalog.test.ts
+      mesure : apps/pro/src/staff/staff-default-client.test.ts
+      mesure : apps/pro/src/staff/staff-draft-owner.test.tsx
+      mesure : apps/pro/src/staff/staff-entry-screen.test.tsx
+      mesure : apps/pro/src/staff/staff-errors.test.ts
+      mesure : apps/pro/src/staff/staff-gate.test.tsx
+      mesure : apps/pro/src/staff/staff-layer-context.test.tsx
+      mesure : apps/pro/src/staff/staff-layer-state.test.ts
+      mesure : apps/pro/src/staff/staff-password-form.test.tsx
+      mesure : apps/pro/src/staff/staff-refusal.test.ts
+      mesure : apps/pro/src/staff/staff-secret-screen.test.tsx
+      mesure : apps/pro/src/staff/staff-session-menu.test.tsx
+      mesure : apps/pro/src/staff/staff-source-guard.test.ts
+      mesure : apps/pro/src/staff/staff-venues-gate.test.tsx
+      mesure : e2e/specs/r61-portillon-personnel.e2e.ts
+r62            mesures  9 · cités au 2e niveau avec « / » :  19 · avec noms nus :  20
+      mesure : apps/pro/src/staff/staff-catalog.test.ts
+      mesure : apps/pro/src/staff/staff-entry-screen.test.tsx
+      mesure : apps/pro/src/staff/staff-layer-context.test.tsx
+      mesure : apps/pro/src/staff/staff-layer-state.test.ts
+      mesure : apps/pro/src/staff/staff-lock.test.tsx
+      mesure : apps/pro/src/staff/staff-pin-input.test.ts
+      mesure : apps/pro/src/staff/staff-pin-screen.test.tsx
+      mesure : apps/pro/src/staff/staff-source-guard.test.ts
+      mesure : e2e/specs/r62-pin-verrouillage.e2e.ts
+r63            mesures  5 · cités au 2e niveau avec « / » :  19 · avec noms nus :  20
+      mesure : apps/pro/src/staff/staff-catalog.test.ts
+      mesure : apps/pro/src/staff/staff-layer-context.test.tsx
+      mesure : apps/pro/src/staff/staff-source-guard.test.ts
+      mesure : apps/pro/src/staff/staff-team-section.test.tsx
+      mesure : e2e/specs/r63-activation-equipe.e2e.ts
+r64            mesures  8 · cités au 2e niveau avec « / » :   4 · avec noms nus :  13
+      mesure : apps/pro/src/staff/staff-access-source-guard.test.ts
+      mesure : apps/pro/src/staff/staff-access.test.ts
+      mesure : apps/pro/src/staff/staff-capabilities-actions.test.tsx
+      mesure : apps/pro/src/staff/staff-capabilities-screens.test.tsx
+      mesure : apps/pro/src/staff/staff-capability-refusal.test.tsx
+      mesure : apps/pro/src/staff/staff-catalog.test.ts
+      mesure : apps/pro/src/staff/staff-layer-state.test.ts
+      mesure : e2e/specs/r64-employe-capacites.e2e.ts
+r65            mesures  5 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/pro/src/venues/a3-unexpected-responses.test.tsx
+      mesure : apps/pro/src/venues/block-day.spec.ts
+      mesure : apps/pro/src/venues/blocks-section.test.tsx
+      mesure : apps/pro/src/venues/calendar-day-blocks.test.tsx
+      mesure : e2e/specs/r65-blocage-calendrier.e2e.ts
+r66            mesures  3 · cités au 2e niveau avec « / » :   2 · avec noms nus :   2
+      mesure : apps/pro/src/venues/calendar-marks.test.tsx
+      mesure : apps/pro/src/venues/calendar-style.test.ts
+      mesure : e2e/specs/r66-marques-calendrier.e2e.ts
+r67            mesures  5 · cités au 2e niveau avec « / » :   0 · avec noms nus :   5
+      mesure : apps/api/src/venues/availability-day-rule.spec.ts
+      mesure : apps/api/test/int/availability-day-rule.int-spec.ts
+      mesure : apps/pro/src/venues/block-day.spec.ts
+      mesure : apps/pro/src/venues/calendar-day-blocks.test.tsx
+      mesure : e2e/specs/r67-regle-du-jour.e2e.ts
+r68            mesures  3 · cités au 2e niveau avec « / » :   0 · avec noms nus :   2
+      mesure : apps/api/src/venues/booking-judged-window.spec.ts
+      mesure : apps/api/test/int/accept-judged-window.int-spec.ts
+      mesure : e2e/specs/r68-accepter-heure-ecran.e2e.ts
+r69            mesures  3 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/pro/src/venues/booking-requests-refusal.test.tsx
+      mesure : apps/pro/src/venues/request-scope.test.tsx
+      mesure : e2e/specs/r69-refus-visible.e2e.ts
+r70            mesures  6 · cités au 2e niveau avec « / » :  24 · avec noms nus :  33
+      mesure : apps/pro/src/staff/staff-access-source-guard.test.ts
+      mesure : apps/pro/src/staff/staff-members-section.test.tsx
+      mesure : apps/pro/src/staff/staff-members-source-guard.test.ts
+      mesure : apps/pro/src/staff/staff-members.test.ts
+      mesure : apps/pro/src/staff/staff-source-guard.test.ts
+      mesure : e2e/specs/r70-gestion-membres.e2e.ts
+r71            mesures 12 · cités au 2e niveau avec « / » :  26 · avec noms nus :  75
+      mesure : apps/api/src/auth/account-logout.spec.ts
+      mesure : apps/api/src/staff/staff-account-logout.spec.ts
+      mesure : apps/api/src/staff/staff-pin-rotation.spec.ts
+      mesure : apps/api/src/staff/staff-source-guards.spec.ts
+      mesure : apps/api/test/int/migration-non-empty.int-spec.ts
+      mesure : apps/api/test/int/staff-account-logout.int-spec.ts
+      mesure : apps/api/test/int/staff-pin-rotation.int-spec.ts
+      mesure : apps/api/test/int/staff-schema.int-spec.ts
+      mesure : apps/pro/src/staff/staff-layer-unnoted.test.ts
+      mesure : apps/pro/src/staff/staff-lock-secrets.test.tsx
+      mesure : apps/pro/src/staff/staff-members-section.test.tsx
+      mesure : e2e/specs/r71-fin-de-session.e2e.ts
+r72            mesures  5 · cités au 2e niveau avec « / » :  16 · avec noms nus :  16
+      mesure : apps/api/src/auth/admin-access.spec.ts
+      mesure : apps/api/src/auth/admin-routes-source-guard.spec.ts
+      mesure : apps/api/src/auth/roles.guard.spec.ts
+      mesure : apps/api/test/int/admin-live-role.int-spec.ts
+      mesure : e2e/specs/r72-admin-retrograde.e2e.ts
+r74            mesures 15 · cités au 2e niveau avec « / » :  44 · avec noms nus :  65
+      mesure : apps/api/src/account/account-deletion.service.spec.ts
+      mesure : apps/api/src/admin/first-admin.spec.ts
+      mesure : apps/api/src/auth/admin-routes-source-guard.spec.ts
+      mesure : apps/api/src/config/env.spec.ts
+      mesure : apps/api/src/mfa/admin-mfa-reset.spec.ts
+      mesure : apps/api/src/mfa/mfa-attempts.spec.ts
+      mesure : apps/api/src/mfa/mfa-codes.spec.ts
+      mesure : apps/api/src/mfa/mfa-source-guard.spec.ts
+      mesure : apps/api/src/mfa/mfa-vault.spec.ts
+      mesure : apps/api/src/mfa/mfa-verifier.spec.ts
+      mesure : apps/api/src/mfa/totp.spec.ts
+      mesure : apps/api/src/staff/staff-source-guards.spec.ts
+      mesure : apps/api/test/int/admin-mfa-reset.int-spec.ts
+      mesure : apps/api/test/int/admin-mfa.int-spec.ts
+      mesure : apps/api/test/int/first-admin.int-spec.ts
+r75            mesures  0 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+r76            mesures 13 · cités au 2e niveau avec « / » :  18 · avec noms nus :  28
+      mesure : apps/api/src/auth/admin-access-mfa.spec.ts
+      mesure : apps/api/src/auth/admin-routes-source-guard.spec.ts
+      mesure : apps/api/src/auth/auth.service.spec.ts
+      mesure : apps/api/src/auth/google-auth.spec.ts
+      mesure : apps/api/src/auth/jwt-auth.guard.spec.ts
+      mesure : apps/api/src/auth/roles.guard.spec.ts
+      mesure : apps/api/src/mfa/mfa-session.spec.ts
+      mesure : apps/api/src/mfa/mfa-source-guard.spec.ts
+      mesure : apps/api/src/mfa/mfa-verifier.spec.ts
+      mesure : apps/api/test/int/admin-mfa-login.int-spec.ts
+      mesure : apps/client/src/lib/auth/auth-context-mfa.test.tsx
+      mesure : apps/pro/src/auth/auth-context-mfa.test.tsx
+      mesure : packages/api-client/src/auth-client.test.ts
+r77            mesures  4 · cités au 2e niveau avec « / » :   5 · avec noms nus :  19
+      mesure : apps/api/src/mfa/mfa-enroll.spec.ts
+      mesure : apps/api/src/mfa/mfa-source-guard.spec.ts
+      mesure : apps/api/test/int/admin-mfa-enroll.int-spec.ts
+      mesure : packages/api-client/src/auth-client.test.ts
+r78            mesures 16 · cités au 2e niveau avec « / » :  11 · avec noms nus :  11
+      mesure : apps/api/src/config/env.spec.ts
+      mesure : apps/pro/src/admin/admin-texts.test.ts
+      mesure : apps/pro/src/admin/mfa/mfa-backup-codes-screen.test.tsx
+      mesure : apps/pro/src/admin/mfa/mfa-enroll-screens.test.tsx
+      mesure : apps/pro/src/admin/mfa/mfa-errors.test.ts
+      mesure : apps/pro/src/admin/mfa/mfa-flow.test.tsx
+      mesure : apps/pro/src/admin/mfa/mfa-input.test.ts
+      mesure : apps/pro/src/admin/mfa/mfa-source-guard.test.ts
+      mesure : apps/pro/src/admin/mfa/mfa-verify-screen.test.tsx
+      mesure : apps/pro/src/auth/auth-context-mfa.test.tsx
+      mesure : apps/pro/src/auth/login-page-mfa.test.tsx
+      mesure : e2e/specs/r37-ma-salle.e2e.ts
+      mesure : e2e/specs/r50-salle-publiee.e2e.ts
+      mesure : e2e/specs/r52-administration.e2e.ts
+      mesure : e2e/specs/r72-admin-retrograde.e2e.ts
+      mesure : e2e/specs/r78-mfa-admin.e2e.ts
+r79            mesures 13 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/api/src/account/account-deletion.service.spec.ts
+      mesure : apps/api/src/config/env.spec.ts
+      mesure : apps/api/src/mfa/mfa-session.spec.ts
+      mesure : apps/api/test/int/admin-mfa-stepup.int-spec.ts
+      mesure : apps/pro/src/admin/admin-texts.test.ts
+      mesure : apps/pro/src/admin/approve-deletion-dialog.test.tsx
+      mesure : apps/pro/src/admin/deletion-requests-page.test.tsx
+      mesure : apps/pro/src/admin/stepup-errors.test.ts
+      mesure : e2e/specs/r50-salle-publiee.e2e.ts
+      mesure : e2e/specs/r52-administration.e2e.ts
+      mesure : e2e/specs/r79-mfa-approbation.e2e.ts
+      mesure : packages/api-client/src/admin-client.test.ts
+      mesure : packages/api-client/src/auth-client.test.ts
+rang23         mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/venues/booking-transitions.spec.ts
+      mesure : apps/api/test/int/bookings.int-spec.ts
+s10a           mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/venues/venue-store.prisma.spec.ts
+      mesure : apps/api/src/venues/venues.service.spec.ts
+s10b           mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   2
+      mesure : apps/api/src/venues/quote-store.prisma.spec.ts
+      mesure : apps/api/src/venues/quotes.service.spec.ts
+s11a           mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/api/src/venues/booking-admission.spec.ts
+      mesure : apps/api/src/venues/booking-notification-input.spec.ts
+s11b           mesures  5 · cités au 2e niveau avec « / » :   0 · avec noms nus :  35
+      mesure : apps/api/src/venues/booking-charge.spec.ts
+      mesure : apps/api/src/venues/booking-deadline.spec.ts
+      mesure : apps/api/test/int/bookings.int-spec.ts
+      mesure : apps/api/test/int/migration-non-empty.int-spec.ts
+      mesure : apps/api/test/int/quotes.int-spec.ts
+s9             mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   1
+      mesure : apps/pro/src/venues/venue-client-narrowing.test.ts
+      mesure : packages/api-client/src/venue-families.test.ts
+solid-s1       mesures  4 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/venues/venues-public.service.spec.ts
+      mesure : apps/api/test/int/availability.int-spec.ts
+      mesure : apps/api/test/int/bookings.int-spec.ts
+      mesure : apps/pro/src/venues/request-scope.test.tsx
+solid-s2       mesures  4 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/common/notifications/notification-dispatch.spec.ts
+      mesure : apps/api/src/venues/visit-notifications.service.spec.ts
+      mesure : apps/api/test/int/bookings.int-spec.ts
+      mesure : apps/api/test/int/visit-bookings.int-spec.ts
+solid-s3       mesures  4 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/venues/booking-transitions.spec.ts
+      mesure : apps/api/src/venues/quote-transitions.spec.ts
+      mesure : apps/api/test/int/bookings.int-spec.ts
+      mesure : apps/api/test/int/quotes.int-spec.ts
+solid-s4       mesures  3 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/venues/deposit.spec.ts
+      mesure : apps/api/src/venues/pricing-engine.spec.ts
+      mesure : apps/api/src/venues/service-pricing.spec.ts
+solid-s5a      mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/payments/payment-store.prisma.spec.ts
+      mesure : apps/api/src/payments/payments.service.spec.ts
+solid-s5b      mesures  1 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/test/int/bookings.int-spec.ts
+solid-s6       mesures  3 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/api/src/venues/domain-events.spec.ts
+      mesure : apps/api/test/int/bookings.int-spec.ts
+      mesure : apps/api/test/int/visit-bookings.int-spec.ts
+solid-s7       mesures  2 · cités au 2e niveau avec « / » :   0 · avec noms nus :   0
+      mesure : apps/client/src/test-setup-calibration.test.ts
+      mesure : apps/pro/src/venues/venue-form.test.tsx
+TOTAL sur 92 campagnes : 480 fichiers de mesure · 348 cités (« / ») · 1054 cités (noms nus compris)
+campagnes SANS aucune mesure vue (jamais désignées par le second niveau) : 2 : ['budgets', 'r75']

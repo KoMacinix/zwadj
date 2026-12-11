@@ -1,0 +1,7 @@
+D383 — état machine, relevé le 11/12/2026 avant les mesures d'avant (commandes : Get-CimInstance Win32_Battery, Win32_OperatingSystem ; Get-Process ; docker ps ; docker volume inspect ; select count(*) from users en LECTURE SEULE)
+secteur : BatteryStatus 2 (branché), charge 100 %
+RAM libre : ≈ 6 474 Mo à l'ouverture, 7 456 Mo avant la calibration
+chrome + headless_shell : 0
+Docker Desktop : en marche ; conteneur zwadj-db : Up 5 heures (créé le 11/12/2026 15:36 UTC)
+S-557 (lecture seule) : volume zwadj_zwadj_pgdata créé le 29/11/2026 04:06 UTC (avant le 11/12/2026 : les données ont survécu à la recréation du conteneur) ; table users de la base zwadj : 0 ligne ; bases : postgres, zwadj, zwadj_test, zwadj_migration_test, zwadj_e2e. AUCUNE ÉCRITURE sur l'environnement de Ko.
+interpréteur : python (3.15.2) ; python3 = alias du Store (S-540)

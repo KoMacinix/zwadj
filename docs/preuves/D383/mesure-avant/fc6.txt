@@ -1,0 +1,25 @@
+D383 — mesure d'avant — outil de 3a627e5 — 92 campagnes lues (attendu : 92)
+
+== M0 — `fc6` (R-1, première phrase : ARRÊT si la lecture du relecteur est fausse)
+campagne : neutralisation/neutralize-fc6.py ; fichiers qu'elle désigne (hors elle-même) : 15
+          apps/api/src/documents/quote-document.ts   cite « account-settings-view.test.tsx » : non
+          apps/client/src/components/account/account-settings-view.tsx   cite « account-settings-view.test.tsx » : non
+   MESURE apps/client/src/components/venue/booking-request-panel-montants.test.tsx   cite « account-settings-view.test.tsx » : non
+          apps/client/src/components/venue/booking-request-panel.tsx   cite « account-settings-view.test.tsx » : non
+          apps/client/src/lib/booking-calendar.ts   cite « account-settings-view.test.tsx » : non
+          apps/client/src/lib/calendar.ts   cite « account-settings-view.test.tsx » : non
+   MESURE apps/client/src/lib/intl-locale-guard.test.ts   cite « account-settings-view.test.tsx » : non
+   MESURE apps/client/src/lib/intl-locale.test.ts   cite « account-settings-view.test.tsx » : non
+          apps/pro/src/dashboard/walkin-journey.tsx   cite « account-settings-view.test.tsx » : non
+   MESURE apps/pro/src/venues/intl-locale-pro.test.ts   cite « account-settings-view.test.tsx » : non
+          apps/pro/src/venues/pro-calendar.ts   cite « account-settings-view.test.tsx » : non
+   MESURE apps/pro/src/venues/quote-amount.test.ts   cite « account-settings-view.test.tsx » : non
+          packages/i18n/src/format.ts   cite « account-settings-view.test.tsx » : non
+          packages/types/src/intl-locale.ts   cite « account-settings-view.test.tsx » : non
+          packages/types/src/money.ts   cite « account-settings-view.test.tsx » : non
+le script de la campagne cite « account-settings-view.test.tsx » : non ; « account-settings-view » : 1 fois
+la garde (apps/client/src/lib/intl-locale-guard.test.ts) : « HORS_GARDE » présent : OUI ; occurrences du mot « test » dans ses lignes d'exclusion :
+      | const HORS_GARDE = /(\.test\.|\.spec\.|[\\/]test-setup\.|[\\/]test-support[\\/])/;
+      | else if (/\.tsx?$/.test(nom) && !HORS_GARDE.test(chemin)) out.push(chemin);
+campagnes dont une MESURE cite « account-settings-view.test.tsx » : aucune (campagnes parcourues : 92)
+M0 : une mesure de fc6 lit ou exécute le fichier ? NON → la lecture du relecteur est confirmée sur ce point (fc6 n est pas un manque par cette voie)

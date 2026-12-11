@@ -1,0 +1,53 @@
+== M3 — la règle R-2 appliquée EN LECTURE (rien n'est modifié) sur les cinq plages
+
+-- R-2 : second niveau, chaînes avec « / »
+Rang 79 (90 fichiers dans la plage) : 15 désignée(s) ; attendues non retrouvées [] ; EN PLUS ['r44', 'r56', 'r59', 'r71']
+      en plus : r44 ← apps/api/src/config/env.ts  (cité par la mesure apps/api/src/staff/staff-source-guards.spec.ts)
+      en plus : r56 ← apps/api/src/config/env.ts  (cité par la mesure apps/api/src/staff/staff-source-guards.spec.ts)
+      en plus : r59 ← apps/api/src/config/env.ts  (cité par la mesure apps/api/src/staff/staff-source-guards.spec.ts)
+      en plus : r71 ← apps/api/src/config/env.ts  (cité par la mesure apps/api/src/staff/staff-source-guards.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/account/account-admin.controller.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/account/account-deletion.service.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/auth/auth.module.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/auth/auth.service.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/mfa/mfa-session.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+Rang 80 (134 fichiers dans la plage) : 1 désignée(s) ; attendues non retrouvées [] ; EN PLUS []
+Rang 81 (53 fichiers dans la plage) : 1 désignée(s) ; attendues non retrouvées [] ; EN PLUS []
+Rang 82 (49 fichiers dans la plage) : 1 désignée(s) ; attendues non retrouvées [] ; EN PLUS []
+Rang 83 (53 fichiers dans la plage) : 1 désignée(s) ; attendues non retrouvées [] ; EN PLUS []
+TOTAL des cinq plages : attendues 15 (15) · retrouvées 15 · campagnes EN PLUS 4 (arrêt si > 15)
+
+-- variante : noms nus compris
+Rang 79 (90 fichiers dans la plage) : 15 désignée(s) ; attendues non retrouvées [] ; EN PLUS ['r44', 'r56', 'r59', 'r71']
+      en plus : r44 ← apps/api/src/config/env.ts  (cité par la mesure apps/api/src/staff/staff-source-guards.spec.ts)
+      en plus : r56 ← apps/api/src/config/env.ts  (cité par la mesure apps/api/src/staff/staff-source-guards.spec.ts)
+      en plus : r59 ← apps/api/src/config/env.ts  (cité par la mesure apps/api/src/staff/staff-source-guards.spec.ts)
+      en plus : r71 ← apps/api/src/config/env.ts  (cité par la mesure apps/api/src/staff/staff-source-guards.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/account/account-admin.controller.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/account/account-deletion.service.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/auth/auth.module.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/auth/auth.service.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+      r72 retrouvée par le second niveau : apps/api/src/mfa/mfa-session.ts  (cité par apps/api/src/auth/admin-routes-source-guard.spec.ts)
+Rang 80 (134 fichiers dans la plage) : 1 désignée(s) ; attendues non retrouvées [] ; EN PLUS []
+Rang 81 (53 fichiers dans la plage) : 1 désignée(s) ; attendues non retrouvées [] ; EN PLUS []
+Rang 82 (49 fichiers dans la plage) : 1 désignée(s) ; attendues non retrouvées [] ; EN PLUS []
+Rang 83 (53 fichiers dans la plage) : 1 désignée(s) ; attendues non retrouvées [] ; EN PLUS []
+TOTAL des cinq plages : attendues 15 (15) · retrouvées 15 · campagnes EN PLUS 4 (arrêt si > 15)
+
+-- les fichiers cités au second niveau par le plus de campagnes (le risque de LA-3), règle R-2
+fichiers distincts cités au 2e niveau : 108 ; les 15 plus partagés :
+     8 campagne(s) ← apps/api/src/config/env.ts
+     6 campagne(s) ← apps/api/src/auth/auth.controller.ts
+     6 campagne(s) ← apps/api/src/staff/staff-session.controller.ts
+     6 campagne(s) ← apps/api/src/staff/staff.module.ts
+     6 campagne(s) ← apps/api/src/mfa/mfa-codes.ts
+     6 campagne(s) ← apps/api/src/mfa/totp.ts
+     6 campagne(s) ← apps/api/src/staff/staff-pin-hasher.ts
+     6 campagne(s) ← apps/api/src/staff/staff-pin-rotation.ts
+     6 campagne(s) ← apps/api/src/staff/staff-store.prisma.ts
+     6 campagne(s) ← apps/api/src/staff/staff-store.types.ts
+     6 campagne(s) ← apps/api/src/venues/availability-blocks.controller.ts
+     6 campagne(s) ← apps/api/src/venues/availability.controller.ts
+     6 campagne(s) ← apps/api/src/venues/bookings-pro.controller.ts
+     6 campagne(s) ← apps/api/src/venues/visit-bookings.controller.ts
+     6 campagne(s) ← apps/api/src/venues/quotes.controller.ts
