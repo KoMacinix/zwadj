@@ -46,11 +46,35 @@ cible(s) », les anciens « N garde(s) neutralisée(s) et ROUGE(s) ». On COMPTE
 donc les lignes de verdict plutôt que de croire le résumé — un script arrêté en
 cours n'en écrit aucun.
 
+⛔ D382 (rang 84) — CE QUE LE TRI VOIT DÉSORMAIS, ET CE QU'IL NE VOIT TOUJOURS PAS.
+Avant : il croisait `git diff --name-only HEAD` (0 fichier dès que le lot est commité) avec les chaînes
+citées par chaque campagne qui désignent un fichier EXISTANT DEPUIS LA RACINE et finissent en `ts|tsx|css|json|
+sql|mjs`. MESURÉ sur les rangs 79 à 83 (`docs/preuves/D382/mesure-avant/`) : 0 campagne désignée à HEAD, et sa
+fonction `fichiers_lus` ne retrouvait que 8 des 16 désignations faites à la main par cinq sessions ; 467 chaînes
+citées sur 1 401 n'étaient pas vues (un test donné relativement à son application — `src/…` —, une spec relative à
+`e2e/` — `specs/…` —, un `.py`), 88 campagnes sur 92 en citaient au moins une.
+Maintenant :
+  · `--plage <début>..<fin>` ajoute au tri le diff de la plage (`git diff --name-only --no-renames`, les DEUX
+    bouts, pas la suite des commits : un fichier modifié puis rétabli dans la plage n'y figure pas) — EN PLUS de
+    l'arbre courant, jamais à sa place. `A...B`, une borne vide, une référence inconnue : sortie 2, jamais « 0 campagne » ;
+  · les `.py` sont retenus (`neutralize-r75.py` ne citait qu'un `.py` : elle n'était vue de personne) ;
+  · une chaîne citée qui contient un « / » est rapprochée, par SUFFIXE de chemin, des fichiers SUIVIS par git
+    (`src/dir/x.test.tsx` désigne `apps/pro/src/dir/x.test.tsx`). Si deux applications portent le même suffixe, les
+    deux sont retenues : une désignation de trop coûte une passe, une de moins est le défaut ;
+  · le script de la campagne elle-même compte parmi ses fichiers lus (un lot qui ne modifie que `neutralize-r45.py`
+    la désigne). Une campagne qui ne lit aucun fichier HORS d'elle-même reste signalée ;
+  · la ligne de tête dit la plage lue et le nombre de fichiers EXAMINÉS (D290 : un compteur rend ce qu'il a parcouru).
+⚠ CE QUE LE TRI NE VOIT TOUJOURS PAS : un chemin construit à l'exécution (f-string, os.path.join), un fichier lu
+mais jamais cité comme chaîne, une configuration citée sans être mise en cause (`pnpm-workspace.yaml`, citée par
+les 92 campagnes comme garde du dossier courant : `.yaml` n'est PAS retenu, sans quoi elle désignerait tout).
+Calibration (dépôt jetable, mesurée sur l'outil et sur ses mutations) : `neutralisation/calibrer-lancer-campagnes.py`.
+
 Usage :
-    python3 neutralisation/lancer-campagnes.py          # fin de LOT : les concernées
-    python3 neutralisation/lancer-campagnes.py --tout   # LIVRAISON : les 22 (~40 min)
-    python3 neutralisation/lancer-campagnes.py --liste  # n'exécute rien, montre le tri
-Depuis : la racine du monorepo.
+    python neutralisation/lancer-campagnes.py                      # fin de LOT NON COMMITÉ : l'arbre modifié depuis HEAD
+    python neutralisation/lancer-campagnes.py --plage A..B         # un lot COMMITÉ : la plage (+ l'arbre s'il est sale)
+    python neutralisation/lancer-campagnes.py --tout               # LIVRAISON : toutes (~40 min)
+    python neutralisation/lancer-campagnes.py --liste              # n'exécute rien, montre le tri
+Depuis : la racine du monorepo. ⚠ Sur le poste de Ko, `python` ; `python3` y est l'alias du Store et ne lance rien (S-540).
 """
 import glob
 import io
@@ -76,7 +100,7 @@ if not os.path.isfile("pnpm-workspace.yaml"):
 #   `campagne-*.log` versionnables au milieu du diff de livraison.
 JOURNAUX = ".neutralisation-journaux"
 
-CHEMIN = re.compile(r"""['"]([^'"\n]+\.(?:ts|tsx|css|json|sql|mjs))['"]""")
+CHEMIN = re.compile(r"""['"]([^'"\n]+\.(?:ts|tsx|css|json|sql|mjs|py))['"]""")
 MORDUES = re.compile(r"(\d+) garde\(s\) mordue\(s\) sur (\d+) cible")
 ROUGES = re.compile(r"(\d+) garde\(s\) neutralis..e\(s\) et ROUGE\(s\)")
 
@@ -94,14 +118,71 @@ def campagnes() -> list[str]:
     d'entretenir une liste d'exceptions, qu'il aurait fallu tenir a jour a chaque
     outil ajoute."""
     moi = os.path.basename(__file__)
-    return [p for p in sorted(glob.glob("neutralisation/neutralize-*.py"))
+    return [norm(p) for p in sorted(glob.glob("neutralisation/neutralize-*.py"))
             if os.path.basename(p) != moi]
 
 
-def fichiers_lus(script: str) -> set[str]:
-    """Fichiers du dépôt que cette campagne mute ou mesure."""
+def norm(chemin: str) -> str:
+    """Un seul séparateur : `glob` rend des barres obliques inverses sous Windows (D382, LA-9)."""
+    return chemin.replace("\\", "/")
+
+
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-c", "core.quotepath=false", *args], capture_output=True, text=True, encoding="utf-8")
+
+
+def _indexer_suffixes() -> dict[str, list[str]]:
+    """Chaque fichier SUIVI par git, indexé par tous ses suffixes de chemin qui commencent à un « / »
+    (et par le chemin entier). Calculé une fois par exécution."""
+    index: dict[str, list[str]] = {}
+    for f in _git("ls-files").stdout.splitlines():
+        f = norm(f.strip())
+        if not f:
+            continue
+        index.setdefault(f, []).append(f)
+        pos = f.find("/")
+        while pos != -1:
+            index.setdefault(f[pos + 1:], []).append(f)
+            pos = f.find("/", pos + 1)
+    return index
+
+
+_SUFFIXES: dict[str, list[str]] | None = None
+
+
+def suffixes() -> dict[str, list[str]]:
+    global _SUFFIXES
+    if _SUFFIXES is None:
+        _SUFFIXES = _indexer_suffixes()
+    return _SUFFIXES
+
+
+def fichiers_lus_hors_soi(script: str) -> set[str]:
+    """Fichiers du dépôt que cette campagne mute ou mesure, SON PROPRE SCRIPT EXCLU.
+
+    Une chaîne citée désigne un fichier : (1) s'il existe depuis la racine (comportement d'avant) ; (2) si elle
+    contient un « / » et qu'un fichier SUIVI se termine par ce chemin (D382 : les tests donnés relativement à leur
+    application, les specs relatives à `e2e/`)."""
     source = io.open(script, encoding="utf-8").read()
-    return {c.replace("\\", "/") for c in CHEMIN.findall(source) if os.path.isfile(c)}
+    res: set[str] = set()
+    for c in CHEMIN.findall(source):
+        c = norm(c)
+        if c.startswith("./"):
+            c = c[2:]
+        if os.path.isfile(c):
+            res.add(c)
+        if "/" in c:
+            res |= set(suffixes().get(c, ()))
+    res.discard(norm(script))
+    return res
+
+
+def fichiers_lus(script: str) -> set[str]:
+    """Fichiers du dépôt que cette campagne mute ou mesure — et son propre script : un lot qui ne modifie
+    que la campagne la désigne (D382, LA-8)."""
+    res = fichiers_lus_hors_soi(script)
+    res.add(norm(script))
+    return res
 
 
 def modifies() -> set[str]:
@@ -120,6 +201,50 @@ def modifies() -> set[str]:
     )
 
 
+def lire_plage(argv: list[str]) -> str | None:
+    """La valeur de `--plage` (forme `--plage A..B` ou `--plage=A..B`), ou None si l'option est absente.
+    Une option sans valeur, `A...B`, une borne vide, une référence qui n'est pas un commit : SORTIE 2 —
+    une plage invalide ne rend jamais « 0 campagne », qui se lirait comme une mesure (D382, LA-5)."""
+    valeur = None
+    for i, a in enumerate(argv):
+        if a == "--plage":
+            if i + 1 >= len(argv) or argv[i + 1].startswith("--"):
+                valeur = ""
+            else:
+                valeur = argv[i + 1]
+        elif a.startswith("--plage="):
+            valeur = a[len("--plage="):]
+    if valeur is None:
+        return None
+
+    def refus(motif: str) -> None:
+        print(f"✗ plage invalide ({valeur!r}) : {motif}. Forme attendue : --plage <début>..<fin> (deux points, deux commits).")
+        sys.exit(2)
+
+    if "..." in valeur:
+        refus("les trois points `A...B` ne sont pas acceptés (ce n'est pas le diff des deux bouts)")
+    if valeur.count("..") != 1:
+        refus("exactement un « .. » est attendu")
+    debut, fin = valeur.split("..")
+    if not debut or not fin:
+        refus("une borne est vide")
+    for borne in (debut, fin):
+        if _git("rev-parse", "--verify", "--quiet", f"{borne}^{{commit}}").returncode != 0:
+            refus(f"{borne!r} n'est pas un commit de ce dépôt")
+    return valeur
+
+
+def fichiers_plage(plage: str) -> set[str]:
+    """Les fichiers dont le CONTENU diffère entre les deux bouts de la plage (`--no-renames` : un fichier
+    renommé figure sous ses DEUX noms, l'ancien pouvant être lu par une campagne)."""
+    debut, fin = plage.split("..")
+    r = _git("diff", "--name-only", "--no-renames", debut, fin)
+    if r.returncode != 0:
+        print(f"✗ plage : git diff a échoué : {r.stderr.strip()}")
+        sys.exit(2)
+    return {norm(l.strip()) for l in r.stdout.splitlines() if l.strip()}
+
+
 def lancer(script: str) -> tuple[int, str]:
     r = subprocess.run(
         [sys.executable, script], capture_output=True, text=True, encoding="utf-8", errors="replace"
@@ -136,17 +261,24 @@ def main(argv: list[str]) -> int:
     # ⛔ UNE CAMPAGNE SANS FICHIER DÉTECTÉ NE PEUT JAMAIS ÊTRE SÉLECTIONNÉE.
     #   La signaler est le minimum : un tri qui rate en silence est pire qu'un
     #   tri absent, parce qu'il donne l'assurance d'avoir regardé.
-    aveugles = [p for p in toutes if not fichiers_lus(p)]
+    plage = lire_plage(argv)
+    aveugles = [p for p in toutes if not fichiers_lus_hors_soi(p)]
     for p in aveugles:
-        print(f"⛔ {p} : AUCUN fichier détecté — cette campagne ne sera JAMAIS")
-        print("   sélectionnée automatiquement. Corriger le script ou le tri.")
+        print(f"⛔ {p} : AUCUN fichier détecté hors de son propre script — cette campagne ne sera")
+        print("   désignée automatiquement QUE si son script change. Corriger le script ou le tri.")
 
     if tout:
         retenues, touches = toutes, set()
+        if plage:
+            print(f"⚠ --tout joue toutes les campagnes : la plage {plage} est ignorée.")
     else:
-        touches = modifies()
+        arbre = modifies()
+        dans_plage = fichiers_plage(plage) if plage else set()
+        touches = arbre | dans_plage
         retenues = [p for p in toutes if fichiers_lus(p) & touches]
-        print(f"{len(touches)} fichier(s) modifié(s) depuis HEAD "
+        lue = f"{plage} ({len(dans_plage)} fichier(s))" if plage else "aucune (sans --plage, seul l'arbre est lu)"
+        print(f"plage lue : {lue} ; arbre : {len(arbre)} fichier(s) modifié(s) ou non suivi(s) depuis HEAD")
+        print(f"{len(touches)} fichier(s) examiné(s) "
               f"→ {len(retenues)} campagne(s) concernée(s) sur {len(toutes)}.")
         for p in retenues:
             communs = sorted(fichiers_lus(p) & touches)
