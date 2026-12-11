@@ -8,9 +8,10 @@
 // ⚠ DOUBLE TYPÉ D'EMBLÉE (`satisfies`), jamais `as unknown as`. Le service ne
 // dépendant plus de Prisma pour son cycle de vie, il n'y avait aucune raison de
 // naître avec le défaut que S10a vient de corriger ailleurs.
-import { ConflictException, NotFoundException } from "@nestjs/common";
+import { BadRequestException, ConflictException, NotFoundException } from "@nestjs/common";
 import { QUOTE_CLIENT_NAME_FIELD, UserRole, formatQuoteReference } from "@zwadj/types";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PrismaService } from "../prisma/prisma.service";
 import { QuotesService } from "./quotes.service";
 import { QuoteCommand, quoteAllowedFrom, quoteWrittenStatus } from "./quote-transitions";
@@ -99,6 +100,15 @@ const estConflitStatut = (e: unknown, statut: string): boolean =>
 
 const est404 = (e: unknown): boolean =>
   e instanceof NotFoundException && (e.getResponse() as { code?: string }).code === "QUOTE_NOT_FOUND";
+
+// ⛔ Rang 86 (D384, R-5) : le service lit désormais l'horloge (la date d'un devis ne doit pas être passée). Les dates écrites à la main de ce fichier (« 2027-05-12 ») n'ont plus le droit d'être « dans le futur » sans que l'horloge soit figée : elle l'est, au 01/01/2027 à 10 h UTC (11 h à Alger), AVANT chaque test et pour tous.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2027-01-01T10:00:00.000Z"));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe("QuotesService — 404 indistincts", () => {
   let ctx: ReturnType<typeof build>;
@@ -645,5 +655,75 @@ describe("⛔ D-15 — `revise` : la fiche d'un autre pro sur une chaîne brouil
       "CLIENT_RECORD_NOT_FOUND"
     );
     expect(devis.creerRevision).not.toHaveBeenCalled();
+  });
+});
+
+describe("⛔ D384 (NB-6, R-3) — la date d'un devis : refusée APRÈS la propriété et le statut, AVANT la fiche et tout chiffrage ; l'horloge se lit UNE fois", () => {
+  const CORPS = { eventDate: "2027-05-12", slotTemplateId: "018f0000-0000-7000-8000-000000000051", guests: 200 };
+  const HIER = "2026-12-31"; // l'horloge est figée au 01/01/2027 à Alger
+  const FICHE = "018f0000-0000-7000-8000-0000000000f1";
+
+  it("création — date passée : 400 QUOTE_EVENT_DATE_PAST, sans fiche lue, sans tarif lu, sans écriture", async () => {
+    const { service, devis, prisma } = build();
+    estRefus(await refus(service.create(USER_ID, VENUE_ID, { ...CORPS, eventDate: HIER })), BadRequestException, "QUOTE_EVENT_DATE_PAST");
+    expect(devis.ficheDuPro).not.toHaveBeenCalled();
+    expect(prisma.venue.findUniqueOrThrow).not.toHaveBeenCalled();
+    expect(devis.creerTeteDeChaine).not.toHaveBeenCalled();
+  });
+
+  it("création — date passée ET fiche inconnue : c'est la DATE qui répond (la fiche n'est pas lue)", async () => {
+    const { service, devis } = build();
+    devis.ficheDuPro.mockResolvedValue(null);
+    estRefus(await refus(service.create(USER_ID, VENUE_ID, { ...CORPS, eventDate: HIER, clientRecordId: FICHE, clientNameLatin: "Amina Bensalem" })), BadRequestException, "QUOTE_EVENT_DATE_PAST");
+    expect(devis.ficheDuPro).not.toHaveBeenCalled();
+  });
+
+  it("création — date passée ET salle d'un AUTRE pro : 404 (la propriété d'abord), la date n'est pas jugée", async () => {
+    const { service, devis } = build();
+    devis.salleAppartientAu.mockResolvedValue(false);
+    await expect(service.create(USER_ID, VENUE_ID, { ...CORPS, eventDate: HIER })).rejects.toSatisfy(est404);
+    expect(devis.creerTeteDeChaine).not.toHaveBeenCalled();
+  });
+
+  it("⛔ création — la date d'AUJOURD'HUI (à Alger) franchit la porte de la date : le tarif est lu", async () => {
+    const { service, prisma } = build();
+    await service.create(USER_ID, VENUE_ID, { ...CORPS, eventDate: "2027-01-01" }).catch(() => undefined);
+    expect(prisma.venue.findUniqueOrThrow).toHaveBeenCalled();
+  });
+
+  it("révision — date passée : 400 QUOTE_EVENT_DATE_PAST, sans fiche lue et sans version écrite", async () => {
+    const { service, devis } = build();
+    devis.trouverDuPro.mockResolvedValue(devisRow());
+    estRefus(await refus(service.revise(USER_ID, QUOTE_ID, { ...CORPS, eventDate: HIER, clientRecordId: FICHE, clientNameLatin: "Amina Bensalem" })), BadRequestException, "QUOTE_EVENT_DATE_PAST");
+    expect(devis.ficheDuPro).not.toHaveBeenCalled();
+    expect(devis.creerRevision).not.toHaveBeenCalled();
+  });
+
+  it("révision — date passée ET devis clos : 409 « statut » (le statut passe avant la date)", async () => {
+    const { service, devis } = build();
+    devis.trouverDuPro.mockResolvedValue(devisRow({ status: "CANCELLED" }));
+    await expect(service.revise(USER_ID, QUOTE_ID, { ...CORPS, eventDate: HIER })).rejects.toSatisfy((e: unknown) => estConflitStatut(e, "CANCELLED"));
+    expect(devis.creerRevision).not.toHaveBeenCalled();
+  });
+
+  it("⛔ GARDE DE SOURCE — l'ordre dans `create` et `revise`, et UNE seule lecture d'horloge dans `create` (S-21)", () => {
+    const source = readFileSync("src/venues/quotes.service.ts", "utf8").replace(/\r\n/g, "\n");
+    const corps = (debut: string, fin: string): string => {
+      const a = source.indexOf(debut);
+      const b = source.indexOf(fin, a);
+      expect(a, debut).toBeGreaterThan(-1);
+      expect(b, fin).toBeGreaterThan(a);
+      return source.slice(a, b);
+    };
+    const create = corps("async create(", "async deliver(");
+    const revise = corps("async revise(", "async convert(");
+    const ordre = (texte: string, ...jetons: string[]): number[] => jetons.map((j) => texte.indexOf(j));
+    const [propriete, date, fiche, tarif] = ordre(create, "this.ownedVenue(", "this.assertEventDateNotPast(", "this.copieDuClient(", "this.price(");
+    expect([propriete! > -1, propriete! < date!, date! < fiche!, fiche! < tarif!]).toEqual([true, true, true, true]);
+    const [statut, dateR, ficheR, tarifR] = ordre(revise, "this.assertStatus(", "this.assertEventDateNotPast(", "this.copieDuClient(", "this.price(");
+    expect([statut! > -1, statut! < dateR!, dateR! < ficheR!, ficheR! < tarifR!]).toEqual([true, true, true, true]);
+    expect(create.match(/new Date\(\)/g)?.length).toBe(1);
+    expect(create).toContain("this.assertEventDateNotPast(input.eventDate, maintenant)");
+    expect(create).toContain("algiersYear(maintenant)");
   });
 });

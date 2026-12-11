@@ -533,7 +533,8 @@
       "clientNameAlreadySet": "Le nom du client est déjà renseigné sur ce devis dans cette langue : il n'est jamais remplacé.",
       "notOfficial": "Ce devis est un brouillon non officiel : il ne peut être ni remis au client ni converti en réservation tant qu'il n'est pas rendu officiel.",
       "alreadyOfficial": "Ce devis est déjà officiel.",
-      "draftHasNoClient": "Un brouillon non officiel ne porte ni fiche ni nom de client. Pour ajouter les coordonnées du client, rendez d'abord le devis officiel."
+      "draftHasNoClient": "Un brouillon non officiel ne porte ni fiche ni nom de client. Pour ajouter les coordonnées du client, rendez d'abord le devis officiel.",
+      "eventDatePast": "La date de l'événement est déjà passée. Choisissez aujourd'hui ou une date à venir."
     },
     "validation": {
       "required": "Ce champ est obligatoire.",

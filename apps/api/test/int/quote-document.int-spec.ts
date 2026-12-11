@@ -38,7 +38,8 @@ const statut = (attendu: number) => (res: request.Response) => {
   expect(res.status).toBe(attendu);
 };
 
-const EVENT_DATE = "2027-09-18";
+// ⛔ Rang 86 (D384, R-5) : la date d'un devis ne peut plus être passée. Elle est DÉRIVÉE de l'horloge (aujourd'hui à Alger + 120 jours), jamais écrite en dur : une date « dans le futur » cesse de l'être et fait rougir la suite sans qu'une ligne ait bougé (D213, D227).
+const EVENT_DATE = new Date(Date.now() + 3_600_000 + 120 * 86_400_000).toISOString().slice(0, 10);
 const SLOT_PRICE = 20_000_000;
 /** Rang 41 (D336) — les libellés du document, lus dans les catalogues : le champ « Client » se retrouve par SON libellé, jamais par une position. */
 const LIBELLES = { fr: frMessages.quote.document, ar: arMessages.quote.document } as const;
@@ -273,7 +274,8 @@ describe("⛔ LA RÈGLE DES MONTANTS — le PDF imprime la valeur STOCKÉE, jama
     await api()
       .post(`/api/v1/venues/${f.venue.id}/slot-templates/${f.slotId}/pricing-rules`)
       .set(authH(f.token))
-      .send({ ruleType: "SEASON", label: "Septembre", priceCents: 35_000_000, startMonth: 9, endMonth: 9 })
+      // ⛔ Rang 86 (D384, R-5) : la date du devis est dérivée de l'horloge, donc son MOIS aussi — la règle de saison couvre le mois de CETTE date, plus un « septembre » écrit en dur (qui ne couvrait la date que tant qu'elle était en septembre).
+      .send({ ruleType: "SEASON", label: "Mois de l'événement", priceCents: 35_000_000, startMonth: Number(EVENT_DATE.slice(5, 7)), endMonth: Number(EVENT_DATE.slice(5, 7)) })
       .expect(statut(201));
 
     // Le test ne prouve quelque chose QUE si les règles ont bel et bien changé : un devis neuf, sur les mêmes conditions, coûte autre chose.

@@ -17,7 +17,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
-import type { QuotesClient } from "@zwadj/api-client";
+import { ApiError, type QuotesClient } from "@zwadj/api-client";
 import { QUOTE_SENT_VIA_ORDER, QuoteStatus, type QuoteDTO } from "@zwadj/types";
 import { AppProviders } from "../App";
 import { initI18n } from "../i18n";
@@ -297,5 +297,61 @@ describe("Q2 — ce que l'écran ne propose PLUS", () => {
     setup([BASE]);
     await screen.findByRole("button", { name: /Créer la demande de réservation/ });
     expect(screen.queryByRole("button", { name: "Envoyer" })).toBeNull();
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Rang 86 (D384, NB-6, R-4) — UN DEVIS DONT LA DATE EST PASSÉE : l'écran montre le REFUS du serveur, jamais une panne.
+//
+// L'écran ne porte AUCUNE copie de la borne (D55) : c'est le serveur qui refuse (400 `QUOTE_EVENT_DATE_PAST`, message `quote.errors.eventDatePast`), et l'écran lit la clé du message au catalogue. Sans cette clé au catalogue, `useApiErrorMessage` retomberait sur le texte GÉNÉRIQUE de panne (« Réessayez dans un instant ») — c'est ce que ces tests attrapent.
+// Le faux serveur est HONNÊTE (D331) : le refus n'existe qu'à la RÉPONSE de l'appel, rien n'a changé avant, et la liste n'est relue qu'à la demande de l'écran.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("⛔ D384 — le refus d'une date passée se lit comme un REFUS : le message du serveur, sans « Réessayer »", () => {
+  const MESSAGE = "La date de l'événement est déjà passée. Choisissez aujourd'hui ou une date à venir.";
+  const PANNE = "Une erreur est survenue. Réessayez dans un instant.";
+  const VENUE_AVEC_CRENEAU = { id: "v1", slotTemplates: [{ id: "s1", nameFr: "Soirée", nameAr: "سهرة" }] } as unknown as VenueProDTO;
+  const refusDeDate = () => new ApiError(400, "QUOTE_EVENT_DATE_PAST", "quote.errors.eventDatePast");
+
+  function monter(rows: QuoteDTO[], overrides: Partial<QuotesClient>) {
+    const client = makeQuotesDouble({ listForVenue: vi.fn().mockResolvedValue(rows), ...overrides });
+    render(
+      <MemoryRouter>
+        <AppProviders client={makeAuthDouble()} venues={makeVenueClientDouble(VENUE_AVEC_CRENEAU)} servicesClient={makeServicesDouble()} quotesClient={client}>
+          <QuotesSection venueId="v1" />
+        </AppProviders>
+      </MemoryRouter>
+    );
+    return client;
+  }
+
+  async function remplirLeFormulaire(date: string) {
+    fireEvent.change(await screen.findByLabelText("Date de l'événement"), { target: { value: date } });
+    await screen.findByRole("option", { name: "Soirée" });
+    fireEvent.change(screen.getByLabelText("Créneau"), { target: { value: "s1" } });
+    fireEvent.change(screen.getByLabelText("Nombre d'invités"), { target: { value: "120" } });
+  }
+
+  it("⛔ la CRÉATION refusée : le message du serveur s'affiche dans une alerte, pas le texte de panne, et aucun « Réessayer »", async () => {
+    const client = monter([], { create: vi.fn().mockRejectedValue(refusDeDate()) });
+    await remplirLeFormulaire("2020-01-01");
+    fireEvent.click(screen.getByRole("button", { name: "Créer le devis" }));
+    await waitFor(() => expect(client.create).toHaveBeenCalled());
+    const alerte = await screen.findByRole("alert");
+    expect(alerte.textContent).toBe(MESSAGE);
+    expect(screen.queryByText(PANNE)).toBeNull();
+    expect(screen.queryByText(/Réessay/)).toBeNull();
+    // Le formulaire garde ce que le pro a saisi : il corrige la date, il ne ressaisit pas tout.
+    expect((screen.getByLabelText("Date de l'événement") as HTMLInputElement).value).toBe("2020-01-01");
+  });
+
+  it("⛔ la RÉVISION refusée : même message, même alerte, aucun « Réessayer »", async () => {
+    const client = monter([BASE], { revise: vi.fn().mockRejectedValue(refusDeDate()) });
+    await remplirLeFormulaire("2020-01-01");
+    fireEvent.click(await screen.findByRole("button", { name: "Créer une version avec le formulaire ci-dessous" }));
+    await waitFor(() => expect(client.revise).toHaveBeenCalled());
+    const alerte = await screen.findByRole("alert");
+    expect(alerte.textContent).toBe(MESSAGE);
+    expect(screen.queryByText(PANNE)).toBeNull();
+    expect(screen.queryByText(/Réessay/)).toBeNull();
   });
 });

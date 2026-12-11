@@ -18,7 +18,8 @@ afterAll(async () => {
   await ctx.app.close();
 });
 
-const EVENT_DATE = "2027-09-18";
+// ⛔ Rang 86 (D384, R-5) : la date d'un devis ne peut plus être passée. Elle est DÉRIVÉE de l'horloge (aujourd'hui à Alger + 120 jours), jamais écrite en dur : une date « dans le futur » cesse de l'être et fait rougir la suite sans qu'une ligne ait bougé (D213, D227).
+const EVENT_DATE = new Date(Date.now() + 3_600_000 + 120 * 86_400_000).toISOString().slice(0, 10);
 const NOM = { clientNameLatin: "Amina Bensalem", clientNameAr: "آمنة بن سالم" };
 
 interface Salle {

@@ -267,7 +267,9 @@ export const QuoteErrorCode = {
   /** 409 — `POST /quotes/:id/promote` sur un devis déjà officiel (deux promotions : la seconde perd, une seule ligne d'audit). */
   QUOTE_ALREADY_OFFICIAL: "QUOTE_ALREADY_OFFICIAL",
   /** 409 — un BROUILLON ne porte ni fiche ni nom de client (la `CHECK quotes_unofficial_inert`) : refusé à la révision d'une chaîne brouillon (R-1) et à la boîte de langue K-5 (R-3). Le geste qui inscrit un client est la promotion. */
-  QUOTE_DRAFT_HAS_NO_CLIENT: "QUOTE_DRAFT_HAS_NO_CLIENT"
+  QUOTE_DRAFT_HAS_NO_CLIENT: "QUOTE_DRAFT_HAS_NO_CLIENT",
+  /** 400 — `POST /venues/:id/quotes` et `POST /quotes/:id/revise` (rang 86, D384, NB-6) : la date de l'événement est ANTÉRIEURE à aujourd'hui (heure d'Alger) ; aujourd'hui passe. Précédent : `AVAILABLE_ON_PAST` (D213 : une date passée se refuse, elle ne s'écrête pas). Le corps est { code, message }, rien de plus. */
+  QUOTE_EVENT_DATE_PAST: "QUOTE_EVENT_DATE_PAST"
 } as const;
 export type QuoteErrorCode = (typeof QuoteErrorCode)[keyof typeof QuoteErrorCode];
 

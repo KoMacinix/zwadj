@@ -44,7 +44,7 @@
 // ⚠ Et comme partout ailleurs (D117, D121), un statut qui décide d'une
 //   transition se lit DANS la transaction — par check-and-set conditionné au
 //   statut, jamais par un contrôle lu avant.
-import { ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
+import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 // ⚠ `BookingStatus` A ÉTÉ RETIRÉ DE CETTE LISTE (D263), et ce n'était pas un
 //   import décoratif : avant S10b-2, la conversion écrivait le statut de la
 //   demande ICI, depuis l'énumération partagée. La transaction est partie dans
@@ -74,10 +74,11 @@ import type { AuthenticatedUser } from "../auth/auth.types";
 import { completeAussiLaFiche, copieDuNomPourDevis } from "../clients/pro-client-policy";
 import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
-import { civilUtcMs, holidayKey, parseCivilDate, toCalendarDay, type CivilDate } from "./availability-time";
+import { civilTodayAt, civilUtcMs, holidayKey, parseCivilDate, toCalendarDay, type CivilDate } from "./availability-time";
 import { computeBookingWindow } from "./booking-window";
 import { resolveCharge } from "./booking-charge";
 import { resolveSlotPrice } from "./pricing-engine";
+import { decideQuoteEventDate } from "./quote-event-date";
 import { algiersYear } from "./quote-reference";
 import { RULE_SELECT } from "./pricing-rules.service";
 import {
@@ -177,6 +178,10 @@ export class QuotesService {
    *  ferme : depuis Q2, remettre le devis au client ne change plus son statut. */
   async create(userId: string, venueId: string, input: QuoteCreateInput): Promise<QuoteDTO> {
     await this.ownedVenue(userId, venueId);
+    // ⛔ Rang 39 (D48, S-21) : le service est SEUL à lire l'horloge, UNE fois — l'année d'Alger de la référence, l'instant de création ET (rang 86, D384) le verdict sur la date du devis viennent du même appel.
+    const maintenant = new Date();
+    // ⛔ Rang 86 (D384, NB-6, R-3) : la date passée se refuse APRÈS la propriété de la salle (on ne révèle rien d'une salle d'autrui) et AVANT la fiche et tout chiffrage (un refus de date ne lit aucun tarif et n'écrit rien).
+    this.assertEventDateNotPast(input.eventDate, maintenant);
     // ⛔ Rang 41 (D336, K-4) — la fiche et la copie du nom se décident AVANT tout chiffrage : une fiche d'un autre pro, ou un nom changé sur une fiche liée,
     // ne coûtent ni une lecture de tarif ni une écriture.
     const copie = await this.copieDuClient(userId, input);
@@ -184,8 +189,6 @@ export class QuotesService {
 
     // ⚠ La création — le numéro du devis, l'identifiant, la tête de chaîne — est atomique
     // dans l'adaptateur. Le service dit CE QU'IL VEUT, pas comment.
-    // ⛔ Rang 39 (D48, S-21) : le service est SEUL à lire l'horloge, UNE fois — l'année d'Alger de la référence et l'instant de création viennent du même appel.
-    const maintenant = new Date();
     // ⛔ L36-2 (D339, Q1) : `isOfficial: false` est le SEUL moyen de demander un brouillon (le contrat refuse `true`) ; absent, le devis est OFFICIEL, comme avant.
     const officiel = input.isOfficial !== false;
     const row = await this.devis.creerTeteDeChaine(venueId, priced, { annee: algiersYear(maintenant), creeLe: maintenant, officiel });
@@ -264,6 +267,8 @@ export class QuotesService {
     // Une chaîne close ne se révise plus : ni un refus, ni une acceptation ne se
     // rouvrent par une version de plus.
     this.assertStatus(current, quoteAllowedFrom(QuoteCommand.REVISE));
+    // ⛔ Rang 86 (D384, NB-6, R-3) : APRÈS le statut (un devis clos répond « statut »), AVANT la fiche et tout chiffrage. Une version est un devis ENTIER : sa date se juge comme à la création.
+    this.assertEventDateNotPast(input.eventDate, new Date());
 
     // ⛔ Rang 41 (D336, MD-16) — une révision porte le corps ENTIER, la copie du nom comprise (celle que l'écran a préremplie du devis précédent, DB-17) :
     // le serveur n'y substitue PAS la fiche vivante.
@@ -499,6 +504,15 @@ export class QuotesService {
     return { clientRecordId: fiche.id, clientNameAr: decision.copie.ar, clientNameLatin: decision.copie.latin };
   }
 
+
+  /** ⛔ Rang 86 (D384, NB-6) — « la date du devis est passée », ÉCRIT UNE SEULE FOIS : la création et la révision le lèvent. Le verdict est celui du module pur ; « aujourd'hui » est la date civile d'ALGER (`civilTodayAt`, D48) de l'instant passé par l'appelant, qui ne lit l'horloge qu'une fois.
+   *  ⚠ `parseCivilDate(...) as CivilDate` : la forme est déjà garantie par Zod (`isRealCivilDate`) — une borne ne se valide pas deux fois (D55). 400 avec son propre code, comme `AVAILABLE_ON_PAST` (D213). */
+  private assertEventDateNotPast(eventDate: string, maintenant: Date): void {
+    const verdict = decideQuoteEventDate({ date: parseCivilDate(eventDate) as CivilDate, today: civilTodayAt(maintenant.getTime()) });
+    if (verdict.outcome === "EVENT_DATE_PAST") {
+      throw new BadRequestException({ code: QuoteErrorCode.QUOTE_EVENT_DATE_PAST, message: "quote.errors.eventDatePast" });
+    }
+  }
 
   /** ⚠ LE 409 DE CONFLIT DE STATUT, ÉCRIT UNE SEULE FOIS. `deliver` et
    *  `cancel` le lèvent sur le même résultat de port ; deux copies
