@@ -3210,6 +3210,107 @@ Chaque extension s'ajoute ici, dans un commit propre, avec son motif. *(Aucune �
 
 ⇒ (texte d'origine du rang 84, conservé) **RANG 84 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* **Aucun candidat n'est désigné par la session** (le relecteur cadrera) ; candidats au backlog, non arbitrés : la désignation automatique des campagnes qui jouent un test (S-501 de D377 ; D381 y ajoute que `lancer-campagnes.py` ne regarde que l'arbre modifié et ignore les fichiers `.py`), **la cause non établie du 4ᵉ appel de `createVerifiedAccount` (D381)**, les 39 autres fichiers du relevé de D380 qui montent `AppProviders` ou `ProVenuesProvider` (non lus un à un) et `staff-team-section.test.tsx`, le contrôle de l'historique et des stockages dans la spec `r62` (D360 les nomme), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session. **Ce qui attend Ko avant** : la ratification de **S-531 à S-543** ; une réponse à **la question du rapport de D381** (le texte de S-530) ; les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.**
 
+⇒ **RANG 84 : CLOS SUR LE CODE (D382, 11/12/2026) — `neutralisation/lancer-campagnes.py` désigne un lot COMMITÉ (`--plage <début>..<fin>`) et ce que les chemins relatifs cachaient (les `.py`, les tests et specs donnés relativement à leur application ou à `e2e/`, par suffixe de chemin ; le script de la campagne elle-même) : lot de CODE (outillage), compteur POUR MÉMOIRE SOIXANTE ET UN → SOIXANTE-DEUX (la limite de cinq reste SUSPENDUE par Ko ; aucune certification, aucune marque).** **MESURÉ d'abord, sans rien modifier** : sur les cinq plages closes des rangs 79 à 83 l'outil réel désigne **0** campagne (arbre propre) et sa fonction `fichiers_lus` ne retrouve que **8 des 16** désignations faites à la main par cinq sessions ; 467 chaînes citées sur 1 401 ne sont pas vues, **88 campagnes sur 92** en citent au moins une ; ⚠ la consigne disait que `neutralize-r45.py` rend « AUCUN fichier détecté » : à HEAD seule `neutralize-r75.py` le rendait (S-545). **APRÈS** : **14 sur 16** retrouvées, **0 en plus** ; la ligne disparaît pour `r75` ; la calibration (dépôt git jetable, 19 bras) passe 19 sur 19 (contre l'outil d'avant : 2 sur 19, les 17 rouges lus) ; **six mutations sur six** de l'outil font rougir la calibration (la plage ignorée en fait manquer 10), une septième est équivalente et retirée par écrit. ⛔ **R-3 (1) N'EST PAS TENU : DEUX désignations manquent encore** — `r72` (rang 79) et `fc6` (rang 80), des campagnes choisies pour un fichier VOISIN que nulle chaîne citée ne désigne ; deux règles de voisinage sont mesurées et NON adoptées (S-551 ; entrée de backlog ; **question à Ko**). La désignation du lot lui-même, par l'outil corrigé : 0 campagne sur 92 (26 fichiers examinés), confrontée par la recherche du nom des deux fichiers dans les 92 scripts. Six portes à 0 dès la première passe (api-client 9 / 93, api 113 / 2 065, client 48 / 585, pro 101 / 1 597, intégration 74 / 1 212, e2e 150 + 1 ignoré, deux passes vertes) ; aucune ligne d'`apps/` ni de `packages/`, aucune campagne modifiée, aucune migration, aucun contrat. **Ce que Ko verra : RIEN.** Détail : section D382 et bloc « ÉTAT À LA CLÔTURE DU RANG 84 (D382) ».
+
+⇒ **RANG 85 : EN ATTENTE DE CADRAGE DU RELECTEUR.** *(Forme de la délégation de Ko du 02/11/2026 : voir le bloc d'arbitrage du rang 44.)* **Aucun candidat n'est choisi par la session** ; candidats au backlog, non arbitrés : la règle de voisinage du tri des campagnes (`r72`, `fc6`, D382), la cause non établie du 4ᵉ appel de `createVerifiedAccount` (D381), les 39 autres fichiers du relevé de D380 qui montent `AppProviders` ou `ProVenuesProvider` (non lus un à un) et `staff-team-section.test.tsx`, le contrôle de l'historique et des stockages dans la spec `r62` (D360 les nomme), le code QR, la rotation de `MFA_ENCRYPTION_KEY`, un plafond de durée d'une session, la réécriture des commandes `python3` des fichiers d'autorité (S-540). **Ce qui attend Ko avant** : la ratification de **S-544 à S-558** ; **la question du rapport** (la règle de voisinage) ; les gestes de `docs/preuves/D377/scenarios-ko.md` et de `docs/preuves/D376/scenarios-ko.md` ; son geste 0 (les migrations de D369 et D372, la clé `MFA_ENCRYPTION_KEY`) ; le fournisseur des fonds de carte et la relecture juridique (BLOQUENT LE LANCEMENT) ; la pause du paiement en ligne (E3 et R1) reste **inchangée** ; ⛔ **D-7 : MFA-1 à MFA-5 CODÉS ; D-7 levée à la condition des gestes de Ko — la MFA bloque toujours tout déploiement tant que Ko ne les a pas joués.**
+
+⛔ **TABLE D'OUVERTURE DU RANG 84 (D382), recopiée à l'IDENTIQUE de `docs/preuves/D382/table-ouverture.md`** (premier commit du lot, `66b1a84`, SEUL ; extensions 1 à 4 : `8dcdad7`, `798f9be`, `1d4e734`, `780173c` — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : condition 5 du contrôle de fin de lot, `docs/preuves/D382/controle-fin-de-lot.txt`). Ce qui ne figure pas dans la table et existe quand même : rien (condition 2 du contrôle).
+
+~~~~markdown
+# D382 — rang 84 — table d'ouverture
+
+Lot : **`neutralisation/lancer-campagnes.py` désigne les campagnes touchées par un lot COMMITÉ (une plage de commits) et par tout fichier qu'une campagne exécute ou mute** — y compris un `.py`, une spec e2e, un fichier de test donné relativement à son application, et la campagne elle-même quand son script a changé. Lot de CODE (outillage ; il compte, D283) : compteur POUR MÉMOIRE SOIXANTE ET UN → SOIXANTE-DEUX. Entrées de backlog traitées : « `lancer-campagnes.py` NE DÉSIGNE PAS LES CAMPAGNES D'UN LOT COMMITÉ NI CELLES QUE NOMME UN FICHIER `.py` » (D381, qui prolonge S-448 et S-501), « LE TRI DES CAMPAGNES TOUCHÉES EST AVEUGLE AUX FICHIERS `.py` », et « LE TEXTE DE S-530 N'EST ÉCRIT NULLE PART DANS LE DÉPÔT » (annotation de la section D380, consigne 1 c).
+
+## A. Le départ
+- **SHA de départ** : `117a692b963c792c8c193cef96b88d9ef40b4538` ; `origin/main` identique (vérifié après `git fetch`) ; branche `main` ; arbre propre ; 0 stash.
+- **Numéro** : D382, pris en LISANT le registre (dernière ligne `^| D[0-9]+ |` : D381 ; dernier numéro de décision de la session précédente : S-543, donc les décisions de cette session commencent à S-544).
+- **Poste à l'ouverture** (11/12/2026) : SECTEUR (`BatteryStatus` 2), RAM libre ≈ 8,0 Go, `chrome` 0, `headless_shell` 0 ; Docker Desktop **éteint** à l'ouverture (le démon ne répondait pas), lancé par la session ; `python3` est l'alias du Store et ne lance rien (S-540) : toutes les commandes de ce lot sont jouées par `python` (3.15.2).
+- **Périmètre du rang 83 vérifié** (`git diff --name-only 0f011bf..117a692`, hors `docs/preuves/`) : `e2e/specs/d265-socket-perimee.e2e.ts`, `neutralisation/neutralize-r45.py` et les trois `.md` d'autorité ; `e2e/fixtures/harness.ts` et `e2e/playwright.config.ts` intacts : conforme à la consigne.
+- **Ce que la consigne décide** (verbatim : `docs/preuves/D382/consigne.md`) : R-1 mesurer d'abord, sans rien modifier, sur les plages closes des rangs 79 à 83 ; R-2 la correction (`--plage <début>..<fin>`, détection des `.py`, des specs e2e et du script de la campagne, comportement sans option inchangé, `--tout` inchangé, compteur de fichiers examinés et plage lue imprimés) ; R-3 la preuve (les campagnes désignées à la main sont toutes retrouvées, calibration à deux bras, mutation de l'outil) ; R-4 les campagnes ne changent pas ; R-5 hors lot.
+- **Règle d'arrêt** : un fichier d'`apps/` ou de `packages/` à modifier, une campagne `neutralisation/neutralize-*.py` à modifier, `e2e/fixtures/harness.ts`, `e2e/playwright.config.ts`, une migration, un contrat ⇒ ARRÊT ; sur batterie ⇒ aucune commande du lot ; un fichier hors de cette table au diff ⇒ arrêt, extension déclarée dans un commit SEUL, AVANT le commit du fichier qu'elle couvre.
+- **Ordre des commits** : (1) ce fichier, SEUL ; (2) la consigne en pièce ; (3) la lecture adverse ; (4) la règle de la mesure et la règle des portes ; (5) l'instrument de la mesure d'avant et la calibration de l'outil écrite AVANT le code (les rouges) ; (6) la mesure d'avant et les rouges, versés AVANT le premier commit de code ; (7) le code de l'outil ; (8) les pièces d'après ; (9) le contrôle de fin de lot joué une première fois AVANT les écritures de clôture, puis l'arbitrage de Ko en première écriture d'autorité, seul ; (10) les écritures de clôture ; (11) le contrôle final, push, fetch, SHA local = SHA distant.
+
+## B. Les fichiers de CE lot — chemins COMPLETS
+```
+docs/preuves/D382/table-ouverture.md
+docs/preuves/D382/consigne.md
+docs/preuves/D382/lecture-adverse/lecture-adverse.md
+docs/preuves/D382/regle-mesure.md
+docs/preuves/D382/regle-portes.md
+neutralisation/lancer-campagnes.py
+neutralisation/calibrer-lancer-campagnes.py
+ZWADJ_CONTINUITE.md
+ZWADJ_BACKLOG.md
+AGENTS.md
+CLAUDE.md
+```
+`neutralisation/lancer-campagnes.py` est LE code de l'outillage (lot de CODE) ; `neutralisation/calibrer-lancer-campagnes.py` est sa calibration (le test de l'outil, écrit avant lui) — son nom ne suit pas le motif `neutralize-*.py`, donc `lancer-campagnes.py` ne la prend pas pour une campagne (D272). `CLAUDE.md` et `AGENTS.md` ne reçoivent que l'annotation de R-4 (« sur le poste de Ko, `python` ; `python3` y est l'alias du Store ») et, pour `AGENTS.md`, l'entrée de chaîne du rang 84. Les pièces de mesure, les journaux, les audits, les portes et le contrôle de fin de lot entrent en extensions, chacune nommée par son chemin COMPLET et déclarée AVANT son commit (un préfixe ne compare rien).
+
+## C. Interdits, jamais au diff
+`e2e/fixtures/harness.ts`, `e2e/playwright.config.ts`, tout fichier sous `apps/` et `packages/`, tout `neutralisation/neutralize-*.py` (R-4 : les campagnes ne changent pas ; si l'une est touchée par ce lot, elle est JOUÉE, pas modifiée), toute migration.
+
+## D. Écrit pour ne pas se lire comme tenu
+Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit ni que l'outil corrigé désigne les bonnes campagnes, ni que la liste « attendue » (celle que cinq sessions ont désignée à la main) est complète : c'est une désignation humaine, elle se confronte (R-1, R-3).
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : l'instrument de la mesure d'avant, ses pièces, les rouges de la calibration, l'audit de secrets « a » et son tri). Chemins COMPLETS :
+```
+docs/preuves/D382/outils/mesure-avant.py
+docs/preuves/D382/mesure-avant/etat-machine.txt
+docs/preuves/D382/mesure-avant/attendus.txt
+docs/preuves/D382/mesure-avant/non-vus-par-campagne.txt
+docs/preuves/D382/mesure-avant/conclusion.md
+docs/preuves/D382/rouges/calibration-contre-117a692.txt
+docs/preuves/D382/rouges/empreintes.txt
+docs/preuves/D382/audit-secrets-d382a.txt
+docs/preuves/D382/tri-audit-d382a.txt
+```
+`docs/preuves/D382/outils/mesure-avant.py` est une PIÈCE (D291), jamais un instrument promu : il extrait l'outil de `117a692` par `git show`, n'exécute aucune campagne et n'écrit que sous `--sortie`. Les rouges sont la calibration `neutralisation/calibrer-lancer-campagnes.py` (section B) jouée contre l'outil de `117a692` : elle doit rougir, par une assertion lue, AVANT le premier commit de code.
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre : les instruments et les pièces d'APRÈS le code, l'audit de secrets « b » et son tri). Chemins COMPLETS :
+```
+docs/preuves/D382/outils/mesure-apres.py
+docs/preuves/D382/outils/mesure-voisinage.py
+docs/preuves/D382/outils/mutation-outil.py
+docs/preuves/D382/mesure-apres/plages.txt
+docs/preuves/D382/mesure-apres/voisinage.txt
+docs/preuves/D382/mesure-apres/mutations.txt
+docs/preuves/D382/mesure-apres/calibration-verte.txt
+docs/preuves/D382/mesure-apres/conclusion.md
+docs/preuves/D382/audit-secrets-d382b.txt
+docs/preuves/D382/tri-audit-d382b.txt
+```
+Les trois fichiers de `docs/preuves/D382/outils/` sont des PIÈCES (D291), jamais des instruments promus : aucun n'exécute une campagne ni ne modifie l'arbre (la mutation joue des COPIES de l'outil).
+
+## G. Extension 3 (déclarée AVANT le commit des fichiers qu'elle couvre : les journaux des portes et leur préparation, la désignation des campagnes par l'outil corrigé, l'audit de secrets « c » et son tri). Chemins COMPLETS :
+```
+docs/preuves/D382/outils/filtrer-portes.py
+docs/preuves/D382/portes/_index.txt
+docs/preuves/D382/portes/campagnes-touchees.txt
+docs/preuves/D382/portes/typecheck.txt
+docs/preuves/D382/portes/lint.txt
+docs/preuves/D382/portes/test.txt
+docs/preuves/D382/portes/build.txt
+docs/preuves/D382/portes/test-int.txt
+docs/preuves/D382/portes/test-e2e.txt
+docs/preuves/D382/portes/test-e2e-2.txt
+docs/preuves/D382/portes/etat-machine-pendant.txt
+docs/preuves/D382/audit-secrets-d382c.txt
+docs/preuves/D382/tri-audit-d382c.txt
+```
+`docs/preuves/D382/outils/filtrer-portes.py` est une PIÈCE (D291) : elle ne rejoue aucune porte. Les journaux sont versés par `docs/preuves/D370/outils/verser.py` (jetons et nom d'utilisateur masqués ; lignes `[WebServer]` retirées et comptées en tête).
+
+## H. Extension 4 (déclarée AVANT le commit des fichiers qu'elle couvre : le script du contrôle de fin de lot, ses deux sorties, l'audit de secrets « d » et son tri, le rapport final dont la règle 1 d) compte les décisions). Chemins COMPLETS :
+```
+docs/preuves/D382/outils/controle-fin-de-lot.sh
+docs/preuves/D382/controle-fin-de-lot-avant-clotures.txt
+docs/preuves/D382/controle-fin-de-lot.txt
+docs/preuves/D382/audit-secrets-d382d.txt
+docs/preuves/D382/tri-audit-d382d.txt
+docs/preuves/D382/rapport-final.md
+```
+`docs/preuves/D382/outils/controle-fin-de-lot.sh` est une PIÈCE (D291) : adaptation de celle de D381 au lot d'outillage, plus la condition de la règle 1 d) (« les S-n de la session, numérotés à partir de S-544, du rapport et de la section D382 sont deux listes égales »). `docs/preuves/D382/rapport-final.md` est le texte du rapport rendu à Ko, versé AVANT la poussée pour que la règle 1 d) soit contrôlable ; il est écrit après la section D382 de `ZWADJ_CONTINUITE.md`, dont il ne cite que les décisions.
+~~~~
+
 ⛔ **TABLE D'OUVERTURE DU RANG 83 (D381), recopiée à l'IDENTIQUE de `docs/preuves/D381/table-ouverture.md`** (premier commit du lot, `9e4b80f`, SEUL ; extensions 1 à 6 : `bc29af5`, `d86157d`, `e960dd8`, `6a7feb0`, `c4e17d5`, `1508348` — **chacune dans un commit qui ne contient QUE la table**, `git` le montre : condition 5 du contrôle de fin de lot, `docs/preuves/D381/controle-fin-de-lot.txt`). Ce qui ne figure pas dans la table et existe quand même : rien (condition 2 du contrôle).
 
 ~~~~markdown
@@ -10812,9 +10913,29 @@ session cherchera la cause dans le code. ⚠ **Premier geste du lot : un RELEVÉ
 un correctif** — rien ne dit que `walkin-journey.test.tsx` soit le seul fichier
 concerné, et corriger le seul cas connu laisserait les autres armés.
 
+## PROCHAIN LOT — rang 84 · `[CODE]` **le tri des campagnes voit un lot commité : `lancer-campagnes.py --plage`, les `.py`, les chemins relatifs, le script de la campagne** ⛔ **CLOS SUR LE CODE LE 11/12/2026 (D382)** *(la table d'ouverture seule, la consigne, la lecture adverse, les règles de la mesure et des portes, la mesure d'avant, la calibration écrite avant le code et ses rouges, le code de l'outil, puis les pièces d'après)*
+
+### ⛔ ÉTAT À LA CLÔTURE DU RANG 84 (D382, 11/12/2026) — À LIRE EN PREMIER
+
+⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
+
+⛔ **CE QU'IL FAUT SAVOIR : le tri des campagnes d'un lot COMMITÉ se fait maintenant par l'outil, mais il lui manque encore DEUX des seize désignations que cinq sessions avaient faites à la main.** `neutralisation/lancer-campagnes.py --plage <SHA de départ>..HEAD --liste` désigne les campagnes d'un lot déjà commité (le diff des deux bouts, en plus de l'arbre) ; il retient aussi les `.py`, rapproche par SUFFIXE les chemins relatifs à une application ou à `e2e/`, et compte le script de la campagne parmi ses fichiers lus. **MESURÉ** (`docs/preuves/D382/mesure-avant/` et `mesure-apres/`) : avant, 0 campagne désignée sur les cinq plages des rangs 79 à 83 et 8 sur 16 retrouvées par `fichiers_lus` ; après, **14 sur 16, 0 en plus**. ⛔ **Ce qui manque** : `r72` (rang 79 : sa garde de source parcourt les contrôleurs, le lot en avait modifié un qu'elle ne cite pas) et `fc6` (rang 80 : elle cite `account-settings-view.tsx`, le lot modifiait son test voisin) — **nulle chaîne citée ne les désigne** ; la règle « même dossier » les retrouve mais retient jusqu'à 49 campagnes de trop, la règle « test frère » ne retrouve que `fc6` ; **aucune n'est adoptée**, c'est la question à Ko. ⚠ La consigne disait que `neutralize-r45.py` rend « AUCUN fichier détecté » : c'est inexact à HEAD (seule `neutralize-r75.py` le rendait). **Sur ce poste `python3` ne lance rien : `python`.** Règle neuve (consigne, 1 d) : les S-n du rapport sont écrites dans la section du lot AVANT le push, le contrôle compte les deux listes (`AGENTS.md`, `CLAUDE.md`).
+
+| question | réponse | lue où |
+|---|---|---|
+| rang | **84 : CLOS SUR LE CODE** — lot de CODE (outillage) : `neutralisation/lancer-campagnes.py` et sa calibration `neutralisation/calibrer-lancer-campagnes.py` ; **aucun fichier de `apps/` ni de `packages/`, aucune campagne modifiée, aucune migration, aucun contrat, `e2e/` intact** | `git diff 117a692..HEAD --name-only` |
+| rang suivant | **« RANG 85 : EN ATTENTE DE CADRAGE DU RELECTEUR »** — aucun candidat choisi par la session | ordre des rangs |
+| numéros | **D382 est au registre** ; dernier numéro attribué : **D382** ; décisions de la session : **S-544 à S-558 à ratifier** ; **S-531 à S-543 (D381) RATIFIÉES par adoption** ; le texte de S-529 et de S-530 (D380) est au dépôt (annotation de la section D380, § 11) | registre |
+| compteur | POUR MÉMOIRE **SOIXANTE-DEUX** (SOIXANTE ET UN + ce lot de code d'outillage) ; limite de cinq SUSPENDUE par Ko ; **aucune certification, aucune marque** | `AGENTS.md` |
+| mesure d'avant | l'outil réel : **0** campagne sur les cinq plages (arbre propre) ; `fichiers_lus` appliqué aux plages : **8 sur 16** retrouvées ; 467 chaînes citées sur 1 401 non vues, **88 campagnes sur 92** en citent ; une seule campagne sans aucun fichier vu (`r75`) | `docs/preuves/D382/mesure-avant/` |
+| mesure d'après | **14 sur 16** retrouvées, 0 en plus (manquent `r72`, `fc6`) ; calibration **19 sur 19** (l'outil d'avant : 2 sur 19) ; mutations **6 sur 6** mordent, 1 équivalente retirée par écrit ; la désignation du lot : 0 campagne | `docs/preuves/D382/mesure-apres/`, `rouges/` |
+| portes | typecheck 0 · lint 0 · test 0 (api-client 9 / 93, api 113 / 2 065, client 48 / 585, pro 101 / 1 597) · build 0 · test:int 0 (74 / 1 212) · test:e2e 0 ×2 (150 passés + 1 ignoré) — **toutes à 0 dès la première passe** ; aucune campagne touchée | `docs/preuves/D382/portes/` |
+| ce que Ko verra | **RIEN** (aucune ligne de produit) | — |
+| ce qui attend Ko | la ratification de S-544 à S-558 ; **la question du rapport** (la règle de voisinage) ; ses gestes dus (D376, D377, son geste 0) ; le fournisseur des fonds de carte et la relecture juridique | ordre des rangs |
+
 ## PROCHAIN LOT — rang 83 · `[CODE DE TEST]` **la garde de D343 pour `postJson` : la campagne `r45` mord ses quatre gardes** ⛔ **CLOS SUR LE CODE LE 10/12/2026 (D381)** *(la table d'ouverture seule, la consigne, la lecture adverse, la règle de la mesure, la mesure d'avant — campagne, matrice, épreuve —, la règle des portes, le code de test, puis les pièces d'après)*
 
-### ⛔ ÉTAT À LA CLÔTURE DU RANG 83 (D381, 10/12/2026) — À LIRE EN PREMIER
+### ~~⛔ ÉTAT À LA CLÔTURE DU RANG 83 (D381, 10/12/2026) — À LIRE EN PREMIER~~ ⛔ *(D382, 11/12/2026 : l'état courant est le bloc « ÉTAT À LA CLÔTURE DU RANG 84 » plus haut ; le bloc du rang 83 qui suit garde sa date. Barré avec son motif, pas effacé.)*
 
 ⛔ **Écrit à la CLÔTURE (D294).** Si `git log` et ce bloc se contredisent, c'est `git` qui fait foi sur l'ÉTAT (D276) et ce bloc qui se corrige.
 
@@ -15636,6 +15757,62 @@ reflété en arabe. V-b · il efface les réponses. **Nouveau devis (Q)** — Q-
 vide pas tout. **Fenêtre (F)** — F-a · elle s'ouvre **avant** la réponse du serveur. F-b · elle s'ouvre sur un échec. F-c · elle ne
 nomme pas la date, l'action, ou le client. **Assistant de salle (U)** — U-a · « Enregistrer » à l'étape 7 : ni requête ni message. U-b ·
 le message dit « enregistré » alors qu'**aucune requête n'est partie**. U-c · la valeur enregistrée n'est pas celle saisie.
+
+## Session du 11/12/2026 — D382 · rang 84 CLOS SUR LE CODE, lot de CODE (outillage) : le tri des campagnes voit un lot commité — `lancer-campagnes.py --plage`, les `.py`, les chemins relatifs, le script de la campagne
+
+⛔ **Écrit à la clôture.** Consigne : `docs/preuves/D382/consigne.md` (verbatim). Pièces : `docs/preuves/D382/`. Arbitrage de Ko : bloc « ARBITRÉ PAR KO — LE RANG 84 (D382) » de l'ordre des rangs.
+
+### 1. Le départ
+`origin/main` = `117a692` = HEAD (vérifié après `git fetch`), `main`, arbre propre, 0 stash ; rang 83 clos sur le code (D381), compteur POUR MÉMOIRE SOIXANTE ET UN ; périmètre hors docs du rang 83 relu (`e2e/specs/d265-socket-perimee.e2e.ts`, `neutralisation/neutralize-r45.py`, les trois `.md` d'autorité ; `e2e/fixtures/harness.ts` et `e2e/playwright.config.ts` intacts). Poste : SECTEUR, RAM libre ≈ 8,0 Go, `chrome` 0, `headless_shell` 0 ; **Docker Desktop ÉTEINT** (lancé par la session ; `docker compose up -d` a RECRÉÉ le conteneur `zwadj-db`, volume nommé conservé, D292). Numéro D382 pris en lisant le registre. **`python3` ne résout pas** (alias du Store) : tout est joué par `python` 3.15.2.
+
+### 2. La mesure d'avant (R-1), MESURÉE — `mesure-avant/`
+Instrument : `outils/mesure-avant.py` (pièce ; extrait l'outil de `117a692` par `git show`, ne joue aucune campagne ; calibration à 5 bras). **Cinq plages** dérivées de `git log` (le parent de la table d'un lot jusqu'à son dernier commit ; chaque parent est le dernier commit du lot précédent : vérifié). **L'outil réel** désigne **0** campagne sur chacune (arbre propre) ; **sa fonction `fichiers_lus` appliquée aux fichiers de la plage retrouve 8 des 16 désignations à la main** (rang 79 : 8 sur 11, manquent `pub1`, `r33`, `r72` ; rang 80 : 0 sur 2 ; rangs 81, 82, 83 : 0 sur 1 chacun). **Ce que `fichiers_lus` ne voit pas** : 1 401 chaînes citées examinées dans 92 campagnes, **467 non vues** (un chemin relatif à une application ou à `e2e/`, un `.py`), **88 campagnes sur 92** en citent au moins une ; une seule campagne n'a AUCUN fichier vu : **`neutralize-r75.py`**. La première exécution de l'instrument s'est arrêtée (la pièce de D380 ne nomme pas `r32` dans son texte : le journal d'une campagne se nomme par son nom de fichier) : corrigé, rejoué.
+
+### 3. La correction (code) — `neutralisation/lancer-campagnes.py`, et sa calibration écrite AVANT
+- **`--plage <début>..<fin>`** : le diff des deux bouts (`git diff --name-only --no-renames`), EN PLUS de l'arbre ; `A...B`, une borne vide, une référence inconnue, une forme sans `..` : sortie 2, jamais « 0 campagne » ; un diff vide dit « 0 fichier(s) examiné(s) ». L'en-tête imprime la plage lue, son nombre de fichiers, l'arbre et le total examiné.
+- **Détection** : `.py` retenu ; une chaîne citée qui contient un « / » est rapprochée par SUFFIXE des fichiers suivis (`src/dir/x.test.tsx` désigne `apps/pro/src/dir/x.test.tsx`) ; le script de la campagne est compté parmi ses fichiers lus ; une campagne qui ne lit aucun fichier HORS d'elle-même reste signalée (elle n'est plus « jamais » sélectionnée : son script la désigne).
+- **Inchangé** : le comportement sans option, `--tout`, `--liste`, les codes de sortie, le jeu des campagnes (aucun `neutralize-*.py` modifié). `.yaml` n'est PAS retenu (`pnpm-workspace.yaml` est cité par les 92 campagnes).
+- **`neutralisation/calibrer-lancer-campagnes.py`** (instrument, hors du motif `neutralize-*.py`) : un dépôt git JETABLE, 19 bras (plage sans campagne → 0 ; plages avec une campagne : un chemin depuis la racine, un `.py`, une spec relative à `e2e/`, un test relatif à une application, le script de la campagne ; l'union ; le rétabli → 0 ; le leurre ; l'en-tête ; la plage vide ; quatre refus ; l'arbre seul ; l'arbre et la plage ; la campagne qui ne lit rien). **Jouée contre l'outil d'avant AVANT le code : 2 bras tenus sur 19, 17 rouges lus** (`rouges/`, avec l'empreinte sha256 des fichiers joués), commités avant le premier commit de code.
+
+### 4. La preuve d'après (R-3) — `mesure-apres/`
+- **R-3 (1)** : sur les cinq plages l'outil retrouve **14 des 16** désignations (rang 79 : 10 sur 11, manque `r72` ; rang 80 : 1 sur 2, manque `fc6` ; rangs 81, 82, 83 : 1 sur 1), **0 en plus** ; `pub1` et `r33`, que D377 avait ajoutées « à la main », sont retrouvées par le suffixe. ⛔ **Le critère « AU MOINS » n'est PAS tenu pour deux** (S-551).
+- **R-3 (2)** : `--liste` à HEAD : 0 ligne « AUCUN fichier détecté » (avant : 1, `r75`) ; `r45` est désignée par un changement de sa spec ou de son script (rang 83 : retrouvée ; calibration : bras « le script de la campagne elle-même »).
+- **R-3 (3)** : calibration **19 sur 19** (`calibration-verte.txt`).
+- **R-3 (4)** : `outils/mutation-outil.py` joue la calibration sur six COPIES mutées de l'outil (jamais l'arbre ; empreinte avant et après identique) : la plage ignorée (10 bras manqués), les `.py` retirés (3), le suffixe retiré (4), le script de la campagne retiré (2), « un seul `..` » retiré (1), l'arbre non lu (3) — **6 sur 6 mordent** ; une septième (la garde explicite `A...B`) est **équivalente** : le contrôle de borne refuse déjà `.B`, la calibration tient ses 19 bras sans elle (S-552).
+- **Le coût des voisins** (`voisinage.txt`, pièce, règles NON demandées) : « même dossier » retrouve `r72` et `fc6` mais retient en plus 49, 1, 27, 4 et 28 campagnes ; « test frère » retrouve `fc6` seule et ajoute `fc6`, `r63`, `r64` au rang 82.
+
+### 5. Les six portes (sur secteur ; `portes/_index.txt`)
+typecheck 0 · lint 0 · test 0 · build 0 · test:int 0 (74 / 1 212) · test:e2e 0 ×2 (150 passés + 1 ignoré) — **toutes à 0 dès la première passe** ; comptes identiques à D381. **Elles ne mesurent pas le lot** (un script de `neutralisation/` que aucune porte ne lit) : elles prouvent que l'arbre n'a pas régressé. **La désignation du lot, faite par l'outil corrigé** : `--plage 117a692..HEAD --liste` → 26 fichiers examinés, **0 campagne** sur 92, confrontée par la recherche du nom des deux fichiers du lot dans les 92 scripts (quatre scripts nomment « lancer-campagnes » dans des commentaires, aucune chaîne citée) : aucune campagne n'est jouée (R-4). Audits de secrets (a) à (d), triés (0 valeur réelle).
+
+### 6. Les décisions de la session (S-544 à S-558, à ratifier ; chacune dit ce qu'elle change pour Ko)
+- **S-544** — mesurer d'abord, sans rien modifier (R-1) : l'outil réel désigne 0 campagne sur les cinq plages, `fichiers_lus` en retrouve 8 sur 16. *Pour Ko* : l'aveuglement du tri était réel et chiffré, pas une impression.
+- **S-545** — la prémisse de R-3 (2) est inexacte à HEAD : `neutralize-r45.py` voit `e2e/fixtures/harness.ts` ; la seule campagne sans fichier était `r75`. La preuve s'écrit pour `r75` ET pour la désignation de `r45` par sa spec ou son script. *Pour Ko* : la consigne se lisait autrement qu'écrite ; la lecture adverse (LA-1) l'avait dit avant toute mesure.
+- **S-546** — les chaînes citées qui contiennent un « / » sont rapprochées par SUFFIXE des fichiers suivis par git ; ambigu, tout est retenu. *Pour Ko* : une campagne de trop coûte une passe ; 0 de trop sur les cinq plages.
+- **S-547** — `.py` est retenu, `.yaml` ne l'est pas (`pnpm-workspace.yaml`, cité par les 92 campagnes). *Pour Ko* : modifier ce fichier ne désigne rien ; écrit comme limite.
+- **S-548** — le script de la campagne est compté parmi ses fichiers lus ; « aveugle » = ne lit aucun fichier HORS d'elle-même, et le message dit qu'elle n'est désignée que si son script change. *Pour Ko* : plus de campagne « jamais sélectionnée » ; un lot qui ne touche que `r45` la désigne.
+- **S-549** — la plage est le diff des DEUX bouts (`--no-renames`), en plus de l'arbre ; `A...B`, une borne vide, une référence inconnue, une forme sans `..` : sortie 2 ; une plage dont le diff est vide dit « 0 fichier(s) examiné(s) ». ⚠ La lecture adverse (LA-5) écrivait « une plage vide : l'outil s'arrête » : l'écart est de FORMULATION (« vide » y voulait dire une borne vide). *Pour Ko* : une faute de frappe ne se lit plus « 0 campagne ».
+- **S-550** — la calibration vit à côté de l'outil (`neutralisation/calibrer-lancer-campagnes.py`), sur un dépôt git jetable (aucune dépendance à l'historique), écrite et jouée contre l'outil d'avant AVANT le code (17 rouges sur 19). *Pour Ko* : l'outil a un test qui ne se périme pas avec l'historique.
+- **S-551** — ⛔ **R-3 (1) N'EST PAS TENU** : 14 désignations sur 16 ; manquent `r72` (rang 79) et `fc6` (rang 80), des campagnes choisies pour un fichier voisin ; non rattrapées (R-5) ; deux règles de voisinage mesurées et NON adoptées. *Pour Ko* : **la question du rapport** — quelle règle (ou aucune) pour les campagnes à fichier voisin.
+- **S-552** — la mutation « `A...B` n'est plus refusé » est ÉQUIVALENTE et retirée par écrit (le contrôle de borne refuse déjà). *Pour Ko* : rien ; la garde reste pour son message.
+- **S-553** — la règle 1 d) est écrite dans `AGENTS.md` et `CLAUDE.md` et tenue par la condition 7 du contrôle (les S-n numérotées à partir de S-544 : la liste du rapport et celle de la section égales, non vide). *Pour Ko* : une décision citée au rapport existe au dépôt avant le push.
+- **S-554** — `python3` : annotation unique dans `AGENTS.md` et `CLAUDE.md` (R-4), commandes non réécrites ; l'entrée de backlog reste ouverte. *Pour Ko* : une session qui copie la commande est prévenue ; la réécriture reste à décider.
+- **S-555** — le texte de S-529 et de S-530 (D380), tel que rapporté à Ko le 10/12/2026, est versé en annotation de la section D380 (§ 11) ; l'entrée de backlog est close. *Pour Ko* : le défaut D276 du lot D380 est réparé ; deux décisions ratifiées existent enfin dans un fichier.
+- **S-556** — écarts de FORME, déclarés : le message du commit de la calibration dit « 21 bras » (19 réels : le fichier fait foi) ; la première exécution de la mesure d'avant s'est arrêtée sur une pièce qui ne nomme pas la campagne ; la lecture adverse n'est pas à froid. *Pour Ko* : rien ne change au résultat ; ce sont des coquilles qu'un autre relevé aurait pu croire.
+- **S-557** — Docker Desktop était éteint à l'ouverture ; la session l'a lancé et `docker compose up -d` a RECRÉÉ le conteneur `zwadj-db` (volume nommé conservé, D292) ; aucune donnée de la base de développement n'a été lue ni écrite par ce lot. *Pour Ko* : une écriture sur son environnement, déclarée ; `docker ps` montre le conteneur « Up » ; ce que le lot ne dit pas : l'état de ses données avant la recréation n'a pas été relevé.
+- **S-558** — le rapport rendu à Ko est versé comme pièce (`docs/preuves/D382/rapport-final.md`) APRÈS cette section et AVANT la poussée, pour que la règle 1 d) soit contrôlable. *Pour Ko* : le texte que vous lisez est au dépôt.
+
+### 7. Écarts de forme, DÉCLARÉS
+- **Le message du commit `9caf022` dit « 21 bras »** ; la calibration en porte 19 (S-556).
+- **L'instrument de la mesure d'avant s'est arrêté à la première exécution** (la pièce de D380 ne nomme pas `r32`) : corrigé AVANT le commit des pièces (S-556).
+- **La mesure d'après compte les « fichiers examinés » avec l'arbre non commité du moment** (6 fichiers non suivis pendant la mesure) : la plage seule est imprimée à côté et égale à `git diff` sur les cinq plages.
+- **La lecture adverse (LA-5) disait « plage vide » pour une borne vide** ; l'outil distingue la borne vide (sortie 2) du diff vide (0 examiné) (S-549).
+- **La lecture adverse d'ouverture est de la MÊME session**, pas à froid.
+
+### 8. Écrit pour ne pas se lire comme tenu
+(1) **R-3 (1) n'est pas tenu : 2 désignations sur 16 manquent** (`r72`, `fc6`) ; (2) **les 16 « attendues » sont des désignations HUMAINES**, pas une vérité : une cinquième session a pu en rater ; (3) **un chemin construit à l'exécution** (f-string, `os.path.join`) et **un fichier lu mais jamais cité** restent invisibles ; (4) **la résolution par suffixe peut retenir deux applications** qui portent le même chemin (0 cas mesuré sur les cinq plages) ; (5) **un fichier modifié puis rétabli dans la plage n'y figure pas** (le diff des deux bouts, voulu et écrit) ; (6) **la calibration est de la même session que l'outil**, pas à froid ; (7) **les six portes ne lisent pas le lot** ; (8) **le coût du tri** (une lecture des 10 000 fichiers suivis et des 92 scripts par exécution) **n'est pas mesuré** ; (9) ⛔ **la MFA (D-7) bloque toujours tout déploiement tant que Ko n'a pas joué ses gestes**.
+
+### 9. Pièces
+`docs/preuves/D382/` : `table-ouverture.md`, `consigne.md`, `lecture-adverse/`, `regle-mesure.md`, `regle-portes.md`, `outils/` (`mesure-avant.py`, `mesure-apres.py`, `mesure-voisinage.py`, `mutation-outil.py`, `filtrer-portes.py`, `controle-fin-de-lot.sh`), `mesure-avant/`, `rouges/`, `mesure-apres/`, `portes/` (dont `campagnes-touchees.txt`), `audit-secrets-d382[a-d].txt` et `tri-audit-d382[a-d].txt`, `controle-fin-de-lot-avant-clotures.txt`, `controle-fin-de-lot.txt`, `rapport-final.md`.
 
 ## Session du 10/12/2026 — D381 · rang 83 CLOS SUR LE CODE, lot de CODE DE TEST : la garde de D343 pour `postJson` — la campagne `r45` mord ses quatre gardes
 
@@ -38291,3 +38468,4 @@ Où lire — **A** `ZWADJ_CONTINUITE.md` · **F** `docs/history/CONTINUITE-flux-
 | D379 | A | D379 — rang 81 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 81 — LA SPEC `r62` QUI ROUGIT QUAND UN PIN TIRÉ AU HASARD S'ÉCRIT COMME UN NOMBRE DE LA PAGE », verbatim : `docs/preuves/D379/consigne.md` ; S-499 à S-505 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-HUIT → CINQUANTE-NEUF ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la spec cherche le PIN neuf là où il pourrait fuir (chemin et requête de l'adresse, texte rendu, champs, attributs), jamais dans les `<style>` ni le port, par une fonction pure (`e2e/fixtures/pin-fuite.ts`) ; **MESURÉ** : 57 PIN sur 9 790 faisaient rougir la spec d'avant (≈ 0,58 % par passe, 56 dans les `<style>`, 1 dans le port), **0 sur 9 790** après (six captures) ; **JOUÉ** : PIN forcé à « 5273 » et « 0600 », ancienne spec rouge, corrigée verte ; garde : 4 mutations sur 4, `neutralize-r62.py --int --e2e` 69 sur 69 ; portes sur secteur, `test` rouge hors lot à la première passe (`DeletionSection`, Pro), vert au rejeu unique, deux passes e2e vertes ; aucun fichier de production au diff ; S-506 à S-516 à ratifier ; pièces : `docs/preuves/D379/` ; section D379. |
 | D380 | A | D380 — rang 82 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 82 — LA FAMILLE « DeletionSection PAS ATTENDUE » : LA GARDE CONSOLE QUI FAIT ROUGIR LA PORTE `test` UN LOT SUR DEUX », verbatim : `docs/preuves/D380/consigne.md` ; S-506 à S-516 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE CINQUANTE-NEUF → SOIXANTE ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la page de compte (Pro) et la vue de compte (client) attendent la fin du chargement de leurs sections AVANT le corps du test (deux fichiers de test) ; **MESURÉ** : Pro 4 rouges sur 100 (`DeletionSection`), client 1 sur 200 (R-4 : la correction de D378 n'avait pas tenu) ⇒ après : 0 sur 100 et 0 sur 200 (le client : non probant, 0,37) ; **la garde mord partiellement** (mutation d'ensemble 100 / 100 par `AuthProvider`, mutation ciblée 0 / 100, témoin à serveur lent 0) ; six portes à 0 dès la première passe, deux passes e2e vertes, `r32` 65 / 65 ; aucun fichier de production, `test-setup.ts` intact ; S-517 à S-528 à ratifier ; pièces : `docs/preuves/D380/` ; section D380. |
 | D381 | A | D381 — rang 83 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 83 — LA GARDE DE D343 POUR `postJson` NE MORD PAS (`r45` : 1 garde sur 4) », verbatim : `docs/preuves/D381/consigne.md` ; S-517 à S-530 ratifiées) et **CLOS SUR LE CODE le 10/12/2026**, lot de **CODE DE TEST** (il compte, D283 : compteur POUR MÉMOIRE SOIXANTE → SOIXANTE ET UN ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : la campagne `neutralize-r45.py` mord ses quatre gardes (avant : une) — le test `postJson` de la spec de garde réchauffe le pool par `apiCall`, une garde de SOURCE lit le contournement de l'appel commun, le lecteur de la campagne lit une cause par titre (deux fichiers de code de test) ; **MESURÉ** : l'hypothèse de D376 (le corps posté) est RÉFUTÉE par une matrice de 24 bras (l'échec ne dépend que de l'écart entre les appels), l'essai « trois inscriptions simultanées » n'a pas tenu et la cause du 4ᵉ appel de `createVerifiedAccount` n'est PAS établie ; `e2e/fixtures/harness.ts` et la configuration e2e intacts (empreintes) ; six portes à 0 dès la première passe, deux passes e2e vertes (150 + 1 ignoré) ; décisions S-531 à S-543 à ratifier ; **question du rapport : le texte de S-530** ; « RANG 84 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; section D381 ; pièces : `docs/preuves/D381/` |
+| D382 | A | D382 — rang 84 ARBITRÉ PAR KO (adoption de la consigne du relecteur « RANG 84 — LE TRI DES CAMPAGNES NE VOIT NI UN LOT COMMITÉ NI UN FICHIER `.py` », verbatim : `docs/preuves/D382/consigne.md` ; S-531 à S-543 ratifiées) et **CLOS SUR LE CODE le 11/12/2026**, lot de **CODE (outillage)** (il compte, D283 : compteur POUR MÉMOIRE SOIXANTE ET UN → SOIXANTE-DEUX ; la limite de cinq reste SUSPENDUE ; aucune certification, aucune marque) : `neutralisation/lancer-campagnes.py` désigne un lot COMMITÉ (`--plage <début>..<fin>`), retient les `.py`, rapproche par suffixe les chemins relatifs à une application ou à `e2e/` et compte le script de la campagne elle-même ; sa calibration `neutralisation/calibrer-lancer-campagnes.py` (dépôt git jetable, 19 bras, écrite avant le code) ; **MESURÉ** : l'outil réel désignait 0 campagne sur les cinq plages des rangs 79 à 83 et `fichiers_lus` retrouvait 8 des 16 désignations à la main ; après : **14 sur 16, 0 en plus** — **R-3 (1) N'EST PAS TENU : `r72` et `fc6` manquent** (campagnes choisies pour un fichier voisin ; deux règles de voisinage mesurées, non adoptées ; question à Ko) ; six mutations sur six de l'outil font rougir la calibration (une équivalente retirée) ; six portes à 0 dès la première passe, deux passes e2e vertes ; aucune campagne touchée ; le texte de S-529 et de S-530 (D380) versé en annotation (défaut D276 de D380) ; règle neuve 1 d) (les S-n du rapport sont dans la section avant le push) ; décisions S-544 à S-558 à ratifier ; « RANG 85 : EN ATTENTE DE CADRAGE DU RELECTEUR » ; section D382 ; pièces : `docs/preuves/D382/` |
