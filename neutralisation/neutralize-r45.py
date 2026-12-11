@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Campagne de neutralisation — RANG 45 (SUITE) (D343) : D265, la garde `e2e/specs/d265-socket-perimee.e2e.ts`.
 
+⚠ D381 (rang 83) : la campagne ne mordait que 1 garde sur 4 (R45-1 et R45-2 « SANS-TITRE », R45-4 « VERT »). Cause MESURÉE (`docs/preuves/D381/mesure-avant/`) : le test `postJson` de la spec faisait trois
+inscriptions successives (puis, à l'essai 1, simultanées) et le quatrième appel NE REPREND PAS une connexion morte du pool, avec ou sans la correction. Il réchauffe désormais le pool par `apiCall` (là où la condition
+se reproduit) : R45-1 et R45-2 le font rougir par `ECONNRESET`. R45-4 (seule `postJson` contourne l'appel commun) n'a aucune issue observable de comportement : elle est lue par une garde de SOURCE (le test « source »
+de la spec), dont la CAUSE est une autre phrase que `ECONNRESET` — le lecteur lit donc une cause PAR titre, et sa calibration a un bras de plus pour chaque cas.
+
 Ce que le lot ajoute : la correction de D265 dans `e2e/fixtures/harness.ts` (les deux fonctions qui appellent le `fetch` global ne réutilisent plus aucune connexion :
 `connection: close`) et sa garde, `e2e/specs/d265-socket-perimee.e2e.ts` — qui REPRODUIT la condition (trois appels du vrai fixture, un blocage synchrone plus long que la
 fermeture serveur, mesurée) et exige que l'appel suivant réussisse. Chaque cible ci-dessous retire la correction à UN endroit (l'appel commun, sa valeur, ou l'une des deux fonctions qui le contourne) ; la garde doit rougir, PAR `ECONNRESET`.
@@ -53,6 +58,8 @@ SPEC = "specs/d265-socket-perimee.e2e.ts"
 T_POSTJSON = "D265 — createVerifiedAccount (postJson) : le premier appel après un blocage plus long que la fermeture serveur réussit"
 T_APICALL = "D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit"
 CAUSE = "ECONNRESET"
+T_SOURCE = "D265 — source : postJson et apiCall passent par l'appel commun, le seul site d'appel du fetch global"
+CAUSE_SOURCE = "UN SEUL site d'appel du fetch global"
 
 MESURES = {"e2e-garde": ["pnpm", "--filter", "@zwadj/e2e", "exec", "playwright", "test", SPEC]}
 MODE = {"e2e-garde": "e2e"}
@@ -60,17 +67,17 @@ MODE = {"e2e-garde": "e2e"}
 CIBLES = [
     {"libelle": "R45-1. L'appel commun rouvre le pool : `connection: close` est retiré de SES en-têtes — `postJson` ET `apiCall` reprennent des connexions mortes",
      "fichier": HARNAIS, "avant": "headers: { ...init.headers, ...SANS_REUTILISATION },", "apres": "headers: { ...init.headers },",
-     "mesure": "e2e-garde", "titres": [T_POSTJSON, T_APICALL]},
+     "mesure": "e2e-garde", "titres": [(T_POSTJSON, CAUSE), (T_APICALL, CAUSE)]},
     {"libelle": "R45-2. La correction change de VALEUR : `connection: keep-alive` au lieu de `close` — les deux fonctions rouvrent le pool",
      "fichier": HARNAIS, "avant": 'const SANS_REUTILISATION = { connection: "close" } as const;',
      "apres": 'const SANS_REUTILISATION = { connection: "keep-alive" } as const;',
-     "mesure": "e2e-garde", "titres": [T_POSTJSON, T_APICALL]},
+     "mesure": "e2e-garde", "titres": [(T_POSTJSON, CAUSE), (T_APICALL, CAUSE)]},
     {"libelle": "R45-3. `apiCall` CONTOURNE l'appel commun et rappelle le `fetch` global : seule `apiCall` rouvre le pool",
      "fichier": HARNAIS, "avant": "const res = await appelHttp(", "apres": "const res = await fetch(",
-     "mesure": "e2e-garde", "titres": [T_APICALL]},
-    {"libelle": "R45-4. `postJson` CONTOURNE l'appel commun et rappelle le `fetch` global : seule `postJson` rouvre le pool",
+     "mesure": "e2e-garde", "titres": [(T_APICALL, CAUSE), (T_SOURCE, CAUSE_SOURCE)]},
+    {"libelle": "R45-4. `postJson` CONTOURNE l'appel commun et rappelle le `fetch` global : seule `postJson` rouvre le pool — SANS issue observable de comportement (D381), lue par la garde de SOURCE",
      "fichier": HARNAIS, "avant": 'return appelHttp(url, { method: "POST"', "apres": 'return fetch(url, { method: "POST"',
-     "mesure": "e2e-garde", "titres": [T_POSTJSON]},
+     "mesure": "e2e-garde", "titres": [(T_SOURCE, CAUSE_SOURCE)]},
 ]
 
 
@@ -103,7 +110,7 @@ def blocs_echec(sortie: str) -> dict[str, str]:
     return blocs
 
 
-def lire_playwright(sortie: str, titres: list[str] | None) -> tuple[str, str]:
+def lire_playwright(sortie: str, titres: list[tuple[str, str]] | None) -> tuple[str, str]:
     """Rend (verdict, détail). Verdicts : VERT, ROUGE, MORD, SANS-TITRE, PAS-ASSERTION, AUTRE-CAUSE, NON-DÉMARRÉE."""
     lignes = sortie.splitlines()
     echecs = [l for l in lignes if re.match(r"^\s+x\s+\d+ \[chromium\]", l)]
@@ -114,7 +121,7 @@ def lire_playwright(sortie: str, titres: list[str] | None) -> tuple[str, str]:
         return ("VERT" if not echecs else "ROUGE"), f"ok {len(oks)} · x {len(echecs)}"
     blocs = blocs_echec(sortie)
     details = []
-    for titre in titres:
+    for titre, cause in titres:
         if not any(titre in l for l in echecs):
             return "SANS-TITRE", f"x {len(echecs)}, aucun ne porte « {titre[:60]}… »"
         if any(titre in l and l.rstrip().endswith("(0ms)") for l in echecs):
@@ -124,8 +131,8 @@ def lire_playwright(sortie: str, titres: list[str] | None) -> tuple[str, str]:
             return "PAS-ASSERTION", f"aucun bloc d'erreur pour « {titre[:40]}… »"
         if "expect(" not in bloc:
             return "PAS-ASSERTION", f"le bloc de « {titre[:40]}… » ne porte pas « expect( »"
-        if CAUSE not in bloc:
-            return "AUTRE-CAUSE", f"le bloc de « {titre[:40]}… » ne porte pas « {CAUSE} » : la garde a rougi, mais PAS par la cause nommée"
+        if cause not in bloc:
+            return "AUTRE-CAUSE", f"le bloc de « {titre[:40]}… » ne porte pas « {cause} » : la garde a rougi, mais PAS par la cause nommée"
         details.append(next((l.strip() for l in bloc.splitlines() if l.strip().startswith("Error:")), "—")[:90])
     return "MORD", f"ok {len(oks)} · x {len(echecs)} · " + " | ".join(details)
 
@@ -133,18 +140,25 @@ def lire_playwright(sortie: str, titres: list[str] | None) -> tuple[str, str]:
 # ── CALIBRATION DU LECTEUR, à chaque lancement : chaque bras doit rendre SON verdict, sinon ABANDON (D286). Formes des sorties RÉELLES de Playwright 1.50.1 (rapporteur `list`),
 # relevées dans la sortie de la reproduction de ce lot (`docs/preuves/D343/reproduction/rouge-avant.txt`) : « Error: expect(received).resolves.toMatchObject() », « Rejected to value ».
 _T1, _T2 = "titre un", "titre deux"
+_SRC = "titre source"
+_C1 = [(_T1, CAUSE)]
+_C12 = [(_T1, CAUSE), (_T2, CAUSE)]
 _X = lambda n, t, d="(1.0s)": f"  x  {n} [chromium] › specs\\a.e2e.ts:1:1 › {t} {d}\n"  # noqa: E731
 _B = lambda n, t, corps: f"\n  {n}) [chromium] › specs\\a.e2e.ts:1:1 › {t} \n\n{corps}\n    attachment #1: trace\n"  # noqa: E731
 _RESET = "    Error: expect(received).resolves.toMatchObject()\n\n    Received promise rejected instead of resolved\n    Rejected to value: [Error: POST … a échoué après 5 ms.\n      Error [ECONNRESET]: read ECONNRESET]\n"
+_COUNT = "    Error: UN SEUL site d'appel du fetch global dans le harnais (l'appel commun `appelHttp`) : un second contourne la correction de D343\n\n    Expected: 1\n    Received: 2\n"
 _AUTRE = "    Error: expect(received).resolves.toMatchObject()\n\n    Received promise rejected instead of resolved\n    Rejected to value: [Error: POST … a échoué après 30000 ms.\n      Error [ECONNREFUSED]: connect ECONNREFUSED]\n"
 CALIBRATION = [
-    ("deux titres, deux assertions par ECONNRESET", _X(2, _T1) + _X(3, _T2) + _B(1, _T1, _RESET) + _B(2, _T2, _RESET) + "  2 failed\n", [_T1, _T2], "MORD"),
-    ("deux titres attendus, un seul en « x »", _X(2, _T1) + "  ok 3 [chromium] › specs\\a.e2e.ts:2:1 › titre deux (1.0s)\n" + _B(1, _T1, _RESET) + "  1 failed\n", [_T1, _T2], "SANS-TITRE"),
-    ("le SECOND bloc est un plantage, le premier une assertion (découpage des blocs)", _X(2, _T1) + _X(3, _T2) + _B(1, _T1, _RESET) + _B(2, _T2, "    Error: page.goto: net::ERR_CONNECTION_REFUSED\n") + "  2 failed\n", [_T1, _T2], "PAS-ASSERTION"),
-    ("une assertion qui rougit mais PAS par ECONNRESET (serveur absent)", _X(2, _T1) + _B(1, _T1, _AUTRE) + "  1 failed\n", [_T1], "AUTRE-CAUSE"),
-    ("crochet en échec (0 ms)", _X(2, _T1, "(0ms)") + _B(1, _T1, "    Error: beforeAll a échoué\n") + "  1 failed\n", [_T1], "NON-DÉMARRÉE"),
-    ("rien d'exécuté", "Error: Timed out waiting 180000ms from config.webServer.\n", [_T1], "NON-DÉMARRÉE"),
-    ("aucun échec sous mutation", "  ok 2 [chromium] › specs\\a.e2e.ts:1:1 › titre un (1.0s)\n  1 passed\n", [_T1], "VERT"),
+    ("deux titres, deux assertions par ECONNRESET", _X(2, _T1) + _X(3, _T2) + _B(1, _T1, _RESET) + _B(2, _T2, _RESET) + "  2 failed\n", _C12, "MORD"),
+    ("deux titres attendus, un seul en « x »", _X(2, _T1) + "  ok 3 [chromium] › specs\\a.e2e.ts:2:1 › titre deux (1.0s)\n" + _B(1, _T1, _RESET) + "  1 failed\n", _C12, "SANS-TITRE"),
+    ("le SECOND bloc est un plantage, le premier une assertion (découpage des blocs)", _X(2, _T1) + _X(3, _T2) + _B(1, _T1, _RESET) + _B(2, _T2, "    Error: page.goto: net::ERR_CONNECTION_REFUSED\n") + "  2 failed\n", _C12, "PAS-ASSERTION"),
+    ("une assertion qui rougit mais PAS par ECONNRESET (serveur absent)", _X(2, _T1) + _B(1, _T1, _AUTRE) + "  1 failed\n", _C1, "AUTRE-CAUSE"),
+    ("crochet en échec (0 ms)", _X(2, _T1, "(0ms)") + _B(1, _T1, "    Error: beforeAll a échoué\n") + "  1 failed\n", _C1, "NON-DÉMARRÉE"),
+    ("rien d'exécuté", "Error: Timed out waiting 180000ms from config.webServer.\n", _C1, "NON-DÉMARRÉE"),
+    ("aucun échec sous mutation", "  ok 2 [chromium] › specs\\a.e2e.ts:1:1 › titre un (1.0s)\n  1 passed\n", _C1, "VERT"),
+    # D381 : UNE cause PAR titre — la garde de SOURCE rougit par SA phrase, jamais par `ECONNRESET`.
+    ("un titre par ECONNRESET et un titre par la garde de SOURCE", _X(2, _T1) + _X(3, _SRC) + _B(1, _T1, _RESET) + _B(2, _SRC, _COUNT) + "  2 failed\n", [(_T1, CAUSE), (_SRC, CAUSE_SOURCE)], "MORD"),
+    ("la garde de SOURCE rougit mais PAS par sa phrase (une assertion d'un autre texte)", _X(2, _SRC) + _B(1, _SRC, _RESET) + "  1 failed\n", [(_SRC, CAUSE_SOURCE)], "AUTRE-CAUSE"),
 ]
 
 
