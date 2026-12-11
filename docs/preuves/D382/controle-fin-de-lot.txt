@@ -1,0 +1,63 @@
+D382 - controle de fin de lot (final) · 11/12/2026 11:19:06 · HEAD 75f1440f3f4d9ad6a6563b7e651a204760990969
+== les commits du lot (--first-parent) : 22
+  66b1a84 docs(rang-84): D382 - table d'ouverture, seule
+  19008f5 docs(rang-84): D382 - la consigne du relecteur, verbatim, en piece
+  52e6e3f docs(rang-84): D382 - lecture adverse d'ouverture, avant toute mesure et tout .md d'autorite
+  9b5a0aa docs(rang-84): D382 - regle de la mesure et regle des portes, avant toute passe
+  8dcdad7 docs(rang-84): D382 - table d'ouverture, extension 1 (l'instrument, la mesure d'avant, les rouges, l'audit a), seule
+  33c530c docs(rang-84): D382 - la mesure d'avant (8 attendues sur 16 non retrouvees par l'ancien fichiers_lus, 467 chaines non vues sur 92 campagnes)
+  9caf022 test(rang-84): D382 - la calibration de lancer-campagnes.py (depot jetable, 21 bras), ecrite AVANT le code
+  8f53eb9 docs(rang-84): D382 - les rouges : la calibration jouee contre l'outil de 117a692 (2 bras sur 19 tenus, 17 manques, lus), avant le premier c
+  1dd16c0 feat(rang-84): D382 - lancer-campagnes.py designe les campagnes d'un lot COMMITE (--plage A..B), les .py, les chemins relatifs a une applica
+  798f9be docs(rang-84): D382 - table d'ouverture, extension 2 (les pieces d'apres, l'audit b), seule
+  25965d8 docs(rang-84): D382 - la mesure d'apres (14 attendues sur 16 retrouvees, 0 en plus ; calibration 19/19 ; 6 mutations sur 6 mordent, 1 equiva
+  1d4e734 docs(rang-84): D382 - table d'ouverture, extension 3 (les portes, la designation des campagnes, l'audit c), seule
+  cfad7db docs(rang-84): D382 - les six portes (0, deux passes e2e vertes), la designation des campagnes par l'outil corrige (0 sur la plage du lot), 
+  780173c docs(rang-84): D382 - table d'ouverture, extension 4 (le controle de fin de lot, l'audit d, le rapport), seule
+  1b0513a docs(rang-84): D382 - le script du controle de fin de lot (avec la regle 1 d) du rang 84)
+  a550812 docs(rang-84): D382 - le controle de fin de lot, joue AVANT les ecritures de cloture (0 condition manquee)
+  85f6bcc docs(rang-84): D382 - l'arbitrage de Ko (adoption de la consigne du rang 84) en premiere ecriture d'autorite, seul
+  14976b3 docs(rang-84): D382 - annotation de la section D380 : le texte de S-529 et de S-530, rapporte a Ko le 10/12/2026 et jamais ecrit au depot
+  1fb16be docs(rang-84): D382 - ecritures de cloture d'AGENTS.md et de CLAUDE.md (entree de chaine du rang 84, la regle 1 d), python annote une fois, 
+  1da915e docs(rang-84): D382 - ecritures de cloture de ZWADJ_BACKLOG.md (six entrees du tri fermees et annotees, S-530 close, python3 annote, deux en
+  b9f2f25 docs(rang-84): D382 - ecritures de cloture de ZWADJ_CONTINUITE.md (ordre des rangs, table recopiee, etat de cloture, section D382, registre)
+  75f1440 docs(rang-84): D382 - le rapport final (S-544 a S-558, versees avant la poussee), l'audit de secrets (d) et son tri
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de 66b1a84 : docs/preuves/D382/table-ouverture.md (attendu docs/preuves/D382/table-ouverture.md)
+== 2. tout fichier du diff est declare par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non declares sur 48 examines : 0 (attendu 0)
+== 3. le perimetre hors docs : l'outil et sa calibration, rien d'autre
+  ✓ fichiers hors docs et hors autorites : neutralisation/calibrer-lancer-campagnes.py neutralisation/lancer-campagnes.py (attendu neutralisation/calibrer-lancer-campagnes.py neutralisation/lancer-campagnes.py)
+  ✓ aucun fichier de production, aucune campagne, aucun e2e, aucune migration : 0 (attendu 0)
+== 4. l'ordre
+  ✓ regle de la mesure (9b5a0aa) avant la mesure d'avant (33c530c) : oui (attendu oui)
+  ✓ la mesure d'avant (conclusion 33c530c) commitee AVANT le premier commit de code (1dd16c0) : oui (attendu oui)
+  ✓ la calibration (9caf022) ecrite AVANT ses rouges (8f53eb9) : oui (attendu oui)
+  ✓ D334 item 5 : les rouges joues (8f53eb9) AVANT le premier commit de code (1dd16c0) : oui (attendu oui)
+  ✓ les rouges et leurs empreintes dans le MEME commit : oui (attendu oui)
+  ✓ le code (1dd16c0) avant les pieces d'apres (25965d8) : oui (attendu oui)
+  ✓ les commits qui touchent l'outil ne touchent que lui : neutralisation/lancer-campagnes.py (attendu neutralisation/lancer-campagnes.py)
+  ✓ l'audit (a) (33c530c) commite avec ou avant les pieces de la mesure d'avant : oui (attendu oui)
+  ✓ l'audit (b) (25965d8) commite avec ou avant les pieces d'apres : oui (attendu oui)
+  ✓ regle des portes (9b5a0aa) avant les portes (cfad7db) : oui (attendu oui)
+  ✓ lecture adverse (52e6e3f) avant le premier .md d'autorite (85f6bcc) : oui (attendu oui)
+  ✓ consigne versee (19008f5) avant le premier .md d'autorite : oui (attendu oui)
+  ✓ la premiere ecriture d'autorite est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 84 : 1 (attendu 1)
+  ✓ calibration, bras negatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+  ✓ la deuxieme ecriture (14976b3) est l'annotation de la section D380 (S-529 et S-530 versees, consigne 1 c) : 1 (attendu 1)
+== 5. les extensions de la table : chacune SEULE (attendu : toutes ; les ecarts sont ECRITS au rapport, pas masques)
+  ✓ extensions (commits qui touchent la table apres le premier) SEULES : 4 (attendu 4)
+== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale
+  ✓ table recopiee (lignes 92 contre 92) : identique (attendu identique)
+== 7. regle 1 d) : les S-n de la session (a partir de S-544) du rapport et de la section D382 sont deux listes egales
+    section : [544 545 546 547 548 549 550 551 552 553 554 555 556 557 558] ; rapport : [544 545 546 547 548 549 550 551 552 553 554 555 556 557 558]
+  ✓ S-n du rapport (examines : 15) = S-n de la section (examines : 15) : 544 545 546 547 548 549 550 551 552 553 554 555 556 557 558 (attendu 544 545 546 547 548 549 550 551 552 553 554 555 556 557 558)
+  ✓ la liste n'est pas vide (un zero sur zero element n'est pas une mesure, D290) : non-vide (attendu non-vide)
+== 8. bilan : 0 condition(s) manquee(s)
+== 9. l'arbre
+  ✓ lignes de git status --short : 0 (attendu 0)
+  ✓ stash : 0 (attendu 0)
+== 10. SHA local = SHA distant, releve APRES la poussee de 75f1440 (le commit de cette sortie suit et sera pousse a son tour ; le releve final est au rapport)
+  local  : 75f1440f3f4d9ad6a6563b7e651a204760990969
+  distant: 75f1440f3f4d9ad6a6563b7e651a204760990969
