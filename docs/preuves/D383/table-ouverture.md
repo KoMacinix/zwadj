@@ -46,3 +46,16 @@ docs/preuves/D383/audit-secrets-d383a.txt
 docs/preuves/D383/tri-audit-d383a.txt
 ```
 `docs/preuves/D383/outils/mesure-avant.py` est une PIÈCE (D291), jamais un instrument promu : il extrait l'outil de `3a627e5` par `git show`, n'exécute aucune campagne et n'écrit que sous `--sortie`. Les rouges sont la calibration étendue jouée contre l'outil de `3a627e5` : les bras neufs doivent rougir par une assertion lue, AVANT le premier commit de code.
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre : les instruments et les pièces d'APRÈS le code, l'audit de secrets « b » et son tri). Chemins COMPLETS :
+```
+docs/preuves/D383/outils/mesure-apres.py
+docs/preuves/D383/outils/mutation-outil.py
+docs/preuves/D383/mesure-apres/plages.txt
+docs/preuves/D383/mesure-apres/mutations.txt
+docs/preuves/D383/mesure-apres/calibration-verte.txt
+docs/preuves/D383/mesure-apres/conclusion.md
+docs/preuves/D383/audit-secrets-d383b.txt
+docs/preuves/D383/tri-audit-d383b.txt
+```
+Les deux fichiers de `docs/preuves/D383/outils/` sont des PIÈCES (D291), jamais des instruments promus : aucun n'exécute une campagne ni ne modifie l'arbre (la mutation joue des COPIES de l'outil).
