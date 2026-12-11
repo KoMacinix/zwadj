@@ -76,3 +76,31 @@ Les pièces `reel/` sont archivées comme preuve, jamais promues en instrument (
 ```
 neutralisation/neutralize-r45.py
 ```
+
+## J. Extension 6 (déclarée AVANT le commit des fichiers qu'elle couvre : les pièces d'après, les audits (b) à (d), les portes, le contrôle de fin de lot et l'outil qui le joue). Chemins COMPLETS :
+```
+docs/preuves/D381/mesure-apres/campagne-r45-apres.txt
+docs/preuves/D381/mesure-apres/campagne-r45-apres-empreintes.txt
+docs/preuves/D381/mesure-apres/non-mute-x3-apres.txt
+docs/preuves/D381/mesure-apres/conclusion.md
+docs/preuves/D381/outils/controle-fin-de-lot.sh
+docs/preuves/D381/audit-secrets-d381b.txt
+docs/preuves/D381/tri-audit-d381b.txt
+docs/preuves/D381/audit-secrets-d381c.txt
+docs/preuves/D381/tri-audit-d381c.txt
+docs/preuves/D381/audit-secrets-d381d.txt
+docs/preuves/D381/tri-audit-d381d.txt
+docs/preuves/D381/portes/_index.txt
+docs/preuves/D381/portes/etat-machine-pendant.txt
+docs/preuves/D381/portes/typecheck.txt
+docs/preuves/D381/portes/lint.txt
+docs/preuves/D381/portes/test.txt
+docs/preuves/D381/portes/build.txt
+docs/preuves/D381/portes/test-int.txt
+docs/preuves/D381/portes/test-e2e.txt
+docs/preuves/D381/portes/test-e2e-2.txt
+docs/preuves/D381/portes/campagnes-touchees.txt
+docs/preuves/D381/controle-fin-de-lot-avant-clotures.txt
+docs/preuves/D381/controle-fin-de-lot.txt
+```
+Conditionnels (existent seulement si leur condition est remplie ; le rapport dit lesquels) : `docs/preuves/D381/portes/test-rejeu.txt` et `docs/preuves/D381/portes/lecture-test-rouge.md` (seulement si une porte rougit).
