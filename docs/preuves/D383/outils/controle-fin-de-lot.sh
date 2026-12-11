@@ -42,8 +42,8 @@ RG=$(premier_touchant docs/preuves/D383/rouges/calibration-contre-3a627e5.txt)
 EM=$(premier_touchant docs/preuves/D383/rouges/empreintes.txt)
 CD=$(premier_touchant $CODE)
 AP=$(premier_touchant docs/preuves/D383/mesure-apres/plages.txt)
-AA=$(premier_touchant docs/preuves/D383/audit-secrets-d382a.txt)
-AB=$(premier_touchant docs/preuves/D383/audit-secrets-d382b.txt)
+AA=$(premier_touchant docs/preuves/D383/audit-secrets-d383a.txt)
+AB=$(premier_touchant docs/preuves/D383/audit-secrets-d383b.txt)
 PT=$(premier_touchant docs/preuves/D383/portes/_index.txt)
 MD=""; for c in $LISTE; do git show --name-only --format= $c | grep -qE '^(ZWADJ_CONTINUITE|ZWADJ_BACKLOG|AGENTS|CLAUDE)\.md$' && { MD=$c; break; }; done
 ok "$([ $(pos $RM) -lt $(pos $M1) ] && echo oui || echo non)" "oui" "regle de la mesure (${RM:0:7}) avant la mesure d'avant (${M1:0:7})"
@@ -72,16 +72,16 @@ for EXT in $(git log --first-parent --format=%H -- $T | tac | tail -n +2); do TO
 ok "$SEULES" "$TOT" "extensions (commits qui touchent la table apres le premier) SEULES"
 echo "== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale"
 if [ -n "$MD" ] && [ "$MODE" != "avant-clotures" ]; then
-  git show HEAD:docs/preuves/D383/table-ouverture.md | tr -d '\r' > "${TMPDIR:-/tmp}/d382-table.txt"
-  tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/TABLE D.OUVERTURE DU RANG 85 \(D383\)/{f=1} f&&/^~~~~markdown$/{g=1;next} g&&/^~~~~$/{exit} g' > "${TMPDIR:-/tmp}/d382-table-recopiee.txt"
-  ok "$(cmp -s "${TMPDIR:-/tmp}/d382-table.txt" "${TMPDIR:-/tmp}/d382-table-recopiee.txt" && echo identique || echo different)" "identique" "table recopiee (lignes $(wc -l < "${TMPDIR:-/tmp}/d382-table-recopiee.txt" | tr -d ' ') contre $(wc -l < "${TMPDIR:-/tmp}/d382-table.txt" | tr -d ' '))"
+  git show HEAD:docs/preuves/D383/table-ouverture.md | tr -d '\r' > "${TMPDIR:-/tmp}/d383-table.txt"
+  tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/TABLE D.OUVERTURE DU RANG 85 \(D383\)/{f=1} f&&/^~~~~markdown$/{g=1;next} g&&/^~~~~$/{exit} g' > "${TMPDIR:-/tmp}/d383-table-recopiee.txt"
+  ok "$(cmp -s "${TMPDIR:-/tmp}/d383-table.txt" "${TMPDIR:-/tmp}/d383-table-recopiee.txt" && echo identique || echo different)" "identique" "table recopiee (lignes $(wc -l < "${TMPDIR:-/tmp}/d383-table-recopiee.txt" | tr -d ' ') contre $(wc -l < "${TMPDIR:-/tmp}/d383-table.txt" | tr -d ' '))"
 else
   echo "  (non encore applicable : la table se recopie aux ecritures de cloture)"
 fi
 echo "== 7. regle 1 d) : les S-n de la session (a partir de S-559) du rapport et de la section D383 sont deux listes egales"
 if [ -n "$MD" ] && [ "$MODE" != "avant-clotures" ] && [ -f "$RAPPORT" ]; then
-  tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/^## Session du 11\/12\/2026 — D383/{f=1;next} f&&/^## /{exit} f' > "${TMPDIR:-/tmp}/d382-section.txt"
-  SECT=$(grep -oE 'S-[0-9]+' "${TMPDIR:-/tmp}/d382-section.txt" | sed 's/S-//' | awk '$1>=559' | sort -un | tr '\n' ' ' | sed 's/ $//')
+  tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/^## Session du 11\/12\/2026 — D383/{f=1;next} f&&/^## /{exit} f' > "${TMPDIR:-/tmp}/d383-section.txt"
+  SECT=$(grep -oE 'S-[0-9]+' "${TMPDIR:-/tmp}/d383-section.txt" | sed 's/S-//' | awk '$1>=559' | sort -un | tr '\n' ' ' | sed 's/ $//')
   REPT=$(tr -d '\r' < "$RAPPORT" | grep -oE 'S-[0-9]+' | sed 's/S-//' | awk '$1>=559' | sort -un | tr '\n' ' ' | sed 's/ $//')
   echo "    section : [$SECT] ; rapport : [$REPT]"
   ok "$REPT" "$SECT" "S-n du rapport (examines : $(echo $REPT | wc -w | tr -d ' ')) = S-n de la section (examines : $(echo $SECT | wc -w | tr -d ' '))"
