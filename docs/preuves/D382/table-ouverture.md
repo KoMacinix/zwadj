@@ -79,3 +79,14 @@ docs/preuves/D382/audit-secrets-d382c.txt
 docs/preuves/D382/tri-audit-d382c.txt
 ```
 `docs/preuves/D382/outils/filtrer-portes.py` est une PIÈCE (D291) : elle ne rejoue aucune porte. Les journaux sont versés par `docs/preuves/D370/outils/verser.py` (jetons et nom d'utilisateur masqués ; lignes `[WebServer]` retirées et comptées en tête).
+
+## H. Extension 4 (déclarée AVANT le commit des fichiers qu'elle couvre : le script du contrôle de fin de lot, ses deux sorties, l'audit de secrets « d » et son tri, le rapport final dont la règle 1 d) compte les décisions). Chemins COMPLETS :
+```
+docs/preuves/D382/outils/controle-fin-de-lot.sh
+docs/preuves/D382/controle-fin-de-lot-avant-clotures.txt
+docs/preuves/D382/controle-fin-de-lot.txt
+docs/preuves/D382/audit-secrets-d382d.txt
+docs/preuves/D382/tri-audit-d382d.txt
+docs/preuves/D382/rapport-final.md
+```
+`docs/preuves/D382/outils/controle-fin-de-lot.sh` est une PIÈCE (D291) : adaptation de celle de D381 au lot d'outillage, plus la condition de la règle 1 d) (« les S-n de la session, numérotés à partir de S-544, du rapport et de la section D382 sont deux listes égales »). `docs/preuves/D382/rapport-final.md` est le texte du rapport rendu à Ko, versé AVANT la poussée pour que la règle 1 d) soit contrôlable ; il est écrit après la section D382 de `ZWADJ_CONTINUITE.md`, dont il ne cite que les décisions.
