@@ -1,0 +1,15 @@
+D383 — les six portes, sur secteur, sur le code de 1030c6b (dernier commit de code ; HEAD au lancement : 3d497383c96602f122de495b00cae2c114c8d957 ; aucun commit de code ne suit : les suivants sont des pieces et des .md), arbre propre (git status --short vide, releve avant ET apres), 11/12/2026
+Regle : docs/preuves/D383/regle-portes.md (commitee avant). Chaque compte s'imprime avec ce qu'il a parcouru et son attendu (D290).
+Pilote : docs/preuves/D340/portes/passe-secteur.sh (une piece de D340, rejouee telle quelle : refuse sur batterie, sans demon Docker, sans zwadj-db, avec un port d'e2e occupe ou un arbre sale) ; la passe e2e n°2 est lancee a la main (pnpm test:e2e) apres avoir releve secteur, node 0, chrome 0, ports libres. Le brut reste HORS depot ; la copie versee est masquee par docs/preuves/D370/outils/verser.py apres docs/preuves/D383/outils/filtrer-portes.py (lignes [WebServer] retirees et comptees en tete).
+porte                 code  duree   parcouru (attendu = tous verts, 0 echec)
+pnpm typecheck        0     15 s    tous les paquets
+pnpm lint             0     11 s    tous les paquets
+pnpm test             0     110 s   api-client 9 fichiers / 93 · api 113 / 2 065 · client 48 / 585 · pro 101 / 1 597 (0 echec)
+pnpm build            0     23 s    tous les paquets
+pnpm test:int         0     508 s   74 fichiers / 1 212 tests (0 echec)
+pnpm test:e2e (1)     0     399 s   150 passes + 1 ignore (0 echec)
+pnpm test:e2e (2)     0     377 s   150 passes + 1 ignore (0 echec)
+Avant le lot (D382) : memes comptes a l'identique (api-client 9 / 93, api 113 / 2 065, client 48 / 585, pro 101 / 1 597, test:int 74 / 1 212, e2e 150 + 1 ignore) : ce lot n'ajoute aucun test que ces portes jouent (la calibration est un script Python de neutralisation/, qu'aucune porte ne lit).
+Aucune porte n'a rougi : pas de rejeu, pas de lecture de test rouge. Echantillons sur BATTERIE pendant la premiere passe : 0 sur 35 (etat-machine-pendant.txt) ; passe e2e n°2 : secteur releve avant (BatteryStatus 2).
+Ce que ces portes ne mesurent PAS (ecrit pour ne pas se lire comme tenu) : le lot (un outil de tri et sa calibration) ; elles prouvent seulement que l'arbre n'a pas regresse. La mesure du lot est la calibration, les cinq plages et les mutations (mesure-apres/).
+Aucune ecriture sur la base de developpement de Ko : Docker Desktop et zwadj-db etaient deja en marche (le conteneur zwadj-db n'a pas ete recree par cette session) ; test:int et e2e travaillent sur leurs propres bases (zwadj_test, zwadj_e2e).

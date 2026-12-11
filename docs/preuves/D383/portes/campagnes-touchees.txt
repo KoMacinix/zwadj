@@ -1,0 +1,8 @@
+D383 — la désignation des campagnes touchées, PAR L'OUTIL CORRIGÉ, sur la plage du lot (R-5), le 11/12/2026
+commande : python neutralisation/lancer-campagnes.py --plage 3a627e5..HEAD --liste   (HEAD = le dernier commit de code et ses pièces ; arbre propre)
+plage lue : 3a627e5..HEAD (27 fichier(s)) ; arbre : 0 fichier(s) modifié(s) ou non suivi(s) depuis HEAD
+27 fichier(s) examiné(s) → 0 campagne(s) concernée(s) sur 92.
+  (aucune — mais ce n'est PAS une preuve de livraison :
+   avant de livrer, relancer avec --tout.)
+
+CONFRONTATION (S-448) : recherche du nom des deux fichiers du lot (`lancer-campagnes`, `calibrer-lancer`) dans les 92 scripts `neutralisation/neutralize-*.py` : 4 scripts les NOMMENT (`neutralize-argon2.py`, `neutralize-available-on-api.py`, `neutralize-budgets.py`, `neutralize-s11b.py`), tous dans un COMMENTAIRE ou une docstring qui décrit le format de sortie de `lancer-campagnes.py` ; aucun ne l'exécute, ne le lit ni ne le mute (aucune chaîne citée ne désigne le fichier : c'est pourquoi l'outil n'en désigne aucune). Verdict : 0 campagne sur 92, confirmé par la recherche ; le zéro est écrit avec le nombre de scripts lus (92) et de fichiers examinés (27).
