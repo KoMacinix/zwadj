@@ -32,3 +32,17 @@ CLAUDE.md
 
 ## D. Écrit pour ne pas se lire comme tenu
 Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit ni que l'outil corrigé désigne les bonnes campagnes, ni que la liste « attendue » (celle que cinq sessions ont désignée à la main) est complète : c'est une désignation humaine, elle se confronte (R-1, R-3).
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : l'instrument de la mesure d'avant, ses pièces, les rouges de la calibration, l'audit de secrets « a » et son tri). Chemins COMPLETS :
+```
+docs/preuves/D382/outils/mesure-avant.py
+docs/preuves/D382/mesure-avant/etat-machine.txt
+docs/preuves/D382/mesure-avant/attendus.txt
+docs/preuves/D382/mesure-avant/non-vus-par-campagne.txt
+docs/preuves/D382/mesure-avant/conclusion.md
+docs/preuves/D382/rouges/calibration-contre-117a692.txt
+docs/preuves/D382/rouges/empreintes.txt
+docs/preuves/D382/audit-secrets-d382a.txt
+docs/preuves/D382/tri-audit-d382a.txt
+```
+`docs/preuves/D382/outils/mesure-avant.py` est une PIÈCE (D291), jamais un instrument promu : il extrait l'outil de `117a692` par `git show`, n'exécute aucune campagne et n'écrit que sous `--sortie`. Les rouges sont la calibration `neutralisation/calibrer-lancer-campagnes.py` (section B) jouée contre l'outil de `117a692` : elle doit rougir, par une assertion lue, AVANT le premier commit de code.
