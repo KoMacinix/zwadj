@@ -12,9 +12,15 @@ import { API } from "../playwright.config";
  * appel du fixture d'une spec au hasard, une fois sur quelques passes — d'où trois rejeux de clôture (D339, D340, D342). La correction est dans `fixtures/harness.ts` (`connection: close`).
  *
  * CE QUE CETTE SPEC FAIT : elle REPRODUIT la condition, déterministement, et exige que l'appel réussisse. (1) elle MESURE le délai de fermeture des connexions inactives du serveur, sur une socket
- * brute — jamais supposé : c'est une propriété de Node et de sa version, pas du dépôt (l'API ne fixe rien) ; (2) elle fait trois appels successifs du VRAI fixture — c'est ce qui laisse deux
- * connexions libres dans le pool (avec une seule, undici la tient encore pour « occupée » et en ouvre une neuve : les montages de D322 et D325 n'avaient qu'une connexion et ne pouvaient pas
- * échouer) ; (3) elle bloque la boucle plus longtemps que la fermeture serveur ; (4) elle fait un appel de plus. DEUX tests, un par fonction du harnais qui appelle le `fetch` global.
+ * brute — jamais supposé : c'est une propriété de Node et de sa version, pas du dépôt (l'API ne fixe rien) ; (2) elle laisse DES connexions libres dans le pool (avec une seule, undici la tient encore
+ * pour « occupée » et en ouvre une neuve : les montages de D322 et D325 n'avaient qu'une connexion et ne pouvaient pas échouer) ; (3) elle bloque la boucle plus longtemps que la fermeture serveur ;
+ * (4) elle fait un appel de plus. DEUX tests, un par fonction du harnais qui appelle le `fetch` global.
+ *
+ * ⚠ COMMENT ON LAISSE DES CONNEXIONS LIBRES DÉPEND DE LA FONCTION (D381, MESURÉ : `docs/preuves/D381/mesure-avant/`). Trois appels `apiCall` SANS PAUSE en laissent plusieurs ; trois appels de
+ * `createVerifiedAccount` SUCCESSIFS n'en laissent aucune de reprenable, parce que le fixture ouvre une connexion PostgreSQL et fait un `UPDATE` entre deux inscriptions (matrice de 24 bras sur le
+ * `fetch` global : l'échec ne dépend QUE de l'écart entre les appels — 0 ms, `ECONNRESET` ; 25 ms, réussi — jamais de la méthode ni de la lecture du corps de la réponse). Avant D381 le test
+ * `postJson` faisait trois inscriptions successives : il passait AVEC ou SANS la correction (campagne `r45` : R45-1 et R45-2 « SANS-TITRE », R45-4 vert), donc ne gardait rien. Il en fait désormais
+ * trois SIMULTANÉES : trois connexions ouvertes ensemble sont libres ensemble.
  *
  * ⚠ LE DÉLAI S'AJOUTE À LA SUITE : une mesure de la fermeture serveur (~6 s) puis deux blocages d'un peu plus de cette durée. C'est le prix d'une garde qui ne suppose aucun chiffre. Le blocage est
  * `Atomics.wait` (aucun processus lancé) : il fige la boucle de CE worker et d'aucun autre.
@@ -87,7 +93,8 @@ test.beforeAll(async () => {
 });
 
 test("D265 — createVerifiedAccount (postJson) : le premier appel après un blocage plus long que la fermeture serveur réussit", async () => {
-  for (let i = 0; i < 3; i += 1) await createVerifiedAccount("CLIENT");
+  // SIMULTANÉES, jamais successives (D381) : des appels espacés par le travail PostgreSQL du fixture ne laissent aucune connexion libre à reprendre, et le test passait sans la correction.
+  await Promise.all([createVerifiedAccount("CLIENT"), createVerifiedAccount("CLIENT"), createVerifiedAccount("CLIENT")]);
   bloquer(delaiServeurMs + 1000);
   expect(
     await issue(createVerifiedAccount("CLIENT")),
