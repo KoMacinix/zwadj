@@ -69,6 +69,23 @@ mais jamais cité comme chaîne, une configuration citée sans être mise en cau
 les 92 campagnes comme garde du dossier courant : `.yaml` n'est PAS retenu, sans quoi elle désignerait tout).
 Calibration (dépôt jetable, mesurée sur l'outil et sur ses mutations) : `neutralisation/calibrer-lancer-campagnes.py`.
 
+⛔ D383 (rang 85) — CE QUE LE TRI VOIT DE PLUS : CE QUE LISENT LES MESURES D'UNE CAMPAGNE.
+D382 a laissé deux désignations faites à la main sans réponse (`r72`, `fc6`) et a écrit qu'elles venaient d'un fichier VOISIN. La
+mesure de D383 a séparé les deux : `fc6` n'était pas un manque (aucune de ses mesures ne lit le fichier changé, sa garde exclut
+les tests) ; `r72` en était un, et ce n'est pas un voisinage : sa MESURE (`admin-routes-source-guard.spec.ts`) NOMME
+`account/account-admin.controller.ts`, que le script de la campagne ne cite pas.
+Maintenant : les fichiers lus d'une campagne = ceux d'avant, PLUS les chemins que citent ses fichiers de MESURE (un fichier de
+test ou une spec que la campagne désigne : nom en `.test.ts(x)`, `.spec.ts(x)`, `.int-spec.ts`, `.e2e.ts`), rapprochés par
+SUFFIXE des fichiers suivis, comme en D382. Règles, et leur raison :
+  · UN niveau seulement : les fichiers que citent les fichiers cités ne sont pas relus (sinon tout désigne tout) ;
+  · seules les chaînes qui contiennent un « / » comptent au second niveau : un nom nu (`migration.sql`, `package.json`) se
+    rapprocherait de dizaines de fichiers (mesuré : 30 chaînes ambiguës, 11 campagnes citent `migration.sql`) ;
+  · les fichiers que cite une CIBLE (un fichier qui n'est pas une mesure) ne sont pas relus : une cible est mutée, pas exécutée.
+La sortie dit, pour un fichier désigné par ce niveau, « cité par <la mesure> ».
+⚠ CE QUE CE NIVEAU NE VOIT PAS : un parcours de dossier fait à l'exécution (`readdirSync`) — un fichier NEUF dans un arbre
+parcouru n'est vu que par la porte `test`, où la garde tourne ; un fichier qu'une mesure lit sans le citer comme chaîne
+(import, chemin construit) ; une campagne dont aucune mesure n'est désignée par une chaîne (`budgets`, `r75`).
+
 Usage :
     python neutralisation/lancer-campagnes.py                      # fin de LOT NON COMMITÉ : l'arbre modifié depuis HEAD
     python neutralisation/lancer-campagnes.py --plage A..B         # un lot COMMITÉ : la plage (+ l'arbre s'il est sale)
@@ -101,6 +118,8 @@ if not os.path.isfile("pnpm-workspace.yaml"):
 JOURNAUX = ".neutralisation-journaux"
 
 CHEMIN = re.compile(r"""['"]([^'"\n]+\.(?:ts|tsx|css|json|sql|mjs|py))['"]""")
+# D383 : un fichier de MESURE est un fichier de test ou une spec (ce qu'une campagne exécute pour lire son verdict).
+MESURE = re.compile(r"(?:\.test\.tsx?|\.spec\.tsx?|\.int-spec\.ts|\.e2e\.ts)$")
 MORDUES = re.compile(r"(\d+) garde\(s\) mordue\(s\) sur (\d+) cible")
 ROUGES = re.compile(r"(\d+) garde\(s\) neutralis..e\(s\) et ROUGE\(s\)")
 
@@ -157,22 +176,59 @@ def suffixes() -> dict[str, list[str]]:
     return _SUFFIXES
 
 
-def fichiers_lus_hors_soi(script: str) -> set[str]:
-    """Fichiers du dépôt que cette campagne mute ou mesure, SON PROPRE SCRIPT EXCLU.
+def resoudre(chaine: str) -> set[str]:
+    """Les fichiers qu'une chaîne citée désigne : (1) celui qui existe depuis la racine (comportement d'avant) ;
+    (2) si elle contient un « / », les fichiers SUIVIS qui se terminent par ce chemin (D382 : les tests donnés
+    relativement à leur application, les specs relatives à `e2e/`)."""
+    c = norm(chaine)
+    if c.startswith("./"):
+        c = c[2:]
+    res: set[str] = set()
+    if os.path.isfile(c):
+        res.add(c)
+    if "/" in c:
+        res |= set(suffixes().get(c, ()))
+    return res
 
-    Une chaîne citée désigne un fichier : (1) s'il existe depuis la racine (comportement d'avant) ; (2) si elle
-    contient un « / » et qu'un fichier SUIVI se termine par ce chemin (D382 : les tests donnés relativement à leur
-    application, les specs relatives à `e2e/`)."""
+
+def fichiers_directs(script: str) -> set[str]:
+    """Fichiers que le SCRIPT de la campagne désigne par une chaîne citée (comportement de D382), lui-même exclu."""
     source = io.open(script, encoding="utf-8").read()
     res: set[str] = set()
     for c in CHEMIN.findall(source):
-        c = norm(c)
-        if c.startswith("./"):
-            c = c[2:]
-        if os.path.isfile(c):
-            res.add(c)
-        if "/" in c:
-            res |= set(suffixes().get(c, ()))
+        res |= resoudre(c)
+    res.discard(norm(script))
+    return res
+
+
+_CITES: dict[str, dict[str, str]] = {}
+
+
+def cites_par_les_mesures(script: str) -> dict[str, str]:
+    """D383 : fichier -> la MESURE qui le cite, pour ce que citent (UN niveau) les fichiers de mesure de la campagne.
+
+    Une mesure est un fichier de test ou une spec que le script désigne (`MESURE`). Seules comptent les chaînes qui
+    contiennent un « / » (un nom nu se rapprocherait de dizaines de fichiers : `migration.sql`). Ce que cite une
+    CIBLE (un fichier qui n'est pas une mesure) n'est pas lu, ni ce que citent les fichiers cités."""
+    cle = norm(script)
+    if cle not in _CITES:
+        res: dict[str, str] = {}
+        for m in sorted(f for f in fichiers_directs(script) if MESURE.search(f)):
+            source = io.open(m, encoding="utf-8", errors="replace").read()
+            for c in CHEMIN.findall(source):
+                if "/" not in norm(c):
+                    continue
+                for cible in resoudre(c):
+                    if cible != m:
+                        res.setdefault(cible, m)
+        _CITES[cle] = res
+    return _CITES[cle]
+
+
+def fichiers_lus_hors_soi(script: str) -> set[str]:
+    """Fichiers du dépôt que cette campagne mute ou mesure, SON PROPRE SCRIPT EXCLU : ceux que son script désigne
+    (D382) PLUS ceux que citent ses mesures (D383)."""
+    res = fichiers_directs(script) | set(cites_par_les_mesures(script))
     res.discard(norm(script))
     return res
 
@@ -282,9 +338,14 @@ def main(argv: list[str]) -> int:
               f"→ {len(retenues)} campagne(s) concernée(s) sur {len(toutes)}.")
         for p in retenues:
             communs = sorted(fichiers_lus(p) & touches)
+            via = cites_par_les_mesures(p)
+            directs = [c for c in communs if c in fichiers_directs(p) or c not in via]
+            par_mesure = [c for c in communs if c not in directs]
             print(f"  · {os.path.basename(p)}  ({len(communs)} fichier(s) en commun)")
-            for c in communs[:3]:
+            for c in directs[:3]:
                 print(f"      {c}")
+            for c in par_mesure[:3]:
+                print(f"      {c}  (cité par {via[c]})")
         if not retenues:
             print("  (aucune — mais ce n'est PAS une preuve de livraison :")
             print("   avant de livrer, relancer avec --tout.)")
