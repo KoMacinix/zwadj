@@ -18,7 +18,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { ApiError, type QuotesClient } from "@zwadj/api-client";
-import { QUOTE_SENT_VIA_ORDER, QuoteStatus, type QuoteDTO } from "@zwadj/types";
+import { QUOTE_SENT_VIA_ORDER, QuoteStatus, type QuoteDTO, type VenueProDTO } from "@zwadj/types";
 import { AppProviders } from "../App";
 import { initI18n } from "../i18n";
 import { makeAuthDouble, makeQuotesDouble, makeServicesDouble, makeVenueClientDouble } from "../test-support/client-doubles";
