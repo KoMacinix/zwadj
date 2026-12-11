@@ -1,0 +1,60 @@
+D383 - controle de fin de lot (final) · 11/12/2026 16:03:37 · HEAD 9d9bb6217f8007005ef15696c68ec5fb67338fb7
+== les commits du lot (--first-parent) : 23
+  e43a9b1 docs(rang-85): D383 - table d'ouverture, seule
+  8bdd448 docs(rang-85): D383 - la consigne du relecteur, verbatim, en piece
+  a32d044 docs(rang-85): D383 - lecture adverse d'ouverture, avant toute mesure et tout .md d'autorite
+  3882305 docs(rang-85): D383 - regle de la mesure et regle des portes, avant toute passe
+  e129810 docs(rang-85): D383 - table d'ouverture, extension 1 (l'instrument, la mesure d'avant, les rouges, l'audit a), seule
+  e64234e test(rang-85): D383 - la calibration de lancer-campagnes.py etendue (24 bras : 5 bras du second niveau), ecrite AVANT le code
+  53470b0 docs(rang-85): D383 - la mesure d'avant (fc6 confirme non-manque ; 14 attendues sur 15 retrouvees, r72 manque ; la regle R-2 en lecture : 15
+  e03b05f feat(rang-85): D383 - lancer-campagnes.py retient aussi ce que citent les MESURES d'une campagne (un niveau, par suffixe, chaines avec « / 
+  31e72d2 docs(rang-85): D383 - table d'ouverture, extension 2 (les pieces d'apres, l'audit b), seule
+  2f45c49 docs(rang-85): D383 - table d'ouverture, extension 3 (la calibration corrigee rejouee contre l'outil de 3a627e5), seule
+  1030c6b test(rang-85): D383 - la calibration : le bras « nom nu » vise un fichier de la racine (la mutation M4 etait muette)
+  3d49738 docs(rang-85): D383 - la mesure d'apres (15 attendues sur 15 retrouvees, 4 en plus ; calibration 24/24 ; 6 mutations sur 6 mordent, M4 trouv
+  ebbb614 docs(rang-85): D383 - table d'ouverture, extensions 4 et 5 (portes, designation, audit c ; controle de fin de lot, audit d, rapport), seule
+  f346802 docs(rang-85): D383 - les six portes (0, deux passes e2e vertes), la designation des campagnes par l'outil corrige (0 sur la plage du lot), 
+  1b0717a docs(rang-85): D383 - le script du controle de fin de lot (avec la regle 1 d))
+  c96054d docs(rang-85): D383 - le script du controle de fin de lot : les noms des audits (d383a, d383b)
+  f959e2b docs(rang-85): D383 - le controle de fin de lot, joue AVANT les ecritures de cloture (0 condition manquee)
+  fab97b1 docs(rang-85): D383 - l'arbitrage de Ko (adoption de la consigne du rang 85) en premiere ecriture d'autorite, seul
+  359b48d docs(rang-85): D383 - table d'ouverture, extension 6 (CLAUDE.md : la passe D277), seule
+  6651654 docs(rang-85): D383 - ecritures de cloture de ZWADJ_CONTINUITE.md (ordre des rangs, table recopiee, etat de cloture, section D383, registre)
+  27a48f6 docs(rang-85): D383 - ecritures de cloture de ZWADJ_BACKLOG.md (l'entree du voisinage close et annotee, six annotations, trois entrees neuve
+  f618bcc docs(rang-85): D383 - ecritures de cloture d'AGENTS.md et de CLAUDE.md (entree de chaine du rang 85, la phrase de D382 annotee)
+  9d9bb62 docs(rang-85): D383 - le rapport final (S-559 a S-572, versees avant la poussee), l'audit de secrets (d) et son tri
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de e43a9b1 : docs/preuves/D383/table-ouverture.md (attendu docs/preuves/D383/table-ouverture.md)
+== 2. tout fichier du diff est declare par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non declares sur 49 examines : 0 (attendu 0)
+== 3. le perimetre hors docs : l'outil et sa calibration, rien d'autre
+  ✓ fichiers hors docs et hors autorites : neutralisation/calibrer-lancer-campagnes.py neutralisation/lancer-campagnes.py (attendu neutralisation/calibrer-lancer-campagnes.py neutralisation/lancer-campagnes.py)
+  ✓ aucun fichier de production, aucune campagne, aucun e2e, aucune migration : 0 (attendu 0)
+== 4. l'ordre
+  ✓ regle de la mesure (3882305) avant la mesure d'avant (53470b0) : oui (attendu oui)
+  ✓ la mesure d'avant (conclusion 53470b0) commitee AVANT le premier commit de code (e03b05f) : oui (attendu oui)
+  ✓ la calibration (e64234e) ecrite AVANT ses rouges (53470b0) : oui (attendu oui)
+  ✓ D334 item 5 : les rouges joues (53470b0) AVANT le premier commit de code (e03b05f) : oui (attendu oui)
+  ✓ les rouges et leurs empreintes dans le MEME commit : oui (attendu oui)
+  ✓ le code (e03b05f) avant les pieces d'apres (3d49738) : oui (attendu oui)
+  ✓ les commits qui touchent l'outil ne touchent que lui : neutralisation/lancer-campagnes.py (attendu neutralisation/lancer-campagnes.py)
+  ✓ l'audit (a) (53470b0) commite avec ou avant les pieces de la mesure d'avant : oui (attendu oui)
+  ✓ l'audit (b) (3d49738) commite avec ou avant les pieces d'apres : oui (attendu oui)
+  ✓ regle des portes (3882305) avant les portes (f346802) : oui (attendu oui)
+  ✓ lecture adverse (a32d044) avant le premier .md d'autorite (fab97b1) : oui (attendu oui)
+  ✓ consigne versee (8bdd448) avant le premier .md d'autorite : oui (attendu oui)
+  ✓ la premiere ecriture d'autorite est SEULE : ZWADJ_CONTINUITE.md (attendu ZWADJ_CONTINUITE.md)
+  ✓ elle porte l'arbitrage du rang 85 : 1 (attendu 1)
+  ✓ calibration, bras negatif : le commit d'avant ne l'ouvre pas : 0 (attendu 0)
+== 5. les extensions de la table : chacune SEULE (attendu : toutes ; les ecarts sont ECRITS au rapport, pas masques)
+  ✓ extensions (commits qui touchent la table apres le premier) SEULES : 5 (attendu 5)
+== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale
+  ✓ table recopiee (lignes 102 contre 102) : identique (attendu identique)
+== 7. regle 1 d) : les S-n de la session (a partir de S-559) du rapport et de la section D383 sont deux listes egales
+    section : [559 560 561 562 563 564 565 566 567 568 569 570 571 572] ; rapport : [559 560 561 562 563 564 565 566 567 568 569 570 571 572]
+  ✓ S-n du rapport (examines : 14) = S-n de la section (examines : 14) : 559 560 561 562 563 564 565 566 567 568 569 570 571 572 (attendu 559 560 561 562 563 564 565 566 567 568 569 570 571 572)
+  ✓ la liste n'est pas vide (un zero sur zero element n'est pas une mesure, D290) : non-vide (attendu non-vide)
+== 8. bilan : 0 condition(s) manquee(s)
+== 9. l'arbre
+  ✓ lignes de git status --short : 0 (attendu 0)
+  ✓ stash : 0 (attendu 0)
