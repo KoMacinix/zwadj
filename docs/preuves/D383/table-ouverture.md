@@ -30,3 +30,19 @@ AGENTS.md
 
 ## D. Écrit pour ne pas se lire comme tenu
 Cette table dit ce que le lot **prévoit** de toucher. Elle ne dit pas que l'outil corrigé désigne les bonnes campagnes, ni que la liste « attendue » (désignations humaines, corrigées : `fc6` retiré au rang 80) est complète : elle se confronte (R-1, R-3).
+
+## E. Extension 1 (déclarée AVANT le commit des fichiers qu'elle couvre : l'instrument de la mesure d'avant, ses pièces, les rouges de la calibration, l'audit de secrets « a » et son tri). Chemins COMPLETS :
+```
+docs/preuves/D383/outils/mesure-avant.py
+docs/preuves/D383/mesure-avant/etat-machine.txt
+docs/preuves/D383/mesure-avant/fc6.txt
+docs/preuves/D383/mesure-avant/mesures-par-campagne.txt
+docs/preuves/D383/mesure-avant/plages.txt
+docs/preuves/D383/mesure-avant/cout.txt
+docs/preuves/D383/mesure-avant/conclusion.md
+docs/preuves/D383/rouges/calibration-contre-3a627e5.txt
+docs/preuves/D383/rouges/empreintes.txt
+docs/preuves/D383/audit-secrets-d383a.txt
+docs/preuves/D383/tri-audit-d383a.txt
+```
+`docs/preuves/D383/outils/mesure-avant.py` est une PIÈCE (D291), jamais un instrument promu : il extrait l'outil de `3a627e5` par `git show`, n'exécute aucune campagne et n'écrit que sous `--sortie`. Les rouges sont la calibration étendue jouée contre l'outil de `3a627e5` : les bras neufs doivent rougir par une assertion lue, AVANT le premier commit de code.
