@@ -1,0 +1,54 @@
+# Consigne du relecteur — rang 86 (verbatim, 11/12/2026, adoptée par Ko par adoption du message)
+
+RANG 86 — NB-6 : UN DEVIS DATÉ AVANT AUJOURD'HUI (HEURE D'ALGER) EST REFUSÉ, À LA CRÉATION COMME À LA RÉVISION (texte proposé par le relecteur le 11/12/2026 ; copie seulement si tu adoptes ces points)
+
+0. REPRISE (avant toute écriture)
+- Lis CLAUDE.md, AGENTS.md en entier, puis ZWADJ_CONTINUITE.md (sections D383, D335 pour l'arbitrage de NB-6, D339 pour le brouillon, ordre des rangs, registre), ZWADJ_BACKLOG.md (l'entrée « [API][NB-6 / A-13] » et la table des échéances des dates de test), et en entier : apps/api/src/venues/quotes.service.ts, packages/types/src/quote.ts, apps/api/src/venues/booking-admission.ts, apps/api/src/venues/availability-time.ts, apps/api/src/venues/quote-reference.ts. Rapporte. Attendu : rang 85 CLOS SUR LE CODE (D383), compteur POUR MÉMOIRE SOIXANTE-TROIS, « RANG 86 : EN ATTENTE DE CADRAGE DU RELECTEUR », origin/main = beab3e0 (vérifié par le relecteur le 11/12/2026 : hors docs, seuls neutralisation/lancer-campagnes.py et neutralisation/calibrer-lancer-campagnes.py, plus les .md d'autorité ; table seule au premier commit ; mesure d'avant et rouges de la calibration commités avant le code ; chaque extension seule, avant son fichier ; S-559 à S-572 écrites dans la section D383, 14 sur 14), arbre propre, sans stash, sur main. Un écart : tu t'arrêtes et tu le dis.
+- État machine : secteur, RAM libre, chrome, headless_shell, Docker Desktop et zwadj-db (constate-les et dis-le). Sur batterie : aucune commande du lot. `python` sur ce poste (S-540). Toute écriture sur l'environnement de Ko, démarrer un conteneur compris, se déclare avec son état d'avant et d'après (D337).
+
+1. CE QUE KO ADOPTE — par ADOPTION de ce message
+a) Rang 86 = NB-6, la décision de Ko du 17/10/2026 (D335, point 4), mot pour mot : « NB-6 : un devis pour une date d'événement antérieure à aujourd'hui (heure d'Alger) sera refusé ; petit lot de code, à placer par moi. » Lot de CODE : il compte, SOIXANTE-TROIS → SOIXANTE-QUATRE. Numéro attendu : D384, pris EN LISANT le registre.
+b) S-559 à S-572 (D383) sont ratifiées par adoption. Précisions : S-564 — la prédiction fausse (« chaque bras neuf rouge contre l'ancien outil ») venait de la consigne du relecteur : un bras négatif ne peut pas rougir contre l'ancien outil, la preuve par les mutations est la bonne. S-565 — défaut d'instrument traité selon D298 (bras corrigé, recalibration, tout rejoué) : accepté. S-566 — les quatre campagnes en plus, toutes via env.ts, sous le plafond de 15 : acceptées. S-571 — l'extension 6 (CLAUDE.md) : acceptée. S-557 est close : le volume du 29/11/2026 a survécu à la recréation du conteneur.
+c) Ce que la règle veut dire pour Ko :
+   - un devis daté d'hier est refusé ; un devis daté d'aujourd'hui (à Alger) passe ;
+   - cela vaut pour la création et pour la révision, devis officiel ou brouillon ; pour réviser un devis dont la date est passée, le pro change la date ;
+   - les devis déjà en base ne changent pas ; la conversion, la promotion et la remise d'un devis existant ne changent pas ;
+   - la demande d'un client depuis le site reste refusée pour aujourd'hui (la salle doit avoir le temps de répondre) : les deux règles diffèrent exprès.
+d) Ce que Ko verra : le message de refus, en français et en arabe, si un devis porte une date passée. S'il existe un chemin à l'écran pour le provoquer, ses gestes sont dans docs/preuves/D384/scenarios-ko.md ; sinon, le rapport le dit.
+
+2. DÉCISIONS DU RELECTEUR (chat), DÉLÉGUÉES PAR KO
+- R-1. MESURER D'ABORD, sans rien modifier, versé avant le premier commit de code (docs/preuves/D384/mesure-avant/) :
+  (1) le défaut, reproduit sur beab3e0 : une création datée d'hier (à Alger) rend 201, une révision aussi, un brouillon aussi ; ces rouges sont commités avant le code ;
+  (2) les chemins qui ÉCRIVENT la date d'un devis. Lecture du relecteur à beab3e0 : `create` et `revise`, tous deux par `price()` ; `convert` calcule la fenêtre sans aucun contrôle de date ; `promote` et `deliver` ne la relisent pas ;
+  (3) comment chaque écran Pro qui crée ou révise un devis (apps/pro/src/venues/quotes-section.tsx, le parcours « Nouvelle réservation » du tableau de bord) affiche un refus du serveur, et s'il existe un chemin d'écran qui envoie une date passée ;
+  (4) la liste COMPTÉE des tests (unitaires, intégration, e2e, Pro) qui créent ou révisent un devis avec une date écrite à la main, et que la règle rendra dépendants de l'horloge. Lecture du relecteur : apps/api/test/int/quotes.int-spec.ts (`EVENT_DATE = "2027-09-18"`, déjà dans la table des échéances) ; apps/api/test/int/quote-numbering.int-spec.ts et apps/api/src/venues/quotes.service.spec.ts à vérifier ;
+  (5) les fonctions qui donnent « aujourd'hui à Alger ». Lecture du relecteur : `civilTodayAt` (apps/api/src/venues/availability-time.ts), `algiersToday` (apps/api/src/documents/quote-document.service.ts), `algiersYear` (apps/api/src/venues/quote-reference.ts).
+  Si une mesure contredit ce message (une date passée déjà refusée quelque part, `convert` qui contrôle la date, un écran qui ne peut pas montrer le refus sans contrat neuf), tu t'arrêtes et tu le dis.
+- R-2. LA RÈGLE, lue par le relecteur. « Un devis » = toute création (`POST /venues/:id/quotes`) et toute révision (`POST /quotes/:id/revise`), officiel ou brouillon : une version est un devis entier, jamais un diff. « Antérieure à aujourd'hui » = strictement avant la date civile d'Alger : aujourd'hui passe. La demande client (`decideBookingAdmission`, qui refuse aujourd'hui) n'est PAS alignée : les deux règles diffèrent exprès. HORS de la règle, parce qu'aucune modification de comportement non demandée ne se fait : la conversion, la promotion, la remise, le PDF, la liste ; aucun horizon haut sur un devis ; aucun devis en base réécrit.
+- R-3. OÙ ET COMMENT
+  - La décision vit dans un module PUR, sans dépendance (patron de booking-admission.ts), qui reçoit la date et « aujourd'hui ».
+  - « Aujourd'hui » se calcule par la fonction EXISTANTE `civilTodayAt` : une date civile d'Alger, jamais une locale ni le fuseau du serveur (D48). Aucune quatrième formule. La coexistence des trois formules est un défaut CROISÉ : il est rapporté au backlog, pas corrigé ici.
+  - L'horloge se lit UNE fois par requête, dans le service (S-21 : pour une création, la même lecture sert aussi l'année de la référence). Jamais dans un schéma Zod (D213), jamais dans le module pur.
+  - La borne ne se valide qu'une fois, au serveur (D55) : aucun écran n'en ajoute une copie.
+  - L'ordre des refus. Création : après la propriété de la salle, avant la fiche et tout chiffrage. Révision : après le statut (un devis clos répond « statut », précédent du brouillon), avant la fiche et tout chiffrage. Un refus de date ne lit aucun tarif et n'écrit rien. L'ordre se mesure sur des cas doublement fautifs : date passée ET fiche d'un autre pro ; date passée ET devis clos.
+- R-4. LE CONTRAT, décidé ici pour que tu n'aies pas à t'arrêter (CLAUDE.md, « nouveau contrat d'API »).
+  - Code `QUOTE_EVENT_DATE_PAST` dans `QuoteErrorCode` (packages/types), HTTP 400 : c'est le précédent `AVAILABLE_ON_PAST`, où une date passée se refuse explicitement, en 400, avec son propre code (D213 : un point se refuse, il ne s'écrête pas).
+  - Message `quote.errors.eventDatePast`, en français et en arabe (parité). Texte français proposé : « La date de l'événement est déjà passée. Choisissez aujourd'hui ou une date à venir. » L'arabe n'est relu par personne : c'est une limite écrite.
+  - Le corps a la forme de `AVAILABLE_ON_PAST` : le code et le message, aucun champ de plus.
+  - Les écrans Pro qui créent ou révisent un devis montrent ce message comme un REFUS, jamais comme une panne ni avec « Réessayer » (D217). Un test d'écran le prouve, avec le faux serveur honnête (D331). S'ils lisent déjà le message du serveur, aucun code d'écran ne change.
+- R-5. AUCUNE BOMBE À RETARDEMENT (D213, D227). La règle rend la création d'un devis dépendante de l'horloge.
+  - Tout test, neuf ou existant, qui crée ou révise un devis avec une date écrite à la main la dérive de l'horloge (aujourd'hui à Alger + N jours) ou fige l'horloge. Aucune date future n'est écrite en dur.
+  - Les tests de R-1 (4) changent DANS ce lot, puisque c'est ce lot qui les rend sensibles. Aucune autre valeur attendue ne bouge, et la table des échéances du backlog est annotée.
+  - Les dates qui ne passent ni par une création ni par une révision ne sont pas touchées (les fixtures du PDF, request-scope.test.tsx).
+- R-6. MÉTHODE RENFORCÉE (D325) : la règle décide de ce que le serveur accepte d'enregistrer comme devis, c'est-à-dire des montants. La certification immédiate (Ko, 14/10) reste suspendue avec toutes les certifications (Ko, 22/10). Sous la pause (DR1) :
+  - les modes de défaillance sont écrits avant le code ;
+  - les cas RÉELS d'abord (D55) : aujourd'hui à Alger passe, demain passe, hier est refusé ; de part et d'autre de minuit à Alger (23 h 30 UTC = 0 h 30 à Alger le lendemain) et de minuit UTC ; horloge figée (vi.setSystemTime), fuseau du processus épinglé à l'ouest de Greenwich ;
+  - les rouges avant le code ;
+  - le harnais neutralisation/neutralize-r86.py, chaque morsure lue en `AssertionError` ou `expect(`. Au moins : `<` changé en `<=` (aujourd'hui refusé), « aujourd'hui » calculé en UTC au lieu d'Alger, l'appel retiré de la création, l'appel retiré de la révision, le contrôle déplacé après le chiffrage.
+- R-7. HORS lot : convert, promote, deliver, le PDF ; la demande du client et `decideBookingAdmission` ; apps/client ; toute restriction du calendrier ; les trois formules d'« aujourd'hui à Alger » (backlog) ; aucune migration.
+
+3. FORME
+Table seule au premier commit, chaque pièce nommée par son chemin COMPLET ; chaque extension seule, avant le fichier qu'elle couvre ; lecture adverse d'ouverture (la règle R-2, les modes de défaillance) versée avant tout .md d'autorité ; règle des portes commitée avant leur passe ; la mesure d'avant et les rouges commités AVANT le premier commit de code ; le contrôle de fin de lot joué une première fois AVANT les écritures de clôture ; toute décision S-n du rapport écrite dans la section du lot avant le push (règle de D382), les deux listes égales ; journaux masqués ; audits de secrets (a) et (b) avant de commiter les pièces.
+
+4. FIN
+Six portes au repos et deux passes e2e vertes. Les campagnes que le lot touche, désignées par neutralisation/lancer-campagnes.py sur la plage du lot (`--plage`), sont déclarées par leur chemin complet dès leur désignation, puis jouées. Contrôle de fin de lot à 0 condition manquée, push, fetch, SHA local = SHA distant. « RANG 86 : CLOS SUR LE CODE » puis « RANG 87 : EN ATTENTE DE CADRAGE DU RELECTEUR ». Rapport en français, décisions S-n une par une avec ce qu'elles changent pour Ko, au plus une question.
