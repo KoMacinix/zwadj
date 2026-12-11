@@ -23,3 +23,20 @@ Trois passes, **3 passés chacune, 0 `ECONNRESET`** (la fermeture serveur mesur�
 1. R45-1 et R45-2 : le test `postJson` doit être rendu capable de reproduire la condition — sans toucher au harnais, sans nouvelle tentative, sans délai allongé. Piste (NON ÉTABLIE) : l'appeler avec trois inscriptions SIMULTANÉES (trois connexions ouvertes ensemble, donc libres ensemble), au lieu de trois inscriptions successives espacées.
 2. R45-4 : si ce test reproduit la condition quand `postJson` contourne l'appel commun, la cible mord ; sinon elle est une mutation équivalente à retirer par écrit ou à couvrir par une garde de SOURCE (R-2).
 3. La spec de garde et son en-tête de commentaire disent « trois appels successifs … deux connexions libres » : faux pour `createVerifiedAccount` d'après M2 ; le commentaire se corrige avec le test.
+
+---
+
+## Suite — l'essai 1 (« trois inscriptions simultanées ») N'A PAS TENU, et l'épreuve sur le vrai harnais dit pourquoi on ne le sait pas encore
+Pièces : `docs/preuves/D381/mesure-apres/essai-1-simultane.txt` (M4, la campagne sur l'essai : R45-1 et R45-2 `SANS-TITRE`, R45-4 `VERT`, 1 garde sur 4) ; `reel/reel-sortie.txt` (l'épreuve de l'addendum 2, 7 exécutions, harnais restauré et prouvé à chacune). Sous la mutation `connection: keep-alive` (celle de R45-2), sur le vrai fixture :
+
+| arme (trois appels, puis blocage de 7 s, puis un quatrième de la même fonction) | sockets établies avant le blocage | 4ᵉ appel |
+|---|---|---|
+| `apiCall("GET", "/health")` sans pause (témoin) | 2, 2 | `ECONNRESET` ×2 |
+| `createVerifiedAccount` successifs | 1, 1 | réussi ×2 |
+| `createVerifiedAccount` simultanés | 3, 3 | réussi ×2 |
+| `createVerifiedAccount` simultanés, harnais INTACT (la correction) | 0 | réussi ×1 |
+
+- **Mesuré** : sous keep-alive, trois inscriptions simultanées laissent TROIS sockets établies et le quatrième appel `createVerifiedAccount` **réussit quand même**. L'idée « des connexions libres, donc reprises » (conclusion ci-dessus, point 1) est **fausse pour le fixture réel**.
+- **Mesuré aussi** : le correctif de D343 tient (0 socket, réussi) : R-4 ne s'applique pas.
+- **NON ÉTABLI — la cause** : pourquoi un quatrième appel `createVerifiedAccount` ne reprend pas une des trois sockets alors qu'un quatrième `apiCall` en reprend une des deux. La matrice sur le `fetch` brut (POST, écart 0 : `ECONNRESET`) et le fixture réel (POST, simultané : réussi) ne s'accordent pas ; les différences restantes (le travail PostgreSQL du fixture, le corps de réponse jamais lu, la simultanéité) ne sont pas séparées. Écrit tel quel : aucune cause n'est avancée sans pièce (D291).
+- **Ce qui est utilisable sans connaître la cause** : le témoin (`apiCall`, GET) échoue de façon reproductible sous keep-alive, 2 sur 2 sur le vrai harnais et 6 sur 6 dans la matrice à écart 0. Un échauffement par `apiCall` laisse donc des connexions mortes dans le pool de TOUT le processus ; reste à mesurer, par la campagne sur le vrai test, si le premier appel `createVerifiedAccount` qui suit en reprend une.

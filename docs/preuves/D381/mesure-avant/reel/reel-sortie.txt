@@ -1,0 +1,20 @@
+D381 — épreuve sur le vrai harnais — 19:18:14 | SECTEUR | RAM libre 6,984 Mo | chrome 0 | headless_shell 0 | node 0
+SHA: b709e8e79dd6d3ed9549d107b215d80bf064d3c9
+arbre (git status --short): []
+empreinte du harnais au départ (sha256): ac0b267f7d5c51e1e35578ec0fcae67c1429698abe3ddc35ec9ef87895e6e18e
+────────────────────────────────────────────────────────────────
+## Exécution 1 — mutation « keep-alive » — arme « apicall » — code 0 — harnais restauré (empreinte ET git diff) : OUI — lignes [WebServer] retirées : 160
+D381 réel arme=apicall : fermeture serveur 6006 ms ; sockets établies avant le blocage 2 ; issue du 4e appel : Error: GET http://localhost:3101/api/v1/health a échoué après 11 ms. <- TypeError: fetch failed <- Error [ECONNRESET]: read ECONNRESET
+## Exécution 2 — mutation « keep-alive » — arme « apicall » — code 0 — harnais restauré (empreinte ET git diff) : OUI — lignes [WebServer] retirées : 160
+D381 réel arme=apicall : fermeture serveur 6008 ms ; sockets établies avant le blocage 2 ; issue du 4e appel : Error: GET http://localhost:3101/api/v1/health a échoué après 6 ms. <- TypeError: fetch failed <- Error [ECONNRESET]: read ECONNRESET
+## Exécution 3 — mutation « keep-alive » — arme « successif » — code 0 — harnais restauré (empreinte ET git diff) : OUI — lignes [WebServer] retirées : 205
+D381 réel arme=successif : fermeture serveur 6014 ms ; sockets établies avant le blocage 1 ; issue du 4e appel : réussi
+## Exécution 4 — mutation « keep-alive » — arme « successif » — code 0 — harnais restauré (empreinte ET git diff) : OUI — lignes [WebServer] retirées : 193
+D381 réel arme=successif : fermeture serveur 6000 ms ; sockets établies avant le blocage 1 ; issue du 4e appel : réussi
+## Exécution 5 — mutation « keep-alive » — arme « simultane » — code 0 — harnais restauré (empreinte ET git diff) : OUI — lignes [WebServer] retirées : 193
+D381 réel arme=simultane : fermeture serveur 6013 ms ; sockets établies avant le blocage 3 ; issue du 4e appel : réussi
+## Exécution 6 — mutation « keep-alive » — arme « simultane » — code 0 — harnais restauré (empreinte ET git diff) : OUI — lignes [WebServer] retirées : 205
+D381 réel arme=simultane : fermeture serveur 6009 ms ; sockets établies avant le blocage 3 ; issue du 4e appel : réussi
+## Exécution 7 — mutation « aucune » — arme « simultane » — code 0 — harnais restauré (empreinte ET git diff) : OUI — lignes [WebServer] retirées : 193
+D381 réel arme=simultane : fermeture serveur 6006 ms ; sockets établies avant le blocage 0 ; issue du 4e appel : réussi
+état machine APRÈS : 19:21:32 | SECTEUR | RAM libre 6,911 Mo | chrome 0 | headless_shell 0 | node 0

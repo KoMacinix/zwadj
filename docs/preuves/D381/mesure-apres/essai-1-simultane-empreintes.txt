@@ -1,0 +1,4 @@
+D381 — empreintes sha256 des fichiers joués par l'essai 1 (spec = celle du commit de l'essai)
+5bf0e73d47bbbc2a54a9a36b7e09e3cc005dffb62233f89ee3904d00393197c3  e2e/specs/d265-socket-perimee.e2e.ts (blob de HEAD)
+ac0b267f7d5c51e1e35578ec0fcae67c1429698abe3ddc35ec9ef87895e6e18e  e2e/fixtures/harness.ts
+9a0a7ed08d47375d04922e085740a67c846a4caf15f2489d5c68ccf6edffbd8f  neutralisation/neutralize-r45.py

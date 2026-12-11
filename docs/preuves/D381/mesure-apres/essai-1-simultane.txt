@@ -1,0 +1,673 @@
+D381 — ESSAI 1 : `neutralize-r45.py --e2e` en entier sur la spec modifiée « trois inscriptions SIMULTANÉES » (commit `test(e2e): D381 - la garde postJson de D265 fait trois inscriptions SIMULTANEES …`), 10/12/2026, secteur, 19:11
+RÉSULTAT : l'essai N'A PAS TENU — R45-1 et R45-2 `SANS-TITRE`, R45-4 `VERT`, 1 garde sur 4 (comme avant). Le test `postJson` passe encore sous la mutation.
+────────────────────────────────────────────────────────────────
+## Sortie du harnais
+  calibration ✓ deux titres, deux assertions par ECONNRESET : MORD (attendu MORD)
+  calibration ✓ deux titres attendus, un seul en « x » : SANS-TITRE (attendu SANS-TITRE)
+  calibration ✓ le SECOND bloc est un plantage, le premier une assertion (découpage des blocs) : PAS-ASSERTION (attendu PAS-ASSERTION)
+  calibration ✓ une assertion qui rougit mais PAS par ECONNRESET (serveur absent) : AUTRE-CAUSE (attendu AUTRE-CAUSE)
+  calibration ✓ crochet en échec (0 ms) : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ rien d'exécuté : NON-DÉMARRÉE (attendu NON-DÉMARRÉE)
+  calibration ✓ aucun échec sous mutation : VERT (attendu VERT)
+  calibration : 7 bras · 0 manqué(s) (attendu 0)
+cibles : 4 déclarées · 4 jouées (e2e, unit) · 0 hors exécution
+  playwright : Version 1.50.1
+  pré-vol e2e-garde : code 0 · ok 2 · x 0
+✗ R45-1. L'appel commun rouvre le pool : `connection: close` est retiré de SES en-têtes — `postJson` ET `apiCall` reprennent des connexions mortes
+   ancre 1→0 · marqueur 0→1 · code 1 · SANS-TITRE — x 1, aucun ne porte « D265 — createVerifiedAccount (postJson) : le premier appel a… »
+✗ R45-2. La correction change de VALEUR : `connection: keep-alive` au lieu de `close` — les deux fonctions rouvrent le pool
+   ancre 1→0 · marqueur 0→1 · code 1 · SANS-TITRE — x 1, aucun ne porte « D265 — createVerifiedAccount (postJson) : le premier appel a… »
+✓ R45-3. `apiCall` CONTOURNE l'appel commun et rappelle le `fetch` global : seule `apiCall` rouvre le pool
+   ancre 1→0 · marqueur 0→1 · code 1 · ok 1 · x 1 · Error: l'appel qui suit un blocage synchrone ne doit pas reprendre une connexion fermée pa
+✗ R45-4. `postJson` CONTOURNE l'appel commun et rappelle le `fetch` global : seule `postJson` rouvre le pool
+   ancre 1→0 · marqueur 0→1 · code 0 · VERT — ok 2 · x 0
+
+1 garde(s) mordue(s) sur 4 cible(s) jouée(s) · 0 non mesurée(s) (attendu : 4 sur 4)
+arbre rendu à son état de départ : vérifié.
+EXIT 1
+
+## Journal de la cible R45-1 (lignes [WebServer] retirées : 228)
+
+> @zwadj/api@0.0.0 prisma:migrate C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\apps\api
+> prisma migrate deploy
+
+Datasource "db": PostgreSQL database "zwadj_e2e", schema "public" at "localhost:5432"
+
+35 migrations found in prisma/migrations
+
+Applying migration `20260707000000_init`
+Applying migration `20260707000001_booking_constraints`
+Applying migration `20260717120000_refresh_token_persistent`
+Applying migration `20260718150000_user_google_oauth`
+Applying migration `20260720120000_city_natural_key`
+Applying migration `20260720140000_venue_status_lifecycle`
+Applying migration `20260720160000_venue_cashback_public_read`
+Applying migration `20260722090000_venue_media_tour`
+Applying migration `20260723090000_venue_drop_capacity_min`
+Applying migration `20260723120000_account_profile_email_change`
+Applying migration `20260723120100_account_deletion_request`
+Applying migration `20260726100000_a6a_matterport_replace_360_tour`
+Applying migration `20260727120000_slot_template_base_price`
+Applying migration `20260727130000_pricing_rule_per_slot`
+Applying migration `20260729000000_visits_exclusive_and_pro_channels`
+Applying migration `20260730000000_visit_booking_contact_phone`
+Applying migration `20260730120000_venue_styles_and_ceremony_type`
+Applying migration `20260802120000_booking_request_and_deposit_policy`
+Applying migration `20260802140000_quote_lifecycle`
+Applying migration `20260804120000_refresh_token_rotation_grace`
+Applying migration `20260814120000_quote_sent_via`
+Applying migration `20260814140000_quote_delivery_switch`
+Applying migration `20260815120000_quote_drop_valid_until`
+Applying migration `20260821000000_quote_status_cancelled`
+Applying migration `20260821000100_quote_cancel_without_delivery`
+Applying migration `20260824120000_payment_one_pending_per_booking`
+Applying migration `20260909120000_booking_quote_total_coherent`
+Applying migration `20261015100000_venue_number`
+Applying migration `20261015100100_quote_reference`
+Applying migration `20261022120000_pro_client_records`
+Applying migration `20261024100000_booking_contact_phone_optional`
+Applying migration `20261028100000_quote_unofficial_draft`
+Applying migration `20261104170000_staff_layer`
+Applying migration `20261205100000_staff_session_pin_secret_rotated`
+Applying migration `20261206120000_admin_mfa`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260707000000_init/
+    └─ migration.sql
+  └─ 20260707000001_booking_constraints/
+    └─ migration.sql
+  └─ 20260717120000_refresh_token_persistent/
+    └─ migration.sql
+  └─ 20260718150000_user_google_oauth/
+    └─ migration.sql
+  └─ 20260720120000_city_natural_key/
+    └─ migration.sql
+  └─ 20260720140000_venue_status_lifecycle/
+    └─ migration.sql
+  └─ 20260720160000_venue_cashback_public_read/
+    └─ migration.sql
+  └─ 20260722090000_venue_media_tour/
+    └─ migration.sql
+  └─ 20260723090000_venue_drop_capacity_min/
+    └─ migration.sql
+  └─ 20260723120000_account_profile_email_change/
+    └─ migration.sql
+  └─ 20260723120100_account_deletion_request/
+    └─ migration.sql
+  └─ 20260726100000_a6a_matterport_replace_360_tour/
+    └─ migration.sql
+  └─ 20260727120000_slot_template_base_price/
+    └─ migration.sql
+  └─ 20260727130000_pricing_rule_per_slot/
+    └─ migration.sql
+  └─ 20260729000000_visits_exclusive_and_pro_channels/
+    └─ migration.sql
+  └─ 20260730000000_visit_booking_contact_phone/
+    └─ migration.sql
+  └─ 20260730120000_venue_styles_and_ceremony_type/
+    └─ migration.sql
+  └─ 20260802120000_booking_request_and_deposit_policy/
+    └─ migration.sql
+  └─ 20260802140000_quote_lifecycle/
+    └─ migration.sql
+  └─ 20260804120000_refresh_token_rotation_grace/
+    └─ migration.sql
+  └─ 20260814120000_quote_sent_via/
+    └─ migration.sql
+  └─ 20260814140000_quote_delivery_switch/
+    └─ migration.sql
+  └─ 20260815120000_quote_drop_valid_until/
+    └─ migration.sql
+  └─ 20260821000000_quote_status_cancelled/
+    └─ migration.sql
+  └─ 20260821000100_quote_cancel_without_delivery/
+    └─ migration.sql
+  └─ 20260824120000_payment_one_pending_per_booking/
+    └─ migration.sql
+  └─ 20260909120000_booking_quote_total_coherent/
+    └─ migration.sql
+  └─ 20261015100000_venue_number/
+    └─ migration.sql
+  └─ 20261015100100_quote_reference/
+    └─ migration.sql
+  └─ 20261022120000_pro_client_records/
+    └─ migration.sql
+  └─ 20261024100000_booking_contact_phone_optional/
+    └─ migration.sql
+  └─ 20261028100000_quote_unofficial_draft/
+    └─ migration.sql
+  └─ 20261104170000_staff_layer/
+    └─ migration.sql
+  └─ 20261205100000_staff_session_pin_secret_rotated/
+    └─ migration.sql
+  └─ 20261206120000_admin_mfa/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+Running 3 tests using 1 worker
+
+  ok 1 [warmup] › specs\warmup.setup.ts:57:5 › préchauffe les routes des deux applications (12.3s)
+D265 garde — fermeture d'une connexion inactive mesurée à 6015 ms ; blocage de 7015 ms
+  ok 2 [chromium] › specs\d265-socket-perimee.e2e.ts:95:5 › D265 — createVerifiedAccount (postJson) : le premier appel après un blocage plus long que la fermeture serveur réussit (7.5s)
+  x  3 [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit (7.1s)
+
+
+  1) [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit 
+
+    Error: l'appel qui suit un blocage synchrone ne doit pas reprendre une connexion fermée par le serveur (D265, ECONNRESET) — null = il a réussi
+
+    expect(received).toBeNull()
+
+    Received: "Error: GET http://localhost:3101/api/v1/health a échoué après 9 ms. ← TypeError: fetch failed ← Error [ECONNRESET]: read ECONNRESET"
+
+      109 |     await issue(apiCall("GET", "/health")),
+      110 |     "l'appel qui suit un blocage synchrone ne doit pas reprendre une connexion fermée par le serveur (D265, ECONNRESET) — null = il a réussi"
+    > 111 |   ).toBeNull();
+          |     ^
+      112 | });
+      113 |
+        at C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\e2e\specs\d265-socket-perimee.e2e.ts:111:5
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\d265-socket-perimee.e2e.ts-3d0c0-a-fermeture-serveur-réussit-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\d265-socket-perimee.e2e.ts-3d0c0-a-fermeture-serveur-réussit-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit 
+  2 passed (55.9s)
+
+To open last HTML report run:
+
+  pnpm exec playwright show-report
+
+undefined
+C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\e2e:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test specs/d265-socket-perimee.e2e.ts
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+## Journal de la cible R45-2 (lignes [WebServer] retirées : 228)
+
+> @zwadj/api@0.0.0 prisma:migrate C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\apps\api
+> prisma migrate deploy
+
+Datasource "db": PostgreSQL database "zwadj_e2e", schema "public" at "localhost:5432"
+
+35 migrations found in prisma/migrations
+
+Applying migration `20260707000000_init`
+Applying migration `20260707000001_booking_constraints`
+Applying migration `20260717120000_refresh_token_persistent`
+Applying migration `20260718150000_user_google_oauth`
+Applying migration `20260720120000_city_natural_key`
+Applying migration `20260720140000_venue_status_lifecycle`
+Applying migration `20260720160000_venue_cashback_public_read`
+Applying migration `20260722090000_venue_media_tour`
+Applying migration `20260723090000_venue_drop_capacity_min`
+Applying migration `20260723120000_account_profile_email_change`
+Applying migration `20260723120100_account_deletion_request`
+Applying migration `20260726100000_a6a_matterport_replace_360_tour`
+Applying migration `20260727120000_slot_template_base_price`
+Applying migration `20260727130000_pricing_rule_per_slot`
+Applying migration `20260729000000_visits_exclusive_and_pro_channels`
+Applying migration `20260730000000_visit_booking_contact_phone`
+Applying migration `20260730120000_venue_styles_and_ceremony_type`
+Applying migration `20260802120000_booking_request_and_deposit_policy`
+Applying migration `20260802140000_quote_lifecycle`
+Applying migration `20260804120000_refresh_token_rotation_grace`
+Applying migration `20260814120000_quote_sent_via`
+Applying migration `20260814140000_quote_delivery_switch`
+Applying migration `20260815120000_quote_drop_valid_until`
+Applying migration `20260821000000_quote_status_cancelled`
+Applying migration `20260821000100_quote_cancel_without_delivery`
+Applying migration `20260824120000_payment_one_pending_per_booking`
+Applying migration `20260909120000_booking_quote_total_coherent`
+Applying migration `20261015100000_venue_number`
+Applying migration `20261015100100_quote_reference`
+Applying migration `20261022120000_pro_client_records`
+Applying migration `20261024100000_booking_contact_phone_optional`
+Applying migration `20261028100000_quote_unofficial_draft`
+Applying migration `20261104170000_staff_layer`
+Applying migration `20261205100000_staff_session_pin_secret_rotated`
+Applying migration `20261206120000_admin_mfa`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260707000000_init/
+    └─ migration.sql
+  └─ 20260707000001_booking_constraints/
+    └─ migration.sql
+  └─ 20260717120000_refresh_token_persistent/
+    └─ migration.sql
+  └─ 20260718150000_user_google_oauth/
+    └─ migration.sql
+  └─ 20260720120000_city_natural_key/
+    └─ migration.sql
+  └─ 20260720140000_venue_status_lifecycle/
+    └─ migration.sql
+  └─ 20260720160000_venue_cashback_public_read/
+    └─ migration.sql
+  └─ 20260722090000_venue_media_tour/
+    └─ migration.sql
+  └─ 20260723090000_venue_drop_capacity_min/
+    └─ migration.sql
+  └─ 20260723120000_account_profile_email_change/
+    └─ migration.sql
+  └─ 20260723120100_account_deletion_request/
+    └─ migration.sql
+  └─ 20260726100000_a6a_matterport_replace_360_tour/
+    └─ migration.sql
+  └─ 20260727120000_slot_template_base_price/
+    └─ migration.sql
+  └─ 20260727130000_pricing_rule_per_slot/
+    └─ migration.sql
+  └─ 20260729000000_visits_exclusive_and_pro_channels/
+    └─ migration.sql
+  └─ 20260730000000_visit_booking_contact_phone/
+    └─ migration.sql
+  └─ 20260730120000_venue_styles_and_ceremony_type/
+    └─ migration.sql
+  └─ 20260802120000_booking_request_and_deposit_policy/
+    └─ migration.sql
+  └─ 20260802140000_quote_lifecycle/
+    └─ migration.sql
+  └─ 20260804120000_refresh_token_rotation_grace/
+    └─ migration.sql
+  └─ 20260814120000_quote_sent_via/
+    └─ migration.sql
+  └─ 20260814140000_quote_delivery_switch/
+    └─ migration.sql
+  └─ 20260815120000_quote_drop_valid_until/
+    └─ migration.sql
+  └─ 20260821000000_quote_status_cancelled/
+    └─ migration.sql
+  └─ 20260821000100_quote_cancel_without_delivery/
+    └─ migration.sql
+  └─ 20260824120000_payment_one_pending_per_booking/
+    └─ migration.sql
+  └─ 20260909120000_booking_quote_total_coherent/
+    └─ migration.sql
+  └─ 20261015100000_venue_number/
+    └─ migration.sql
+  └─ 20261015100100_quote_reference/
+    └─ migration.sql
+  └─ 20261022120000_pro_client_records/
+    └─ migration.sql
+  └─ 20261024100000_booking_contact_phone_optional/
+    └─ migration.sql
+  └─ 20261028100000_quote_unofficial_draft/
+    └─ migration.sql
+  └─ 20261104170000_staff_layer/
+    └─ migration.sql
+  └─ 20261205100000_staff_session_pin_secret_rotated/
+    └─ migration.sql
+  └─ 20261206120000_admin_mfa/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+Running 3 tests using 1 worker
+
+  ok 1 [warmup] › specs\warmup.setup.ts:57:5 › préchauffe les routes des deux applications (12.0s)
+D265 garde — fermeture d'une connexion inactive mesurée à 6015 ms ; blocage de 7015 ms
+  ok 2 [chromium] › specs\d265-socket-perimee.e2e.ts:95:5 › D265 — createVerifiedAccount (postJson) : le premier appel après un blocage plus long que la fermeture serveur réussit (7.5s)
+  x  3 [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit (7.1s)
+
+
+  1) [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit 
+
+    Error: l'appel qui suit un blocage synchrone ne doit pas reprendre une connexion fermée par le serveur (D265, ECONNRESET) — null = il a réussi
+
+    expect(received).toBeNull()
+
+    Received: "Error: GET http://localhost:3101/api/v1/health a échoué après 7 ms. ← TypeError: fetch failed ← Error [ECONNRESET]: read ECONNRESET"
+
+      109 |     await issue(apiCall("GET", "/health")),
+      110 |     "l'appel qui suit un blocage synchrone ne doit pas reprendre une connexion fermée par le serveur (D265, ECONNRESET) — null = il a réussi"
+    > 111 |   ).toBeNull();
+          |     ^
+      112 | });
+      113 |
+        at C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\e2e\specs\d265-socket-perimee.e2e.ts:111:5
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\d265-socket-perimee.e2e.ts-3d0c0-a-fermeture-serveur-réussit-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\d265-socket-perimee.e2e.ts-3d0c0-a-fermeture-serveur-réussit-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit 
+  2 passed (56.0s)
+
+To open last HTML report run:
+
+  pnpm exec playwright show-report
+
+undefined
+C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\e2e:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test specs/d265-socket-perimee.e2e.ts
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+## Journal de la cible R45-3 (lignes [WebServer] retirées : 228)
+
+> @zwadj/api@0.0.0 prisma:migrate C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\apps\api
+> prisma migrate deploy
+
+Datasource "db": PostgreSQL database "zwadj_e2e", schema "public" at "localhost:5432"
+
+35 migrations found in prisma/migrations
+
+Applying migration `20260707000000_init`
+Applying migration `20260707000001_booking_constraints`
+Applying migration `20260717120000_refresh_token_persistent`
+Applying migration `20260718150000_user_google_oauth`
+Applying migration `20260720120000_city_natural_key`
+Applying migration `20260720140000_venue_status_lifecycle`
+Applying migration `20260720160000_venue_cashback_public_read`
+Applying migration `20260722090000_venue_media_tour`
+Applying migration `20260723090000_venue_drop_capacity_min`
+Applying migration `20260723120000_account_profile_email_change`
+Applying migration `20260723120100_account_deletion_request`
+Applying migration `20260726100000_a6a_matterport_replace_360_tour`
+Applying migration `20260727120000_slot_template_base_price`
+Applying migration `20260727130000_pricing_rule_per_slot`
+Applying migration `20260729000000_visits_exclusive_and_pro_channels`
+Applying migration `20260730000000_visit_booking_contact_phone`
+Applying migration `20260730120000_venue_styles_and_ceremony_type`
+Applying migration `20260802120000_booking_request_and_deposit_policy`
+Applying migration `20260802140000_quote_lifecycle`
+Applying migration `20260804120000_refresh_token_rotation_grace`
+Applying migration `20260814120000_quote_sent_via`
+Applying migration `20260814140000_quote_delivery_switch`
+Applying migration `20260815120000_quote_drop_valid_until`
+Applying migration `20260821000000_quote_status_cancelled`
+Applying migration `20260821000100_quote_cancel_without_delivery`
+Applying migration `20260824120000_payment_one_pending_per_booking`
+Applying migration `20260909120000_booking_quote_total_coherent`
+Applying migration `20261015100000_venue_number`
+Applying migration `20261015100100_quote_reference`
+Applying migration `20261022120000_pro_client_records`
+Applying migration `20261024100000_booking_contact_phone_optional`
+Applying migration `20261028100000_quote_unofficial_draft`
+Applying migration `20261104170000_staff_layer`
+Applying migration `20261205100000_staff_session_pin_secret_rotated`
+Applying migration `20261206120000_admin_mfa`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260707000000_init/
+    └─ migration.sql
+  └─ 20260707000001_booking_constraints/
+    └─ migration.sql
+  └─ 20260717120000_refresh_token_persistent/
+    └─ migration.sql
+  └─ 20260718150000_user_google_oauth/
+    └─ migration.sql
+  └─ 20260720120000_city_natural_key/
+    └─ migration.sql
+  └─ 20260720140000_venue_status_lifecycle/
+    └─ migration.sql
+  └─ 20260720160000_venue_cashback_public_read/
+    └─ migration.sql
+  └─ 20260722090000_venue_media_tour/
+    └─ migration.sql
+  └─ 20260723090000_venue_drop_capacity_min/
+    └─ migration.sql
+  └─ 20260723120000_account_profile_email_change/
+    └─ migration.sql
+  └─ 20260723120100_account_deletion_request/
+    └─ migration.sql
+  └─ 20260726100000_a6a_matterport_replace_360_tour/
+    └─ migration.sql
+  └─ 20260727120000_slot_template_base_price/
+    └─ migration.sql
+  └─ 20260727130000_pricing_rule_per_slot/
+    └─ migration.sql
+  └─ 20260729000000_visits_exclusive_and_pro_channels/
+    └─ migration.sql
+  └─ 20260730000000_visit_booking_contact_phone/
+    └─ migration.sql
+  └─ 20260730120000_venue_styles_and_ceremony_type/
+    └─ migration.sql
+  └─ 20260802120000_booking_request_and_deposit_policy/
+    └─ migration.sql
+  └─ 20260802140000_quote_lifecycle/
+    └─ migration.sql
+  └─ 20260804120000_refresh_token_rotation_grace/
+    └─ migration.sql
+  └─ 20260814120000_quote_sent_via/
+    └─ migration.sql
+  └─ 20260814140000_quote_delivery_switch/
+    └─ migration.sql
+  └─ 20260815120000_quote_drop_valid_until/
+    └─ migration.sql
+  └─ 20260821000000_quote_status_cancelled/
+    └─ migration.sql
+  └─ 20260821000100_quote_cancel_without_delivery/
+    └─ migration.sql
+  └─ 20260824120000_payment_one_pending_per_booking/
+    └─ migration.sql
+  └─ 20260909120000_booking_quote_total_coherent/
+    └─ migration.sql
+  └─ 20261015100000_venue_number/
+    └─ migration.sql
+  └─ 20261015100100_quote_reference/
+    └─ migration.sql
+  └─ 20261022120000_pro_client_records/
+    └─ migration.sql
+  └─ 20261024100000_booking_contact_phone_optional/
+    └─ migration.sql
+  └─ 20261028100000_quote_unofficial_draft/
+    └─ migration.sql
+  └─ 20261104170000_staff_layer/
+    └─ migration.sql
+  └─ 20261205100000_staff_session_pin_secret_rotated/
+    └─ migration.sql
+  └─ 20261206120000_admin_mfa/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+Running 3 tests using 1 worker
+
+  ok 1 [warmup] › specs\warmup.setup.ts:57:5 › préchauffe les routes des deux applications (12.0s)
+D265 garde — fermeture d'une connexion inactive mesurée à 6016 ms ; blocage de 7016 ms
+  ok 2 [chromium] › specs\d265-socket-perimee.e2e.ts:95:5 › D265 — createVerifiedAccount (postJson) : le premier appel après un blocage plus long que la fermeture serveur réussit (7.5s)
+  x  3 [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit (7.1s)
+
+
+  1) [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit 
+
+    Error: l'appel qui suit un blocage synchrone ne doit pas reprendre une connexion fermée par le serveur (D265, ECONNRESET) — null = il a réussi
+
+    expect(received).toBeNull()
+
+    Received: "TypeError: fetch failed ← Error [ECONNRESET]: read ECONNRESET"
+
+      109 |     await issue(apiCall("GET", "/health")),
+      110 |     "l'appel qui suit un blocage synchrone ne doit pas reprendre une connexion fermée par le serveur (D265, ECONNRESET) — null = il a réussi"
+    > 111 |   ).toBeNull();
+          |     ^
+      112 | });
+      113 |
+        at C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\e2e\specs\d265-socket-perimee.e2e.ts:111:5
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\d265-socket-perimee.e2e.ts-3d0c0-a-fermeture-serveur-réussit-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\d265-socket-perimee.e2e.ts-3d0c0-a-fermeture-serveur-réussit-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit 
+  2 passed (55.8s)
+
+To open last HTML report run:
+
+  pnpm exec playwright show-report
+
+undefined
+C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\e2e:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test specs/d265-socket-perimee.e2e.ts
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+## Journal de la cible R45-4 (lignes [WebServer] retirées : 229)
+
+> @zwadj/api@0.0.0 prisma:migrate C:\Users\‹utilisateur›\Desktop\MyProjct\Zwadj\apps\api
+> prisma migrate deploy
+
+Datasource "db": PostgreSQL database "zwadj_e2e", schema "public" at "localhost:5432"
+
+35 migrations found in prisma/migrations
+
+Applying migration `20260707000000_init`
+Applying migration `20260707000001_booking_constraints`
+Applying migration `20260717120000_refresh_token_persistent`
+Applying migration `20260718150000_user_google_oauth`
+Applying migration `20260720120000_city_natural_key`
+Applying migration `20260720140000_venue_status_lifecycle`
+Applying migration `20260720160000_venue_cashback_public_read`
+Applying migration `20260722090000_venue_media_tour`
+Applying migration `20260723090000_venue_drop_capacity_min`
+Applying migration `20260723120000_account_profile_email_change`
+Applying migration `20260723120100_account_deletion_request`
+Applying migration `20260726100000_a6a_matterport_replace_360_tour`
+Applying migration `20260727120000_slot_template_base_price`
+Applying migration `20260727130000_pricing_rule_per_slot`
+Applying migration `20260729000000_visits_exclusive_and_pro_channels`
+Applying migration `20260730000000_visit_booking_contact_phone`
+Applying migration `20260730120000_venue_styles_and_ceremony_type`
+Applying migration `20260802120000_booking_request_and_deposit_policy`
+Applying migration `20260802140000_quote_lifecycle`
+Applying migration `20260804120000_refresh_token_rotation_grace`
+Applying migration `20260814120000_quote_sent_via`
+Applying migration `20260814140000_quote_delivery_switch`
+Applying migration `20260815120000_quote_drop_valid_until`
+Applying migration `20260821000000_quote_status_cancelled`
+Applying migration `20260821000100_quote_cancel_without_delivery`
+Applying migration `20260824120000_payment_one_pending_per_booking`
+Applying migration `20260909120000_booking_quote_total_coherent`
+Applying migration `20261015100000_venue_number`
+Applying migration `20261015100100_quote_reference`
+Applying migration `20261022120000_pro_client_records`
+Applying migration `20261024100000_booking_contact_phone_optional`
+Applying migration `20261028100000_quote_unofficial_draft`
+Applying migration `20261104170000_staff_layer`
+Applying migration `20261205100000_staff_session_pin_secret_rotated`
+Applying migration `20261206120000_admin_mfa`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260707000000_init/
+    └─ migration.sql
+  └─ 20260707000001_booking_constraints/
+    └─ migration.sql
+  └─ 20260717120000_refresh_token_persistent/
+    └─ migration.sql
+  └─ 20260718150000_user_google_oauth/
+    └─ migration.sql
+  └─ 20260720120000_city_natural_key/
+    └─ migration.sql
+  └─ 20260720140000_venue_status_lifecycle/
+    └─ migration.sql
+  └─ 20260720160000_venue_cashback_public_read/
+    └─ migration.sql
+  └─ 20260722090000_venue_media_tour/
+    └─ migration.sql
+  └─ 20260723090000_venue_drop_capacity_min/
+    └─ migration.sql
+  └─ 20260723120000_account_profile_email_change/
+    └─ migration.sql
+  └─ 20260723120100_account_deletion_request/
+    └─ migration.sql
+  └─ 20260726100000_a6a_matterport_replace_360_tour/
+    └─ migration.sql
+  └─ 20260727120000_slot_template_base_price/
+    └─ migration.sql
+  └─ 20260727130000_pricing_rule_per_slot/
+    └─ migration.sql
+  └─ 20260729000000_visits_exclusive_and_pro_channels/
+    └─ migration.sql
+  └─ 20260730000000_visit_booking_contact_phone/
+    └─ migration.sql
+  └─ 20260730120000_venue_styles_and_ceremony_type/
+    └─ migration.sql
+  └─ 20260802120000_booking_request_and_deposit_policy/
+    └─ migration.sql
+  └─ 20260802140000_quote_lifecycle/
+    └─ migration.sql
+  └─ 20260804120000_refresh_token_rotation_grace/
+    └─ migration.sql
+  └─ 20260814120000_quote_sent_via/
+    └─ migration.sql
+  └─ 20260814140000_quote_delivery_switch/
+    └─ migration.sql
+  └─ 20260815120000_quote_drop_valid_until/
+    └─ migration.sql
+  └─ 20260821000000_quote_status_cancelled/
+    └─ migration.sql
+  └─ 20260821000100_quote_cancel_without_delivery/
+    └─ migration.sql
+  └─ 20260824120000_payment_one_pending_per_booking/
+    └─ migration.sql
+  └─ 20260909120000_booking_quote_total_coherent/
+    └─ migration.sql
+  └─ 20261015100000_venue_number/
+    └─ migration.sql
+  └─ 20261015100100_quote_reference/
+    └─ migration.sql
+  └─ 20261022120000_pro_client_records/
+    └─ migration.sql
+  └─ 20261024100000_booking_contact_phone_optional/
+    └─ migration.sql
+  └─ 20261028100000_quote_unofficial_draft/
+    └─ migration.sql
+  └─ 20261104170000_staff_layer/
+    └─ migration.sql
+  └─ 20261205100000_staff_session_pin_secret_rotated/
+    └─ migration.sql
+  └─ 20261206120000_admin_mfa/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+Running 3 tests using 1 worker
+
+  ok 1 [warmup] › specs\warmup.setup.ts:57:5 › préchauffe les routes des deux applications (12.0s)
+D265 garde — fermeture d'une connexion inactive mesurée à 6010 ms ; blocage de 7010 ms
+  ok 2 [chromium] › specs\d265-socket-perimee.e2e.ts:95:5 › D265 — createVerifiedAccount (postJson) : le premier appel après un blocage plus long que la fermeture serveur réussit (7.4s)
+  ok 3 [chromium] › specs\d265-socket-perimee.e2e.ts:105:5 › D265 — apiCall : le premier appel après un blocage plus long que la fermeture serveur réussit (7.1s)
+
+  3 passed (54.3s)
+
+To open last HTML report run:
+
+  pnpm exec playwright show-report
+
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
