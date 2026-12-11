@@ -1,0 +1,5 @@
+D381 — les campagnes TOUCHÉES par le lot (règle des portes de D381)
+Fichiers modifiés par le lot hors docs et autorités : e2e/specs/d265-socket-perimee.e2e.ts, neutralisation/neutralize-r45.py.
+Désignation : `neutralisation/lancer-campagnes.py` ne regarde que l'arbre modifié depuis HEAD (0 fichier : tout est commité) et est aveugle aux fichiers .py (S-448). Désignation refaite par ses propres fonctions (`fichiers_lus` de chacune des 92 campagnes) sur les deux fichiers du lot, plus une recherche de leur nom dans les 92 scripts : UNE campagne — `neutralize-r45.py` (qui lit la spec et se lit elle-même).
+Jouée EN ENTIER après la dernière modification des deux fichiers (la campagne d'après, mesure-apres/campagne-r45-apres.txt) : 4 gardes mordues sur 4, 0 muette, 0 non mesurée, code 0, toutes lues à l'appel `expect` avec leur cause. Aucun commit de code ne la suit (les commits suivants sont des pièces et des .md).
+Aucune autre campagne ne lit ces deux fichiers : aucune autre n'est concernée. Le dire n'est PAS une preuve de livraison (règle de `lancer-campagnes.py`) ; `--tout` n'est pas joué (les certifications sont en pause, D336).

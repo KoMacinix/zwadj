@@ -1,0 +1,4 @@
+D381 — état machine relevé autour des portes (une ligne chacun)
+AVANT: 19:37:24 | SECTEUR | RAM libre 6,887 Mo | chrome 0 | headless_shell 0 | node 0
+APRES typecheck+lint: 19:37:51 | SECTEUR | RAM libre 6,919 Mo | chrome 0 | headless_shell 0 | node 0
+FIN des portes et des campagnes: 20:02:51 | SECTEUR | RAM libre 6,569 Mo | chrome 0 | headless_shell 0 | node 0

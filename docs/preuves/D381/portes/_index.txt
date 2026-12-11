@@ -1,0 +1,14 @@
+D381 — les six portes, sur secteur, sur le code de HEAD au lancement (aucun commit de code ne suit : les suivants sont des pièces), arbre propre, 10/12/2026
+Règle : docs/preuves/D381/regle-portes.md (commitée avant). Chaque compte s'imprime avec ce qu'il a parcouru et son attendu (D290).
+porte                 code  durée   parcouru (attendu = tous verts, 0 échec)
+pnpm typecheck        0     16 s    tous les paquets
+pnpm lint             0     11 s    tous les paquets
+pnpm test             0     108 s   api-client 9 fichiers / 93 · api 113 / 2 065 · client 48 / 585 · pro 101 / 1 597 (0 échec)
+pnpm build            0     23 s    tous les paquets
+pnpm test:int         0     509 s   74 fichiers / 1 212 tests (0 échec)
+pnpm test:e2e (1)     0     404 s   150 passés + 1 ignoré (0 échec) — d265 : 3 tests verts (le test « source » est le neuf)
+pnpm test:e2e (2)     0     378 s   150 passés + 1 ignoré (0 échec) — idem
+Avant le lot (D380) : e2e 149 passés + 1 ignoré ; le +1 est la garde de source. test, build, typecheck, lint, test:int : mêmes comptes que D380 (api 113 / 2 065, pro 101 / 1 597, client 48 / 585, api-client 9 / 93, intégration 74 / 1 212).
+Aucune porte n'a rougi : pas de rejeu, pas de lecture de test rouge. Le lot ne touche aucun fichier que `pnpm test` joue.
+Campagnes touchées : campagnes-touchees.txt (r45, 4 sur 4). État machine : etat-machine-pendant.txt.
+Notes : (1) la porte `lint` couvre `e2e/` (typecheck de la spec modifiée : sans erreur) ; (2) l'interpréteur des campagnes est `python` — `python3` ne résout pas sur ce poste (raccourci du Store).
