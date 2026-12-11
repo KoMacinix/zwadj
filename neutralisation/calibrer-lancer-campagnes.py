@@ -107,6 +107,16 @@ def main():
         ("neutralisation/neutralize-d.py", camp(['TEST = "src/dir/d.test.tsx"'])),                        # genre : un test relatif à une application
         ("neutralisation/neutralize-e.py", camp(["# aucune chaîne qui désigne un fichier"])),             # genre : aucun fichier hors de lui-même
         ("neutralisation/neutralize-f.py", camp(['LEURRE = "apps/pro/src/b.ts"'])),                       # leurre : jamais touché par une plage
+        # D383 (rang 85) : le SECOND NIVEAU. g cite une MESURE (un test) ; h cite une CIBLE (un fichier qui n'est pas un test).
+        ("neutralisation/neutralize-g.py", camp(['TEST = "src/dir/g.test.tsx"'])),
+        ("neutralisation/neutralize-h.py", camp(['CIBLE = "apps/pro/src/lib/h-cible.ts"'])),
+        ("apps/pro/src/dir/g.test.tsx", 'const A = "lib/commun.ts";\nconst B = "nu.ts";\nconst C = "lib/g-dep.ts";\n'),   # une mesure : cite commun, un nom nu, g-dep
+        ("apps/pro/src/lib/h-cible.ts", 'const A = "lib/commun.ts";\nconst B = "lib/h-dep.ts";\n'),                       # PAS une mesure : cite commun, h-dep
+        ("apps/pro/src/lib/commun.ts", "export const commun = 0;\n"),
+        ("apps/pro/src/lib/h-dep.ts", "export const hDep = 0;\n"),
+        ("apps/pro/src/lib/g-dep.ts", 'const A = "lib/g-deep.ts";\n'),                                                  # cité par la mesure ; cite lui-même g-deep (3e niveau)
+        ("apps/pro/src/lib/g-deep.ts", "export const gDeep = 0;\n"),
+        ("apps/pro/src/nu.ts", "export const nu = 0;\n"),
         ("apps/api/src/a.ts", "export const a = 0;\n"),
         ("neutralisation/outil.py", "x = 0\n"),
         ("e2e/specs/c.e2e.ts", "export const c = 0;\n"),
@@ -122,6 +132,11 @@ def main():
     p6 = valider("script e", ("neutralisation/neutralize-e.py", camp(["# aucune chaîne qui désigne un fichier", "# modifié"])))
     p7 = valider("a puis retour", ("apps/api/src/a.ts", "export const a = 2;\n"))
     p8 = valider("a revenu", ("apps/api/src/a.ts", "export const a = 1;\n"))
+    q1 = valider("commun", ("apps/pro/src/lib/commun.ts", "export const commun = 1;\n"))
+    q2 = valider("h-dep", ("apps/pro/src/lib/h-dep.ts", "export const hDep = 1;\n"))
+    q3 = valider("g-deep", ("apps/pro/src/lib/g-deep.ts", "export const gDeep = 1;\n"))
+    q4 = valider("nu", ("apps/pro/src/nu.ts", "export const nu = 1;\n"))
+    q5 = valider("g-dep", ("apps/pro/src/lib/g-dep.ts", 'const A = "lib/g-deep.ts"; // modifié\n'))
 
     print("\nBras de la PLAGE (l'arbre est propre : sans l'option l'outil ne voit rien) :")
     bras("référence : sans option, arbre propre → 0 campagne (comportement d'avant, inchangé)", ["--liste"], [])
@@ -149,6 +164,18 @@ def main():
     bras("trois points `A...B` refusé → sortie 2", ["--plage", f"{p1}...{p2}", "--liste"], [], code=2, contient=["plage"])
     bras("sans `..` → sortie 2", ["--plage", p2, "--liste"], [], code=2, contient=["plage"])
     bras("borne vide `A..` → sortie 2", ["--plage", f"{p2}..", "--liste"], [], code=2, contient=["plage"])
+
+    print("\nBras du SECOND NIVEAU (D383 : ce que citent les MESURES d'une campagne, un niveau, chaînes avec « / ») :")
+    bras("un fichier cité par une MESURE désigne la campagne (le même fichier est cité par la cible de h : h non désignée) → g",
+         ["--plage", f"{p8}..{q1}", "--liste"], ["neutralize-g.py"], examines=1,
+         contient=["cité par apps/pro/src/dir/g.test.tsx"], absent=["neutralize-h.py  ("])
+    bras("un fichier cité SEULEMENT par un fichier qui n'est pas une mesure ne désigne pas la campagne (h) → 0",
+         ["--plage", f"{q1}..{q2}", "--liste"], [], examines=1)
+    bras("un seul niveau : ce que cite un fichier cité par une mesure ne désigne pas → 0", ["--plage", f"{q2}..{q3}", "--liste"], [], examines=1)
+    bras("un nom nu (sans « / ») cité par une mesure n'est pas rapproché (limite écrite : « migration.sql » désignerait tout) → 0",
+         ["--plage", f"{q3}..{q4}", "--liste"], [], examines=1)
+    bras("un AUTRE fichier cité par la même mesure (g-dep.ts) désigne aussi la campagne → g",
+         ["--plage", f"{q4}..{q5}", "--liste"], ["neutralize-g.py"], examines=1, contient=["cité par apps/pro/src/dir/g.test.tsx"])
 
     print("\nBras de l'ARBRE MODIFIÉ (le comportement sans option) :")
     ecrire("apps/pro/src/b.ts", "export const b = 9;\n")
