@@ -48,3 +48,9 @@ docs/preuves/D381/mesure-avant/matrice/matrice-empreintes.txt
 docs/preuves/D381/mesure-avant/conclusion.md
 ```
 Les pièces `matrice/` sont archivées comme preuve, jamais promues en instrument (D291).
+
+## F. Extension 2 (déclarée AVANT le commit des fichiers qu'elle couvre : l'audit de secrets « a » et son tri, sortis après l'extension 1). Chemins COMPLETS :
+```
+docs/preuves/D381/audit-secrets-d381a.txt
+docs/preuves/D381/tri-audit-d381a.txt
+```
