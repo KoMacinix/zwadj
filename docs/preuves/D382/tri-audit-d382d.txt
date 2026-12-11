@@ -1,0 +1,5 @@
+Tri de l'audit (d) de D382 (sortie scellee : audit-secrets-d382d.txt, execution du 11/12/2026 sur l'arbre apres les ecritures de cloture, le rapport final non commite). Alertes ABSENTES de la sortie scellee precedente (D382 c, 15 705 contextes ; celle-ci en lit 15 706) : 3 (2 mot-de-passe, 1 jeton), triees au contexte :
+(1) et (2) [mot-de-passe] docs/preuves/D382/tri-audit-d382c.txt : MA PROSE du tri de l'audit (c), qui RECITE deux titres de tests d'integration (ceux de `mustChangePassword: true`, deja tries a l'audit c) ; l'echo d'une alerte deja triee, aucune valeur.
+(3) [jeton] docs/preuves/D382/tri-audit-d382c.txt : MA PROSE du tri de l'audit (c), qui rappelle le MOTIF de recherche `token=` ; un motif, aucune valeur.
+Verdict : 0 valeur reelle. Le rapport final (docs/preuves/D382/rapport-final.md) et les ecritures d'autorite n'ajoutent aucune alerte. Aucun journal a valeurs reelles dans cette session pour le controle dedie « 0 valeur reelle » (docs/preuves/D299/outils/aucune-valeur-reelle.py) : il n'a rien a chercher, et on le dit.
+Calibration du tri : negatif « D298 contre elle-meme : 0 nouvelle », positif « D298 contre D297 : 2 nouvelles ».
