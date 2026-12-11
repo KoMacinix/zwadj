@@ -54,3 +54,8 @@ Les pièces `matrice/` sont archivées comme preuve, jamais promues en instrumen
 docs/preuves/D381/audit-secrets-d381a.txt
 docs/preuves/D381/tri-audit-d381a.txt
 ```
+
+## G. Extension 3 (déclarée AVANT la modification du fichier qu'elle couvre : la spec de garde, condition C de la section C, la mesure d'avant l'a commandée). Chemin COMPLET :
+```
+e2e/specs/d265-socket-perimee.e2e.ts
+```
