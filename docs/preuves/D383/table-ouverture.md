@@ -59,3 +59,9 @@ docs/preuves/D383/audit-secrets-d383b.txt
 docs/preuves/D383/tri-audit-d383b.txt
 ```
 Les deux fichiers de `docs/preuves/D383/outils/` sont des PIÈCES (D291), jamais des instruments promus : aucun n'exécute une campagne ni ne modifie l'arbre (la mutation joue des COPIES de l'outil).
+
+## G. Extension 3 (déclarée AVANT le commit du fichier qu'elle couvre : la calibration CORRIGÉE rejouée contre l'outil de `3a627e5`). Chemin COMPLET :
+```
+docs/preuves/D383/rouges/calibration-corrigee-contre-3a627e5.txt
+```
+Motif : la mutation M4 (les noms nus rapprochés au second niveau) a été trouvée MUETTE à la première passe des mutations : le bras « nom nu » de la calibration visait `nu.ts`, un nom que `resoudre` ne rapproche de toute façon jamais (il ne rapproche par suffixe que les chaînes qui contiennent un « / »). Seul un nom nu présent À LA RACINE (`package.json`) aurait été désigné. Défaut d'INSTRUMENT (D298) : le bras est corrigé (fixture `racine.json`), la calibration rejouée contre l'outil de `3a627e5` (les mêmes 2 bras rouges) et contre l'outil corrigé (24 sur 24), et les mutations rejouées en entier (6 sur 6). Le fichier de calibration (déjà dans la section B) est commité APRÈS cette extension, séparément.
