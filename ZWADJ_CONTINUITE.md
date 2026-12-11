@@ -15736,6 +15736,12 @@ Dans les DEUX fichiers : une aide `pageStabilisee()` attend le titre de la secti
 ### 10. Pièces
 `docs/preuves/D380/` : `table-ouverture.md`, `consigne.md`, `lecture-adverse/`, `releve/` (`fichiers.txt`, `lecture.md`), `regle-mesure.md`, `regle-portes.md`, `outils/` (`compter-act.py`, `mesure.ps1`, `mutation-synchronisation.py`, `temoin-lent.py`, `controle-fin-de-lot.sh`), `mesure-avant/`, `mesure-apres/`, `neutralisation/` (`mutation-frequence.txt`, `temoin-lent.txt`, `campagne-r32.txt`), `portes/`, `audit-secrets-d380[a-d].txt` et `tri-audit-d380[a-d].txt`, `controle-fin-de-lot.txt`.
 
+### 11. Annotation du 11/12/2026 (D382) — le texte de S-529 et de S-530, que le rapport de la session D380 avait seul porté
+⛔ **Ajout seul : rien de ce qui précède n'est réécrit.** Provenance : S-529 et S-530 ont été rapportées à Ko dans le chat le 10/12/2026, jamais écrites au dépôt ; versées par D382 (consigne du rang 84, 1 c, qui note aussi que le relecteur les avait ratifiées depuis ce rapport sans vérifier qu'elles étaient dans un fichier : défaut D276 du lot D380, faute du relecteur aussi). Le § 7 ci-dessus, qui s'arrêtait à S-528, reste ce qu'il était : ces deux décisions le complètent.
+- **S-529 (écart de forme)** — « l'extension 7 de la table est déclarée après le fichier qu'elle couvre (`mesure-apres/_index-C.txt`, entré dans `bafff90`). Je l'avais nommé par un chemin abrégé et le contrôle l'a trouvé. Les extensions 3 et 4 sont dans un seul commit, qui ne contient que la table. »
+- **S-530 (écart de forme)** — « l'arbitrage de Ko est entré après le code, comme le prévoyait la table. La lecture adverse, elle, précède tout fichier d'autorité. »
+⇒ Ratifiées par adoption au rang 83 (consigne, 1 b : « S-517 à S-530 »). L'entrée de `ZWADJ_BACKLOG.md` « LE TEXTE DE S-530 N'EST ÉCRIT NULLE PART DANS LE DÉPÔT » est close avec un renvoi ici.
+
 ## Session du 10/12/2026 — D379 · rang 81 CLOS SUR LE CODE, lot de CODE DE TEST : la spec `r62` qui rougit quand un PIN tiré au hasard s'écrit comme un nombre de la page
 
 ⛔ **Écrit à la clôture.** Consigne : `docs/preuves/D379/consigne.md` (verbatim). Pièces : `docs/preuves/D379/`. Arbitrage de Ko : bloc « ARBITRÉ PAR KO — LE RANG 81 (D379) » de l'ordre des rangs.
