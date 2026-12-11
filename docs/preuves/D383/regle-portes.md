@@ -1,0 +1,9 @@
+# D383 — règle des portes (écrite et commitée AVANT leur passe)
+
+- **Quand** : après la dernière modification de code, sur secteur (sinon aucune commande : R-9 de D340), poste tenu éveillé, arbre propre, répertoire `C:/…`. `chrome`, `headless_shell` et `node` à 0 avant ; ports e2e libres ; Docker Desktop et `zwadj-db` en marche. `python`.
+- **Ordre** : `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `pnpm test:int`, `pnpm test:e2e` (deux passes complètes de suite).
+- **Ce que le lot touche** : un script Python de `neutralisation/` et sa calibration ; aucun fichier sous `apps/` ni `packages/`. Aucune porte ne lit ces deux fichiers : les six portes sont une preuve de NON-RÉGRESSION, pas une mesure du lot ; la mesure du lot est la calibration, les cinq plages et la mutation (R-3). Écrit pour ne pas se lire comme tenu.
+- **Preuve du lot (R-3)** : (1) sur les cinq plages, 15 attendues sur 15 retrouvées, chaque campagne en plus listée avec son fichier commun ; (2) la calibration (au moins deux bras neufs) : sortie 0 ; jouée contre l'outil de `3a627e5` AVANT le code, les bras neufs rouges, les 19 autres verts ; (3) une COPIE de l'outil sans le niveau « mesure » : la calibration sort non nulle, lue.
+- **La porte `test`** : un rouge est lu AVANT tout rejeu ; un rouge d'un test HORS lot se rapporte, un seul rejeu décidé après lecture, déclaré.
+- **Campagnes** : la désignation du lot est faite PAR L'OUTIL CORRIGÉ sur la plage du lot (`--plage 3a627e5..HEAD --liste`), puis confrontée par la recherche du nom des deux fichiers du lot dans les scripts. Une campagne désignée est JOUÉE EN ENTIER ; sinon le zéro est écrit avec le nombre de scripts lus.
+- **Chaque compte s'imprime avec ce qu'il a parcouru et son attendu** (D290). Règle 1 d) : les S-n du rapport (à partir de S-559) et ceux de la section D383 sont deux listes égales, non vides.
