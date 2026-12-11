@@ -1,0 +1,5 @@
+D382 — état machine relevé autour de la mesure d'avant (relevés de session, une ligne chacun)
+AVANT/APRÈS : 11-12-2026 10:21:38 | SECTEUR (BatteryStatus 2) | RAM libre 5862 Mo | chrome 0 | headless_shell 0 | node 0
+Docker : le démon était ÉTEINT à l'ouverture (« failed to connect to the docker API ») ; Docker Desktop lancé par la session (docker 29.10.1 répond) ; `zwadj-db` n'est PAS encore en marche (docker ps vide) : la mesure d'avant n'en a pas besoin (aucune base, aucune campagne jouée) ; il sera démarré avant `test:int`.
+Interpréteur : `python` 3.15.2 ; `python3` = alias du Store, « Python was not found » (S-540) — aucune commande de ce lot n'emploie `python3`.
+Commande de la mesure : python docs/preuves/D382/outils/mesure-avant.py --sortie docs/preuves/D382/mesure-avant — sur HEAD 9b5a0aa (outil mesuré : celui de 117a692, extrait par git show), 0 fichier du dépôt modifié.

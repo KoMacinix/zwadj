@@ -1,0 +1,310 @@
+D382 — mesure d'avant — M2 : fichiers qu'une campagne cite et que `fichiers_lus` (117a692) ne voit pas
+définition « non vu » : chaîne citée à extension ('ts', 'tsx', 'css', 'json', 'sql', 'mjs', 'py'), contenant un « / », absente de `fichiers_lus`, rapprochée par suffixe de chemin d'un fichier suivi par git ; le script de la campagne elle-même est compté à part
+fichiers suivis lus : 10175 ; campagnes lues : 92
+
+neutralize-404.py                  chaînes   9 · vues   4 · non vues   1 (→   1 fichier(s) suivi(s))
+      src/app/[locale]/not-found.test.tsx  →  apps/client/src/app/[locale]/not-found.test.tsx
+neutralize-act-plafonds.py         chaînes   4 · vues   2 · non vues   1 (→   1 fichier(s) suivi(s))
+      src/dashboard/walkin-journey.test.tsx  →  apps/pro/src/dashboard/walkin-journey.test.tsx
+neutralize-adm1.py                 chaînes  28 · vues  12 · non vues  15 (→  15 fichier(s) suivi(s))
+      src/account/account-deletion.service.spec.ts  →  apps/api/src/account/account-deletion.service.spec.ts
+      src/admin-client.test.ts  →  packages/api-client/src/admin-client.test.ts
+      src/admin/first-admin.spec.ts  →  apps/api/src/admin/first-admin.spec.ts
+neutralize-adm2.py                 chaînes  39 · vues  20 · non vues  17 (→  17 fichier(s) suivi(s))
+      specs/r52-administration.e2e.ts  →  e2e/specs/r52-administration.e2e.ts
+      src/account/account-deletion.service.spec.ts  →  apps/api/src/account/account-deletion.service.spec.ts
+      src/admin/admin-shell.test.tsx  →  apps/pro/src/admin/admin-shell.test.tsx
+neutralize-argon2.py               chaînes   2 · vues   2 · non vues   0 (→   0 fichier(s) suivi(s))
+neutralize-available-on-api.py     chaînes  27 · vues   5 · non vues   3 (→   3 fichier(s) suivi(s))
+      src/common/filters/all-exceptions.filter.spec.ts  →  apps/api/src/common/filters/all-exceptions.filter.spec.ts
+      src/venues/availability-engine.spec.ts  →  apps/api/src/venues/availability-engine.spec.ts
+      src/venues/venues-public.service.spec.ts  →  apps/api/src/venues/venues-public.service.spec.ts
+neutralize-available-on.py         chaînes  20 · vues   5 · non vues   4 (→   4 fichier(s) suivi(s))
+      src/components/search/search-view.test.tsx  →  apps/client/src/components/search/search-view.test.tsx
+      src/lib/api.test.ts  →  apps/client/src/lib/api.test.ts
+      src/lib/search-query.test.ts  →  apps/client/src/lib/search-query.test.ts
+neutralize-b7.py                   chaînes   2 · vues   2 · non vues   0 (→   0 fichier(s) suivi(s))
+neutralize-booking-status.py       chaînes   3 · vues   2 · non vues   1 (→   1 fichier(s) suivi(s))
+      src/venues/quote-store.prisma.spec.ts  →  apps/api/src/venues/quote-store.prisma.spec.ts
+neutralize-budgets.py              chaînes   5 · vues   4 · non vues   0 (→   0 fichier(s) suivi(s))
+neutralize-ca1.py                  chaînes   9 · vues   5 · non vues   3 (→   3 fichier(s) suivi(s))
+      src/venues/venue-map.spec.ts  →  apps/api/src/venues/venue-map.spec.ts
+      src/venues/venues-public.service.spec.ts  →  apps/api/src/venues/venues-public.service.spec.ts
+      test/int/venue-map.int-spec.ts  →  apps/api/test/int/venue-map.int-spec.ts
+neutralize-ca2.py                  chaînes  14 · vues   7 · non vues   7 (→   7 fichier(s) suivi(s))
+      src/components/map/venue-map-loader.test.tsx  →  apps/client/src/components/map/venue-map-loader.test.tsx
+      src/components/map/venue-points-map.test.tsx  →  apps/client/src/components/map/venue-points-map.test.tsx
+      src/components/search/search-view.test.tsx  →  apps/client/src/components/search/search-view.test.tsx
+neutralize-ca3.py                  chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/app/[locale]/page.test.tsx  →  apps/client/src/app/[locale]/page.test.tsx
+      src/components/map/near-viewport-map.test.tsx  →  apps/client/src/components/map/near-viewport-map.test.tsx
+neutralize-ca4.py                  chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/components/venue/venue-detail-view.test.tsx  →  apps/client/src/components/venue/venue-detail-view.test.tsx
+      src/components/venue/venue-location-map.test.tsx  →  apps/client/src/components/venue/venue-location-map.test.tsx
+neutralize-ca5.py                  chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/venues/place-fields-map.test.tsx  →  apps/pro/src/venues/place-fields-map.test.tsx
+      src/venues/venue-pin-map.test.tsx  →  apps/pro/src/venues/venue-pin-map.test.tsx
+neutralize-ca6.py                  chaînes   8 · vues   7 · non vues   1 (→   1 fichier(s) suivi(s))
+      specs/ca6-carte.e2e.ts  →  e2e/specs/ca6-carte.e2e.ts
+neutralize-e3d1-s8.py              chaînes  11 · vues   3 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/test-setup-calibration.test.ts  →  apps/client/src/test-setup-calibration.test.ts
+      test/int/payment-intent-race.int-spec.ts  →  apps/api/test/int/payment-intent-race.int-spec.ts
+neutralize-fc1.py                  chaînes   3 · vues   1 · non vues   2 (→   2 fichier(s) suivi(s))
+      specs/b8-accessibility.e2e.ts  →  e2e/specs/b8-accessibility.e2e.ts
+      src/app/theme-contrast.test.ts  →  apps/client/src/app/theme-contrast.test.ts
+neutralize-fc10.py                 chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      specs/fc10-donnees-structurees.e2e.ts  →  e2e/specs/fc10-donnees-structurees.e2e.ts
+      src/lib/structured-data.test.ts  →  apps/client/src/lib/structured-data.test.ts
+neutralize-fc12.py                 chaînes   2 · vues   1 · non vues   1 (→   1 fichier(s) suivi(s))
+      src/components/venue/venue-detail-view.test.tsx  →  apps/client/src/components/venue/venue-detail-view.test.tsx
+neutralize-fc2.py                  chaînes   2 · vues   1 · non vues   1 (→   1 fichier(s) suivi(s))
+      specs/fc2-debordement-360.e2e.ts  →  e2e/specs/fc2-debordement-360.e2e.ts
+neutralize-fc3.py                  chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/components/venue/booking-request-panel-langue.test.tsx  →  apps/client/src/components/venue/booking-request-panel-langue.test.tsx
+      src/lib/nom-localise.test.ts  →  apps/client/src/lib/nom-localise.test.ts
+neutralize-fc4.py                  chaînes   5 · vues   3 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/components/venue/booking-request-panel-demande.test.tsx  →  apps/client/src/components/venue/booking-request-panel-demande.test.tsx
+      src/lib/booking-calendar.test.ts  →  apps/client/src/lib/booking-calendar.test.ts
+neutralize-fc5.py                  chaînes  14 · vues   8 · non vues   6 (→   6 fichier(s) suivi(s))
+      src/lib/adresses-guard.test.ts  →  apps/client/src/lib/adresses-guard.test.ts
+      src/lib/calendar.spec.ts  →  apps/client/src/lib/calendar.spec.ts
+      src/lib/routes.test.ts  →  apps/client/src/lib/routes.test.ts
+neutralize-fc6.py                  chaînes  15 · vues  10 · non vues   5 (→   5 fichier(s) suivi(s))
+      src/components/venue/booking-request-panel-montants.test.tsx  →  apps/client/src/components/venue/booking-request-panel-montants.test.tsx
+      src/lib/intl-locale-guard.test.ts  →  apps/client/src/lib/intl-locale-guard.test.ts
+      src/lib/intl-locale.test.ts  →  apps/client/src/lib/intl-locale.test.ts
+neutralize-fc7.py                  chaînes   2 · vues   1 · non vues   1 (→   1 fichier(s) suivi(s))
+      src/lib/search-query.test.ts  →  apps/client/src/lib/search-query.test.ts
+neutralize-fc8.py                  chaînes  11 · vues   6 · non vues   5 (→   5 fichier(s) suivi(s))
+      specs/fc8-mode-guide.e2e.ts  →  e2e/specs/fc8-mode-guide.e2e.ts
+      src/app/[locale]/page.test.tsx  →  apps/client/src/app/[locale]/page.test.tsx
+      src/components/filter-wizard.test.tsx  →  apps/client/src/components/filter-wizard.test.tsx
+neutralize-fc9.py                  chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/components/auth/google-signin.test.tsx  →  apps/client/src/components/auth/google-signin.test.tsx
+      src/components/venue/venue-detail-view.test.tsx  →  apps/client/src/components/venue/venue-detail-view.test.tsx
+neutralize-fp1.py                  chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/dashboard/walkin-journey.test.tsx  →  apps/pro/src/dashboard/walkin-journey.test.tsx
+      src/dashboard/walkin-services.test.ts  →  apps/pro/src/dashboard/walkin-services.test.ts
+neutralize-fp2.py                  chaînes   2 · vues   1 · non vues   1 (→   1 fichier(s) suivi(s))
+      src/dashboard/walkin-journey.test.tsx  →  apps/pro/src/dashboard/walkin-journey.test.tsx
+neutralize-fp3.py                  chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/dashboard/walkin-journey.test.tsx  →  apps/pro/src/dashboard/walkin-journey.test.tsx
+      src/dashboard/walkin-revision.test.ts  →  apps/pro/src/dashboard/walkin-revision.test.ts
+neutralize-horizon.py              chaînes   7 · vues   3 · non vues   3 (→   3 fichier(s) suivi(s))
+      src/components/search/search-view.test.tsx  →  apps/client/src/components/search/search-view.test.tsx
+      src/lib/api.test.ts  →  apps/client/src/lib/api.test.ts
+      src/venues/venues-public.service.spec.ts  →  apps/api/src/venues/venues-public.service.spec.ts
+neutralize-horloge.py              chaînes   1 · vues   1 · non vues   0 (→   0 fichier(s) suivi(s))
+neutralize-journey.py              chaînes   9 · vues   3 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/components/filter-wizard.test.tsx  →  apps/client/src/components/filter-wizard.test.tsx
+      src/dashboard/walkin-journey.test.tsx  →  apps/pro/src/dashboard/walkin-journey.test.tsx
+neutralize-maxprice.py             chaînes   7 · vues   3 · non vues   3 (→   3 fichier(s) suivi(s))
+      src/app/[locale]/page.test.tsx  →  apps/client/src/app/[locale]/page.test.tsx
+      src/components/filter-wizard.test.tsx  →  apps/client/src/components/filter-wizard.test.tsx
+      src/lib/search-query.test.ts  →  apps/client/src/lib/search-query.test.ts
+neutralize-pub1.py                 chaînes  10 · vues   8 · non vues   1 (→   1 fichier(s) suivi(s))
+      specs/r50-salle-publiee.e2e.ts  →  e2e/specs/r50-salle-publiee.e2e.ts
+neutralize-r25.py                  chaînes  13 · vues   4 · non vues   7 (→   7 fichier(s) suivi(s))
+      specs/r25-demande-reservation.e2e.ts  →  e2e/specs/r25-demande-reservation.e2e.ts
+      specs/r25-lien-connexion.e2e.ts  →  e2e/specs/r25-lien-connexion.e2e.ts
+      specs/r25-suppression-compte.e2e.ts  →  e2e/specs/r25-suppression-compte.e2e.ts
+neutralize-r26.py                  chaînes   4 · vues   2 · non vues   1 (→   1 fichier(s) suivi(s))
+      specs/r26-parcours-reservation.e2e.ts  →  e2e/specs/r26-parcours-reservation.e2e.ts
+neutralize-r29.py                  chaînes  13 · vues   7 · non vues   5 (→   5 fichier(s) suivi(s))
+      src/common/e2e-api-sans-surveillance.spec.ts  →  apps/api/src/common/e2e-api-sans-surveillance.spec.ts
+      src/components/venue/booking-request-panel.test.tsx  →  apps/client/src/components/venue/booking-request-panel.test.tsx
+      src/lib/booking-calendar.test.ts  →  apps/client/src/lib/booking-calendar.test.ts
+neutralize-r30.py                  chaînes   7 · vues   4 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/components/venue/booking-date-picker.test.tsx  →  apps/client/src/components/venue/booking-date-picker.test.tsx
+      src/venues/calendar-link.test.tsx  →  apps/pro/src/venues/calendar-link.test.tsx
+neutralize-r32.py                  chaînes  30 · vues  14 · non vues  15 (→  15 fichier(s) suivi(s))
+      src/account/account-settings-page.test.tsx  →  apps/pro/src/account/account-settings-page.test.tsx
+      src/common/contact.spec.ts  →  apps/api/src/common/contact.spec.ts
+      src/common/phone.spec.ts  →  apps/api/src/common/phone.spec.ts
+neutralize-r33.py                  chaînes  37 · vues  11 · non vues  15 (→  15 fichier(s) suivi(s))
+      src/auth-client.test.ts  →  packages/api-client/src/auth-client.test.ts
+      src/common/i18n-parity.spec.ts  →  apps/api/src/common/i18n-parity.spec.ts
+      src/dashboard/remittance.test.ts  →  apps/pro/src/dashboard/remittance.test.ts
+neutralize-r37.py                  chaînes   8 · vues   4 · non vues   3 (→   3 fichier(s) suivi(s))
+      src/shell/pro-venues-context.test.tsx  →  apps/pro/src/shell/pro-venues-context.test.tsx
+      src/venues/create-venue-page.test.tsx  →  apps/pro/src/venues/create-venue-page.test.tsx
+      src/venues/ma-salle-relecture.test.tsx  →  apps/pro/src/venues/ma-salle-relecture.test.tsx
+neutralize-r38.py                  chaînes  18 · vues  10 · non vues   7 (→   7 fichier(s) suivi(s))
+      src/App.test.tsx  →  apps/pro/src/App.test.tsx
+      src/dashboard/walkin-journey.test.tsx  →  apps/pro/src/dashboard/walkin-journey.test.tsx
+      src/documents/quote-document.service.spec.ts  →  apps/api/src/documents/quote-document.service.spec.ts
+neutralize-r39.py                  chaînes  27 · vues  12 · non vues  11 (→  11 fichier(s) suivi(s))
+      src/common/quote-reference.spec.ts  →  apps/api/src/common/quote-reference.spec.ts
+      src/dashboard/remittance.test.ts  →  apps/pro/src/dashboard/remittance.test.ts
+      src/dashboard/walkin-journey.test.tsx  →  apps/pro/src/dashboard/walkin-journey.test.tsx
+neutralize-r4.py                   chaînes   5 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      test/int/migration-non-empty.int-spec.ts  →  apps/api/test/int/migration-non-empty.int-spec.ts
+      test/int/quotes.int-spec.ts  →  apps/api/test/int/quotes.int-spec.ts
+neutralize-r41.py                  chaînes  32 · vues  15 · non vues  15 (→  15 fichier(s) suivi(s))
+      src/clients-client.test.ts  →  packages/api-client/src/clients-client.test.ts
+      src/clients/pro-client-policy.spec.ts  →  apps/api/src/clients/pro-client-policy.spec.ts
+      src/clients/pro-clients.service.spec.ts  →  apps/api/src/clients/pro-clients.service.spec.ts
+neutralize-r42.py                  chaînes  24 · vues  11 · non vues  11 (→  11 fichier(s) suivi(s))
+      src/common/contact.spec.ts  →  apps/api/src/common/contact.spec.ts
+      src/components/venue/booking-request-panel.test.tsx  →  apps/client/src/components/venue/booking-request-panel.test.tsx
+      src/dashboard/walkin-contact.test.ts  →  apps/pro/src/dashboard/walkin-contact.test.ts
+neutralize-r43.py                  chaînes  29 · vues  12 · non vues  15 (→  15 fichier(s) suivi(s))
+      src/common/quote-draft.spec.ts  →  apps/api/src/common/quote-draft.spec.ts
+      src/common/quote-reference.spec.ts  →  apps/api/src/common/quote-reference.spec.ts
+      src/dashboard/walkin-contact.test.ts  →  apps/pro/src/dashboard/walkin-contact.test.ts
+neutralize-r44.py                  chaînes  35 · vues  14 · non vues  19 (→  19 fichier(s) suivi(s))
+      src/common/staff-account-name.spec.ts  →  apps/api/src/common/staff-account-name.spec.ts
+      src/common/staff-contract.spec.ts  →  apps/api/src/common/staff-contract.spec.ts
+      src/staff-client.test.ts  →  packages/api-client/src/staff-client.test.ts
+neutralize-r45.py                  chaînes   3 · vues   1 · non vues   1 (→   1 fichier(s) suivi(s))
+      specs/d265-socket-perimee.e2e.ts  →  e2e/specs/d265-socket-perimee.e2e.ts
+neutralize-r47.py                  chaînes   5 · vues   3 · non vues   1 (→   1 fichier(s) suivi(s))
+      src/dashboard/walkin-draft.test.tsx  →  apps/pro/src/dashboard/walkin-draft.test.tsx
+neutralize-r48.py                  chaînes   4 · vues   1 · non vues   2 (→   2 fichier(s) suivi(s))
+      specs/r48-assistant-choix.e2e.ts  →  e2e/specs/r48-assistant-choix.e2e.ts
+      src/components/search/search-view.test.tsx  →  apps/client/src/components/search/search-view.test.tsx
+neutralize-r49.py                  chaînes   8 · vues   6 · non vues   1 (→   1 fichier(s) suivi(s))
+      specs/r49-nouvelle-reservation.e2e.ts  →  e2e/specs/r49-nouvelle-reservation.e2e.ts
+neutralize-r54.py                  chaînes   5 · vues   3 · non vues   1 (→   1 fichier(s) suivi(s))
+      src/venues/venue-list.test.tsx  →  apps/pro/src/venues/venue-list.test.tsx
+neutralize-r55.py                  chaînes   7 · vues   2 · non vues   3 (→   3 fichier(s) suivi(s))
+      specs/r48-assistant-choix.e2e.ts  →  e2e/specs/r48-assistant-choix.e2e.ts
+      src/lib/api.test.ts  →  apps/client/src/lib/api.test.ts
+      test/int/venue-map.int-spec.ts  →  apps/api/test/int/venue-map.int-spec.ts
+neutralize-r56.py                  chaînes  38 · vues  17 · non vues  19 (→  19 fichier(s) suivi(s))
+      src/common/staff-capabilities.spec.ts  →  apps/api/src/common/staff-capabilities.spec.ts
+      src/common/staff-contract.spec.ts  →  apps/api/src/common/staff-contract.spec.ts
+      src/staff-client.test.ts  →  packages/api-client/src/staff-client.test.ts
+neutralize-r57.py                  chaînes  20 · vues   9 · non vues   9 (→   9 fichier(s) suivi(s))
+      src/clients/client-record-audit.spec.ts  →  apps/api/src/clients/client-record-audit.spec.ts
+      src/clients/client-record-writes.spec.ts  →  apps/api/src/clients/client-record-writes.spec.ts
+      src/clients/pro-clients.service.spec.ts  →  apps/api/src/clients/pro-clients.service.spec.ts
+neutralize-r58.py                  chaînes  36 · vues  14 · non vues  20 (→  20 fichier(s) suivi(s))
+      src/common/i18n-parity.spec.ts  →  apps/api/src/common/i18n-parity.spec.ts
+      src/common/staff-contract.spec.ts  →  apps/api/src/common/staff-contract.spec.ts
+      src/config/env.spec.ts  →  apps/api/src/config/env.spec.ts
+neutralize-r59.py                  chaînes  15 · vues   5 · non vues   8 (→   8 fichier(s) suivi(s))
+      src/staff/staff-pin-hasher.spec.ts  →  apps/api/src/staff/staff-pin-hasher.spec.ts
+      src/staff/staff-pin-rotation.spec.ts  →  apps/api/src/staff/staff-pin-rotation.spec.ts
+      src/staff/staff-session.service.spec.ts  →  apps/api/src/staff/staff-session.service.spec.ts
+neutralize-r61.py                  chaînes  45 · vues  19 · non vues  16 (→  16 fichier(s) suivi(s))
+      specs/r61-portillon-personnel.e2e.ts  →  e2e/specs/r61-portillon-personnel.e2e.ts
+      src/dashboard/walkin-draft.test.tsx  →  apps/pro/src/dashboard/walkin-draft.test.tsx
+      src/staff/staff-catalog.test.ts  →  apps/pro/src/staff/staff-catalog.test.ts
+neutralize-r62.py                  chaînes  27 · vues   8 · non vues   9 (→   9 fichier(s) suivi(s))
+      specs/r62-pin-verrouillage.e2e.ts  →  e2e/specs/r62-pin-verrouillage.e2e.ts
+      src/staff/staff-catalog.test.ts  →  apps/pro/src/staff/staff-catalog.test.ts
+      src/staff/staff-entry-screen.test.tsx  →  apps/pro/src/staff/staff-entry-screen.test.tsx
+neutralize-r63.py                  chaînes  20 · vues   5 · non vues   5 (→   5 fichier(s) suivi(s))
+      specs/r63-activation-equipe.e2e.ts  →  e2e/specs/r63-activation-equipe.e2e.ts
+      src/staff/staff-catalog.test.ts  →  apps/pro/src/staff/staff-catalog.test.ts
+      src/staff/staff-layer-context.test.tsx  →  apps/pro/src/staff/staff-layer-context.test.tsx
+neutralize-r64.py                  chaînes  40 · vues  23 · non vues   8 (→   8 fichier(s) suivi(s))
+      specs/r64-employe-capacites.e2e.ts  →  e2e/specs/r64-employe-capacites.e2e.ts
+      src/staff/staff-access-source-guard.test.ts  →  apps/pro/src/staff/staff-access-source-guard.test.ts
+      src/staff/staff-access.test.ts  →  apps/pro/src/staff/staff-access.test.ts
+neutralize-r65.py                  chaînes  26 · vues  10 · non vues   5 (→   5 fichier(s) suivi(s))
+      specs/r65-blocage-calendrier.e2e.ts  →  e2e/specs/r65-blocage-calendrier.e2e.ts
+      src/venues/a3-unexpected-responses.test.tsx  →  apps/pro/src/venues/a3-unexpected-responses.test.tsx
+      src/venues/block-day.spec.ts  →  apps/pro/src/venues/block-day.spec.ts
+neutralize-r66.py                  chaînes  18 · vues   5 · non vues   3 (→   3 fichier(s) suivi(s))
+      specs/r66-marques-calendrier.e2e.ts  →  e2e/specs/r66-marques-calendrier.e2e.ts
+      src/venues/calendar-marks.test.tsx  →  apps/pro/src/venues/calendar-marks.test.tsx
+      src/venues/calendar-style.test.ts  →  apps/pro/src/venues/calendar-style.test.ts
+neutralize-r67.py                  chaînes  21 · vues   6 · non vues   5 (→   5 fichier(s) suivi(s))
+      specs/r67-regle-du-jour.e2e.ts  →  e2e/specs/r67-regle-du-jour.e2e.ts
+      src/venues/availability-day-rule.spec.ts  →  apps/api/src/venues/availability-day-rule.spec.ts
+      src/venues/block-day.spec.ts  →  apps/pro/src/venues/block-day.spec.ts
+neutralize-r68.py                  chaînes  16 · vues   3 · non vues   3 (→   3 fichier(s) suivi(s))
+      specs/r68-accepter-heure-ecran.e2e.ts  →  e2e/specs/r68-accepter-heure-ecran.e2e.ts
+      src/venues/booking-judged-window.spec.ts  →  apps/api/src/venues/booking-judged-window.spec.ts
+      test/int/accept-judged-window.int-spec.ts  →  apps/api/test/int/accept-judged-window.int-spec.ts
+neutralize-r69.py                  chaînes  16 · vues   3 · non vues   3 (→   3 fichier(s) suivi(s))
+      specs/r69-refus-visible.e2e.ts  →  e2e/specs/r69-refus-visible.e2e.ts
+      src/venues/booking-requests-refusal.test.tsx  →  apps/pro/src/venues/booking-requests-refusal.test.tsx
+      src/venues/request-scope.test.tsx  →  apps/pro/src/venues/request-scope.test.tsx
+neutralize-r70.py                  chaînes  23 · vues   7 · non vues   6 (→   6 fichier(s) suivi(s))
+      specs/r70-gestion-membres.e2e.ts  →  e2e/specs/r70-gestion-membres.e2e.ts
+      src/staff/staff-access-source-guard.test.ts  →  apps/pro/src/staff/staff-access-source-guard.test.ts
+      src/staff/staff-members-section.test.tsx  →  apps/pro/src/staff/staff-members-section.test.tsx
+neutralize-r71.py                  chaînes  35 · vues  12 · non vues  12 (→  12 fichier(s) suivi(s))
+      specs/r71-fin-de-session.e2e.ts  →  e2e/specs/r71-fin-de-session.e2e.ts
+      src/auth/account-logout.spec.ts  →  apps/api/src/auth/account-logout.spec.ts
+      src/staff/staff-account-logout.spec.ts  →  apps/api/src/staff/staff-account-logout.spec.ts
+neutralize-r72.py                  chaînes  23 · vues   7 · non vues   5 (→   5 fichier(s) suivi(s))
+      specs/r72-admin-retrograde.e2e.ts  →  e2e/specs/r72-admin-retrograde.e2e.ts
+      src/auth/admin-access.spec.ts  →  apps/api/src/auth/admin-access.spec.ts
+      src/auth/admin-routes-source-guard.spec.ts  →  apps/api/src/auth/admin-routes-source-guard.spec.ts
+neutralize-r74.py                  chaînes  44 · vues  16 · non vues  13 (→  13 fichier(s) suivi(s))
+      src/account/account-deletion.service.spec.ts  →  apps/api/src/account/account-deletion.service.spec.ts
+      src/admin/first-admin.spec.ts  →  apps/api/src/admin/first-admin.spec.ts
+      src/config/env.spec.ts  →  apps/api/src/config/env.spec.ts
+neutralize-r75.py                  chaînes   2 · vues   0 · non vues   1 (→   1 fichier(s) suivi(s))  ⛔ AUCUN fichier vu
+      neutralisation/audit-secrets.py  →  neutralisation/audit-secrets.py
+neutralize-r76.py                  chaînes  63 · vues  37 · non vues   8 (→   8 fichier(s) suivi(s))
+      src/auth-client.test.ts  →  packages/api-client/src/auth-client.test.ts
+      src/auth/admin-access-mfa.spec.ts  →  apps/api/src/auth/admin-access-mfa.spec.ts
+      src/auth/auth-context-mfa.test.tsx  →  apps/pro/src/auth/auth-context-mfa.test.tsx
+neutralize-r77.py                  chaînes  35 · vues  18 · non vues   4 (→   4 fichier(s) suivi(s))
+      src/auth-client.test.ts  →  packages/api-client/src/auth-client.test.ts
+      src/mfa/mfa-enroll.spec.ts  →  apps/api/src/mfa/mfa-enroll.spec.ts
+      src/mfa/mfa-source-guard.spec.ts  →  apps/api/src/mfa/mfa-source-guard.spec.ts
+neutralize-r78.py                  chaînes  68 · vues  37 · non vues  13 (→  13 fichier(s) suivi(s))
+      neutralisation/neutralize-r78.py  →  neutralisation/neutralize-r78.py
+      specs/r78-mfa-admin.e2e.ts  →  e2e/specs/r78-mfa-admin.e2e.ts
+      src/admin/admin-texts.test.ts  →  apps/pro/src/admin/admin-texts.test.ts
+neutralize-r79.py                  chaînes  63 · vues  35 · non vues  11 (→  11 fichier(s) suivi(s))
+      neutralisation/neutralize-r79.py  →  neutralisation/neutralize-r79.py
+      specs/r79-mfa-approbation.e2e.ts  →  e2e/specs/r79-mfa-approbation.e2e.ts
+      src/account/account-deletion.service.spec.ts  →  apps/api/src/account/account-deletion.service.spec.ts
+neutralize-rang23.py               chaînes   6 · vues   3 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/venues/booking-transitions.spec.ts  →  apps/api/src/venues/booking-transitions.spec.ts
+      test/int/bookings.int-spec.ts  →  apps/api/test/int/bookings.int-spec.ts
+neutralize-s10a.py                 chaînes   6 · vues   4 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/venues/venue-store.prisma.spec.ts  →  apps/api/src/venues/venue-store.prisma.spec.ts
+      src/venues/venues.service.spec.ts  →  apps/api/src/venues/venues.service.spec.ts
+neutralize-s10b.py                 chaînes   6 · vues   4 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/venues/quote-store.prisma.spec.ts  →  apps/api/src/venues/quote-store.prisma.spec.ts
+      src/venues/quotes.service.spec.ts  →  apps/api/src/venues/quotes.service.spec.ts
+neutralize-s11a.py                 chaînes   9 · vues   4 · non vues   4 (→   4 fichier(s) suivi(s))
+      src/venues/availability-time.ts  →  apps/api/src/venues/availability-time.ts
+      src/venues/booking-admission.spec.ts  →  apps/api/src/venues/booking-admission.spec.ts
+      src/venues/booking-admission.ts  →  apps/api/src/venues/booking-admission.ts
+neutralize-s11b.py                 chaînes  12 · vues   4 · non vues   5 (→   5 fichier(s) suivi(s))
+      src/venues/booking-charge.spec.ts  →  apps/api/src/venues/booking-charge.spec.ts
+      src/venues/booking-deadline.spec.ts  →  apps/api/src/venues/booking-deadline.spec.ts
+      test/int/bookings.int-spec.ts  →  apps/api/test/int/bookings.int-spec.ts
+neutralize-s9.py                   chaînes   6 · vues   4 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/venue-families.test.ts  →  packages/api-client/src/venue-families.test.ts
+      src/venues/venue-client-narrowing.test.ts  →  apps/pro/src/venues/venue-client-narrowing.test.ts
+neutralize-solid-s1.py             chaînes   7 · vues   1 · non vues   4 (→   4 fichier(s) suivi(s))
+      src/venues/request-scope.test.tsx  →  apps/pro/src/venues/request-scope.test.tsx
+      src/venues/venues-public.service.spec.ts  →  apps/api/src/venues/venues-public.service.spec.ts
+      test/int/availability.int-spec.ts  →  apps/api/test/int/availability.int-spec.ts
+neutralize-solid-s2.py             chaînes   7 · vues   1 · non vues   4 (→   4 fichier(s) suivi(s))
+      src/common/notifications/notification-dispatch.spec.ts  →  apps/api/src/common/notifications/notification-dispatch.spec.ts
+      src/venues/visit-notifications.service.spec.ts  →  apps/api/src/venues/visit-notifications.service.spec.ts
+      test/int/bookings.int-spec.ts  →  apps/api/test/int/bookings.int-spec.ts
+neutralize-solid-s3.py             chaînes   7 · vues   2 · non vues   4 (→   4 fichier(s) suivi(s))
+      src/venues/booking-transitions.spec.ts  →  apps/api/src/venues/booking-transitions.spec.ts
+      src/venues/quote-transitions.spec.ts  →  apps/api/src/venues/quote-transitions.spec.ts
+      test/int/bookings.int-spec.ts  →  apps/api/test/int/bookings.int-spec.ts
+neutralize-solid-s4.py             chaînes   5 · vues   2 · non vues   3 (→   3 fichier(s) suivi(s))
+      src/venues/deposit.spec.ts  →  apps/api/src/venues/deposit.spec.ts
+      src/venues/pricing-engine.spec.ts  →  apps/api/src/venues/pricing-engine.spec.ts
+      src/venues/service-pricing.spec.ts  →  apps/api/src/venues/service-pricing.spec.ts
+neutralize-solid-s5a.py            chaînes   4 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/payments/payment-store.prisma.spec.ts  →  apps/api/src/payments/payment-store.prisma.spec.ts
+      src/payments/payments.service.spec.ts  →  apps/api/src/payments/payments.service.spec.ts
+neutralize-solid-s5b.py            chaînes   3 · vues   1 · non vues   1 (→   1 fichier(s) suivi(s))
+      test/int/bookings.int-spec.ts  →  apps/api/test/int/bookings.int-spec.ts
+neutralize-solid-s6.py             chaînes   6 · vues   2 · non vues   3 (→   3 fichier(s) suivi(s))
+      src/venues/domain-events.spec.ts  →  apps/api/src/venues/domain-events.spec.ts
+      test/int/bookings.int-spec.ts  →  apps/api/test/int/bookings.int-spec.ts
+      test/int/visit-bookings.int-spec.ts  →  apps/api/test/int/visit-bookings.int-spec.ts
+neutralize-solid-s7.py             chaînes   6 · vues   2 · non vues   2 (→   2 fichier(s) suivi(s))
+      src/test-setup-calibration.test.ts  →  apps/client/src/test-setup-calibration.test.ts
+      src/venues/venue-form.test.tsx  →  apps/pro/src/venues/venue-form.test.tsx
+
+TOTAL : 1401 chaînes citées examinées dans 92 campagnes ; 467 chaînes non vues ; 88 campagne(s) sur 92 citent au moins une chaîne non vue ; campagnes dont l'ancien `fichiers_lus` ne voit AUCUN fichier : neutralize-r75.py (1)
+sans objet de comparaison : le script de la campagne elle-même n'est vu d'aucune (compté : 0 sur 92 par construction).

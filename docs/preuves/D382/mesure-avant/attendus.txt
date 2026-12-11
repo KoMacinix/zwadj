@@ -1,0 +1,63 @@
+D382 — mesure d'avant — plages, attendus, ce que l'ancien outil rend
+outil mesuré : `neutralisation/lancer-campagnes.py` de 117a692 (empreinte sha256 de la source : 23e299c6cd65c1a6dcd84ad88cb68c36f8c187ac7a196fe0f60c709195819ba6)
+campagnes lues : 92 (attendu : le nombre de fichiers `neutralisation/neutralize-*.py`, soit 92)
+
+== Rang 79 — plage `ae25ba0..ae8db98` (20 commits du lot ; parent = dernier du lot précédent : vérifié)
+   fichiers modifiés par la plage (git diff --name-only --no-renames) : 90 ; dont hors docs/ et hors .md d'autorité : 32
+   pièce de l'attendu : docs/preuves/D377/neutralisation/touchees.txt
+   ATTENDU (désigné à la main par la session) : adm1, adm2, r58, r74, r76, r77, r78, r79, pub1, r33, r72 (11)
+   L'OUTIL D'AUJOURD'HUI, tel quel (arbre propre : `git diff --name-only HEAD`) : 0 fichier modifié → 0 campagne désignée
+   Sa fonction `fichiers_lus` APPLIQUÉE aux fichiers de la plage : 8 campagne(s) : adm1, adm2, r58, r74, r76, r77, r78, r79
+   attendues NON retrouvées par l'ancien `fichiers_lus` : pub1, r33, r72 (3 sur 11)
+   désignées EN PLUS (hors attendu) : aucune
+
+     · adm1 : 2 fichier(s) en commun : apps/api/src/account/account-deletion.service.ts, packages/api-client/src/admin-client.ts
+     · adm2 : 4 fichier(s) en commun : apps/api/src/account/account-deletion.service.ts, apps/pro/src/admin/admin-texts.ts, apps/pro/src/admin/approve-deletion-dialog.tsx, apps/pro/src/admin/deletion-requests-page.tsx
+     · r58 : 1 fichier(s) en commun : apps/api/src/config/env.ts
+     · r74 : 2 fichier(s) en commun : apps/api/src/account/account-deletion.service.ts, apps/api/src/config/env.ts
+     · r76 : 7 fichier(s) en commun : apps/api/src/auth/admin-mfa-login.service.ts, apps/api/src/auth/auth.module.ts, apps/api/src/auth/auth.service.ts, apps/api/src/config/env.ts …
+     · r77 : 4 fichier(s) en commun : apps/api/src/auth/admin-mfa-login.service.ts, apps/api/src/auth/auth.module.ts, apps/api/src/auth/auth.service.ts, packages/api-client/src/auth-client.test.ts
+     · r78 : 7 fichier(s) en commun : apps/api/src/config/env.spec.ts, apps/api/src/config/env.ts, apps/pro/src/admin/admin-texts.test.ts, apps/pro/src/admin/admin-texts.ts …
+     · r79 : 29 fichier(s) en commun : apps/api/src/account/account-admin.controller.ts, apps/api/src/account/account-deletion.service.spec.ts, apps/api/src/account/account-deletion.service.ts, apps/api/src/auth/admin-mfa-login.service.ts …
+
+== Rang 80 — plage `ae8db98..7bab89d` (18 commits du lot ; parent = dernier du lot précédent : vérifié)
+   fichiers modifiés par la plage (git diff --name-only --no-renames) : 134 ; dont hors docs/ et hors .md d'autorité : 1
+   pièce de l'attendu : docs/preuves/D378/neutralisation/campagnes/r32.txt
+   ATTENDU (désigné à la main par la session) : fc6, r32 (2)
+   L'OUTIL D'AUJOURD'HUI, tel quel (arbre propre : `git diff --name-only HEAD`) : 0 fichier modifié → 0 campagne désignée
+   Sa fonction `fichiers_lus` APPLIQUÉE aux fichiers de la plage : 0 campagne(s) : aucune
+   attendues NON retrouvées par l'ancien `fichiers_lus` : fc6, r32 (2 sur 2)
+   désignées EN PLUS (hors attendu) : aucune
+
+
+== Rang 81 — plage `7bab89d..257e5f0` (20 commits du lot ; parent = dernier du lot précédent : vérifié)
+   fichiers modifiés par la plage (git diff --name-only --no-renames) : 53 ; dont hors docs/ et hors .md d'autorité : 2
+   pièce de l'attendu : docs/preuves/D379/neutralisation/campagne-r62.txt
+   ATTENDU (désigné à la main par la session) : r62 (1)
+   L'OUTIL D'AUJOURD'HUI, tel quel (arbre propre : `git diff --name-only HEAD`) : 0 fichier modifié → 0 campagne désignée
+   Sa fonction `fichiers_lus` APPLIQUÉE aux fichiers de la plage : 0 campagne(s) : aucune
+   attendues NON retrouvées par l'ancien `fichiers_lus` : r62 (1 sur 1)
+   désignées EN PLUS (hors attendu) : aucune
+
+
+== Rang 82 — plage `257e5f0..0f011bf` (22 commits du lot ; parent = dernier du lot précédent : vérifié)
+   fichiers modifiés par la plage (git diff --name-only --no-renames) : 49 ; dont hors docs/ et hors .md d'autorité : 2
+   pièce de l'attendu : docs/preuves/D380/neutralisation/campagne-r32.txt
+   ATTENDU (désigné à la main par la session) : r32 (1)
+   L'OUTIL D'AUJOURD'HUI, tel quel (arbre propre : `git diff --name-only HEAD`) : 0 fichier modifié → 0 campagne désignée
+   Sa fonction `fichiers_lus` APPLIQUÉE aux fichiers de la plage : 0 campagne(s) : aucune
+   attendues NON retrouvées par l'ancien `fichiers_lus` : r32 (1 sur 1)
+   désignées EN PLUS (hors attendu) : aucune
+
+
+== Rang 83 — plage `0f011bf..117a692` (26 commits du lot ; parent = dernier du lot précédent : vérifié)
+   fichiers modifiés par la plage (git diff --name-only --no-renames) : 53 ; dont hors docs/ et hors .md d'autorité : 2
+   pièce de l'attendu : docs/preuves/D381/portes/campagnes-touchees.txt
+   ATTENDU (désigné à la main par la session) : r45 (1)
+   L'OUTIL D'AUJOURD'HUI, tel quel (arbre propre : `git diff --name-only HEAD`) : 0 fichier modifié → 0 campagne désignée
+   Sa fonction `fichiers_lus` APPLIQUÉE aux fichiers de la plage : 0 campagne(s) : aucune
+   attendues NON retrouvées par l'ancien `fichiers_lus` : r45 (1 sur 1)
+   désignées EN PLUS (hors attendu) : aucune
+
+
+TOTAL des attendues non retrouvées par l'ancien `fichiers_lus` sur les 5 plages : 8 (attendu par la règle de mesure : à lire, pas à prédire)
