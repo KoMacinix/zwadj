@@ -1,0 +1,36 @@
+D382 — mesure d'après — l'outil CORRIGÉ sur les cinq plages closes (R-3 (1))
+outil : neutralisation/lancer-campagnes.py de l'arbre (sha256 6019efd0114c8061545e2c1ddef00a718ee52886d8b29e77671b1dbbae7e6cab) ; commande : --plage <parent>..<dernier> --liste (n'exécute AUCUNE campagne)
+
+== Rang 79 — plage `ae25ba0..ae8db98` — sortie de l'outil : 0 ; plage lue 90 fichier(s) (= git diff : 90) ; arbre 6 fichier(s) non commités (hors plage, variable) ; fichiers examinés 96 ; campagnes retenues 10 sur 92 (attendu : retenues = désignées imprimées : 10)
+   ATTENDU (à la main) : adm1, adm2, r58, r74, r76, r77, r78, r79, pub1, r33, r72 (11)
+   DÉSIGNÉES par l'outil : adm1, adm2, pub1, r33, r58, r74, r76, r77, r78, r79 (10)
+   attendues NON retrouvées : r72 (1 sur 11)  ← le défaut, s'il est non nul
+   désignées EN PLUS : aucune (0) — chacune avec ses fichiers en commun :
+
+== Rang 80 — plage `ae8db98..7bab89d` — sortie de l'outil : 0 ; plage lue 134 fichier(s) (= git diff : 134) ; arbre 6 fichier(s) non commités (hors plage, variable) ; fichiers examinés 140 ; campagnes retenues 1 sur 92 (attendu : retenues = désignées imprimées : 1)
+   ATTENDU (à la main) : fc6, r32 (2)
+   DÉSIGNÉES par l'outil : r32 (1)
+   attendues NON retrouvées : fc6 (1 sur 2)  ← le défaut, s'il est non nul
+   désignées EN PLUS : aucune (0) — chacune avec ses fichiers en commun :
+
+== Rang 81 — plage `7bab89d..257e5f0` — sortie de l'outil : 0 ; plage lue 53 fichier(s) (= git diff : 53) ; arbre 6 fichier(s) non commités (hors plage, variable) ; fichiers examinés 59 ; campagnes retenues 1 sur 92 (attendu : retenues = désignées imprimées : 1)
+   ATTENDU (à la main) : r62 (1)
+   DÉSIGNÉES par l'outil : r62 (1)
+   attendues NON retrouvées : aucune (0 sur 1)  ← le défaut, s'il est non nul
+   désignées EN PLUS : aucune (0) — chacune avec ses fichiers en commun :
+
+== Rang 82 — plage `257e5f0..0f011bf` — sortie de l'outil : 0 ; plage lue 49 fichier(s) (= git diff : 49) ; arbre 6 fichier(s) non commités (hors plage, variable) ; fichiers examinés 55 ; campagnes retenues 1 sur 92 (attendu : retenues = désignées imprimées : 1)
+   ATTENDU (à la main) : r32 (1)
+   DÉSIGNÉES par l'outil : r32 (1)
+   attendues NON retrouvées : aucune (0 sur 1)  ← le défaut, s'il est non nul
+   désignées EN PLUS : aucune (0) — chacune avec ses fichiers en commun :
+
+== Rang 83 — plage `0f011bf..117a692` — sortie de l'outil : 0 ; plage lue 53 fichier(s) (= git diff : 53) ; arbre 6 fichier(s) non commités (hors plage, variable) ; fichiers examinés 59 ; campagnes retenues 1 sur 92 (attendu : retenues = désignées imprimées : 1)
+   ATTENDU (à la main) : r45 (1)
+   DÉSIGNÉES par l'outil : r45 (1)
+   attendues NON retrouvées : aucune (0 sur 1)  ← le défaut, s'il est non nul
+   désignées EN PLUS : aucune (0) — chacune avec ses fichiers en commun :
+
+TOTAL sur les 5 plages : attendues 16 · non retrouvées 2 (attendu : 0) · désignées en plus 0
+
+== R-3 (2) — `--liste` à HEAD : sortie 0 ; lignes « AUCUN fichier détecté » : 0 (aucune) ; attendu : aucune ligne pour r75 NI pour r45 ; fichiers examinés : 6

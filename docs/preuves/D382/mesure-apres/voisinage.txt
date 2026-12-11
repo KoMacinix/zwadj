@@ -1,0 +1,28 @@
+D382 — ce que coûteraient deux règles de voisinage (NON demandées par R-2, NON adoptées), sur les cinq plages
+campagnes lues : 92 ; règle exacte = celle de l'outil corrigé (chaînes citées + suffixes + script)
+
+== Rang 79 — 32 fichiers modifiés hors .md et docs/ ; attendu ['adm1', 'adm2', 'pub1', 'r33', 'r58', 'r72', 'r74', 'r76', 'r77', 'r78', 'r79']
+   exacte : 10 retenue(s) ; manque ['r72'] ; en plus []
+   exacte + dossier : 60 retenue(s) ; manque [] ; en plus 49
+   exacte + frère   : 10 retenue(s) ; manque ['r72'] ; en plus []
+
+== Rang 80 — 1 fichiers modifiés hors .md et docs/ ; attendu ['fc6', 'r32']
+   exacte : 1 retenue(s) ; manque ['fc6'] ; en plus []
+   exacte + dossier : 3 retenue(s) ; manque [] ; en plus 1
+   exacte + frère   : 2 retenue(s) ; manque [] ; en plus []
+
+== Rang 81 — 2 fichiers modifiés hors .md et docs/ ; attendu ['r62']
+   exacte : 1 retenue(s) ; manque [] ; en plus []
+   exacte + dossier : 28 retenue(s) ; manque [] ; en plus 27
+   exacte + frère   : 1 retenue(s) ; manque [] ; en plus []
+
+== Rang 82 — 2 fichiers modifiés hors .md et docs/ ; attendu ['r32']
+   exacte : 1 retenue(s) ; manque [] ; en plus []
+   exacte + dossier : 5 retenue(s) ; manque [] ; en plus 4
+   exacte + frère   : 4 retenue(s) ; manque [] ; en plus ['fc6', 'r63', 'r64']
+
+== Rang 83 — 2 fichiers modifiés hors .md et docs/ ; attendu ['r45']
+   exacte : 1 retenue(s) ; manque [] ; en plus []
+   exacte + dossier : 29 retenue(s) ; manque [] ; en plus 28
+   exacte + frère   : 1 retenue(s) ; manque [] ; en plus []
+
