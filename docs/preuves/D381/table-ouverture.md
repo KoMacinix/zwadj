@@ -59,3 +59,15 @@ docs/preuves/D381/tri-audit-d381a.txt
 ```
 e2e/specs/d265-socket-perimee.e2e.ts
 ```
+
+## H. Extension 4 (déclarée AVANT le commit des fichiers qu'elle couvre : l'épreuve sur le vrai harnais et l'essai « simultané » de la spec). Chemins COMPLETS :
+```
+docs/preuves/D381/mesure-avant/reel/reel.repro.ts
+docs/preuves/D381/mesure-avant/reel/repro.config.ts
+docs/preuves/D381/mesure-avant/reel/lancer-reel.py
+docs/preuves/D381/mesure-avant/reel/reel-sortie.txt
+docs/preuves/D381/mesure-avant/reel/reel-empreintes.txt
+docs/preuves/D381/mesure-apres/essai-1-simultane.txt
+docs/preuves/D381/mesure-apres/essai-1-simultane-empreintes.txt
+```
+Les pièces `reel/` sont archivées comme preuve, jamais promues en instrument (D291). `mesure-apres/essai-1-simultane.txt` est la campagne M4 jouée sur le premier essai de la spec modifiée (R45-1, R45-2 `SANS-TITRE`, R45-4 `VERT` : l'essai n'a pas tenu).
