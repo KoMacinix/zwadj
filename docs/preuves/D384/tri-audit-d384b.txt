@@ -1,0 +1,5 @@
+Tri de l'audit (b) de D384 (sortie scellee : audit-secrets-d384b.txt, execution du 12/12/2026 sur l'arbre avec les ecritures d'autorite et le rapport final commites).
+Alertes ABSENTES de la sortie scellee precedente (D384 a, 15 721 contextes ; celle-ci en lit 15 726) : 5, toutes [jeton].
+Les 5 : docs/preuves/D384/tri-audit-d384a.txt, MA PROSE du tri de l'audit (a), qui rappelle le MOTIF de recherche `token=` et le nom des lignes `[WebServer]` retirees des journaux e2e (comptes, jamais une valeur). Commitee apres la sortie scellee precedente : c'est pour cela qu'elles sont nouvelles.
+Verdict : 0 valeur reelle. Le rapport final, la section du lot, l'entree d'AGENTS.md et les entrees du backlog ne contiennent aucune cle, aucun secret, aucun identifiant ; `grep -c 'token=' docs/preuves/D384/portes/*` rend 0 pour chaque piece ; le nom d'utilisateur du poste ne figure dans aucune piece neuve.
+Calibration du tri (deux bras, rejouee a chaque lancement) : negatif « D298 contre elle-meme : 0 nouvelle », positif « D298 contre D297 : 2 nouvelles ».
