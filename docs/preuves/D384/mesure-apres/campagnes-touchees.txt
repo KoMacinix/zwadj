@@ -1,0 +1,209 @@
+plage lue : 8f750ce^..HEAD (27 fichier(s)) ; arbre : 0 fichier(s) modifié(s) ou non suivi(s) depuis HEAD
+27 fichier(s) examiné(s) → 29 campagne(s) concernée(s) sur 93.
+  · neutralize-adm2.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-booking-status.py  (1 fichier(s) en commun)
+      apps/api/test/int/quotes.int-spec.ts
+  · neutralize-r32.py  (1 fichier(s) en commun)
+      packages/types/src/quote.ts
+  · neutralize-r33.py  (4 fichier(s) en commun)
+      apps/api/test/int/quote-document.int-spec.ts
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r38.py  (1 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+  · neutralize-r39.py  (6 fichier(s) en commun)
+      apps/api/src/venues/quotes.service.spec.ts
+      apps/api/src/venues/quotes.service.ts
+      apps/api/test/int/quote-document.int-spec.ts
+  · neutralize-r4.py  (1 fichier(s) en commun)
+      apps/api/test/int/quotes.int-spec.ts
+  · neutralize-r41.py  (5 fichier(s) en commun)
+      apps/api/src/venues/quotes.service.spec.ts
+      apps/api/src/venues/quotes.service.ts
+      apps/api/test/int/quote-document.int-spec.ts
+  · neutralize-r42.py  (3 fichier(s) en commun)
+      apps/api/src/venues/quotes.service.ts
+      apps/api/test/int/quotes.int-spec.ts
+      packages/types/src/quote.ts
+  · neutralize-r43.py  (6 fichier(s) en commun)
+      apps/api/src/venues/quotes.service.spec.ts
+      apps/api/src/venues/quotes.service.ts
+      apps/api/test/int/quote-document.int-spec.ts
+  · neutralize-r57.py  (2 fichier(s) en commun)
+      apps/api/src/venues/quotes.service.spec.ts
+      apps/api/src/venues/quotes.service.ts
+  · neutralize-r58.py  (4 fichier(s) en commun)
+      apps/api/src/venues/quotes.service.spec.ts
+      apps/api/src/venues/quotes.service.ts
+      apps/api/test/int/quote-promote-actor.int-spec.ts
+  · neutralize-r61.py  (2 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r62.py  (2 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r63.py  (2 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r64.py  (2 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r65.py  (2 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r66.py  (2 fichier(s) en commun)
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+  · neutralize-r67.py  (1 fichier(s) en commun)
+      packages/i18n/messages/fr.json
+  · neutralize-r69.py  (1 fichier(s) en commun)
+      packages/i18n/messages/fr.json
+  · neutralize-r70.py  (1 fichier(s) en commun)
+      packages/i18n/messages/fr.json
+  · neutralize-r71.py  (1 fichier(s) en commun)
+      packages/i18n/messages/fr.json
+  · neutralize-r72.py  (1 fichier(s) en commun)
+      packages/i18n/messages/fr.json
+  · neutralize-r76.py  (1 fichier(s) en commun)
+      packages/i18n/messages/fr.json
+  · neutralize-r77.py  (1 fichier(s) en commun)
+      packages/i18n/messages/fr.json
+  · neutralize-r86.py  (8 fichier(s) en commun)
+      apps/api/src/venues/quote-event-date.spec.ts
+      apps/api/src/venues/quote-event-date.ts
+      apps/api/src/venues/quotes.service.spec.ts
+  · neutralize-s10b.py  (2 fichier(s) en commun)
+      apps/api/src/venues/quotes.service.spec.ts
+      apps/api/src/venues/quotes.service.ts
+  · neutralize-s11b.py  (1 fichier(s) en commun)
+      apps/api/test/int/quotes.int-spec.ts
+  · neutralize-solid-s3.py  (1 fichier(s) en commun)
+      apps/api/test/int/quotes.int-spec.ts
+
+[1/29] neutralisation/neutralize-adm2.py …
+    sortie=0  69 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[2/29] neutralisation/neutralize-booking-status.py …
+    sortie=0  3 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[3/29] neutralisation/neutralize-r32.py …
+    sortie=0  65 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[4/29] neutralisation/neutralize-r33.py …
+    sortie=0  87 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[5/29] neutralisation/neutralize-r38.py …
+    sortie=0  46 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[6/29] neutralisation/neutralize-r39.py …
+    sortie=0  35 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[7/29] neutralisation/neutralize-r4.py …
+    sortie=0  2 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[8/29] neutralisation/neutralize-r41.py …
+    sortie=0  54 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[9/29] neutralisation/neutralize-r42.py …
+    sortie=0  22 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[10/29] neutralisation/neutralize-r43.py …
+    sortie=0  52 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[11/29] neutralisation/neutralize-r57.py …
+    sortie=0  20 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[12/29] neutralisation/neutralize-r58.py …
+    sortie=0  48 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[13/29] neutralisation/neutralize-r61.py …
+    sortie=0  92 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[14/29] neutralisation/neutralize-r62.py …
+    sortie=0  62 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[15/29] neutralisation/neutralize-r63.py …
+    sortie=0  26 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[16/29] neutralisation/neutralize-r64.py …
+    sortie=0  68 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[17/29] neutralisation/neutralize-r65.py …
+    sortie=0  53 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[18/29] neutralisation/neutralize-r66.py …
+    sortie=0  23 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[19/29] neutralisation/neutralize-r67.py …
+    sortie=0  11 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[20/29] neutralisation/neutralize-r69.py …
+    sortie=0  11 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[21/29] neutralisation/neutralize-r70.py …
+    sortie=0  38 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[22/29] neutralisation/neutralize-r71.py …
+    sortie=0  18 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[23/29] neutralisation/neutralize-r72.py …
+    sortie=0  6 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[24/29] neutralisation/neutralize-r76.py …
+    sortie=0  13 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[25/29] neutralisation/neutralize-r77.py …
+    sortie=0  15 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[26/29] neutralisation/neutralize-r86.py …
+    sortie=1  0 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[27/29] neutralisation/neutralize-s10b.py …
+    sortie=0  20 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+[28/29] neutralisation/neutralize-s11b.py …
+    sortie=3  9 mordue(s), 0 muette(s)/erreur(s), 4 non mesurée(s)
+
+[29/29] neutralisation/neutralize-solid-s3.py …
+    sortie=0  6 mordue(s), 0 muette(s)/erreur(s), 0 non mesurée(s)
+
+================================================================================================
+campagne                           sortie  décl  mord  muet  nonm   sec
+================================================================================================
+neutralize-adm2.py                      0    69    69     0     0   341
+neutralize-booking-status.py            0     3     3     0     0     9
+neutralize-r32.py                       0    65    65     0     0   644
+neutralize-r33.py                       0    87    87     0     0   892
+neutralize-r38.py                       0    46    46     0     0   561
+neutralize-r39.py                       0    35    35     0     0   343
+neutralize-r4.py                        0     —     2     0     0    95
+neutralize-r41.py                       0    54    54     0     0   726
+neutralize-r42.py                       0    22    22     0     0   193
+neutralize-r43.py                       0    52    52     0     0  1146
+neutralize-r57.py                       0    20    20     0     0    43
+neutralize-r58.py                       0    48    48     0     0   108
+neutralize-r61.py                       0    93    92     0     0   431
+neutralize-r62.py                       0    63    62     0     0   408
+neutralize-r63.py                       0    27    26     0     0   189
+neutralize-r64.py                       0    68    68     0     0   527
+neutralize-r65.py                       0    53    53     0     0   810
+neutralize-r66.py                       0    23    23     0     0   111
+neutralize-r67.py                       0    11    11     0     0    68
+neutralize-r69.py                       0    11    11     0     0    81
+neutralize-r70.py                       0    40    38     0     0   321
+neutralize-r71.py                       0    18    18     0     0   121
+neutralize-r72.py                       0     6     6     0     0    18
+neutralize-r76.py                       0    13    13     0     0    46
+neutralize-r77.py                       0    15    15     0     0    29
+neutralize-r86.py                       1     —     0     0     0    35
+neutralize-s10b.py                      0    20    20     0     0    56
+neutralize-s11b.py                      3     9     9     0     4    17
+neutralize-solid-s3.py                  0     6     6     0     0    13
+================================================================================================
+MESURÉ : 974 garde(s) mordue(s) · 0 muette(s)/erreur(s) · 4 non mesurée(s) · 29 campagne(s) · 8383s
+journaux : .neutralisation-journaux/ (ignoré par git)
+⚠ TRI PARTIEL — avant une LIVRAISON, relancer avec --tout.
+  ⚠ neutralisation/neutralize-r86.py → sortie 1
+  ⚠ neutralisation/neutralize-s11b.py → sortie 3
+fin code=1

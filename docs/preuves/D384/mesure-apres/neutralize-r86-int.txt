@@ -1,0 +1,61 @@
+empreinte du harnais (sha256) : 4b3ffc380969872936328a38c2b92212c070e3237795c39686350bb67be3243e  (neutralize-r86.py)
+périmètre : 27 fichier(s) examinés depuis 8f750ce^, aucun dans apps/client, apps/api/prisma ni booking-admission.ts (attendu 0 interdit)
+pré-vol unitaire : 10 exécuté(s), 0 en échec
+pré-vol service : 56 exécuté(s), 0 en échec
+pré-vol ecran : 22 exécuté(s), 0 en échec
+pré-vol int : 16 exécuté(s), 0 en échec
+
+N-1. ⛔ la borne devient `<=` : le devis d'AUJOURD'HUI est refusé
+  ✓ unitaire : mord : AssertionError: expected 'EVENT_DATE_PAST' to be 'ADMITTED' // Object.is equality
+  ✓ service : mord : AssertionError: expected "spy" to be called at least once
+  ✓ int : mord : AssertionError: {"statusCode":400,"message":{"code":"QUOTE_EVENT_DATE_PAST","message":"quo
+
+N-13. ⛔ la borne est INVERSÉE : un devis futur est refusé, un devis passé passe
+  ✓ unitaire : mord : AssertionError: expected 'ADMITTED' to be 'EVENT_DATE_PAST' // Object.is equality
+  ✓ int : mord : AssertionError: {"id":"01a2689f-13cf-7b05-b07e-8f64182786f6","venueId":"01a2689f-12af-70cf
+
+N-2. ⛔ « aujourd'hui » est calculé en UTC et non à Alger
+  ✓ int : mord : AssertionError: {"id":"01a2689f-4567-7d47-92e8-c59a5b9496ed","venueId":"01a2689f-4492-724b
+
+N-2b. ⛔ « aujourd'hui » est calculé dans le fuseau du PROCESSUS (l'ouest de Greenwich)
+  ✓ int : mord : AssertionError: {"id":"01a2689f-6f3c-7bfa-a303-191a18cf001f","venueId":"01a2689f-6e65-7e33
+
+N-3. ⛔ l'appel est retiré de la CRÉATION
+  ✓ service : mord : AssertionError: classe du refus : TypeError: Cannot read properties of undefined (reading 
+  ✓ int : mord : AssertionError: {"id":"01a2689f-9917-7742-809c-8f2ebe871b3b","venueId":"01a2689f-97c4-7492
+
+N-4. ⛔ l'appel est retiré de la RÉVISION
+  ✓ service : mord : AssertionError: classe du refus : TypeError: Cannot read properties of undefined (reading 
+  ✓ int : mord : AssertionError: {"id":"01a2689f-d6cc-7905-9560-39751cb9f5e1","venueId":"01a2689f-d5d5-72d8
+
+N-5. ⛔ le contrôle de la création est déplacé APRÈS le chiffrage : un refus de date lirait un tarif
+  ✓ service : mord : AssertionError: classe du refus : NotFoundException: clientRecord.errors.notFound: expecte
+  ✓ int : mord : AssertionError: {"statusCode":404,"message":{"code":"QUOTE_NOT_FOUND","message":"quote.err
+
+N-6. ⛔ la date est jugée AVANT la propriété de la salle : une salle d'autrui répond 400 au lieu de 404
+  ✓ service : mord : Error: expect(received).toSatisfy()
+  ✓ int : mord : AssertionError: {"statusCode":400,"message":{"code":"QUOTE_EVENT_DATE_PAST","message":"quo
+
+N-7. ⛔ la date est jugée AVANT le statut à la révision : un devis clos répond 400 au lieu de 409
+  ✓ service : mord : Error: expect(received).toSatisfy()
+  ✓ int : mord : AssertionError: {"statusCode":400,"message":{"code":"QUOTE_EVENT_DATE_PAST","message":"quo
+
+N-8. ⛔ DEUX lectures d'horloge dans la création (le verdict et l'année de la référence peuvent tomber de part et d'autre de minuit)
+  ✓ service : mord : AssertionError: expected 2 to be 1 // Object.is equality
+
+N-9. ⛔ la clé du message est retirée du catalogue français : l'écran retombe sur le texte de PANNE
+  ✓ ecran : mord : AssertionError: expected 'Une erreur est survenue. Réessayez da…' to be 'La date de l\'évé
+
+N-10. ⛔ le serveur dit une autre clé de message : le corps n'est plus { code, message } conforme
+  ✓ int : mord : AssertionError: expected { code: 'QUOTE_EVENT_DATE_PAST', …(1) } to deeply equal { code: '
+
+N-11. ⛔ le refus n'est plus un 400 mais un 409 (un refus de date se lirait comme un conflit d'état)
+  ✓ service : mord : AssertionError: classe du refus : ConflictException: quote.errors.eventDatePast: expected 
+  ✓ int : mord : AssertionError: {"statusCode":409,"message":{"code":"QUOTE_EVENT_DATE_PAST","message":"quo
+
+N-14. ⛔ la règle DÉBORDE sur la conversion : un devis déjà en base dont la date est passée ne se convertit plus
+  ✓ int : mord : AssertionError: {"statusCode":400,"message":{"code":"QUOTE_EVENT_DATE_PAST","message":"quo
+
+l'arbre est restauré à l'identique (3 fichiers comparés par empreinte)
+BILAN : 14 cibles, 23 morsures examinées : 23 mordues, 0 muettes, 0 non jouées
+fin code=0

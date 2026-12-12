@@ -1,0 +1,23 @@
+
+> zwadj@ build C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj
+> pnpm -r run build
+
+Scope: 9 of 10 workspace projects
+packages/types build$ tsc -p tsconfig.build.json
+packages/types build: Done
+apps/client build$ next build
+apps/api build$ nest build
+apps/pro build$ tsc --noEmit && vite build
+apps/client build:    ▲ Next.js 15.5.20
+apps/client build:    - Environments: .env
+apps/client build:    Creating an optimized production build ...
+apps/client build: <w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (128kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+apps/client build:  ✓ Compiled successfully in 5.0s
+apps/client build:    Linting and checking validity of types ...
+apps/client build:  ⚠ The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/app/api-reference/config/eslint#migrating-existing-config
+apps/pro build: src/venues/quotes-section.test.tsx(312,122): error TS2304: Cannot find name 'VenueProDTO'.
+apps/pro build: Failed
+C:\Users\<utilisateur>\Desktop\MyProjct\Zwadj\apps\pro:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @zwadj/pro@0.0.0 build: `tsc --noEmit && vite build`
+Exit status 2
+ ELIFECYCLE  Command failed with exit code 2.
