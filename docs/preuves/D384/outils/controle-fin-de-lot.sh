@@ -6,7 +6,7 @@
 # SHA local = SHA distant : releve APRES la poussee (a la main, au rapport).
 # Argument `avant-clotures` : joue AVANT les ecritures d'autorite ; les conditions qui portent sur les .md d'autorite
 # s'impriment « non encore ecrit » et ne comptent pas.
-DEP=beab3e07
+DEP=beab3e0
 T=docs/preuves/D384/table-ouverture.md
 RAPPORT=docs/preuves/D384/rapport-final.md
 MODE="${1:-final}"

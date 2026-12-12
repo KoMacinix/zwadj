@@ -1,0 +1,54 @@
+D384 - controle de fin de lot (avant-clotures) · 12/12/2026 00:21:53 · HEAD 8cf976873927d110cab1be0865dbf886235254aa
+== les commits du lot (--first-parent) : 9
+  8f750ce docs(rang-86): D384 - table d'ouverture seule (NB-6, un devis date avant aujourd'hui a Alger est refuse)
+  bc271c5 docs(rang-86): D384 - la consigne, la lecture adverse d'ouverture, la regle de la mesure et celle des portes
+  d28d568 docs(rang-86): D384 - la mesure d'avant (5 pieces) et les rouges lus contre beab3e0, avec l'empreinte des fichiers de test
+  22394ae test(rang-86): D384 - les rouges de NB-6 (module pur et integration sur PostgreSQL reel), avant le code
+  81e006f feat(rang-86): D384 - un devis date avant aujourd'hui (heure d'Alger) est refuse a la creation et a la revision (QUOTE_EVENT_DATE_PAST, 400)
+  a1fae1a test(rang-86): D384 - le harnais neutralize-r86 et la correction du test creux trouve par sa cible N-14
+  4326ccb fix(rang-86): D384 - l'import du type VenueProDTO du test d'ecran (attrape par typecheck et build)
+  b075df5 docs(rang-86): D384 - extension 1 de la table : les pieces d'apres, les portes, les audits, le controle
+  8cf9768 docs(rang-86): D384 - les pieces d'apres (campagnes, harnais --int), les portes masquees, l'audit (a) et son tri, les scenarios de Ko, le co
+== 1. le premier commit du lot ne contient que la table
+  ✓ fichiers de 8f750ce : docs/preuves/D384/table-ouverture.md (attendu docs/preuves/D384/table-ouverture.md)
+== 2. tout fichier du diff est declare par un chemin COMPLET de la table (extensions comprises)
+  ✓ fichiers non declares sur 49 examines : 0 (attendu 0)
+== 3. le perimetre : ni apps/client, ni migration, ni booking-admission.ts, ni e2e/
+  ✓ fichiers interdits touches : 0 (attendu 0)
+    fichiers hors docs et hors autorites (a lire, pas a compter) :
+      apps/api/src/venues/quote-event-date.spec.ts
+      apps/api/src/venues/quote-event-date.ts
+      apps/api/src/venues/quotes.service.spec.ts
+      apps/api/src/venues/quotes.service.ts
+      apps/api/test/int/quote-document.int-spec.ts
+      apps/api/test/int/quote-event-date.int-spec.ts
+      apps/api/test/int/quote-numbering.int-spec.ts
+      apps/api/test/int/quote-promote-actor.int-spec.ts
+      apps/api/test/int/quotes.int-spec.ts
+      apps/pro/src/venues/quotes-section.test.tsx
+      neutralisation/neutralize-r86.py
+      packages/i18n/messages/ar.json
+      packages/i18n/messages/fr.json
+      packages/types/src/quote.ts
+== 4. l'ordre
+  ✓ regle de la mesure (bc271c5) avant la mesure d'avant (d28d568) : oui (attendu oui)
+  ✓ la mesure d'avant (defaut, d28d568) commitee AVANT le premier test (22394ae) : oui (attendu oui)
+  ✓ D334 item 5 : les pieces des rouges (d28d568) AVANT le premier commit de test (22394ae) : oui (attendu oui)
+  ✓ les tests rouges (22394ae) AVANT le code de production (81e006f) : oui (attendu oui)
+  ✓ le code (81e006f) avant le harnais (a1fae1a) : oui (attendu oui)
+  ✓ le harnais (a1fae1a) avant les pieces d'apres (8cf9768) : oui (attendu oui)
+  ✓ l'audit (a) (8cf9768) commite avec ou avant les pieces d'apres (8cf9768) : oui (attendu oui)
+    ECART DECLARE (S-n du rapport) : l'audit (a) n'a PAS precede la mesure d'avant (d28d568) : position audit 9, mesure d'avant 3 (pieces de texte seulement, couvertes ensuite par l'audit)
+  ✓ regle des portes (bc271c5) avant les portes (8cf9768) : oui (attendu oui)
+  (ecritures d'autorite : non encore ecrites — mode avant-clotures ; elles se verifieront au controle final)
+  ✓ la lecture adverse (bc271c5) est deja commitee : oui (attendu oui)
+== 5. les extensions de la table : chacune SEULE (attendu : toutes ; les ecarts sont ECRITS au rapport, pas masques)
+  ✓ extensions (commits qui touchent la table apres le premier) SEULES : 1 (attendu 1)
+== 6. la table recopiee dans ZWADJ_CONTINUITE.md est identique a la table finale
+  (non encore applicable : la table se recopie aux ecritures de cloture)
+== 7. regle 1 d) : les S-n de la session (a partir de S-573) du rapport et de la section D384 sont deux listes egales
+  (non encore applicable : la section et le rapport s'ecrivent aux ecritures de cloture)
+== 8. bilan : 0 condition(s) manquee(s)
+== 9. l'arbre
+  ✗ lignes de git status --short : 1 (attendu 0)
+  ✓ stash : 0 (attendu 0)
