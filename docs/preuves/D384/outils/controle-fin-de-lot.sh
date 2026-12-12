@@ -78,7 +78,7 @@ else
 fi
 echo "== 7. regle 1 d) : les S-n de la session (a partir de S-573) du rapport et de la section D384 sont deux listes egales"
 if [ -n "$MD" ] && [ "$MODE" != "avant-clotures" ] && [ -f "$RAPPORT" ]; then
-  tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/^## Session des 11 et 12\/12\/2026 — D384/{f=1;next} f&&/^## /{exit} f' > "${TMPDIR:-/tmp}/d384-section.txt"
+  tr -d '\r' < ZWADJ_CONTINUITE.md | awk '/^## Session des 11 et 12\/12\/2026 — D384/{f=1;next} f&&/^## Session/{exit} f' > "${TMPDIR:-/tmp}/d384-section.txt"
   SECT=$(grep -oE 'S-[0-9]+' "${TMPDIR:-/tmp}/d384-section.txt" | sed 's/S-//' | awk '$1>=573' | sort -un | tr '\n' ' ' | sed 's/ $//')
   REPT=$(tr -d '\r' < "$RAPPORT" | grep -oE 'S-[0-9]+' | sed 's/S-//' | awk '$1>=573' | sort -un | tr '\n' ' ' | sed 's/ $//')
   echo "    section : [$SECT] ; rapport : [$REPT]"
