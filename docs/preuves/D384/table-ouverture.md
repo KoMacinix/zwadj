@@ -48,3 +48,31 @@ Aucun préfixe de dossier : « 0 fichier non déclaré » doit comparer, pas êt
 - apps/client/src/lib/phone-literal-guard.test.ts, apps/client/src/lib/login-path-guard.test.ts, ou toute garde de SOURCE qui rougirait sur une ligne neuve — SI la porte `test` le montre ; chacune s'ajoute par extension, seule.
 - tout autre test qui crée ou révise un devis avec une date écrite à la main, SI la liste comptée de R-1 (4) en trouve un de plus ; chacun par extension, seule, avant son fichier.
 - docs/preuves/D384/mesure-apres/ et docs/preuves/D384/portes/ — les pièces d'après, SI elles sont versées.
+
+## Extension 1 — les pièces d'après, les portes, les audits et le contrôle (chemins COMPLETS ; commit propre, AVANT les fichiers qu'elle couvre)
+- docs/preuves/D384/rouges/integration-sortie.txt
+- docs/preuves/D384/rouges/unitaire-sortie.txt
+- docs/preuves/D384/mesure-apres/campagnes-touchees.txt
+- docs/preuves/D384/mesure-apres/neutralize-r86-int.txt
+- docs/preuves/D384/mesure-apres/neutralize-r86-sans-int.txt
+- docs/preuves/D384/mesure-apres/neutralize-s11b-int.txt
+- docs/preuves/D384/portes/build-1797033513.txt
+- docs/preuves/D384/portes/build.txt
+- docs/preuves/D384/portes/codes.txt
+- docs/preuves/D384/portes/codes2.txt
+- docs/preuves/D384/portes/lint.txt
+- docs/preuves/D384/portes/lint2.txt
+- docs/preuves/D384/portes/test-1797033408.txt
+- docs/preuves/D384/portes/test-int-premiere-passe.txt
+- docs/preuves/D384/portes/test.txt
+- docs/preuves/D384/portes/test_e2e-1797034093.txt
+- docs/preuves/D384/portes/test_e2e-1797034486.txt
+- docs/preuves/D384/portes/test_int-1797033535.txt
+- docs/preuves/D384/portes/typecheck.txt
+- docs/preuves/D384/portes/typecheck2.txt
+- docs/preuves/D384/audit-secrets-d384a.txt
+- docs/preuves/D384/tri-audit-d384a.txt
+- docs/preuves/D384/audit-secrets-d384b.txt
+- docs/preuves/D384/tri-audit-d384b.txt
+- docs/preuves/D384/outils/controle-fin-de-lot.sh
+- docs/preuves/D384/controle-fin-de-lot-avant-clotures.txt
